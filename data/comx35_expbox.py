@@ -64,7 +64,7 @@ MESSAGES = [  # code, text, cause
 ]
 ERR_ID = {m[0]: D + 600 + k for k, m in enumerate(MESSAGES, start=1)}
 
-BOXL = "[the expansion box](machine:COMX35#module-COMX35_EXPANSION_BOX)"
+BOXL = "[the expansion box](machine:COMX35#fw-COMX35_EXPANSION_BOX_FIRMWARE)"
 CARD_FORMS = [  # tree, orig, title, descr, page, actions
     (S(K("CARD"), L("S"), P("slot", "SLOT_NUMBER")), "CARD Sn", "Select a slot",
      "Selects the interface card in slot n as the current card. n is the number of the slot, 1 to 4. How the slots and the cards work: " + BOXL + ".", "p. 4",
@@ -106,49 +106,11 @@ POINTERS = [  # name, address, size, notes
     ("CARD_TARGET", 0xBF47, 2, "Target address for CARD M and CARD V (high byte first)."),
     ("CARD_LENGTH", 0xBF49, 2, "Length of the block for CARD M and CARD V (high byte first)."),
 ]
-TABLES = [
-    ("COMX35_EXPBOX_CARD_FUNCTIONS", "CARD T and CARD P functions (call addresses of the cards)",
-     "Manual 2.2, p. 4-5 (page image read). The CALL is the equivalent assembly call; before it the card must be enabled with `OUT 1` "
-     "(from BASIC any CARD Tm or CARD Pm does it). The manual says m of CARD P is 1 to 11 but lists no 7 and no 9.",
-     ("Statement", "Function", "Equivalent call"),
-     [("CARD T0", "mode preselection", "CALL (@C040)"), ("CARD T1", "switch off the thermal printer with 8 line feeds", "CALL (@C050)"),
-      ("CARD T2", "enter the thermal printer text mode", "CALL (@C060)"), ("CARD T3", "switch on the printer and the TV display", "CALL (@C080)"),
-      ("CARD T4", "disable keyboard input", "CALL (@C0A0)"), ("CARD T5", "memory dump (hex and ASCII)", "CALL (@C0C0)"),
-      ("CARD T6", "switch the printer to no line space", "CALL (@C0D0)"), ("CARD T7", "self test", "CALL (@C0E0)"),
-      ("CARD T8", "create screen image", "CALL (@C0F0)"),
-      ("CARD P0", "selection routine", "CALL (@C040)"), ("CARD P1", "switch off the printer", "CALL (@C050)"),
-      ("CARD P2", "switch on the printer with control characters suppressed", "CALL (@C060)"), ("CARD P3", "switch on the printer", "CALL (@C070)"),
-      ("CARD P4", "switch on the printer and TV display mode with control characters suppressed", "CALL (@C080)"),
-      ("CARD P5", "switch on the printer and TV display mode", "CALL (@C090)"), ("CARD P6", "disable keyboard input to the printer", "CALL (@C0A0)"),
-      ("CARD P7", "serial interface settings (RS-232C card only; DUMMY in the parallel card ROM)", "CALL (@C0B0)"),
-      ("CARD P8", "memory dump", "CALL (@C0C0)"), ("CARD P9", "not used (DUMMY)", "CALL (@C0D0)"), ("CARD P10", "self test", "CALL (@C0E0)"),
-      ("CARD P11", "not used (DUMMY)", "CALL (@C0F0)")]),
-    ("COMX35_EXPBOX_ROUTINES", "Firmware routines of the expansion box",
-     "Manual 4.1, p. 12-13 (addresses read on the page image). The ROM confirms the dispatch of `$E817`: after the token (`$AC` goes to DOCARD) it tests the "
-     "letter after `$D1`: S to `$EB57`, T to `$E8FB`, P to `$E9AA`, B to `$EA6D`, M to `$ECB8`, V to `$ED1E`, Q to `$EB0A`, anything else to the "
-     "syntax error. The manual gives `$EA5D` for BANK and the branch goes to `$EA6D` (not checked which is the entry).",
-     ("Name", "Address", "Purpose"),
-     [("CARD", "$E817", "Entry of the statement handler (CARD and DOS)"), ("DOCARD", "$E86D", "DOS statement: calls SEARCH for the DOS card, then jumps to the DOS ROM (`$D003`)"),
-      ("CHANGE", "$E8AF", "Changes the input and output hooks when another card is selected during 80-column display"),
-      ("THERMAL", "$E8FB", "CARD Tm handler"), ("PRINTER", "$E9AA", "CARD Pm handler"), ("BANK", "$EA5D", "CARD Bm handler"),
-      ("WHO", "$EAD0", "Tells the current bank of the RAM card"), ("QUIT", "$EB0A", "Quit the 80-column display"),
-      ("SEARCH", "$EB19", "Searches the card whose id is stored where RC points; callable from assembly"), ("SELECT", "$EB57", "CARD Sn handler"),
-      ("ECHO", "$EBF5", "Sound effect for an error message; callable from assembly"),
-      ("INPUT", "$EC3E", "New input hook: switches between the current card and the 80-column card"),
-      ("OUTPUT", "$EC6D", "New output hook: switches between the current card and the 80-column card"),
-      ("MOVE", "$ECB8", "Memory move (CARD M); parameters in `$BF45-$BF4A`"), ("MOVEC", "$ECED", "Memory move with the source in R8, the target in RA and the length in `$BF49-$BF4A`"),
-      ("VERF", "$ED1E", "Memory compare (CARD V); parameters in `$BF45-$BF4A`"), ("VERFC", "$ED54", "Memory compare with R8, RA and the length")]),
-    ("COMX35_EXPBOX_ROM_LAYOUT", "Layout of expansion.bin",
-     "The EPROM (2732) is chip-selected at `$E800-$EFFF` and at `$1600-$17FF` (manual 3.1). INFERRED from comparing the file with the BASIC ROM `comx35.bin`.",
-     ("File offsets", "CPU address", "Contents"),
-     [("$000-$7FF", "$1000-$17FF", "Copy of the BASIC ROM with 8 bytes changed: `$1227-$122A` `POUT` becomes `CARD` (`$AD`), `$1558-$155B` handlers of `DOS` and `CARD` both become `$E817`"),
-      ("$800-$FFF", "$E800-$EFFF", "Box firmware (code up to about `$EDA5`, then `$FF`)")]),
-]
 OPEN_QUESTIONS = [
     "Does the box ROM change anything else of the BASIC at `$1600-$17FF`? The comparison with the core ROM shows only the 8 changed bytes, so the lower half is a plain copy; the manual says the range overwrites the BASIC ROM only while a program runs in it.",
     "BANK: the manual says `$EA5D`, the dispatch of `$E817` jumps to `$EA6D`. Which one is the entry of the handler?",
     "The slot pin-out and hardware description (manual 3.2, p. 8-11) were OCR'd but not entered (the OCR of the pin table is scrambled): to be read on the page images if the hardware is wanted.",
-    "How do the keys CNTL-Q and CNTL-T of the 80-column card reach the output routine while CARD hooks are installed (the box's own INPUT and OUTPUT at `$EC3E` and `$EC6D`)?",
+    "How do the keys [[CNTL]] + [[Q]] and [[CNTL]] + [[T]] of the 80-column card reach the output routine while CARD hooks are installed (the box's own INPUT and OUTPUT at `$EC3E` and `$EC6D`)?",
     ("CARD P: the manual says m is 1 to 11, but the table has P0-P6, P8 and P10. Are P7, P9 and P11 used?", 1,
      "Solved with the printer interface manual and the card ROM printer.bin (layer COMX35_PRINTER_layer): `CARD Pm` is `CALL (@C040, m-1)`, "
      "the routine at `$C040 + 16 x m`. P7 (`$C0B0`) is the serial settings program of the RS-232C card, P9 (`$C0D0`) and P11 (`$C0F0`) are DUMMY "
@@ -175,7 +137,7 @@ def generate():
                                      operation="ADD", redefines_id=None)))
     for code, text, cause in MESSAGES:
         w(row("error", dict(id=ERR_ID[code], layer_id=L_EXP, code=code, number=None, message=text, operation="ADD",
-                            redefines_id=None, description=cause)))
+                            redefines_id=None, description=cause, trappable=None)))
     core_pout = c.ID + 1001 + [x["name"] for x in c.ENTRIES].index("POUT")
     eid = D + 1000
     w(row("entry", dict(id=eid, layer_id=L_EXP, name="CARD", category_id=c.CATEGORY["STATEMENT"], operation="REPLACE",
@@ -253,16 +215,6 @@ def generate():
                                      byte_order="BIG" if size > 1 else None, fixed_value=None, points_to=nt,
                                      variable_kind_id=None, notes=None, evidence="MANUAL", operation="ADD",
                                      redefines_id=None)))
-    for k, (code, title, descr, cols, rows_) in enumerate(TABLES, start=1):
-        tid = D + 5000 + k
-        w(row("custom_table", dict(id=tid, code=code, title=title, description=descr, layer_id=L_EXP, machine_id=None, position=k)))
-        for cpos, h in enumerate(cols, start=1):
-            w(row("custom_column", dict(table_id=tid, position=cpos, header=h)))
-        for rpos, cells in enumerate(rows_, start=1):
-            rid = tid * 100 + rpos
-            w(row("custom_row", dict(id=rid, table_id=tid, position=rpos)))
-            for cpos, v in enumerate(cells, start=1):
-                w(row("custom_cell", dict(row_id=rid, column_position=cpos, value=v)))
     ts = [("ERRORS", "COMPLETE", "Six messages found in the ROM (the manual names EMPTY SLOT and the three card-not-found messages); none has a number; printed as the text only. No statement traps errors. INFERRED from the list of statements [2]."),
           ("FIRMWARE_COMMANDS", "NOT_APPLICABLE", "No monitor.")]
     for code, status, note in ts:

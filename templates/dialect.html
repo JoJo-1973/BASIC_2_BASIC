@@ -77,7 +77,7 @@
   ("parameters", "Parameter types", "Language", parameter_kinds, none),
   ("errors", "Errors", "Language", errors, "ERRORS"),
   ("editing", "Editing", "Language", editing, "EDITING"),
-  ("characters", "Character codes", "Codes", charsets, "CHARACTER_CODES"),
+  ("characters", "Character codes", "Codes", charsets or control_codes, "CHARACTER_CODES"),
   ("screens", "Screen codes", "Codes", screen_grids, "SCREEN_CODES"),
   ("keys", "Keyboard codes", "Codes", key_codes, "KEYBOARD_CODES"),
   ("tokens", "Token codes", "Codes", token_grids, none),
@@ -322,6 +322,8 @@
   {% endfor %}
   </tbody>
 </table>
+{% for n in variable_notes %}<p class="note var-use">{{ n }}</p>
+{% endfor %}
 {% endcall %}
 {% endif %}
 
@@ -364,20 +366,41 @@
   {% for e in rows %}
   <tr id="err-{{ e.code }}">{% if with_number %}<td class="num">{% if e.number is not none %}{{ e.number }}{% else %}<span class="gap">&ndash;</span>{% endif %}</td>{% endif %}
       <td class="nowrap"><code>{{ e.message }}</code></td><td>{{ (e.description)|mdi }}</td>
-      <td>{% if not e.raised_by %}<span class="gap">none recorded</span>{% elif e.raised_by|length > 5 %}<details><summary>{{ e.raised_by|length }} entries</summary>{% for x in e.raised_by %}<a href="{{ root }}{{ entry_url(x) }}">{{ x.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</details>{% else %}{% for x in e.raised_by %}<a href="{{ root }}{{ entry_url(x) }}">{{ x.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</td>
+      <td>{{ raised_by(e) }}</td>
+      {% if stack|length > 1 %}<td class="layer"><code>{% if e.layer %}{{ e.layer.code }}{% endif %}</code></td>{% endif %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+{% macro raised_by(e) %}{% if not e.raised_by %}<span class="gap">none recorded</span>{% elif e.raised_by|length > 5 %}<details><summary>{{ e.raised_by|length }} entries</summary>{% for x in e.raised_by %}<a href="{{ root }}{{ entry_url(x) }}">{{ x.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</details>{% else %}{% for x in e.raised_by %}<a href="{{ root }}{{ entry_url(x) }}">{{ x.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% endmacro %}
+{% macro warning_table(rows) %}
+<table class="errors warnings">
+  <thead><tr><th>Message</th><th>Behaviour</th><th>Meaning</th><th>Raised by</th>{% if stack|length > 1 %}<th>Layer</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for e in rows %}
+  <tr id="err-{{ e.code }}">
+      <td class="nowrap"><code>{{ e.message }}</code></td>
+      <td class="nowrap">{% if e.behaviour == "ONCE" %}once{% elif e.behaviour == "REPEATS" %}repeats{% elif e.escalates %}becomes <a href="#err-{{ e.escalates.code }}">{% if e.escalates.number is not none %}error {{ e.escalates.number }}{% else %}<code>{{ e.escalates.message }}</code>{% endif %}</a>{% else %}<span class="gap">becomes an error</span>{% endif %}</td>
+      <td>{{ (e.description)|mdi }}</td>
+      <td>{{ raised_by(e) }}</td>
       {% if stack|length > 1 %}<td class="layer"><code>{% if e.layer %}{{ e.layer.code }}{% endif %}</code></td>{% endif %}</tr>
   {% endfor %}
   </tbody>
 </table>
 {% endmacro %}
 {% call panel("errors", "Error messages") %}
-{% set trap = errors|selectattr("trappable")|list %}
-{% set notrap = errors|rejectattr("trappable")|list %}
-<p class="note">{{ errors|length }} errors{% set none_n = errors|rejectattr("raised_by")|list|length %}{% if none_n %}, {{ none_n }} not raised by any recorded entry{% endif %}.</p>
+{% set errs = errors|rejectattr("warning")|list %}
+{% set warns = errors|selectattr("warning")|list %}
+{% set trap = errs|selectattr("trappable")|list %}
+{% set notrap = errs|rejectattr("trappable")|list %}
+<p class="note">{{ errs|length }} errors{% set none_n = errs|rejectattr("raised_by")|list|length %}{% if none_n %}, {{ none_n }} not raised by any recorded entry{% endif %}.</p>
 {% for n in errors_notes %}<div class="md">{{ n|md }}</div>{% endfor %}
-{{ error_table(trap, true) }}
+{% if trap %}{{ error_table(trap, true) }}{% endif %}
 {% if notrap %}<h3>Errors that cannot be trapped</h3>
 {{ error_table(notrap, false) }}{% endif %}
+{% if warns %}<h3>Warnings</h3>
+<p class="note">{{ warns|length }} warning{% if warns|length != 1 %}s{% endif %}: the program is not stopped.</p>
+{{ warning_table(warns) }}{% endif %}
 {% endcall %}
 {% endif %}
 
@@ -414,29 +437,43 @@
 {% endcall %}
 {% endif %}
 
-{% if charsets %}
+{% if charsets or control_codes %}
 {% call panel("characters", "Character codes") %}
 {% for g in charsets %}
-{% set lg = cs_legend.get(g.s.id) %}
+{% set lg = cs_legend.get(g.s.id) %}{% set cut = cs_cut.get(g.s.id) %}
 <h3>{{ g.s.name }}{% if g.s.language %} ({{ g.s.language }}){% endif %} <small>{{ g.machine.name }} · {{ g.size[0] }}×{{ g.size[1] }} pixels{% if g.base %} · based on {{ g.base.name }}: {{ g.n_own }} different {{ 'glyph' if g.n_own == 1 else 'glyphs' }}{% endif %}</small></h3>
 {% if g.s.description %}<div class="md note">{{ g.s.description|md }}</div>{% endif %}
-{% if g.base or (lg and lg.mode == 'row_bits') %}
+{% if g.base %}
 <p class="glyph-options">
   {% if g.base %}<label><input type="checkbox" data-only-diff="glyphs-{{ g.s.id }}"> only the glyphs that differ from the base set</label>{% endif %}
-  {% if lg and lg.mode == 'row_bits' and g.s.height > 8 %}<label><input type="checkbox" data-limit-rows="glyphs-{{ g.s.id }}" data-rows="8"> NTSC: first 8 rows only</label>{% endif %}
-  {% if lg and lg.palettes|length > 1 %}<label>Palette <select data-palette-for="glyphs-{{ g.s.id }}">
-    {% for pl in lg.palettes %}<option value="{{ pl.p.id }}" data-rgb="{{ pl.rgb }}"{% if pl.p.id == lg.palette.id %} selected{% endif %}>{{ pl.p.name }}{% if pl.p.context %} [{{ pl.p.context|lower|replace('_', ' ') }}]{% endif %}</option>{% endfor %}
-  </select></label>{% endif %}
 </p>
 {% endif %}
 <div class="scroll">
-<table class="glyphs" id="glyphs-{{ g.s.id }}" data-width="{{ g.size[0] }}" data-height="{{ g.size[1] }}"{{ cs_attr.get(g.s.id, '') }}>
+<table class="glyphs" id="glyphs-{{ g.s.id }}" data-width="{{ g.size[0] }}" data-height="{{ g.size[1] }}"{{ cs_attr.get(g.s.id, '') }}{% if cut %} data-cut="{{ cut[0] }}"{% endif %}>
   <thead><tr><th></th>{% for i in range(16) %}<th>_{{ '%X'|format(i) }}</th>{% endfor %}</tr></thead>
   <tbody>
   {% for row in g.rows %}
   <tr><th>{{ '%X'|format(row[0].code // 16) }}_</th>
     {% for c in row %}
-    <td class="g-{{ c.kind|lower }}{% if c.own %} own{% endif %}{% if c.typed %} typed{% endif %}{% if c.evidence and c.evidence != 'TESTED' %} ev-{{ c.evidence|lower }}{% endif %}" title="{{ c.code }} (${{ '%02X'|format(c.code) }}){% if c.code_name %} — {{ c.code_name }}{% elif c.name %} — {{ c.name }}{% endif %}{% if c.kind in ('PRINTABLE', 'UNUSED') and c.screen_code is not none %} — screen code {{ c.screen_code }}{% endif %}{% if c.unicode %} — {{ c.unicode|codepoint }}{% if c.unicode_name %} {{ c.unicode_name }}{% endif %}{% endif %}{% if c.no_unicode %} — no Unicode equivalent{% if c.no_unicode_notes %}: {{ c.no_unicode_notes }}{% endif %}{% endif %}{% if c.unicode_pua %} — private code point {{ c.unicode_pua|codepoint }}{% if c.pua_name %} {{ c.pua_name }}{% endif %} (project private-use code point, not a Unicode character){% endif %}{% if c.kind == 'UNUSED' %} — not used{% if c.code_notes %}: {{ c.code_notes }}{% endif %}{% elif c.kind == 'TOKEN' %} — token{% elif c.kind == 'CONTROL' %} — control: {{ c.action or '' }}{% endif %}{% if c.inverse_of is not none %} — inverse of {{ c.inverse_of }}{% endif %}{% if c.typed %} — typed with: {{ c.typed|join('; ') }}{% endif %}{% if c.ascii %} — {{ c.ascii.title }}{% endif %}{% if c.evidence == 'TESTED' %} — tested{% elif c.evidence == 'MANUAL' %} — from the manual, not tested{% elif c.evidence == 'INFERRED' %} — inferred, not tested{% endif %}">
+    <td class="g-{{ c.kind|lower }}{% if c.own %} own{% endif %}{% if c.typed %} typed{% endif %}{% if c.evidence and c.evidence != 'TESTED' %} ev-{{ c.evidence|lower }}{% endif %}" data-pop='{{ {
+   "c": c.code, "h": "%02X"|format(c.code),
+   "t": c.code_name or c.name or "",
+   "k": {"PRINTABLE": "Printable", "UNUSED": "Not used", "TOKEN": "Token", "CONTROL": "Control code"}.get(c.kind, ""),
+   "sc": (c.screen_code|default(none)) if c.kind in ("PRINTABLE", "UNUSED") else none,
+   "u": (c.unicode|codepoint ~ (" " ~ c.unicode_name if c.unicode_name else "")) if c.unicode else "",
+   "nu": ("No Unicode equivalent" ~ (": " ~ c.no_unicode_notes if c.no_unicode_notes else "")) if c.no_unicode else "",
+   "pua": (c.unicode_pua|codepoint ~ (" " ~ c.pua_name if c.pua_name else "") ~ " (project private-use code point, not a Unicode character)") if c.unicode_pua else "",
+   "un": (c.code_notes or "") if c.kind == "UNUSED" else "",
+   "inv": c.inverse_of|default(none),
+   "typed": c.typed or [],
+   "asc": c.ascii.title if c.ascii else "",
+   "kw": c.token_text or "" if c.kind == "TOKEN" else "",
+   "ctl": control_by_code.get(c.code, []) if c.kind == "CONTROL" else [],
+   "col": ({"rgb": c.color_rgb, "name": c.color_name or ""} if c.color_rgb else none),
+   "ev": {"TESTED": "tested", "MANUAL": "from the manual, not tested", "INFERRED": "inferred, not tested"}.get(c.evidence, ""),
+   "attrs": c.attrs or [],
+   "cb": colour_note.get(g.s.id, "")
+ }|tojson }}'
       {% if c.kind == 'TOKEN' %}<span class="token">{{ c.token_text or '' }}</span>
       {% elif c.kind == 'CONTROL' %}<span class="token">{{ c.ascii.abbreviation if c.ascii else (c.code_name or 'ctrl') }}</span>
       {% elif c.bitmap %}<canvas data-b="{{ c.bitmap }}"{% if c.inverse %} data-inverse="1"{% endif %}{% if c.color_rgb %} data-color="{{ c.color_rgb }}"{% endif %}></canvas>{% endif %}
@@ -449,21 +486,13 @@
   </tbody>
 </table>
 </div>
-{% if lg and lg.palettes %}
-{% for pl in lg.palettes %}
-<div class="palette-legend" data-legend-for="glyphs-{{ g.s.id }}" data-palette-id="{{ pl.p.id }}"{% if pl.p.id != lg.palette.id %} hidden{% endif %}>
-  <p><strong>Colours</strong> (index in the bits of each row), palette <em>{{ pl.p.name }}</em>{% if pl.p.selector %} <small>({{ pl.p.selector }})</small>{% endif %}{% if pl.p.evidence %} {{ ev_mark(pl.p.evidence) }}{% endif %}:
-  {% for e in pl.entries %}<span class="pal-item" title="{{ e.color_name }}{% if e.role %} · {{ e.role }}{% endif %}{% if e.rgb_source %} · RGB {{ e.rgb_source|lower }}{% endif %}"><span class="swatch" style="background:{{ e.rgb or 'transparent' }}"></span> {{ e.idx }} {{ e.color_name }}{% if e.role %} <small>({{ e.role }})</small>{% endif %}</span>{% endfor %}</p>
-  <p class="note">The glyphs are drawn on a neutral grey background so that every colour, white and black included, can be seen.</p>
-  {% if pl.derived %}<p class="note">The RGB values are DERIVED: a convention (0 or 255 for each hardware colour bit), not a measure of the machine's output.</p>{% endif %}
-  <p class="note"><a href="{{ root }}{{ machine_url(g.machine) }}#palettes">Colours and palettes of {{ g.machine.name }}</a></p>
-</div>
-{% endfor %}
-{% elif lg %}
+{% if cut %}<p class="note">On {{ 'an' if cut[1] == 'NTSC' else 'a' }} {{ cut[1] }} display only the first {{ cut[0] }} rows are shown; the dimmed rows are not.</p>{% endif %}
+{% if lg %}
 <div class="palette-legend">
   <p><strong>Colours</strong> ({{ 'index in the row bits' if lg.mode == 'row_bits' else 'fixed colour of each glyph' }}), palette <em>{{ lg.palette.name }}</em>{% if lg.palette.selector %} <small>({{ lg.palette.selector }})</small>{% endif %}{% if lg.palette.evidence %} {{ ev_mark(lg.palette.evidence) }}{% endif %}:
   {% for e in lg.entries %}<span class="pal-item" title="{{ e.color_name }}{% if e.role %} · {{ e.role }}{% endif %}{% if e.rgb_source %} · RGB {{ e.rgb_source|lower }}{% endif %}"><span class="swatch" style="background:{{ e.rgb or 'transparent' }}"></span> {{ e.idx }} {{ e.color_name }}{% if e.role %} <small>({{ e.role }})</small>{% endif %}</span>{% endfor %}</p>
   {% if lg.derived %}<p class="note">The RGB values marked DERIVED are a convention (computed from the hardware colour code), not a measure of the machine's output.</p>{% endif %}
+  <p class="note"><a href="{{ root }}{{ machine_url(g.machine) }}#palettes">Colours and palettes of {{ g.machine.name }}</a></p>
 </div>
 {% endif %}
 <p class="note legend"><span class="g-unused swatch-g"></span> not used (what it prints, if anything) ·
@@ -490,6 +519,32 @@
 </table>
 </div>
 {% endfor %}
+{% if control_codes %}
+{% set ns = namespace(name=false, mode=false, typed=false, notes=false, ev=false, srcs=[], fw=false, n=0) %}
+{% for g in control_codes %}{% for r in g.rows %}{% set ns.n = ns.n + 1 %}
+{% if r.name %}{% set ns.name = true %}{% endif %}{% if r.mode %}{% set ns.mode = true %}{% endif %}{% if r.typed %}{% set ns.typed = true %}{% endif %}
+{% if r.notes %}{% set ns.notes = true %}{% endif %}{% if r.evidence %}{% set ns.ev = true %}{% endif %}
+{% if r.source not in ns.srcs %}{% set _ = ns.srcs.append(r.source) %}{% endif %}
+{% endfor %}{% endfor %}
+<h3 id="control-codes">Control codes <small>{{ control_codes|length }}</small></h3>
+<p class="note">The codes that do something instead of printing a glyph. Those that print one are in the grids above.</p>
+<table class="control-codes">
+  <thead><tr><th>Code</th>{% if ns.name %}<th>Name</th>{% endif %}{% if ns.mode %}<th>Mode</th>{% endif %}<th>Action</th>{% if ns.typed %}<th>Typed as</th>{% endif %}{% if ns.notes %}<th>Notes</th>{% endif %}{% if ns.srcs|length > 1 %}<th>Layer</th>{% endif %}{% if ns.ev %}<th class="ev-col" title="Evidence">Ev.</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for g in control_codes %}
+  {% for r in g.rows %}
+  <tr class="{{ 'grp-first' if loop.first else 'grp-next' }}">
+    {% if loop.first %}<td rowspan="{{ g.rows|length }}" class="nowrap"><b>{{ g.code }}</b> <small>${{ '%02X'|format(g.code) }}</small></td>{% endif %}
+    {% if ns.name %}<td>{{ r.name or '' }}</td>{% endif %}{% if ns.mode %}<td class="nowrap">{{ r.mode or '' }}</td>{% endif %}
+    <td>{{ (r.action or '')|mdi }}</td>
+    {% if ns.typed %}<td class="nowrap">{% for t in r.typed %}{% if not loop.first %}, {% endif %}<a href="#keys" data-panel>{% for part in t.split(' + ') %}{% if not loop.first %} + {% endif %}<kbd>{{ part }}</kbd>{% endfor %}</a>{% endfor %}</td>{% endif %}
+    {% if ns.notes %}<td>{{ (r.notes or '')|mdi }}</td>{% endif %}{% if ns.srcs|length > 1 %}<td>{{ r.source }}</td>{% endif %}
+    {% if ns.ev %}<td class="ev-col">{{ ev_mark(r.evidence) }}</td>{% endif %}</tr>
+  {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
 {% endcall %}
 {% endif %}
 {% if screen_grids %}
@@ -499,14 +554,27 @@
 <h3>{{ g.machine.name }}{% if g.s %}: {{ g.s.name }}{% if g.s.language %} ({{ g.s.language }}){% endif %}{% endif %} <small>{{ g.n }} codes{% if g.s %} · {{ g.s.width }}×{{ g.s.height }} pixels{% endif %}</small></h3>
 {% if g.state %}<p class="note">{{ {'NOT_APPLICABLE': 'This table does not exist on this machine.', 'TO_DO': 'To be entered.', 'PARTIAL': 'Partial.', 'COMPLETE': 'Complete.'}.get(g.state.status, '') }}{% if g.state.notes %} {{ (g.state.notes)|mdi }}{% endif %}</p>{% endif %}
 <div class="scroll">
-<table class="glyphs"{% if g.s %} data-width="{{ g.s.width }}" data-height="{{ g.s.height }}"{{ cs_attr.get(g.s.id, '') }}{% endif %}>
+<table class="glyphs"{% if g.s %} data-width="{{ g.s.width }}" data-height="{{ g.s.height }}"{{ cs_attr.get(g.s.id, '') }}{% if cs_cut.get(g.s.id) %} data-cut="{{ cs_cut[g.s.id][0] }}"{% endif %}{% endif %}>
   <thead><tr><th></th>{% for i in range(16) %}<th>_{{ '%X'|format(i) }}</th>{% endfor %}</tr></thead>
   <tbody>
   {% for row in g.rows %}
   <tr><th>{{ '%X'|format(row.high) }}_</th>
     {% for c in row.cells %}
-    <td class="{{ 'g-printable' if c.sc else 'g-unused' }}" title="screen code {{ c.code }} (${{ '%02X'|format(c.code) }}){% if c.sc %} — glyph {{ c.sc.glyph_code }}{% if c.sc.inverse %}, inverted by the hardware{% endif %}{% if c.glyph and c.glyph.name %} — {{ c.glyph.name }}{% endif %}{% if c.glyph and c.glyph.unicode %} — {{ c.glyph.unicode|codepoint }}{% endif %}{% if c.glyph and c.glyph.no_unicode %} — no Unicode equivalent{% if c.glyph.no_unicode_notes %}: {{ c.glyph.no_unicode_notes }}{% endif %}{% endif %}{% if c.glyph and c.glyph.unicode_pua %} — private code point {{ c.glyph.unicode_pua|codepoint }}{% if c.glyph.pua_name %} {{ c.glyph.pua_name }}{% endif %} (project private-use code point, not a Unicode character){% endif %}{% if c.sc.notes %} — {{ c.sc.notes }}{% endif %}{% else %} — not used{% endif %}">
-      {% if c.glyph and c.glyph.bitmap %}<canvas data-b="{{ c.glyph.bitmap }}"{% if c.sc.inverse %} data-inverse="1"{% endif %}{% if c.glyph.color_rgb %} data-color="{{ c.glyph.color_rgb }}"{% endif %}></canvas>
+    <td class="{{ 'g-printable' if c.sc else 'g-unused' }}" data-pop='{{ {
+   "c": c.code, "h": "%02X"|format(c.code),
+   "t": (c.glyph.name or "") if c.glyph else "",
+   "k": "" if c.sc else "Not used",
+   "g": ((c.sc.glyph_code|string) ~ " of the set") if c.sc and c.sc.glyph_code is not none else "",
+   "hw": (c.sc.hw_effect or "Interpreted by the hardware") if c.sc and c.sc.hw_interpreted else "",
+   "u": (c.glyph.unicode|codepoint ~ (" " ~ c.glyph.unicode_name if c.glyph.unicode_name else "")) if c.glyph and c.glyph.unicode else "",
+   "nu": ("No Unicode equivalent" ~ (": " ~ c.glyph.no_unicode_notes if c.glyph.no_unicode_notes else "")) if c.glyph and c.glyph.no_unicode else "",
+   "pua": (c.glyph.unicode_pua|codepoint ~ (" " ~ c.glyph.pua_name if c.glyph.pua_name else "") ~ " (project private-use code point, not a Unicode character)") if c.glyph and c.glyph.unicode_pua else "",
+   "sn": (c.sc.notes or "") if c.sc else "",
+   "attrs": c.attrs, "pb": c.pb,
+   "col": ({"rgb": c.glyph.color_rgb, "name": c.glyph.color_name or ""} if c.glyph and c.glyph.color_rgb else none)
+ }|tojson }}'>
+
+      {% if c.glyph and c.glyph.bitmap %}<canvas data-b="{{ c.glyph.bitmap }}"{% if c.inv %} data-inverse="1"{% endif %}{% if c.glyph.color_rgb %} data-color="{{ c.glyph.color_rgb }}"{% endif %}></canvas>
       {% elif c.sc %}<span class="token">{{ c.sc.glyph_code }}</span>{% endif %}
       <span class="code-num">{{ c.code }}</span>
     </td>
@@ -516,8 +584,27 @@
   </tbody>
 </table>
 </div>
+{% if g.s and cs_cut.get(g.s.id) %}{% set cut = cs_cut[g.s.id] %}<p class="note">On {{ 'an' if cut[1] == 'NTSC' else 'a' }} {{ cut[1] }} display only the first {{ cut[0] }} rows are shown; the dimmed rows are not.</p>{% endif %}
+{% if g.special %}
+{% set sp = namespace(mode=false, set=false, attrs=false, notes=false, printed=false) %}
+{% for x in g.special %}{% for r in x.rows %}{% if r.mode %}{% set sp.mode = true %}{% endif %}{% if r.set %}{% set sp.set = true %}{% endif %}{% if r.attrs %}{% set sp.attrs = true %}{% endif %}{% if r.notes %}{% set sp.notes = true %}{% endif %}{% if r.printed %}{% set sp.printed = true %}{% endif %}{% endfor %}{% endfor %}
+<h4>Special codes <small>{{ g.special|length }}</small></h4>
+<p class="note">The codes that the video hardware interprets instead of drawing a glyph. The others are in the grid above.</p>
+<table class="control-codes special-screen">
+  <thead><tr><th>Code</th>{% if sp.mode %}<th>Mode</th>{% endif %}<th>Effect</th>{% if sp.set %}<th>Set</th>{% endif %}{% if sp.attrs %}<th>Attributes</th>{% endif %}{% if sp.printed %}<th>Printed by</th>{% endif %}{% if sp.notes %}<th>Notes</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for x in g.special %}{% for r in x.rows %}
+  <tr class="{{ 'grp-first' if loop.first else 'grp-next' }}">
+    {% if loop.first %}<td rowspan="{{ x.rows|length }}" class="nowrap"><b>{{ x.code }}</b> <small>${{ '%02X'|format(x.code) }}</small></td>{% endif %}
+    {% if sp.mode %}<td class="nowrap">{{ r.mode or '' }}</td>{% endif %}<td>{{ r.effect or '' }}</td>
+    {% if sp.set %}<td>{{ r.set or '' }}</td>{% endif %}{% if sp.attrs %}<td>{{ r.attrs|join('; ') }}</td>{% endif %}
+    {% if sp.printed %}<td>{{ r.printed }}</td>{% endif %}{% if sp.notes %}<td>{{ (r.notes or '')|mdi }}</td>{% endif %}</tr>
+  {% endfor %}{% endfor %}
+  </tbody>
+</table>
+{% endif %}
 {% endfor %}
-<p class="note legend"><span class="g-unused swatch-g"></span> code not used · hover over a cell for the glyph number, the inversion and the notes. Codes are in decimal.</p>
+<p class="note legend"><span class="g-unused swatch-g"></span> code not used · hover over a cell, or click it, for the glyph, the attributes, the character codes that print it and the notes. Codes are in decimal.</p>
 {% endcall %}
 {% endif %}
 {% if key_codes %}

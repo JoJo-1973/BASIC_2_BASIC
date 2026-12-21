@@ -103,6 +103,9 @@ MACHINE_MODULES = [
          connects_to_id=None, notes=None),
     dict(machine_id=MACHINE["id"], hardware_module_id=ID + 2, connection="BUS", port="S-100 bus", slot=None,
          connects_to_id=None, notes=None),
+    # The console: the shared module of the Teletype ASR-33 (data/asr33.py, owner Dartmouth); its firmware holds the codes.
+    dict(machine_id=MACHINE["id"], hardware_module_id=290001, connection="PORT", port="Teletype line", slot=None,
+         connects_to_id=None, notes="Console of the Altair 8800 through a serial board."),
 ]
 
 DIALECT = dict(id=ID + 1, code="ALTAIR_BASIC_1_0", name="Altair BASIC", version="1.0",
@@ -727,10 +730,9 @@ REFERENCES = [("READ", "DATA", "SEE_ALSO"),
               ("LOG", "EXP", "SEE_ALSO"), ("SIN", "COS", "SEE_ALSO")]
 
 LAYER_TABLES = [
-    ("CHARACTER_CODES", "COMPLETE", "Codes 0-127: what BASIC 1.0 does with each one [1] and what the Teletype ASR-33, its "
-                                    "console, does with it (ASR-33 facts copied from data/dartmouth.py). The screen code of "
-                                    "a printable character is its ASCII code, the position on the typewheel: the glyphs "
-                                    "are an open question (Tassonomia decision of 2026-11-28)."),
+    ("CHARACTER_CODES", "COMPLETE", "What the line editor of BASIC 1.0 does with the codes 00H-0FH, 40H and 5FH [1]; the "
+                                    "other codes and what the terminal does with them are those of the Teletype ASR-33 "
+                                    "(shared firmware)."),
     ("KEYBOARD_CODES", "COMPLETE", "The keyboard of the Teletype ASR-33 (non-parity), the console of the Altair 8800 "
                                    "(stated by the editor), copied from data/dartmouth.py. BASIC has no function to read "
                                    "a key: the codes reach the line editor of INPUT and of direct mode, which uses "
@@ -770,15 +772,15 @@ MACHINE_TABLES = [
 TTY_CONTROL = {
     4: ("EOT", "Acts only through the optional function contacts", "Ignored by a standard ASR-33; machines with the "
        "optional function contacts behind the printer can drive an external relay with it."),
-    5: ("ENQ (WRU)", "Starts the answerback drum", "[[CTRL]] + [[E]], \"Who Are You\": the answerback drum, if fitted, sends "
-       "up to 20 coded characters; on some machines it also stops the tape reader."),
-    7: ("BEL", "Rings the bell", "[[CTRL]] + [[G]]."),
-    10: ("LF", "Line feed", "[[LINE FEED]] ([[CTRL]] + [[J]]): moves the paper up one line, the carriage stays where it is."),
-    13: ("CR", "Carriage return", "[[RETURN]] ([[CTRL]] + [[M]]): moves the carriage back to column 1 without moving the paper."),
-    17: ("DC1 (X-ON)", "Starts the tape reader", "[[CTRL]] + [[Q]], TAPE ON."),
+    5: ("ENQ (WRU)", "Starts the answerback drum", "\"Who Are You\": the answerback drum, if fitted, sends up to 20 coded "
+       "characters; on some machines it also stops the tape reader."),
+    7: ("BEL", "Rings the bell", ""),
+    10: ("LF", "Line feed", "Moves the paper up one line; the carriage stays where it is."),
+    13: ("CR", "Carriage return", "Moves the carriage back to column 1 without moving the paper."),
+    17: ("DC1 (X-ON)", "Starts the tape reader", ""),
     18: ("DC2", "Starts the tape punch", "TAPE PUNCH ON: the punch perforates what is printed."),
-    19: ("DC3 (X-OFF)", "Stops the tape reader", "[[CTRL]] + [[S]], TAPE OFF."),
-    20: ("DC4", "Stops the tape punch", "TAPE PUNCH OFF."),
+    19: ("DC3 (X-OFF)", "Stops the tape reader", ""),
+    20: ("DC4", "Stops the tape punch", ""),
     127: ("RUB-OUT", "Punched with all holes, ignored by the printer", "DEL: punched on tape with all holes, to "
           "cancel a wrong character; the printer and the carriage ignore it."),
 }
@@ -796,48 +798,28 @@ BASIC_IN = ("BASIC: the console routine masks bit 7 and echoes every character i
 BASIC_STORED = "BASIC: stored in the input line like a printable character (only 00H-0FH are ignored)."
 
 
+# The law of the 128 codes (what the printer, the carriage and the tape do) is the firmware of the shared module
+# Teletype ASR-33 (data/asr33.py). Here only what the BASIC decides on input stays (rows of the dialect).
+BASIC_CODES_1 = list(range(16)) + [0x40, 0x5F]
+
+
 def character_code_rows(layer_id, base_id):
-    for code in range(128):
+    for code in BASIC_CODES_1:
         r = dict(id=base_id + code, layer_id=layer_id, code=code, evidence=EVIDENCE)
-        notes = []
-        if 32 <= code <= 95:
-            r.update(kind="PRINTABLE", screen_code=code)
-            if code == 94:
-                notes.append("Printed as an up arrow by the ASR-33: it is the power operator ^ of BASIC.")
-            elif code == 95:
-                r.update(kind="CONTROL", screen_code=None, action="Deletes the last character typed",
-                         name="Back arrow")
-                notes.append("BASIC: in the line editor it deletes the last character of the input line (it is echoed, "
-                             "so the ASR-33 prints a back arrow). It cannot be stored in a line.")
-            elif code == 64:
-                r.update(kind="CONTROL", screen_code=None, action="Cancels the line being typed")
-                notes.append("BASIC: in the line editor `@` discards the line typed so far and starts a new line; it "
-                             "cannot be stored in a line.")
-            elif code == 34:
-                notes.append("BASIC: delimits a string; the text inside is not crunched.")
-            elif code == 58:
-                notes.append("BASIC: separates statements; it also ends a REM.")
-        elif code == 13:
-            r.update(kind="CONTROL", action="Ends the input line", name="CR")
-            notes.append("BASIC: ends the input line (BASIC answers with a line feed). On output every new line is CR "
-                         "followed by LF, and the column counter is reset.")
-        elif code == 10:
-            name, action, n = TTY_CONTROL[code]
-            r.update(kind="CONTROL", action=action, name=name)
-            notes.append(n + " BASIC: sent after every CR; ignored on input (below 10H).")
-        elif code in TTY_CONTROL:
-            name, action, n = TTY_CONTROL[code]
-            r.update(kind="CONTROL", action=action, name=name)
-            notes.append(n + " " + (BASIC_IN if code < 16 else BASIC_STORED))
-        elif 96 <= code <= 126:
-            r.update(kind="UNUSED")
-            notes.append("Not on the ASR-33: no lower case, no ` { | } ~ [4]. " + BASIC_STORED +
-                         " Not converted to upper case, so it is not recognised in keywords.")
+        if code == 13:
+            r.update(kind="CONTROL", action="Ends the input line",
+                     notes="BASIC answers with a line feed. On output every new line is CR followed by LF, and the "
+                           "column counter is reset.")
+        elif code == 0x5F:
+            r.update(kind="CONTROL", action="Deletes the last character typed",
+                     notes="Echoed, so the ASR-33 prints a back arrow. It cannot be stored in a line.")
+        elif code == 0x40:
+            r.update(kind="CONTROL", action="Cancels the line being typed",
+                     notes="It cannot be stored in a line.")
         else:
-            r.update(kind="UNUSED")
-            notes.append(TTY_IGNORED.get(code, "Ignored by the ASR-33: no printing, no carriage movement.") + " " +
-                         (BASIC_IN if code < 16 else BASIC_STORED))
-        r["notes"] = " ".join(notes)
+            r.update(kind="UNUSED", unused_behaviour="OTHER",
+                     notes="The line editor ignores the codes 00H-0FH: echoed, not stored." +
+                           (" Sent after every CR." if code == 10 else ""))
         yield r
 
 
@@ -859,6 +841,8 @@ def tty_key_rows(layer_id, machine_id):
         text = " ".join(x for x in (notes, extra) if x)
         rows.append(dict(id=ID + 3000 + len(rows), layer_id=layer_id, machine_id=machine_id, key=key, modifier=modifier,
                          code=code, read_with=KEY_READ if code is not None else None, is_modifier=is_modifier,
+                         is_special=1 if (code is None and not is_modifier) else 0,
+                         decoded_by="HARDWARE" if code is not None else None,
                          notes=(TTYKB + text) if text else TTYKB.strip()))
 
     shifted_letter = {"K": 0x5B, "L": 0x5C, "M": 0x5D, "N": 0x5E, "O": 0x5F, "P": 0x40}
@@ -1324,13 +1308,15 @@ def gen_layer(spec, st, counter, w):
     for code in spec["error_removes"]:
         counter["err"] += 1
         old = error_id.pop(code)
-        w(f"INSERT INTO error (id, layer_id, code, number, message, operation, redefines_id) SELECT {counter['err']}, "
-          f"{lid}, code, number, message, 'REMOVE', id FROM error WHERE id = {old};")
+        w(f"INSERT INTO error (id, layer_id, code, number, message, operation, redefines_id, trappable) SELECT {counter['err']}, "
+          f"{lid}, code, number, message, 'REMOVE', id, NULL FROM error WHERE id = {old};")
     for code, number, message, descr in spec["errors"]:
         counter["err"] += 1
         op, old = opx(error_id.get(code))
+        beh = WARNINGS2.get(code) if lid == ID + 2 else None
         w(row("error", dict(id=counter["err"], layer_id=lid, code=code, number=number, message=message,
-                            description=descr, operation=op, redefines_id=old)))
+                            description=descr, operation=op, redefines_id=old, trappable=None,
+                            severity="WARNING" if beh else "ERROR", behaviour=beh)))
         error_id[code] = counter["err"]
     for selector, value, code, cause, verified in spec["error_rules"]:
         assert code in error_id, code
@@ -1744,11 +1730,13 @@ ERRORS2 = [
 # Messages that are not in the table of codes: printed by their own routines, so the program cannot trap them (A37).
 ERRORS2_EXTRA = [
     ("BREAK", None, "BREAK", "CTRL-C or STOP: the program stops and {{BREAK IN n}} is printed.", 0),
-    ("REDO FROM START", None, "REDO FROM START", "INPUT of a value that is not a number: the whole INPUT is asked again.", 0),
-    ("EXTRA IGNORED", None, "EXTRA IGNORED", "INPUT with more values than variables: the extra values are dropped and the program goes on.", 0),
+    ("REDO FROM START", None, "REDO FROM START", "INPUT with a value that is not valid for its variable: {{?REDO FROM START}} is printed and the whole INPUT is asked again [6].", 0),
+    ("EXTRA IGNORED", None, "EXTRA IGNORED", "INPUT with more values than variables: {{?EXTRA IGNORED}} is printed once, the extra values are dropped and the program goes on [6].", 0),
 ]
 ERRORS2_ALL = [(c, n, c, d) for c, n, d in ERRORS2] + [(c, n, m, d) for c, n, m, d, _ in ERRORS2_EXTRA]
-# No statement of either version traps errors, so every error keeps trappable = 1 (user, 2026-12-20).
+# No statement of either version traps errors, so every error has trappable NULL (not applicable; D-0318, 2026-12-21).
+# REDO FROM START and EXTRA IGNORED are warnings of the 2.0: they do not stop the program.
+WARNINGS2 = {"REDO FROM START": "REPEATS", "EXTRA IGNORED": "ONCE"}
 ERROR_REMOVES2 = ["OC", "FN", "NP"]
 ERROR_RULES2 = [
     ("PARAMETER_KIND", "NUM_EXPR", "OM", "A variable or array met for the first time is created and there is no room.", False),
@@ -2176,30 +2164,27 @@ EXAMPLES2 = {
           X("Greater string", "PRINT \"B\">\"A\"", "-1 ", NR2, form=2)],
 }
 
-BASIC_IN2 = ("BASIC 2.0: the line editor ignores the codes below 20H and from 7DH up (not echoed, not stored); [[CTRL]] + [[C]] "
-             "(03H) stops a running program, [[CTRL]] + [[O]] (0FH) switches the output off and on.")
 
 
 def character_code_rows2(layer_id, base_id):
-    """REPLACE of the codes whose handling changes in 2.0: 00H-1FH and 7DH-7FH (CR keeps its role)."""
-    core = {r["code"]: r for r in character_code_rows(layer_id, 0)}
+    """00H-1FH and 7DH-7FH: the line editor of 2.0 ignores them (REPLACE of the rows of 1.0, ADD for the others)."""
     for code in list(range(0, 32)) + [125, 126, 127]:
-        r = dict(core[code])
-        r.update(id=base_id + code, layer_id=layer_id, operation="REPLACE", redefines_id=ID + 1000 + code)
-        notes = re.split(r"\s?BASIC:", r["notes"])[0].strip()
+        r = dict(id=base_id + code, layer_id=layer_id, code=code, evidence=EVIDENCE)
+        if code in BASIC_CODES_1:
+            r.update(operation="REPLACE", redefines_id=ID + 1000 + code)
         if code == 13:
-            notes += " BASIC 2.0: ends the input line; on output CR, LF and the NUL characters set by NULL."
+            r.update(kind="CONTROL", action="Ends the input line",
+                     notes="On output CR, LF and the NUL characters set by NULL.")
         elif code == 3:
-            notes += " BASIC 2.0: [[CTRL]] + [[C]], checked before every statement and while listing: stops the program ({{BREAK IN n}})."
-            r.update(kind="CONTROL", action="Stops the running program", name="ETX")
+            r.update(kind="CONTROL", action="Stops the running program",
+                     notes="Checked before every statement and while listing; the program stops with {{BREAK IN n}}.")
         elif code == 15:
-            notes += " BASIC 2.0: [[CTRL]] + [[O]] switches the output off and on (020FH)."
-            r.update(kind="CONTROL", action="Switches the output off and on", name="SI")
+            r.update(kind="CONTROL", action="Switches the output off and on", notes="The output flag is at 020FH.")
         elif code == 7:
-            notes += " BASIC 2.0: sent when the input line is full (71 characters)."
+            r.update(kind="CONTROL", action="Rings the bell",
+                     notes="Sent when the input line is full (71 characters).")
         else:
-            notes += " " + BASIC_IN2
-        r["notes"] = notes
+            r.update(kind="UNUSED", unused_behaviour="NOTHING", notes="Ignored by the line editor: not echoed, not stored.")
         yield r
 
 
@@ -2222,8 +2207,7 @@ def tty_key_rows2(layer_id, machine_id):
 LAYER_TABLES2 = [
     ("EDITING", "COMPLETE", "Same as 1.0: no editor; read in the input routine [6]."),
     ("DEVICE_CODES", "NOT_APPLICABLE", "No statement addresses a device by name or number: there are no file or tape statements, and OUT, INP and WAIT take an I/O port number, not a device code [6]."),
-    ("CHARACTER_CODES", "COMPLETE", "Codes 00H-1FH and 7DH-7FH replaced: the line editor of 2.0 ignores them, [[CTRL]] + [[C]] and "
-                                    "[[CTRL]] + [[O]] have a role [6]."),
+    ("CHARACTER_CODES", "COMPLETE", "The line editor of 2.0 ignores the codes 00H-1FH and 7DH-7FH, except 03H, 07H, 0DH and 0FH [6]."),
     ("KEYBOARD_CODES", "COMPLETE", "The ASR-33 keyboard of 1.0; the rows of the control codes are replaced for their role "
                                    "in 2.0."),
     ("CONTROL_STRUCTURES", "PARTIAL", "FOR, GOSUB and the user function (DEF FN), read from the disassembly [6]; not tested."),

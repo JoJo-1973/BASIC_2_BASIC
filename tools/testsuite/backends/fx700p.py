@@ -42,9 +42,10 @@ class Backend:
     def __init__(self, project_root):
         path = os.path.join(project_root, "data", self.data_file + ".py")
         src = open(path, encoding="utf-8").read().split("if __name__")[0]
-        g = {}
+        g = {"__file__": path}   # data/fx700p.py reads __file__ before the main guard
         exec(compile(src, path, "exec"), g)
-        self.abbreviations = g["ABBREVIATIONS"]
+        # data/fx700p.py keeps the one-key combinations in KEYSETS (machine id 2 = FX-700P); older versions had ABBREVIATIONS
+        self.abbreviations = g["ABBREVIATIONS"] if "ABBREVIATIONS" in g else g["KEYSETS"][2]
 
     # ---- origin of a result
     @staticmethod

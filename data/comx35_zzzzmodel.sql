@@ -7,7 +7,7 @@ PRAGMA foreign_keys = ON;
 BEGIN;
 
 UPDATE data_type SET standard_type_id = 4, is_bcd = 0 WHERE id = 500701;
-UPDATE data_type SET standard_type_id = 6, point_kind = 'FLOATING', is_bcd = 0, notes = notes || ' Binary rather than BCD (INFERRED: the limit 0.170141E39 is 2^127); the width of the mantissa is not read yet.' WHERE id = 500702;
+UPDATE data_type SET standard_type_id = 6, point_kind = 'FLOATING', is_bcd = 0, mantissa_bits = 23, exponent_bits = 8, exponent_min = -127, exponent_max = 126, notes = notes || ' Binary, in four bytes: the first is the exponent, in excess 128 (value = 1.f x 2^(e-129)); the other three hold the sign bit and a 23-bit fraction with an implicit leading 1; the fraction is rounded, not cut (TESTED on the Emma 02 by reading the variable table: 1 is 129 0 0 0, 0.5 is 128 0 0 0, -1 is 129 128 0 0, 0.1 is 125 76 204 205, 1E38 is 255 22 118 153). The 24th bit of an integer is lost: 16777217 is stored as 2^24. The smallest value is about 1E-38 (1E-39 gives error 15).' WHERE id = 500702;
 UPDATE data_type SET standard_type_id = 9 WHERE id = 500703;
 UPDATE data_type SET is_signed = 1, signed_evidence = 'MANUAL' WHERE id IN (500701, 500702);
 UPDATE parameter_kind SET type_class_id = 1, data_type_id = NULL WHERE id IN (530900, 540901, 540902, 540903, 550802, 550803, 570801, 570802, 570803, 570804);

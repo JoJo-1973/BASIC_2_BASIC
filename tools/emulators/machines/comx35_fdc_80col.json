@@ -1,0 +1,100 @@
+{
+  "name": "COMX-35 with expansion box: FDC, printer, 32K RAM card, 80-column card",
+  "derived_from": "Emma 02 data/Xml/Comx/fdc-print-32k-80col.xml (the files are third-party, read from external/)",
+  "isa": "1802",
+  "clock_mhz": 2.813,
+  "rom_dir": "external/Emma_02/data/Comx",
+  "rom": [
+    {
+      "start": "0x0000",
+      "file": "comx35.1.3.bin"
+    }
+  ],
+  "ram": [
+    [
+      "0x4000",
+      "0xBFFF"
+    ]
+  ],
+  "box": {
+    "file": "expansion.bin",
+    "overlay": [
+      {
+        "from": "0x0000",
+        "to": "0x1000",
+        "len": "0x0800"
+      },
+      {
+        "from": "0x0800",
+        "to": "0xE800",
+        "len": "0x0800"
+      }
+    ],
+    "note": "offsets 000-7FF = BASIC ROM 1000-17FF (patched), 800-FFF = firmware at E800-EFFF (COMX_expansion_box_analysis.md); INFERRED for the E000-E7FF mirror of Emma"
+  },
+  "window": {
+    "start": "0xC000",
+    "end": "0xDFFF",
+    "latch_port": 1,
+    "slot_bits": {
+      "0x02": 0,
+      "0x04": 1,
+      "0x08": 2,
+      "0x10": 3
+    }
+  },
+  "slots": {
+    "0": {
+      "rom": "fdc.bin"
+    },
+    "1": {
+      "rom": "f&m.printer.1.2.bin"
+    },
+    "2": {
+      "ram_banks": 4
+    },
+    "3": {
+      "rom": "80column.1.1.bin",
+      "vram": [
+        "0xD000",
+        "0xD7FF"
+      ],
+      "mc6845": {
+        "reg": "0xD800",
+        "data": "0xD801",
+        "mask": "0xFF01"
+      }
+    }
+  },
+  "frame": {
+    "cpu_cycles": 5849,
+    "phase_cycles": 2,
+    "scrt_free": false,
+    "note": "INFERRED, fitted on trace3.log: interrupt every 5849 CPU machine cycles (the SCRT call and return routines cost their real cycles), phase 2 cycles; the CDP1870 DMA is not modelled, its effect is folded into the period"
+  },
+  "keyboard": {
+    "type": "1871",
+    "in": 3,
+    "ef_data": 3,
+    "ef_rpt": 2
+  },
+  "key_input": [
+    "0x01BC",
+    "0x039A",
+    "0x5344",
+    "0xC10C"
+  ],
+  "scrt": {
+    "call_reg": 4,
+    "call_addr": "0x2E14",
+    "return_reg": 5,
+    "return_addr": "0x31EB"
+  },
+  "video_ports": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

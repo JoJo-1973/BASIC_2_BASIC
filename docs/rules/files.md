@@ -70,12 +70,14 @@ Outside `data/` because `rebuild_all.py` runs every `data/*.py`.
 |---|---|---|
 | `tools/unicode/` | `unicode_tables.py` (names and tables, read by the generators), `x_tables.py`, `pua_registry.py`, `classify_<machine>.py` (classification of the glyphs) | chat Unicode |
 | `tools/z80/` | `asm_z80.py`, `emu_z80.py`, `zx80_keys.py`, `zx80_inkey.asm`, `zx80_runner.py`, `zx80_tokenize.py`, `README_Z80_tools.md` (see `docs/systems/zx80.md`) | chat ZX80-ZX81 |
-| `tools/6502/`, `tools/8080/`, `tools/1802/` | emulators and assemblers for the CPU (README in the folder where present) | system chats |
+| `tools/6502/`, `tools/8080/`, `tools/1802/` | emulators and assemblers for the CPU, until they move into the framework (README in the folder where present) | system chats |
+| `tools/emulators/` | shared CPU/device emulator framework (`core/`, `cpu/`, `devices/`, `machines/`; dossier `docs/systems/emulators.md`); `tools/emulators/external/` holds the third-party emulators and test binaries installed by the user and is never in the repository; the internal emulators in `tools/1802`, `tools/z80`, `tools/6502`, `tools/gecos`, `tools/8080` stay with their owners until their retrofit | chat Emulatori |
 | `tools/gecos/` | GE-235 tools (`README_GE235_tools.md`, `GUIDA_run_basic.md`) | chat Disassemblatore GE-235 |
 | `tools/dartmouth/` | `make_tests.py`, `tests/` | chat Dartmouth / test chat |
 | `tools/testsuite/` | `suite.py` (common driver), `backends/<dialect>.py` (one per emulator): see `docs/rules/test-suites.md` | chat "Test e verifica esempi" |
 | `tools/site/` | `make_favicon.py` | chat Interfaccia web |
 | `tools/lineage_c9_migration.py`, `tools/lineage_emma02_request_20261204.py` | one-off migration scripts | chat Tassonomia |
+| `tools/docs_manuals.py` | generates `data/sources/MANUALS.md`, the local inventory of manuals and datasheets (never published) | chat Documentazione |
 | `tools/docs_inventory.py`, `tools/docs_split.py` | documentation reorganization (phases 0 and 2) | chat Documentazione |
 
 ## Commands

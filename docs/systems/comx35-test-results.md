@@ -43,3 +43,17 @@ Entered as error rows and notes in `data/comx35_zzzzerrors.py`. Not entered: the
 ## 9. The 22 words (blocks B16-B18, Test, 2026-12-18; INFERRED)
 
 Entered in `data/comx35_zzzzerrors.py`. Every V1.00 entry now has error rows or `no_errors`: END, RETURN and EDIT gave no error for any text tried (`no_errors=1`). Open: `IF NOT(0)=255` not tried; EDIT closed with CR after a change not recorded; each probe typed once.
+
+## 10. Blocks B19-B26 and the 80-column board (Test, 2026-12-20/21; TESTED on the Emma 02, verified stays 0)
+
+Entered in the data: float format (data type FLOAT), LINE_MAX_CHARS 95, STRINGS_AS_ARRAYS, SHARED_NAME_SPACE, unary plus, digits of `#`, `@` and `\` constants, READ on V1.04, PAL/NTSC values of PEEK (@41CA) and PEEK (@41C3), `CARD S4` and `CARD Q`.
+Not entered (kept here):
+- Relations on strings in V1.04: `IF "A"<1`, `<=`, `<>` and `"A"<="B"` give error 9; `PRINT 2<=1` prints the first operand and then error 30.
+- CLS clears from the cursor; `CPOS(1,40)` gives no error and the character appears at row 0, column 0.
+- Abbreviations: `PR` and `PRI` as the manual's; `P.` gives error 21; `!` in a program is listed as `REM` with no space, in immediate mode it gives error 27.
+- Arrays: a numeric array needs DIM (error 2); at most two subscripts (error 3); the first element is 1; `DIM` of a string array gives error 3; string elements are accepted without DIM.
+- The line buffer overlaps the variable table at `$4300` (the emulator trace puts its start at `$42D0` and the CR at `$42D0` plus the tokenised length, INFERRED; `$42C2` was an estimate from typed characters): a typed line of 62 characters puts its CR at `$4300`; a longer typed line destroys the variables A to H.
+- EDIT: the raw codes CNTL-S ($13) and CNTL-C ($03) act. SPACE moves the cursor over the detokenised line; `I` inserts, `D` deletes, `C` changes; one CNTL-S keeps the editor active; CNTL-S then CNTL-C shows the changed line but LIST shows the original; CR does not leave the editor; 0 spaces give error 27.
+- Characters 0-255 in 40 columns: every code prints something; 129-133 move the cursor; the shapes are not decoded.
+- Page memory `$F800` and character RAM `$F400`: PEEK gives only 255 or 32; `POKE @F800+...` gives error 5 in 40 columns, as `POKE @D000+800,65`.
+- 80-column board (box, `CARD S4`): video RAM at `$D000`, plain readable memory, 80 cells per row, one ASCII code per cell (the R of READY at `$D050`); every error with the board on stops the board (POKE, `PRINT 1/0`, `GOTO 999`: only the echo, no message, no READY; INFERRED cause: the error message goes through the output hook); keys sent by Emma right after a CR are lost (hand typing is fine); `CPOS` on the board and POKE to its RAM are not decoded; `CALL (@C011)` cases are not evidence.

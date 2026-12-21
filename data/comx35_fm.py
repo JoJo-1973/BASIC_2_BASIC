@@ -120,7 +120,7 @@ ENTRIES = [
          par=dict(first=dict(descr="First line number; the step is 10."))),
        F(S(K("AUTO"), P("first", NUM), K(","), P("step", NUM)), title="From a line with a step", actions=[("PROG_AUTO", "FULL", None)],
          orig="AUTO X,Y", par=dict(first=dict(descr="First line number."), step=dict(descr="Step between the lines.")))],
-      notes=word_note("AUTO") + " [[CNTL + A]] is the function key of AUTO.", usage="DIRECT",
+      notes=word_note("AUTO") + " [[CNTL]] + [[A]] is the function key of AUTO.", usage="DIRECT",
       examples=[X("Numbering from 6 in steps of 3", "AUTO 6,3", "The computer shows the line numbers 6, 9, 12 and so on.", None, form=3, manual=True, page="p. 1")]),
     E("EDIT", "STATEMENT",
       "Brings line X back for correction: the line is shown with the cursor on its first digit and can be corrected with the joystick and the [[CNTL]] keys; "
@@ -133,7 +133,7 @@ ENTRIES = [
       errors=[EE(74, "POINT needs two arguments.")],
       examples=[X("Read the screen", 'CPOS (0,0) : PRINT "A"\nCPOS (0,0)\nPRINT CHR$ (POINT (0,0))', "The A that is at 0,0.", None, manual=True, page="p. 1")]),
     E("QUIT", "STATEMENT", "Leaves F&M BASIC and goes back to the COMX BASIC.", [F(S(K("QUIT")), actions=[("SYS_QUIT_BASIC", "FULL", "Goes back to the COMX BASIC V1.00.")], orig="QUIT")],
-      notes=word_note("QUIT") + " [[CNTL + Q]] is the function key of QUIT. CALL (@5000) starts F&M BASIC again.", usage=None),
+      notes=word_note("QUIT") + " [[CNTL]] + [[Q]] is the function key of QUIT. CALL (@5000) starts F&M BASIC again.", usage=None),
     E("ALPHA", "STATEMENT",
       "Puts the string array X$ in alphabetical order; the strings of the arrays Y$ and Z$, if given, are moved along with their partners.",
       [F(S(K("ALPHA"), P("key", "STR_VAR")), title="One array", actions=[("STR_SORT", "FULL", None)], orig="ALPHA X$", par=dict(key=dict(descr="Array to sort.", error="E77"))),
@@ -148,17 +148,17 @@ ENTRIES = [
                   None, form=2, manual=True, page="p. 1")]),
     E("BSAVE", "STATEMENT", "Saves the BASIC program like PSAVE, but only the BASIC part: not F&M BASIC itself.",
       [F(S(K("BSAVE")), actions=[("TAPE_PROG_SAVE", "PARTIAL", "Only the BASIC part is saved.")], orig="BSAVE")],
-      notes=word_note("BSAVE") + " [[CNTL + Z]] is the function key of BSAVE.", usage=None),
+      notes=word_note("BSAVE") + " [[CNTL]] + [[Z]] is the function key of BSAVE.", usage=None),
     E("BLOAD", "STATEMENT", "Loads a program saved with BSAVE, or a program written with the COMX BASIC (upward compatibility).",
       [F(S(K("BLOAD")), actions=[("TAPE_PROG_LOAD", "PARTIAL", "Loads the BASIC part into the memory left by F&M BASIC.")], orig="BLOAD")],
-      notes=word_note("BLOAD") + " [[CNTL + X]] is the function key of BLOAD.", usage=None),
+      notes=word_note("BLOAD") + " [[CNTL]] + [[X]] is the function key of BLOAD.", usage=None),
     E("DEL", "STATEMENT", "Deletes lines X to Y from the memory; with only X, line X and everything after it.",
       [F(S(K("DEL"), P("first", NUM)), title="From a line to the end", actions=[("PROG_DELETE", "FULL", None)], orig="DEL X",
          par=dict(first=dict(descr="First line of the range.", error="E83"))),
        F(S(K("DEL"), P("first", NUM), K(","), P("last", NUM)), title="A range of lines", actions=[("PROG_DELETE", "FULL", None)], orig="DEL X,Y",
          par=dict(first=dict(descr="First line of the range.", error="E83"), last=dict(descr="Last line of the range.", error="E84")))],
       notes=word_note("DEL"), usage="DIRECT", errors=[EE(83, "One or two arguments belong to DEL."), EE(84, "The first argument is not smaller than the last.")]),
-    E("TEXT", "STATEMENT", "Chooses the colour of the text, the same for input and output (X = 1 to 8, see the table *TEXT colours*).",
+    E("TEXT", "STATEMENT", "Chooses the colour of the text, the same for input and output (X = 1 to 8).",
       [F(S(K("TEXT"), *paren(P("colour", NUM, att=True))), actions=[("SCREEN_COLOR", "FULL", "Colour of the characters, 8 values; the same colour applies to what is typed and to what is printed (manual; not checked on the machine).")], orig="TEXT (X)", par=dict(colour=dict(descr="1 normal ... 8 white.", error="E73")))],
       notes=word_note("TEXT") + " X = 1 is the normal colour: white for input, light blue for output.", usage=None,
       errors=[EE(73, "TEXT needs one argument.")]),
@@ -218,11 +218,11 @@ ENTRIES = [
       [F(S(K("CDUMP"), P("first", NUM), K(","), P("last", NUM)), actions=[("PRINTER_DUMP", "PARTIAL", "Compressed dump on the thermal printer.")], orig="CDUMP X,Y",
          par=dict(first=dict(descr="First address."), last=dict(descr="Last address.")))],
       notes=word_note("CDUMP"), usage=None),
-    E("J-ON", "STATEMENT", "Switches the joysticks on (F&M JOY-CARD).", [F(S(K("J-ON")), actions=[("HW_JOYSTICK_ENABLE", "FULL", None)], orig="J-ON")], notes=word_note("J-ON") + " [[CNTL + J]] is its function key.", usage=None),
-    E("JOY1", "FUNCTION", "Value of joystick 1 (see the table *Joystick values*).", [F(S(K("JOY1")), ret=INTR, actions=[("IO_JOYSTICK", "FULL", "Joystick 1.")], orig="JOY1")],
-      notes=word_note("JOY1"), usage=None),
-    E("JOY2", "FUNCTION", "Value of joystick 2 (see the table *Joystick values*).", [F(S(K("JOY2")), ret=INTR, actions=[("IO_JOYSTICK", "FULL", "Joystick 2.")], orig="JOY2")],
-      notes=word_note("JOY2"), usage=None),
+    E("J-ON", "STATEMENT", "Switches the joysticks on (F&M JOY-CARD).", [F(S(K("J-ON")), actions=[("HW_JOYSTICK_ENABLE", "FULL", None)], orig="J-ON")], notes=word_note("J-ON") + " [[CNTL]] + [[J]] is its function key.", usage=None),
+    E("JOY1", "FUNCTION", "Value of joystick 1: up 1, down 2, left 4, right 8, up and left 5, up and right 9, down and left 6, down and right 10, none 0; 16 is added while the fire button is pressed.", [F(S(K("JOY1")), ret=INTR, actions=[("IO_JOYSTICK", "FULL", "Joystick 1.")], orig="JOY1")],
+      notes=word_note("JOY1") + " Only up (1) and fire (17) are in the manual; the other values are not. [90002] sec. 9", usage=None),
+    E("JOY2", "FUNCTION", "Value of joystick 2: up 1, down 2, left 4, right 8, up and left 5, up and right 9, down and left 6, down and right 10, none 0; 16 is added while the fire button is pressed.", [F(S(K("JOY2")), ret=INTR, actions=[("IO_JOYSTICK", "FULL", "Joystick 2.")], orig="JOY2")],
+      notes=word_note("JOY2") + " Only up (1) and fire (17) are in the manual; the other values are not. [90002] sec. 9", usage=None),
     E("TOS", "STATEMENT",
       "Commands of the TURBO tape system: PSAVE, PLOAD, DSAVE and DLOAD as the COMX words but with the faster tape code, and NEW. They work only if the program TURBO V1.00, V2.00 or "
       "V3.00 is loaded and 'returned'; TOS RESET puts back the normal commands.",
@@ -232,46 +232,11 @@ ENTRIES = [
       usage=None, errors=[EE(79, "TOS is not present."), EE(80, "This TOS instruction does not exist.")]),
 ]
 
-TABLES = [
-    ("COMX35_FM_WORD_TABLE", "F&M BASIC word table",
-     "The 34 words of the table at `$4BC7` of the program (offset `$3C7` of f&m.basic.bin, 10 bytes per entry: four hex digits of the handler address then the word), read in the image; "
-     "the numbers are the entry index, equal to the numbers of the manual's LIJST 2. The four functions POINT, TYP, JOY1 and JOY2 have a byte `$01` after the word (the others have none). Words marked changed are COMX words (or the prompt) for which F&M has its own handler.",
-     ("No.", "Word", "Handler", "Kind", "Stored as"),
-     [(str(n), w, "$%04X" % a, k, ("CALL (@%04X)" % a if s == "CALL" else "USR (@%04X)" % a if s == "USR" else "-")) for n, w, a, k, s in WORD_TABLE]),
-    ("COMX35_FM_SUB_WORDS", "Sub-words DOS and TOS",
-     "Strings `DOS CAT`... `TOS NEW` at `$6E7` of the image and numbers 64-72 of the manual's list: the DOS words typed in full and the five TOS commands.",
-     ("No.", "Words"),
-     [("64", "DOS CAT"), ("65", "DOS SAVE"), ("66", "DOS LOAD"), ("67", "DOS RUN"), ("68", "TOS PSAVE"), ("69", "TOS PLOAD"), ("70", "TOS DSAVE"),
-      ("71", "TOS DLOAD"), ("72", "TOS NEW")]),
-    ("COMX35_FM_TEXT_COLOURS", "TEXT colours", "Manual 5 (page 2), TEXT (X): X = 1 normal, input white and output light blue; the same colour for input and output otherwise.",
-     ("X", "Colour"),
-     [("1", "normal (input white, output light blue)"), ("2", "green"), ("3", "blue"), ("4", "light blue"), ("5", "red"), ("6", "yellow"), ("7", "pink"), ("8", "white")]),
-    ("COMX35_FM_CHAR_MODES", "CHAR modes", "Manual 5, CHAR (X): shaped capital and small letters.",
-     ("X", "Function"),
-     [("1", "normal"), ("2", "small letters under [[SHIFT]]"), ("3", "capitals under [[SHIFT]]")]),
-    ("COMX35_FM_JOYSTICK", "Joystick values (JOY1, JOY2)", "Manual 9: the value is the direction code plus 16 if the fire button is pressed (up-left 5, up 1, up-right 9, left 4, right 8, down-left 6, down 2, down-right 10; example: right and fire = 8 + 16 = 24 is not given; the manual's example is up and fire: 1 + 16 = 17).",
-     ("Direction", "Value", "With fire"),
-     [("up", "1", "17"), ("down", "2", "18"), ("left", "4", "20"), ("right", "8", "24"), ("up and left", "5", "21"), ("up and right", "9", "25"),
-      ("down and left", "6", "22"), ("down and right", "10", "26"), ("none", "0", "16")]),
-    ("COMX35_FM_CTRL_KEYS", "CNTL keys of the editor", "Manual 3: in the editor these [[CNTL]] keys do something; the other [[CNTL + A]] to [[CNTL + Z]] are function keys (next table). The F&M manual calls the key [[CTRL]]; it is the [[CNTL]] key of the COMX-35 keyboard.",
-     ("Key", "Function"),
-     [("CNTL-C", "ignore the line where the cursor is"), ("CNTL-D", "delete the character under the cursor"), ("CNTL-I", "insert (a place is made under the cursor)"),
-      ("CNTL-R", "repeat the last command, without a line number"), ("CNTL-T", "clear the screen and put the cursor at the top left"),
-      ("CNTL-W", "wipe the line from the cursor on")]),
-    ("COMX35_FM_FUNCTION_KEYS", "Function keys (LIJST 1)",
-     "Manual 4, LIJST 1: each [[CNTL]] key types its word; the word is kept in a RAM table that is changed with POKE (`POKE (@44A1,n)` for [[CNTL + A]] and so on, one address per letter from `$44A1` to `$44BA`). "
-     "[[CNTL + C]], [[CNTL + D]], [[CNTL + I]], [[CNTL + R]], [[CNTL + T]] and [[CNTL + W]] are editor keys (previous table). The addresses are those printed in the manual.",
-     ("Key", "Word", "Address"),
-     [("CNTL-A", "AUTO", "$44A1"), ("CNTL-B", "RENUMBER", "$44A2"), ("CNTL-E", "EDIT", "$44A5"), ("CNTL-F", "FORMAT", "$44A6"), ("CNTL-G", "GOTO", "$44A7"),
-      ("CNTL-H", "INPUT", "$44A8"), ("CNTL-J", "J-ON", "$44AA"), ("CNTL-K", "KEY", "$44AB"), ("CNTL-L", "LIST", "$44AC"), ("CNTL-M", "MUSIC", "$44AD"),
-      ("CNTL-N", "NOISE", "$44AE"), ("CNTL-O", "CPOS", "$44AF"), ("CNTL-P", "PRINT", "$44B0"), ("CNTL-Q", "QUIT", "$44B1"), ("CNTL-S", "SCREEN", "$44B3"),
-      ("CNTL-U", "RUN", "$44B5"), ("CNTL-V", "VOLUME", "$44B6"), ("CNTL-X", "BLOAD", "$44B8"), ("CNTL-Y", "COLOR", "$44B9"), ("CNTL-Z", "BSAVE", "$44BA")]),
-]
 POINTERS = [  # name, address (fixed), points_to
     ("START", 0x5000, "Entry of F&M BASIC: `CALL (@5000)` starts it, after loading and after RT and the [[SPACE]] bar."),
     ("IMAGE_START", 0x4800, "Start of the 8 KB image of the program in RAM (`$4800-$67FF`; INFERRED from the position of the banner in the image)."),
     ("WORD_TABLE", 0x4BC7, "Table of the 34 words: four hex digits (handler address) and the word, 10 bytes each."),
-    ("FUNCTION_KEYS", 0x44A1, "Table of the words of the function keys, one byte per key [[CNTL + A]] (`$44A1`) to [[CNTL + Z]] (`$44BA`)."),
+    ("FUNCTION_KEYS", 0x44A1, "Table of the words of the function keys, one byte per key [[CNTL]] + [[A]] (`$44A1`) to [[CNTL]] + [[Z]] (`$44BA`)."),
 ]
 OPEN_QUESTIONS = [
     ("How exactly are the new words stored? The three example tape files show `CALL (@6265)`, `CALL (@5E01)` and `USR (@5E8D)`, so the numbers 1-34 of the manual's list seem to be only an index of the word table, not tokens. The word table marks POINT, TYP, JOY1 and JOY2 with a byte `$01` after the word (the functions: they use USR); only TYP is confirmed by an example file. Does the listing show the word again, and what are the other bytes after the words (`$00 $01` after TYP)?", 0, None),
@@ -318,7 +283,7 @@ def generate():
                             notes="Number %d of the word list; the program stores the word as a call to its handler (see the layer notes)." % n)))
     for num, text in ERRORS:
         w(row("error", dict(id=ERR_ID[num], layer_id=L_FM, code="E%d" % num, number=num, message="ERR CODE %d" % num, operation="ADD",
-                            redefines_id=None, description=text)))
+                            redefines_id=None, description=text, trappable=None)))
     counter = dict(entry=D + 1000, form=D + 2000, par=D + 3000, node=(D + 100000) * 10)
     core_ids = {x["name"]: c.ID + 1001 + k for k, x in enumerate(c.ENTRIES)}
 
@@ -410,16 +375,8 @@ def generate():
         w(row("memory_pointer", dict(layer_id=L_FM, area="OTHER", name=nm, kind="OTHER", address=None, size=None, byte_order=None,
                                      fixed_value=addr, points_to=nt, variable_kind_id=None, notes=None, evidence="INFERRED" if nm == "IMAGE_START" else "MANUAL",
                                      operation="ADD", redefines_id=None)))
-    for k, (code, title, descr, cols, rows_) in enumerate(TABLES, start=1):
-        tid = D + 5000 + k
-        w(row("custom_table", dict(id=tid, code=code, title=title, description=descr, layer_id=L_FM, machine_id=None, position=k)))
-        for cpos, h in enumerate(cols, start=1):
-            w(row("custom_column", dict(table_id=tid, position=cpos, header=h)))
-        for rpos, cells in enumerate(rows_, start=1):
-            rid = tid * 100 + rpos
-            w(row("custom_row", dict(id=rid, table_id=tid, position=rpos)))
-            for cpos, v in enumerate(cells, start=1):
-                w(row("custom_cell", dict(row_id=rid, column_position=cpos, value=v)))
+    for _name in ("CDUMP", "CLIST", "J-ON", "JOY1", "JOY2", "P-OFF", "PC-ON", "PLIST"):
+        w("UPDATE entry SET no_errors = 1, notes = COALESCE(notes || ' ', '') || 'The manual gives no error for this word. [90002] sec. 4' WHERE name = %s AND layer_id = %d;" % (q(_name), L_FM))
     ts = [("ERRORS", "COMPLETE", "Errors 73-84 of the manual."), ("FIRMWARE_COMMANDS", "PARTIAL", "MON calls the memory examine and change routine of the printer card (action MEM_EDIT), which is listed in the firmware table of that card; it is not a monitor.")]
     for code, status, note in ts:
         w("INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, %d, %s, %s FROM table_kind WHERE code = %s;"

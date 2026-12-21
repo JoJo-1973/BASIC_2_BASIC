@@ -1,5 +1,6 @@
 """Checks of the rules in docs/STYLE_SITE.md on the generated site. Usage: python tests/site_rules.py [site_folder]
 Prints only the violations (and "OK" when there are none). Every new rule of the style file gets a check here."""
+import json
 import re
 import html as html_mod
 import sys
@@ -85,10 +86,12 @@ def check_machine(path):
         if not (s["id"] or "").startswith(("fw-", "module-")):
             continue
         subs = [re.sub(r"\s+", " ", c["summary"]).strip() for c in s["children"]]
-        subs = [re.sub(r" \d+$", "", x) for x in subs]
+        subs = [re.sub(r" \d+( \+ \d+ warnings?)?$", "", x) for x in subs]
+        if subs[-1:] == ["Errors"]:              # M25: the sub-section Errors (only when the firmware has errors or warnings) comes after Commands
+            subs = subs[:-1]
         if subs[:1] != ["Description"] or subs[-1:] != ["Commands"] or [x for x in subs if x not in SUBS] or \
                 subs != [x for x in SUBS if x in subs]:
-            fail("M3", name, "%s: sub-sections %s, expected Description, [UI], [General syntax], Commands" % (s["id"], subs))
+            fail("M3", name, "%s: sub-sections %s, expected Description, [UI], [General syntax], Commands, [Errors]" % (s["id"], subs))
         has_cmds = any(c["tables"] for c in s["children"] if re.sub(r"\s+\d+$", "", c["summary"].strip()) == "Commands")
         has_lang = any(c["tables"] for c in s["children"] if c["summary"].strip().startswith("General syntax"))   # language command tables
         if not has_cmds and not has_lang and s["fw_kind"] != "MONITOR" and ("UI" in subs or "General syntax" in subs):    # a menu monitor: keys in the UI, Commands = None
@@ -376,6 +379,7 @@ def check_audit():
         text = path.read_text(encoding="utf-8")
         text = re.sub(r'<span class="ref-tip">.*?</span>', "", text, flags=re.S)
         text = re.sub(r"<!--.*?-->|<script.*?</script>|<style.*?</style>", "", text, flags=re.S)
+        text = re.sub(r'<table class="errors[^"]*">.*?</table>', "", text, flags=re.S)       # the messages of the tables of errors are literal
         rel = str(path.relative_to(SITE))
         for m in re.finditer(r"<code>([^<]*)</code>", text):
             c = html_mod.unescape(m.group(1))
@@ -573,6 +577,89 @@ def check_type_panels():
         v = re.search(r'<dialog class="panel" id="variables".*?</dialog>', text, re.S)
         if v and re.search(r"<td>Other</td>", v.group(0)):
             fail("A30", rel, "variable role Other is not valid")
+        if v:
+            for n in re.findall(r'<p class="note var-use">(.*?)</p>', v.group(0), re.S):
+                if not re.match(r"(No arrays of|No variables of type) [^.]+\.$", n.strip()):
+                    fail("A30", rel, "variable-use note %r" % n)
+
+
+def check_character_panel():
+    """A39: panel Character codes: the glyph cells carry data-pop (valid JSON, code and hex) and no title; no palette menu and
+    no NTSC check box; the Control codes table has the columns of the rule in order, one row group for each code with the code
+    written once (rowspan = rows of the group), codes in ascending order."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        if "data-palette-for" in text or "data-limit-rows" in text:
+            fail("A39", rel, "palette menu or NTSC check box (replaced by the default palette and the dimmed rows)")
+        for m in re.finditer(r"<td class=\"g-[^>]*? data-pop='([^']*)'", text):
+            try:
+                data = json.loads(html_mod.unescape(m.group(1)))
+            except ValueError:
+                fail("A39", rel, "data-pop is not valid JSON")
+                break
+            if "c" not in data or "h" not in data or int(data["h"], 16) != data["c"]:
+                fail("A39", rel, "data-pop: code and hex differ in %r" % data.get("c"))
+                break
+        sp = re.search(r'<dialog class="panel" id="screens".*?</dialog>', text, re.S)
+        if sp:
+            for x in re.findall(r"data-pop='([^']*)'", sp.group(0)):
+                data = json.loads(html_mod.unescape(x))
+                if "pb" not in data or "attrs" not in data:
+                    fail("A40", rel, "screen code %s: popup without Printed by or Attributes" % data.get("c"))
+                    break
+                pb = data["pb"]
+                if pb and pb["first"] and len(pb["first"]) != 1:
+                    fail("A40", rel, "screen code %s: more than one primary character code" % data.get("c"))
+                    break
+        if sp:
+            for tb in re.findall(r'<table class="control-codes special-screen">(.*?)</table>', sp.group(0), re.S):
+                head = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", tb, re.S)]
+                order = ["Code", "Mode", "Effect", "Set", "Attributes", "Printed by", "Notes"]
+                if "Code" not in head or "Effect" not in head or head != [h for h in order if h in head]:
+                    fail("A41", rel, "Special codes columns %s" % head)
+                codes, left = [], 0
+                for kind, body in re.findall(r'<tr class="(grp-first|grp-next)">(.*?)</tr>', tb, re.S):
+                    span = re.match(r'\s*<td rowspan="(\d+)"[^>]*><b>(\d+)</b>', body)
+                    if kind == "grp-first":
+                        if not span:
+                            fail("A41", rel, "Special codes: first row of a group without the code")
+                            break
+                        codes.append(int(span.group(2)))
+                        left = int(span.group(1)) - 1
+                    elif span or left <= 0:
+                        fail("A41", rel, "Special codes: code repeated or group longer than its rowspan")
+                        break
+                    else:
+                        left -= 1
+                if codes != sorted(codes) or len(codes) != len(set(codes)):
+                    fail("A41", rel, "Special codes not in ascending order or a code twice")
+        m = re.search(r'<h3 id="control-codes">.*?</table>', text, re.S)
+        if not m:
+            continue
+        head = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", m.group(0), re.S)]
+        order = ["Code", "Name", "Mode", "Action", "Typed as", "Notes", "Layer", "Ev."]
+        if "Code" not in head or "Action" not in head or head != [h for h in order if h in head]:
+            fail("A39", rel, "Control codes columns %s" % head)
+        codes, i = [], 0
+        for row in re.findall(r'<tr class="(grp-first|grp-next)">(.*?)</tr>', m.group(0), re.S):
+            kind, body = row
+            span = re.match(r'\s*<td rowspan="(\d+)"[^>]*><b>(\d+)</b>', body)
+            if kind == "grp-first":
+                if not span:
+                    fail("A39", rel, "Control codes: first row of a group without the code")
+                    break
+                codes.append(int(span.group(2)))
+                i = int(span.group(1)) - 1
+            else:
+                if span or i <= 0:
+                    fail("A39", rel, "Control codes: code repeated or group longer than its rowspan")
+                    break
+                i -= 1
+        if codes != sorted(codes) or len(codes) != len(set(codes)):
+            fail("A39", rel, "Control codes not in ascending order or a code twice")
 
 
 def check_procedures_panel():
@@ -758,7 +845,9 @@ def check_constructs_panel():
 
 def check_errors_panel():
     """A37: panel Error messages: columns [No.,] Message, Meaning, Raised by [, Layer]; numbered errors first ascending, then the ones
-    without a number alphabetical; the message is the short form (no initial "?", no final " ERROR", no "IN n"; a data gap otherwise)."""
+    without a number alphabetical; the message is the short form (no initial "?", no final " ERROR", no "IN n"; a data gap otherwise).
+    The warnings (messages that do not stop the program) are a separate table with the columns Message, Behaviour (once, repeats,
+    becomes error N), Meaning, Raised by [, Layer], alphabetical by message; "becomes" links to a row of the panel."""
     for path in sorted((SITE / "dialects").glob("*.html")):
         if path.name.endswith("-diagnostics.html"):
             continue
@@ -767,15 +856,21 @@ def check_errors_panel():
         m = re.search(r'<dialog class="panel" id="errors".*?</dialog>', text, re.S)
         if not m:
             continue
-        tables = re.findall(r'<table class="errors">(.*?)</table>', m.group(0), re.S)
-        for ti, tb in enumerate(tables):
+        panel = m.group(0)
+        # the final " ERROR" is a decoration only where most messages of the dialect have it (Commodore: SYNTAX ERROR); where a few have it
+        # the ROM prints the word as part of the message (Dartmouth: SUBSCRIPT ERROR) and it is not a data gap (user, 2026-12-21)
+        all_msgs = [html_mod.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r'<tr id="err-[^"]*">\s*(?:<td class="num">.*?</td>\s*)?<td class="nowrap">(.*?)</td>', panel, re.S)]
+        suffix = bool(all_msgs) and sum(1 for x in all_msgs if x.endswith(" ERROR")) * 2 > len(all_msgs)
+        short_form = lambda msg: not (msg.startswith("?") or (suffix and msg.endswith(" ERROR")) or re.search(r"\bIN (n|LINE|\w*xx)\b", msg))
+        for tb in re.findall(r'<table class="errors">(.*?)</table>', panel, re.S):
             head = re.search(r"<thead>(.*?)</thead>", tb, re.S)
             cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
             core = [c for c in cols if c != "Layer"]
-            if core != (["No."] if ti == 0 else []) + ["Message", "Meaning", "Raised by"]:
+            with_no = "No." in cols
+            if core != (["No."] if with_no else []) + ["Message", "Meaning", "Raised by"]:
                 fail("A37", rel, "errors columns %s" % cols)
             rows = re.findall(r'<tr id="err-[^"]*">(.*?)</tr>', tb, re.S)
-            if ti == 0:
+            if with_no:
                 seq = []
                 for r in rows:
                     num = re.search(r'<td class="num">(.*?)</td>', r, re.S)
@@ -787,9 +882,85 @@ def check_errors_panel():
                     fail("A37", rel, "errors not ordered (numbered ascending first, then unnumbered)")
             for r in rows:
                 tds = re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)
-                msg = html_mod.unescape(re.sub(r"<[^>]+>", "", tds[1 if ti == 0 else 0])).strip()
-                if msg.startswith("?") or msg.endswith(" ERROR") or re.search(r"\bIN (n|LINE|\w*xx)\b", msg):
+                msg = html_mod.unescape(re.sub(r"<[^>]+>", "", tds[1 if with_no else 0])).strip()
+                if not short_form(msg):
                     fail("A37", rel, "error message not in the short form (data gap): %s" % msg)
+        ids = set(re.findall(r'<tr id="err-([^"]*)"', panel))
+        for tb in re.findall(r'<table class="errors warnings">(.*?)</table>', panel, re.S):
+            head = re.search(r"<thead>(.*?)</thead>", tb, re.S)
+            cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
+            if [c for c in cols if c != "Layer"] != ["Message", "Behaviour", "Meaning", "Raised by"]:
+                fail("A37", rel, "warnings columns %s" % cols)
+            msgs = []
+            for r in re.findall(r'<tr id="err-[^"]*">(.*?)</tr>', tb, re.S):
+                tds = re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)
+                msg = html_mod.unescape(re.sub(r"<[^>]+>", "", tds[0])).strip()
+                msgs.append(msg.upper())
+                beh = html_mod.unescape(re.sub(r"<[^>]+>", "", tds[1])).strip()
+                if not (beh in ("once", "repeats") or beh.startswith("becomes")):
+                    fail("A37", rel, "warning %s: behaviour %r (once, repeats or becomes error N)" % (msg, beh))
+                if "becomes an error" in beh:
+                    fail("A37", rel, "warning %s: the error it becomes is not recorded (data gap)" % msg)
+                for tgt in re.findall(r'href="#err-([^"]*)"', tds[1]):
+                    if tgt not in ids:
+                        fail("A37", rel, "warning %s: the link to the error %s leads nowhere" % (msg, tgt))
+                if not short_form(msg):
+                    fail("A37", rel, "warning message not in the short form (data gap): %s" % msg)
+            if msgs != sorted(msgs):
+                fail("A37", rel, "warnings not in alphabetical order")
+
+
+def check_firmware_errors():
+    """M25: sub-section Errors of a firmware section (machine page), after Commands: a counts line, the table of errors (column No. only
+    when some error has a number; Message, Meaning, Raised by), "Errors that cannot be trapped" only when there are any, the table of
+    warnings (Message, Behaviour, Meaning, Raised by); no column Layer; the links of Raised by lead to a command of the page and the
+    links of "becomes" to an error of the page; order as in the panel of the dialect."""
+    for path in sorted((SITE / "machines").glob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = "machines/" + path.name
+        ids = set(re.findall(r'id="([^"]+)"', text))
+        for blk in re.findall(r'<details class="sub fw-errors">(.*?)</details>\s*(?=<details class="sub|</div>|<details class="sec)', text, re.S):
+            note = re.search(r'<p class="note">(\d+) errors?(?:, (\d+) warnings?)?\.</p>', blk)
+            if not note:
+                fail("M25", rel, "firmware errors: counts line missing")
+                continue
+            n_err = n_warn = 0
+            for kind, tb in re.findall(r'<table class="(errors(?: warnings)?)">(.*?)</table>', blk, re.S):
+                head = re.search(r"<thead>(.*?)</thead>", tb, re.S)
+                cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
+                rows = re.findall(r'<tr id="fwerr-[^"]*">(.*?)</tr>', tb, re.S)
+                if kind == "errors warnings":
+                    n_warn += len(rows)
+                    if cols != ["Message", "Behaviour", "Meaning", "Raised by"]:
+                        fail("M25", rel, "firmware warnings columns %s" % cols)
+                    msgs = [html_mod.unescape(re.sub(r"<[^>]+>", "", re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)[0])).strip().upper() for r in rows]
+                    if msgs != sorted(msgs):
+                        fail("M25", rel, "firmware warnings not in alphabetical order")
+                    for r in rows:
+                        beh = html_mod.unescape(re.sub(r"<[^>]+>", "", re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)[1])).strip()
+                        if not (beh in ("once", "repeats") or beh.startswith("becomes")) or "becomes an error" in beh:
+                            fail("M25", rel, "firmware warning behaviour %r (data gap or not valid)" % beh)
+                else:
+                    n_err += len(rows)
+                    if [c for c in cols if c != "No."] != ["Message", "Meaning", "Raised by"]:
+                        fail("M25", rel, "firmware errors columns %s" % cols)
+                    if "Layer" in cols:
+                        fail("M25", rel, "firmware errors: column Layer (a firmware has no layers)")
+                    if "No." in cols:
+                        seq = []
+                        for r in rows:
+                            num = re.search(r'<td class="num">(.*?)</td>', r, re.S)
+                            v = re.sub(r"<[^>]+>", "", num.group(1)).strip() if num else ""
+                            seq.append(int(v) if v.isdigit() else None)
+                        nums = [x for x in seq if x is not None]
+                        first_none = seq.index(None) if None in seq else len(seq)
+                        if nums != sorted(nums) or any(x is not None for x in seq[first_none:]):
+                            fail("M25", rel, "firmware errors not ordered (numbered ascending first, then unnumbered)")
+            if (n_err, n_warn) != (int(note.group(1)), int(note.group(2) or 0)):
+                fail("M25", rel, "firmware errors: line says %s/%s, rows %d/%d" % (note.group(1), note.group(2) or 0, n_err, n_warn))
+            for tgt in re.findall(r'href="#((?:fwcmd|fwerr)-[^"]*)"', blk):
+                if tgt not in ids:
+                    fail("M25", rel, "firmware errors: the link #%s leads nowhere" % tgt)
 
 
 def check_keywords_panel():
@@ -1307,6 +1478,7 @@ def main():
     check_returns_line()
     check_table_bar()
     check_type_panels()
+    check_character_panel()
     check_procedures_panel()
     check_editing_panel()
     check_layers_panel()
@@ -1314,6 +1486,7 @@ def main():
     check_operators_panel()
     check_constructs_panel()
     check_errors_panel()
+    check_firmware_errors()
     check_keywords_panel()
     check_reference_placement()
     check_reference_numbers()

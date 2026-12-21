@@ -174,7 +174,7 @@ def generate():
         w(f"UPDATE data_type SET notes = COALESCE(notes, '') || {q(text)} WHERE id = {c.DATA_TYPE_ID[code]};")
     # constants with a base mark: @ takes four hexadecimal digits, # two (a byte)
     w("UPDATE parameter_kind_base_mark SET min_digits = 4, max_digits = 4, evidence = 'TESTED', "
-      "notes = 'Manual: @1F3, @1F23. Tested on the Emma 02: `@1F3` gives error 27 and `@01F3` is accepted, so four digits are needed. The key is [[@]] (code $40); on the screen of the COMX-35 the character at $40 is a solid block, so the manual prints the prefix as a block (example of EOD, manual 4.x) and the screen shows a block.' "
+      "notes = 'Manual: @1F3, @1F23. Tested on the Emma 02: `@1F3` gives error 27 and `@01F3` is accepted, so four digits are needed. The prefix is code $40, typed with [[SHIFT]] + [[0]]: the keyboard diagram of the quick reference guide shows the solid block as the upper legend of the key 0 (INFERRED; not tested yet). [3] p. 139 The COMX-35 has no @ glyph: the character at $40 is a solid block, so the manual prints the prefix as a block and the screen shows a block.' "
       f"WHERE parameter_kind_id = {c.PARAMETER_KIND_ID['NUM_EXPR']} AND mark = '@';")
     w("UPDATE parameter_kind_base_mark SET notes = 'Manual 5.2-5.3: #F8. Tested on the Emma 02: `LET B=#F8` gives 248. Letter case not tested.' "
       f"WHERE parameter_kind_id = {c.PARAMETER_KIND_ID['NUM_EXPR']} AND mark = '#';")

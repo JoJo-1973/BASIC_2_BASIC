@@ -6,8 +6,8 @@
 <title>General Electric GE-225 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797767927">
-<script src="../static/theme.js?v=1797767927"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797863214">
+<script src="../static/theme.js?v=1797863214"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -90,7 +90,7 @@
 <div class="table-wrap"><table class="small commands">
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
   <tbody>
-  <tr><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), 16-18">Start a session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200101"><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), 16-18">Start a session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>HELLO</code></td>
       <td><p>Starts the dialogue in which the system asks for the user number, the problem name, the system and whether the program is new or old (the user's answers after the dashes): </p>
 <pre class="dialogue"><samp class="answer">USER NO.--</samp><code class="typed">446425</code>
@@ -100,19 +100,19 @@
 <samp class="answer">READY.</samp></pre>
 <p>The problem name has up to 6 letters, digits or symbols.</p></td>
 <td><a href="../actions.html#SESSION_START" class="action-code" title="Start a session">SESSION_START</a><br><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a> <span class="tag">partial</span></td></tr>
-  <tr><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), 17">Run <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200102"><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), 17">Run <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>RUN</code></td>
       <td>Compiles and runs the program.</td>
 <td><a href="../actions.html#PROG_RUN" class="action-code" title="Run the program">PROG_RUN</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), 18">List <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200103"><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), 18">List <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>LIST</code></td>
       <td>Types the current version of the program.</td>
 <td><a href="../actions.html#PROG_LIST" class="action-code" title="List the program">PROG_LIST</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), 18">Save <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200104"><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), 18">Save <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SAVE</code></td>
       <td>Keeps the program on the disk, under its problem name. A saved program stays available for about a month; it is called back with <code>HELLO</code> and the answer <samp class="answer">OLD</samp>.</td>
 <td><a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), 18">Stop <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200105"><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), 18">Stop <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>STOP</code></td>
       <td>Stops whatever is going on, even while the Teletype is typing at full speed. The letters do not show until the typing has stopped, but the command works.</td>
 <td><a href="../actions.html#PROG_BREAK" class="action-code" title="Interrupt the running program">PROG_BREAK</a></td></tr>
@@ -120,6 +120,31 @@
 </table></div>
 <p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual</p>
 </details>
+
+</div>
+</details>
+<details class="sec" id="fw-TELETYPE_ASR33_CODES" data-fw-kind="OTHER">
+<summary><span class="sec-title">Teletype Model 33 ASR</span> <small>Teletype line · external device · firmware</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>The terminal of the time-sharing systems of the 1960s and of the first microcomputers: keyboard, printer with a type cylinder (64 characters, upper case only), paper tape reader and punch.</p><dl class="facts">
+  <dt>Connected to</dt><dd>General Electric GE-225 (Teletype line)</dd>
+  <dt>Requires</dt><dd><span class="none">Nothing</span></dd>
+  <dt>Enables the dialect</dt><dd><span class="none">None recorded</span></dd>
+</dl>
+<table class="small rom">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td>not recorded</td><td>Teletype ASR-33 terminal</td></tr></tbody>
+</table>
+</details>
+
+
+
+<details class="sub">
+<summary>Commands</summary>
+<p class="none">None</p></details>
 
 </div>
 </details>
@@ -150,8 +175,8 @@
 </details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797767927"></script>
-<script src="../static/search.js?v=1797767927"></script>
-<script src="../static/sections.js?v=1797767927"></script>
+<script src="../static/search_index.js?v=1797863214"></script>
+<script src="../static/search.js?v=1797863214"></script>
+<script src="../static/sections.js?v=1797863214"></script>
 </body>
 </html>

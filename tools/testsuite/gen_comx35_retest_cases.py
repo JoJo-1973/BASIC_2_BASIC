@@ -60,7 +60,7 @@ def main():
 
     for par, k, probe in CPOS:
         cover = [] if k is None else ["limit:CPOS:%s:%s" % (par, WHAT[k])]
-        add("CPOS %s %s" % (par, probe), ["NEW", "10 CLS", "20 CPOS" + probe, '30 PRINT "X"', "40 GOTO 40", "RUN"], 15, cover,
+        add("CPOS %s %s" % (par, probe), ["NEW", "10 CLS", "20 CPOS" + probe, '30 PRINT "X"', "40 GOTO 40", "RUN"], 40 if probe == "(1,40)" else 15, cover,
             "Where does the X appear (row 0 is the top row)? Row %s with column 1, or column %s with row 1." % (probe, probe))
     for name, keys, wait, cover, why in SINGLE:
         add(name, keys, wait, cover, why)

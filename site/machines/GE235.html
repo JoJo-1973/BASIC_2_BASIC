@@ -6,8 +6,8 @@
 <title>General Electric GE-235 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797767927">
-<script src="../static/theme.js?v=1797767927"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797863214">
+<script src="../static/theme.js?v=1797863214"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -118,7 +118,7 @@
 <div class="table-wrap"><table class="small commands">
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
   <tbody>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 17, 19">Start a session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200201"><td class="cmd-name" title="BASIC (1 October 1964), 17, 19">Start a session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>HELLO</code></td>
       <td><p>Starts the <code>HELLO</code> sequence, which tells the computer who the user is and what he wishes to do (the answers after the dashes): </p>
 <pre class="dialogue"><samp class="answer">USER NUMBER--</samp><code class="typed">999999</code>
@@ -128,43 +128,43 @@
 <samp class="answer">READY.</samp></pre>
 <p>The user number is the six-digit student number, or a letter and five digits given by the Computation Center.</p></td>
 <td><a href="../actions.html#SESSION_START" class="action-code" title="Start a session">SESSION_START</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 18-19">Run <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200202"><td class="cmd-name" title="BASIC (1 October 1964), 18-19">Run <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>RUN</code></td>
       <td>Analyzes and runs the program.</td>
 <td><a href="../actions.html#PROG_RUN" class="action-code" title="Run the program">PROG_RUN</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 18">Stop <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200203"><td class="cmd-name" title="BASIC (1 October 1964), 18">Stop <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>STOP</code></td>
       <td>Stops whatever the computer is doing with the program. While the computer is typing, the letter S alone is enough, without <kbd>RETURN</kbd>.</td>
 <td><a href="../actions.html#PROG_BREAK" class="action-code" title="Interrupt the running program">PROG_BREAK</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 18, 20">List <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200204"><td class="cmd-name" title="BASIC (1 October 1964), 18, 20">List <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>LIST [-line]</code></td>
       <td>Types a complete listing of the program with all the corrections; <code>LIST-70</code> starts at line 70 and goes on to the end.</td>
 <td><a href="../actions.html#PROG_LIST" class="action-code" title="List the program">PROG_LIST</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 20">Save <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200205"><td class="cmd-name" title="BASIC (1 October 1964), 20">Save <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SAVE</code></td>
       <td>Saves the program; later <code>OLD</code> retrieves exactly what was saved.</td>
 <td><a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 20">Unsave <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200206"><td class="cmd-name" title="BASIC (1 October 1964), 20">Unsave <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>UNSAVE</code></td>
       <td>Destroys the saved program, making room for other saved programs. Users are asked to unsave the programs they no longer need.</td>
 <td><a href="../actions.html#DOS_DELETE" class="action-code" title="Delete a file">DOS_DELETE</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 20">Catalog <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200207"><td class="cmd-name" title="BASIC (1 October 1964), 20">Catalog <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CATALOG</code></td>
       <td>Lists the names of all the programs saved by the user.</td>
 <td><a href="../actions.html#DOS_DIRECTORY" class="action-code" title="Show the directory">DOS_DIRECTORY</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 20">New problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200208"><td class="cmd-name" title="BASIC (1 October 1964), 20">New problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>NEW</code></td>
       <td>Starts a new problem at any time: erases the previous program (unless it was saved) and asks for the name of the new problem.</td>
 <td><a href="../actions.html#PROG_NEW" class="action-code" title="Erase the program">PROG_NEW</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 20">Old problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200209"><td class="cmd-name" title="BASIC (1 October 1964), 20">Old problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>OLD</code></td>
       <td>Like <code>NEW</code>, but retrieves the named saved program, which can then be added to. The saved copy stays until it is unsaved or replaced by a new version saved under the same name.</td>
 <td><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 20">Scratch <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200210"><td class="cmd-name" title="BASIC (1 October 1964), 20">Scratch <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SCRATCH</code></td>
       <td>Erases the previous work like <code>NEW</code>, but keeps the name of the problem instead of asking for a new one.</td>
 <td><a href="../actions.html#PROG_NEW" class="action-code" title="Erase the program">PROG_NEW</a> <span class="tag">partial</span></td></tr>
-  <tr><td class="cmd-name" title="BASIC (1 October 1964), 20">Rename <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200211"><td class="cmd-name" title="BASIC (1 October 1964), 20">Rename <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>RENAME</code></td>
       <td>Gives the current work a new problem name without erasing it: useful to save two versions of a program.</td>
 <td><a href="../actions.html#DOS_RENAME" class="action-code" title="Rename a file">DOS_RENAME</a></td></tr>
@@ -193,7 +193,7 @@
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
   <tbody><tr><td><kbd>S</kbd></td><td>S typed while the Teletype is typing: stops at once, without <kbd>RETURN</kbd> (the <code>STOP</code> command). The executive accepts S as a command of its own <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> line 1310.</td></tr></tbody>
 </table>
-<p>An unknown command is answered <samp class="answer">WHAT?</samp> (decoded from the listing <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> lines 2882-2886); a command typed before the <code>HELLO</code> sequence is answered <samp class="answer">YOU HAVE FORGOTTEN TO TYPE -HELLO-...</samp> (<a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> line 3421).</p></details>
+<p>A line that is not a valid command, or a command typed before the <code>HELLO</code> sequence, is not carried out: the executive answers with one of its own error messages and waits for the next line (decoded from the listing <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a>).</p></details>
 <details class="sub">
 <summary>General syntax</summary>
 <p>whole line: the line is analyzed completely before anything is executed</p><h4>Values</h4>
@@ -214,7 +214,7 @@
 <div class="table-wrap"><table class="small commands">
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
   <tbody>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 39-40">Start a session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200301"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 39-40">Start a session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>HELLO</code></td>
       <td><p>Asks for the user number, the system, <samp class="answer">NEW OR OLD</samp> and the problem name <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 40</span></a>: </p>
 <pre class="dialogue"><samp class="answer">USER NUMBER--</samp><code class="typed">999999</code>
@@ -222,57 +222,57 @@
 <samp class="answer">NEW OR OLD--</samp><code class="typed">NEW</code>
 <samp class="answer">NEW PROBLEM NAME--</samp><code class="typed">M36-2</code>
 <samp class="answer">READY.</samp></pre>
-<p>From the listing <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> lines 3200-3310: the user number must be a letter and five digits or six digits (not 000000), else <samp class="answer">ILLEGAL USER NUMBER/RETYPE IT--</samp>; of the system name the first three letters are kept, and EDI is refused; <code>HELLO</code> or <code>STOP</code> typed as an answer restarts or abandons the sequence.</p></td>
+<p>From the listing <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> lines 3200-3310: the user number must be a letter and five digits or six digits (not 000000), else it is asked again; of the system name the first three letters are kept, and EDI is refused; <code>HELLO</code> or <code>STOP</code> typed as an answer restarts or abandons the sequence.</p></td>
 <td><a href="../actions.html#SESSION_START" class="action-code" title="Start a session">SESSION_START</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Run <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200302"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Run <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>RUN</code></td>
       <td>Begins the computation of a program. Typed during a computation it tells that a program is running and how much machine time has elapsed since the run began (<samp class="answer">RUNNING TIME ... SECONDS</samp> in the listing <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> line 3523).</td>
 <td><a href="../actions.html#PROG_RUN" class="action-code" title="Run the program">PROG_RUN</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Stop <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200303"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Stop <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>&lt; STOP | S &gt;</code></td>
       <td>Stops the computation at once. It can be typed even when the Teletype is typing at full speed.</td>
 <td><a href="../actions.html#PROG_BREAK" class="action-code" title="Interrupt the running program">PROG_BREAK</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">List <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200304"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">List <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>LIST [-line]</code></td>
       <td>Types an up-to-date listing of the program; <samp class="answer">LIST--</samp><code>xxxxx</code> (as printed in <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a>) starts at line xxxxx and goes on to the end.</td>
 <td><a href="../actions.html#PROG_LIST" class="action-code" title="List the program">PROG_LIST</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Save <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200305"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Save <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SAVE</code></td>
       <td>Saves the program intact for later use (<code>OLD</code> retrieves it).</td>
 <td><a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 42">Unsave <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200306"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 42">Unsave <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>UNSAVE</code></td>
       <td>Erases a saved program from memory, to free space for the programs of other users.</td>
 <td><a href="../actions.html#DOS_DELETE" class="action-code" title="Delete a file">DOS_DELETE</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Catalog <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200307"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Catalog <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CATALOG</code></td>
       <td>Types the names of all the programs saved by the user.</td>
 <td><a href="../actions.html#DOS_DIRECTORY" class="action-code" title="Show the directory">DOS_DIRECTORY</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">New problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200308"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">New problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>NEW</code></td>
       <td>Erases the program being worked on and asks <samp class="answer">NEW PROBLEM NAME--</samp>.</td>
 <td><a href="../actions.html#PROG_NEW" class="action-code" title="Erase the program">PROG_NEW</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Old problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200309"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Old problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>OLD</code></td>
       <td>Erases the program being worked on and asks <samp class="answer">OLD PROBLEM NAME--</samp>.</td>
 <td><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Scratch <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200310"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Scratch <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SCRATCH</code></td>
       <td>Destroys the problem being worked on but leaves the user number and the problem name: a clean sheet.</td>
 <td><a href="../actions.html#PROG_NEW" class="action-code" title="Erase the program">PROG_NEW</a> <span class="tag">partial</span></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Rename <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200311"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Rename <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>RENAME</code></td>
       <td>Changes the problem name of the program being worked on without destroying it.</td>
 <td><a href="../actions.html#DOS_RENAME" class="action-code" title="Rename a file">DOS_RENAME</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Length <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200312"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Length <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>LENGTH</code></td>
       <td>Gives the length of the program to the nearest 200 characters; a program can have at most 6400 characters.</td>
 <td><a href="../actions.html#PROG_LENGTH" class="action-code" title="Size of the program">PROG_LENGTH</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Change system <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200313"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 41">Change system <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SYSTEM</code></td>
       <td>Changes the language system (BASIC, ALGOL...) without the sign-on sequence; it asks <samp class="answer">ENTER SYSTEM NAME--</samp> (<a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> line 3395).</td>
 <td><a href="../actions.html#SYSTEM_SELECT" class="action-code" title="Choose the language system">SYSTEM_SELECT</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 40">End the session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200314"><td class="cmd-name" title="BASIC Language Reference Manual (June 1965, rev. January 1967), 40">End the session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>&lt; GOODBYE | BYE &gt;</code></td>
       <td>Disconnects from the computer; if that fails, push CLR <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 40.</span></a> The executive erases the user number and the problem name, types <samp class="answer">OFF AT</samp> and the time, and feeds 14 lines of paper (<a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> lines 3341-3370).</td>
 <td><a href="../actions.html#SESSION_END" class="action-code" title="End a session">SESSION_END</a></td></tr>
@@ -280,6 +280,43 @@
 </table></div>
 <p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual</p>
 </details>
+<details class="sub fw-errors">
+<summary>Errors <small>3</small></summary>
+<p class="note">3 errors.</p>
+<table class="errors">
+  <thead><tr><th>Message</th><th>Meaning</th><th>Raised by</th></tr></thead>
+  <tbody>
+  <tr id="fwerr-200003-ILLEGAL_USER_NUMBER">      <td class="nowrap"><code>ILLEGAL USER NUMBER/RETYPE IT--</code></td><td>Printed when the answer to the user number prompt is not a letter and five digits, or six digits other than 000000 (listing <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> lines 3200-3310). INFERRED.</td><td><a href="#fwcmd-200301">HELLO</a></td></tr>
+  <tr id="fwerr-200003-UNKNOWN_COMMAND">      <td class="nowrap"><code>WHAT?</code></td><td>Printed when a word is not a command: the first word of a line is not one of the commands of the executive, so no command raises it (listing <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> lines 2882-2886). INFERRED.</td><td><span class="gap">none recorded</span></td></tr>
+  <tr id="fwerr-200003-NO_HELLO">      <td class="nowrap"><code>YOU HAVE FORGOTTEN TO TYPE -HELLO-...</code></td><td>Printed when a command is typed before the <code>HELLO</code> sequence is completed (listing <a class="ref" href="../machines/GE225.html#source-12">[12]<span class="ref-tip"><b>Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)</b><br>Michael D. Busch · Dartmouth College · 1965</span></a> line 3421). INFERRED.</td><td><details><summary>13 commands</summary><a href="#fwcmd-200302">RUN</a>, <a href="#fwcmd-200303">&lt; STOP | S &gt;</a>, <a href="#fwcmd-200304">LIST [-line]</a>, <a href="#fwcmd-200305">SAVE</a>, <a href="#fwcmd-200306">UNSAVE</a>, <a href="#fwcmd-200307">CATALOG</a>, <a href="#fwcmd-200308">NEW</a>, <a href="#fwcmd-200309">OLD</a>, <a href="#fwcmd-200310">SCRATCH</a>, <a href="#fwcmd-200311">RENAME</a>, <a href="#fwcmd-200312">LENGTH</a>, <a href="#fwcmd-200313">SYSTEM</a>, <a href="#fwcmd-200314">&lt; GOODBYE | BYE &gt;</a></details></td></tr>
+  </tbody>
+</table>
+
+</details>
+</div>
+</details>
+<details class="sec" id="fw-TELETYPE_ASR33_CODES" data-fw-kind="OTHER">
+<summary><span class="sec-title">Teletype Model 33 ASR</span> <small>Teletype line · external device · firmware</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>The terminal of the time-sharing systems of the 1960s and of the first microcomputers: keyboard, printer with a type cylinder (64 characters, upper case only), paper tape reader and punch.</p><dl class="facts">
+  <dt>Connected to</dt><dd>General Electric GE-235 (Teletype line)</dd>
+  <dt>Requires</dt><dd><span class="none">Nothing</span></dd>
+  <dt>Enables the dialect</dt><dd><span class="none">None recorded</span></dd>
+</dl>
+<table class="small rom">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td>not recorded</td><td>Teletype ASR-33 terminal</td></tr></tbody>
+</table>
+</details>
+
+
+
+<details class="sub">
+<summary>Commands</summary>
+<p class="none">None</p></details>
 
 </div>
 </details>
@@ -310,8 +347,8 @@
 </details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797767927"></script>
-<script src="../static/search.js?v=1797767927"></script>
-<script src="../static/sections.js?v=1797767927"></script>
+<script src="../static/search_index.js?v=1797863214"></script>
+<script src="../static/search.js?v=1797863214"></script>
+<script src="../static/sections.js?v=1797863214"></script>
 </body>
 </html>

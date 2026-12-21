@@ -154,6 +154,10 @@ memshare-number-as-string,cases,A=5 then read A$ (control),,"RUN mode (MODE 0): 
     VAC
     A=5
     PRINT A$",PRINT = S+L,error 6,"error N, or the text shown.",manual: error 6 if the same memory is read as a number and as a string (ERRORS 6),,,
+int-negative,cases,INT of negative numbers (FLOOR or TRUNCATE),,"MODE 4 (or any mode), SET N.
+Type and read the result of each: INT -2.5, INT -0.5, INT 2.5, INT -3, INT 1E99.",,"-3, -1, 2, -3 (FLOOR, as the manual says); 1E99 for the large number",Write the five results. If INT -2.5 gives -2 and INT -0.5 gives 0 the mode is TRUNCATE and `form_conversion` of INT changes.,Message of fx700p 2026-12-14-2300 (point 1); MANUAL: PB-100 'the maximum integer which does not exceed the original value'. INFERRED until run on the machine.,,,
+digits-calc,cases,Digits used in calculation (12 mantissa digits),,"SET N.
+Type and read: 1/3 ; then A=1/3:PRINT A*3 ; then 1-0.999999999999 (12 nines after the point) ; then 10^12+1-10^12.",,1/3 shows 10 positions; A*3 close to 1; 1-0.999999999999 = 1E-12 if 12 digits are kept; 10^12+1-10^12 = 1 supports 12 digits (0 fewer),Write what is shown for each of the four lines.,"Message of fx700p 2026-12-14-2300 (point 2); manual: calculation with 12 mantissa digits, display 10 positions (8 with an exponent). Decides `mantissa_digits` (12 now). INFERRED until run.",,,
 DEFM #1,examples,Expand the memories,,"RUN mode (MODE 0): type each line, then EXE:
     DEFM 30",DEFM = S+V,***VAR:56,The result shown after EXE.,manual p.8,,,
 DEFM #2,examples,Show the memories,,"RUN mode (MODE 0): type each line, then EXE:
@@ -202,6 +206,13 @@ WRT mode (MODE 1): type each line, then EXE:
     50 PRINT B
 RUN mode (MODE 0): type each line, then EXE:
     RUN","FOR = S+S, TO = S+D, NEXT = S+G, PRINT = S+L, RUN = S+B, ↑ = S+.",385,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
+FOR...TO...STEP #2,examples,Count down,,"Reset: CLEAR EXE, then VAC EXE.
+WRT mode (MODE 1): type each line, then EXE:
+    10 FOR I=3 TO 1 STEP -1
+    20 PRINT I
+    30 NEXT I
+RUN mode (MODE 0): type each line, then EXE:
+    RUN","FOR = S+S, TO = S+D, STEP = S+F, NEXT = S+G, PRINT = S+L, RUN = S+B",3 | 2 | 1,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
 NEXT #1,examples,Steps of 2,,"Reset: CLEAR EXE, then VAC EXE.
 WRT mode (MODE 1): type each line, then EXE:
     10 FOR I=1 TO 10 STEP 2
@@ -350,13 +361,27 @@ WRT mode (MODE 1): type each line, then EXE:
     741+852
 RUN mode (MODE 0): type each line, then EXE:
     RUN",RUN = S+B,1593,"Each value or text the program shows, in order (EXE for the next).",manual p.12,,,
++ #2,examples,Joining strings,,"Reset: CLEAR EXE, then VAC EXE.
+WRT mode (MODE 1): type each line, then EXE:
+    10 A$=""AB"":B$=""CD""
+    20 PRINT A$+B$
+RUN mode (MODE 0): type each line, then EXE:
+    RUN","PRINT = S+L, RUN = S+B",ABCD,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
 ( ) #1,examples,Order of calculation,,"Reset: CLEAR EXE, then VAC EXE.
 WRT mode (MODE 1): type each line, then EXE:
     2+3*SIN(17+13)↑2
 RUN mode (MODE 0): type each line, then EXE:
     MODE 4
     RUN","RUN = S+B, SIN = F+A, ↑ = S+.",2.75,"Each value or text the program shows, in order (EXE for the next).",manual p.10,,,
-= #1,examples,Equal strings,,"Reset: CLEAR EXE, then VAC EXE.
+= #1,examples,Equal numbers,,"Reset: CLEAR EXE, then VAC EXE.
+WRT mode (MODE 1): type each line, then EXE:
+    10 A=5
+    20 IF A=5 THEN 40
+    30 END
+    40 PRINT ""SAME""
+RUN mode (MODE 0): type each line, then EXE:
+    RUN","IF = S+J, THEN = S+K, PRINT = S+L, END = S+C, RUN = S+B",SAME,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
+= #2,examples,Equal strings,,"Reset: CLEAR EXE, then VAC EXE.
 WRT mode (MODE 1): type each line, then EXE:
     10 A$=""XYZ""
     20 IF A$=""XYZ"" THEN 40
@@ -364,7 +389,15 @@ WRT mode (MODE 1): type each line, then EXE:
     40 PRINT ""SAME""
 RUN mode (MODE 0): type each line, then EXE:
     RUN","IF = S+J, THEN = S+K, PRINT = S+L, END = S+C, RUN = S+B",SAME,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
-≠ #1,examples,Different strings,,"Reset: CLEAR EXE, then VAC EXE.
+≠ #1,examples,Different numbers,,"Reset: CLEAR EXE, then VAC EXE.
+WRT mode (MODE 1): type each line, then EXE:
+    10 A=5
+    20 IF A≠6 THEN 40
+    30 END
+    40 PRINT ""DIFF""
+RUN mode (MODE 0): type each line, then EXE:
+    RUN","IF = S+J, THEN = S+K, PRINT = S+L, END = S+C, RUN = S+B, ≠ = S+=",DIFF,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
+≠ #2,examples,Different strings,,"Reset: CLEAR EXE, then VAC EXE.
 WRT mode (MODE 1): type each line, then EXE:
     10 P$=""A"":Q$=""B""
     20 IF P$≠Q$ THEN 40
@@ -380,10 +413,26 @@ WRT mode (MODE 1): type each line, then EXE:
     40 PRINT ""YES""
 RUN mode (MODE 0): type each line, then EXE:
     RUN","IF = S+J, THEN = S+K, PRINT = S+L, END = S+C, RUN = S+B, > = S+*",YES,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
+> #2,examples,Greater strings,,"Reset: CLEAR EXE, then VAC EXE.
+WRT mode (MODE 1): type each line, then EXE:
+    10 A$=""B"":B$=""A""
+    20 IF A$>B$ THEN 40
+    30 END
+    40 PRINT ""YES""
+RUN mode (MODE 0): type each line, then EXE:
+    RUN","IF = S+J, THEN = S+K, PRINT = S+L, END = S+C, RUN = S+B, > = S+*",YES,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
 ≥ #1,examples,Greater or equal,,"Reset: CLEAR EXE, then VAC EXE.
 WRT mode (MODE 1): type each line, then EXE:
     10 X=5:Y=5
     20 IF X≥Y THEN 40
+    30 END
+    40 PRINT ""YES""
+RUN mode (MODE 0): type each line, then EXE:
+    RUN","IF = S+J, THEN = S+K, PRINT = S+L, END = S+C, RUN = S+B, ≥ = S++",YES,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
+≥ #2,examples,Greater or equal strings,,"Reset: CLEAR EXE, then VAC EXE.
+WRT mode (MODE 1): type each line, then EXE:
+    10 A$=""AB"":B$=""AB""
+    20 IF A$≥B$ THEN 40
     30 END
     40 PRINT ""YES""
 RUN mode (MODE 0): type each line, then EXE:
@@ -396,10 +445,26 @@ WRT mode (MODE 1): type each line, then EXE:
     40 PRINT ""YES""
 RUN mode (MODE 0): type each line, then EXE:
     RUN","IF = S+J, THEN = S+K, PRINT = S+L, END = S+C, RUN = S+B, < = S+/",YES,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
+< #2,examples,Less strings,,"Reset: CLEAR EXE, then VAC EXE.
+WRT mode (MODE 1): type each line, then EXE:
+    10 A$=""A"":B$=""B""
+    20 IF A$<B$ THEN 40
+    30 END
+    40 PRINT ""YES""
+RUN mode (MODE 0): type each line, then EXE:
+    RUN","IF = S+J, THEN = S+K, PRINT = S+L, END = S+C, RUN = S+B, < = S+/",YES,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
 ≤ #1,examples,Less or equal,,"Reset: CLEAR EXE, then VAC EXE.
 WRT mode (MODE 1): type each line, then EXE:
     10 A=10
     20 IF A≤10 THEN 40
+    30 END
+    40 PRINT ""YES""
+RUN mode (MODE 0): type each line, then EXE:
+    RUN","IF = S+J, THEN = S+K, PRINT = S+L, END = S+C, RUN = S+B, ≤ = S+-",YES,"Each value or text the program shows, in order (EXE for the next).",example written by Claude (verified 0),,,
+≤ #2,examples,Less or equal strings,,"Reset: CLEAR EXE, then VAC EXE.
+WRT mode (MODE 1): type each line, then EXE:
+    10 A$=""A"":B$=""A""
+    20 IF A$≤B$ THEN 40
     30 END
     40 PRINT ""YES""
 RUN mode (MODE 0): type each line, then EXE:

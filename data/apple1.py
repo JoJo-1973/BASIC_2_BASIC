@@ -357,7 +357,7 @@ INT16 = "INT16"
 # Formal model of types (rule of 2026-12-14): INT16 is the INTEGER standard type, binary, signed as the manual gives -32767 to 32767
 # [1] p. 4; the string has its maximum length declared with DIM [1] p. 6: STRING_FIXED. is_signed is only recorded as stated.
 DATA_TYPE_FORMAL = {INT16: dict(standard_type_id=3, is_bcd=0, is_signed=1, signed_evidence="MANUAL"),
-                    "STRING": dict(standard_type_id=8)}
+                    "STRING": dict(standard_type_id=8, variable_use="SCALAR_ONLY")}
 DATA_TYPES_C = [
     # code, name, suffix, class, min, max, max_length, precision, bytes, notes
     (INT16, "Integer", None, "INTEGER", -32767, 32767, None, "16 bits, signed", 2,
@@ -652,7 +652,7 @@ ENTRIES_C = [
       [F(S(K("CLR")), actions=[("VAR_CLEAR", "FULL", None)], orig="CLR")], page="9", usage="DIRECT"),
     E("AUTO", "STATEMENT",
       "Starts supplying line numbers automatically: val1 is the first line number, val2 the increment (ten if omitted). "
-      "Control-D ends AUTO.",
+      "[[CTRL]] + [[D]] ends AUTO.",
       [F(S(K("AUTO"), P("val1", "LINE_NUMBER"), O(S(K(",", ctx="in AUTO"), P("val2", "NUM_LITERAL")))),
          par=dict(val1=dict(descr="The first line number."), val2=dict(descr="The increment between lines; ten if omitted.")),
          actions=[("PROG_AUTO", "FULL", None)], orig="AUTO val1, val2")],
@@ -787,8 +787,8 @@ ENTRIES_C = [
       [F(S(K("RETURN")), actions=[("FLOW_RETURN", "FULL", None)], orig="RETURN")], page="12", usage="PROGRAM"),
     E("INPUT", "STATEMENT",
       "Prints a question mark and waits for a value for each item. A message in quotes followed by a comma may come before the "
-      "list. Items may be string, array or numeric variables; the answers are separated by a comma or by RETURN, but if "
-      "one item is a string they must be separated by RETURN (no commas).",
+      "list. Items may be string, array or numeric variables; the answers are separated by a comma or by [[RETURN]], but if "
+      "one item is a string they must be separated by [[RETURN]] (no commas).",
       [F(S(K("INPUT"), O(S(P("prompt", "STR_LITERAL"), K(","))),
            R(C(P("variable", "NUM_VAR"), P("variable", "NUM_ARRAY_ELEMENT"), P("variable", "STR_VAR")), sep=",")),
          par=dict(prompt=dict(descr="A message between quotes, printed instead of the question mark."),
@@ -1008,7 +1008,7 @@ ENTRIES_D = [
          "Numeric items work: a bad value is refused with RETYPE LINE and asked for again.",
          notes="The token is $52 if the first item is a string, $53 with a prompt, $54 if the first item is numeric. Bad data: "
                "`*** SYNTAX ERR` and RETYPE LINE (INFERRED [8]). Answers are separated by a comma or RETURN; if an item is a "
-               "string they must be separated by RETURN [1] p. 10."),
+               "string they must be separated by [[RETURN]] [1] p. 10."),
 ]
 _NOTE_D = " (INFERRED [8])."
 ENTRIES_D += [
@@ -1276,7 +1276,7 @@ EXAMPLES_C = {
     "RUN": [X("From the first line", "10 PRINT 1\nRUN", "1", "Clears the variables and starts at the lowest line.", form=1),
             X("From a line", "RUN 100", None, "Clears the variables and starts at line 100.", form=2)],
     "DEL": [X("A range", "DEL 10,20", None, "Erases lines 10 to 20.")],
-    "AUTO": [X("Numbering by fives", "AUTO 100,5", None, "Lines 100, 105, 110 ... until Control-D.")],
+    "AUTO": [X("Numbering by fives", "AUTO 100,5", None, "Lines 100, 105, 110 ... until [[CTRL]] + [[D]].")],
     "ABS": [X("Absolute value", "PRINT ABS(-5)", "5", "The absolute value of a negative number.")],
     "LEN": [X("Length", "DIM A$(10)\nA$=\"ABC\"\nPRINT LEN(A$)", "3", "The length of the string currently stored in A$.")],
     "MOD": [X("Remainder", "PRINT 17 MOD 5", "2", "17 divided by 5 leaves a remainder of 2.")],
@@ -1401,7 +1401,7 @@ TABLES_C = [
     ("CHARACTER_CODES", "COMPLETE", "All 256 codes, from the screenshot [11]: the display shows 64 glyphs ($20-$5F) and ignores bit 7 (and bit 5 above $5F), so "
                                     "$60-$7E and $A0-$FE repeat $40-$5E; $7F is RUBOUT and prints nothing, $FF prints the underscore; "
                                     "$0D and $8D are the carriage return. The keyboard always gives bit 7 set: the codes it can give are the real ones, "
-                                    "the others are duplicates (the Datanetics Rev B gives $80-$9F with CTRL, and $FF with RUBOUT; INFERRED; the screenshot is from the POM1 emulator, not from a real machine). "
+                                    "the others are duplicates (the Datanetics Rev B gives $80-$9F with [[CTRL]], and $FF with [[RUBOUT]]; INFERRED; the screenshot is from the POM1 emulator, not from a real machine). "
                                     "High ASCII: the keyboard sends ASCII with bit 7 set and the display ignores it. Exceptions: "
                                  "the tokens, the name bytes in the variables, the string terminator, the numeric constants, "
                                  "the keywords of the syntax table and the end of the error messages (project doc, section 5)."),
@@ -1432,7 +1432,6 @@ MACHINE_TABLES = {
                ("SCREEN_CODES", "COMPLETE", "Same as the Apple-1 (INFERRED [11])."), ("COLORS", "NOT_APPLICABLE", None),
                ("FIRMWARE_COMMANDS", "PARTIAL", "The monitor is the same firmware as the Apple-1's (statement of the editor [17]), entered once through the module Apple-1 Monitor ROM; there is no cassette interface firmware (ACI) [16].")],
 }
-CUSTOM_TABLES = []     # the undocumented tokens are entries with implemented = 0 (decision of the chat "Organizzazione del database")
 
 # ---------------------------------------------------------------------
 # Keyboard codes: the Datanetics Rev B keyboard (MM5740/AAE encoder)
@@ -1554,11 +1553,11 @@ KEY_STATES = [None, "SHIFT", "CTRL", "SHIFT + CTRL"]
 KEY_READ = "KBD ($D010)"
 # What BASIC does with some codes (the read-line routine at $E280: `CMP #$84`, `$DF`, `$9B`, `$8D`) [3]
 KEY_BASIC = {
-    0x84: "CTRL-D: ends AUTO (INFERRED [3]).",
-    0x9B: "ESC cancels the line being typed (INFERRED [3]).",
-    0x8D: "RETURN ends the line (INFERRED [3]).",
+    0x84: "[[CTRL]] + [[D]] ends AUTO (INFERRED [3]).",
+    0x9B: "[[ESC]] cancels the line being typed (INFERRED [3]).",
+    0x8D: "[[RETURN]] ends the line (INFERRED [3]).",
     0xDF: "In BASIC and in the monitor this code is the backspace: it erases the last character.",
-    0xFF: "The display prints an underscore, but the monitor and BASIC do not treat it as a backspace: only $DF does, so the RUBOUT key of this keyboard cannot delete (confirmed by the editor; see also the page [9]).",
+    0xFF: "The display prints an underscore, but the monitor and BASIC do not treat it as a backspace: only $DF does, so the [[RUBOUT]] key of this keyboard cannot delete (confirmed by the editor; see also the page [9]).",
 }
 
 
@@ -1673,14 +1672,17 @@ def apple1_glyphs(machine_id):
         code = 0x20 + k
         ch = chr(code)
         yield dict(charset_id=cs["id"], code=code, bitmap=bm, unicode=ch,
-                   unicode_name=unicodedata.name(ch), name="Space" if code == 0x20 else ch,
+                   unicode_name=unicodedata.name(ch), unicode_evidence="INFERRED", name="Space" if code == 0x20 else ch,
                    notes=None)
 
 
 def apple1_screen_codes(machine_id):
     for code in range(256):
         g = glyph_of(code)
-        if g is not None:
+        if code in (0x0D, 0x8D):
+            yield dict(machine_id=machine_id, code=code, glyph_code=None, hw_interpreted=1,
+                       hw_effect="The video terminal moves the cursor to the beginning of the next line.", notes=None)
+        elif g is not None:
             yield dict(machine_id=machine_id, code=code, glyph_code=g,
                        notes=None if code == g else "Same glyph as $%02X." % g)
 
@@ -1695,43 +1697,35 @@ def keyboard_codes():
 
 
 def apple1_character_codes():
-    """The 256 codes. The standard names of the control codes ($0D CR, $84 EOT, $9B ESC, $7F DEL) are not written here: they come
-    from the table ascii_control, on code & $7F (machine.char_encoding = ASCII_BIT7). Only names of our own ($FF "_") are given. The Datanetics Rev B always gives bit 7 set (table key_code): the codes it can give are marked as such,
-    from KEY_ROWS; the others exist (the display ignores bit 7) but that keyboard cannot give them. The control codes $80-$9F
-    are given with CTRL; they have no glyph (kind UNUSED, except $84 and $9B that BASIC interprets, and $8D)."""
-    given = keyboard_codes()
-
-    def kb(code):
-        return ("The Datanetics Rev B gives it (%s: table of the key codes)." % ", ".join(given[code])) if code in given \
-            else "The Datanetics Rev B cannot give it."
+    """The 256 codes. The law code -> screen is made by the video terminal and by the monitor (ignore bit 7, bit 5 above $5F, carriage
+    return): the rows belong to the firmware WozMon, one for both machines. The codes that BASIC itself interprets ($84, $9B, $DF) are
+    rows of the dialect. The standard names of the control codes come from the table ascii_control, on code & $7F. The keys that give a
+    code are derived from key_code, not written here."""
     for code in range(256):
-        r = dict(layer_id=L_C, code=code, evidence="INFERRED")
+        r = dict(code=code, evidence="INFERRED")
+        if code in (0x84, 0x9B, 0xDF):
+            r["layer_id"] = L_C
+        else:
+            r["firmware_id"] = ID + 1
         if code in (0x0D, 0x8D):
-            r.update(kind="CONTROL", action="Moves the cursor to the beginning of the next line",
-                     notes=kb(code) if code == 0x8D else "Same effect as $8D. " + kb(code))
+            r.update(kind="CONTROL", action="Moves the cursor to the beginning of the next line")
         elif code == 0x84:
-            r.update(kind="CONTROL", action="BASIC: ends AUTO (INFERRED [3])",
-                     notes="No glyph. " + kb(code))
+            r.update(kind="CONTROL", action="BASIC: ends AUTO (INFERRED [3])")
         elif code == 0x9B:
-            r.update(kind="CONTROL", action="BASIC: cancels the line being typed (INFERRED [3])",
-                     notes="No glyph. " + kb(code))
+            r.update(kind="CONTROL", action="BASIC: cancels the line being typed (INFERRED [3])")
         elif code == 0x7F:
-            r.update(kind="UNUSED", notes="Prints nothing (not the underscore). " + kb(code))
+            r.update(kind="UNUSED", unused_behaviour="NOTHING")
         elif glyph_of(code) is not None:
             r.update(kind="PRINTABLE", screen_code=code)
             if code == 0xFF:
-                r.update(name="_", notes="Prints the underscore: it is not a duplicate of RUBOUT ($7F). " + kb(code))
+                r.update(name="_", notes="Not a duplicate of $7F.")
             elif code == 0xDF:
                 # The manual shows it as the underscore, but BASIC and the monitor run it as the backspace: the kind follows the code.
+                r.pop("screen_code", None)
                 r.update(kind="CONTROL", action="Backspace: erases the last character typed (BASIC and the monitor)",
-                         notes="The display prints an underscore for it (screen code $5F), but BASIC and the monitor do not store "
-                               "it: they run it as the backspace. " + kb(code))
-            elif 0xA0 <= code <= 0xDF:
-                r.update(notes=kb(code))
-            else:
-                r.update(notes="Duplicate: the display ignores bit 7, and bit 5 above $5F. " + kb(code))
+                         notes="The display prints an underscore for it (screen code $5F), but BASIC and the monitor do not store it.")
         else:
-            r.update(kind="UNUSED", notes=("No glyph (the display prints nothing). " if code >= 0x80 else "No printable glyph. ") + kb(code))
+            r.update(kind="UNUSED", unused_behaviour="NOTHING")
         yield r
 
 
@@ -1905,32 +1899,32 @@ FW_TREES = {
 PROCEDURES = [
     # code, name, dialect, machine, detail, description, source, page, steps [(kind, text, fw (firmware, position), entry, expected)], actions
     dict(code="APPLE1_LOAD_BASIC", name="Load BASIC from tape", machine=APPLE1, source=SRC_MANUAL, page="1",
-         description="BASIC is read from a cassette into $E000-$EFFF in about 30 seconds [1] p. 1: press CLEAR SCREEN and RESET, "
+         description="BASIC is read from a cassette into $E000-$EFFF in about 30 seconds [1] p. 1: press [[CLEAR SCREEN]] and [[RESET]], "
                      "put the tape in, then:",
          steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, "It starts the ACI firmware."),
-                ("FIRMWARE", "E000.EFFFR (do not hit RETURN yet)", (ID + 2, 1), None, None),
-                ("KEYS", "Start the tape, then hit RETURN. A backslash is printed when BASIC is loaded.", None, None, "\\ (the backslash shows that the control is back in the WozMon: INFERRED)"),
+                ("FIRMWARE", "E000.EFFFR (do not press [[RETURN]] yet)", (ID + 2, 1), None, None),
+                ("KEYS", "Start the tape, then press [[RETURN]]. A backslash is printed when BASIC is loaded.", None, None, "\\ (the backslash shows that the control is back in the WozMon: INFERRED)"),
                 ("FIRMWARE", "E000R", (ID + 1, 4), None, "> (the BASIC prompt)")], actions=[]),
     dict(code="APPLE1_SAVE_BASIC", name="Copy BASIC to another tape", machine=APPLE1, source=SRC_MANUAL, page="2",
          description="[1] p. 2: exit BASIC with RESET, then:",
          steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, "It starts the ACI firmware."),
-                ("FIRMWARE", "E000.EFFFW (do not hit RETURN yet)", (ID + 2, 2), None, None),
-                ("KEYS", "Start the recording, then hit RETURN. A backslash is printed when finished.", None, None, "\\ (back in the WozMon: INFERRED)")],
+                ("FIRMWARE", "E000.EFFFW (do not press [[RETURN]] yet)", (ID + 2, 2), None, None),
+                ("KEYS", "Start the recording, then press [[RETURN]]. A backslash is printed when finished.", None, None, "\\ (back in the WozMon: INFERRED)")],
          actions=[]),
     dict(code="APPLE1_SAVE_PROGRAM", name="Save a BASIC program on tape", machine=APPLE1, source=SRC_MANUAL, page="2",
          description="[1] p. 2: BASIC has no SAVE. The program lies between LOMEM-related pointers: the zero page range 4A-FF "
                      "holds the BASIC pointers and 0800-0FFF the program and variables. Exit BASIC with RESET, then:",
          steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, "It starts the ACI firmware."),
-                ("FIRMWARE", "4A.00FFW 800.FFFW (do not hit RETURN yet)", (ID + 2, 2), None, None),
-                ("KEYS", "Start the recording, then hit RETURN. A backslash is printed when finished.", None, None, "\\ (back in the WozMon: INFERRED)"),
+                ("FIRMWARE", "4A.00FFW 800.FFFW (do not press [[RETURN]] yet)", (ID + 2, 2), None, None),
+                ("KEYS", "Start the recording, then press [[RETURN]]. A backslash is printed when finished.", None, None, "\\ (back in the WozMon: INFERRED)"),
                 ("FIRMWARE", "E2B3R", (ID + 1, 4), None, "> (back in BASIC, the program is kept)")],
          actions=[("TAPE_MEMORY_SAVE", "FULL", "the whole program and its variables")]),
     dict(code="APPLE1_LOAD_PROGRAM", name="Load a BASIC program from tape", machine=APPLE1, source=SRC_MANUAL, page="2",
          description="The same as saving, with R in place of each W and the tape playing; it can be done before loading BASIC "
                      "or later, by exiting BASIC, loading and re-entering it at E2B3 [1] p. 2.",
          steps=[("FIRMWARE", "C100R", (ID + 1, 4), None, "It starts the ACI firmware."),
-                ("FIRMWARE", "4A.00FFR 800.FFFR (do not hit RETURN yet)", (ID + 2, 1), None, None),
-                ("KEYS", "Start the tape, then hit RETURN. A backslash is printed when finished.", None, None, "\\ (back in the WozMon: INFERRED)"),
+                ("FIRMWARE", "4A.00FFR 800.FFFR (do not press [[RETURN]] yet)", (ID + 2, 1), None, None),
+                ("KEYS", "Start the tape, then press [[RETURN]]. A backslash is printed when finished.", None, None, "\\ (back in the WozMon: INFERRED)"),
                 ("FIRMWARE", "E2B3R", (ID + 1, 4), None, "> (the program is loaded)")],
          actions=[("TAPE_MEMORY_LOAD", "FULL", "the whole program and its variables")]),
     dict(code="APPLE1_REENTER_BASIC", name="Re-enter BASIC without losing the program", machine=APPLE1, source=SRC_MANUAL, page="1",
@@ -2002,6 +1996,7 @@ def row(table, values):
 
 
 def generate():
+    deferred_chars = []
     out = ["-- " + "=" * 69,
            "--  BASIC 2 BASIC - Apple I BASIC (versions C, D, Huston, Nelson's patch)",
            "--  GENERATED FILE from data/apple1.py: edit that file and regenerate.",
@@ -2153,7 +2148,9 @@ def generate():
             counter["err"] += 1
             old = error_id.get(code)
             assert (op == "REPLACE") == bool(old), (code, op)
-            w(row("error", dict(id=counter["err"], layer_id=lid, code=code, message=message,
+            w(row("error", dict(id=counter["err"], layer_id=lid, code=code, message=message, trappable=None,
+                                severity="WARNING" if code == "RETYPE_LINE" else "ERROR",
+                                behaviour="REPEATS" if code == "RETYPE_LINE" else None,
                                 operation="REPLACE" if old else "ADD", redefines_id=old, description=descr)))
             error_id[code], error_msg[code] = counter["err"], message
         for selector, value, code, cause, verified in ld["error_rules"]:
@@ -2289,10 +2286,13 @@ def generate():
             w(row("open_question", dict(layer_id=lid, position=k, question=text)))
         if ld.get("core"):
             for cc in apple1_character_codes():
-                w(row("character_code", cc))
+                if "firmware_id" in cc:
+                    deferred_chars.append(cc)
+                else:
+                    w(row("character_code", cc))
             for kk, (key, mod, code, note, hx, hy, ismod) in enumerate(KEY_ROWS, start=1):
                 w(row("key_code", dict(id=ID * 10 + 700000 + kk, layer_id=lid, machine_id=APPLE1, key=key, modifier=mod, code=code,
-                                       hw_x=hx, hw_y=hy, is_modifier=ismod,
+                                       hw_x=hx, hw_y=hy, is_modifier=ismod, is_special=1 if (code is None and not ismod) else 0, decoded_by="HARDWARE",
                                        read_with=KEY_READ if code is not None else None, notes=note, operation="ADD")))
             # Editing tables (docs/schema/editing.md): no editor, the line is retyped whole.
             cid = ID * 10 + 800000 + 1
@@ -2308,24 +2308,13 @@ def generate():
                   f"{key if key else 'NULL'}, {entry if entry else 'NULL'}, {q(text)}, {q(notes)}, {q(evidence)}, "
                   f"{source if source else 'NULL'}, {q(page)} FROM editor_operation WHERE code = {q(op)};")
             erow(1, "ENTRY", "DELETE_CHAR", "INFERRED", SRC_DISASM, key=key_id(0xDF),
-                 notes="The key RUBOUT gives $FF and does not delete (INFERRED [3]; to verify on a keyboard with the key).")
+                 notes="The key [[RUBOUT]] gives $FF and does not delete (INFERRED [3]; to verify on a keyboard with the key).")
             erow(2, "ENTRY", "CANCEL_LINE", "INFERRED", SRC_DISASM, key=key_id(0x9B))
             erow(3, "ENTRY", "END_LINE", "INFERRED", SRC_DISASM, key=key_id(0x8D))
             erow(4, "ENTRY", "AUTO_NUMBER", "MANUAL", SRC_MANUAL, page="9", entry=layer_entry_ids["AUTO"])
             erow(5, "EDIT", "DELETE_LINE", "MANUAL", SRC_MANUAL, page="10", entry=layer_entry_ids["DEL"])
-            erow(6, "EDIT", "DELETE_LINE", "INFERRED", SRC_ANALYSIS, text="line number alone + RETURN",
+            erow(6, "EDIT", "DELETE_LINE", "INFERRED", SRC_ANALYSIS, text="line number alone + [[RETURN]]",
                  notes="To verify: not tested.")
-        for k, t in enumerate(CUSTOM_TABLES if ld.get("core") else [], start=1):
-            tid = ID + k
-            w(row("custom_table", dict(id=tid, code=t["code"], title=t["title"], description=t["description"], layer_id=lid,
-                                       position=k)))
-            for pos, header in enumerate(t["columns"], start=1):
-                w(row("custom_column", dict(table_id=tid, position=pos, header=header)))
-            for rpos, cells in enumerate(t["rows"], start=1):
-                rid = ID * 10 + 500000 + rpos
-                w(row("custom_row", dict(id=rid, table_id=tid, position=rpos)))
-                for cpos, value in enumerate(cells, start=1):
-                    w(row("custom_cell", dict(row_id=rid, column_position=cpos, value=value)))
         snapshots[lid] = copy.deepcopy((type_id, vkind_id, pkind_id, feature_id, error_id, error_msg, keyword_id, token_map,
                                         entry_latest))
         w("")
@@ -2341,6 +2330,8 @@ def generate():
                                rom_range=fw["rom_range"], parse_mode=fw["parse_mode"], error_effect=fw["error_effect"],
                                prompt=fw["prompt"], input_buffer_size=fw["input_buffer_size"],
                                overflow_effect=fw["overflow_effect"], state_description=fw.get("state_description"), description=fw.get("description"), notes=fw["notes"])))
+    for cc in deferred_chars:
+        w(row("character_code", cc))
     for fwid, first, last, notes in FW_IGNORED:
         w(row("firmware_ignored_code", dict(firmware_id=fwid, first_code=first, last_code=last, notes=notes)))
     for fwid, code, effect in FW_KEYS:

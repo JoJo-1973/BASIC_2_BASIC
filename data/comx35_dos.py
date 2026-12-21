@@ -391,80 +391,14 @@ POINTERS = [  # name, address, notes
     ("DOS_HANDLER", 0xB72C, "Handler: the commands 128-143 are called with the tokens after the command code (method 3), "
                             "or a routine with its parameters in the handler block (method 2, a call at `$B720`/`$B72C` as printed)."),
     ("DOS_DRIVER", 0xC002, "DRIVER subroutine in the DOS ROM: fills in the communication block and reads or writes one sector (appendix D)."),
-    ("DOS_FILE_DESCRIPTORS", 0xBC00, "File descriptors, 42 bytes each (up to six), see the table *DOS file descriptor*."),
+    ("DOS_FILE_DESCRIPTORS", 0xBC00, "File descriptors, 42 bytes each (up to six)."),
     ("DOS_HANDLER_BLOCK", 0xBE00, "Handler block: registers 7-F, D accumulator and a 30-byte area for the file name and tokens."),
-    ("DOS_SYSTEM_PARAMETER_1", 0xBE50, "See the table *DOS system parameter 1*."),
+    ("DOS_SYSTEM_PARAMETER_1", 0xBE50, "System parameters, first block."),
     ("DOS_DIRECTORY_BUFFER", 0xBE80, "Buffer into which SCHDIR loads a directory sector (routine 10)."),
-    ("DOS_SYSTEM_PARAMETER_2", 0xBF00, "See the table *DOS system parameter 2*."),
-    ("DOS_DRIVER_BLOCK", 0xBF30, "Communication block of the DRIVER, 13 bytes, see the table *DOS driver communication block*."),
+    ("DOS_SYSTEM_PARAMETER_2", 0xBF00, "System parameters, second block."),
+    ("DOS_DRIVER_BLOCK", 0xBF30, "Communication block of the DRIVER, 13 bytes."),
 ]
 # (code, title, description, columns, rows) - offsets are hexadecimal, as in the manual
-TABLES = [
-    ("COMX35_DOS_FILE_DESCRIPTOR", "DOS file descriptor ($BC00, 42 bytes)",
-     "Manual 3.3 (page image checked). One descriptor per open file. Drive information: bit 4 always set; `$14` drive 0, `$18` drive 1, "
-     "`$10` side 1, `$30` side 2. File buffer status: bit 0 sector in buffer, bit 1 sector modified.",
-     ("Offset", "Size", "Contents"),
-     [("0", "1", "User return file number"), ("1", "1", "Drive information"), ("2", "1", "Directory entry number"),
-      ("3-15", "19", "File name"), ("16", "1", "File attribute"), ("17", "1", "File type"), ("18", "1", "Record length"),
-      ("19", "1", "First block number"), ("1A-1C", "3", "Current read logical byte address"),
-      ("1D-1F", "3", "Current write logical byte address"), ("20-21", "2", "Current read physical block and sector"),
-      ("22-23", "2", "Current write physical block and sector"), ("24-26", "3", "File size"),
-      ("27-28", "2", "File buffer location"), ("29", "1", "Starting address (high byte only)")]),
-    ("COMX35_DOS_SYSTEM_PARAMETER_1", "DOS system parameter 1 ($BE50)", "Manual 3.4 (page image checked).",
-     ("Offset", "Size", "Contents"),
-     [("0-9", "10", "System registers save location"), ("A", "1", "Current descriptor number"),
-      ("B", "1", "Number of descriptors created (maximum 6)"), ("C", "1", "End of file"),
-      ("D-F", "3", "Step rate found (`$ABCDEF`)"), ("10", "1", "Language that called the DOS: 0 BASIC, 1 assembler"),
-      ("11", "1", "Read status: 0 read, 1 read alternate, 2 read record"),
-      ("12", "1", "First dimension value (one-dimensional)"), ("13", "1", "Second dimension value (two-dimensional)"),
-      ("14", "1", "First dimension value (for user peek)"), ("15", "1", "Second dimension value (for user peek)"),
-      ("16", "1", "File buffer status"), ("17", "1", "Current drive number used"), ("18", "1", "Boot flag"),
-      ("19-1B", "3", "External DOS flag: `$ABCDEF` means external RAM is used"), ("1C-1D", "2", "External DOS entry point"),
-      ("1E", "1", "Stack location saved"), ("1F", "1", "Number of external jump table entries"),
-      ("20", "1", "Status after read or write of a sector")]),
-    ("COMX35_DOS_SYSTEM_PARAMETER_2", "DOS system parameter 2 ($BF00)",
-     "Manual 3.5 (page image checked). Boot test (bytes 4-6 and D-F): `$789ABC` the disk has been initialised but not booted; `$123456` booted and initialised.",
-     ("Offset", "Size", "Contents"),
-     [("0", "1", "Directory entries used, drive 1"), ("1", "1", "Blocks occupied, drive 1"),
-      ("2", "1", "Single or double track density, drive 1"), ("3", "1", "Single or double side, drive 1"),
-      ("4-6", "3", "Boot test, drive 1"), ("7", "1", "Driver on or off after use (default on)"),
-      ("8", "1", "Logical error number"), ("9", "1", "Directory entries used, drive 2"),
-      ("A", "1", "Blocks occupied, drive 2"), ("B", "1", "Single or double track density, drive 2"),
-      ("C", "1", "Single or double side, drive 2"), ("D-F", "3", "Boot test, drive 2"),
-      ("10-20", "17", "String name and array number pointed to by the file descriptor pointer")]),
-    ("COMX35_DOS_DRIVER_BLOCK", "DOS driver communication block ($BF30-$BF3C)",
-     "Appendix D (page image checked). The DRIVER at `$C002` reads these bytes. Drive and side: `$14` drive 1 side 1, `$34` drive 1 side 2, "
-     "`$18` drive 2 side 1, `$38` drive 2 side 2. Command: 0 restore (head to track 0), 1 seek, 2 read sector, 3 write sector. "
-     "Density: 0 single, `$FF` double. Stepping rate: 0 = 30 ms, 1 = 20 ms, 2 = 12 ms, 3 = 6 ms.",
-     ("Address", "Size", "Contents"),
-     [("$BF30", "1", "Command code"), ("$BF31", "1", "Drive number and side number"), ("$BF32", "1", "Track number 0-34"),
-      ("$BF33", "1", "Sector number 0-15"), ("$BF34", "1", "Single or double track density"),
-      ("$BF35", "1", "High byte of buffer location"), ("$BF36", "1", "Low byte of buffer location"),
-      ("$BF37", "1", "Stepping rate"), ("$BF38", "1", "Previous drive"), ("$BF39", "1", "Current drive track number"),
-      ("$BF3A", "1", "Previous drive track number"), ("$BF3B", "1", "Read or write status"), ("$BF3C", "1", "Seek status")]),
-    ("COMX35_DOS_HANDLER_BLOCK", "DOS handler block ($BE00)", "Manual 7.3, p. 46. Printed address of the last register is `BE01`: a misprint for `BE11`.",
-     ("Address", "Size", "Contents"),
-     [("$BE00", "2", "HD.BLK7: register 7"), ("$BE02", "2", "HD.BLK8: register 8"), ("$BE04", "2", "HD.BLK9: register 9"),
-      ("$BE06", "2", "HD.BLKA: register A"), ("$BE08", "2", "HD.BLKB: register B"), ("$BE0A", "2", "HD.BLKC: register C"),
-      ("$BE0C", "2", "HD.BLKD: register D"), ("$BE0E", "2", "HD.BLKE: register E"), ("$BE10", "1", "HD.BLKAD: D accumulator"),
-      ("$BE11", "2", "HD.BLKF: register F"), ("$BE13", "30", "HD.FN: file name and tokens")]),
-    ("COMX35_DOS_HANDLER_ROUTINES", "DOS handler routines",
-     "Manual 7.2, p. 44-46 (page images checked). Codes 1-28 are routines (parameters in registers, handler 2 at `$B700`, or in the handler block); "
-     "128-143 run the DOS commands with the same effect as typing them (handler at `$B72C`). Any other code gives error 137.",
-     ("Code", "Name", "Purpose"),
-     [("1", "CKFN", "Check that the file name (RB points to it, from the opening to the closing quotation-mark token) is in the directory, else error 130"),
-      ("2", "CKFN+3", "Look for the file: D=0 on return if found, D=1 if not"),
-      ("3", "CKFN-3", "The file name must not be in the directory, else error"),
-      ("5", "FD.ADD", "R8 gets the address of the file descriptor (file open or created)"),
-      ("10", "SCHDIR", "Load directory sector RF.0 into `$BE80`; R9 points to the attribute of that entry"),
-      ("18", "PHYRW", "Read (D bit 7 = 0) or write (1) the sector given in RC.0 (sector) and RC.1 (track) from/to the buffer RE; D holds drive and side"),
-      ("23", "FILLFD", "Move RF.0 bytes from R8 to R7"),
-      ("24", "PHYBLK", "Compute block and sector from the read (D=0) or write (D=3) pointer; error 103 if the pointer is past the end of the file"),
-      ("25", "SRHFRBLK", "Search a free block, mark it in the block map, update the free count and the file descriptor"),
-      ("28", "RWSETR", "Read (D=0) or write (D=3) the designated sector to or from the buffer"),
-      ("128-143", "SAVE, LOAD, RUN, DEL, OPEN, CREATE, APPF, URUN, CLOSE, GETRD, PUTRD, GETWR, PUTWR, READ, WRITE, NEW",
-       "In this order, one code each: 128 SAVE ... 143 NEW (OPEN is 132, as in the manual's example)")]),
-]
 
 
 def sub_of(f):
@@ -514,7 +448,7 @@ def generate():
                                            internal_token_id=None, error_code="D120", evidence="MANUAL",
                                            notes="Every address in the manual's examples is written `@hhhh`.")))
     for e in ERROR_ROWS:
-        w(row("error", e))
+        w(row("error", dict(e, trappable=None)))
     # entry DOS: REPLACE of the core entry
     core_dos = c.ID + 1001 + [x["name"] for x in c.ENTRIES].index("DOS")
     eid = D + 1000
@@ -641,16 +575,6 @@ def generate():
         w(row("memory_pointer", dict(layer_id=L_DOS, area="OTHER", name=nm, kind="OTHER", address=None, size=None,
                                      byte_order=None, fixed_value=addr, points_to=nt, variable_kind_id=None, notes=None,
                                      evidence="MANUAL", operation="ADD", redefines_id=None)))
-    for k, (code, title, descr, cols, rows_) in enumerate(TABLES, start=1):
-        tid = D + 5000 + k
-        w(row("custom_table", dict(id=tid, code=code, title=title, description=descr, layer_id=L_DOS, machine_id=None, position=k)))
-        for cpos, h in enumerate(cols, start=1):
-            w(row("custom_column", dict(table_id=tid, position=cpos, header=h)))
-        for rpos, cells in enumerate(rows_, start=1):
-            rid = tid * 100 + rpos
-            w(row("custom_row", dict(id=rid, table_id=tid, position=rpos)))
-            for cpos, v in enumerate(cells, start=1):
-                w(row("custom_cell", dict(row_id=rid, column_position=cpos, value=v)))
     # table status of the layer
     ts = [("ERRORS", "COMPLETE", "Errors 100-137 of appendix B, same list in the Dutch manual (108, 109 and 119 are not in either).")]
     for code, status, note in ts:

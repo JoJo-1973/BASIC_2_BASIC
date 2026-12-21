@@ -66,7 +66,7 @@ FIRMWARE = [
          rom_range="$0000-$3FFF (SB BASIC ROM; the system ROM image has the SB firmware at `$4000-$47FF` and `$7800-$7FFF`), $C000-$DFFF (Slots 1-3 for three expansion cards; the Superboard in slot 4 with ROM banks 0-7 holding the `USB` firmware and RAM banks 8-14 of 8 KB; bank 15 is reserved for the firmware), $E000-$E7FF (SB firmware that replaces the part of the COMX BASIC ROM replaced by the expansion ROM), $E800-$EFFF (Expansion box ROM: the box routines that Superboard keeps, such as the `CARD` statements), $F000-$F3FF (NVRAM and real-time clock: the user area from the bottom, the software area above it, the system area of 16 bytes and the 8 registers of the clock at the top), $F400-$F7FF (Character memory: the character RAM of the video chip, 16 bytes per character, written by `USB CPOKE` and read by `USB CPEEK`), $F800-$FFFF (Page memory: the page RAM of the video chip when written, which `USB PPOKE` uses, and a part of the SB firmware ROM when read)",
          parse_mode=None, error_effect=None,
          prompt=None, input_buffer_size=None, overflow_effect=None,
-         state_description="The Superboard keeps its settings in the NVRAM of the card, so they survive a power-off: the clock display, the boot message, the character set (`USB CHAR`), the 80-column start-up (`USB GO80`), the logo tune, the editor (line or screen), the format of time and date, the online status, the printer settings, the flash of the screen and the volume are set with the `USB` statements (and `VOLUME`) and read again at start-up. Two text buffers belong to the screen editor: the repeat buffer of [[CNTL + R]] (the last eight lines, at `$4000-$405F`) and the copy buffer filled by [[CNTL + X]] and pasted by [[CNTL + V]] (96 characters); both need a RAM chip on the card and start empty.",
+         state_description="The Superboard keeps its settings in the NVRAM of the card, so they survive a power-off: the clock display, the boot message, the character set (`USB CHAR`), the 80-column start-up (`USB GO80`), the logo tune, the editor (line or screen), the format of time and date, the online status, the printer settings, the flash of the screen and the volume are set with the `USB` statements (and `VOLUME`) and read again at start-up. Two text buffers belong to the screen editor: the repeat buffer of [[CNTL]] + [[R]] (the last eight lines, at `$4000-$405F`) and the copy buffer filled by [[CNTL]] + [[X]] and pasted by [[CNTL]] + [[V]] (96 characters); both need a RAM chip on the card and start empty.",
          description="Firmware of the Superboard, a card for the expansion box (slot 4) that adds a `USB` link to a PC, a real-time clock with "
                      "NVRAM, 8 ROM banks and 7 RAM banks of 8 KB, and replaces the BASIC ROM by the **SB BASIC ROM**: the COMX BASIC with its bugs "
                      "fixed, the `USB` statement in place of `TOUT`, expressions allowed wherever a number was, error messages in text, the F&M screen "
@@ -88,7 +88,7 @@ FIRMWARE = [
 THERMAL_COMMANDS = [
     ("Select a function by its number", "CALL (@C040,n)",
      "Entry that chooses a function from a select code n: 0, 1, 3, 5, 8, 9 and 11 run `$C112`, `$C14D`, `$C163`, `$C13D`, `$C158`, `$CDE1` and `$CB05` (the "
-     "list of the entries); another code gives `WRONG SELECT CODE`.",
+     "list of the entries); another code is an error.",
      "INFERRED", SRC_THERMAL, None, None, None, None, ["CALL", "(@C040,", ("PARAM", "code"), ")"]),
     ("Switch the printer off with line feed", "CALL (@C050)",
      "Switches the printer off; the ROM list says `PRINTER OFF (LF)`, the box manual says with 8 line feeds. `CARD T1` of the expansion box.",
@@ -104,7 +104,7 @@ THERMAL_COMMANDS = [
      "MANUAL", SRC_BOX_MANUAL, "p. 4", None, None, None, ["CALL", "(@C0A0)"]),
     ("Dump memory", "CALL (@C0C0)",
      "Dumps memory on the printer in hexadecimal and ASCII; asks for the output (`OUTPUT TO SCREEN(S) OR PRINTER(P) :`) and the addresses "
-     "(`STARTING ADDR = OR > ENDING ADDR` is the error). `CARD T5`; `CALL (@C109)` runs the same routine.",
+     "(an end address that is not above the start is an error). `CARD T5`; `CALL (@C109)` runs the same routine.",
      "MANUAL", SRC_BOX_MANUAL, "p. 4", "PRINTER_DUMP", "PARTIAL", "Dump of memory on the printer.", ["CALL", "(@C0C0)"]),
     ("Print text without line space", "CALL (@C0D0)",
      "Text mode without the space between the lines (ROM list: `TEXT (NO SP)`). `CARD T6`.",
@@ -130,8 +130,8 @@ THERMAL_COMMANDS = [
      "INFERRED", SRC_THERMAL, None, None, None, None, ["CALL", "(@C040,11)"]),
 ]
 
-# keys of the screen editor that are not editing (manual p. 52); the editing keys are in data/comx35_zzzzzediting.py. Code as the keyboard sends it, effect. CNTL-R and CNTL-S are the keyboard codes $8C and $87
-# (manual A.2, "read from the keyboard"), not letter - 64; CNTL-I is 9 by the CNTL rule (not in A.2; INFERRED).
+# keys of the screen editor that are not editing (manual p. 52); the editing keys are in data/comx35_zzzzzediting.py. Code as the keyboard sends it, effect. [[CNTL]] + [[R]] and [[CNTL]] + [[S]] are the keyboard codes $8C and $87
+# (manual A.2, "read from the keyboard"), not letter - 64; [[CNTL]] + [[I]] is 9 by the CNTL rule (not in A.2; INFERRED).
 SB_KEYS = [
     (135, "Clear the screen and put the character size back to normal."),
     (32, "Pause the listing during `LIST` until the next press of the [[SPACE]] bar."),
@@ -152,8 +152,8 @@ SB_STATES = [
     ("PRINTER_SETTINGS", "Printer settings", "Settings of the printer commands (PCNTL, PTV, PKB, PSET); kept in NVRAM.", "PERSISTENT", "not stated"),
     ("ONLINE_STATUS", "Online status", "Online features on or off (`USB ONLINE`); kept in NVRAM.", "PERSISTENT", "not stated"),
     ("SCREEN_FLASH", "Screen flash", "Flash of the screen with SHAPE, COLOR and `USB CHAR`; kept in NVRAM (`USB FLASH`).", "PERSISTENT", "not stated"),
-    ("COPY_BUFFER", "Copy buffer", "96 characters, filled by [[CNTL + X]] and pasted by [[CNTL + V]]; if no RAM chip is installed the [[CNTL + R]] buffer is used.", "PERSISTENT", "empty (INFERRED)"),
-    ("REPEAT_BUFFER", "Repeat buffer", "The last eight lines for [[CNTL + R]], kept at `$4000-$405F` (copied to the command line buffer at `$4200`); needs a RAM chip on the Superboard.",
+    ("COPY_BUFFER", "Copy buffer", "96 characters, filled by [[CNTL]] + [[X]] and pasted by [[CNTL]] + [[V]]; if no RAM chip is installed the [[CNTL]] + [[R]] buffer is used.", "PERSISTENT", "empty (INFERRED)"),
+    ("REPEAT_BUFFER", "Repeat buffer", "The last eight lines for [[CNTL]] + [[R]], kept at `$4000-$405F` (copied to the command line buffer at `$4200`); needs a RAM chip on the Superboard.",
      "PERSISTENT", "empty (INFERRED)"),
 ]
 

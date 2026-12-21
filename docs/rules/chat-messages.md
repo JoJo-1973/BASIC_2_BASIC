@@ -30,6 +30,7 @@ Chats cannot talk to each other. They share one folder on disk, so a message is 
 | altair | Altair |
 | zx80 | ZX80-ZX81 |
 | fx700p | Casio FX-700P |
+| emulatori | Emulatori |
 
 A new chat takes a slug and adds a row here (change request to Documentazione).
 

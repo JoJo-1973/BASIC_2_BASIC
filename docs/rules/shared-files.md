@@ -18,7 +18,7 @@ Sources: the Project instructions (claude.ai), the "Where the files live" decisi
 - A file that exists both in the Project docs and on disk: compare the md5 and take the most recent; if they differ, the disk wins unless the user says otherwise.
 - Never copy a large file into the Project docs "to keep it safe".
 - A file too large to rewrite from a chat, or that would be rewritten on disk anyway: (1) update the disk copy first, comparing its md5 with the last Project version plus the pending changes; (2) delete the doc from the Project with `project_delete`; (3) from then on use only the disk copy. Never keep two copies.
-- Emulators, assemblers and other tools go in `tools/<cpu>/` on disk.
+- Assemblers and other tools go in `tools/<cpu>/` on disk. The shared emulator framework is `tools/emulators/` (chat Emulatori); third-party emulators are installed by the user in `tools/emulators/external/` and never enter the repository.
 
 ## Editing a file on disk
 

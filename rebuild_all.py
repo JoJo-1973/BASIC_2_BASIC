@@ -4,9 +4,12 @@ Runs, in order:
     1. every data source in data/*.py   (each writes its own data/*.sql)
     2. build_database.py                 (rebuilds basic2basic.db from schema.sql and data/*.sql)
     3. build_site.py                     (rebuilds site/ from the database)
-    4. tools/docs_check.py               (read-only check of the documentation; its output is
+    4. tools/docs_manuals.py             (regenerates data/sources/MANUALS.md, the local inventory of manuals and
+                                          datasheets, from data/sources/ and the table source; reports whether it changed;
+                                          never stops the rebuild)
+    5. tools/docs_check.py               (read-only check of the documentation; its output is
                                           printed, a violation does not stop or fail the rebuild)
-    5. tests/site_rules.py site          (rules of the site; with the site only: the lines go to site_check.txt, a count
+    6. tests/site_rules.py site          (rules of the site; with the site only: the lines go to site_check.txt, a count
                                           per rule is printed, a violation does not stop the rebuild)
 
 Usage:
@@ -34,6 +37,24 @@ def run(label, script, *args):
         print(f"\nStopped: {script.relative_to(FOLDER)} failed (exit code {result.returncode}).", file=sys.stderr)
         sys.exit(result.returncode)
     print(f"    done in {time.time() - start:.1f} s", flush=True)
+
+
+def refresh_manuals():
+    """Regenerate data/sources/MANUALS.md and say whether it changed; never stops the rebuild."""
+    print("\n=== Manuals inventory (data/sources/MANUALS.md)", flush=True)
+    target = FOLDER / "data" / "sources" / "MANUALS.md"
+    before = target.read_bytes() if target.exists() else None
+    result = subprocess.run([sys.executable, str(FOLDER / "tools" / "docs_manuals.py")], cwd=FOLDER)
+    if result.returncode != 0:
+        print("    The inventory could not be regenerated (see above); the old file stays.", flush=True)
+        return
+    after = target.read_bytes() if target.exists() else None
+    if before is None:
+        print("    Inventory created.", flush=True)
+    elif before == after:
+        print("    Inventory unchanged.", flush=True)
+    else:
+        print("    Inventory CHANGED (documents added, moved or removed, or sources of kind MANUAL changed): tell Documentazione to check it.", flush=True)
 
 
 def check_docs():
@@ -82,6 +103,7 @@ def main():
     if not args.no_site:
         run("Site", FOLDER / "build_site.py")
 
+    refresh_manuals()
     check_docs()
     if not args.no_site:
         check_site()

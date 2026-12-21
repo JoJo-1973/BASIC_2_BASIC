@@ -109,7 +109,7 @@ SOURCES = [
     (SRC_TECH, "COMX 35 Technical Manual", "COMX World Operations", "COMX World Operations", None, "MANUAL", None,
      "Local copy data/sources/comx35/COMX35_Technical_Manual.pdf."),
     (SRC_CDP, "CDP1869C, CDP1870C, CDP1876C datasheet (CMOS Peripherals, p. 381)", "RCA", "RCA", None, "OTHER", None,
-     "Local copy data/sources/comx35/cdp1869.pdf (scan). Tables 3, 4 and 5 (colour control, colour format, colour "
+     "Local copy data/sources/datasheets/cdp1869.pdf (scan). Tables 3, 4 and 5 (colour control, colour format, colour "
      "select); no RGB values are given."),
     (SRC_DOS, "COMX 35 DOS Technical Manual", "COMX World Operations", "COMX World Operations", None, "MANUAL", None,
      "Local copy data/sources/comx35/COMX35_DOS_technical_manual.pdf (for the later DOS layer)."),
@@ -253,18 +253,19 @@ INTERNAL_TOKENS = [   # hex, name, role, payload, notes
 INTERNAL_ID = {t[0]: ID + 550 + n for n, t in enumerate(INTERNAL_TOKENS, start=1)}
 # Marks of the numeric constants inside a numeric expression (parameter_kind_base_mark on NUM_EXPR, radix 10 unmarked).
 BASE_MARKS = [   # mark, radix, end_mark, value_bits, internal token, error, notes
-    ("#", 16, None, 8, "E2", None, "Manual 5.2-5.3: #F8. Digits limit and letter case not tested."),
-    ("@", 16, None, 16, "D0", None, "Manual: @1F3, @1F23. Digits limit and letter case not tested."),
-    ("\\", 2, "\\", 8, "E6", "E38", "Manual: \\10011010\\. Error 38 for a character that is not a binary digit."),
+    ("#", 16, None, 8, "E2", None, "Manual 5.2-5.3: #F8. Exactly 2 digits: #F and #0 give error 27, #FF is 255, #100 prints 16 and then gives error 30, #G gives error 14 (TESTED on the Emma 02, V1.00 and V1.04). Letter case not tested."),
+    ("@", 16, None, 16, "D0", None, "Manual: @1F3, @1F23. Exactly 4 digits: @1F3 gives error 27, @FFFF is 65535, @10000 prints 4096 and then gives error 30 (TESTED on the Emma 02, V1.00 and V1.04). Letter case not tested."),
+    ("\\", 2, "\\", 8, "E6", "E38", "Manual: \\10011010\\. Exactly 8 digits: any other count gives error 38 (TESTED on the Emma 02, V1.00 and V1.04)."),
 ]
 
 # What the user can type instead of the keyword (table abbreviation): the second ROM table entry PR (token $86, entry
 # at $112D) and the character ! that the tokeniser (ROM $1E55-$1E6E) replaces with the REM token.
 ABBREVIATIONS = [
     ("PRINT", "PR", "Entry at $112D of the ROM token table with the same token $86 as PRINT (INFERRED from the table; "
-                    "the manual does not list it)."),
+                    "the manual does not list it). `PR 1+1` prints 2, `PRI 1` gives error 65 and `P. 1` error 21 (TESTED on the Emma 02)."),
     ("REM", "!", "Not in the token table: the tokeniser replaces ! with the REM token $80 and copies the rest of the "
-                  "line (INFERRED from the disassembly)."),
+                  "line (INFERRED from the disassembly). In a program `10 !HELLO` is listed as `10 REMHELLO` (no space); typed "
+                  "in immediate mode it gives error 27 (TESTED on the Emma 02)."),
 ]
 
 KEYWORD_ID = {}
@@ -287,8 +288,12 @@ FEATURES = [
     ("MAX_ARRAY_DIMENSIONS", "2", False, "One or two dimensions, each of size 1 to 255. [2] sec. 5.6"),
     ("DIM_REQUIREMENT", "Always", False,
      "Numeric arrays must be dimensioned with DIM before use. [2] sec. 5.6 String arrays need no DIM: each element exists when it is generated. [2] sec. 5.5"),
-    ("STRINGS_AS_ARRAYS", "No", False,
-     'A$ is the same as A$(0): the argument selects a string, not a character of it. To verify by tests. [2] sec. 5.5'),
+    ("STRINGS_AS_ARRAYS", "No", True,
+     'The index selects a string, not a character: with A$ = "BASIC", A$(2) gives error 54 (that string is not defined) and A$(2,3) error 35. TESTED on the Emma 02. [2] sec. 5.5'),
+    ("LINE_MAX_CHARS", "95 characters", True,
+     "The line number is counted. A longer line is cut without an error; a PRINT line cut before its closing quote gives error 22 and is not stored, and a cut inside a keyword can turn it into another word. TESTED on the Emma 02."),
+    ("SHARED_NAME_SPACE", "No", True,
+     "A scalar and an array with the same name are separate variables: after A = 9 and DIM A(3), A is 9 and A(1) is 0; A$ and A$(1) are separate too. TESTED on the Emma 02. [2] sec. 5.6"),
     ("DEFAULT_NUMERIC_TYPE", "Floating point", False,
      "Every variable letter starts as floating point; DEFINT makes the letters A..var integer. [2] sec. 5.9"),
     ("TYPE_DECLARATION", "By initial letter (DEFxxx)", False,
@@ -616,7 +621,7 @@ ENTRIES += [
       [F(S(K("CPOS"), K("("), P("row", "NUM_EXPR", att=True), K(","), P("column", "NUM_EXPR"), K(")")),
          par=dict(row=dict(descr="Row, 0 to 23.", error="E29"), column=dict(descr="Column, 0 to 39.")),
          actions=[("IO_POSITION", "FULL", None)], orig="CPOS (expr, expr)")],
-      notes="A wrong argument gives error 29, whose message mentions POKE because the two words share code [2].",
+      notes="A wrong argument gives error 29, whose message mentions POKE because the two words share code [2]. With the 80-column board on, CPOS does not move the cursor of the board, which keeps its own: the next PRINT appears on the row after RUN at column 0. TESTED on Emma, 40 columns without the board: the X appears at the given row and column.",
       errors=[EE(29, "Wrong number of arguments (the message speaks of POKE).")], usage=None),
     E("EDIT", "STATEMENT", "Opens the line given by the expression for character editing.",
       [F(S(K("EDIT"), P("line", "LINE_NUMBER")), par=dict(line=dict(descr="Line to edit.")), orig="EDIT expr")],
@@ -705,7 +710,7 @@ ENTRIES += [
       errors=[EE(31, "Syntax error in DATA.", par="item")], usage=None,
       examples=[X("Mixed items", 'DATA 2*A, A$(1), "HELLO", B', None, None, manual=True)]),
     E("READ", "STATEMENT",
-      "Assigns the next DATA items to the variables; strings are read into string variables.",
+      "Assigns the next DATA items to the variables; strings are read into string variables. Every READ gives error 21 in V1.04, also in immediate mode, and works in V1.00 (TESTED on the Emma 02).",
       [F(S(K("READ"), R(C(P("variable", "NUM_VAR"), P("string", "STR_VAR")), sep=",")),
          par=dict(variable=dict(descr="Numeric variable.", error="E18"), string=dict(descr="String variable.")),
          orig="READ var [, var] ...")],
@@ -890,7 +895,10 @@ ENTRIES += [
          actions=[("OP_ADD", "FULL", None)], title="Addition", ret=FLT, prec=3, op="ARITHMETIC", assoc="LEFT", orig="expr + expr"),
        F(S(P("a", "STR_EXPR"), K("+"), P("b", "STR_EXPR")), par=dict(a=dict(descr="Left string."), b=dict(descr="Right string.")),
          actions=[("STR_CONCAT", "FULL", None)], title="String concatenation", ret=STRR, prec=3, op="STRING",
-         assoc="LEFT", orig="sexpr + sexpr", page="sec. 5.5")],
+         assoc="LEFT", orig="sexpr + sexpr", page="sec. 5.5"),
+       F(S(K("+"), P("a", "NUM_EXPR")), par=dict(a=dict(descr="The operand.")), actions=[("OP_POS", "FULL", None)],
+         title="Unary plus", ret=FLT, prec=5, op="UNARY_ARITHMETIC", assoc="NONE", orig="+expr", ev="TESTED",
+         descr="Leaves the value as it is. Accepted only as the first token of an expression: after another operator, a sign (also a minus) gives error 9. TESTED on the Emma 02.")],
       notes=PREC_NOTE, usage=None),
     E("-", "OPERATOR", "Difference of two numbers; with one operand, the negative of the expression.",
       [F(S(P("a", "NUM_EXPR"), K("-"), P("b", "NUM_EXPR")), par=dict(a=dict(descr="Left operand."), b=dict(descr="Right operand.")),
@@ -1498,60 +1506,80 @@ def screen_code_rows():
                           "the colours of the keyboard echo). Manual A.2 shows the same shapes with the colour column "
                           "w/Y/M/R instead of c/G/B/Blk. The role of bit 7 as the CDP1869 PCB line is INFERRED from the manual." % (c - 128)))
 
-CC_CONTROL = {
-    0x80: ("Vertical tab", "Cursor up one row (ROM table entry $041C; the manual calls it 'vertical tab'). TESTED in Emma (2026-12-04): the next character appears one row up in the same column."),
-    0x81: ("Cursor left", "The manual (A.2) calls code 129 cursor left, but the ROM table entry $0373 increments the column and TESTED in the Emma emulator "
-                          "(2026-12-04, COMX_cursor_codes_test.bas): the cursor moves one column to the RIGHT. The manual's label is wrong or "
-                          "the two directions are swapped; not checked on a real machine."),
-    0x82: ("Line feed", "Moves the cursor down one row ($032C). TESTED in Emma (2026-12-04): the next character appears one row down in the same column."),
-    0x83: ("Cursor right", "The manual (A.2) calls code 131 cursor right, but the ROM table entry $0357 decrements the column and TESTED in the Emma emulator "
-                           "(2026-12-04): the cursor moves one column to the LEFT (the X overwrote the last character). Not checked on a real machine."),
-    0x84: ("Carriage return", "Moves the cursor to the start of the row ($0322; TESTED in Emma 2026-12-04: the next character appears in column 0 of the same row). Also handled before the table: the print routine compares the code with $0D first (CR) and $0A (LF), as in ASCII."),
-    0x85: ("Clear to end of screen", "Blanks from the cursor to the end of the screen (routine $0441-$0463 writes spaces up to the pointer in RB, then restores the cursor). TESTED in Emma (2026-12-04, COMX_clear_test.bas): from row 11 column 15 the rest of row 11 and the whole of rows 12-13 were blanked; the cursor does not move."),
-    0x86: ("Control-C", "Read from the keyboard: Control-C (the name of the key). As output the ROM table entry is $0357 (same as $83) and TESTED in Emma (2026-12-04): the cursor moves one column to the left. "
-                        "The 80-column board treats the same code as a delete (one column left and a space), see its layer."),
-    0x0A: ("Line feed", "Manual A.2 shows a graphic symbol for code 10, but the print routine (ROM $0258) compares the code with $0D and then with $0A before anything else "
-                        "(`XRI 0D; LBZ 0322; XRI 07; LBZ 032C`): printing code 10 moves the cursor down one row, the same as code 130. The symbol is reachable only as screen code (not through PRINT). Read from the ROM, not run."),
-    0x0D: ("Carriage return", "Manual A.2 shows a graphic symbol for code 13, but the print routine (ROM $0258) tests `$0D` first and branches to $0322: printing code 13 moves the cursor to the start of the row, "
-                             "the same as code 132. The symbol is reachable only as screen code (not through PRINT). Read from the ROM, not run."),
+CC_CONTROL = {   # code: (name in the manual or None, action, notes)
+    0x80: ("Vertical tab", "Moves the cursor up one row.",
+           "ROM table entry `$041C`. TESTED in Emma (2026-12-04): the next character appears one row up in the same column."),
+    0x81: ("Cursor left", "Moves the cursor one column to the right.",
+           "The manual (A.2) calls code 129 cursor left, but the ROM table entry `$0373` increments the column and TESTED in the Emma emulator "
+           "(2026-12-04, COMX_cursor_codes_test.bas): the cursor moves one column to the RIGHT. The manual's label is wrong or "
+           "the two directions are swapped; not checked on a real machine."),
+    0x82: ("Line feed", "Moves the cursor down one row.",
+           "ROM `$032C`. TESTED in Emma (2026-12-04): the next character appears one row down in the same column."),
+    0x83: ("Cursor right", "Moves the cursor one column to the left.",
+           "The manual (A.2) calls code 131 cursor right, but the ROM table entry `$0357` decrements the column and TESTED in the Emma emulator "
+           "(2026-12-04): the cursor moves one column to the LEFT (the X overwrote the last character). Not checked on a real machine."),
+    0x84: ("Carriage return", "Moves the cursor to the start of the row.",
+           "ROM `$0322`; TESTED in Emma 2026-12-04: the next character appears in column 0 of the same row. Also handled before the table: the print routine compares the code with `$0D`."),
+    0x85: ("Clear to end of screen", "Blanks from the cursor to the end of the screen.",
+           "ROM routine `$0441-$0463` writes spaces up to the pointer in RB, then restores the cursor. TESTED in Emma (2026-12-04, COMX_clear_test.bas)."),
+    0x86: (None, "Moves the cursor one column to the left.",
+           "As output the ROM table entry is `$0357` (same as `$83`) and TESTED in Emma (2026-12-04): the cursor moves one column to the left. "
+           "The 80-column board treats the same code as a delete (one column left and a space), see its layer."),
+    0x0A: (None, "Moves the cursor down one row.",
+           "Manual A.2 shows a graphic symbol for code 10, but the print routine (ROM `$0258`) compares the code with `$0D` and then with `$0A` before anything else "
+           "(`XRI 0D; LBZ 0322; XRI 07; LBZ 032C`): the same as code 130. The symbol is reachable only as screen code (not through PRINT). Read from the ROM, not run."),
+    0x0D: (None, "Moves the cursor to the start of the row.",
+           "Manual A.2 shows a graphic symbol for code 13, but the print routine (ROM `$0258`) tests `$0D` first and branches to `$0322`: "
+           "the same as code 132. The symbol is reachable only as screen code (not through PRINT). Read from the ROM, not run."),
 }
-CC_KEYBOARD = {
-    0x87: "Control-S", 0x88: "Joystick up", 0x89: "Joystick right", 0x8A: "Joystick down", 0x8B: "Joystick left",
-    0x8C: "Control-R", 0x8D: "Delete key",
-}
+# Codes the 80-column board treats differently: the core rows are the 40-column ones (mode COLUMNS_40), the rows of the board are COLUMNS_80.
+CC_COLUMNS_40 = {2, 6, 8, 10, 12, 13, 17, 20, 0x84, 0x85, 0x86}
+CC_KEYBOARD = {0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D}   # read from the keyboard (manual A.2): printed as glyphs by the ROM
+MODE_40_ID = ID + 4700
+
+
+def character_mode_rows():
+    yield dict(id=MODE_40_ID, layer_id=L_CORE, firmware_id=None, code="COLUMNS_40", name="40 columns", kind="DISPLAY",
+               description="The normal 40-column display; the 80-column board changes the output codes listed in its layer.")
+
 
 def character_code_rows():
     for c in range(256):
-        if (c <= 0x7F or c >= 0x90) and c not in (0x0A, 0x0D):
+        notes = None
+        name = None
+        action = None
+        unused = None
+        if (c <= 0x7F or c >= 0x90) and c not in (0x0A, 0x0D) or c in CC_KEYBOARD:
             base = c & 0x7F
+            kind = "PRINTABLE"
             if base < 32 or base >= 96:
-                what = "graphic symbol"
-                nm = "Graphic symbol %d" % base
+                name = "Graphic symbol %d" % base
             else:
-                what = "standard character"
-                nm = chr(base) if base != 32 else "Space"
-            r = dict(kind="PRINTABLE", screen_code=c, action=None, name=nm,
-                     notes="Printed as screen code %d (%s%s)." % (c, what, ", bit 7 set" if c >= 128 else ""))
+                name = chr(base) if base != 32 else "Space"
+            sc = c
+            if c in CC_KEYBOARD:
+                name = None
+                notes = "Manual A.2 lists it as a keyboard code, not as an output code; the ROM print routine (codes `$87` and above skip the control table, test at `$0278`) prints its glyph."
         elif c in CC_CONTROL:
-            nm, nt = CC_CONTROL[c]
-            r = dict(kind="CONTROL", screen_code=None, action=nm, name=nm, notes=nt)
-        elif c in CC_KEYBOARD:
-            r = dict(kind="CONTROL", screen_code=c, action="Keyboard code: " + CC_KEYBOARD[c], name=CC_KEYBOARD[c],
-                     notes="Manual A.2: read from the keyboard, not an output code. As output the ROM print routine "
-                           "(codes $87 and above skip the control table, test at $0278) prints it as screen code %d "
-                           "(glyph %d)." % (c, c & 0x7F))
+            kind = "CONTROL"; sc = None
+            name, action, notes = CC_CONTROL[c]
         else:
-            r = dict(kind="UNUSED", screen_code=c, action=None, name=None,
-                     notes="Blank in manual A.2 (neither output nor keyboard). The ROM prints it as screen code %d." % c)
-        if 0x80 <= c <= 0x8F and c not in CC_CONTROL and c not in CC_KEYBOARD and c not in (0x8E, 0x8F):
-            raise AssertionError(c)
-        r.update(id=CHARACTER_CODE_ID + c, layer_id=L_CORE, code=c, mode=None, evidence="INFERRED" if (0x86 <= c <= 0x8F or c in (0x0A, 0x0D)) else "MANUAL", operation="ADD", redefines_id=None)
+            kind = "UNUSED"; sc = c; unused = "DEFAULT_GLYPH"
+            notes = "Blank in manual A.2 (neither output nor keyboard)."
+        r = dict(kind=kind, screen_code=sc, action=action, name=name, notes=notes)
+        if unused:
+            r["unused_behaviour"] = unused
+        r.update(id=CHARACTER_CODE_ID + c, layer_id=L_CORE, code=c, mode=None,
+                 mode_id=MODE_40_ID if c in CC_COLUMNS_40 else None,
+                 evidence="INFERRED" if (0x86 <= c <= 0x8F or c in (0x0A, 0x0D)) else "MANUAL", operation="ADD", redefines_id=None)
+        extra = []
         if (c & 0x7F) in GLYPH_LOGO and (c <= 0x7F or c >= 0x90):
-            r["notes"] += " Glyph %d is part of the start-up logo (%s); see the glyph table." % (c & 0x7F, GLYPH_LOGO[c & 0x7F][0])
-        if c >= 0xDA and c <= 0xDF:
-            r["notes"] += " Manual A.2 prints the decimal column of this row wrongly (shifted by 2 from 'V' on); the hex value is the right one."
+            extra.append("Glyph %d is part of the start-up logo (%s); see the glyph table." % (c & 0x7F, GLYPH_LOGO[c & 0x7F][0]))
+        if 0xDA <= c <= 0xDF:
+            extra.append("Manual A.2 prints the decimal column of this row wrongly (shifted by 2 from 'V' on); the hex value is the right one.")
+        if extra:
+            r["notes"] = " ".join(([r["notes"]] if r["notes"] else []) + extra)
         yield r
-
 
 # ---------------------------------------------------------------------
 # Memory, program and variable layout, control structures, notes, limits (2026-12-04)
@@ -1707,6 +1735,9 @@ KEY_CODE_ROWS = (
 def charset_row(cs):
     r = dict(id=cs["id"], machine_id=COMX35, code=cs["code"], name=cs["name"], base_charset_id=cs.get("base"), language=None,
              width=cs["width"], height=cs["height"], description=cs["description"])
+    r.update(variant_kind="REVISION" if cs.get("base") else None, is_default=0 if cs["code"].startswith("COMX35_80COL") else 1,
+             selection=("The 80-column board hooks, installed by its ROM; [[CNTL]] + [[Q]] returns to 40 columns."
+                        if cs["code"].startswith("COMX35_80COL") else None))
     if cs["color"]:
         r.update(color_mode="row_bits", dot_bits="5-0", color_bits="7-6", default_palette_id=DEFAULT_PALETTE)
     else:
@@ -1785,7 +1816,7 @@ def glyph_rows(cs):
             gname = GLYPH_LOGO[code][0]
             notes.insert(0, (LOGO_INTRO + GLYPH_LOGO[code][1]).strip())
         yield dict(charset_id=cs["id"], code=code, bitmap=bm, inverse_of=inverse, unicode=uni.get("unicode"),
-                   unicode_name=uni.get("unicode_name"), no_unicode=uni.get("no_unicode", 0),
+                   unicode_name=uni.get("unicode_name"), unicode_evidence="INFERRED" if uni.get("unicode") else None, no_unicode=uni.get("no_unicode", 0),
                    unicode_pua=uni.get("unicode_pua"), pua_name=uni.get("pua_name"), name=gname,
                    notes=" ".join(notes) or None)
 
@@ -1845,7 +1876,7 @@ def generate():
                                     name_pattern=pattern, max_name_length=maxlen, significant_chars=sig,
                                     examples=examples, notes=notes, operation="ADD", redefines_id=None)))
     for e in ERROR_ROWS:
-        w(row("error", e))
+        w(row("error", dict(e, trappable=None)))
     for k in KEYWORD_ROWS:
         w(row("keyword", k))
     for t in TOKEN_ROWS:
@@ -1858,10 +1889,19 @@ def generate():
         w(row("palette", p))
     for pe in PALETTE_ENTRIES:
         w(row("palette_entry", pe))
+    for _cty, _std, _nt in (("HK", "PAL", "Sold in Hong Kong with the UHF PAL system."), ("US", "NTSC", "Sold in the U.S.A. with the VHF NTSC system."),
+                            ("CA", "NTSC", "Sold in Canada with the VHF NTSC system."), ("MX", "NTSC", "Sold in Mexico with the VHF NTSC system.")):
+        w(row("machine_market", dict(machine_id=COMX35, country=_cty, video_standard=_std, notes=_nt + " [2] sec. 1.1", evidence="MANUAL")))
+    for _cty, _nm in (("NL", "the Netherlands"), ("GB", "the United Kingdom"), ("SE", "Sweden"), ("FI", "Finland"), ("NO", "Norway"), ("IT", "Italy")):
+        w(row("machine_market", dict(machine_id=COMX35, country=_cty, video_standard="PAL", evidence="INFERRED",
+                                     notes="Released in %s (Wikipedia, article COMX-35); the manual says Europe is PAL. [2] sec. 1.1" % _nm)))
     for cs in CHARSETS:
         w(row("charset", charset_row(cs)))
         for g in glyph_rows(cs):
             w(row("glyph", g))
+        if cs["color"]:
+            w(row("charset_display", dict(charset_id=cs["id"], video_standard="PAL", rows_displayed=9, notes="The reset code tests the input line EF2 (`BN2` at `$0040`); the manual states two versions of the machine, PAL and NTSC, and PEEK (@41CA) tells which one it is: 9 here, with PEEK (@41C3) 128 (TESTED on the Emma 02). [2] p. 145", evidence="TESTED")))
+            w(row("charset_display", dict(charset_id=cs["id"], video_standard="NTSC", rows_displayed=8, notes="Only the first 8 rows are displayed; the ninth row is not. PEEK (@41CA) gives 8 and PEEK (@41C3) 136 on an NTSC machine (TESTED on the Emma 02). [2] p. 145", evidence="TESTED")))
     w(row("attribute", dict(id=ID + 4600, machine_id=COMX35, position=1, name="CFC (CTONE)", bits="3", scope="GLOBAL",
                             location="Bit 3 of the byte sent to the video chip with OUT 3 (copy at $41C0); set by CTONE (X), "
                                      "1 when X is not zero (ROM $0D7C-$0D94, INFERRED).",
@@ -1914,23 +1954,27 @@ def generate():
     for key, code, mod, label in KEY_CODE_ROWS:
         w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key=label, modifier=mod, code=code, read_with=None, keyword_id=None,
                                hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
-                               notes="Manual A.2 (graphic symbols, key pressed column): %s gives code %d." % (key, code),
+                               notes="Manual A.2 (graphic symbols, key pressed column).",
                                operation="ADD", redefines_id=None)))
     w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key="I", modifier="CNTL", code=9, read_with=None, keyword_id=None,
                            hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
-                           notes="Name from the Superboard manual p. 52 (CNTL-I inserts a space in the screen editor); code 9 follows the CNTL rule (letter - 64) and is not in manual A.2: INFERRED.",
+                           notes="Name from the Superboard manual p. 52 ([[CNTL]] + [[I]] inserts a space in the screen editor); code 9 follows the CNTL rule (letter - 64) and is not in manual A.2: INFERRED.",
                            operation="ADD", redefines_id=None)))
     w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key="SPACE", modifier=None, code=32, read_with=None, keyword_id=None,
                            hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                            notes="The space bar; its code is the ASCII 32 (INFERRED). The name SPACE is the one the manuals use (the SPACE bar in the memory modify of the box and in LIST).",
                            operation="ADD", redefines_id=None)))
+    w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key="0", modifier="SHIFT", code=64, read_with="KEY", keyword_id=None,
+                           hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
+                           notes="INFERRED from the keyboard drawing 7-001 of the Technical Manual [4] and the ROM input conversion table run on the internal emulator: the encoder gives the raw code 32 (hex 20) and the ROM converts it to the character 64, which KEY returns (IF KEY = 64). Not pressed on a machine.",
+                           operation="ADD", redefines_id=None)))
     for code, label, kmod in ((0x86, "C", "CNTL"), (0x87, "S", "CNTL"), (0x88, "Joystick up", None), (0x89, "Joystick right", None),
-                              (0x8A, "Joystick down", None), (0x8B, "Joystick left", None), (0x8C, "R", "CNTL"), (0x8D, "Delete key", None)):
+                              (0x8A, "Joystick down", None), (0x8B, "Joystick left", None), (0x8C, "R", "CNTL"), (0x8D, "DEL", None)):
         w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key=label, modifier=kmod, code=code, read_with=None, keyword_id=None,
                                hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                                notes="Manual A.2, special characters 128-143, column 'Read from keyboard'.", operation="ADD", redefines_id=None)))
     for tk, status, scope, nt in (
-            ("KEYBOARD_CODES", "PARTIAL", "layer", "Only the codes of manual A.2 for [[CNTL]]-letter, [[SHIFT]]-letter and the special keys; the key matrix is not read."),
+            ("KEYBOARD_CODES", "PARTIAL", "layer", "Only the codes of manual A.2 for [[CNTL]] + a letter, [[SHIFT]] + a letter and the special keys; the key matrix is not read."),
             ("VARIABLE_LAYOUT", "PARTIAL", "layer", "Sizes of the values from the manual; array header, string storage and number formats not read."),
             ("PROGRAM_LAYOUT", "COMPLETE", "layer", "Line format and end marker from the Technical Manual dump."),
             ("MUSICAL_NOTES", "PARTIAL", "layer", "56 notes with PAL and NTSC frequencies computed from the datasheet and the ROM divisors (rule in musical_note_rule); not measured."),
@@ -1944,6 +1988,8 @@ def generate():
           % (scope, L_CORE if scope == "layer" else COMX35, q(status), q(nt), q(tk)))
     for sc in screen_code_rows():
         w(row("screen_code", sc))
+    for cm in character_mode_rows():
+        w(row("character_mode", cm))
     for cc in character_code_rows():
         w(row("character_code", cc))
     w("INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, %d, 'COMPLETE', "

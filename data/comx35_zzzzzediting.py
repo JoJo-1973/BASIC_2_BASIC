@@ -35,7 +35,7 @@ TXT = lambda text: ("text", text)
 # config, part, operation code, what performs it (tuple or None), key_text/notes, evidence, source, page
 ROWS = [
     # ---- COMX line editor (V1.00) -------------------------------------------------------------------------------
-    (CFG_LINE, "ENTRY", "DELETE_CHAR", KEY("Delete key"), None, "The key moves the cursor back one place.", "MANUAL", SRC_INTRO, "p. 11"),
+    (CFG_LINE, "ENTRY", "DELETE_CHAR", KEY("DEL"), None, "The key moves the cursor back one place.", "MANUAL", SRC_INTRO, "p. 11"),
     (CFG_LINE, "ENTRY", "CANCEL_LINE", KEY("C", "CNTL"), None, "The cursor goes to the start of the next row and the typed line is ignored.", "MANUAL", SRC_INTRO, "p. 8, 11"),
     (CFG_LINE, "ENTRY", "END_LINE", None, "CR", None, "MANUAL", SRC_INTRO, "p. 7"),
     (CFG_LINE, "EDIT", "RECALL_LINE", ENT("EDIT", L_CORE), None, "Shows the line given by the argument and starts the edit mode.", "MANUAL", SRC_INTRO, "p. 55"),
@@ -60,6 +60,7 @@ ROWS = [
     (CFG_SB_FM, "EDIT", "RECALL_LINE", FWC("USB HISTORY"), None, "The last eight commands; the screen editor recalls them with the key above.", "MANUAL", SRC_SB, "p. 52"),
     (CFG_SB_FM, "EDIT", "COPY", KEY("X", "CNTL"), None, "The line of the cursor goes to a buffer of 96 characters; without a RAM chip the buffer of the recall key is used.", "MANUAL", SRC_SB, "p. 52"),
     (CFG_SB_FM, "EDIT", "PASTE", KEY("V", "CNTL"), None, "At the cursor.", "MANUAL", SRC_SB, "p. 52"),
+    (CFG_SB_FM, "EDIT", "CLEAR_SCREEN", KEY("T", "CNTL"), None, "The cursor goes to the top left. The F&M manual gives the key for its own editor; the Superboard manual does not list it.", "INFERRED", SRC_FM, "sec. 3"),
     # ---- F&M BASIC V2.00 (manual section 3) ---------------------------------------------------------------------
     (CFG_FM, "ENTRY", "AUTO_NUMBER", ENT("AUTO", L_FM), None, None, "MANUAL", SRC_FM, "p. 1"),
     (CFG_FM, "ENTRY", "CANCEL_LINE", KEY("C", "CNTL"), None, "Ignores the line where the cursor is.", "MANUAL", SRC_FM, "sec. 3"),
@@ -74,6 +75,7 @@ ROWS = [
     (CFG_FM, "EDIT", "DELETE_CHAR", KEY("W", "CNTL"), None, "From the cursor to the end of the line.", "MANUAL", SRC_FM, "sec. 3"),
     (CFG_FM, "EDIT", "INSERT", KEY("I", "CNTL"), None, "A place is made under the cursor.", "MANUAL", SRC_FM, "sec. 3"),
     (CFG_FM, "EDIT", "PUT_BACK", None, "CR", "Puts the line back in memory.", "MANUAL", SRC_FM, "sec. 3"),
+    (CFG_FM, "EDIT", "CLEAR_SCREEN", KEY("T", "CNTL"), None, "The cursor goes to the top left.", "MANUAL", SRC_FM, "sec. 3"),
 ]
 
 # config selected, from (None = any), firmware command syntax, notes

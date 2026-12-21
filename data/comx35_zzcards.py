@@ -26,6 +26,7 @@ from comx35 import q, row
 D = c.ID + 40000
 FW_PAR, FW_SER, FW_FM, FW_80, FW_USB10, FW_DOS, FW_RAM = D + 1, D + 2, D + 3, D + 4, D + 5, D + 6, D + 7
 FW_EPS, FW_EPS_SB, FW_PLOT = D + 8, D + 9, D + 10
+FW_BOX = D + 11
 SRC_PL_FOLDER, SRC_PL_DEMO, SRC_PL_EMMA, SRC_PL_DPL = D + 105, D + 106, D + 107, D + 108
 SRC_EPS = fwm.SRC_EPS
 SRC_RS232, SRC_FMPR, SRC_USB10 = D + 101, D + 102, D + 103
@@ -180,7 +181,16 @@ FIRMWARE = [
                      "version 1.1 differs from version 1.0 only in the version digit of the title text and in the shape of 11 characters of the character generator "
                      "(for example `$5E` is an arrow pointing up in 1.0 and a caret in 1.1); no other difference was found (the reason for the change is not stated).",
          notes="`CARD S` stores the slot of the card and starts it; `CARD Q` of the box restores the 40-column hooks. The code starts right after the title text: the manual gives a start one byte later, "
-               "which skips the first instruction, and both work because the start routine of the box already sets the register that instruction sets."),
+               "which skips the first instruction, and both work because the start routine of the box already sets the register that instruction sets. "
+               "The Reset key must not be used while the board is on: control goes back to the 40-column output. [60002] sec. 2.2.7"),
+    dict(id=FW_BOX, code="COMX35_EXPANSION_BOX_FIRMWARE", name="Expansion Box EPROM", kind="OTHER", no_machine=True,
+         rom_range="$1000-$17FF (Copy of the BASIC ROM with 8 bytes changed), $E800-$EFFF (Box firmware)",
+         module="COMX35_EXPANSION_BOX",
+         description="The 4 KB EPROM of the expansion box (file expansion.bin). Its first half replaces a part of the BASIC ROM, and its second half holds the box firmware, "
+                     "which handles `CARD` and `DOS` and finds the interface cards in the four slots.",
+         notes="The EPROM (2732) is chip-selected at `$E800-$EFFF` and at `$1600-$17FF`, manual 3.1; INFERRED by comparing the file with comx35.bin.",
+         areas=[("$000-$7FF", "$1000-$17FF", "Copy of the BASIC ROM with 8 bytes changed: `$1227-$122A` `POUT` becomes `CARD` (`$AD`), `$1558-$155B` handlers of `DOS` and `CARD` both become `$E817`"),
+                ("$800-$FFF", "$E800-$EFFF", "Box firmware (code up to about `$EDA5`, then `$FF`)")]),
     dict(id=FW_RAM, code="COMX35_RAM_CARD_FIRMWARE", name="Bank-Switched RAM Card Routines",
          rom_range="$E800-$EFFF (Expansion box ROM: the routines that select the RAM bank and tell which one is selected)", module="COMX35_RAM_CARD",
          description="The RAM card has no ROM of its own: choosing its bank is done by routines in the ROM of the expansion box. The box looks for the card by writing a test value in the card window of each slot "
@@ -279,8 +289,10 @@ def generate():
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
     for fw in FIRMWARE:
         w("INSERT INTO firmware (id, machine_id, hardware_module_id, code, name, kind, rom_range, description, notes) VALUES "
-          f"({fw['id']}, {c.COMX35}, (SELECT id FROM hardware_module WHERE code = {q(fw['module'])}), {q(fw['code'])}, {q(fw['name'])}, 'CARD_ROM', "
+          f"({fw['id']}, {'NULL' if fw.get('no_machine') else c.COMX35}, (SELECT id FROM hardware_module WHERE code = {q(fw['module'])}), {q(fw['code'])}, {q(fw['name'])}, {q(fw.get('kind', 'CARD_ROM'))}, "
           f"{q(fw['rom_range'])}, {q(fw['description'])}, {q(fw['notes'])});")
+        for _pos, (_fo, _cpu, _cont) in enumerate(fw.get("areas", ()), start=1):
+            w(row("firmware_rom_area", dict(firmware_id=fw["id"], position=_pos, file_offsets=_fo, cpu_address=_cpu, contents=_cont, notes=None, evidence="INFERRED")))
     node = (D + 300000) * 10
     par = D + 950
     pks = {}
@@ -400,7 +412,7 @@ def generate():
         w(row("syntax_node", dict(id=node, firmware_command_id=cid, parent_id=root, position=j, kind="LITERAL", text=t, attached=1 if j > 1 else 0)))
     access(FW_80, "CALL", "CALL (@C010)", "START", src=SRC_80_ROM, page="`$C010`")
     access(FW_80, "CARD", "CARD Sn", "START", par_=1, last=4, src=SRC_BOX_ROM, page="box handler $EB57",
-           notes="n is the slot (1-4) that holds the card: the box selects it, stores its slot byte in `$BF44` and calls `$C010` (card id 4). The number is mandatory (0 or 5 or more: syntax error).")
+           notes="n is the slot (1-4) that holds the card: the box selects it, stores its slot byte in `$BF44` and calls `$C010` (card id 4). The number is mandatory (0 or 5 or more: syntax error). `CARD S4` with the board in slot 4 starts it (the MC6845 window shows the screen) and `CARD Q` goes back to 40 columns (TESTED on the Emma 02); `CALL (@C010)` and `CALL (@C011)` did not start it in the same test.")
     access(FW_80, "CALL", "CALL (@C011)", "START", ev="MANUAL", src=col.SRC_MAN80, page="software reference",
            notes="The manual gives `$C011` as the start. The byte at `$C010` is `SEX R2` and the CALL handler (`$2C07`, `STXD`) already runs with X = R2, so starting at `$C011` has the same effect as `$C010` (checked in the code of both versions 1.0 and 1.1, not run).")
 
@@ -418,22 +430,11 @@ def generate():
         cmd_id[(fw, name)] = cid
 
     plain_command(FW_80, D + 4002, 2, "Leave the 80-column display", "CARD Q",
-                  "Statement of the expansion box that gives up the 80-column display: the BASIC goes back to the 40-column keyboard and screen routines (the same as the [[CNTL + Q]] key of the board). "
+                  "Statement of the expansion box that gives up the 80-column display: the BASIC goes back to the 40-column keyboard and screen routines (the same as the [[CNTL]] + [[Q]] key of the board). "
                   "Until it is done the 80-column display has priority over the 40-column one.",
                   "MANUAL", col.SRC_MAN80, "2.2.6", ["CARD", "Q"])  # no access row: the schema asks a number for CARD
     w("INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) SELECT %d, id, 'FULL', NULL FROM action WHERE code = 'SCREEN_80COL_QUIT';" % (D + 4002))
-    # keys of the board (the codes are CNTL + letter); the keyword mode types a word from a CNTL + letter key
-    KW = {1: "INPUT", 4: "DOSCAT", 5: "EDIT", 7: "LIST", 14: "NEW", 15: "PEEK", 16: "PR", 17: "POKE", 20: "CALL", 21: "CARD", 22: "DOSSAVE", 23: "DOSDEL", 24: "RUN", 25: "READ", 26: "RETURN"}
-    OWN = {2: "Inverse display: new characters are dark on a bright background; pressed again, back to normal.",
-           6: "Keyword mode on or off (not in the manual).",
-           8: "Home: clears the screen and puts the cursor at the top left.",
-           12: "Shift lock: lower case letters become upper case and the other way round; pressed again, back to normal.",
-           17: "Back to the 40-column display.", 20: "Self test of the board (ends with [[CNTL + Q]])."}
-    for code in sorted(set(KW) | set(OWN)):
-        eff = OWN.get(code, "")
-        if code in KW:
-            eff = (eff + " " if eff else "") + "In keyword mode, types the word `%s`." % KW[code]
-        w(row("firmware_input_key", dict(firmware_id=FW_80, code=code, effect=eff)))
+    # the keys of the board are key_code rows of the 80-column layer (comx35_zzzzzzzkeys.py)
     # ---- disk controller card: one command per form of the `DOS` statements (the entries of the DOS layer carry the details)
     for k, (name, syn, descr) in enumerate(DOS_COMMANDS, start=1):
         form = dos.FORMS[k - 1]
@@ -497,21 +498,21 @@ def generate():
         ("DSAVE", 0xC2D9, "Save the variables to the PC", "Saves the strings and arrays to a file of the PC; same word as in V1.2."),
         ("DLOAD", 0xC8C4, "Load the variables from the PC", "Loads the strings and arrays from a file of the PC; same word as in V1.2."),
         ("CAT", 0xC829, "List the PC directory", "Lists the directory of the PC; same word as in V1.2. The routine holds the heading of the directory list (`DIRECTORY :`, `FILE NAME TYPE SIZE`)."),
-        ("CD", 0xC604, "Change the PC directory", "Changes the directory of the PC; same word as in V1.2. The routine holds the message `INVALID DIRECTORY`."),
+        ("CD", 0xC604, "Change the PC directory", "Changes the directory of the PC; same word as in V1.2."),
         ("SAVE", 0xC614, "Save to the PC", "Sends a fixed block of 5,760 bytes of memory to the PC through the `USB` port, with no file name: the word presets the start of the block and its length and calls the sending routine of the card. The word is not in V1.2."),
         ("LOAD", 0xCBA2, "Load from the PC", "Receives a block of 5,760 bytes from the PC through the `USB` port into the same fixed area of memory as `USB SAVE`, with no file name. The word is not in V1.2."),
-        ("ROM", 0xC6C2, "Work with a ROM bank", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). Without a parameter it prints `CURRENT EPROM =` and `RAM BANK =` with the numbers; with a parameter it hands over to a routine of the Super Box ROM that was not traced, so it probably chooses the EPROM of the box. The word is not in V1.2."),
-        ("RAM", 0xC65E, "Work with a RAM bank", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). `USB RAM (n)` selects RAM bank n, 0 to 7; a bigger number prints `INVALID RAM BANK`. Without a number it prints the current EPROM and RAM bank, as `USB ROM` does. The word is not in V1.2, which has `CARD Bx`."),
+        ("ROM", 0xC6C2, "Work with a ROM bank", "The routine first checks that the Super Box is present. Without a parameter it prints `CURRENT EPROM =` and `RAM BANK =` with the numbers; with a parameter it hands over to a routine of the Super Box ROM that was not traced, so it probably chooses the EPROM of the box. The word is not in V1.2."),
+        ("RAM", 0xC65E, "Work with a RAM bank", "The routine first checks that the Super Box is present. `USB RAM (n)` selects RAM bank n, 0 to 7; a bigger number is an error. Without a number it prints the current EPROM and RAM bank, as `USB ROM` does. The word is not in V1.2, which has `CARD Bx`."),
         ("VER", 0xC88B, "Show the version", "Shows the version and the credits of the firmware (the routine holds the build text and the names of the designers); same word as in V1.2."),
-        ("MKDIR", 0xCA8F, "Create a PC directory", "Creates a directory on the PC; same word as in V1.2. The routine holds the message `COULD NOT CREATE DIRECTORY`."),
-        ("RMDIR", 0xCAF6, "Remove a PC directory", "Removes a directory on the PC; same word as in V1.2. The routine holds the message `COULD NOT DELETE DIRECTORY`."),
-        ("DEL", 0xC010, "Delete a file on the PC", "Deletes a file of the PC; same word as in V1.2. The routine holds the message `COULD NOT DELETE FILE`."),
+        ("MKDIR", 0xCA8F, "Create a PC directory", "Creates a directory on the PC; same word as in V1.2."),
+        ("RMDIR", 0xCAF6, "Remove a PC directory", "Removes a directory on the PC; same word as in V1.2."),
+        ("DEL", 0xC010, "Delete a file on the PC", "Deletes a file of the PC; same word as in V1.2."),
         ("SELECT", 0xCB9A, "Select a bank or slot", "A word that V1.2 does not have (it has `CARD Bx` and `CARD Sx`). Its table entry leads to the start-up routine of the card, the one that saves the registers and reads the word after `USB`, so `USB SELECT` probably runs like `CARD S4` (not run: da verificare)."),
         ("OLD", 0xCB2C, "Restore the old program", "Restores the program that `NEW` or a reset cleared; same word as in V1.2. After checking for the Super Box the routine jumps into the ROM of the box, to a routine that copies a block of 96 bytes into the system variables of the computer, which fits a restore of the program pointers (not run: da verificare)."),
-        ("CLOCKON", 0xCB39, "Show the clock", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). The routine changes the interrupt vector of the processor to the routine of the clock; V1.2 replaces the word with `USB CLOCK (x)`."),
-        ("CLOCKOFF", 0xCB4B, "Hide the clock", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). The routine puts the normal interrupt vector back, which removes the clock; V1.2 replaces the word with `USB CLOCK (x)`."),
-        ("JOYA", 0xCB6B, "Read joystick A", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). It reads the joystick input ports of the box into the result; V1.2 replaces the word with `USB JOY (x)`."),
-        ("JOYB", 0xCC56, "Read joystick B", "The routine first checks that the Super Box is present (`NO SUPER BOX FOUND` otherwise). It reads the second set of joystick inputs of the box into the result; V1.2 replaces the word with `USB JOY (x)`."),
+        ("CLOCKON", 0xCB39, "Show the clock", "The routine first checks that the Super Box is present. The routine changes the interrupt vector of the processor to the routine of the clock; V1.2 replaces the word with `USB CLOCK (x)`."),
+        ("CLOCKOFF", 0xCB4B, "Hide the clock", "The routine first checks that the Super Box is present. The routine puts the normal interrupt vector back, which removes the clock; V1.2 replaces the word with `USB CLOCK (x)`."),
+        ("JOYA", 0xCB6B, "Read joystick A", "The routine first checks that the Super Box is present. It reads the joystick input ports of the box into the result; V1.2 replaces the word with `USB JOY (x)`."),
+        ("JOYB", 0xCC56, "Read joystick B", "The routine first checks that the Super Box is present. It reads the second set of joystick inputs of the box into the result; V1.2 replaces the word with `USB JOY (x)`."),
         ("LINE", 0xCC78, "Use the line editor", "Same word as in V1.2, where without arguments it switches to the line editor of the COMX (and with five arguments it draws a line). The V1.0 routine sets a flag in RAM to 1 (the F&M screen editor tests a flag of this kind); what the V1.0 word accepts was not traced."),
         ("SCREEN", None, "Use the screen editor", "Same word as in V1.2, where without an argument it activates the F&M screen editor (and with a colour number it sets the background). The V1.0 routine clears the same flag in RAM and shows the text `CURRENT`; what the V1.0 word accepts was not traced."),
     ]

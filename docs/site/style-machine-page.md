@@ -1,6 +1,6 @@
 ---
 owner: chat "Interfaccia web"
-scope: standing style rules (M1-M21) of the machine page: sections, firmware sub-sections, Description, UI, General syntax, Commands, ROM range, colours, palettes, Title Case of names, sources table (the general rules G are in docs/STYLE_SITE.md); checked by tests/site_rules.py
+scope: standing style rules (M1-M25) of the machine page: sections, firmware sub-sections, Description, UI, General syntax, Commands, ROM range, colours, palettes, Title Case of names, sources table (the general rules G are in docs/STYLE_SITE.md); checked by tests/site_rules.py
 status: stable
 last_review: 2026-12-11
 cap: 15 KB
@@ -13,7 +13,7 @@ The general rules (G, T, E) are in `docs/STYLE_SITE.md`. Explanations: `docs/sit
 - M1 Order: BASIC information (always open), Dialects, firmware sections, Colours, Palettes. Everything else starts closed.
 - M2 Firmware sections: system firmware (MONITOR, OPERATING_SYSTEM, LOADER) first, then modules in slot order, then the
   peripherals they connect. A module with several firmware has one section for each, titled "<module name> – <firmware name>" (2026-12-05).
-- M3 Every firmware section has exactly the sub-sections Description, UI, General syntax, Commands, in this order. An empty one
+- M3 Every firmware section has exactly the sub-sections Description, UI, General syntax, Commands, in this order, and Errors after them when the firmware has errors (M25). An empty one
   shows the text "None".
 - M4 Description: first sentences of the description (never `firmware.notes` as a whole), connection facts (connected to,
   requires, enables the dialect) and always the table ROM range | Content: where the firmware is mapped and what is there,
@@ -76,3 +76,4 @@ The general rules (G, T, E) are in `docs/STYLE_SITE.md`. Explanations: `docs/sit
   words, without angle brackets (`CALL (@C10C, source, destination)`, `LIST [first line]`). Never the example values of the manual (they go in
   the description or in the notes); a parameter that may be omitted is in square brackets, so the syntax says what is required. Checked:
   brackets balanced, `<...>` only for choices, no braces, no literal value after the address of a `CALL`. (user decision, 2026-12-11)
+- M25 Sub-section Errors of a firmware section (user decision of 2026-12-21, D-0321, approved on a mockup; `firmware_errors` in `build_site.py`, rows of `error` with `firmware_id`): after Commands, a fifth sub-section, present only when the firmware has errors or warnings (the others always exist, M3); the summary shows the counts. Same tables as the panel of the dialect (A37): a line with the counts, the table of errors (column No. only when some error has a number; Message, Meaning, Raised by; no Layer, a firmware has none), "Errors that cannot be trapped" only when there are any, and "Warnings" (Message, Behaviour `once` / `repeats` / `becomes error N` linked to its row, Meaning, Raised by). Order as in the panel. Raised by: the commands of the firmware that raise it (`firmware_error_command` and the accesses `firmware_access.error_id`), linked to their row in Commands by the syntax; more than five on a collapsed count; none is the grey "none recorded" (a data gap). Messages are literal, in a code mark. The errors of a statement that a layer adds to the language stay in the layer (D-0324). Test `check_firmware_errors`.

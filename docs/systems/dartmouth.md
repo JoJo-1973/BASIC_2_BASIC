@@ -23,7 +23,7 @@ Related files: `dartmouth-limits-and-errors.md`, `dartmouth-card-basic.md`, `dar
 - 3rd edition: the **GE manual of January 1967** (Dartmouth's BASIC sold by GE on the GE-235) plus Wikipedia, since the Dartmouth 3rd edition manual is not available.
 - 4th edition: the Dartmouth manual of January 1968 (archive.org text; the PDF only to confirm).
 - Also cited: Kurtz's paper for HOPL I (1981, source [9], `Kurtz.pdf`), which quotes the complete 1st edition manual of June 1964 (with Part II), the 3rd edition manual (1966) and its Supplement (1967). It confirms the 14 statements and 10 functions of the 1st edition, lists 1-10 without DIM, INT truncation, and SGN, INT as floor and the unary minus of the 3rd edition, and says Dartmouth stopped developing the 3rd edition in 1965 (which explains DTSS-Win). It disagrees with the October manual on nested GOSUB in 1964 (open question).
-- Also cited: Kurtz's summary, the compiler listings BA-1..BA-3 ("telebasic rev. 1, 8 feb 65", source [7]) and DTSS-Win (the editor's copy: `C:\Users\stefa\Dropbox\Retrocomputing\B2B\DTSS-Win`).
+- Also cited: Kurtz's summary, the compiler listings BA-1..BA-3 ("telebasic rev. 1, 8 feb 65", source [7]) and DTSS-Win (installed in `tools/emulators/external/DTSS-Win/`, not part of the repository).
 
 ## What each edition adds
 

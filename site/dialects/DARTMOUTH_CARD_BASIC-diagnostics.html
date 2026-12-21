@@ -6,8 +6,8 @@
 <title>Diagnostics · Dartmouth Card BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797767927">
-<script src="../static/theme.js?v=1797767927"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797863214">
+<script src="../static/theme.js?v=1797863214"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -51,7 +51,7 @@
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">41</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">339</td></tr>
+      <td class="num">211</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
       <td class="num">32</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
@@ -59,7 +59,7 @@
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">57</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">536</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">408</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>5</small></h2>
@@ -572,7 +572,7 @@ END</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>339</small></h2>
+<h2 id="evidence">Evidence <small>211</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
@@ -586,8 +586,6 @@ END</code></td></tr>
 <td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">0</td></tr>
   <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
 <td class="num">7</td><td class="num hot">4</td><td class="num">40</td><td class="num"></td>      <td class="num">51</td></tr>
-  <tr><td><a href="#ev-character_code">Character codes</a></td>
-<td class="num">128</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">128</td></tr>
   <tr><td><a href="#ev-memory_pointer">Memory pointers</a></td>
 <td class="num"></td><td class="num hot">12</td><td class="num"></td><td class="num"></td>      <td class="num">12</td></tr>
   <tr><td><a href="#ev-control_structure">Loops and subroutines in memory</a></td>
@@ -750,11 +748,6 @@ END</code></td></tr>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LSS-200095.html">LSS</a></li>
   <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/NQU-200094.html">NQU</a></li>
 </ul>
-<h3 id="ev-character_code">Character codes <small>128 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/DARTMOUTH_CARD_BASIC.html#characters">0-127</a></li>
-</ul>
 <h3 id="ev-memory_pointer">Memory pointers <small>12 not tested</small></h3>
 
 <ul class="diag-ev-list">
@@ -859,8 +852,8 @@ END</code></td></tr>
 <table>
   <thead><tr><th>Table</th><th>Of</th><th>State</th><th>Notes</th></tr></thead>
   <tbody><tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#tables">Character codes</a></td><td>Card BASIC</td>
-      <td><span class="tag warning">to do</span></td><td>The rows shown are inherited from the Teletype version. On the cards: single quote for the double quote, multiple punch 5-8 for the semicolon <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 50.</span></a> The card codes are in card_code (from the table s2 of the compiler <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>, punches INFERRED); the codes of the printer are not entered (no source).</td></tr><tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#tables">Error messages</a></td><td>Dartmouth BASIC, 1st edition</td>
-      <td><span class="tag warning">partial</span></td><td>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a> (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. No statement of the language traps errors. INFERRED from the lists of statements <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a>.</td></tr><tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#tables">Variables in memory</a></td><td>Dartmouth BASIC, 1st edition</td>
+      <td><span class="tag warning">to do</span></td><td>The rows shown are those of the Teletype terminal. On the cards: single quote for the double quote, multiple punch 5-8 for the semicolon <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 50.</span></a> The card codes are in card_code (from the table s2 of the compiler <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>, punches INFERRED); the codes of the printer are not entered (no source).</td></tr><tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#tables">Error messages</a></td><td>Dartmouth BASIC, 1st edition</td>
+      <td><span class="tag warning">partial</span></td><td>Printed with the line number: <code>ILLEGAL FORMULA IN 30</code> <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a> (some messages without it, e.g. <code>NO DATA</code>). The May manual shows five messages; the others are from <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>. No statement traps errors. INFERRED from the lists of statements <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf</span></a> <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a>.</td></tr><tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#tables">Variables in memory</a></td><td>Dartmouth BASIC, 1st edition</td>
       <td><span class="tag warning">to do</span></td><td>Compiled program: to be taken from the listings <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a>. The manuals do not describe the memory of the time-sharing system: no memory areas or pointers are entered.</td></tr><tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#tables">Variables in memory</a></td><td>Dartmouth BASIC, 2nd edition</td>
       <td><span class="tag warning">partial</span></td><td>From the compiler listing of February 1965 <a class="ref" href="../machines/GE225.html#source-7">[7]<span class="ref-tip"><b>Dartmouth BASIC compiler listings (BA-1, BA-2, BA-3)</b><br>transcribed by Thomas E. Kurtz · 1965<br>https://dtss.dartmouth.edu/proofed/BASIC/</span></a> (BA-1 pp. 0-1, 17-18, 45; INFERRED): every number takes 2 words (floating point); variables are allocated downward from 17774 octal; a list without DIM takes 11 elements (22 words), a table 11 by 11 (242 words), subscripts from 0; the dimension table dimx holds, for each array letter, the location of the first element and the numbers of columns and rows. A number is two 20-bit words in the floating-point format of the GE-235: the exponent in the 9 high bits of the first word (bits 19-11, signed: -256 to 255; the mask mexp is 3774000 octal, BA-3 line 1045), the mantissa in the other 11 bits of the first word and the whole second word (31 bits with its sign; numbers are kept normalized); from the routines intchk (BA-2 lines 1470-1500: a negative exponent means not an integer, an exponent over 30 too) and con (BA-1 line 2219). The rows are not entered: the size of the fields of variable_layout_field is in bytes, and the GE-235 has 20-bit words. Pointers: see memory_pointer.</td></tr><tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#tables">Variables in memory</a></td><td>Card BASIC</td>
       <td><span class="tag warning">to do</span></td><td>Not documented.</td></tr><tr><td><a href="../dialects/DARTMOUTH_CARD_BASIC.html#tables">Program in memory</a></td><td>Dartmouth BASIC, 1st edition</td>
@@ -912,8 +905,8 @@ END</code></td></tr>
 <table>
   <thead><tr><th>Character set</th><th>Glyphs</th><th>With Unicode</th><th>No equivalent</th><th>of which with a private code point</th><th>Inverse copies</th><th>To do</th></tr></thead>
   <tbody>
-  <tr><td>Teletype ASR-33, US print head (reconstruction) (us)</td><td>64</td><td>64</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-  <tr><td>Teletype ASR-33, UK print head (reconstruction) (uk)</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>Teletype ASR-33, US print head (reconstruction) (en)</td><td>64</td><td>64</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>Teletype ASR-33, UK print head (reconstruction) (en)</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
   </tbody>
 </table>
 <h4>Hardware tables</h4>
@@ -936,7 +929,7 @@ END</code></td></tr>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797767927"></script>
-<script src="../static/search.js?v=1797767927"></script>
+<script src="../static/search_index.js?v=1797863214"></script>
+<script src="../static/search.js?v=1797863214"></script>
 </body>
 </html>

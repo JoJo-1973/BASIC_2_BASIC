@@ -750,3 +750,29 @@ table.errors details summary { cursor: pointer; color: var(--link, inherit); }
 table.keywords { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.4rem 0 0.8rem; }
 table.keywords th { font-weight: 400; color: var(--text-secondary); text-align: left; padding: 0.2em 0.4em; }
 table.keywords td { padding: 0.25em 0.4em; vertical-align: top; border-top: 1px solid var(--border); }
+
+/* Warnings (A37): second table of the Errors panel and second list of the entry page */
+table.errors.warnings td:nth-child(2) { white-space: nowrap; }
+h3.err-warnings { font-size: 0.95rem; margin: 0.8rem 0 0.2rem; }
+table.entry-warnings th:nth-child(2) { width: 16%; }
+
+/* A39: control codes of the dialect, grouped by code like the variable types */
+table.control-codes { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.4rem 0 0.8rem; }
+table.control-codes th { font-weight: 400; color: var(--muted); text-align: left; padding: 0.2em 0.4em; }
+table.control-codes td { vertical-align: top; padding: 0.2em 0.4em; }
+table.control-codes tr.grp-first td { border-top: 1px solid var(--border); }
+table.control-codes kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 0.3rem; background: var(--bg); }
+/* A39: popup of a glyph */
+.gpop { position: fixed; z-index: 1000; width: 17rem; max-width: calc(100vw - 16px); background: var(--paper); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.75rem; font-size: 0.85rem; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.gpop .gp-head { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 0.5rem; }
+.gpop .gp-glyph { min-width: 2.6rem; min-height: 2.6rem; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 6px; padding: 0.2rem; }
+.gpop .gp-glyph canvas { image-rendering: pixelated; color: var(--text); }
+.gpop .gp-glyph.gp-text { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; }
+.gpop .gp-title { margin: 0; font-weight: 600; }
+.gpop .gp-sub { margin: 0; color: var(--muted); font-size: 0.78rem; }
+.gpop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; }
+.gpop dt { color: var(--muted); }
+.gpop dd { margin: 0; }
+.gpop kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 0.3rem; background: var(--bg); }
+.gpop .gp-sw { display: inline-block; width: 0.75rem; height: 0.75rem; border: 1px solid var(--border); border-radius: 2px; margin-right: 0.3rem; vertical-align: -1px; }
+.gpop .gp-link { display: block; margin-top: 0.4rem; font-size: 0.78rem; }

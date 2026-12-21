@@ -6,8 +6,8 @@
 <title>Altair BASIC 2.0 (8K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797767927">
-<script src="../static/theme.js?v=1797767927"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797863214">
+<script src="../static/theme.js?v=1797863214"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -52,7 +52,7 @@
 <div class="bar-group"><span class="bar-label">Codes</span><a class="missing" href="#characters" data-panel title="Not entered yet">Character codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
   <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_2_0_8K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1095</small></a></div>
+  <a class="diagnostics" href="../dialects/ALTAIR_BASIC_2_0_8K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>1004</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -1327,7 +1327,7 @@
 
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">21 errors, 1 not raised by any recorded entry.</p>
+  <div class="panel-body"><p class="note">19 errors, 1 not raised by any recorded entry.</p>
 <div class="md"><p>Printed as <code>?</code> + code + <code>ERROR IN</code> + line number after a new line, e.g. <samp class="answer">?SN ERROR IN 10</samp> (table at 013EH, routine at 01E5H). In direct mode the line number is that of CURLIN, 0 (INFERRED). Every code is raised somewhere in the code; the descriptions come from the conditions, not from a manual. No statement traps errors (INFERRED from the list of statements).</p></div><div class="md"><p>18 codes in the table at 01A2H; printed as <code>?</code> + code + <code>ERROR</code>, plus <code>IN n</code> when a program runs, then <samp class="answer">OK</samp>. BREAK, REDO FROM START and EXTRA IGNORED are printed by their own routines. No statement traps errors (INFERRED from the list of statements). Every code is raised somewhere in the code; descriptions from the conditions.</p></div><table class="errors">
   <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th><th>Layer</th></tr></thead>
   <tbody>
@@ -1388,15 +1388,27 @@
   <tr id="err-BREAK"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BREAK</code></td><td>CTRL-C or STOP: the program stops and <samp class="answer">BREAK IN n</samp> is printed.</td>
       <td><span class="gap">none recorded</span></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr id="err-EXTRA IGNORED"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>EXTRA IGNORED</code></td><td>INPUT with more values than variables: the extra values are dropped and the program goes on.</td>
+  </tbody>
+</table>
+<h3>Warnings</h3>
+<p class="note">2 warnings: the program is not stopped.</p>
+<table class="errors warnings">
+  <thead><tr><th>Message</th><th>Behaviour</th><th>Meaning</th><th>Raised by</th><th>Layer</th></tr></thead>
+  <tbody>
+  <tr id="err-EXTRA IGNORED">
+      <td class="nowrap"><code>EXTRA IGNORED</code></td>
+      <td class="nowrap">once</td>
+      <td>INPUT with more values than variables: <samp class="answer">?EXTRA IGNORED</samp> is printed once, the extra values are dropped and the program goes on <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
       <td><a href="../entries/INPUT-400050.html">INPUT</a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
-  <tr id="err-REDO FROM START"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>REDO FROM START</code></td><td>INPUT of a value that is not a number: the whole INPUT is asked again.</td>
+  <tr id="err-REDO FROM START">
+      <td class="nowrap"><code>REDO FROM START</code></td>
+      <td class="nowrap">repeats</td>
+      <td>INPUT with a value that is not valid for its variable: <samp class="answer">?REDO FROM START</samp> is printed and the whole INPUT is asked again <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td>
       <td><a href="../entries/INPUT-400050.html">INPUT</a></td>
 <td class="layer"><code>ALTAIR_BASIC_2_0_8K_layer</code></td></tr>
   </tbody>
 </table>
-
 </div>
 </dialog>
 
@@ -2041,10 +2053,10 @@
       <td>No video output of its own: BASIC writes to a serial terminal chosen by the user (decision of Tassonomia, 2026-11-28).</td></tr>
   <tr><td rowspan="2">Character codes</td>      <td><code>ALTAIR_BASIC_1_0_core</code></td>
       <td class="st-complete">complete</td>
-      <td>Codes 0-127: what BASIC 1.0 does with each one <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a> and what the Teletype ASR-33, its console, does with it (ASR-33 facts copied from data/dartmouth.py). The screen code of a printable character is its ASCII code, the position on the typewheel: the glyphs are an open question (Tassonomia decision of 2026-11-28).</td></tr>
+      <td>What the line editor of BASIC 1.0 does with the codes 00H-0FH, 40H and 5FH <a class="ref" href="../machines/ALTAIR_8800.html#source-1">[1]<span class="ref-tip"><b>Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>; the other codes and what the terminal does with them are those of the Teletype ASR-33 (shared firmware).</td></tr>
   <tr>      <td><code>ALTAIR_BASIC_2_0_8K_layer</code></td>
       <td class="st-complete">complete</td>
-      <td>Codes 00H-1FH and 7DH-7FH replaced: the line editor of 2.0 ignores them, <kbd>CTRL</kbd> + <kbd>C</kbd> and <kbd>CTRL</kbd> + <kbd>O</kbd> have a role <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
+      <td>The line editor of 2.0 ignores the codes 00H-1FH and 7DH-7FH, except 03H, 07H, 0DH and 0FH <a class="ref" href="../machines/ALTAIR_8800.html#source-6">[6]<span class="ref-tip"><b>Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)</b><br>BASIC 2 BASIC, chat &#34;Altair BASIC&#34; · 2026</span></a>.</td></tr>
   <tr><td rowspan="1">Screen codes</td>      <td><code>ALTAIR_8800</code></td>
       <td class="st-not_applicable">does not exist</td>
       <td>No video memory.</td></tr>
@@ -2116,8 +2128,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797767927"></script>
-<script src="../static/search.js?v=1797767927"></script>
-<script src="../static/dialect.js?v=1797767927"></script>
+<script src="../static/search_index.js?v=1797863214"></script>
+<script src="../static/search.js?v=1797863214"></script>
+<script src="../static/dialect.js?v=1797863214"></script>
 </body>
 </html>

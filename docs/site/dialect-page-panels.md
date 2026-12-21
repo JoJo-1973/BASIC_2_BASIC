@@ -22,7 +22,7 @@ cap: 15 KB
 
 ## How to type a character
 
-- In the "Character codes" panel, a cell whose code is given by a key of the keyboard codes (`key_code`, same machine or all machines) has a dot in the corner and "typed with: ..." in the tooltip (e.g. `RETURN; CTRL + M`). The plane is listed in "typed with".
+- In the "Character codes" panel, a cell whose code is given by a key of the keyboard codes (`key_code`, same machine or all machines) has a dot in the corner and "Typed as" in the popup of the glyph (e.g. `RETURN`, `CNTL + M`).
 - For a token cell, also the keys that enter its keyword (`key_code.keyword_id`, ZX80 K mode).
 - A cell without a dot only means that the keyboard codes of the dialect do not list a key for it. Keyboard codes exist today for ZX80, Apple I, Dartmouth (ASR-33), Altair and COMX-35.
 
@@ -41,7 +41,7 @@ cap: 15 KB
 - **Punched-card codes** (`#cards`, only when the dialect has them): a grid like the character codes, one cell per value read by the card reader (16 per row, one grid per machine): character, punches and software code, with name, value, machine, notes and "to verify" in the tooltip; rows without `value` and the notes are listed under the grid.
 - **Procedures** (`#procedures`): the procedures of the dialect with their numbered steps (at most 4) or only the description (`MENTION_ONLY`).
 - **Musical notes** (`#notes`): the notes of the dialect; the machine page links here.
-- **Character codes** (`#characters`): the grids, with colour, base sets and revisions described in `docs/site/design-rules.md`.
+- **Character codes** (`#characters`): the grids, with colour, base sets and revisions described in `docs/site/design-rules.md`, the popup of a glyph and the table Control codes (rules A39-A41 in `docs/site/style-dialect-panels-codes.md`).
 
 ## See also
 

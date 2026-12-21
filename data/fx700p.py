@@ -82,18 +82,18 @@ OTHER_MACHINES = [
          notes="The FX-700P with less memory: 544 steps, 26 memories expandable to 94; with the OR-1 RAM pack "
                "as much as the FX-700P (222 memories, 1,568 steps: PB-100 manual, section on memory, and PC-4 service manual; "
                "the specifications page of the PB-100 manual reads 1,668 in its text layer). Keys with one or "
-               "two operations ([[SHIFT]]); the functions have no [[F]] key and are typed letter by letter."),
+               "two operations ([[S]]); the functions have no [[F]] key and are typed letter by letter."),
     dict(id=ID + 3, code="TRS80_PC4", name="Tandy Radio Shack TRS-80 PC-4", manufacturer="Tandy Radio Shack", char_encoding="PROPRIETARY", **SAME_FACTS,
          year=1983,
          cpu="Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)", notes="The Casio PB-100 sold under the Radio Shack name."),
 ]
 DIALECT = dict(id=2, code="CASIO_FX700P", name="Casio FX-700P BASIC", version=None, author="Casio", year=None,
                description="The BASIC of the Casio FX-700P pocket computer, shared with the PB-100 and the TRS-80 PC-4: "
-                           "statements and functions are typed with the S and F keys, there is no LET, and comparisons "
+                           "statements and functions are typed with the [[S]] and [[F]] keys, there is no LET, and comparisons "
                            "are only possible inside IF.",
                notes="BASIC of a programmable calculator: numeric variables A-Z, character variables A$-Z$ "
                      "of up to 7 characters and the exclusive character variable $ of up to 30. The same "
-                     "BASIC runs on the Casio PB-100 (less memory, no F key for the functions) and on its "
+                     "BASIC runs on the Casio PB-100 (less memory, no [[F]] key for the functions) and on its "
                      "rebrandings TRS-80 PC-4 and Olympia OP-544. Memory addresses in the tables are those "
                      "of the FX-700P.")
 LAYER = dict(id=2, code="FX700P_core", name="Casio FX-700P BASIC", kind="CORE", author="Casio", year=None)
@@ -154,6 +154,16 @@ SOURCES = [
     (ID + 15, "TRS-80 PC-4 Cassette Interface Owner's Manual (Cat. No. 26-3651)", "Tandy / Radio Shack", "Tandy / Radio Shack", None, "MANUAL", None,
      "Local copy data/sources/fx700p/PC-4_Cassette_Interface_Owners_Manual_19xx_Tandy_text.pdf (24 pages). The cassette "
      "interface sold with the PC-4 (year not stated)."),
+    (ID + 16, "Casio FX-700P keyboard (photo)", None, None, None, "WEB", None,
+     "High-resolution photo of the keyboard, added by the editor on 2026-12-20 (local copy data/sources/fx700p/FX700p.jpg). "
+     "The keys are labelled S and F; the keywords are printed above (S) and below (F) the letter keys."),
+    (ID + 17, "Casio PB-100 keyboard (photo)", None, None, None, "WEB", None,
+     "Photo of the keyboard, added by the editor on 2026-12-20 (local copy data/sources/fx700p/pb100.jpg). The key S has "
+     "the legend SHIFT beside it and there is no F key."),
+    (ID + 18, "TRS-80 PC-4 keyboard (photo)", None, None, None, "WEB", None,
+     "High-resolution photo of the keyboard, added by the editor on 2026-12-20 (local copy "
+     "data/sources/fx700p/Tandy_PC-4_pocket_computer.jpg). The key S has the legend SHIFT beside it and there is no F key; "
+     "the keywords printed above the letter keys differ from those of the FX-700P and the PB-100."),
 ]
 
 # Formal model of the types (user answers 2026-12-14): REAL is a single-precision (SINGLE) decimal floating-point number,
@@ -162,7 +172,7 @@ TYPE_FORMAL = {
     "REAL": dict(standard_type_id=6, point_kind="FLOATING", is_bcd=1, mantissa_digits=12, is_signed=1,
                  signed_evidence="MANUAL", exponent_digits=2, exponent_min=-99, exponent_max=99),
     "STRING": dict(standard_type_id=8, max_length=7),
-    "EXCLUSIVE_STRING": dict(standard_type_id=8, max_length=30),
+    "EXCLUSIVE_STRING": dict(standard_type_id=8, max_length=30, variable_use="SCALAR_ONLY"),
 }
 # Conversion functions: (entry, form position) -> (from standard type, to standard type, mode, note, evidence)
 CONVERSIONS = {
@@ -196,7 +206,7 @@ FEATURES = [
     ("INTEGER_CONVERSION", "Truncation (the decimal part is cut off)", False,
      "Stated for the line and area numbers of GOTO and GOSUB, the position of CSR and the arguments of MID."),
     ("MODAL_KEYBOARD", "Both", False,
-     "With S the alphabet keys give statements (one-key commands), with F functions; "
+     "With [[S]] the alphabet keys give statements (one-key commands), with [[F]] functions; "
      "everything can also be typed letter by letter."),
     ("TAB_ZONE_WIDTH", "None", False,
      "After ',' the next item is shown on a cleared display, after ';' it follows the previous one."),
@@ -350,7 +360,7 @@ KEYWORDS = [
 
 # Abbreviations: the key combination that types each keyword (manual pp. 5-7).
 # "S + key" = shift-in mode, "F + key" = function mode; the key is named by its
-# main symbol. EE is the exponent key. Keywords not listed: typed letter by letter.
+# main symbol. E (in a box) is the exponent key. Keywords not listed: typed letter by letter.
 # They go to key_code: S keys on all the machines, F keys on the FX-700P only.
 _ABBR_RAW = {
     # S + alphabet keys: one-key commands
@@ -365,13 +375,22 @@ _ABBR_RAW = {
     "RAN#": "F + N", "CSR": "F + M",
     # other keys
     "≥": "S + +", "≤": "S + -", ">": "S + *", "<": "S + /", "≠": "S + =",
-    "↑": "S + .", "π": "S + EE",
+    "↑": "S + .", "π": "S + E",
     "+": "+", "-": "-", "*": "*", "/": "/", "=": "=",
 }
 
+# Keyboard photos (sources [16] [17] [18], 2026-12-20): the operators and pi are the same on the three machines; the
+# PB-100 has RUN on N and LIST on B; the PC-4 has its own layout of the keywords above the letter keys.
+_OPS_RAW = {k: _ABBR_RAW[k] for k in ("≥", "≤", ">", "<", "≠", "↑", "π")}
+_PB_RAW = {k: v for k, v in _ABBR_RAW.items() if not v.startswith("F + ")}
+_PB_RAW.update({"RUN": "S + N", "LIST": "S + B"})
+_PC4_RAW = dict(_OPS_RAW, GOSUB="S + A", RETURN="S + S", GOTO="S + D", FOR="S + F", TO="S + G", NEXT="S + H",
+                IF="S + J", THEN="S + K", LIST="S + L", PRINT="S + Z", INPUT="S + X", CLEAR="S + C", DEFM="S + V",
+                LOAD="S + B", SAVE="S + N", RUN="S + M")
+KEYSETS = {ID * 0 + 2: _ABBR_RAW, ID + 2: _PB_RAW, ID + 3: _PC4_RAW}      # machine id -> {keyword: key combination}
 # PB-100 and TRS-80 PC-4 (PC-4 manual pp. 5-6, the same as the PB-100 manual; images from the
 # editor, who read the key legends): the shift-in keys are those of the FX-700P (S + A = GOSUB,
-# ..., S + . = ↑, S + EE = π), but there is no F key: the functions are typed letter by letter.
+# ..., S + . = ↑, S + E = π), but there is no F key: the functions are typed letter by letter.
 
 # Tokens (source [5]): one byte, from $80. Operators and π are character codes,
 # not tokens: their code is given too, with a note.
@@ -473,7 +492,7 @@ VARIABLE_LAYOUT_EVIDENCE = "MANUAL"
 # Bitmaps: 7 bytes in hexadecimal, one row per byte, bit 7 = leftmost pixel
 # (only bits 7-3 are used). Codes from $80 are tokens: there are no glyphs.
 # ---------------------------------------------------------------------
-CHARSET = dict(id=ID + 1, code="FX700P_LCD", name="LCD character set", width=5, height=7,
+CHARSET = dict(id=ID + 1, code="FX700P_LCD", name="LCD character set", width=5, height=7, is_default=1,
                description="128 characters of 5x7 dots: capital and small letters, digits, operators and symbols. "
                            "The order of the glyphs is the internal character code, which is not ASCII.")
 
@@ -517,8 +536,11 @@ CODE_NOTES = {
 
 def fx700p_glyphs(charset_id):
     for code in range(128):
-        yield dict(charset_id=charset_id, code=code, bitmap=FX700P_GLYPHS[code],
-                   name=FX700P_NAMES.get(code), **ut.glyph_unicode(FX700P_UNICODE_TABLE, code))
+        g = dict(charset_id=charset_id, code=code, bitmap=FX700P_GLYPHS[code],
+                 name=FX700P_NAMES.get(code), **ut.glyph_unicode(FX700P_UNICODE_TABLE, code))
+        if g.get("unicode"):
+            g["unicode_evidence"] = "INFERRED"
+        yield g
 
 
 def fx700p_screen_codes(machine_id):
@@ -527,23 +549,23 @@ def fx700p_screen_codes(machine_id):
         yield dict(machine_id=machine_id, code=code, glyph_code=code)
 
 
-def fx700p_character_codes():
+def fx700p_character_codes(keyword_id):
     """Rows of the character_code table for the 256 codes."""
     token_of = {int(v, 16): k for k, v in TOKENS.items() if k not in CHARACTER_TOKENS}
     for code in range(256):
         r = dict(layer_id=LAYER["id"], code=code, evidence="MANUAL", notes=CODE_NOTES.get(code))
         if code in BLANK_CODES:
-            r.update(kind="UNUSED", evidence="INFERRED",
+            r.update(kind="UNUSED", evidence="INFERRED", unused_behaviour="DEFAULT_GLYPH", screen_code=code,
                      notes=r["notes"] or "Blank in the image of the glyphs: probably not used.")
         elif code < 128:
             r.update(kind="PRINTABLE", screen_code=code)
         elif code in token_of:
-            r.update(kind="TOKEN", name=token_of[code])
+            r.update(kind="PRINTABLE", is_token=1, keyword_id=keyword_id[token_of[code]])
         elif code == 0xFE:
-            r.update(kind="CONTROL", name="Statement separator", action="Separates two statements on a line",
+            r.update(kind="CONTROL", action="Separates two statements on a line",
                      notes="The colon of a multistatement; the printable colon is $5F.")
         elif code == 0xFF:
-            r.update(kind="CONTROL", name="End of line", action="Ends a program line")
+            r.update(kind="CONTROL", action="Ends a program line")
         else:
             r.update(kind="UNUSED", evidence="INFERRED", notes="Not used by bas2fx70.")
         yield r
@@ -575,7 +597,7 @@ LAYER_TABLES = [
                                    "The end of each program area ($E0) is assumed."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "The command list has no sound command."),
     ("EDITING", "PARTIAL", "One editor of class RECALL, from the PB-100 manual [12], which describes the same editing. The key symbols "
-                           "are damaged in the scan, so the key names are to verify."),
+                           "are damaged in the scan: the keys are identified on the keyboard photos [16]."),
     ("CONTROL_STRUCTURES", "COMPLETE", "FOR and GOSUB only, from the table layouts of the data formats page. [7] The order of the fields "
                                        "in the FOR entry and the details of how NEXT finds its entry are not stated."),
 ]
@@ -767,7 +789,7 @@ ENTRIES = [
            "variable": dict(descr="Variable that receives the typed value.")},
           [("IO_INPUT", "FULL", None)], orig="INPUT variable string",
           descr="For a number an expression or a variable can be typed (`14*25`, `X`).")],
-      notes="[[AC]] does not end the wait for input; [[MODE]] [[0]] stops the program.", page="51"),
+      notes="[[AC]] does not end the wait for input; [[MODE]] then [[0]] stops the program.", page="51"),
     E("PRINT", "STATEMENT", "Shows numbers and strings on the display.", [
         F(S(K("PRINT"),
             C(S(K("CSR"), P("position")), P("item", "NUM_EXPR"), P("item", "STR_EXPR")),
@@ -838,7 +860,7 @@ ENTRIES = [
         F(S(K("MODE"), P("printer", "NUM_LITERAL")),
           {"printer": dict(descr="Number switching printing on or off.", allowed=[("7", "printing on (PRT)"), ("8", "printing off")])},
           [("HW_PRINTER_ON", "FULL", "MODE 7"), ("HW_PRINTER_OFF", "FULL", "MODE 8")], title="Printer")],
-      notes="With the [[MODE]] key, [[MODE]] [[0]] (RUN), [[1]] (WRT), [[2]] and [[3]] (trace on and off) and [[MODE]] [[.]] (extension, small "
+      notes="With the [[MODE]] key, [[MODE]] then [[0]] (RUN), [[1]] (WRT), [[2]] and [[3]] (trace on and off) and [[MODE]] then [[.]] (extension, small "
             "letters and symbols) are key operations. After `MODE 7`, write `MODE 8` before the end of the program.",
       page="47"),
     E("SET", "STATEMENT", "Chooses how many significant digits or decimal places the numbers are shown with.", [
@@ -1198,8 +1220,8 @@ _REF = re.compile(r"(?<!\[)\[(\d+)\](?!\])")
 
 def cite(t):
     """A26: a source reference goes after the full stop of its sentence: `text. [1] [7]`."""
-    if not _REF.search(t):
-        return t
+    if not _REF.search(t) or re.search(r"\[\d+\]\s+(?:pp?\.|sec\.)", t):
+        return t        # already written as `text. [n] p. 5`
     parts = re.split(r"(?<=[^\s.])\.(?=\s+(?:[A-Z`(\"{\\]|\[\d))", t)
     items = []
     for i, sent in enumerate(parts):
@@ -1255,18 +1277,20 @@ def row(table, values):
 EDITOR_CONFIG = dict(id=ID + 1, code="LINE_EDITOR", name="Line editor", editor_class="RECALL", is_default=1,
                      notes="Works in the WRT mode, with a program area designated. LIST n brings a line back.")
 EDITOR_ROWS = [
-    ("ENTRY", "DELETE_CHAR", None, "DEL", "Key symbol damaged in the scan: to verify.", "INFERRED", "19"),
-    ("ENTRY", "CANCEL_LINE", None, "AC", "Key not named in the readable text: to verify.", "INFERRED", None),
-    ("ENTRY", "END_LINE", None, "EXE", "Key symbol damaged in the scan: to verify.", "INFERRED", "36"),
+    ("ENTRY", "DELETE_CHAR", None, "[[DEL]]", "Key identified on the keyboard photos. [16]", "INFERRED", "19"),
+    ("ENTRY", "CANCEL_LINE", None, "[[AC]]", "Key identified on the keyboard photos. [16]", "INFERRED", None),
+    ("ENTRY", "END_LINE", None, "[[EXE]]", "Key identified on the keyboard photos. [16]", "INFERRED", "36"),
     ("EDIT", "RECALL_LINE", "LIST", None, None, "MANUAL", "34-35"),
-    ("EDIT", "CHOOSE_LINE", "LIST", "Line number after LIST; a cursor key steps to the next line", "Which key steps: to verify.", "MANUAL", "34"),
+    ("EDIT", "CHOOSE_LINE", "LIST", "Line number after LIST", None, "MANUAL", "34"),
+    ("EDIT", "CHOOSE_LINE", None, "[[EXE]] on a line that has not been changed", "Shows the next line. Key identified on the keyboard photos. [16]", "INFERRED", "34"),
+    ("EDIT", "CHOOSE_LINE", None, "[[S]] then [[EXE]]", "Shows the previous line. Statement of the user, not in the pages read. Not tested.", "INFERRED", None),
     ("EDIT", "MOVE_CURSOR", None, "Cursor keys, left and right", "Held for more than 1 second the cursor moves continuously.", "MANUAL", "18, 35"),
     ("EDIT", "REPLACE_CHAR", None, "Type over the character at the cursor", None, "MANUAL", "18"),
-    ("EDIT", "INSERT", None, "INS", "Opens one character space. Key symbol damaged in the scan: to verify.", "INFERRED", "19"),
-    ("EDIT", "DELETE_CHAR", None, "DEL", "Key symbol damaged in the scan: to verify.", "INFERRED", "19"),
-    ("EDIT", "PUT_BACK", None, "EXE", "Without it only the display changes. Key symbol damaged in the scan: to verify.", "INFERRED", "35"),
-    ("EDIT", "CANCEL_LINE", None, "AC", "Releases the change condition of a line. Key symbol damaged in the scan: to verify.", "INFERRED", "37"),
-    ("EDIT", "DELETE_LINE", None, "Line number alone, then EXE", None, "MANUAL", "38"),
+    ("EDIT", "INSERT", None, "[[S]] then [[DEL]]", "Opens one character space. The legend INS is printed above [[DEL]]; that it is reached with [[S]] is to verify. [16]", "INFERRED", "19"),
+    ("EDIT", "DELETE_CHAR", None, "[[DEL]]", "Key identified on the keyboard photos. [16]", "INFERRED", "19"),
+    ("EDIT", "PUT_BACK", None, "[[EXE]]", "Without it only the display changes. Key identified on the keyboard photos. [16]", "INFERRED", "35"),
+    ("EDIT", "CANCEL_LINE", None, "[[AC]]", "Releases the change condition of a line. Key identified on the keyboard photos. [16]", "INFERRED", "37"),
+    ("EDIT", "DELETE_LINE", None, "Line number alone, then [[EXE]]", None, "MANUAL", "38"),
 ]
 
 
@@ -1312,8 +1336,6 @@ def generate():
             w(row("glyph", g))
         for sc in fx700p_screen_codes(m["id"]):
             w(row("screen_code", sc))
-    for cc in fx700p_character_codes():
-        w(row("character_code", cc))
     w("")
     for area, name, kind, fixed, points in MEMORY_POINTERS:
         w(row("memory_pointer", dict(layer_id=layer_id, area=area, name=name, kind=kind, fixed_value=fixed,
@@ -1379,7 +1401,7 @@ def generate():
     w("")
     error_codes = {x[0] for x in ERRORS}
     for code, number, descr in ERRORS:
-        w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"ERR{number}", description=descr)))
+        w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"ERR{number}", description=descr, trappable=None)))
     w(row("function_call_precedence", dict(layer_id=layer_id, kind="INTRINSIC", precedence=6, evidence="MANUAL",
                                            source_id=SRC_MANUAL, page="10",
                                            notes="Functions are calculated first, before the power.")))
@@ -1389,28 +1411,42 @@ def generate():
                                  cause=cause, verified=verified)))
     w("")
     keyword_id = {}
-    assert set(_ABBR_RAW) <= {k[0] for k in KEYWORDS}, set(_ABBR_RAW) - {k[0] for k in KEYWORDS}
+    assert all(set(ks) <= {k[0] for k in KEYWORDS} for ks in KEYSETS.values()), KEYSETS
     assert set(TOKENS) <= {k[0] for k in KEYWORDS}, set(TOKENS) - {k[0] for k in KEYWORDS}
     for i, (text, notes) in enumerate(KEYWORDS, start=1):
         keyword_id[text] = ID + i
         w(row("keyword", dict(id=ID + i, layer_id=layer_id, text=text, notes=notes)))
-        # a keyword with no key combination on a machine keeps an empty abbreviation row; the combinations are in key_code
-        for m in machines:
-            v = _ABBR_RAW.get(text, "")
-            if " + " not in v or (v.startswith("F + ") and m is not MACHINE):
-                w(row("abbreviation", dict(keyword_id=ID + i, machine_id=m["id"], text="")))
+        # the key sequences are in key_code; a keyword without one has no row (user, 2026-12-21)
         if text in TOKENS:
             w(row("token", dict(keyword_id=ID + i, hex_value=TOKENS[text],
                                 notes="Character code, not a token." if text in CHARACTER_TOKENS else None)))
-    # keys that type the keywords: S = shift-in (all the machines), F = function mode (FX-700P only)
-    for text, v in _ABBR_RAW.items():
-        if " + " not in v:
-            continue
-        mod, key = v.split(" + ")
-        shared = mod == "S"
-        w(row("key_code", dict(layer_id=layer_id, machine_id=None if shared else MACHINE["id"], key=key,
-                               modifier="SHIFT" if shared else "F", keyword_id=keyword_id[text],
-                               notes="[1] pp. 5-7 [12] p. 7 [13] pp. 5-6" if shared else "[1] pp. 5-7")))
+    for cc in fx700p_character_codes(keyword_id):
+        w(row("character_code", cc))
+    # keys that type the keywords, from the photos of the keyboards: one row for all the machines when they agree,
+    # else one row per machine
+    NOTE_OF = {MACHINE["id"]: "[1] pp. 5-7 [16]", OTHER_MACHINES[0]["id"]: "[17]", OTHER_MACHINES[1]["id"]: "[18]"}
+    for text, _n in KEYWORDS:
+        combos = {}
+        for m in machines:
+            v = KEYSETS[m["id"]].get(text, "")
+            if " + " in v:
+                combos.setdefault(v, []).append(m["id"])
+        for v, ids in combos.items():
+            mod, key = v.split(" + ")
+            state = "Shift-in mode" if mod == "S" else "Function mode"
+            groups = [(None, "Keyboard photos. [16] [17] [18]")] if len(ids) == len(machines) else \
+                     [(mid, NOTE_OF[mid]) for mid in ids]
+            if key == "E":
+                groups = [(g, "The exponent key (E in a box), not the letter E. " + n) for g, n in groups]
+            for mid, note in groups:
+                w(row("key_code", dict(layer_id=layer_id, machine_id=mid, key=key, plane_state=state,
+                                       keyword_id=keyword_id[text], notes=note)))
+    # the keys pressed BEFORE the key to modify (manual: "and then"): they set the plane_state of the next key
+    w(row("key_code", dict(layer_id=layer_id, machine_id=None, key="S", is_modifier=1,
+                           notes="Pressed before the key, not together. On the PB-100 and PC-4 the legend SHIFT is printed "
+                                 "where the FX-700P has the [[F]] key; it is only informative. [1] pp. 5-7 [16] [17] [18]")))
+    w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], key="F", is_modifier=1,
+                           notes="Pressed before the key, not together. [1] pp. 5-7 [16]")))
     w("")
 
     names = [(e["name"], e["cat"]) for e in ENTRIES]
