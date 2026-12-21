@@ -18,7 +18,7 @@ The explanations are in `docs/site/` (machine-page, generator-status, design-rul
 | File | Rules |
 |---|---|
 | `docs/STYLE_SITE.md` (this one) | G1-G15 general, T1-T5 text, E1 evidence, open points |
-| `docs/site/style-machine-page.md` | M1-M21 machine page |
+| `docs/site/style-machine-page.md` | M1-M25 machine page |
 | `docs/site/style-other-pages.md` | A1-A3 Actions page and the other pages |
 | `docs/site/style-entry-page.md` | A4-A12 entry page: header, Syntax, Equivalents, Errors, Tables |
 | `docs/site/style-dialect-page.md` | A25, A25b, A27, A28 dialect page: header, revisions, ancestors and descendants, list of the entries |
@@ -92,3 +92,4 @@ The explanations are in `docs/site/` (machine-page, generator-status, design-rul
 
 ## Open points (to decide with the user)
 - None.
+- G16 Keys to press (user rule, 2026-12-20, style A of five mockups): everywhere on the site, popups included, a key is a key cap (`kbd`: neutral grey border, thicker base), one cap for each key, as G11. Keys pressed together are joined by a plain "+" (not highlighted): [[CAPS SHIFT]] + [[SYMBOL SHIFT]]. Separate presses, in running text, are joined by words ("then"): press [[CAPS SHIFT]] + [[SYMBOL SHIFT]], then [[SYMBOL SHIFT]] + [[F]]. In compact places (tables, lists of abbreviations or of descriptions) the separate presses are written as macro-sequences separated by a plain comma and space: [[CAPS SHIFT]] + [[SYMBOL SHIFT]], [[SYMBOL SHIFT]] + [[F]]; the reader of such a list already knows that the first press changes the mode. The text to type stays in the code style (G10 and the earlier rule of 2026-12-06). The style is only in the CSS of `kbd`; nothing is written by hand on a page. Details (user, 2026-12-20): the key "+" itself is a key cap like any other, joined by the plain connector: [[SHIFT]] + [[+]] (so are [[,]], [[.]], [[-]]); a single typed character is a key, not code: hold [[SHIFT]] and press [[Q]] in running text, [[SHIFT]] + [[Q]] in compact places; a typed word with a key held stays in words in running text (hold [[CNTL]] while typing `RUN`) and is written [[CNTL]] + `RUN` in compact places; a repeated key is written in words, always: press [[CR]] twice (compact: [[CR]] twice), never [[CR]], [[CR]] or a multiplier; a long press (keep [[BREAK]] pressed) stays in words.

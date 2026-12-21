@@ -50,6 +50,33 @@ for title, ops, why in (
         ("cursor up and down", ["       " + UP + DOWN + "ISAY" + CS + CS], "Cursor up ($88) and down ($8A) in a one-line edit."),
         ("Delete key", ["       " + DEL + DEL + CS + CS], "The Delete key ($8D) twice after seven spaces.")):
     CASES.append(("B21-edit", "EDIT: " + title, E1 + ops + ["LIST", "PRINT 7"], 25, why + " LIST after it shows the line."))
+# second round (20/12/2026): the codes $86/$87 of the first round were echoed as red glyphs and did not act (no READY). The manual A.2 lists the keyboard
+# commands as Control-C, Control-S: here the raw control codes $03 and $13 (an EXPERIMENT, the screen tells). Appended at the end so that earlier ids stay.
+CS3, CC3 = "\x13", "\x03"
+for title, ops, why in (
+        ("raw CNTL-S ($13) at once, twice", [CS3 + CS3], "Raw code $13 instead of $87: does the editor leave (READY)?"),
+        ("raw: 7 spaces, then CNTL-S twice", ["       " + CS3 + CS3], "Seven spaces then $13 twice."),
+        ("raw: insert SAY", ["       ISAY" + CS3 + CS3], "Option I at the quote with raw CNTL-S."),
+        ("raw: delete 3 characters", ["       D   " + CS3 + CS3], "Option D with three spaces, raw CNTL-S."),
+        ("raw: change one character", ["       CX" + CS3 + CS3], "Option C then X, raw CNTL-S."),
+        ("raw: abort with CNTL-C ($03)", ["       D   " + CC3], "Delete three characters and abort with raw CNTL-C."),
+        ("raw: abort with CNTL-C ($03) at once", [CC3], "Raw CNTL-C right after EDIT 10.")):
+    CASES.append(("B21-edit", "EDIT: " + title, E1 + ops + ["LIST", "PRINT 7"], 25, why + " LIST after it shows the line."))
+# third round (20/12/2026): the raw codes $13/$03 act. The cursor moves by SPACE over the detokenised text ` 10 PRINT "HELLO"` (column 0 a space, the line number in columns 1-2,
+# PRINT in columns 4-8, the quote in column 10): with k spaces the option acts after column k, so 7 spaces landed inside PRINT (PRIN|T). Here k = 9 and 10.
+for title, ops, why in (
+        ("raw: 9 spaces, insert SAY before the quote", ["         ISAY" + CS3 + CS3], "9 spaces put the insertion before the quote (column 10)."),
+        ("raw: 10 spaces, delete HELLO", ["          D     " + CS3 + CS3], "10 spaces, D and 5 spaces: the five letters HELLO deleted?"),
+        ("raw: 10 spaces, change HELLO to JERRY", ["          CJERRY" + CS3 + CS3], "The example of the manual: C then JERRY replaces the five letters."),
+        ("raw: one CNTL-S only after a change", ["          CJ" + CS3], "One CNTL-S after a change: does the editor stay active (the second CNTL-S leaves it)?")):
+    CASES.append(("B21-edit", "EDIT: " + title, E1 + ops + ["LIST", "PRINT 7"], 25, why + " LIST after it shows the line."))
+# fourth round (21/12/2026): with one CNTL-S the editor stays active and eats the next typed line (C1121: `LIST` was taken as edit commands, the P of PRINT 7 lost). How does it end?
+for title, ops, why in (
+        ("raw: change HELLO to JERRY, then CR", ["          CJERRY", ""], "Does a CR after the change leave the editor (and keep the change)?"),
+        ("raw: change HELLO to JERRY, one CNTL-S, then CNTL-C", ["          CJERRY" + CS3 + CC3], "One CNTL-S then CNTL-C: is the change kept or discarded?"),
+        ("raw: change HELLO to JERRY, CNTL-C only", ["          CJERRY" + CC3], "Abort right after the change: the line stays HELLO?")):
+    CASES.append(("B21-edit", "EDIT: " + title, E1 + ops + ["LIST", "PRINT 7"], 25, why + " LIST after it shows the line."))
+
 
 
 def main():

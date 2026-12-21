@@ -128,7 +128,7 @@ def shift_note(code, what):
         return "UK currency symbol (pound sign)."
     if 0x70 <= code <= 0x77:
         return "Editing key: %s." % what.strip("[] ").lower()
-    return "Enters `%s`." % what.strip("'")
+    return None
 
 
 def zx80_key_rows(keyword_id):
@@ -137,18 +137,17 @@ def zx80_key_rows(keyword_id):
     A key with the same code in K and L has one row without plane. hw_x/hw_y: the matrix as the ROM reads it (see KEY_MATRIX)."""
     by_token = {tok: text for text, tok, _ in KEYWORDS if tok}
     kid = lambda code: keyword_id[by_token["%02X" % code]] if "%02X" % code in by_token else None
-    rows = [dict(key="SHIFT", modifier=None, code=None, read_with=None, keyword_id=None, hw_x=0, hw_y=0, is_modifier=1,
+    rows = [dict(key="SHIFT", modifier=None, code=None, read_with=None, keyword_id=None, hw_x=0, hw_y=0, is_modifier=1, decoded_by="ROM",
                  notes="Bit 0 of the first half-row (port $FEFE). The routine folds it into the result: it selects the second half of the "
                        "key table [2].")]
     for x, y, legend, plain, shifted, what in KEY_MATRIX:
-        base = dict(key=legend, read_with=KEY_READ, hw_x=x, hw_y=y, is_modifier=0)
+        base = dict(key=legend, read_with=KEY_READ, hw_x=x, hw_y=y, is_modifier=0, decoded_by="ROM")
         if 0x26 <= plain <= 0x3F:        # letter key
             k_code = plain + 0xC0
             k_word = kid(k_code)
-            rows.append(dict(base, modifier="L mode", code=plain, keyword_id=None, notes="The letter."))
-            rows.append(dict(base, modifier="K mode", code=k_code, keyword_id=k_word,
-                             notes=("Enters the keyword." if k_word else
-                                    "Not a keyword: the code is unused and prints '?'.")))
+            rows.append(dict(base, modifier=None, plane_state="L mode", code=plain, keyword_id=None, notes=None))
+            rows.append(dict(base, modifier=None, plane_state="K mode", code=k_code, keyword_id=k_word,
+                             notes=None))
         else:
             note = {0x76: "NEWLINE: ends and enters the line.", 0x00: "Space."}.get(plain)
             rows.append(dict(base, modifier=None, code=plain, keyword_id=kid(plain), notes=note))
@@ -347,7 +346,7 @@ KEYWORDS = [
 # 8x8 bitmaps: 8 bytes in hexadecimal, one row per byte, bit 7 = leftmost pixel.
 # The first 64 glyphs are codes 0-63, the other 64 are codes 128-191 (inverse).
 # ---------------------------------------------------------------------
-CHARSET = dict(id=1, code="ZX80_ROM", name="ROM character set", width=8, height=8,
+CHARSET = dict(id=1, code="ZX80_ROM", name="ROM character set", width=8, height=8, is_default=1,
                description="64 characters and their inverses; non-printable codes appear as '?' and tokens as their keyword.")
 
 ZX80_GLYPHS = [
@@ -468,6 +467,7 @@ ZX80_NAMES.update({128 + i: "inverse graphic" for i in range(2, 12)})
 # other letters agree with the key_code rows).
 KEY_OF_UNUSED_TOKEN = {255: " (entered in K mode by the key [[Z]])", 241: " (entered in K mode by the key [[L]])",
                        242: " (entered in K mode by the key [[M]])", 245: " (entered in K mode by the key [[P]])"}
+TOKEN_KEYWORD = {tok: i for i, (_text, tok, _n) in enumerate(KEYWORDS, start=1) if tok}   # token code -> keyword id
 PRINTED_AS_QUESTION_MARK = set(range(64, 128)) | set(range(192, 212)) | {241, 242, 245, 255}
 
 
@@ -481,14 +481,16 @@ def zx80_glyphs():
                    inverse_of=code - 128 if code >= 128 else None,
                    unicode=ZX80_UNICODE.get(code),
                    unicode_name=UNICODE_NAMES[ZX80_UNICODE[code]] if code in ZX80_UNICODE else None,
+                   unicode_evidence="MANUAL" if code in ZX80_UNICODE else None,
                    name=ZX80_NAMES.get(code))
 
 
 def zx80_screen_codes():
     """Rows of the screen_code table: each screen code shows the glyph with the same number."""
     for code in GLYPH_CODES:
-        yield dict(machine_id=MACHINE["id"], code=code, glyph_code=code,
-                   notes="Inverse video" if code >= 128 else None)
+        yield dict(machine_id=MACHINE["id"], code=code, glyph_code=code)
+    yield dict(machine_id=MACHINE["id"], code=0x76, glyph_code=None, hw_interpreted=1,
+               hw_effect="NEWLINE: ends a line of the display file; the rest of the screen line stays blank.")
 
 
 def zx80_character_codes():
@@ -498,9 +500,8 @@ def zx80_character_codes():
         r = dict(layer_id=LAYER["id"], code=code, evidence="TESTED")
         if code == 0x01:
             # glyph 1 is the quote, but code 1 does not print it: it ends the strings
-            r.update(kind="CONTROL", name="String terminator", action="Ends a string",
-                     notes="Not printable (PRINT CHR$(1) prints nothing). It ends the strings in the variables area "
-                           "and is the byte with which typed quotes are stored in the program. "
+            r.update(kind="CONTROL", action="Ends a string",
+                     notes="PRINT CHR$(1) prints nothing. It is also the byte with which typed quotes are stored in the program. "
                            "The printable quote is code $D4.")
         elif code == 212:
             r.update(kind="PRINTABLE", screen_code=1,
@@ -510,9 +511,9 @@ def zx80_character_codes():
         elif code == 0x76:
             r.update(kind="CONTROL", name="NEWLINE", action="Ends a program line")
         elif code in PRINTED_AS_QUESTION_MARK:
-            r.update(kind="UNUSED", screen_code=15, notes="Printed as '?'" + KEY_OF_UNUSED_TOKEN.get(code, ""))
+            r.update(kind="UNUSED", unused_behaviour="DEFAULT_GLYPH", screen_code=15)
         else:
-            r.update(kind="TOKEN")
+            r.update(kind="PRINTABLE", is_token=1, keyword_id=TOKEN_KEYWORD["%02X" % code])
         yield r
 
 
@@ -610,7 +611,7 @@ EDITOR_CONFIG = dict(code="LINE_EDITOR", name="Line editor", editor_class="RECAL
                      notes="The same editor works in the input area for a command and for a program line.")
 EDITOR_ROWS = [
     ("ENTRY", "DELETE_CHAR", "0", "SHIFT", None, "MANUAL", "104", "RUBOUT."),
-    ("ENTRY", "CANCEL_LINE", "NEWLINE", "SHIFT", "EDIT, then NEWLINE", "MANUAL", "105", "EDIT replaces the input line with a program line, or with an empty one if there is no program; NEWLINE then submits it."),
+    ("ENTRY", "CANCEL_LINE", "NEWLINE", "SHIFT", "[[SHIFT]] + [[NEWLINE]], [[NEWLINE]]", "MANUAL", "105", "EDIT replaces the input line with a program line, or with an empty one if there is no program; NEWLINE then submits it."),
     ("ENTRY", "END_LINE", "NEWLINE", None, None, "MANUAL", "105", "Ignored while the inverse S symbol (syntax error) is shown."),
     ("EDIT", "RECALL_LINE", "NEWLINE", "SHIFT", None, "MANUAL", "104", "EDIT."),
     ("EDIT", "CHOOSE_LINE", "7", "SHIFT", None, "MANUAL", "103", "Cursor up: the preceding line."),
@@ -620,10 +621,10 @@ EDITOR_ROWS = [
     ("EDIT", "MOVE_CURSOR", "8", "SHIFT", None, "MANUAL", "104", "Cursor right, over one symbol or token."),
     ("EDIT", "INSERT", None, None, "any character or keyword key", "MANUAL", "104", "Inserted to the left of the cursor."),
     ("EDIT", "DELETE_CHAR", "0", "SHIFT", None, "MANUAL", "104", "RUBOUT: the symbol or token to the left of the cursor."),
-    ("EDIT", "CANCEL_LINE", "NEWLINE", "SHIFT", "EDIT, then NEWLINE", "MANUAL", "105", "Throws away the input line."),
+    ("EDIT", "CANCEL_LINE", "NEWLINE", "SHIFT", "[[SHIFT]] + [[NEWLINE]], [[NEWLINE]]", "MANUAL", "105", "Throws away the input line."),
     ("EDIT", "PUT_BACK", "NEWLINE", None, None, "MANUAL", "105", "The whole line is submitted, not only the part left of the cursor; a line with the same number is replaced."),
     ("EDIT", "END_LINE", "NEWLINE", None, None, "MANUAL", "105", "Ignored while the inverse S symbol is shown."),
-    ("EDIT", "DELETE_LINE", None, None, "line number alone, then NEWLINE", "MANUAL", "105", None),
+    ("EDIT", "DELETE_LINE", None, None, "line number alone, [[NEWLINE]]", "MANUAL", "105", None),
 ]
 
 MACHINE_TABLES = [
@@ -1289,8 +1290,6 @@ def generate():
         w(row("glyph", g))
     for sc in zx80_screen_codes():
         w(row("screen_code", sc))
-    for cc in zx80_character_codes():
-        w(row("character_code", cc))
     w("")
     for area, name, kind, addr, size, order, fixed, points, notes in MEMORY_POINTERS:
         w(row("memory_pointer", dict(layer_id=layer_id, area=area, name=name, kind=kind, address=addr, size=size,
@@ -1320,7 +1319,8 @@ def generate():
         std, bcd, signed, signed_ev = STANDARD_TYPE[code]
         w(row("data_type", dict(id=tid, layer_id=layer_id, code=code, name=name, suffix=suffix,
                                 type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, bytes=nbytes, notes=notes,
-                                standard_type_id=std, is_bcd=bcd, is_signed=signed, signed_evidence=signed_ev)))
+                                standard_type_id=std, is_bcd=bcd, is_signed=signed, signed_evidence=signed_ev,
+                                variable_use="SCALAR_ONLY" if code == "STRING" else "SCALAR_AND_INDEXED")))
     w("")
     variable_kind_id = {}
     for vid, code, name, dtype, dims, rule, pattern, max_length, significant, examples, notes in VARIABLE_KINDS:
@@ -1361,7 +1361,7 @@ def generate():
           f"SELECT {layer_id}, id, {q(value)}, {1 if verified else 0}, {q(notes)} FROM feature_kind WHERE code = {q(code)};")
     w("")
     for code, number, descr in ERRORS:
-        w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"{number}/m", description=descr)))
+        w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"{number}/m", description=descr, trappable=None)))
     error_codes = {x[0] for x in ERRORS}
     for selector, value, code, cause, verified in ERROR_RULES:
         assert code in error_codes, code
@@ -1374,6 +1374,8 @@ def generate():
         w(row("keyword", dict(id=i, layer_id=layer_id, text=text, notes=notes)))
         if tok:
             w(row("token", dict(keyword_id=i, hex_value=tok)))
+    for cc in zx80_character_codes():
+        w(row("character_code", cc))
     for kr in zx80_key_rows(keyword_id):
         w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], operation="ADD", **kr)))
     w("")

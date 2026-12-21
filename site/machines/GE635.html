@@ -6,8 +6,8 @@
 <title>General Electric GE-635 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797767927">
-<script src="../static/theme.js?v=1797767927"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797863214">
+<script src="../static/theme.js?v=1797863214"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -104,75 +104,75 @@
 <div class="table-wrap"><table class="small commands">
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th><th>Action</th></tr></thead>
   <tbody>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 24-25, 80">Start a session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200401"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 24-25, 80">Start a session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>HELLO</code></td>
       <td>To be typed when a new user takes over on a Teletype that is already connected <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 80.</span></a></td>
 <td><a href="../actions.html#SESSION_START" class="action-code" title="Start a session">SESSION_START</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 10, 80">Run <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200402"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 10, 80">Run <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>RUN</code></td>
       <td>Begins the computation of a program.</td>
 <td><a href="../actions.html#PROG_RUN" class="action-code" title="Run the program">PROG_RUN</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 26, 81">Stop <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200403"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 26, 81">Stop <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>STOP</code></td>
       <td>Stops the computation at once, even when the Teletype is typing at full speed; the computer then types <samp class="answer">READY.</samp> While it is typing, pressing the S key gives an express stop.</td>
 <td><a href="../actions.html#PROG_BREAK" class="action-code" title="Interrupt the running program">PROG_BREAK</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">List <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200404"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">List <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>LIST [-line]</code></td>
       <td>Types an up-to-date listing of the program; <code>LIST-XXXXX</code> starts at line XXXXX and goes on to the end.</td>
 <td><a href="../actions.html#PROG_LIST" class="action-code" title="List the program">PROG_LIST</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">List without heading <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200405"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">List without heading <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>LISTNH [line]</code></td>
       <td>Types a listing without the heading; <code>LISTNHXXXXX</code> starts at line XXXXX.</td>
 <td><a href="../actions.html#PROG_LIST" class="action-code" title="List the program">PROG_LIST</a> <span class="tag">partial</span></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 31, 80">Save <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200406"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 31, 80">Save <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SAVE</code></td>
       <td>Saves the program intact for later use.</td>
 <td><a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Replace <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200407"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Replace <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>REPLACE</code></td>
       <td>Saves the current program, erasing the saved program with the same name.</td>
 <td><a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a> <span class="tag">partial</span></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Unsave <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200408"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Unsave <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>UNSAVE</code></td>
       <td>Erases a saved program from memory.</td>
 <td><a href="../actions.html#DOS_DELETE" class="action-code" title="Delete a file">DOS_DELETE</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Catalog <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200409"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Catalog <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>CATALOG</code></td>
       <td>Types the names of all the programs saved by the user.</td>
 <td><a href="../actions.html#DOS_DIRECTORY" class="action-code" title="Show the directory">DOS_DIRECTORY</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">New problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200410"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">New problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>NEW</code></td>
       <td>Erases the program being worked on and asks for a <samp class="answer">NEW PROBLEM NAME</samp>.</td>
 <td><a href="../actions.html#PROG_NEW" class="action-code" title="Erase the program">PROG_NEW</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Old problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200411"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Old problem <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>OLD</code></td>
       <td>Erases the program being worked on and asks for an <samp class="answer">OLD PROBLEM NAME</samp>; the name must be exact.</td>
 <td><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Scratch <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200412"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Scratch <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SCRATCH</code></td>
       <td>Destroys the problem being worked on but leaves the user number and the problem name.</td>
 <td><a href="../actions.html#PROG_NEW" class="action-code" title="Erase the program">PROG_NEW</a> <span class="tag">partial</span></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Rename <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200413"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Rename <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>RENAME</code></td>
       <td>Changes the problem name of the program being worked on without destroying it.</td>
 <td><a href="../actions.html#DOS_RENAME" class="action-code" title="Rename a file">DOS_RENAME</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Length <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200414"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 80">Length <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>LENGTH</code></td>
       <td>Gives the length of the program by printing the number of characters (section 2.9 of <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt</span></a>).</td>
 <td><a href="../actions.html#PROG_LENGTH" class="action-code" title="Size of the program">PROG_LENGTH</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Change system <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200415"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Change system <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>SYSTEM</code></td>
       <td>Changes the system (BASIC, ALGOL...).</td>
 <td><a href="../actions.html#SYSTEM_SELECT" class="action-code" title="Choose the language system">SYSTEM_SELECT</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 26, 78-79">End the session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200416"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 26, 78-79">End the session <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>&lt; GOODBYE | BYE &gt;</code></td>
       <td>Disconnects: the computer types the time and advances the paper.</td>
 <td><a href="../actions.html#SESSION_END" class="action-code" title="End a session">SESSION_END</a></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Paper tape <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200417"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Paper tape <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>TAPE</code></td>
       <td>Type <code>TAPE</code> and turn on the tape unit: the program is read from punched paper tape.</td>
 <td><a href="../actions.html#TAPE_PROG_LOAD" class="action-code" title="Load the program from tape">TAPE_PROG_LOAD</a> <span class="tag">partial</span></td></tr>
-  <tr><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Keyboard <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+  <tr id="fwcmd-200418"><td class="cmd-name" title="BASIC, 4th Edition (January 1968), 81">Keyboard <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
       <td><code>KEY</code></td>
       <td>Returns the control to the keyboard after <code>TAPE</code>.</td>
 <td></td></tr>
@@ -180,6 +180,31 @@
 </table></div>
 <p class="legend"><span class="evm evm-manual" title="Stated by a source, not tested">M</span> from the manual</p>
 </details>
+
+</div>
+</details>
+<details class="sec" id="fw-TELETYPE_ASR33_CODES" data-fw-kind="OTHER">
+<summary><span class="sec-title">Teletype Model 33 ASR</span> <small>Teletype line · external device · firmware</small></summary>
+<div class="sec-body">
+
+<details class="sub">
+<summary>Description</summary>
+<p>The terminal of the time-sharing systems of the 1960s and of the first microcomputers: keyboard, printer with a type cylinder (64 characters, upper case only), paper tape reader and punch.</p><dl class="facts">
+  <dt>Connected to</dt><dd>General Electric GE-635 (Teletype line)</dd>
+  <dt>Requires</dt><dd><span class="none">Nothing</span></dd>
+  <dt>Enables the dialect</dt><dd><span class="none">None recorded</span></dd>
+</dl>
+<table class="small rom">
+  <thead><tr><th>ROM range</th><th>Content</th></tr></thead>
+  <tbody><tr><td>not recorded</td><td>Teletype ASR-33 terminal</td></tr></tbody>
+</table>
+</details>
+
+
+
+<details class="sub">
+<summary>Commands</summary>
+<p class="none">None</p></details>
 
 </div>
 </details>
@@ -210,8 +235,8 @@
 </details>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797767927"></script>
-<script src="../static/search.js?v=1797767927"></script>
-<script src="../static/sections.js?v=1797767927"></script>
+<script src="../static/search_index.js?v=1797863214"></script>
+<script src="../static/search.js?v=1797863214"></script>
+<script src="../static/sections.js?v=1797863214"></script>
 </body>
 </html>

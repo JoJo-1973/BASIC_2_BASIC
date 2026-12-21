@@ -59,3 +59,4 @@ D-0223 | 2026-12-14 | GE-235 | owner of docs/systems/ge235*.md, tools/gecos/ and
 D-0254 | 2026-12-18 | Dartmouth | no_errors = 1 for Dartmouth REM and STOP (1st edition REM; 2nd edition and Card STOP; tests of DTSS-Win, INFERRED) | docs/systems/dartmouth.md
 D-0263 | 2026-12-18 | COMX-35 | errors observed on the machine are entered as TESTED rows next to the ROM rows; where they disagree both stay and the cause says so | docs/systems/comx35.md
 D-0264 | 2026-12-18 | GE-235 | GE-235 emulator, trap off: overflow in multiply gives 0, in add, subtract and divide it leaves the first operand (INFERRED from DTSS-Win T351, T353, T569..T572) | docs/systems/ge235.md
+D-0300 | 2026-12-20 | user | existence and behaviour of the unary plus (accepted or not, with strings, precedence) is a mandatory coverage check for every dialect (key mandatory:UNARY_PLUS), because manuals often omit it | docs/rules/test-suites.md

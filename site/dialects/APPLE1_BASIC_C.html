@@ -6,8 +6,8 @@
 <title>Apple I BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797767927">
-<script src="../static/theme.js?v=1797767927"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797863214">
+<script src="../static/theme.js?v=1797863214"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -53,7 +53,7 @@
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
 <div class="bar-group"><span class="bar-label">Optional</span>
 <a class="optional" href="#procedures" data-panel>Procedures <small>8</small></a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/APPLE1_BASIC_C-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>751</small></a></div>
+  <a class="diagnostics" href="../dialects/APPLE1_BASIC_C-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>498</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -90,10 +90,10 @@
   <table class="entries">
   <thead><tr><th>Name</th><th>Description</th></tr></thead>
   <tbody>
-  <tr data-text="AUTO Starts supplying line numbers automatically: val1 is the first line number, val2 the increment (ten if omitted). Control-D ends AUTO." data-entry="300006">
+  <tr data-text="AUTO Starts supplying line numbers automatically: val1 is the first line number, val2 the increment (ten if omitted). [[CTRL]] + [[D]] ends AUTO." data-entry="300006">
     <td class="name"><a href="../entries/AUTO-300006.html">AUTO</a>
 <span class="tag usage" title="Typed without a line number only; not in a program">direct only</span></td>
-    <td>Starts supplying line numbers automatically: val1 is the first line number, val2 the increment (ten if omitted). Control-D ends AUTO.</td>
+    <td>Starts supplying line numbers automatically: val1 is the first line number, val2 the increment (ten if omitted). <kbd>CTRL</kbd> + <kbd>D</kbd> ends AUTO.</td>
   </tr>
   <tr data-text="CALL Does a JSR to the memory location whose decimal address equals the expression. The assembly routine returns with RTS and BASIC executes the next statement." data-entry="300017">
     <td class="name"><a href="../entries/CALL-300017.html">CALL</a>
@@ -155,10 +155,10 @@
 </td>
     <td>If the value of the expression is zero nothing happens and execution goes on with the next statement; if it is one the statement after THEN is executed, or a jump is made to the line number.</td>
   </tr>
-  <tr data-text="INPUT Prints a question mark and waits for a value for each item. A message in quotes followed by a comma may come before the list. Items may be string, array or numeric variables; the answers are separated by a comma or by RETURN, but if one item is a string they must be separated by RETURN (no commas)." data-entry="300022">
+  <tr data-text="INPUT Prints a question mark and waits for a value for each item. A message in quotes followed by a comma may come before the list. Items may be string, array or numeric variables; the answers are separated by a comma or by [[RETURN]], but if one item is a string they must be separated by [[RETURN]] (no commas)." data-entry="300022">
     <td class="name"><a href="../entries/INPUT-300022.html">INPUT</a>
 <span class="tag usage" title="Only in a program line; not as a direct command">program only</span></td>
-    <td>Prints a question mark and waits for a value for each item. A message in quotes followed by a comma may come before the list. Items may be string, array or numeric variables; the answers are separated by a comma or by RETURN, but if one item is a string they must be separated by RETURN (no commas).</td>
+    <td>Prints a question mark and waits for a value for each item. A message in quotes followed by a comma may come before the list. Items may be string, array or numeric variables; the answers are separated by a comma or by <kbd>RETURN</kbd>, but if one item is a string they must be separated by <kbd>RETURN</kbd> (no commas).</td>
   </tr>
   <tr data-text="LET Evaluates the expression and assigns the value to the variable. The word LET is optional. The variable may be of any type: numeric, array element or string." data-entry="300009">
     <td class="name"><a href="../entries/LET-300009.html">LET</a>
@@ -1213,6 +1213,7 @@
       <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 4</span></a> and 6.</td></tr>
   </tbody>
 </table>
+<p class="note var-use">No arrays of String.</p>
 </div>
 </dialog>
 
@@ -1379,7 +1380,6 @@
 </tr>
   </tbody>
 </table>
-
 </div>
 </dialog>
 
@@ -1580,810 +1580,19 @@
 <table class="glyphs" id="glyphs-300001" data-width="7" data-height="8">
   <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
   <tbody>
-  <tr><th>0_</th>
-    <td class="g-unused ev-inferred" title="0 ($00) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code NUL: Null — inferred, not tested">
-      <span class="code-num">0</span>
-<span class="ascii-ab">NUL</span>    </td>
-    <td class="g-unused ev-inferred" title="1 ($01) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code SOH: Start of Heading — inferred, not tested">
-      <span class="code-num">1</span>
-<span class="ascii-ab">SOH</span>    </td>
-    <td class="g-unused ev-inferred" title="2 ($02) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code STX: Start of Text — inferred, not tested">
-      <span class="code-num">2</span>
-<span class="ascii-ab">STX</span>    </td>
-    <td class="g-unused ev-inferred" title="3 ($03) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code ETX: End of Text — inferred, not tested">
-      <span class="code-num">3</span>
-<span class="ascii-ab">ETX</span>    </td>
-    <td class="g-unused ev-inferred" title="4 ($04) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code EOT: End of Transmission — inferred, not tested">
-      <span class="code-num">4</span>
-<span class="ascii-ab">EOT</span>    </td>
-    <td class="g-unused ev-inferred" title="5 ($05) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code ENQ: Enquiry (also WRU (Teletype: &#39;Who are you?&#39;)) — inferred, not tested">
-      <span class="code-num">5</span>
-<span class="ascii-ab">ENQ</span>    </td>
-    <td class="g-unused ev-inferred" title="6 ($06) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code ACK: Acknowledge — inferred, not tested">
-      <span class="code-num">6</span>
-<span class="ascii-ab">ACK</span>    </td>
-    <td class="g-unused ev-inferred" title="7 ($07) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code BEL: Bell — inferred, not tested">
-      <span class="code-num">7</span>
-<span class="ascii-ab">BEL</span>    </td>
-    <td class="g-unused ev-inferred" title="8 ($08) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code BS: Backspace — inferred, not tested">
-      <span class="code-num">8</span>
-<span class="ascii-ab">BS</span>    </td>
-    <td class="g-unused ev-inferred" title="9 ($09) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code HT: Horizontal Tab (also TAB) — inferred, not tested">
-      <span class="code-num">9</span>
-<span class="ascii-ab">HT</span>    </td>
-    <td class="g-unused ev-inferred" title="10 ($0A) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code LF: Line Feed — inferred, not tested">
-      <span class="code-num">10</span>
-<span class="ascii-ab">LF</span>    </td>
-    <td class="g-unused ev-inferred" title="11 ($0B) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code VT: Vertical Tab — inferred, not tested">
-      <span class="code-num">11</span>
-<span class="ascii-ab">VT</span>    </td>
-    <td class="g-unused ev-inferred" title="12 ($0C) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code FF: Form Feed — inferred, not tested">
-      <span class="code-num">12</span>
-<span class="ascii-ab">FF</span>    </td>
-    <td class="g-control ev-inferred" title="13 ($0D) — control: Moves the cursor to the beginning of the next line — ASCII control code CR: Carriage Return (also RETURN) — inferred, not tested">
-<span class="token">CR</span>
-      <span class="code-num">13</span>
-    </td>
-    <td class="g-unused ev-inferred" title="14 ($0E) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code SO: Shift Out — inferred, not tested">
-      <span class="code-num">14</span>
-<span class="ascii-ab">SO</span>    </td>
-    <td class="g-unused ev-inferred" title="15 ($0F) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code SI: Shift In — inferred, not tested">
-      <span class="code-num">15</span>
-<span class="ascii-ab">SI</span>    </td>
-  </tr>
-  <tr><th>1_</th>
-    <td class="g-unused ev-inferred" title="16 ($10) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code DLE: Data Link Escape — inferred, not tested">
-      <span class="code-num">16</span>
-<span class="ascii-ab">DLE</span>    </td>
-    <td class="g-unused ev-inferred" title="17 ($11) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code DC1: Device Control 1 (also XON; TAPE READER ON (Teletype)) — inferred, not tested">
-      <span class="code-num">17</span>
-<span class="ascii-ab">DC1</span>    </td>
-    <td class="g-unused ev-inferred" title="18 ($12) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code DC2: Device Control 2 (also TAPE PUNCH ON (Teletype)) — inferred, not tested">
-      <span class="code-num">18</span>
-<span class="ascii-ab">DC2</span>    </td>
-    <td class="g-unused ev-inferred" title="19 ($13) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code DC3: Device Control 3 (also XOFF; TAPE READER OFF (Teletype)) — inferred, not tested">
-      <span class="code-num">19</span>
-<span class="ascii-ab">DC3</span>    </td>
-    <td class="g-unused ev-inferred" title="20 ($14) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code DC4: Device Control 4 (also TAPE PUNCH OFF (Teletype)) — inferred, not tested">
-      <span class="code-num">20</span>
-<span class="ascii-ab">DC4</span>    </td>
-    <td class="g-unused ev-inferred" title="21 ($15) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code NAK: Negative Acknowledge — inferred, not tested">
-      <span class="code-num">21</span>
-<span class="ascii-ab">NAK</span>    </td>
-    <td class="g-unused ev-inferred" title="22 ($16) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code SYN: Synchronous Idle — inferred, not tested">
-      <span class="code-num">22</span>
-<span class="ascii-ab">SYN</span>    </td>
-    <td class="g-unused ev-inferred" title="23 ($17) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code ETB: End of Transmission Block — inferred, not tested">
-      <span class="code-num">23</span>
-<span class="ascii-ab">ETB</span>    </td>
-    <td class="g-unused ev-inferred" title="24 ($18) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code CAN: Cancel — inferred, not tested">
-      <span class="code-num">24</span>
-<span class="ascii-ab">CAN</span>    </td>
-    <td class="g-unused ev-inferred" title="25 ($19) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code EM: End of Medium — inferred, not tested">
-      <span class="code-num">25</span>
-<span class="ascii-ab">EM</span>    </td>
-    <td class="g-unused ev-inferred" title="26 ($1A) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code SUB: Substitute — inferred, not tested">
-      <span class="code-num">26</span>
-<span class="ascii-ab">SUB</span>    </td>
-    <td class="g-unused ev-inferred" title="27 ($1B) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code ESC: Escape (also ALT MODE (Teletype)) — inferred, not tested">
-      <span class="code-num">27</span>
-<span class="ascii-ab">ESC</span>    </td>
-    <td class="g-unused ev-inferred" title="28 ($1C) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code FS: File Separator — inferred, not tested">
-      <span class="code-num">28</span>
-<span class="ascii-ab">FS</span>    </td>
-    <td class="g-unused ev-inferred" title="29 ($1D) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code GS: Group Separator — inferred, not tested">
-      <span class="code-num">29</span>
-<span class="ascii-ab">GS</span>    </td>
-    <td class="g-unused ev-inferred" title="30 ($1E) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code RS: Record Separator — inferred, not tested">
-      <span class="code-num">30</span>
-<span class="ascii-ab">RS</span>    </td>
-    <td class="g-unused ev-inferred" title="31 ($1F) — not used: No printable glyph. The Datanetics Rev B cannot give it. — ASCII control code US: Unit Separator — inferred, not tested">
-      <span class="code-num">31</span>
-<span class="ascii-ab">US</span>    </td>
-  </tr>
-  <tr><th>2_</th>
-    <td class="g-printable ev-inferred" title="32 ($20) — Space — screen code 32 — U+0020 SPACE — inferred, not tested">
-<canvas data-b="0000000000000000"></canvas>      <span class="code-num">32</span>
-    </td>
-    <td class="g-printable ev-inferred" title="33 ($21) — ! — screen code 33 — U+0021 EXCLAMATION MARK — inferred, not tested">
-<canvas data-b="0010101010100010"></canvas>      <span class="code-num">33</span>
-    </td>
-    <td class="g-printable ev-inferred" title="34 ($22) — &#34; — screen code 34 — U+0022 QUOTATION MARK — inferred, not tested">
-<canvas data-b="0028282800000000"></canvas>      <span class="code-num">34</span>
-    </td>
-    <td class="g-printable ev-inferred" title="35 ($23) — # — screen code 35 — U+0023 NUMBER SIGN — inferred, not tested">
-<canvas data-b="0028287C287C2828"></canvas>      <span class="code-num">35</span>
-    </td>
-    <td class="g-printable ev-inferred" title="36 ($24) — $ — screen code 36 — U+0024 DOLLAR SIGN — inferred, not tested">
-<canvas data-b="00103C5038147810"></canvas>      <span class="code-num">36</span>
-    </td>
-    <td class="g-printable ev-inferred" title="37 ($25) — % — screen code 37 — U+0025 PERCENT SIGN — inferred, not tested">
-<canvas data-b="0060640810204C0C"></canvas>      <span class="code-num">37</span>
-    </td>
-    <td class="g-printable ev-inferred" title="38 ($26) — &amp; — screen code 38 — U+0026 AMPERSAND — inferred, not tested">
-<canvas data-b="0020505020544834"></canvas>      <span class="code-num">38</span>
-    </td>
-    <td class="g-printable ev-inferred" title="39 ($27) — &#39; — screen code 39 — U+0027 APOSTROPHE — inferred, not tested">
-<canvas data-b="0010101000000000"></canvas>      <span class="code-num">39</span>
-    </td>
-    <td class="g-printable ev-inferred" title="40 ($28) — ( — screen code 40 — U+0028 LEFT PARENTHESIS — inferred, not tested">
-<canvas data-b="0010204040402010"></canvas>      <span class="code-num">40</span>
-    </td>
-    <td class="g-printable ev-inferred" title="41 ($29) — ) — screen code 41 — U+0029 RIGHT PARENTHESIS — inferred, not tested">
-<canvas data-b="0010080404040810"></canvas>      <span class="code-num">41</span>
-    </td>
-    <td class="g-printable ev-inferred" title="42 ($2A) — * — screen code 42 — U+002A ASTERISK — inferred, not tested">
-<canvas data-b="0010543810385410"></canvas>      <span class="code-num">42</span>
-    </td>
-    <td class="g-printable ev-inferred" title="43 ($2B) — + — screen code 43 — U+002B PLUS SIGN — inferred, not tested">
-<canvas data-b="000010107C101000"></canvas>      <span class="code-num">43</span>
-    </td>
-    <td class="g-printable ev-inferred" title="44 ($2C) — , — screen code 44 — U+002C COMMA — inferred, not tested">
-<canvas data-b="0000000000101020"></canvas>      <span class="code-num">44</span>
-    </td>
-    <td class="g-printable ev-inferred" title="45 ($2D) — - — screen code 45 — U+002D HYPHEN-MINUS — inferred, not tested">
-<canvas data-b="000000007C000000"></canvas>      <span class="code-num">45</span>
-    </td>
-    <td class="g-printable ev-inferred" title="46 ($2E) — . — screen code 46 — U+002E FULL STOP — inferred, not tested">
-<canvas data-b="0000000000000010"></canvas>      <span class="code-num">46</span>
-    </td>
-    <td class="g-printable ev-inferred" title="47 ($2F) — / — screen code 47 — U+002F SOLIDUS — inferred, not tested">
-<canvas data-b="0000040810204000"></canvas>      <span class="code-num">47</span>
-    </td>
-  </tr>
-  <tr><th>3_</th>
-    <td class="g-printable ev-inferred" title="48 ($30) — 0 — screen code 48 — U+0030 DIGIT ZERO — inferred, not tested">
-<canvas data-b="0038444C54644438"></canvas>      <span class="code-num">48</span>
-    </td>
-    <td class="g-printable ev-inferred" title="49 ($31) — 1 — screen code 49 — U+0031 DIGIT ONE — inferred, not tested">
-<canvas data-b="0010301010101038"></canvas>      <span class="code-num">49</span>
-    </td>
-    <td class="g-printable ev-inferred" title="50 ($32) — 2 — screen code 50 — U+0032 DIGIT TWO — inferred, not tested">
-<canvas data-b="003844041820407C"></canvas>      <span class="code-num">50</span>
-    </td>
-    <td class="g-printable ev-inferred" title="51 ($33) — 3 — screen code 51 — U+0033 DIGIT THREE — inferred, not tested">
-<canvas data-b="007C040818044438"></canvas>      <span class="code-num">51</span>
-    </td>
-    <td class="g-printable ev-inferred" title="52 ($34) — 4 — screen code 52 — U+0034 DIGIT FOUR — inferred, not tested">
-<canvas data-b="00081828487C0808"></canvas>      <span class="code-num">52</span>
-    </td>
-    <td class="g-printable ev-inferred" title="53 ($35) — 5 — screen code 53 — U+0035 DIGIT FIVE — inferred, not tested">
-<canvas data-b="007C407804044438"></canvas>      <span class="code-num">53</span>
-    </td>
-    <td class="g-printable ev-inferred" title="54 ($36) — 6 — screen code 54 — U+0036 DIGIT SIX — inferred, not tested">
-<canvas data-b="001C204078444438"></canvas>      <span class="code-num">54</span>
-    </td>
-    <td class="g-printable ev-inferred" title="55 ($37) — 7 — screen code 55 — U+0037 DIGIT SEVEN — inferred, not tested">
-<canvas data-b="007C040810202020"></canvas>      <span class="code-num">55</span>
-    </td>
-    <td class="g-printable ev-inferred" title="56 ($38) — 8 — screen code 56 — U+0038 DIGIT EIGHT — inferred, not tested">
-<canvas data-b="0038444438444438"></canvas>      <span class="code-num">56</span>
-    </td>
-    <td class="g-printable ev-inferred" title="57 ($39) — 9 — screen code 57 — U+0039 DIGIT NINE — inferred, not tested">
-<canvas data-b="003844443C040870"></canvas>      <span class="code-num">57</span>
-    </td>
-    <td class="g-printable ev-inferred" title="58 ($3A) — : — screen code 58 — U+003A COLON — inferred, not tested">
-<canvas data-b="0000001000100000"></canvas>      <span class="code-num">58</span>
-    </td>
-    <td class="g-printable ev-inferred" title="59 ($3B) — ; — screen code 59 — U+003B SEMICOLON — inferred, not tested">
-<canvas data-b="0000001000101020"></canvas>      <span class="code-num">59</span>
-    </td>
-    <td class="g-printable ev-inferred" title="60 ($3C) — &lt; — screen code 60 — U+003C LESS-THAN SIGN — inferred, not tested">
-<canvas data-b="0008102040201008"></canvas>      <span class="code-num">60</span>
-    </td>
-    <td class="g-printable ev-inferred" title="61 ($3D) — = — screen code 61 — U+003D EQUALS SIGN — inferred, not tested">
-<canvas data-b="0000007C007C0000"></canvas>      <span class="code-num">61</span>
-    </td>
-    <td class="g-printable ev-inferred" title="62 ($3E) — &gt; — screen code 62 — U+003E GREATER-THAN SIGN — inferred, not tested">
-<canvas data-b="0020100804081020"></canvas>      <span class="code-num">62</span>
-    </td>
-    <td class="g-printable ev-inferred" title="63 ($3F) — ? — screen code 63 — U+003F QUESTION MARK — inferred, not tested">
-<canvas data-b="0038440810100010"></canvas>      <span class="code-num">63</span>
-    </td>
-  </tr>
-  <tr><th>4_</th>
-    <td class="g-printable ev-inferred" title="64 ($40) — @ — screen code 64 — U+0040 COMMERCIAL AT — inferred, not tested">
-<canvas data-b="003844545C58403C"></canvas>      <span class="code-num">64</span>
-    </td>
-    <td class="g-printable ev-inferred" title="65 ($41) — A — screen code 65 — U+0041 LATIN CAPITAL LETTER A — inferred, not tested">
-<canvas data-b="00102844447C4444"></canvas>      <span class="code-num">65</span>
-    </td>
-    <td class="g-printable ev-inferred" title="66 ($42) — B — screen code 66 — U+0042 LATIN CAPITAL LETTER B — inferred, not tested">
-<canvas data-b="0078444478444478"></canvas>      <span class="code-num">66</span>
-    </td>
-    <td class="g-printable ev-inferred" title="67 ($43) — C — screen code 67 — U+0043 LATIN CAPITAL LETTER C — inferred, not tested">
-<canvas data-b="0038444040404438"></canvas>      <span class="code-num">67</span>
-    </td>
-    <td class="g-printable ev-inferred" title="68 ($44) — D — screen code 68 — U+0044 LATIN CAPITAL LETTER D — inferred, not tested">
-<canvas data-b="0078444444444478"></canvas>      <span class="code-num">68</span>
-    </td>
-    <td class="g-printable ev-inferred" title="69 ($45) — E — screen code 69 — U+0045 LATIN CAPITAL LETTER E — inferred, not tested">
-<canvas data-b="007C40407840407C"></canvas>      <span class="code-num">69</span>
-    </td>
-    <td class="g-printable ev-inferred" title="70 ($46) — F — screen code 70 — U+0046 LATIN CAPITAL LETTER F — inferred, not tested">
-<canvas data-b="007C404078404040"></canvas>      <span class="code-num">70</span>
-    </td>
-    <td class="g-printable ev-inferred" title="71 ($47) — G — screen code 71 — U+0047 LATIN CAPITAL LETTER G — inferred, not tested">
-<canvas data-b="003C4040404C443C"></canvas>      <span class="code-num">71</span>
-    </td>
-    <td class="g-printable ev-inferred" title="72 ($48) — H — screen code 72 — U+0048 LATIN CAPITAL LETTER H — inferred, not tested">
-<canvas data-b="004444447C444444"></canvas>      <span class="code-num">72</span>
-    </td>
-    <td class="g-printable ev-inferred" title="73 ($49) — I — screen code 73 — U+0049 LATIN CAPITAL LETTER I — inferred, not tested">
-<canvas data-b="0038101010101038"></canvas>      <span class="code-num">73</span>
-    </td>
-    <td class="g-printable ev-inferred" title="74 ($4A) — J — screen code 74 — U+004A LATIN CAPITAL LETTER J — inferred, not tested">
-<canvas data-b="0004040404044438"></canvas>      <span class="code-num">74</span>
-    </td>
-    <td class="g-printable ev-inferred" title="75 ($4B) — K — screen code 75 — U+004B LATIN CAPITAL LETTER K — inferred, not tested">
-<canvas data-b="0044485060504844"></canvas>      <span class="code-num">75</span>
-    </td>
-    <td class="g-printable ev-inferred" title="76 ($4C) — L — screen code 76 — U+004C LATIN CAPITAL LETTER L — inferred, not tested">
-<canvas data-b="004040404040407C"></canvas>      <span class="code-num">76</span>
-    </td>
-    <td class="g-printable ev-inferred" title="77 ($4D) — M — screen code 77 — U+004D LATIN CAPITAL LETTER M — inferred, not tested">
-<canvas data-b="00446C5454444444"></canvas>      <span class="code-num">77</span>
-    </td>
-    <td class="g-printable ev-inferred" title="78 ($4E) — N — screen code 78 — U+004E LATIN CAPITAL LETTER N — inferred, not tested">
-<canvas data-b="00444464544C4444"></canvas>      <span class="code-num">78</span>
-    </td>
-    <td class="g-printable ev-inferred" title="79 ($4F) — O — screen code 79 — U+004F LATIN CAPITAL LETTER O — inferred, not tested">
-<canvas data-b="0038444444444438"></canvas>      <span class="code-num">79</span>
-    </td>
-  </tr>
-  <tr><th>5_</th>
-    <td class="g-printable ev-inferred" title="80 ($50) — P — screen code 80 — U+0050 LATIN CAPITAL LETTER P — inferred, not tested">
-<canvas data-b="0078444478404040"></canvas>      <span class="code-num">80</span>
-    </td>
-    <td class="g-printable ev-inferred" title="81 ($51) — Q — screen code 81 — U+0051 LATIN CAPITAL LETTER Q — inferred, not tested">
-<canvas data-b="0038444444544834"></canvas>      <span class="code-num">81</span>
-    </td>
-    <td class="g-printable ev-inferred" title="82 ($52) — R — screen code 82 — U+0052 LATIN CAPITAL LETTER R — inferred, not tested">
-<canvas data-b="0078444478504844"></canvas>      <span class="code-num">82</span>
-    </td>
-    <td class="g-printable ev-inferred" title="83 ($53) — S — screen code 83 — U+0053 LATIN CAPITAL LETTER S — inferred, not tested">
-<canvas data-b="0038444038044438"></canvas>      <span class="code-num">83</span>
-    </td>
-    <td class="g-printable ev-inferred" title="84 ($54) — T — screen code 84 — U+0054 LATIN CAPITAL LETTER T — inferred, not tested">
-<canvas data-b="007C101010101010"></canvas>      <span class="code-num">84</span>
-    </td>
-    <td class="g-printable ev-inferred" title="85 ($55) — U — screen code 85 — U+0055 LATIN CAPITAL LETTER U — inferred, not tested">
-<canvas data-b="0044444444444438"></canvas>      <span class="code-num">85</span>
-    </td>
-    <td class="g-printable ev-inferred" title="86 ($56) — V — screen code 86 — U+0056 LATIN CAPITAL LETTER V — inferred, not tested">
-<canvas data-b="0044444444442810"></canvas>      <span class="code-num">86</span>
-    </td>
-    <td class="g-printable ev-inferred" title="87 ($57) — W — screen code 87 — U+0057 LATIN CAPITAL LETTER W — inferred, not tested">
-<canvas data-b="0044444454546C44"></canvas>      <span class="code-num">87</span>
-    </td>
-    <td class="g-printable ev-inferred" title="88 ($58) — X — screen code 88 — U+0058 LATIN CAPITAL LETTER X — inferred, not tested">
-<canvas data-b="0044442810284444"></canvas>      <span class="code-num">88</span>
-    </td>
-    <td class="g-printable ev-inferred" title="89 ($59) — Y — screen code 89 — U+0059 LATIN CAPITAL LETTER Y — inferred, not tested">
-<canvas data-b="0044442810101010"></canvas>      <span class="code-num">89</span>
-    </td>
-    <td class="g-printable ev-inferred" title="90 ($5A) — Z — screen code 90 — U+005A LATIN CAPITAL LETTER Z — inferred, not tested">
-<canvas data-b="007C04081020407C"></canvas>      <span class="code-num">90</span>
-    </td>
-    <td class="g-printable ev-inferred" title="91 ($5B) — [ — screen code 91 — U+005B LEFT SQUARE BRACKET — inferred, not tested">
-<canvas data-b="007C60606060607C"></canvas>      <span class="code-num">91</span>
-    </td>
-    <td class="g-printable ev-inferred" title="92 ($5C) — \ — screen code 92 — U+005C REVERSE SOLIDUS — inferred, not tested">
-<canvas data-b="0000402010080400"></canvas>      <span class="code-num">92</span>
-    </td>
-    <td class="g-printable ev-inferred" title="93 ($5D) — ] — screen code 93 — U+005D RIGHT SQUARE BRACKET — inferred, not tested">
-<canvas data-b="007C0C0C0C0C0C7C"></canvas>      <span class="code-num">93</span>
-    </td>
-    <td class="g-printable ev-inferred" title="94 ($5E) — ^ — screen code 94 — U+005E CIRCUMFLEX ACCENT — inferred, not tested">
-<canvas data-b="0000001028440000"></canvas>      <span class="code-num">94</span>
-    </td>
-    <td class="g-printable ev-inferred" title="95 ($5F) — _ — screen code 95 — U+005F LOW LINE — inferred, not tested">
-<canvas data-b="000000000000007C"></canvas>      <span class="code-num">95</span>
-    </td>
-  </tr>
-  <tr><th>6_</th>
-    <td class="g-printable ev-inferred" title="96 ($60) — @ — screen code 96 — U+0040 COMMERCIAL AT — inferred, not tested">
-<canvas data-b="003844545C58403C"></canvas>      <span class="code-num">96</span>
-    </td>
-    <td class="g-printable ev-inferred" title="97 ($61) — A — screen code 97 — U+0041 LATIN CAPITAL LETTER A — inferred, not tested">
-<canvas data-b="00102844447C4444"></canvas>      <span class="code-num">97</span>
-    </td>
-    <td class="g-printable ev-inferred" title="98 ($62) — B — screen code 98 — U+0042 LATIN CAPITAL LETTER B — inferred, not tested">
-<canvas data-b="0078444478444478"></canvas>      <span class="code-num">98</span>
-    </td>
-    <td class="g-printable ev-inferred" title="99 ($63) — C — screen code 99 — U+0043 LATIN CAPITAL LETTER C — inferred, not tested">
-<canvas data-b="0038444040404438"></canvas>      <span class="code-num">99</span>
-    </td>
-    <td class="g-printable ev-inferred" title="100 ($64) — D — screen code 100 — U+0044 LATIN CAPITAL LETTER D — inferred, not tested">
-<canvas data-b="0078444444444478"></canvas>      <span class="code-num">100</span>
-    </td>
-    <td class="g-printable ev-inferred" title="101 ($65) — E — screen code 101 — U+0045 LATIN CAPITAL LETTER E — inferred, not tested">
-<canvas data-b="007C40407840407C"></canvas>      <span class="code-num">101</span>
-    </td>
-    <td class="g-printable ev-inferred" title="102 ($66) — F — screen code 102 — U+0046 LATIN CAPITAL LETTER F — inferred, not tested">
-<canvas data-b="007C404078404040"></canvas>      <span class="code-num">102</span>
-    </td>
-    <td class="g-printable ev-inferred" title="103 ($67) — G — screen code 103 — U+0047 LATIN CAPITAL LETTER G — inferred, not tested">
-<canvas data-b="003C4040404C443C"></canvas>      <span class="code-num">103</span>
-    </td>
-    <td class="g-printable ev-inferred" title="104 ($68) — H — screen code 104 — U+0048 LATIN CAPITAL LETTER H — inferred, not tested">
-<canvas data-b="004444447C444444"></canvas>      <span class="code-num">104</span>
-    </td>
-    <td class="g-printable ev-inferred" title="105 ($69) — I — screen code 105 — U+0049 LATIN CAPITAL LETTER I — inferred, not tested">
-<canvas data-b="0038101010101038"></canvas>      <span class="code-num">105</span>
-    </td>
-    <td class="g-printable ev-inferred" title="106 ($6A) — J — screen code 106 — U+004A LATIN CAPITAL LETTER J — inferred, not tested">
-<canvas data-b="0004040404044438"></canvas>      <span class="code-num">106</span>
-    </td>
-    <td class="g-printable ev-inferred" title="107 ($6B) — K — screen code 107 — U+004B LATIN CAPITAL LETTER K — inferred, not tested">
-<canvas data-b="0044485060504844"></canvas>      <span class="code-num">107</span>
-    </td>
-    <td class="g-printable ev-inferred" title="108 ($6C) — L — screen code 108 — U+004C LATIN CAPITAL LETTER L — inferred, not tested">
-<canvas data-b="004040404040407C"></canvas>      <span class="code-num">108</span>
-    </td>
-    <td class="g-printable ev-inferred" title="109 ($6D) — M — screen code 109 — U+004D LATIN CAPITAL LETTER M — inferred, not tested">
-<canvas data-b="00446C5454444444"></canvas>      <span class="code-num">109</span>
-    </td>
-    <td class="g-printable ev-inferred" title="110 ($6E) — N — screen code 110 — U+004E LATIN CAPITAL LETTER N — inferred, not tested">
-<canvas data-b="00444464544C4444"></canvas>      <span class="code-num">110</span>
-    </td>
-    <td class="g-printable ev-inferred" title="111 ($6F) — O — screen code 111 — U+004F LATIN CAPITAL LETTER O — inferred, not tested">
-<canvas data-b="0038444444444438"></canvas>      <span class="code-num">111</span>
-    </td>
-  </tr>
-  <tr><th>7_</th>
-    <td class="g-printable ev-inferred" title="112 ($70) — P — screen code 112 — U+0050 LATIN CAPITAL LETTER P — inferred, not tested">
-<canvas data-b="0078444478404040"></canvas>      <span class="code-num">112</span>
-    </td>
-    <td class="g-printable ev-inferred" title="113 ($71) — Q — screen code 113 — U+0051 LATIN CAPITAL LETTER Q — inferred, not tested">
-<canvas data-b="0038444444544834"></canvas>      <span class="code-num">113</span>
-    </td>
-    <td class="g-printable ev-inferred" title="114 ($72) — R — screen code 114 — U+0052 LATIN CAPITAL LETTER R — inferred, not tested">
-<canvas data-b="0078444478504844"></canvas>      <span class="code-num">114</span>
-    </td>
-    <td class="g-printable ev-inferred" title="115 ($73) — S — screen code 115 — U+0053 LATIN CAPITAL LETTER S — inferred, not tested">
-<canvas data-b="0038444038044438"></canvas>      <span class="code-num">115</span>
-    </td>
-    <td class="g-printable ev-inferred" title="116 ($74) — T — screen code 116 — U+0054 LATIN CAPITAL LETTER T — inferred, not tested">
-<canvas data-b="007C101010101010"></canvas>      <span class="code-num">116</span>
-    </td>
-    <td class="g-printable ev-inferred" title="117 ($75) — U — screen code 117 — U+0055 LATIN CAPITAL LETTER U — inferred, not tested">
-<canvas data-b="0044444444444438"></canvas>      <span class="code-num">117</span>
-    </td>
-    <td class="g-printable ev-inferred" title="118 ($76) — V — screen code 118 — U+0056 LATIN CAPITAL LETTER V — inferred, not tested">
-<canvas data-b="0044444444442810"></canvas>      <span class="code-num">118</span>
-    </td>
-    <td class="g-printable ev-inferred" title="119 ($77) — W — screen code 119 — U+0057 LATIN CAPITAL LETTER W — inferred, not tested">
-<canvas data-b="0044444454546C44"></canvas>      <span class="code-num">119</span>
-    </td>
-    <td class="g-printable ev-inferred" title="120 ($78) — X — screen code 120 — U+0058 LATIN CAPITAL LETTER X — inferred, not tested">
-<canvas data-b="0044442810284444"></canvas>      <span class="code-num">120</span>
-    </td>
-    <td class="g-printable ev-inferred" title="121 ($79) — Y — screen code 121 — U+0059 LATIN CAPITAL LETTER Y — inferred, not tested">
-<canvas data-b="0044442810101010"></canvas>      <span class="code-num">121</span>
-    </td>
-    <td class="g-printable ev-inferred" title="122 ($7A) — Z — screen code 122 — U+005A LATIN CAPITAL LETTER Z — inferred, not tested">
-<canvas data-b="007C04081020407C"></canvas>      <span class="code-num">122</span>
-    </td>
-    <td class="g-printable ev-inferred" title="123 ($7B) — [ — screen code 123 — U+005B LEFT SQUARE BRACKET — inferred, not tested">
-<canvas data-b="007C60606060607C"></canvas>      <span class="code-num">123</span>
-    </td>
-    <td class="g-printable ev-inferred" title="124 ($7C) — \ — screen code 124 — U+005C REVERSE SOLIDUS — inferred, not tested">
-<canvas data-b="0000402010080400"></canvas>      <span class="code-num">124</span>
-    </td>
-    <td class="g-printable ev-inferred" title="125 ($7D) — ] — screen code 125 — U+005D RIGHT SQUARE BRACKET — inferred, not tested">
-<canvas data-b="007C0C0C0C0C0C7C"></canvas>      <span class="code-num">125</span>
-    </td>
-    <td class="g-printable ev-inferred" title="126 ($7E) — ^ — screen code 126 — U+005E CIRCUMFLEX ACCENT — inferred, not tested">
-<canvas data-b="0000001028440000"></canvas>      <span class="code-num">126</span>
-    </td>
-    <td class="g-unused ev-inferred" title="127 ($7F) — not used: Prints nothing (not the underscore). The Datanetics Rev B cannot give it. — ASCII control code DEL: Delete (also RUBOUT (Teletype)) — inferred, not tested">
-      <span class="code-num">127</span>
-<span class="ascii-ab">DEL</span>    </td>
-  </tr>
   <tr><th>8_</th>
-    <td class="g-unused typed ev-inferred" title="128 ($80) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (SHIFT + CTRL P: table of the key codes). — typed with: SHIFT + CTRL + P — ASCII control code NUL: Null — inferred, not tested">
-      <span class="code-num">128</span>
-<span class="ascii-ab">NUL</span>    </td>
-    <td class="g-unused typed ev-inferred" title="129 ($81) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL A, SHIFT + CTRL A: table of the key codes). — typed with: CTRL + A; SHIFT + CTRL + A — ASCII control code SOH: Start of Heading — inferred, not tested">
-      <span class="code-num">129</span>
-<span class="ascii-ab">SOH</span>    </td>
-    <td class="g-unused typed ev-inferred" title="130 ($82) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL B, SHIFT + CTRL B: table of the key codes). — typed with: CTRL + B; SHIFT + CTRL + B — ASCII control code STX: Start of Text — inferred, not tested">
-      <span class="code-num">130</span>
-<span class="ascii-ab">STX</span>    </td>
-    <td class="g-unused typed ev-inferred" title="131 ($83) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL C, SHIFT + CTRL C: table of the key codes). — typed with: CTRL + C; SHIFT + CTRL + C — ASCII control code ETX: End of Text — inferred, not tested">
-      <span class="code-num">131</span>
-<span class="ascii-ab">ETX</span>    </td>
     <td class="g-control typed ev-inferred" title="132 ($84) — control: BASIC: ends AUTO (INFERRED [3]) — typed with: CTRL + D; SHIFT + CTRL + D — ASCII control code EOT: End of Transmission — inferred, not tested">
 <span class="token">EOT</span>
       <span class="code-num">132</span>
     </td>
-    <td class="g-unused typed ev-inferred" title="133 ($85) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL E, SHIFT + CTRL E: table of the key codes). — typed with: CTRL + E; SHIFT + CTRL + E — ASCII control code ENQ: Enquiry (also WRU (Teletype: &#39;Who are you?&#39;)) — inferred, not tested">
-      <span class="code-num">133</span>
-<span class="ascii-ab">ENQ</span>    </td>
-    <td class="g-unused typed ev-inferred" title="134 ($86) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL F, SHIFT + CTRL F: table of the key codes). — typed with: CTRL + F; SHIFT + CTRL + F — ASCII control code ACK: Acknowledge — inferred, not tested">
-      <span class="code-num">134</span>
-<span class="ascii-ab">ACK</span>    </td>
-    <td class="g-unused typed ev-inferred" title="135 ($87) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL G, SHIFT + CTRL G: table of the key codes). — typed with: CTRL + G; SHIFT + CTRL + G — ASCII control code BEL: Bell — inferred, not tested">
-      <span class="code-num">135</span>
-<span class="ascii-ab">BEL</span>    </td>
-    <td class="g-unused typed ev-inferred" title="136 ($88) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL H, SHIFT + CTRL H: table of the key codes). — typed with: CTRL + H; SHIFT + CTRL + H — ASCII control code BS: Backspace — inferred, not tested">
-      <span class="code-num">136</span>
-<span class="ascii-ab">BS</span>    </td>
-    <td class="g-unused typed ev-inferred" title="137 ($89) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL I, SHIFT + CTRL I: table of the key codes). — typed with: CTRL + I; SHIFT + CTRL + I — ASCII control code HT: Horizontal Tab (also TAB) — inferred, not tested">
-      <span class="code-num">137</span>
-<span class="ascii-ab">HT</span>    </td>
-    <td class="g-unused typed ev-inferred" title="138 ($8A) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (LINE FEED, CTRL J, SHIFT + CTRL J: table of the key codes). — typed with: LINE FEED; CTRL + J; SHIFT + CTRL + J — ASCII control code LF: Line Feed — inferred, not tested">
-      <span class="code-num">138</span>
-<span class="ascii-ab">LF</span>    </td>
-    <td class="g-unused typed ev-inferred" title="139 ($8B) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL K, SHIFT + CTRL K: table of the key codes). — typed with: CTRL + K; SHIFT + CTRL + K — ASCII control code VT: Vertical Tab — inferred, not tested">
-      <span class="code-num">139</span>
-<span class="ascii-ab">VT</span>    </td>
-    <td class="g-unused typed ev-inferred" title="140 ($8C) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL L, SHIFT + CTRL L: table of the key codes). — typed with: CTRL + L; SHIFT + CTRL + L — ASCII control code FF: Form Feed — inferred, not tested">
-      <span class="code-num">140</span>
-<span class="ascii-ab">FF</span>    </td>
-    <td class="g-control typed ev-inferred" title="141 ($8D) — control: Moves the cursor to the beginning of the next line — typed with: RETURN; CTRL + M — ASCII control code CR: Carriage Return (also RETURN) — inferred, not tested">
-<span class="token">CR</span>
-      <span class="code-num">141</span>
-    </td>
-    <td class="g-unused typed ev-inferred" title="142 ($8E) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL N: table of the key codes). — typed with: CTRL + N — ASCII control code SO: Shift Out — inferred, not tested">
-      <span class="code-num">142</span>
-<span class="ascii-ab">SO</span>    </td>
-    <td class="g-unused typed ev-inferred" title="143 ($8F) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL O, SHIFT + CTRL O: table of the key codes). — typed with: CTRL + O; SHIFT + CTRL + O — ASCII control code SI: Shift In — inferred, not tested">
-      <span class="code-num">143</span>
-<span class="ascii-ab">SI</span>    </td>
-  </tr>
-  <tr><th>9_</th>
-    <td class="g-unused typed ev-inferred" title="144 ($90) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL P: table of the key codes). — typed with: CTRL + P — ASCII control code DLE: Data Link Escape — inferred, not tested">
-      <span class="code-num">144</span>
-<span class="ascii-ab">DLE</span>    </td>
-    <td class="g-unused typed ev-inferred" title="145 ($91) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL Q, SHIFT + CTRL Q: table of the key codes). — typed with: CTRL + Q; SHIFT + CTRL + Q — ASCII control code DC1: Device Control 1 (also XON; TAPE READER ON (Teletype)) — inferred, not tested">
-      <span class="code-num">145</span>
-<span class="ascii-ab">DC1</span>    </td>
-    <td class="g-unused typed ev-inferred" title="146 ($92) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL R, SHIFT + CTRL R: table of the key codes). — typed with: CTRL + R; SHIFT + CTRL + R — ASCII control code DC2: Device Control 2 (also TAPE PUNCH ON (Teletype)) — inferred, not tested">
-      <span class="code-num">146</span>
-<span class="ascii-ab">DC2</span>    </td>
-    <td class="g-unused typed ev-inferred" title="147 ($93) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL S, SHIFT + CTRL S: table of the key codes). — typed with: CTRL + S; SHIFT + CTRL + S — ASCII control code DC3: Device Control 3 (also XOFF; TAPE READER OFF (Teletype)) — inferred, not tested">
-      <span class="code-num">147</span>
-<span class="ascii-ab">DC3</span>    </td>
-    <td class="g-unused typed ev-inferred" title="148 ($94) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL T, SHIFT + CTRL T: table of the key codes). — typed with: CTRL + T; SHIFT + CTRL + T — ASCII control code DC4: Device Control 4 (also TAPE PUNCH OFF (Teletype)) — inferred, not tested">
-      <span class="code-num">148</span>
-<span class="ascii-ab">DC4</span>    </td>
-    <td class="g-unused typed ev-inferred" title="149 ($95) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL U, SHIFT + CTRL U: table of the key codes). — typed with: CTRL + U; SHIFT + CTRL + U — ASCII control code NAK: Negative Acknowledge — inferred, not tested">
-      <span class="code-num">149</span>
-<span class="ascii-ab">NAK</span>    </td>
-    <td class="g-unused typed ev-inferred" title="150 ($96) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL V, SHIFT + CTRL V: table of the key codes). — typed with: CTRL + V; SHIFT + CTRL + V — ASCII control code SYN: Synchronous Idle — inferred, not tested">
-      <span class="code-num">150</span>
-<span class="ascii-ab">SYN</span>    </td>
-    <td class="g-unused typed ev-inferred" title="151 ($97) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL W, SHIFT + CTRL W: table of the key codes). — typed with: CTRL + W; SHIFT + CTRL + W — ASCII control code ETB: End of Transmission Block — inferred, not tested">
-      <span class="code-num">151</span>
-<span class="ascii-ab">ETB</span>    </td>
-    <td class="g-unused typed ev-inferred" title="152 ($98) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL X, SHIFT + CTRL X: table of the key codes). — typed with: CTRL + X; SHIFT + CTRL + X — ASCII control code CAN: Cancel — inferred, not tested">
-      <span class="code-num">152</span>
-<span class="ascii-ab">CAN</span>    </td>
-    <td class="g-unused typed ev-inferred" title="153 ($99) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL Y, SHIFT + CTRL Y: table of the key codes). — typed with: CTRL + Y; SHIFT + CTRL + Y — ASCII control code EM: End of Medium — inferred, not tested">
-      <span class="code-num">153</span>
-<span class="ascii-ab">EM</span>    </td>
-    <td class="g-unused typed ev-inferred" title="154 ($9A) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (CTRL Z, SHIFT + CTRL Z: table of the key codes). — typed with: CTRL + Z; SHIFT + CTRL + Z — ASCII control code SUB: Substitute — inferred, not tested">
-      <span class="code-num">154</span>
-<span class="ascii-ab">SUB</span>    </td>
     <td class="g-control typed ev-inferred" title="155 ($9B) — control: BASIC: cancels the line being typed (INFERRED [3]) — typed with: ESC — ASCII control code ESC: Escape (also ALT MODE (Teletype)) — inferred, not tested">
 <span class="token">ESC</span>
       <span class="code-num">155</span>
     </td>
-    <td class="g-unused ev-inferred" title="156 ($9C) — not used: No glyph (the display prints nothing). The Datanetics Rev B cannot give it. — ASCII control code FS: File Separator — inferred, not tested">
-      <span class="code-num">156</span>
-<span class="ascii-ab">FS</span>    </td>
-    <td class="g-unused typed ev-inferred" title="157 ($9D) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (SHIFT + CTRL M: table of the key codes). — typed with: SHIFT + CTRL + M — ASCII control code GS: Group Separator — inferred, not tested">
-      <span class="code-num">157</span>
-<span class="ascii-ab">GS</span>    </td>
-    <td class="g-unused typed ev-inferred" title="158 ($9E) — not used: No glyph (the display prints nothing). The Datanetics Rev B gives it (SHIFT + CTRL N: table of the key codes). — typed with: SHIFT + CTRL + N — ASCII control code RS: Record Separator — inferred, not tested">
-      <span class="code-num">158</span>
-<span class="ascii-ab">RS</span>    </td>
-    <td class="g-unused ev-inferred" title="159 ($9F) — not used: No glyph (the display prints nothing). The Datanetics Rev B cannot give it. — ASCII control code US: Unit Separator — inferred, not tested">
-      <span class="code-num">159</span>
-<span class="ascii-ab">US</span>    </td>
-  </tr>
-  <tr><th>A_</th>
-    <td class="g-printable typed ev-inferred" title="160 ($A0) — Space — screen code 160 — U+0020 SPACE — typed with: SPACE — inferred, not tested">
-<canvas data-b="0000000000000000"></canvas>      <span class="code-num">160</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="161 ($A1) — ! — screen code 161 — U+0021 EXCLAMATION MARK — typed with: SHIFT + 1; SHIFT + CTRL + 1 — inferred, not tested">
-<canvas data-b="0010101010100010"></canvas>      <span class="code-num">161</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="162 ($A2) — &#34; — screen code 162 — U+0022 QUOTATION MARK — typed with: SHIFT + 2; SHIFT + CTRL + 2 — inferred, not tested">
-<canvas data-b="0028282800000000"></canvas>      <span class="code-num">162</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="163 ($A3) — # — screen code 163 — U+0023 NUMBER SIGN — typed with: SHIFT + 3; SHIFT + CTRL + 3 — inferred, not tested">
-<canvas data-b="0028287C287C2828"></canvas>      <span class="code-num">163</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="164 ($A4) — $ — screen code 164 — U+0024 DOLLAR SIGN — typed with: SHIFT + 4; SHIFT + CTRL + 4 — inferred, not tested">
-<canvas data-b="00103C5038147810"></canvas>      <span class="code-num">164</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="165 ($A5) — % — screen code 165 — U+0025 PERCENT SIGN — typed with: SHIFT + 5; SHIFT + CTRL + 5 — inferred, not tested">
-<canvas data-b="0060640810204C0C"></canvas>      <span class="code-num">165</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="166 ($A6) — &amp; — screen code 166 — U+0026 AMPERSAND — typed with: SHIFT + 6; SHIFT + CTRL + 6 — inferred, not tested">
-<canvas data-b="0020505020544834"></canvas>      <span class="code-num">166</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="167 ($A7) — &#39; — screen code 167 — U+0027 APOSTROPHE — typed with: SHIFT + 7; SHIFT + CTRL + 7 — inferred, not tested">
-<canvas data-b="0010101000000000"></canvas>      <span class="code-num">167</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="168 ($A8) — ( — screen code 168 — U+0028 LEFT PARENTHESIS — typed with: SHIFT + 8; SHIFT + CTRL + 8 — inferred, not tested">
-<canvas data-b="0010204040402010"></canvas>      <span class="code-num">168</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="169 ($A9) — ) — screen code 169 — U+0029 RIGHT PARENTHESIS — typed with: SHIFT + 9; SHIFT + CTRL + 9 — inferred, not tested">
-<canvas data-b="0010080404040810"></canvas>      <span class="code-num">169</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="170 ($AA) — * — screen code 170 — U+002A ASTERISK — typed with: SHIFT + :; SHIFT + CTRL + : — inferred, not tested">
-<canvas data-b="0010543810385410"></canvas>      <span class="code-num">170</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="171 ($AB) — + — screen code 171 — U+002B PLUS SIGN — typed with: SHIFT + ;; SHIFT + CTRL + ; — inferred, not tested">
-<canvas data-b="000010107C101000"></canvas>      <span class="code-num">171</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="172 ($AC) — , — screen code 172 — U+002C COMMA — typed with: ,; CTRL + , — inferred, not tested">
-<canvas data-b="0000000000101020"></canvas>      <span class="code-num">172</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="173 ($AD) — - — screen code 173 — U+002D HYPHEN-MINUS — typed with: -; CTRL + - — inferred, not tested">
-<canvas data-b="000000007C000000"></canvas>      <span class="code-num">173</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="174 ($AE) — . — screen code 174 — U+002E FULL STOP — typed with: .; CTRL + . — inferred, not tested">
-<canvas data-b="0000000000000010"></canvas>      <span class="code-num">174</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="175 ($AF) — / — screen code 175 — U+002F SOLIDUS — typed with: /; CTRL + / — inferred, not tested">
-<canvas data-b="0000040810204000"></canvas>      <span class="code-num">175</span>
-    </td>
-  </tr>
-  <tr><th>B_</th>
-    <td class="g-printable typed ev-inferred" title="176 ($B0) — 0 — screen code 176 — U+0030 DIGIT ZERO — typed with: 0 — inferred, not tested">
-<canvas data-b="0038444C54644438"></canvas>      <span class="code-num">176</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="177 ($B1) — 1 — screen code 177 — U+0031 DIGIT ONE — typed with: 1; CTRL + 1 — inferred, not tested">
-<canvas data-b="0010301010101038"></canvas>      <span class="code-num">177</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="178 ($B2) — 2 — screen code 178 — U+0032 DIGIT TWO — typed with: 2; CTRL + 2 — inferred, not tested">
-<canvas data-b="003844041820407C"></canvas>      <span class="code-num">178</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="179 ($B3) — 3 — screen code 179 — U+0033 DIGIT THREE — typed with: 3; CTRL + 3 — inferred, not tested">
-<canvas data-b="007C040818044438"></canvas>      <span class="code-num">179</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="180 ($B4) — 4 — screen code 180 — U+0034 DIGIT FOUR — typed with: 4; CTRL + 4 — inferred, not tested">
-<canvas data-b="00081828487C0808"></canvas>      <span class="code-num">180</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="181 ($B5) — 5 — screen code 181 — U+0035 DIGIT FIVE — typed with: 5; CTRL + 5 — inferred, not tested">
-<canvas data-b="007C407804044438"></canvas>      <span class="code-num">181</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="182 ($B6) — 6 — screen code 182 — U+0036 DIGIT SIX — typed with: 6; CTRL + 6 — inferred, not tested">
-<canvas data-b="001C204078444438"></canvas>      <span class="code-num">182</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="183 ($B7) — 7 — screen code 183 — U+0037 DIGIT SEVEN — typed with: 7; CTRL + 7 — inferred, not tested">
-<canvas data-b="007C040810202020"></canvas>      <span class="code-num">183</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="184 ($B8) — 8 — screen code 184 — U+0038 DIGIT EIGHT — typed with: 8; CTRL + 8 — inferred, not tested">
-<canvas data-b="0038444438444438"></canvas>      <span class="code-num">184</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="185 ($B9) — 9 — screen code 185 — U+0039 DIGIT NINE — typed with: 9; CTRL + 9 — inferred, not tested">
-<canvas data-b="003844443C040870"></canvas>      <span class="code-num">185</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="186 ($BA) — : — screen code 186 — U+003A COLON — typed with: :; CTRL + : — inferred, not tested">
-<canvas data-b="0000001000100000"></canvas>      <span class="code-num">186</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="187 ($BB) — ; — screen code 187 — U+003B SEMICOLON — typed with: ;; CTRL + ; — inferred, not tested">
-<canvas data-b="0000001000101020"></canvas>      <span class="code-num">187</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="188 ($BC) — &lt; — screen code 188 — U+003C LESS-THAN SIGN — typed with: SHIFT + ,; SHIFT + CTRL + , — inferred, not tested">
-<canvas data-b="0008102040201008"></canvas>      <span class="code-num">188</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="189 ($BD) — = — screen code 189 — U+003D EQUALS SIGN — typed with: SHIFT + -; SHIFT + CTRL + - — inferred, not tested">
-<canvas data-b="0000007C007C0000"></canvas>      <span class="code-num">189</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="190 ($BE) — &gt; — screen code 190 — U+003E GREATER-THAN SIGN — typed with: SHIFT + .; SHIFT + CTRL + . — inferred, not tested">
-<canvas data-b="0020100804081020"></canvas>      <span class="code-num">190</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="191 ($BF) — ? — screen code 191 — U+003F QUESTION MARK — typed with: SHIFT + /; SHIFT + CTRL + / — inferred, not tested">
-<canvas data-b="0038440810100010"></canvas>      <span class="code-num">191</span>
-    </td>
-  </tr>
-  <tr><th>C_</th>
-    <td class="g-printable typed ev-inferred" title="192 ($C0) — @ — screen code 192 — U+0040 COMMERCIAL AT — typed with: SHIFT + P — inferred, not tested">
-<canvas data-b="003844545C58403C"></canvas>      <span class="code-num">192</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="193 ($C1) — A — screen code 193 — U+0041 LATIN CAPITAL LETTER A — typed with: A; SHIFT + A — inferred, not tested">
-<canvas data-b="00102844447C4444"></canvas>      <span class="code-num">193</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="194 ($C2) — B — screen code 194 — U+0042 LATIN CAPITAL LETTER B — typed with: B; SHIFT + B — inferred, not tested">
-<canvas data-b="0078444478444478"></canvas>      <span class="code-num">194</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="195 ($C3) — C — screen code 195 — U+0043 LATIN CAPITAL LETTER C — typed with: C; SHIFT + C — inferred, not tested">
-<canvas data-b="0038444040404438"></canvas>      <span class="code-num">195</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="196 ($C4) — D — screen code 196 — U+0044 LATIN CAPITAL LETTER D — typed with: D; SHIFT + D — inferred, not tested">
-<canvas data-b="0078444444444478"></canvas>      <span class="code-num">196</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="197 ($C5) — E — screen code 197 — U+0045 LATIN CAPITAL LETTER E — typed with: E; SHIFT + E — inferred, not tested">
-<canvas data-b="007C40407840407C"></canvas>      <span class="code-num">197</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="198 ($C6) — F — screen code 198 — U+0046 LATIN CAPITAL LETTER F — typed with: F; SHIFT + F — inferred, not tested">
-<canvas data-b="007C404078404040"></canvas>      <span class="code-num">198</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="199 ($C7) — G — screen code 199 — U+0047 LATIN CAPITAL LETTER G — typed with: G; SHIFT + G — inferred, not tested">
-<canvas data-b="003C4040404C443C"></canvas>      <span class="code-num">199</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="200 ($C8) — H — screen code 200 — U+0048 LATIN CAPITAL LETTER H — typed with: H; SHIFT + H — inferred, not tested">
-<canvas data-b="004444447C444444"></canvas>      <span class="code-num">200</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="201 ($C9) — I — screen code 201 — U+0049 LATIN CAPITAL LETTER I — typed with: I; SHIFT + I — inferred, not tested">
-<canvas data-b="0038101010101038"></canvas>      <span class="code-num">201</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="202 ($CA) — J — screen code 202 — U+004A LATIN CAPITAL LETTER J — typed with: J; SHIFT + J — inferred, not tested">
-<canvas data-b="0004040404044438"></canvas>      <span class="code-num">202</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="203 ($CB) — K — screen code 203 — U+004B LATIN CAPITAL LETTER K — typed with: K; SHIFT + K — inferred, not tested">
-<canvas data-b="0044485060504844"></canvas>      <span class="code-num">203</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="204 ($CC) — L — screen code 204 — U+004C LATIN CAPITAL LETTER L — typed with: L; SHIFT + L — inferred, not tested">
-<canvas data-b="004040404040407C"></canvas>      <span class="code-num">204</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="205 ($CD) — M — screen code 205 — U+004D LATIN CAPITAL LETTER M — typed with: M — inferred, not tested">
-<canvas data-b="00446C5454444444"></canvas>      <span class="code-num">205</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="206 ($CE) — N — screen code 206 — U+004E LATIN CAPITAL LETTER N — typed with: N — inferred, not tested">
-<canvas data-b="00444464544C4444"></canvas>      <span class="code-num">206</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="207 ($CF) — O — screen code 207 — U+004F LATIN CAPITAL LETTER O — typed with: O; SHIFT + O — inferred, not tested">
-<canvas data-b="0038444444444438"></canvas>      <span class="code-num">207</span>
-    </td>
-  </tr>
-  <tr><th>D_</th>
-    <td class="g-printable typed ev-inferred" title="208 ($D0) — P — screen code 208 — U+0050 LATIN CAPITAL LETTER P — typed with: P — inferred, not tested">
-<canvas data-b="0078444478404040"></canvas>      <span class="code-num">208</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="209 ($D1) — Q — screen code 209 — U+0051 LATIN CAPITAL LETTER Q — typed with: Q; SHIFT + Q — inferred, not tested">
-<canvas data-b="0038444444544834"></canvas>      <span class="code-num">209</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="210 ($D2) — R — screen code 210 — U+0052 LATIN CAPITAL LETTER R — typed with: R; SHIFT + R — inferred, not tested">
-<canvas data-b="0078444478504844"></canvas>      <span class="code-num">210</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="211 ($D3) — S — screen code 211 — U+0053 LATIN CAPITAL LETTER S — typed with: S; SHIFT + S — inferred, not tested">
-<canvas data-b="0038444038044438"></canvas>      <span class="code-num">211</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="212 ($D4) — T — screen code 212 — U+0054 LATIN CAPITAL LETTER T — typed with: T; SHIFT + T — inferred, not tested">
-<canvas data-b="007C101010101010"></canvas>      <span class="code-num">212</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="213 ($D5) — U — screen code 213 — U+0055 LATIN CAPITAL LETTER U — typed with: U; SHIFT + U — inferred, not tested">
-<canvas data-b="0044444444444438"></canvas>      <span class="code-num">213</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="214 ($D6) — V — screen code 214 — U+0056 LATIN CAPITAL LETTER V — typed with: V; SHIFT + V — inferred, not tested">
-<canvas data-b="0044444444442810"></canvas>      <span class="code-num">214</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="215 ($D7) — W — screen code 215 — U+0057 LATIN CAPITAL LETTER W — typed with: W; SHIFT + W — inferred, not tested">
-<canvas data-b="0044444454546C44"></canvas>      <span class="code-num">215</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="216 ($D8) — X — screen code 216 — U+0058 LATIN CAPITAL LETTER X — typed with: X; SHIFT + X — inferred, not tested">
-<canvas data-b="0044442810284444"></canvas>      <span class="code-num">216</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="217 ($D9) — Y — screen code 217 — U+0059 LATIN CAPITAL LETTER Y — typed with: Y; SHIFT + Y — inferred, not tested">
-<canvas data-b="0044442810101010"></canvas>      <span class="code-num">217</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="218 ($DA) — Z — screen code 218 — U+005A LATIN CAPITAL LETTER Z — typed with: Z; SHIFT + Z — inferred, not tested">
-<canvas data-b="007C04081020407C"></canvas>      <span class="code-num">218</span>
-    </td>
-    <td class="g-printable ev-inferred" title="219 ($DB) — [ — screen code 219 — U+005B LEFT SQUARE BRACKET — inferred, not tested">
-<canvas data-b="007C60606060607C"></canvas>      <span class="code-num">219</span>
-    </td>
-    <td class="g-printable ev-inferred" title="220 ($DC) — \ — screen code 220 — U+005C REVERSE SOLIDUS — inferred, not tested">
-<canvas data-b="0000402010080400"></canvas>      <span class="code-num">220</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="221 ($DD) — ] — screen code 221 — U+005D RIGHT SQUARE BRACKET — typed with: SHIFT + M — inferred, not tested">
-<canvas data-b="007C0C0C0C0C0C7C"></canvas>      <span class="code-num">221</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="222 ($DE) — ^ — screen code 222 — U+005E CIRCUMFLEX ACCENT — typed with: SHIFT + N — inferred, not tested">
-<canvas data-b="0000001028440000"></canvas>      <span class="code-num">222</span>
-    </td>
-    <td class="g-control typed ev-inferred" title="223 ($DF) — _ — U+005F LOW LINE — control: Backspace: erases the last character typed (BASIC and the monitor) — typed with: SHIFT + Blank key — inferred, not tested">
+    <td class="g-control typed ev-inferred" title="223 ($DF) — control: Backspace: erases the last character typed (BASIC and the monitor) — typed with: SHIFT + Blank key — inferred, not tested">
 <span class="token">ctrl</span>
       <span class="code-num">223</span>
     </td>
-  </tr>
-  <tr><th>E_</th>
-    <td class="g-printable ev-inferred" title="224 ($E0) — @ — screen code 224 — U+0040 COMMERCIAL AT — inferred, not tested">
-<canvas data-b="003844545C58403C"></canvas>      <span class="code-num">224</span>
-    </td>
-    <td class="g-printable ev-inferred" title="225 ($E1) — A — screen code 225 — U+0041 LATIN CAPITAL LETTER A — inferred, not tested">
-<canvas data-b="00102844447C4444"></canvas>      <span class="code-num">225</span>
-    </td>
-    <td class="g-printable ev-inferred" title="226 ($E2) — B — screen code 226 — U+0042 LATIN CAPITAL LETTER B — inferred, not tested">
-<canvas data-b="0078444478444478"></canvas>      <span class="code-num">226</span>
-    </td>
-    <td class="g-printable ev-inferred" title="227 ($E3) — C — screen code 227 — U+0043 LATIN CAPITAL LETTER C — inferred, not tested">
-<canvas data-b="0038444040404438"></canvas>      <span class="code-num">227</span>
-    </td>
-    <td class="g-printable ev-inferred" title="228 ($E4) — D — screen code 228 — U+0044 LATIN CAPITAL LETTER D — inferred, not tested">
-<canvas data-b="0078444444444478"></canvas>      <span class="code-num">228</span>
-    </td>
-    <td class="g-printable ev-inferred" title="229 ($E5) — E — screen code 229 — U+0045 LATIN CAPITAL LETTER E — inferred, not tested">
-<canvas data-b="007C40407840407C"></canvas>      <span class="code-num">229</span>
-    </td>
-    <td class="g-printable ev-inferred" title="230 ($E6) — F — screen code 230 — U+0046 LATIN CAPITAL LETTER F — inferred, not tested">
-<canvas data-b="007C404078404040"></canvas>      <span class="code-num">230</span>
-    </td>
-    <td class="g-printable ev-inferred" title="231 ($E7) — G — screen code 231 — U+0047 LATIN CAPITAL LETTER G — inferred, not tested">
-<canvas data-b="003C4040404C443C"></canvas>      <span class="code-num">231</span>
-    </td>
-    <td class="g-printable ev-inferred" title="232 ($E8) — H — screen code 232 — U+0048 LATIN CAPITAL LETTER H — inferred, not tested">
-<canvas data-b="004444447C444444"></canvas>      <span class="code-num">232</span>
-    </td>
-    <td class="g-printable ev-inferred" title="233 ($E9) — I — screen code 233 — U+0049 LATIN CAPITAL LETTER I — inferred, not tested">
-<canvas data-b="0038101010101038"></canvas>      <span class="code-num">233</span>
-    </td>
-    <td class="g-printable ev-inferred" title="234 ($EA) — J — screen code 234 — U+004A LATIN CAPITAL LETTER J — inferred, not tested">
-<canvas data-b="0004040404044438"></canvas>      <span class="code-num">234</span>
-    </td>
-    <td class="g-printable ev-inferred" title="235 ($EB) — K — screen code 235 — U+004B LATIN CAPITAL LETTER K — inferred, not tested">
-<canvas data-b="0044485060504844"></canvas>      <span class="code-num">235</span>
-    </td>
-    <td class="g-printable ev-inferred" title="236 ($EC) — L — screen code 236 — U+004C LATIN CAPITAL LETTER L — inferred, not tested">
-<canvas data-b="004040404040407C"></canvas>      <span class="code-num">236</span>
-    </td>
-    <td class="g-printable ev-inferred" title="237 ($ED) — M — screen code 237 — U+004D LATIN CAPITAL LETTER M — inferred, not tested">
-<canvas data-b="00446C5454444444"></canvas>      <span class="code-num">237</span>
-    </td>
-    <td class="g-printable ev-inferred" title="238 ($EE) — N — screen code 238 — U+004E LATIN CAPITAL LETTER N — inferred, not tested">
-<canvas data-b="00444464544C4444"></canvas>      <span class="code-num">238</span>
-    </td>
-    <td class="g-printable ev-inferred" title="239 ($EF) — O — screen code 239 — U+004F LATIN CAPITAL LETTER O — inferred, not tested">
-<canvas data-b="0038444444444438"></canvas>      <span class="code-num">239</span>
-    </td>
-  </tr>
-  <tr><th>F_</th>
-    <td class="g-printable ev-inferred" title="240 ($F0) — P — screen code 240 — U+0050 LATIN CAPITAL LETTER P — inferred, not tested">
-<canvas data-b="0078444478404040"></canvas>      <span class="code-num">240</span>
-    </td>
-    <td class="g-printable ev-inferred" title="241 ($F1) — Q — screen code 241 — U+0051 LATIN CAPITAL LETTER Q — inferred, not tested">
-<canvas data-b="0038444444544834"></canvas>      <span class="code-num">241</span>
-    </td>
-    <td class="g-printable ev-inferred" title="242 ($F2) — R — screen code 242 — U+0052 LATIN CAPITAL LETTER R — inferred, not tested">
-<canvas data-b="0078444478504844"></canvas>      <span class="code-num">242</span>
-    </td>
-    <td class="g-printable ev-inferred" title="243 ($F3) — S — screen code 243 — U+0053 LATIN CAPITAL LETTER S — inferred, not tested">
-<canvas data-b="0038444038044438"></canvas>      <span class="code-num">243</span>
-    </td>
-    <td class="g-printable ev-inferred" title="244 ($F4) — T — screen code 244 — U+0054 LATIN CAPITAL LETTER T — inferred, not tested">
-<canvas data-b="007C101010101010"></canvas>      <span class="code-num">244</span>
-    </td>
-    <td class="g-printable ev-inferred" title="245 ($F5) — U — screen code 245 — U+0055 LATIN CAPITAL LETTER U — inferred, not tested">
-<canvas data-b="0044444444444438"></canvas>      <span class="code-num">245</span>
-    </td>
-    <td class="g-printable ev-inferred" title="246 ($F6) — V — screen code 246 — U+0056 LATIN CAPITAL LETTER V — inferred, not tested">
-<canvas data-b="0044444444442810"></canvas>      <span class="code-num">246</span>
-    </td>
-    <td class="g-printable ev-inferred" title="247 ($F7) — W — screen code 247 — U+0057 LATIN CAPITAL LETTER W — inferred, not tested">
-<canvas data-b="0044444454546C44"></canvas>      <span class="code-num">247</span>
-    </td>
-    <td class="g-printable ev-inferred" title="248 ($F8) — X — screen code 248 — U+0058 LATIN CAPITAL LETTER X — inferred, not tested">
-<canvas data-b="0044442810284444"></canvas>      <span class="code-num">248</span>
-    </td>
-    <td class="g-printable ev-inferred" title="249 ($F9) — Y — screen code 249 — U+0059 LATIN CAPITAL LETTER Y — inferred, not tested">
-<canvas data-b="0044442810101010"></canvas>      <span class="code-num">249</span>
-    </td>
-    <td class="g-printable ev-inferred" title="250 ($FA) — Z — screen code 250 — U+005A LATIN CAPITAL LETTER Z — inferred, not tested">
-<canvas data-b="007C04081020407C"></canvas>      <span class="code-num">250</span>
-    </td>
-    <td class="g-printable ev-inferred" title="251 ($FB) — [ — screen code 251 — U+005B LEFT SQUARE BRACKET — inferred, not tested">
-<canvas data-b="007C60606060607C"></canvas>      <span class="code-num">251</span>
-    </td>
-    <td class="g-printable ev-inferred" title="252 ($FC) — \ — screen code 252 — U+005C REVERSE SOLIDUS — inferred, not tested">
-<canvas data-b="0000402010080400"></canvas>      <span class="code-num">252</span>
-    </td>
-    <td class="g-printable ev-inferred" title="253 ($FD) — ] — screen code 253 — U+005D RIGHT SQUARE BRACKET — inferred, not tested">
-<canvas data-b="007C0C0C0C0C0C7C"></canvas>      <span class="code-num">253</span>
-    </td>
-    <td class="g-printable ev-inferred" title="254 ($FE) — ^ — screen code 254 — U+005E CIRCUMFLEX ACCENT — inferred, not tested">
-<canvas data-b="0000001028440000"></canvas>      <span class="code-num">254</span>
-    </td>
-    <td class="g-printable typed ev-inferred" title="255 ($FF) — _ — screen code 255 — U+005F LOW LINE — typed with: RUBOUT — ASCII control code DEL: Delete (also RUBOUT (Teletype)) — inferred, not tested">
-<canvas data-b="000000000000007C"></canvas>      <span class="code-num">255</span>
-<span class="ascii-ab">DEL</span>    </td>
   </tr>
   </tbody>
 </table>
@@ -2400,11 +1609,61 @@
 <dialog class="panel" id="screens" aria-labelledby="screens-title">
   <header><h2 id="screens-title">Screen codes</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">The values written in video memory and the glyph each one shows. A code missing from the grid is not used.</p>
-<h3>Apple-1: Apple-1 display character set <small>191 codes · 7×8 pixels</small></h3>
+<h3>Apple-1: Apple-1 display character set <small>193 codes · 7×8 pixels</small></h3>
 <p class="note">Complete. The codes written to the display port: $20-$7E and $A0-$FF show a glyph; the others print nothing ($0D and $8D move to the next line) <a class="ref" href="../machines/APPLE1.html#source-11">[11]<span class="ref-tip"><b>Apple-1 character set: screenshot of a program that prints the 256 codes</b><br>editor of the project</span></a>.</p><div class="scroll">
 <table class="glyphs" data-width="7" data-height="8">
   <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
   <tbody>
+  <tr><th>0_</th>
+    <td class="g-unused" title="screen code 0 ($00) — not used">
+      <span class="code-num">0</span>
+    </td>
+    <td class="g-unused" title="screen code 1 ($01) — not used">
+      <span class="code-num">1</span>
+    </td>
+    <td class="g-unused" title="screen code 2 ($02) — not used">
+      <span class="code-num">2</span>
+    </td>
+    <td class="g-unused" title="screen code 3 ($03) — not used">
+      <span class="code-num">3</span>
+    </td>
+    <td class="g-unused" title="screen code 4 ($04) — not used">
+      <span class="code-num">4</span>
+    </td>
+    <td class="g-unused" title="screen code 5 ($05) — not used">
+      <span class="code-num">5</span>
+    </td>
+    <td class="g-unused" title="screen code 6 ($06) — not used">
+      <span class="code-num">6</span>
+    </td>
+    <td class="g-unused" title="screen code 7 ($07) — not used">
+      <span class="code-num">7</span>
+    </td>
+    <td class="g-unused" title="screen code 8 ($08) — not used">
+      <span class="code-num">8</span>
+    </td>
+    <td class="g-unused" title="screen code 9 ($09) — not used">
+      <span class="code-num">9</span>
+    </td>
+    <td class="g-unused" title="screen code 10 ($0A) — not used">
+      <span class="code-num">10</span>
+    </td>
+    <td class="g-unused" title="screen code 11 ($0B) — not used">
+      <span class="code-num">11</span>
+    </td>
+    <td class="g-unused" title="screen code 12 ($0C) — not used">
+      <span class="code-num">12</span>
+    </td>
+    <td class="g-printable" title="screen code 13 ($0D) — glyph None">
+<span class="token">None</span>      <span class="code-num">13</span>
+    </td>
+    <td class="g-unused" title="screen code 14 ($0E) — not used">
+      <span class="code-num">14</span>
+    </td>
+    <td class="g-unused" title="screen code 15 ($0F) — not used">
+      <span class="code-num">15</span>
+    </td>
+  </tr>
   <tr><th>2_</th>
     <td class="g-printable" title="screen code 32 ($20) — glyph 32 — Space — U+0020">
 <canvas data-b="0000000000000000"></canvas>
@@ -2798,6 +2057,56 @@
     </td>
     <td class="g-unused" title="screen code 127 ($7F) — not used">
       <span class="code-num">127</span>
+    </td>
+  </tr>
+  <tr><th>8_</th>
+    <td class="g-unused" title="screen code 128 ($80) — not used">
+      <span class="code-num">128</span>
+    </td>
+    <td class="g-unused" title="screen code 129 ($81) — not used">
+      <span class="code-num">129</span>
+    </td>
+    <td class="g-unused" title="screen code 130 ($82) — not used">
+      <span class="code-num">130</span>
+    </td>
+    <td class="g-unused" title="screen code 131 ($83) — not used">
+      <span class="code-num">131</span>
+    </td>
+    <td class="g-unused" title="screen code 132 ($84) — not used">
+      <span class="code-num">132</span>
+    </td>
+    <td class="g-unused" title="screen code 133 ($85) — not used">
+      <span class="code-num">133</span>
+    </td>
+    <td class="g-unused" title="screen code 134 ($86) — not used">
+      <span class="code-num">134</span>
+    </td>
+    <td class="g-unused" title="screen code 135 ($87) — not used">
+      <span class="code-num">135</span>
+    </td>
+    <td class="g-unused" title="screen code 136 ($88) — not used">
+      <span class="code-num">136</span>
+    </td>
+    <td class="g-unused" title="screen code 137 ($89) — not used">
+      <span class="code-num">137</span>
+    </td>
+    <td class="g-unused" title="screen code 138 ($8A) — not used">
+      <span class="code-num">138</span>
+    </td>
+    <td class="g-unused" title="screen code 139 ($8B) — not used">
+      <span class="code-num">139</span>
+    </td>
+    <td class="g-unused" title="screen code 140 ($8C) — not used">
+      <span class="code-num">140</span>
+    </td>
+    <td class="g-printable" title="screen code 141 ($8D) — glyph None">
+<span class="token">None</span>      <span class="code-num">141</span>
+    </td>
+    <td class="g-unused" title="screen code 142 ($8E) — not used">
+      <span class="code-num">142</span>
+    </td>
+    <td class="g-unused" title="screen code 143 ($8F) — not used">
+      <span class="code-num">143</span>
     </td>
   </tr>
   <tr><th>A_</th>
@@ -3213,53 +2522,53 @@
     <td class="k-free" title="X 1, Y 1, unmodified — no key"></td>
     <td class="k-free" title="X 2, Y 1, unmodified — no key"></td>
     <td class="k-free" title="X 3, Y 1, unmodified — no key"></td>
-    <td class="k-used" title="X 4, Y 1, unmodified — 9 → software code 185 ($B9), read with KBD ($D010) — Keycap ) over 9 [9][10]. ASCII $39 9."><canvas data-b="003844443C040870"></canvas><span class="kk">9</span><span class="kv">185</span></td>
-    <td class="k-used" title="X 5, Y 1, unmodified — 6 → software code 182 ($B6), read with KBD ($D010) — Keycap &amp; over 6 [9][10]. ASCII $36 6."><canvas data-b="001C204078444438"></canvas><span class="kk">6</span><span class="kv">182</span></td>
-    <td class="k-used" title="X 6, Y 1, unmodified — 5 → software code 181 ($B5), read with KBD ($D010) — Keycap % over 5 [9][10]. ASCII $35 5."><canvas data-b="007C407804044438"></canvas><span class="kk">5</span><span class="kv">181</span></td>
+    <td class="k-used" title="X 4, Y 1, unmodified — 9 → software code 185 ($B9), read with KBD ($D010) — Keycap ) over 9 [9][10]. ASCII $39 9."><span class="kk">9</span><span class="kv">185</span></td>
+    <td class="k-used" title="X 5, Y 1, unmodified — 6 → software code 182 ($B6), read with KBD ($D010) — Keycap &amp; over 6 [9][10]. ASCII $36 6."><span class="kk">6</span><span class="kv">182</span></td>
+    <td class="k-used" title="X 6, Y 1, unmodified — 5 → software code 181 ($B5), read with KBD ($D010) — Keycap % over 5 [9][10]. ASCII $35 5."><span class="kk">5</span><span class="kv">181</span></td>
     <td class="k-free" title="X 7, Y 1, unmodified — no key"></td>
     <td class="k-free" title="X 8, Y 1, unmodified — no key"></td>
     <td class="k-free" title="X 9, Y 1, unmodified — no key"></td>
   </tr>
   <tr><th>2</th>
     <td class="k-free" title="X 1, Y 2, unmodified — no key"></td>
-    <td class="k-used" title="X 2, Y 2, unmodified — RETURN → software code 141 ($8D), ASCII control code CR: Carriage Return (also RETURN), read with KBD ($D010) — Keycap CR on the schematic [9][10]. ASCII $0D CR. Shift and Control have no effect. RETURN ends the line (INFERRED [3])."><span class="token">ctrl</span><span class="kk">RETURN</span><span class="kv">141</span><span class="kn" title="ASCII control code CR: Carriage Return (also RETURN)">CR</span></td>
+    <td class="k-used" title="X 2, Y 2, unmodified — RETURN → software code 141 ($8D), ASCII control code CR: Carriage Return (also RETURN), read with KBD ($D010) — Keycap CR on the schematic [9][10]. ASCII $0D CR. Shift and Control have no effect. [[RETURN]] ends the line (INFERRED [3])."><span class="kk">RETURN</span><span class="kv">141</span><span class="kn" title="ASCII control code CR: Carriage Return (also RETURN)">CR</span></td>
     <td class="k-used" title="X 3, Y 2, unmodified — LINE FEED → software code 138 ($8A), ASCII control code LF: Line Feed, read with KBD ($D010) — Keycap LF [9][10]. ASCII $0A LF. Shift and Control have no effect."><span class="kk">LINE FEED</span><span class="kv">138</span><span class="kn" title="ASCII control code LF: Line Feed">LF</span></td>
-    <td class="k-used" title="X 4, Y 2, unmodified — I → software code 201 ($C9), read with KBD ($D010) — [9][10]. ASCII $49 I."><canvas data-b="0038101010101038"></canvas><span class="kk">I</span><span class="kv">201</span></td>
-    <td class="k-used" title="X 5, Y 2, unmodified — U → software code 213 ($D5), read with KBD ($D010) — [9][10]. ASCII $55 U."><canvas data-b="0044444444444438"></canvas><span class="kk">U</span><span class="kv">213</span></td>
-    <td class="k-used" title="X 6, Y 2, unmodified — R → software code 210 ($D2), read with KBD ($D010) — [9][10]. ASCII $52 R."><canvas data-b="0078444478504844"></canvas><span class="kk">R</span><span class="kv">210</span></td>
-    <td class="k-used" title="X 7, Y 2, unmodified — E → software code 197 ($C5), read with KBD ($D010) — [9][10]. ASCII $45 E."><canvas data-b="007C40407840407C"></canvas><span class="kk">E</span><span class="kv">197</span></td>
-    <td class="k-used" title="X 8, Y 2, unmodified — W → software code 215 ($D7), read with KBD ($D010) — [9][10]. ASCII $57 W."><canvas data-b="0044444454546C44"></canvas><span class="kk">W</span><span class="kv">215</span></td>
-    <td class="k-used" title="X 9, Y 2, unmodified — Q → software code 209 ($D1), read with KBD ($D010) — [9][10]. ASCII $51 Q."><canvas data-b="0038444444544834"></canvas><span class="kk">Q</span><span class="kv">209</span></td>
+    <td class="k-used" title="X 4, Y 2, unmodified — I → software code 201 ($C9), read with KBD ($D010) — [9][10]. ASCII $49 I."><span class="kk">I</span><span class="kv">201</span></td>
+    <td class="k-used" title="X 5, Y 2, unmodified — U → software code 213 ($D5), read with KBD ($D010) — [9][10]. ASCII $55 U."><span class="kk">U</span><span class="kv">213</span></td>
+    <td class="k-used" title="X 6, Y 2, unmodified — R → software code 210 ($D2), read with KBD ($D010) — [9][10]. ASCII $52 R."><span class="kk">R</span><span class="kv">210</span></td>
+    <td class="k-used" title="X 7, Y 2, unmodified — E → software code 197 ($C5), read with KBD ($D010) — [9][10]. ASCII $45 E."><span class="kk">E</span><span class="kv">197</span></td>
+    <td class="k-used" title="X 8, Y 2, unmodified — W → software code 215 ($D7), read with KBD ($D010) — [9][10]. ASCII $57 W."><span class="kk">W</span><span class="kv">215</span></td>
+    <td class="k-used" title="X 9, Y 2, unmodified — Q → software code 209 ($D1), read with KBD ($D010) — [9][10]. ASCII $51 Q."><span class="kk">Q</span><span class="kv">209</span></td>
   </tr>
   <tr><th>3</th>
     <td class="k-free" title="X 1, Y 3, unmodified — no key"></td>
     <td class="k-free" title="X 2, Y 3, unmodified — no key"></td>
-    <td class="k-used" title="X 3, Y 3, unmodified — P → software code 208 ($D0), read with KBD ($D010) — [9][10]. ASCII $50 P."><canvas data-b="0078444478404040"></canvas><span class="kk">P</span><span class="kv">208</span></td>
+    <td class="k-used" title="X 3, Y 3, unmodified — P → software code 208 ($D0), read with KBD ($D010) — [9][10]. ASCII $50 P."><span class="kk">P</span><span class="kv">208</span></td>
     <td class="k-free" title="X 4, Y 3, unmodified — no key"></td>
-    <td class="k-used" title="X 5, Y 3, unmodified — Y → software code 217 ($D9), read with KBD ($D010) — [9][10]. ASCII $59 Y."><canvas data-b="0044442810101010"></canvas><span class="kk">Y</span><span class="kv">217</span></td>
-    <td class="k-used" title="X 6, Y 3, unmodified — T → software code 212 ($D4), read with KBD ($D010) — [9][10]. ASCII $54 T."><canvas data-b="007C101010101010"></canvas><span class="kk">T</span><span class="kv">212</span></td>
+    <td class="k-used" title="X 5, Y 3, unmodified — Y → software code 217 ($D9), read with KBD ($D010) — [9][10]. ASCII $59 Y."><span class="kk">Y</span><span class="kv">217</span></td>
+    <td class="k-used" title="X 6, Y 3, unmodified — T → software code 212 ($D4), read with KBD ($D010) — [9][10]. ASCII $54 T."><span class="kk">T</span><span class="kv">212</span></td>
     <td class="k-free" title="X 7, Y 3, unmodified — no key"></td>
     <td class="k-free" title="X 8, Y 3, unmodified — no key"></td>
-    <td class="k-used" title="X 9, Y 3, unmodified — ESC → software code 155 ($9B), ASCII control code ESC: Escape (also ALT MODE (Teletype)), read with KBD ($D010) — [9][10]. ASCII $1B ESC. Shift and Control have no effect. ESC cancels the line being typed (INFERRED [3])."><span class="token">ctrl</span><span class="kk">ESC</span><span class="kv">155</span><span class="kn" title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</span></td>
+    <td class="k-used" title="X 9, Y 3, unmodified — ESC → software code 155 ($9B), ASCII control code ESC: Escape (also ALT MODE (Teletype)), read with KBD ($D010) — [9][10]. ASCII $1B ESC. Shift and Control have no effect. [[ESC]] cancels the line being typed (INFERRED [3])."><span class="token">ctrl</span><span class="kk">ESC</span><span class="kv">155</span><span class="kn" title="ASCII control code ESC: Escape (also ALT MODE (Teletype))">ESC</span></td>
   </tr>
   <tr><th>4</th>
     <td class="k-free" title="X 1, Y 4, unmodified — no key"></td>
     <td class="k-free" title="X 2, Y 4, unmodified — no key"></td>
-    <td class="k-used" title="X 3, Y 4, unmodified — RUBOUT → software code 255 ($FF), ASCII control code DEL: Delete (also RUBOUT (Teletype)), read with KBD ($D010) — Keycap RO on the schematic [9][10]. ASCII $7F DEL. Shift and Control have no effect. The display prints an underscore, but the monitor and BASIC do not treat it as a backspace: only $DF does, so the RUBOUT key of this keyboard cannot delete (confirmed by the editor; see also the page [9])."><canvas data-b="000000000000007C"></canvas><span class="kk">RUBOUT</span><span class="kv">255</span><span class="kn" title="ASCII control code DEL: Delete (also RUBOUT (Teletype))">DEL</span></td>
+    <td class="k-used" title="X 3, Y 4, unmodified — RUBOUT → software code 255 ($FF), ASCII control code DEL: Delete (also RUBOUT (Teletype)), read with KBD ($D010) — Keycap RO on the schematic [9][10]. ASCII $7F DEL. Shift and Control have no effect. The display prints an underscore, but the monitor and BASIC do not treat it as a backspace: only $DF does, so the [[RUBOUT]] key of this keyboard cannot delete (confirmed by the editor; see also the page [9])."><span class="kk">RUBOUT</span><span class="kv">255</span><span class="kn" title="ASCII control code DEL: Delete (also RUBOUT (Teletype))">DEL</span></td>
     <td class="k-free" title="X 4, Y 4, unmodified — no key"></td>
-    <td class="k-used" title="X 5, Y 4, unmodified — J → software code 202 ($CA), read with KBD ($D010) — [9][10]. ASCII $4A J."><canvas data-b="0004040404044438"></canvas><span class="kk">J</span><span class="kv">202</span></td>
-    <td class="k-used" title="X 6, Y 4, unmodified — F → software code 198 ($C6), read with KBD ($D010) — [9][10]. ASCII $46 F."><canvas data-b="007C404078404040"></canvas><span class="kk">F</span><span class="kv">198</span></td>
-    <td class="k-used" title="X 7, Y 4, unmodified — D → software code 196 ($C4), read with KBD ($D010) — [9][10]. ASCII $44 D."><canvas data-b="0078444444444478"></canvas><span class="kk">D</span><span class="kv">196</span></td>
-    <td class="k-used" title="X 8, Y 4, unmodified — S → software code 211 ($D3), read with KBD ($D010) — [9][10]. ASCII $53 S."><canvas data-b="0038444038044438"></canvas><span class="kk">S</span><span class="kv">211</span></td>
-    <td class="k-used" title="X 9, Y 4, unmodified — A → software code 193 ($C1), read with KBD ($D010) — [9][10]. ASCII $41 A."><canvas data-b="00102844447C4444"></canvas><span class="kk">A</span><span class="kv">193</span></td>
+    <td class="k-used" title="X 5, Y 4, unmodified — J → software code 202 ($CA), read with KBD ($D010) — [9][10]. ASCII $4A J."><span class="kk">J</span><span class="kv">202</span></td>
+    <td class="k-used" title="X 6, Y 4, unmodified — F → software code 198 ($C6), read with KBD ($D010) — [9][10]. ASCII $46 F."><span class="kk">F</span><span class="kv">198</span></td>
+    <td class="k-used" title="X 7, Y 4, unmodified — D → software code 196 ($C4), read with KBD ($D010) — [9][10]. ASCII $44 D."><span class="kk">D</span><span class="kv">196</span></td>
+    <td class="k-used" title="X 8, Y 4, unmodified — S → software code 211 ($D3), read with KBD ($D010) — [9][10]. ASCII $53 S."><span class="kk">S</span><span class="kv">211</span></td>
+    <td class="k-used" title="X 9, Y 4, unmodified — A → software code 193 ($C1), read with KBD ($D010) — [9][10]. ASCII $41 A."><span class="kk">A</span><span class="kv">193</span></td>
   </tr>
   <tr><th>5</th>
     <td class="k-free" title="X 1, Y 5, unmodified — no key"></td>
     <td class="k-free" title="X 2, Y 5, unmodified — no key"></td>
-    <td class="k-used" title="X 3, Y 5, unmodified — ; → software code 187 ($BB), read with KBD ($D010) — Keycap + over ; [9][10]. ASCII $3B ;."><canvas data-b="0000001000101020"></canvas><span class="kk">;</span><span class="kv">187</span></td>
+    <td class="k-used" title="X 3, Y 5, unmodified — ; → software code 187 ($BB), read with KBD ($D010) — Keycap + over ; [9][10]. ASCII $3B ;."><span class="kk">;</span><span class="kv">187</span></td>
     <td class="k-free" title="X 4, Y 5, unmodified — no key"></td>
-    <td class="k-used" title="X 5, Y 5, unmodified — H → software code 200 ($C8), read with KBD ($D010) — [9][10]. ASCII $48 H."><canvas data-b="004444447C444444"></canvas><span class="kk">H</span><span class="kv">200</span></td>
-    <td class="k-used" title="X 6, Y 5, unmodified — G → software code 199 ($C7), read with KBD ($D010) — [9][10]. ASCII $47 G."><canvas data-b="003C4040404C443C"></canvas><span class="kk">G</span><span class="kv">199</span></td>
+    <td class="k-used" title="X 5, Y 5, unmodified — H → software code 200 ($C8), read with KBD ($D010) — [9][10]. ASCII $48 H."><span class="kk">H</span><span class="kv">200</span></td>
+    <td class="k-used" title="X 6, Y 5, unmodified — G → software code 199 ($C7), read with KBD ($D010) — [9][10]. ASCII $47 G."><span class="kk">G</span><span class="kv">199</span></td>
     <td class="k-free" title="X 7, Y 5, unmodified — no key"></td>
     <td class="k-free" title="X 8, Y 5, unmodified — no key"></td>
     <td class="k-free" title="X 9, Y 5, unmodified — no key"></td>
@@ -3268,20 +2577,20 @@
     <td class="k-free" title="X 1, Y 6, unmodified — no key"></td>
     <td class="k-free" title="X 2, Y 6, unmodified — no key"></td>
     <td class="k-free" title="X 3, Y 6, unmodified — no key"></td>
-    <td class="k-used" title="X 4, Y 6, unmodified — , → software code 172 ($AC), read with KBD ($D010) — Keycap &lt; over , [9][10]. ASCII $2C ,."><canvas data-b="0000000000101020"></canvas><span class="kk">,</span><span class="kv">172</span></td>
-    <td class="k-used" title="X 5, Y 6, unmodified — M → software code 205 ($CD), read with KBD ($D010) — [9][10]. ASCII $4D M."><canvas data-b="00446C5454444444"></canvas><span class="kk">M</span><span class="kv">205</span></td>
-    <td class="k-used" title="X 6, Y 6, unmodified — V → software code 214 ($D6), read with KBD ($D010) — [9][10]. ASCII $56 V."><canvas data-b="0044444444442810"></canvas><span class="kk">V</span><span class="kv">214</span></td>
-    <td class="k-used" title="X 7, Y 6, unmodified — C → software code 195 ($C3), read with KBD ($D010) — [9][10]. ASCII $43 C."><canvas data-b="0038444040404438"></canvas><span class="kk">C</span><span class="kv">195</span></td>
-    <td class="k-used" title="X 8, Y 6, unmodified — X → software code 216 ($D8), read with KBD ($D010) — [9][10]. ASCII $58 X."><canvas data-b="0044442810284444"></canvas><span class="kk">X</span><span class="kv">216</span></td>
-    <td class="k-used" title="X 9, Y 6, unmodified — Z → software code 218 ($DA), read with KBD ($D010) — [9][10]. ASCII $5A Z."><canvas data-b="007C04081020407C"></canvas><span class="kk">Z</span><span class="kv">218</span></td>
+    <td class="k-used" title="X 4, Y 6, unmodified — , → software code 172 ($AC), read with KBD ($D010) — Keycap &lt; over , [9][10]. ASCII $2C ,."><span class="kk">,</span><span class="kv">172</span></td>
+    <td class="k-used" title="X 5, Y 6, unmodified — M → software code 205 ($CD), read with KBD ($D010) — [9][10]. ASCII $4D M."><span class="kk">M</span><span class="kv">205</span></td>
+    <td class="k-used" title="X 6, Y 6, unmodified — V → software code 214 ($D6), read with KBD ($D010) — [9][10]. ASCII $56 V."><span class="kk">V</span><span class="kv">214</span></td>
+    <td class="k-used" title="X 7, Y 6, unmodified — C → software code 195 ($C3), read with KBD ($D010) — [9][10]. ASCII $43 C."><span class="kk">C</span><span class="kv">195</span></td>
+    <td class="k-used" title="X 8, Y 6, unmodified — X → software code 216 ($D8), read with KBD ($D010) — [9][10]. ASCII $58 X."><span class="kk">X</span><span class="kv">216</span></td>
+    <td class="k-used" title="X 9, Y 6, unmodified — Z → software code 218 ($DA), read with KBD ($D010) — [9][10]. ASCII $5A Z."><span class="kk">Z</span><span class="kv">218</span></td>
   </tr>
   <tr><th>7</th>
-    <td class="k-used" title="X 1, Y 7, unmodified — 0 → software code 176 ($B0), read with KBD ($D010) — [9][10]. ASCII $30 0. Shift and Control have no effect."><canvas data-b="0038444C54644438"></canvas><span class="kk">0</span><span class="kv">176</span></td>
-    <td class="k-used" title="X 2, Y 7, unmodified — SPACE → software code 160 ($A0), read with KBD ($D010) — Keycap SP on the schematic [9][10]. ASCII $20 SPACE. Shift and Control have no effect."><canvas data-b="0000000000000000"></canvas><span class="kk">SPACE</span><span class="kv">160</span></td>
-    <td class="k-used" title="X 3, Y 7, unmodified — / → software code 175 ($AF), read with KBD ($D010) — Keycap ? over / [9][10]. ASCII $2F /."><canvas data-b="0000040810204000"></canvas><span class="kk">/</span><span class="kv">175</span></td>
-    <td class="k-used" title="X 4, Y 7, unmodified — . → software code 174 ($AE), read with KBD ($D010) — Keycap &gt; over . [9][10]. ASCII $2E .."><canvas data-b="0000000000000010"></canvas><span class="kk">.</span><span class="kv">174</span></td>
-    <td class="k-used" title="X 5, Y 7, unmodified — N → software code 206 ($CE), read with KBD ($D010) — [9][10]. ASCII $4E N."><canvas data-b="00444464544C4444"></canvas><span class="kk">N</span><span class="kv">206</span></td>
-    <td class="k-used" title="X 6, Y 7, unmodified — B → software code 194 ($C2), read with KBD ($D010) — [9][10]. ASCII $42 B."><canvas data-b="0078444478444478"></canvas><span class="kk">B</span><span class="kv">194</span></td>
+    <td class="k-used" title="X 1, Y 7, unmodified — 0 → software code 176 ($B0), read with KBD ($D010) — [9][10]. ASCII $30 0. Shift and Control have no effect."><span class="kk">0</span><span class="kv">176</span></td>
+    <td class="k-used" title="X 2, Y 7, unmodified — SPACE → software code 160 ($A0), read with KBD ($D010) — Keycap SP on the schematic [9][10]. ASCII $20 SPACE. Shift and Control have no effect."><span class="kk">SPACE</span><span class="kv">160</span></td>
+    <td class="k-used" title="X 3, Y 7, unmodified — / → software code 175 ($AF), read with KBD ($D010) — Keycap ? over / [9][10]. ASCII $2F /."><span class="kk">/</span><span class="kv">175</span></td>
+    <td class="k-used" title="X 4, Y 7, unmodified — . → software code 174 ($AE), read with KBD ($D010) — Keycap &gt; over . [9][10]. ASCII $2E .."><span class="kk">.</span><span class="kv">174</span></td>
+    <td class="k-used" title="X 5, Y 7, unmodified — N → software code 206 ($CE), read with KBD ($D010) — [9][10]. ASCII $4E N."><span class="kk">N</span><span class="kv">206</span></td>
+    <td class="k-used" title="X 6, Y 7, unmodified — B → software code 194 ($C2), read with KBD ($D010) — [9][10]. ASCII $42 B."><span class="kk">B</span><span class="kv">194</span></td>
     <td class="k-free" title="X 7, Y 7, unmodified — no key"></td>
     <td class="k-free" title="X 8, Y 7, unmodified — no key"></td>
     <td class="k-free" title="X 9, Y 7, unmodified — no key"></td>
@@ -3290,7 +2599,7 @@
     <td class="k-free" title="X 1, Y 8, unmodified — no key"></td>
     <td class="k-free" title="X 2, Y 8, unmodified — no key"></td>
     <td class="k-free" title="X 3, Y 8, unmodified — no key"></td>
-    <td class="k-used" title="X 4, Y 8, unmodified — L → software code 204 ($CC), read with KBD ($D010) — [9][10]. ASCII $4C L."><canvas data-b="004040404040407C"></canvas><span class="kk">L</span><span class="kv">204</span></td>
+    <td class="k-used" title="X 4, Y 8, unmodified — L → software code 204 ($CC), read with KBD ($D010) — [9][10]. ASCII $4C L."><span class="kk">L</span><span class="kv">204</span></td>
     <td class="k-free" title="X 5, Y 8, unmodified — no key"></td>
     <td class="k-free" title="X 6, Y 8, unmodified — no key"></td>
     <td class="k-free" title="X 7, Y 8, unmodified — no key"></td>
@@ -3300,8 +2609,8 @@
   <tr><th>9</th>
     <td class="k-free" title="X 1, Y 9, unmodified — no key"></td>
     <td class="k-free" title="X 2, Y 9, unmodified — no key"></td>
-    <td class="k-used" title="X 3, Y 9, unmodified — O → software code 207 ($CF), read with KBD ($D010) — [9][10]. ASCII $4F O."><canvas data-b="0038444444444438"></canvas><span class="kk">O</span><span class="kv">207</span></td>
-    <td class="k-used" title="X 4, Y 9, unmodified — K → software code 203 ($CB), read with KBD ($D010) — [9][10]. ASCII $4B K."><canvas data-b="0044485060504844"></canvas><span class="kk">K</span><span class="kv">203</span></td>
+    <td class="k-used" title="X 3, Y 9, unmodified — O → software code 207 ($CF), read with KBD ($D010) — [9][10]. ASCII $4F O."><span class="kk">O</span><span class="kv">207</span></td>
+    <td class="k-used" title="X 4, Y 9, unmodified — K → software code 203 ($CB), read with KBD ($D010) — [9][10]. ASCII $4B K."><span class="kk">K</span><span class="kv">203</span></td>
     <td class="k-free" title="X 5, Y 9, unmodified — no key"></td>
     <td class="k-free" title="X 6, Y 9, unmodified — no key"></td>
     <td class="k-free" title="X 7, Y 9, unmodified — no key"></td>
@@ -3310,14 +2619,14 @@
   </tr>
   <tr><th>10</th>
     <td class="k-free" title="X 1, Y 10, unmodified — no key"></td>
-    <td class="k-used" title="X 2, Y 10, unmodified — - → software code 173 ($AD), read with KBD ($D010) — Keycap = over - [9][10]. ASCII $2D -."><canvas data-b="000000007C000000"></canvas><span class="kk">-</span><span class="kv">173</span></td>
-    <td class="k-used" title="X 3, Y 10, unmodified — : → software code 186 ($BA), read with KBD ($D010) — Keycap * over : [9][10]. ASCII $3A :."><canvas data-b="0000001000100000"></canvas><span class="kk">:</span><span class="kv">186</span></td>
-    <td class="k-used" title="X 4, Y 10, unmodified — 8 → software code 184 ($B8), read with KBD ($D010) — Keycap ( over 8 [9][10]. ASCII $38 8."><canvas data-b="0038444438444438"></canvas><span class="kk">8</span><span class="kv">184</span></td>
-    <td class="k-used" title="X 5, Y 10, unmodified — 7 → software code 183 ($B7), read with KBD ($D010) — Keycap &#39; over 7 [9][10]. ASCII $37 7."><canvas data-b="007C040810202020"></canvas><span class="kk">7</span><span class="kv">183</span></td>
-    <td class="k-used" title="X 6, Y 10, unmodified — 4 → software code 180 ($B4), read with KBD ($D010) — Keycap $ over 4 [9][10]. ASCII $34 4."><canvas data-b="00081828487C0808"></canvas><span class="kk">4</span><span class="kv">180</span></td>
-    <td class="k-used" title="X 7, Y 10, unmodified — 3 → software code 179 ($B3), read with KBD ($D010) — Keycap # over 3 [9][10]. ASCII $33 3."><canvas data-b="007C040818044438"></canvas><span class="kk">3</span><span class="kv">179</span></td>
-    <td class="k-used" title="X 8, Y 10, unmodified — 2 → software code 178 ($B2), read with KBD ($D010) — Keycap &#34; over 2 [9][10]. ASCII $32 2."><canvas data-b="003844041820407C"></canvas><span class="kk">2</span><span class="kv">178</span></td>
-    <td class="k-used" title="X 9, Y 10, unmodified — 1 → software code 177 ($B1), read with KBD ($D010) — Keycap ! over 1 [9][10]. ASCII $31 1."><canvas data-b="0010301010101038"></canvas><span class="kk">1</span><span class="kv">177</span></td>
+    <td class="k-used" title="X 2, Y 10, unmodified — - → software code 173 ($AD), read with KBD ($D010) — Keycap = over - [9][10]. ASCII $2D -."><span class="kk">-</span><span class="kv">173</span></td>
+    <td class="k-used" title="X 3, Y 10, unmodified — : → software code 186 ($BA), read with KBD ($D010) — Keycap * over : [9][10]. ASCII $3A :."><span class="kk">:</span><span class="kv">186</span></td>
+    <td class="k-used" title="X 4, Y 10, unmodified — 8 → software code 184 ($B8), read with KBD ($D010) — Keycap ( over 8 [9][10]. ASCII $38 8."><span class="kk">8</span><span class="kv">184</span></td>
+    <td class="k-used" title="X 5, Y 10, unmodified — 7 → software code 183 ($B7), read with KBD ($D010) — Keycap &#39; over 7 [9][10]. ASCII $37 7."><span class="kk">7</span><span class="kv">183</span></td>
+    <td class="k-used" title="X 6, Y 10, unmodified — 4 → software code 180 ($B4), read with KBD ($D010) — Keycap $ over 4 [9][10]. ASCII $34 4."><span class="kk">4</span><span class="kv">180</span></td>
+    <td class="k-used" title="X 7, Y 10, unmodified — 3 → software code 179 ($B3), read with KBD ($D010) — Keycap # over 3 [9][10]. ASCII $33 3."><span class="kk">3</span><span class="kv">179</span></td>
+    <td class="k-used" title="X 8, Y 10, unmodified — 2 → software code 178 ($B2), read with KBD ($D010) — Keycap &#34; over 2 [9][10]. ASCII $32 2."><span class="kk">2</span><span class="kv">178</span></td>
+    <td class="k-used" title="X 9, Y 10, unmodified — 1 → software code 177 ($B1), read with KBD ($D010) — Keycap ! over 1 [9][10]. ASCII $31 1."><span class="kk">1</span><span class="kv">177</span></td>
   </tr>
   </tbody>
 </table>
@@ -3331,9 +2640,9 @@
     <td class="k-free" title="X 1, Y 1, shift — no key"></td>
     <td class="k-free" title="X 2, Y 1, shift — no key"></td>
     <td class="k-free" title="X 3, Y 1, shift — no key"></td>
-    <td class="k-used" title="X 4, Y 1, shift — 9 → software code 169 ($A9), read with KBD ($D010) — ASCII $29 )."><canvas data-b="0010080404040810"></canvas><span class="kk">9</span><span class="kv">169</span></td>
-    <td class="k-used" title="X 5, Y 1, shift — 6 → software code 166 ($A6), read with KBD ($D010) — ASCII $26 &amp;."><canvas data-b="0020505020544834"></canvas><span class="kk">6</span><span class="kv">166</span></td>
-    <td class="k-used" title="X 6, Y 1, shift — 5 → software code 165 ($A5), read with KBD ($D010) — ASCII $25 %."><canvas data-b="0060640810204C0C"></canvas><span class="kk">5</span><span class="kv">165</span></td>
+    <td class="k-used" title="X 4, Y 1, shift — 9 → software code 169 ($A9), read with KBD ($D010) — ASCII $29 )."><span class="kk">9</span><span class="kv">169</span></td>
+    <td class="k-used" title="X 5, Y 1, shift — 6 → software code 166 ($A6), read with KBD ($D010) — ASCII $26 &amp;."><span class="kk">6</span><span class="kv">166</span></td>
+    <td class="k-used" title="X 6, Y 1, shift — 5 → software code 165 ($A5), read with KBD ($D010) — ASCII $25 %."><span class="kk">5</span><span class="kv">165</span></td>
     <td class="k-free" title="X 7, Y 1, shift — no key"></td>
     <td class="k-free" title="X 8, Y 1, shift — no key"></td>
     <td class="k-free" title="X 9, Y 1, shift — no key"></td>
@@ -3342,20 +2651,20 @@
     <td class="k-free" title="X 1, Y 2, shift — no key"></td>
     <td class="k-free" title="X 2, Y 2, shift — no key"></td>
     <td class="k-free" title="X 3, Y 2, shift — no key"></td>
-    <td class="k-used" title="X 4, Y 2, shift — I → software code 201 ($C9), read with KBD ($D010) — ASCII $49 I."><canvas data-b="0038101010101038"></canvas><span class="kk">I</span><span class="kv">201</span></td>
-    <td class="k-used" title="X 5, Y 2, shift — U → software code 213 ($D5), read with KBD ($D010) — ASCII $55 U."><canvas data-b="0044444444444438"></canvas><span class="kk">U</span><span class="kv">213</span></td>
-    <td class="k-used" title="X 6, Y 2, shift — R → software code 210 ($D2), read with KBD ($D010) — ASCII $52 R."><canvas data-b="0078444478504844"></canvas><span class="kk">R</span><span class="kv">210</span></td>
-    <td class="k-used" title="X 7, Y 2, shift — E → software code 197 ($C5), read with KBD ($D010) — ASCII $45 E."><canvas data-b="007C40407840407C"></canvas><span class="kk">E</span><span class="kv">197</span></td>
-    <td class="k-used" title="X 8, Y 2, shift — W → software code 215 ($D7), read with KBD ($D010) — ASCII $57 W."><canvas data-b="0044444454546C44"></canvas><span class="kk">W</span><span class="kv">215</span></td>
-    <td class="k-used" title="X 9, Y 2, shift — Q → software code 209 ($D1), read with KBD ($D010) — ASCII $51 Q."><canvas data-b="0038444444544834"></canvas><span class="kk">Q</span><span class="kv">209</span></td>
+    <td class="k-used" title="X 4, Y 2, shift — I → software code 201 ($C9), read with KBD ($D010) — ASCII $49 I."><span class="kk">I</span><span class="kv">201</span></td>
+    <td class="k-used" title="X 5, Y 2, shift — U → software code 213 ($D5), read with KBD ($D010) — ASCII $55 U."><span class="kk">U</span><span class="kv">213</span></td>
+    <td class="k-used" title="X 6, Y 2, shift — R → software code 210 ($D2), read with KBD ($D010) — ASCII $52 R."><span class="kk">R</span><span class="kv">210</span></td>
+    <td class="k-used" title="X 7, Y 2, shift — E → software code 197 ($C5), read with KBD ($D010) — ASCII $45 E."><span class="kk">E</span><span class="kv">197</span></td>
+    <td class="k-used" title="X 8, Y 2, shift — W → software code 215 ($D7), read with KBD ($D010) — ASCII $57 W."><span class="kk">W</span><span class="kv">215</span></td>
+    <td class="k-used" title="X 9, Y 2, shift — Q → software code 209 ($D1), read with KBD ($D010) — ASCII $51 Q."><span class="kk">Q</span><span class="kv">209</span></td>
   </tr>
   <tr><th>3</th>
     <td class="k-free" title="X 1, Y 3, shift — no key"></td>
     <td class="k-free" title="X 2, Y 3, shift — no key"></td>
-    <td class="k-used" title="X 3, Y 3, shift — P → software code 192 ($C0), read with KBD ($D010) — ASCII $40 @."><canvas data-b="003844545C58403C"></canvas><span class="kk">P</span><span class="kv">192</span></td>
-    <td class="k-used" title="X 4, Y 3, shift — Blank key → software code 223 ($DF), read with KBD ($D010) — The blank key at X4/Y3 is not on the board: A key switch fitted at X4/Y3 gives $5F (underscore) with Shift: the Datanetics Rev B has no key for it, so the backspace of the monitor and of BASIC cannot be typed without this change (blog [9]). The ROM gives ASCII $5F with Shift."><canvas data-b="000000000000007C"></canvas><span class="kk">Blank key</span><span class="kv">223</span></td>
-    <td class="k-used" title="X 5, Y 3, shift — Y → software code 217 ($D9), read with KBD ($D010) — ASCII $59 Y."><canvas data-b="0044442810101010"></canvas><span class="kk">Y</span><span class="kv">217</span></td>
-    <td class="k-used" title="X 6, Y 3, shift — T → software code 212 ($D4), read with KBD ($D010) — ASCII $54 T."><canvas data-b="007C101010101010"></canvas><span class="kk">T</span><span class="kv">212</span></td>
+    <td class="k-used" title="X 3, Y 3, shift — P → software code 192 ($C0), read with KBD ($D010) — ASCII $40 @."><span class="kk">P</span><span class="kv">192</span></td>
+    <td class="k-used" title="X 4, Y 3, shift — Blank key → software code 223 ($DF), read with KBD ($D010) — The blank key at X4/Y3 is not on the board: A key switch fitted at X4/Y3 gives $5F (underscore) with Shift: the Datanetics Rev B has no key for it, so the backspace of the monitor and of BASIC cannot be typed without this change (blog [9]). The ROM gives ASCII $5F with Shift."><span class="token">ctrl</span><span class="kk">Blank key</span><span class="kv">223</span></td>
+    <td class="k-used" title="X 5, Y 3, shift — Y → software code 217 ($D9), read with KBD ($D010) — ASCII $59 Y."><span class="kk">Y</span><span class="kv">217</span></td>
+    <td class="k-used" title="X 6, Y 3, shift — T → software code 212 ($D4), read with KBD ($D010) — ASCII $54 T."><span class="kk">T</span><span class="kv">212</span></td>
     <td class="k-free" title="X 7, Y 3, shift — no key"></td>
     <td class="k-free" title="X 8, Y 3, shift — no key"></td>
     <td class="k-free" title="X 9, Y 3, shift — no key"></td>
@@ -3365,19 +2674,19 @@
     <td class="k-free" title="X 2, Y 4, shift — no key"></td>
     <td class="k-free" title="X 3, Y 4, shift — no key"></td>
     <td class="k-free" title="X 4, Y 4, shift — no key"></td>
-    <td class="k-used" title="X 5, Y 4, shift — J → software code 202 ($CA), read with KBD ($D010) — ASCII $4A J."><canvas data-b="0004040404044438"></canvas><span class="kk">J</span><span class="kv">202</span></td>
-    <td class="k-used" title="X 6, Y 4, shift — F → software code 198 ($C6), read with KBD ($D010) — ASCII $46 F."><canvas data-b="007C404078404040"></canvas><span class="kk">F</span><span class="kv">198</span></td>
-    <td class="k-used" title="X 7, Y 4, shift — D → software code 196 ($C4), read with KBD ($D010) — ASCII $44 D."><canvas data-b="0078444444444478"></canvas><span class="kk">D</span><span class="kv">196</span></td>
-    <td class="k-used" title="X 8, Y 4, shift — S → software code 211 ($D3), read with KBD ($D010) — ASCII $53 S."><canvas data-b="0038444038044438"></canvas><span class="kk">S</span><span class="kv">211</span></td>
-    <td class="k-used" title="X 9, Y 4, shift — A → software code 193 ($C1), read with KBD ($D010) — ASCII $41 A."><canvas data-b="00102844447C4444"></canvas><span class="kk">A</span><span class="kv">193</span></td>
+    <td class="k-used" title="X 5, Y 4, shift — J → software code 202 ($CA), read with KBD ($D010) — ASCII $4A J."><span class="kk">J</span><span class="kv">202</span></td>
+    <td class="k-used" title="X 6, Y 4, shift — F → software code 198 ($C6), read with KBD ($D010) — ASCII $46 F."><span class="kk">F</span><span class="kv">198</span></td>
+    <td class="k-used" title="X 7, Y 4, shift — D → software code 196 ($C4), read with KBD ($D010) — ASCII $44 D."><span class="kk">D</span><span class="kv">196</span></td>
+    <td class="k-used" title="X 8, Y 4, shift — S → software code 211 ($D3), read with KBD ($D010) — ASCII $53 S."><span class="kk">S</span><span class="kv">211</span></td>
+    <td class="k-used" title="X 9, Y 4, shift — A → software code 193 ($C1), read with KBD ($D010) — ASCII $41 A."><span class="kk">A</span><span class="kv">193</span></td>
   </tr>
   <tr><th>5</th>
     <td class="k-free" title="X 1, Y 5, shift — no key"></td>
     <td class="k-free" title="X 2, Y 5, shift — no key"></td>
-    <td class="k-used" title="X 3, Y 5, shift — ; → software code 171 ($AB), read with KBD ($D010) — ASCII $2B +."><canvas data-b="000010107C101000"></canvas><span class="kk">;</span><span class="kv">171</span></td>
+    <td class="k-used" title="X 3, Y 5, shift — ; → software code 171 ($AB), read with KBD ($D010) — ASCII $2B +."><span class="kk">;</span><span class="kv">171</span></td>
     <td class="k-free" title="X 4, Y 5, shift — no key"></td>
-    <td class="k-used" title="X 5, Y 5, shift — H → software code 200 ($C8), read with KBD ($D010) — ASCII $48 H."><canvas data-b="004444447C444444"></canvas><span class="kk">H</span><span class="kv">200</span></td>
-    <td class="k-used" title="X 6, Y 5, shift — G → software code 199 ($C7), read with KBD ($D010) — ASCII $47 G."><canvas data-b="003C4040404C443C"></canvas><span class="kk">G</span><span class="kv">199</span></td>
+    <td class="k-used" title="X 5, Y 5, shift — H → software code 200 ($C8), read with KBD ($D010) — ASCII $48 H."><span class="kk">H</span><span class="kv">200</span></td>
+    <td class="k-used" title="X 6, Y 5, shift — G → software code 199 ($C7), read with KBD ($D010) — ASCII $47 G."><span class="kk">G</span><span class="kv">199</span></td>
     <td class="k-free" title="X 7, Y 5, shift — no key"></td>
     <td class="k-free" title="X 8, Y 5, shift — no key"></td>
     <td class="k-free" title="X 9, Y 5, shift — no key"></td>
@@ -3386,20 +2695,20 @@
     <td class="k-free" title="X 1, Y 6, shift — no key"></td>
     <td class="k-free" title="X 2, Y 6, shift — no key"></td>
     <td class="k-free" title="X 3, Y 6, shift — no key"></td>
-    <td class="k-used" title="X 4, Y 6, shift — , → software code 188 ($BC), read with KBD ($D010) — ASCII $3C &lt;."><canvas data-b="0008102040201008"></canvas><span class="kk">,</span><span class="kv">188</span></td>
-    <td class="k-used" title="X 5, Y 6, shift — M → software code 221 ($DD), read with KBD ($D010) — ASCII $5D ]."><canvas data-b="007C0C0C0C0C0C7C"></canvas><span class="kk">M</span><span class="kv">221</span></td>
-    <td class="k-used" title="X 6, Y 6, shift — V → software code 214 ($D6), read with KBD ($D010) — ASCII $56 V."><canvas data-b="0044444444442810"></canvas><span class="kk">V</span><span class="kv">214</span></td>
-    <td class="k-used" title="X 7, Y 6, shift — C → software code 195 ($C3), read with KBD ($D010) — ASCII $43 C."><canvas data-b="0038444040404438"></canvas><span class="kk">C</span><span class="kv">195</span></td>
-    <td class="k-used" title="X 8, Y 6, shift — X → software code 216 ($D8), read with KBD ($D010) — ASCII $58 X."><canvas data-b="0044442810284444"></canvas><span class="kk">X</span><span class="kv">216</span></td>
-    <td class="k-used" title="X 9, Y 6, shift — Z → software code 218 ($DA), read with KBD ($D010) — ASCII $5A Z."><canvas data-b="007C04081020407C"></canvas><span class="kk">Z</span><span class="kv">218</span></td>
+    <td class="k-used" title="X 4, Y 6, shift — , → software code 188 ($BC), read with KBD ($D010) — ASCII $3C &lt;."><span class="kk">,</span><span class="kv">188</span></td>
+    <td class="k-used" title="X 5, Y 6, shift — M → software code 221 ($DD), read with KBD ($D010) — ASCII $5D ]."><span class="kk">M</span><span class="kv">221</span></td>
+    <td class="k-used" title="X 6, Y 6, shift — V → software code 214 ($D6), read with KBD ($D010) — ASCII $56 V."><span class="kk">V</span><span class="kv">214</span></td>
+    <td class="k-used" title="X 7, Y 6, shift — C → software code 195 ($C3), read with KBD ($D010) — ASCII $43 C."><span class="kk">C</span><span class="kv">195</span></td>
+    <td class="k-used" title="X 8, Y 6, shift — X → software code 216 ($D8), read with KBD ($D010) — ASCII $58 X."><span class="kk">X</span><span class="kv">216</span></td>
+    <td class="k-used" title="X 9, Y 6, shift — Z → software code 218 ($DA), read with KBD ($D010) — ASCII $5A Z."><span class="kk">Z</span><span class="kv">218</span></td>
   </tr>
   <tr><th>7</th>
     <td class="k-free" title="X 1, Y 7, shift — no key"></td>
     <td class="k-free" title="X 2, Y 7, shift — no key"></td>
-    <td class="k-used" title="X 3, Y 7, shift — / → software code 191 ($BF), read with KBD ($D010) — ASCII $3F ?."><canvas data-b="0038440810100010"></canvas><span class="kk">/</span><span class="kv">191</span></td>
-    <td class="k-used" title="X 4, Y 7, shift — . → software code 190 ($BE), read with KBD ($D010) — ASCII $3E &gt;."><canvas data-b="0020100804081020"></canvas><span class="kk">.</span><span class="kv">190</span></td>
-    <td class="k-used" title="X 5, Y 7, shift — N → software code 222 ($DE), read with KBD ($D010) — ASCII $5E ^."><canvas data-b="0000001028440000"></canvas><span class="kk">N</span><span class="kv">222</span></td>
-    <td class="k-used" title="X 6, Y 7, shift — B → software code 194 ($C2), read with KBD ($D010) — ASCII $42 B."><canvas data-b="0078444478444478"></canvas><span class="kk">B</span><span class="kv">194</span></td>
+    <td class="k-used" title="X 3, Y 7, shift — / → software code 191 ($BF), read with KBD ($D010) — ASCII $3F ?."><span class="kk">/</span><span class="kv">191</span></td>
+    <td class="k-used" title="X 4, Y 7, shift — . → software code 190 ($BE), read with KBD ($D010) — ASCII $3E &gt;."><span class="kk">.</span><span class="kv">190</span></td>
+    <td class="k-used" title="X 5, Y 7, shift — N → software code 222 ($DE), read with KBD ($D010) — ASCII $5E ^."><span class="kk">N</span><span class="kv">222</span></td>
+    <td class="k-used" title="X 6, Y 7, shift — B → software code 194 ($C2), read with KBD ($D010) — ASCII $42 B."><span class="kk">B</span><span class="kv">194</span></td>
     <td class="k-free" title="X 7, Y 7, shift — no key"></td>
     <td class="k-free" title="X 8, Y 7, shift — no key"></td>
     <td class="k-free" title="X 9, Y 7, shift — no key"></td>
@@ -3408,7 +2717,7 @@
     <td class="k-free" title="X 1, Y 8, shift — no key"></td>
     <td class="k-free" title="X 2, Y 8, shift — no key"></td>
     <td class="k-free" title="X 3, Y 8, shift — no key"></td>
-    <td class="k-used" title="X 4, Y 8, shift — L → software code 204 ($CC), read with KBD ($D010) — ASCII $4C L."><canvas data-b="004040404040407C"></canvas><span class="kk">L</span><span class="kv">204</span></td>
+    <td class="k-used" title="X 4, Y 8, shift — L → software code 204 ($CC), read with KBD ($D010) — ASCII $4C L."><span class="kk">L</span><span class="kv">204</span></td>
     <td class="k-free" title="X 5, Y 8, shift — no key"></td>
     <td class="k-free" title="X 6, Y 8, shift — no key"></td>
     <td class="k-free" title="X 7, Y 8, shift — no key"></td>
@@ -3418,8 +2727,8 @@
   <tr><th>9</th>
     <td class="k-free" title="X 1, Y 9, shift — no key"></td>
     <td class="k-free" title="X 2, Y 9, shift — no key"></td>
-    <td class="k-used" title="X 3, Y 9, shift — O → software code 207 ($CF), read with KBD ($D010) — ASCII $4F O."><canvas data-b="0038444444444438"></canvas><span class="kk">O</span><span class="kv">207</span></td>
-    <td class="k-used" title="X 4, Y 9, shift — K → software code 203 ($CB), read with KBD ($D010) — ASCII $4B K."><canvas data-b="0044485060504844"></canvas><span class="kk">K</span><span class="kv">203</span></td>
+    <td class="k-used" title="X 3, Y 9, shift — O → software code 207 ($CF), read with KBD ($D010) — ASCII $4F O."><span class="kk">O</span><span class="kv">207</span></td>
+    <td class="k-used" title="X 4, Y 9, shift — K → software code 203 ($CB), read with KBD ($D010) — ASCII $4B K."><span class="kk">K</span><span class="kv">203</span></td>
     <td class="k-free" title="X 5, Y 9, shift — no key"></td>
     <td class="k-free" title="X 6, Y 9, shift — no key"></td>
     <td class="k-free" title="X 7, Y 9, shift — no key"></td>
@@ -3428,14 +2737,14 @@
   </tr>
   <tr><th>10</th>
     <td class="k-free" title="X 1, Y 10, shift — no key"></td>
-    <td class="k-used" title="X 2, Y 10, shift — - → software code 189 ($BD), read with KBD ($D010) — ASCII $3D =."><canvas data-b="0000007C007C0000"></canvas><span class="kk">-</span><span class="kv">189</span></td>
-    <td class="k-used" title="X 3, Y 10, shift — : → software code 170 ($AA), read with KBD ($D010) — ASCII $2A *."><canvas data-b="0010543810385410"></canvas><span class="kk">:</span><span class="kv">170</span></td>
-    <td class="k-used" title="X 4, Y 10, shift — 8 → software code 168 ($A8), read with KBD ($D010) — ASCII $28 (."><canvas data-b="0010204040402010"></canvas><span class="kk">8</span><span class="kv">168</span></td>
-    <td class="k-used" title="X 5, Y 10, shift — 7 → software code 167 ($A7), read with KBD ($D010) — ASCII $27 &#39;."><canvas data-b="0010101000000000"></canvas><span class="kk">7</span><span class="kv">167</span></td>
-    <td class="k-used" title="X 6, Y 10, shift — 4 → software code 164 ($A4), read with KBD ($D010) — ASCII $24 $."><canvas data-b="00103C5038147810"></canvas><span class="kk">4</span><span class="kv">164</span></td>
-    <td class="k-used" title="X 7, Y 10, shift — 3 → software code 163 ($A3), read with KBD ($D010) — ASCII $23 #."><canvas data-b="0028287C287C2828"></canvas><span class="kk">3</span><span class="kv">163</span></td>
-    <td class="k-used" title="X 8, Y 10, shift — 2 → software code 162 ($A2), read with KBD ($D010) — ASCII $22 &#34;."><canvas data-b="0028282800000000"></canvas><span class="kk">2</span><span class="kv">162</span></td>
-    <td class="k-used" title="X 9, Y 10, shift — 1 → software code 161 ($A1), read with KBD ($D010) — ASCII $21 !."><canvas data-b="0010101010100010"></canvas><span class="kk">1</span><span class="kv">161</span></td>
+    <td class="k-used" title="X 2, Y 10, shift — - → software code 189 ($BD), read with KBD ($D010) — ASCII $3D =."><span class="kk">-</span><span class="kv">189</span></td>
+    <td class="k-used" title="X 3, Y 10, shift — : → software code 170 ($AA), read with KBD ($D010) — ASCII $2A *."><span class="kk">:</span><span class="kv">170</span></td>
+    <td class="k-used" title="X 4, Y 10, shift — 8 → software code 168 ($A8), read with KBD ($D010) — ASCII $28 (."><span class="kk">8</span><span class="kv">168</span></td>
+    <td class="k-used" title="X 5, Y 10, shift — 7 → software code 167 ($A7), read with KBD ($D010) — ASCII $27 &#39;."><span class="kk">7</span><span class="kv">167</span></td>
+    <td class="k-used" title="X 6, Y 10, shift — 4 → software code 164 ($A4), read with KBD ($D010) — ASCII $24 $."><span class="kk">4</span><span class="kv">164</span></td>
+    <td class="k-used" title="X 7, Y 10, shift — 3 → software code 163 ($A3), read with KBD ($D010) — ASCII $23 #."><span class="kk">3</span><span class="kv">163</span></td>
+    <td class="k-used" title="X 8, Y 10, shift — 2 → software code 162 ($A2), read with KBD ($D010) — ASCII $22 &#34;."><span class="kk">2</span><span class="kv">162</span></td>
+    <td class="k-used" title="X 9, Y 10, shift — 1 → software code 161 ($A1), read with KBD ($D010) — ASCII $21 !."><span class="kk">1</span><span class="kv">161</span></td>
   </tr>
   </tbody>
 </table>
@@ -3449,9 +2758,9 @@
     <td class="k-free" title="X 1, Y 1, ctrl — no key"></td>
     <td class="k-free" title="X 2, Y 1, ctrl — no key"></td>
     <td class="k-free" title="X 3, Y 1, ctrl — no key"></td>
-    <td class="k-used" title="X 4, Y 1, ctrl — 9 → software code 185 ($B9), read with KBD ($D010) — ASCII $39 9."><canvas data-b="003844443C040870"></canvas><span class="kk">9</span><span class="kv">185</span></td>
-    <td class="k-used" title="X 5, Y 1, ctrl — 6 → software code 182 ($B6), read with KBD ($D010) — ASCII $36 6."><canvas data-b="001C204078444438"></canvas><span class="kk">6</span><span class="kv">182</span></td>
-    <td class="k-used" title="X 6, Y 1, ctrl — 5 → software code 181 ($B5), read with KBD ($D010) — ASCII $35 5."><canvas data-b="007C407804044438"></canvas><span class="kk">5</span><span class="kv">181</span></td>
+    <td class="k-used" title="X 4, Y 1, ctrl — 9 → software code 185 ($B9), read with KBD ($D010) — ASCII $39 9."><span class="kk">9</span><span class="kv">185</span></td>
+    <td class="k-used" title="X 5, Y 1, ctrl — 6 → software code 182 ($B6), read with KBD ($D010) — ASCII $36 6."><span class="kk">6</span><span class="kv">182</span></td>
+    <td class="k-used" title="X 6, Y 1, ctrl — 5 → software code 181 ($B5), read with KBD ($D010) — ASCII $35 5."><span class="kk">5</span><span class="kv">181</span></td>
     <td class="k-free" title="X 7, Y 1, ctrl — no key"></td>
     <td class="k-free" title="X 8, Y 1, ctrl — no key"></td>
     <td class="k-free" title="X 9, Y 1, ctrl — no key"></td>
@@ -3485,14 +2794,14 @@
     <td class="k-free" title="X 4, Y 4, ctrl — no key"></td>
     <td class="k-used" title="X 5, Y 4, ctrl — J → software code 138 ($8A), ASCII control code LF: Line Feed, read with KBD ($D010) — ASCII $0A LF."><span class="kk">J</span><span class="kv">138</span><span class="kn" title="ASCII control code LF: Line Feed">LF</span></td>
     <td class="k-used" title="X 6, Y 4, ctrl — F → software code 134 ($86), ASCII control code ACK: Acknowledge, read with KBD ($D010) — ASCII $06 ACK."><span class="kk">F</span><span class="kv">134</span><span class="kn" title="ASCII control code ACK: Acknowledge">ACK</span></td>
-    <td class="k-used" title="X 7, Y 4, ctrl — D → software code 132 ($84), ASCII control code EOT: End of Transmission, read with KBD ($D010) — ASCII $04 EOT. CTRL-D: ends AUTO (INFERRED [3])."><span class="token">ctrl</span><span class="kk">D</span><span class="kv">132</span><span class="kn" title="ASCII control code EOT: End of Transmission">EOT</span></td>
+    <td class="k-used" title="X 7, Y 4, ctrl — D → software code 132 ($84), ASCII control code EOT: End of Transmission, read with KBD ($D010) — ASCII $04 EOT. [[CTRL]] + [[D]] ends AUTO (INFERRED [3])."><span class="token">ctrl</span><span class="kk">D</span><span class="kv">132</span><span class="kn" title="ASCII control code EOT: End of Transmission">EOT</span></td>
     <td class="k-used" title="X 8, Y 4, ctrl — S → software code 147 ($93), ASCII control code DC3: Device Control 3 (also XOFF; TAPE READER OFF (Teletype)), read with KBD ($D010) — ASCII $13 DC3."><span class="kk">S</span><span class="kv">147</span><span class="kn" title="ASCII control code DC3: Device Control 3 (also XOFF; TAPE READER OFF (Teletype))">DC3</span></td>
     <td class="k-used" title="X 9, Y 4, ctrl — A → software code 129 ($81), ASCII control code SOH: Start of Heading, read with KBD ($D010) — ASCII $01 SOH."><span class="kk">A</span><span class="kv">129</span><span class="kn" title="ASCII control code SOH: Start of Heading">SOH</span></td>
   </tr>
   <tr><th>5</th>
     <td class="k-free" title="X 1, Y 5, ctrl — no key"></td>
     <td class="k-free" title="X 2, Y 5, ctrl — no key"></td>
-    <td class="k-used" title="X 3, Y 5, ctrl — ; → software code 187 ($BB), read with KBD ($D010) — ASCII $3B ;."><canvas data-b="0000001000101020"></canvas><span class="kk">;</span><span class="kv">187</span></td>
+    <td class="k-used" title="X 3, Y 5, ctrl — ; → software code 187 ($BB), read with KBD ($D010) — ASCII $3B ;."><span class="kk">;</span><span class="kv">187</span></td>
     <td class="k-free" title="X 4, Y 5, ctrl — no key"></td>
     <td class="k-used" title="X 5, Y 5, ctrl — H → software code 136 ($88), ASCII control code BS: Backspace, read with KBD ($D010) — ASCII $08 BS."><span class="kk">H</span><span class="kv">136</span><span class="kn" title="ASCII control code BS: Backspace">BS</span></td>
     <td class="k-used" title="X 6, Y 5, ctrl — G → software code 135 ($87), ASCII control code BEL: Bell, read with KBD ($D010) — ASCII $07 BEL."><span class="kk">G</span><span class="kv">135</span><span class="kn" title="ASCII control code BEL: Bell">BEL</span></td>
@@ -3504,8 +2813,8 @@
     <td class="k-free" title="X 1, Y 6, ctrl — no key"></td>
     <td class="k-free" title="X 2, Y 6, ctrl — no key"></td>
     <td class="k-free" title="X 3, Y 6, ctrl — no key"></td>
-    <td class="k-used" title="X 4, Y 6, ctrl — , → software code 172 ($AC), read with KBD ($D010) — ASCII $2C ,."><canvas data-b="0000000000101020"></canvas><span class="kk">,</span><span class="kv">172</span></td>
-    <td class="k-used" title="X 5, Y 6, ctrl — M → software code 141 ($8D), ASCII control code CR: Carriage Return (also RETURN), read with KBD ($D010) — ASCII $0D CR. RETURN ends the line (INFERRED [3])."><span class="token">ctrl</span><span class="kk">M</span><span class="kv">141</span><span class="kn" title="ASCII control code CR: Carriage Return (also RETURN)">CR</span></td>
+    <td class="k-used" title="X 4, Y 6, ctrl — , → software code 172 ($AC), read with KBD ($D010) — ASCII $2C ,."><span class="kk">,</span><span class="kv">172</span></td>
+    <td class="k-used" title="X 5, Y 6, ctrl — M → software code 141 ($8D), ASCII control code CR: Carriage Return (also RETURN), read with KBD ($D010) — ASCII $0D CR. [[RETURN]] ends the line (INFERRED [3])."><span class="kk">M</span><span class="kv">141</span><span class="kn" title="ASCII control code CR: Carriage Return (also RETURN)">CR</span></td>
     <td class="k-used" title="X 6, Y 6, ctrl — V → software code 150 ($96), ASCII control code SYN: Synchronous Idle, read with KBD ($D010) — ASCII $16 SYN."><span class="kk">V</span><span class="kv">150</span><span class="kn" title="ASCII control code SYN: Synchronous Idle">SYN</span></td>
     <td class="k-used" title="X 7, Y 6, ctrl — C → software code 131 ($83), ASCII control code ETX: End of Text, read with KBD ($D010) — ASCII $03 ETX."><span class="kk">C</span><span class="kv">131</span><span class="kn" title="ASCII control code ETX: End of Text">ETX</span></td>
     <td class="k-used" title="X 8, Y 6, ctrl — X → software code 152 ($98), ASCII control code CAN: Cancel, read with KBD ($D010) — ASCII $18 CAN."><span class="kk">X</span><span class="kv">152</span><span class="kn" title="ASCII control code CAN: Cancel">CAN</span></td>
@@ -3514,8 +2823,8 @@
   <tr><th>7</th>
     <td class="k-free" title="X 1, Y 7, ctrl — no key"></td>
     <td class="k-free" title="X 2, Y 7, ctrl — no key"></td>
-    <td class="k-used" title="X 3, Y 7, ctrl — / → software code 175 ($AF), read with KBD ($D010) — ASCII $2F /."><canvas data-b="0000040810204000"></canvas><span class="kk">/</span><span class="kv">175</span></td>
-    <td class="k-used" title="X 4, Y 7, ctrl — . → software code 174 ($AE), read with KBD ($D010) — ASCII $2E .."><canvas data-b="0000000000000010"></canvas><span class="kk">.</span><span class="kv">174</span></td>
+    <td class="k-used" title="X 3, Y 7, ctrl — / → software code 175 ($AF), read with KBD ($D010) — ASCII $2F /."><span class="kk">/</span><span class="kv">175</span></td>
+    <td class="k-used" title="X 4, Y 7, ctrl — . → software code 174 ($AE), read with KBD ($D010) — ASCII $2E .."><span class="kk">.</span><span class="kv">174</span></td>
     <td class="k-used" title="X 5, Y 7, ctrl — N → software code 142 ($8E), ASCII control code SO: Shift Out, read with KBD ($D010) — ASCII $0E SO."><span class="kk">N</span><span class="kv">142</span><span class="kn" title="ASCII control code SO: Shift Out">SO</span></td>
     <td class="k-used" title="X 6, Y 7, ctrl — B → software code 130 ($82), ASCII control code STX: Start of Text, read with KBD ($D010) — ASCII $02 STX."><span class="kk">B</span><span class="kv">130</span><span class="kn" title="ASCII control code STX: Start of Text">STX</span></td>
     <td class="k-free" title="X 7, Y 7, ctrl — no key"></td>
@@ -3546,14 +2855,14 @@
   </tr>
   <tr><th>10</th>
     <td class="k-free" title="X 1, Y 10, ctrl — no key"></td>
-    <td class="k-used" title="X 2, Y 10, ctrl — - → software code 173 ($AD), read with KBD ($D010) — ASCII $2D -."><canvas data-b="000000007C000000"></canvas><span class="kk">-</span><span class="kv">173</span></td>
-    <td class="k-used" title="X 3, Y 10, ctrl — : → software code 186 ($BA), read with KBD ($D010) — ASCII $3A :."><canvas data-b="0000001000100000"></canvas><span class="kk">:</span><span class="kv">186</span></td>
-    <td class="k-used" title="X 4, Y 10, ctrl — 8 → software code 184 ($B8), read with KBD ($D010) — ASCII $38 8."><canvas data-b="0038444438444438"></canvas><span class="kk">8</span><span class="kv">184</span></td>
-    <td class="k-used" title="X 5, Y 10, ctrl — 7 → software code 183 ($B7), read with KBD ($D010) — ASCII $37 7."><canvas data-b="007C040810202020"></canvas><span class="kk">7</span><span class="kv">183</span></td>
-    <td class="k-used" title="X 6, Y 10, ctrl — 4 → software code 180 ($B4), read with KBD ($D010) — ASCII $34 4."><canvas data-b="00081828487C0808"></canvas><span class="kk">4</span><span class="kv">180</span></td>
-    <td class="k-used" title="X 7, Y 10, ctrl — 3 → software code 179 ($B3), read with KBD ($D010) — ASCII $33 3."><canvas data-b="007C040818044438"></canvas><span class="kk">3</span><span class="kv">179</span></td>
-    <td class="k-used" title="X 8, Y 10, ctrl — 2 → software code 178 ($B2), read with KBD ($D010) — ASCII $32 2."><canvas data-b="003844041820407C"></canvas><span class="kk">2</span><span class="kv">178</span></td>
-    <td class="k-used" title="X 9, Y 10, ctrl — 1 → software code 177 ($B1), read with KBD ($D010) — ASCII $31 1."><canvas data-b="0010301010101038"></canvas><span class="kk">1</span><span class="kv">177</span></td>
+    <td class="k-used" title="X 2, Y 10, ctrl — - → software code 173 ($AD), read with KBD ($D010) — ASCII $2D -."><span class="kk">-</span><span class="kv">173</span></td>
+    <td class="k-used" title="X 3, Y 10, ctrl — : → software code 186 ($BA), read with KBD ($D010) — ASCII $3A :."><span class="kk">:</span><span class="kv">186</span></td>
+    <td class="k-used" title="X 4, Y 10, ctrl — 8 → software code 184 ($B8), read with KBD ($D010) — ASCII $38 8."><span class="kk">8</span><span class="kv">184</span></td>
+    <td class="k-used" title="X 5, Y 10, ctrl — 7 → software code 183 ($B7), read with KBD ($D010) — ASCII $37 7."><span class="kk">7</span><span class="kv">183</span></td>
+    <td class="k-used" title="X 6, Y 10, ctrl — 4 → software code 180 ($B4), read with KBD ($D010) — ASCII $34 4."><span class="kk">4</span><span class="kv">180</span></td>
+    <td class="k-used" title="X 7, Y 10, ctrl — 3 → software code 179 ($B3), read with KBD ($D010) — ASCII $33 3."><span class="kk">3</span><span class="kv">179</span></td>
+    <td class="k-used" title="X 8, Y 10, ctrl — 2 → software code 178 ($B2), read with KBD ($D010) — ASCII $32 2."><span class="kk">2</span><span class="kv">178</span></td>
+    <td class="k-used" title="X 9, Y 10, ctrl — 1 → software code 177 ($B1), read with KBD ($D010) — ASCII $31 1."><span class="kk">1</span><span class="kv">177</span></td>
   </tr>
   </tbody>
 </table>
@@ -3567,9 +2876,9 @@
     <td class="k-free" title="X 1, Y 1, shift + ctrl — no key"></td>
     <td class="k-free" title="X 2, Y 1, shift + ctrl — no key"></td>
     <td class="k-free" title="X 3, Y 1, shift + ctrl — no key"></td>
-    <td class="k-used" title="X 4, Y 1, shift + ctrl — 9 → software code 169 ($A9), read with KBD ($D010) — ASCII $29 )."><canvas data-b="0010080404040810"></canvas><span class="kk">9</span><span class="kv">169</span></td>
-    <td class="k-used" title="X 5, Y 1, shift + ctrl — 6 → software code 166 ($A6), read with KBD ($D010) — ASCII $26 &amp;."><canvas data-b="0020505020544834"></canvas><span class="kk">6</span><span class="kv">166</span></td>
-    <td class="k-used" title="X 6, Y 1, shift + ctrl — 5 → software code 165 ($A5), read with KBD ($D010) — ASCII $25 %."><canvas data-b="0060640810204C0C"></canvas><span class="kk">5</span><span class="kv">165</span></td>
+    <td class="k-used" title="X 4, Y 1, shift + ctrl — 9 → software code 169 ($A9), read with KBD ($D010) — ASCII $29 )."><span class="kk">9</span><span class="kv">169</span></td>
+    <td class="k-used" title="X 5, Y 1, shift + ctrl — 6 → software code 166 ($A6), read with KBD ($D010) — ASCII $26 &amp;."><span class="kk">6</span><span class="kv">166</span></td>
+    <td class="k-used" title="X 6, Y 1, shift + ctrl — 5 → software code 165 ($A5), read with KBD ($D010) — ASCII $25 %."><span class="kk">5</span><span class="kv">165</span></td>
     <td class="k-free" title="X 7, Y 1, shift + ctrl — no key"></td>
     <td class="k-free" title="X 8, Y 1, shift + ctrl — no key"></td>
     <td class="k-free" title="X 9, Y 1, shift + ctrl — no key"></td>
@@ -3603,14 +2912,14 @@
     <td class="k-free" title="X 4, Y 4, shift + ctrl — no key"></td>
     <td class="k-used" title="X 5, Y 4, shift + ctrl — J → software code 138 ($8A), ASCII control code LF: Line Feed, read with KBD ($D010) — ASCII $0A LF."><span class="kk">J</span><span class="kv">138</span><span class="kn" title="ASCII control code LF: Line Feed">LF</span></td>
     <td class="k-used" title="X 6, Y 4, shift + ctrl — F → software code 134 ($86), ASCII control code ACK: Acknowledge, read with KBD ($D010) — ASCII $06 ACK."><span class="kk">F</span><span class="kv">134</span><span class="kn" title="ASCII control code ACK: Acknowledge">ACK</span></td>
-    <td class="k-used" title="X 7, Y 4, shift + ctrl — D → software code 132 ($84), ASCII control code EOT: End of Transmission, read with KBD ($D010) — ASCII $04 EOT. CTRL-D: ends AUTO (INFERRED [3])."><span class="token">ctrl</span><span class="kk">D</span><span class="kv">132</span><span class="kn" title="ASCII control code EOT: End of Transmission">EOT</span></td>
+    <td class="k-used" title="X 7, Y 4, shift + ctrl — D → software code 132 ($84), ASCII control code EOT: End of Transmission, read with KBD ($D010) — ASCII $04 EOT. [[CTRL]] + [[D]] ends AUTO (INFERRED [3])."><span class="token">ctrl</span><span class="kk">D</span><span class="kv">132</span><span class="kn" title="ASCII control code EOT: End of Transmission">EOT</span></td>
     <td class="k-used" title="X 8, Y 4, shift + ctrl — S → software code 147 ($93), ASCII control code DC3: Device Control 3 (also XOFF; TAPE READER OFF (Teletype)), read with KBD ($D010) — ASCII $13 DC3."><span class="kk">S</span><span class="kv">147</span><span class="kn" title="ASCII control code DC3: Device Control 3 (also XOFF; TAPE READER OFF (Teletype))">DC3</span></td>
     <td class="k-used" title="X 9, Y 4, shift + ctrl — A → software code 129 ($81), ASCII control code SOH: Start of Heading, read with KBD ($D010) — ASCII $01 SOH."><span class="kk">A</span><span class="kv">129</span><span class="kn" title="ASCII control code SOH: Start of Heading">SOH</span></td>
   </tr>
   <tr><th>5</th>
     <td class="k-free" title="X 1, Y 5, shift + ctrl — no key"></td>
     <td class="k-free" title="X 2, Y 5, shift + ctrl — no key"></td>
-    <td class="k-used" title="X 3, Y 5, shift + ctrl — ; → software code 171 ($AB), read with KBD ($D010) — ASCII $2B +."><canvas data-b="000010107C101000"></canvas><span class="kk">;</span><span class="kv">171</span></td>
+    <td class="k-used" title="X 3, Y 5, shift + ctrl — ; → software code 171 ($AB), read with KBD ($D010) — ASCII $2B +."><span class="kk">;</span><span class="kv">171</span></td>
     <td class="k-free" title="X 4, Y 5, shift + ctrl — no key"></td>
     <td class="k-used" title="X 5, Y 5, shift + ctrl — H → software code 136 ($88), ASCII control code BS: Backspace, read with KBD ($D010) — ASCII $08 BS."><span class="kk">H</span><span class="kv">136</span><span class="kn" title="ASCII control code BS: Backspace">BS</span></td>
     <td class="k-used" title="X 6, Y 5, shift + ctrl — G → software code 135 ($87), ASCII control code BEL: Bell, read with KBD ($D010) — ASCII $07 BEL."><span class="kk">G</span><span class="kv">135</span><span class="kn" title="ASCII control code BEL: Bell">BEL</span></td>
@@ -3622,7 +2931,7 @@
     <td class="k-free" title="X 1, Y 6, shift + ctrl — no key"></td>
     <td class="k-free" title="X 2, Y 6, shift + ctrl — no key"></td>
     <td class="k-free" title="X 3, Y 6, shift + ctrl — no key"></td>
-    <td class="k-used" title="X 4, Y 6, shift + ctrl — , → software code 188 ($BC), read with KBD ($D010) — ASCII $3C &lt;."><canvas data-b="0008102040201008"></canvas><span class="kk">,</span><span class="kv">188</span></td>
+    <td class="k-used" title="X 4, Y 6, shift + ctrl — , → software code 188 ($BC), read with KBD ($D010) — ASCII $3C &lt;."><span class="kk">,</span><span class="kv">188</span></td>
     <td class="k-used" title="X 5, Y 6, shift + ctrl — M → software code 157 ($9D), ASCII control code GS: Group Separator, read with KBD ($D010) — ASCII $1D GS."><span class="kk">M</span><span class="kv">157</span><span class="kn" title="ASCII control code GS: Group Separator">GS</span></td>
     <td class="k-used" title="X 6, Y 6, shift + ctrl — V → software code 150 ($96), ASCII control code SYN: Synchronous Idle, read with KBD ($D010) — ASCII $16 SYN."><span class="kk">V</span><span class="kv">150</span><span class="kn" title="ASCII control code SYN: Synchronous Idle">SYN</span></td>
     <td class="k-used" title="X 7, Y 6, shift + ctrl — C → software code 131 ($83), ASCII control code ETX: End of Text, read with KBD ($D010) — ASCII $03 ETX."><span class="kk">C</span><span class="kv">131</span><span class="kn" title="ASCII control code ETX: End of Text">ETX</span></td>
@@ -3632,8 +2941,8 @@
   <tr><th>7</th>
     <td class="k-free" title="X 1, Y 7, shift + ctrl — no key"></td>
     <td class="k-free" title="X 2, Y 7, shift + ctrl — no key"></td>
-    <td class="k-used" title="X 3, Y 7, shift + ctrl — / → software code 191 ($BF), read with KBD ($D010) — ASCII $3F ?."><canvas data-b="0038440810100010"></canvas><span class="kk">/</span><span class="kv">191</span></td>
-    <td class="k-used" title="X 4, Y 7, shift + ctrl — . → software code 190 ($BE), read with KBD ($D010) — ASCII $3E &gt;."><canvas data-b="0020100804081020"></canvas><span class="kk">.</span><span class="kv">190</span></td>
+    <td class="k-used" title="X 3, Y 7, shift + ctrl — / → software code 191 ($BF), read with KBD ($D010) — ASCII $3F ?."><span class="kk">/</span><span class="kv">191</span></td>
+    <td class="k-used" title="X 4, Y 7, shift + ctrl — . → software code 190 ($BE), read with KBD ($D010) — ASCII $3E &gt;."><span class="kk">.</span><span class="kv">190</span></td>
     <td class="k-used" title="X 5, Y 7, shift + ctrl — N → software code 158 ($9E), ASCII control code RS: Record Separator, read with KBD ($D010) — ASCII $1E RS."><span class="kk">N</span><span class="kv">158</span><span class="kn" title="ASCII control code RS: Record Separator">RS</span></td>
     <td class="k-used" title="X 6, Y 7, shift + ctrl — B → software code 130 ($82), ASCII control code STX: Start of Text, read with KBD ($D010) — ASCII $02 STX."><span class="kk">B</span><span class="kv">130</span><span class="kn" title="ASCII control code STX: Start of Text">STX</span></td>
     <td class="k-free" title="X 7, Y 7, shift + ctrl — no key"></td>
@@ -3664,14 +2973,14 @@
   </tr>
   <tr><th>10</th>
     <td class="k-free" title="X 1, Y 10, shift + ctrl — no key"></td>
-    <td class="k-used" title="X 2, Y 10, shift + ctrl — - → software code 189 ($BD), read with KBD ($D010) — ASCII $3D =."><canvas data-b="0000007C007C0000"></canvas><span class="kk">-</span><span class="kv">189</span></td>
-    <td class="k-used" title="X 3, Y 10, shift + ctrl — : → software code 170 ($AA), read with KBD ($D010) — ASCII $2A *."><canvas data-b="0010543810385410"></canvas><span class="kk">:</span><span class="kv">170</span></td>
-    <td class="k-used" title="X 4, Y 10, shift + ctrl — 8 → software code 168 ($A8), read with KBD ($D010) — ASCII $28 (."><canvas data-b="0010204040402010"></canvas><span class="kk">8</span><span class="kv">168</span></td>
-    <td class="k-used" title="X 5, Y 10, shift + ctrl — 7 → software code 167 ($A7), read with KBD ($D010) — ASCII $27 &#39;."><canvas data-b="0010101000000000"></canvas><span class="kk">7</span><span class="kv">167</span></td>
-    <td class="k-used" title="X 6, Y 10, shift + ctrl — 4 → software code 164 ($A4), read with KBD ($D010) — ASCII $24 $."><canvas data-b="00103C5038147810"></canvas><span class="kk">4</span><span class="kv">164</span></td>
-    <td class="k-used" title="X 7, Y 10, shift + ctrl — 3 → software code 163 ($A3), read with KBD ($D010) — ASCII $23 #."><canvas data-b="0028287C287C2828"></canvas><span class="kk">3</span><span class="kv">163</span></td>
-    <td class="k-used" title="X 8, Y 10, shift + ctrl — 2 → software code 162 ($A2), read with KBD ($D010) — ASCII $22 &#34;."><canvas data-b="0028282800000000"></canvas><span class="kk">2</span><span class="kv">162</span></td>
-    <td class="k-used" title="X 9, Y 10, shift + ctrl — 1 → software code 161 ($A1), read with KBD ($D010) — ASCII $21 !."><canvas data-b="0010101010100010"></canvas><span class="kk">1</span><span class="kv">161</span></td>
+    <td class="k-used" title="X 2, Y 10, shift + ctrl — - → software code 189 ($BD), read with KBD ($D010) — ASCII $3D =."><span class="kk">-</span><span class="kv">189</span></td>
+    <td class="k-used" title="X 3, Y 10, shift + ctrl — : → software code 170 ($AA), read with KBD ($D010) — ASCII $2A *."><span class="kk">:</span><span class="kv">170</span></td>
+    <td class="k-used" title="X 4, Y 10, shift + ctrl — 8 → software code 168 ($A8), read with KBD ($D010) — ASCII $28 (."><span class="kk">8</span><span class="kv">168</span></td>
+    <td class="k-used" title="X 5, Y 10, shift + ctrl — 7 → software code 167 ($A7), read with KBD ($D010) — ASCII $27 &#39;."><span class="kk">7</span><span class="kv">167</span></td>
+    <td class="k-used" title="X 6, Y 10, shift + ctrl — 4 → software code 164 ($A4), read with KBD ($D010) — ASCII $24 $."><span class="kk">4</span><span class="kv">164</span></td>
+    <td class="k-used" title="X 7, Y 10, shift + ctrl — 3 → software code 163 ($A3), read with KBD ($D010) — ASCII $23 #."><span class="kk">3</span><span class="kv">163</span></td>
+    <td class="k-used" title="X 8, Y 10, shift + ctrl — 2 → software code 162 ($A2), read with KBD ($D010) — ASCII $22 &#34;."><span class="kk">2</span><span class="kv">162</span></td>
+    <td class="k-used" title="X 9, Y 10, shift + ctrl — 1 → software code 161 ($A1), read with KBD ($D010) — ASCII $21 !."><span class="kk">1</span><span class="kv">161</span></td>
   </tr>
   </tbody>
 </table>
@@ -3845,7 +3154,7 @@
   <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
   <tbody><tr><td>Delete the character</td>
     <td><kbd>SHIFT</kbd> + <kbd>Blank key</kbd></td>
-    <td>The key RUBOUT gives $FF and does not delete (INFERRED <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>; to verify on a keyboard with the key). <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a></td>
+    <td>The key <kbd>RUBOUT</kbd> gives $FF and does not delete (INFERRED <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>; to verify on a keyboard with the key). <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a></td>
     <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Cancel the line</td>
     <td><kbd>ESC</kbd></td>
     <td> <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a></td>
@@ -3864,7 +3173,7 @@
     <td><a href="../entries/DEL-300003.html">DEL</a></td>
     <td> <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>10</span></a></td>
     <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Delete a line</td>
-    <td>line number alone + RETURN</td>
+    <td>line number alone + <kbd>RETURN</kbd></td>
     <td>To verify: not tested. <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a></td>
     <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr></tbody>
 </table></div>
@@ -3904,10 +3213,10 @@
       <td><code>C100R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
       <td>It starts the ACI firmware.</td></tr><tr><td class="n">2</td>
-      <td><code>E000.EFFFW (do not hit RETURN yet)</code></td>
+      <td><code>E000.EFFFW (do not press [[RETURN]] yet)</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <small>(ACI)</small></td>
       <td></td></tr><tr><td class="n">3</td>
-      <td><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code></td>
+      <td><code>Start the recording, then press [[RETURN]]. A backslash is printed when finished.</code></td>
       <td></td>
       <td>\ (back in the WozMon: INFERRED)</td></tr></tbody>
   </table></div>
@@ -3944,10 +3253,10 @@
       <td><code>C100R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
       <td>It starts the ACI firmware.</td></tr><tr><td class="n">2</td>
-      <td><code>4A.00FFR 800.FFFR (do not hit RETURN yet)</code></td>
+      <td><code>4A.00FFR 800.FFFR (do not press [[RETURN]] yet)</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_ACI">Read a range from tape</a> <small>(ACI)</small></td>
       <td></td></tr><tr><td class="n">3</td>
-      <td><code>Start the tape, then hit RETURN. A backslash is printed when finished.</code></td>
+      <td><code>Start the tape, then press [[RETURN]]. A backslash is printed when finished.</code></td>
       <td></td>
       <td>\ (back in the WozMon: INFERRED)</td></tr><tr><td class="n">4</td>
       <td><code>E2B3R</code></td>
@@ -3959,16 +3268,16 @@
 <div class="procedure" id="proc-APPLE1_LOAD_BASIC">
   <h3>Load BASIC from tape <span class="tag warning" title="Not yet verified">to verify</span></h3>
   <p><small>On Apple-1</small></p>
-<div class="md"><p>BASIC is read from a cassette into $E000-$EFFF in about 30 seconds <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 1</span></a>: press CLEAR SCREEN and RESET, put the tape in, then:</p></div><table class="proc-steps">
+<div class="md"><p>BASIC is read from a cassette into $E000-$EFFF in about 30 seconds <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 1</span></a>: press <kbd>CLEAR SCREEN</kbd> and <kbd>RESET</kbd>, put the tape in, then:</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
       <td><code>C100R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
       <td>It starts the ACI firmware.</td></tr><tr><td class="n">2</td>
-      <td><code>E000.EFFFR (do not hit RETURN yet)</code></td>
+      <td><code>E000.EFFFR (do not press [[RETURN]] yet)</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_ACI">Read a range from tape</a> <small>(ACI)</small></td>
       <td></td></tr><tr><td class="n">3</td>
-      <td><code>Start the tape, then hit RETURN. A backslash is printed when BASIC is loaded.</code></td>
+      <td><code>Start the tape, then press [[RETURN]]. A backslash is printed when BASIC is loaded.</code></td>
       <td></td>
       <td>\ (the backslash shows that the control is back in the WozMon: INFERRED)</td></tr><tr><td class="n">4</td>
       <td><code>E000R</code></td>
@@ -4008,10 +3317,10 @@
       <td><code>C100R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
       <td>It starts the ACI firmware.</td></tr><tr><td class="n">2</td>
-      <td><code>4A.00FFW 800.FFFW (do not hit RETURN yet)</code></td>
+      <td><code>4A.00FFW 800.FFFW (do not press [[RETURN]] yet)</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <small>(ACI)</small></td>
       <td></td></tr><tr><td class="n">3</td>
-      <td><code>Start the recording, then hit RETURN. A backslash is printed when finished.</code></td>
+      <td><code>Start the recording, then press [[RETURN]]. A backslash is printed when finished.</code></td>
       <td></td>
       <td>\ (back in the WozMon: INFERRED)</td></tr><tr><td class="n">4</td>
       <td><code>E2B3R</code></td>
@@ -4033,7 +3342,7 @@
       <td>The 64 glyphs of the Signetics 2513 CM2140 <a class="ref" href="../machines/APPLE1.html#source-12">[12]<span class="ref-tip"><b>Signetics 2513 character generator, version CM2140: glyph page of the datasheet</b><br>Signetics · Signetics</span></a>, 7 x 8 cells (blank column on each side); the shapes of the POM1 screenshot are obsolete and are not used. TESTED (editor: read from the datasheet of the chip). The CM4800 version (Katakana glyphs) is not entered.</td></tr>
   <tr><td rowspan="1">Character codes</td>      <td><code>APPLE1_C_core</code></td>
       <td class="st-complete">complete</td>
-      <td>All 256 codes, from the screenshot <a class="ref" href="../machines/APPLE1.html#source-11">[11]<span class="ref-tip"><b>Apple-1 character set: screenshot of a program that prints the 256 codes</b><br>editor of the project</span></a>: the display shows 64 glyphs ($20-$5F) and ignores bit 7 (and bit 5 above $5F), so $60-$7E and $A0-$FE repeat $40-$5E; $7F is RUBOUT and prints nothing, $FF prints the underscore; $0D and $8D are the carriage return. The keyboard always gives bit 7 set: the codes it can give are the real ones, the others are duplicates (the Datanetics Rev B gives $80-$9F with CTRL, and $FF with RUBOUT; INFERRED; the screenshot is from the POM1 emulator, not from a real machine). High ASCII: the keyboard sends ASCII with bit 7 set and the display ignores it. Exceptions: the tokens, the name bytes in the variables, the string terminator, the numeric constants, the keywords of the syntax table and the end of the error messages (project doc, section 5).</td></tr>
+      <td>All 256 codes, from the screenshot <a class="ref" href="../machines/APPLE1.html#source-11">[11]<span class="ref-tip"><b>Apple-1 character set: screenshot of a program that prints the 256 codes</b><br>editor of the project</span></a>: the display shows 64 glyphs ($20-$5F) and ignores bit 7 (and bit 5 above $5F), so $60-$7E and $A0-$FE repeat $40-$5E; $7F is RUBOUT and prints nothing, $FF prints the underscore; $0D and $8D are the carriage return. The keyboard always gives bit 7 set: the codes it can give are the real ones, the others are duplicates (the Datanetics Rev B gives $80-$9F with <kbd>CTRL</kbd>, and $FF with <kbd>RUBOUT</kbd>; INFERRED; the screenshot is from the POM1 emulator, not from a real machine). High ASCII: the keyboard sends ASCII with bit 7 set and the display ignores it. Exceptions: the tokens, the name bytes in the variables, the string terminator, the numeric constants, the keywords of the syntax table and the end of the error messages (project doc, section 5).</td></tr>
   <tr><td rowspan="1">Screen codes</td>      <td><code>APPLE1</code></td>
       <td class="st-complete">complete</td>
       <td>The codes written to the display port: $20-$7E and $A0-$FF show a glyph; the others print nothing ($0D and $8D move to the next line) <a class="ref" href="../machines/APPLE1.html#source-11">[11]<span class="ref-tip"><b>Apple-1 character set: screenshot of a program that prints the 256 codes</b><br>editor of the project</span></a>.</td></tr>
@@ -4078,8 +3387,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797767927"></script>
-<script src="../static/search.js?v=1797767927"></script>
-<script src="../static/dialect.js?v=1797767927"></script>
+<script src="../static/search_index.js?v=1797863214"></script>
+<script src="../static/search.js?v=1797863214"></script>
+<script src="../static/dialect.js?v=1797863214"></script>
 </body>
 </html>

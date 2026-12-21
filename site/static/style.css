@@ -750,3 +750,8 @@ table.errors details summary { cursor: pointer; color: var(--link, inherit); }
 table.keywords { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.4rem 0 0.8rem; }
 table.keywords th { font-weight: 400; color: var(--text-secondary); text-align: left; padding: 0.2em 0.4em; }
 table.keywords td { padding: 0.25em 0.4em; vertical-align: top; border-top: 1px solid var(--border); }
+
+/* Warnings (A37): second table of the Errors panel and second list of the entry page */
+table.errors.warnings td:nth-child(2) { white-space: nowrap; }
+h3.err-warnings { font-size: 0.95rem; margin: 0.8rem 0 0.2rem; }
+table.entry-warnings th:nth-child(2) { width: 16%; }

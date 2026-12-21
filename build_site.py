@@ -853,17 +853,6 @@ class SiteData:
         for r in q("SELECT * FROM table_status"):
             owner = ("L", r["layer_id"]) if r["layer_id"] is not None else ("M", r["machine_id"])
             self.table_status[(r["table_kind_id"],) + owner] = r
-        self.custom_tables = q("SELECT * FROM custom_table ORDER BY position, id")
-        self.custom_columns = defaultdict(list)
-        for r in q("SELECT * FROM custom_column ORDER BY table_id, position"):
-            self.custom_columns[r["table_id"]].append(r["header"])
-        cells = defaultdict(dict)
-        for r in q("SELECT * FROM custom_cell"):
-            cells[r["row_id"]][r["column_position"]] = r["value"]
-        self.custom_rows = defaultdict(list)
-        for r in q("SELECT * FROM custom_row ORDER BY table_id, position"):
-            n = len(self.custom_columns[r["table_id"]])
-            self.custom_rows[r["table_id"]].append([cells[r["id"]].get(i + 1) for i in range(n)])
 
         # keywords of each dialect, and keywords used by each form (from the nodes)
         self.dialect_keywords = defaultdict(list)
@@ -1016,6 +1005,30 @@ class SiteData:
                 self._color_rgb = {}
         return self._color_rgb.get(color_id)
 
+    def color_name(self, color_id):
+        if color_id is None:
+            return None
+        if not hasattr(self, "_color_name"):
+            try:
+                self._color_name = {r["id"]: r["name"] for r in self.q("SELECT id, name FROM color")}
+            except sqlite3.OperationalError:
+                self._color_name = {}
+        return self._color_name.get(color_id)
+
+    def charset_cuts(self):
+        """{charset id: (rows, video standard)}: the rows that the video hardware shows when they are fewer than the glyph's
+        (table charset_display: COMX-35 NTSC shows 8 of 9); the rest of the glyph is dimmed in the tables."""
+        try:
+            rows = self.q("SELECT cd.charset_id, cd.video_standard, cd.rows_displayed, c.height FROM charset_display cd "
+                          "JOIN charset c ON c.id = cd.charset_id")
+        except sqlite3.OperationalError:          # database without the table
+            return {}
+        out = {}
+        for r in rows:
+            if r["rows_displayed"] < r["height"] and (r["charset_id"] not in out or r["rows_displayed"] < out[r["charset_id"]][0]):
+                out[r["charset_id"]] = (r["rows_displayed"], r["video_standard"])
+        return out
+
     def charset_colors(self):
         """Colour of the character sets drawn in colour: only color_mode row_bits or glyph with a default palette.
         Returns ({charset id: html attributes for the table}, {charset id: legend}); empty without the data."""
@@ -1045,19 +1058,7 @@ class SiteData:
                 a = (' data-dot-hi="%d" data-dot-lo="%d" data-color-hi="%d" data-color-lo="%d" data-palette="%s"'
                      % (dhi, dlo, chi, clo, escape(json.dumps(rgb))))
             attrs[cs["id"]] = Markup(a)
-            # every palette of the machine that has colours: the reader can choose which one redraws the table
             palettes = []
-            if cs["color_mode"] == "row_bits":
-                for p in self.q("SELECT * FROM palette WHERE machine_id = ? ORDER BY context IS NULL, context, code", cs["machine_id"]):
-                    pe = self.q("SELECT e.*, c.name AS color_name, c.rgb, c.rgb_source FROM palette_entry e "
-                                "JOIN color c ON c.id = e.color_id WHERE e.palette_id = ? ORDER BY e.idx", p["id"])
-                    if not any(e["rgb"] for e in pe):
-                        continue
-                    rgb = [None] * (max(e["idx"] for e in pe) + 1)
-                    for e in pe:
-                        rgb[e["idx"]] = e["rgb"]
-                    palettes.append({"p": p, "entries": pe, "rgb": escape(json.dumps(rgb)),
-                                     "derived": any(e["rgb"] and e["rgb_source"] == "DERIVED" for e in pe)})
             legends[cs["id"]] = {"mode": cs["color_mode"], "palette": pal[0], "entries": ents, "palettes": palettes,
                                  "derived": any(e["rgb"] and e["rgb_source"] == "DERIVED" for e in ents)}
         return attrs, legends
@@ -1127,12 +1128,6 @@ class SiteData:
                 owners = [(self.machines[i], self.table_status.get((k["id"], "M", i))) for i in machine_ids]
             out.append({"k": k, "owners": owners})
         return out
-
-    def custom_for(self, layer_ids, machine_ids):
-        return [{"t": t, "columns": self.custom_columns[t["id"]], "rows": self.custom_rows[t["id"]],
-                 "owner": self.layers.get(t["layer_id"]) or self.machines.get(t["machine_id"])}
-                for t in self.custom_tables
-                if t["layer_id"] in layer_ids or t["machine_id"] in machine_ids]
 
     # --- syntax ------------------------------------------------------
     def form_syntax(self, form_id):
@@ -1691,7 +1686,7 @@ def source_mark(src, pages=None):
 
 def error_groups(d, errors):
     """Errors of an entry (rule A11): one table for each set of dialects that have the same rows (code, message, cause, forms,
-    verified); the dialects of a set are grouped by family. Group: {"families", "rows", "count"}."""
+    verified); the dialects of a set are grouped by family. Group: {"families", "rows" (errors), "warnings", "count"}."""
     by_dialect = {}
     for g in sorted(errors, key=lambda g: g["automatic"]):         # the rows written by hand win over the derived ones
         cause = re.sub(r"\s+", " ", (g["cause"] or "").strip()).rstrip(". ").lower()
@@ -1714,9 +1709,23 @@ def error_groups(d, errors):
             fams.setdefault(d.dialects[did]["name"], []).append(d.dialects[did])
         families = [(name, [(x, dialect_name(x) if len(m) == 1 or not x["version"] or dialect_name(x) == x["name"] else x["version"]) for x in m], len(m) == 1)
                     for name, m in fams.items()]
-        groups.append({"families": families, "rows": rows, "count": len(dids)})
+        warns = [g for g in rows if g["error"].get("severity") == "WARNING"]
+        for g in warns:
+            g["behaviour"] = warning_behaviour(d, g["error"])
+        groups.append({"families": families, "rows": [g for g in rows if g not in warns], "warnings": warns, "count": len(dids)})
     groups.sort(key=lambda g: -g["count"])
     return groups
+
+
+def warning_behaviour(d, err):
+    """Text of the column Behaviour of a warning (A37): once, repeats, or becomes error N (the message when it has no number)."""
+    if err.get("behaviour") == "ONCE":
+        return "once"
+    if err.get("behaviour") == "REPEATS":
+        return "repeats"
+    tid = err.get("escalates_to_error_id")
+    t = d.q("SELECT number, message FROM error WHERE id = ?", tid) if tid else []
+    return ("becomes error %s" % t[0]["number"] if t[0]["number"] is not None else "becomes %s" % t[0]["message"]) if t else "becomes an error"
 
 
 def entry_errors(d, e):
@@ -1825,6 +1834,103 @@ def variable_groups(d, variable_kinds):
     out = sorted(groups.values(), key=lambda g: (g["std"]["id"] if g["std"] else 1000000 + g["type"]["id"]))
     for g in out:
         g["rows"].sort(key=lambda r: (r["order"], r["v"]["id"]))
+    return out
+
+
+def variable_use_notes(d, types):
+    """A30: sentences under the Variable types table from data_type.variable_use: SCALAR_ONLY -> no arrays of the type, NONE -> no variables of the type."""
+    def names(use):
+        ts = [t for t in types if t.get("variable_use") == use and t.get("operation") != "REMOVE"]
+        return [t["name"] for t in sorted(ts, key=lambda t: t["id"])]
+    out = []
+    for use, text in (("SCALAR_ONLY", "No arrays of %s."), ("NONE", "No variables of type %s.")):
+        n = names(use)
+        if n:
+            out.append(text % ", ".join(n))
+    return out
+
+
+def code_attribute_maps(d):
+    """A40: the intrinsic attributes (table code_attribute) of the screen codes ("S") and of the character codes ("C"), by row id:
+    [{"label", "rgb", "following", "inverse"}]; empty without the data."""
+    out = {"S": defaultdict(list), "C": defaultdict(list)}
+    try:
+        rows = d.q("SELECT a.*, k.code AS kcode, k.name AS kname, k.value_type, c.name AS cname, c.rgb AS crgb, p.name AS pname "
+                   "FROM code_attribute a JOIN attribute_kind k ON k.id = a.attribute_kind_id "
+                   "LEFT JOIN color c ON c.id = a.color_id LEFT JOIN palette p ON p.id = a.palette_id ORDER BY a.id")
+    except sqlite3.OperationalError:          # database without the table
+        return out
+    for r in rows:
+        if r["value_type"] == "BOOLEAN":
+            label = r["kname"] if r["value"] else r["kname"] + ": no"
+        elif r["value_type"] == "COLOR":
+            label = "%s: %s" % (r["kname"], r["cname"] or "")
+        else:
+            label = "%s: %s" % (r["kname"], r["pname"] or "")
+        item = {"label": label, "rgb": r["crgb"] if r["value_type"] == "COLOR" else None, "following": r["scope"] == "FOLLOWING",
+                "inverse": r["kcode"] == "INVERSE" and bool(r["value"]) and r["scope"] == "CELL"}
+        if r["screen_code_id"] is not None:
+            out["S"][r["screen_code_id"]].append(item)
+        else:
+            out["C"][r["character_code_id"]].append(item)
+    return out
+
+
+def printed_by_text(first, more):
+    """A40: 'character code 193 (and 1, 129)' (primary outside the parentheses), 'character codes 1, 129' without a primary,
+    'no character code' when none prints the screen code."""
+    if first:
+        return "character code %d" % first[0] + (" (and %s)" % ", ".join(str(x) for x in more) if more else "")
+    if more:
+        return ("character codes " if len(more) > 1 else "character code ") + ", ".join(str(x) for x in more)
+    return "no character code"
+
+
+def special_screen_rows(d, mid, attr_maps, printed_by, primary):
+    """A41: the screen codes that the video hardware interprets (hw_interpreted = 1) of a machine, grouped by code:
+    [{"code", "rows": [{mode, effect, set, attrs, printed, notes}]}]."""
+    try:
+        srows = d.q("SELECT * FROM screen_code WHERE machine_id = ? AND hw_interpreted = 1 ORDER BY code, mode_id", mid)
+        modes = {m["id"]: m["name"] for m in d.q("SELECT id, name FROM character_mode")}
+    except sqlite3.OperationalError:
+        return []
+    by = defaultdict(list)
+    for r in srows:
+        pb = sorted(printed_by.get((mid, r["code"]), ()))
+        prim = primary.get((mid, r["code"]))
+        by[r["code"]].append({"mode": modes.get(r["mode_id"]), "effect": r["hw_effect"],
+                              "set": (d.q("SELECT name FROM charset WHERE id = ?", r["selects_charset_id"])[0]["name"]
+                                      if r["selects_charset_id"] else None),
+                              "attrs": [a["label"] + (" (for the following cells)" if a["following"] else "") for a in attr_maps["S"].get(r["id"], [])],
+                              "printed": printed_by_text([prim] if prim in pb else [], [x for x in pb if x != prim]) if pb else "",
+                              "notes": r["notes"]})
+    return [{"code": c, "rows": v} for c, v in sorted(by.items())]
+
+
+def control_code_rows(d, did, machines, typed_by_code):
+    """A39: the control codes of the dialect (kind CONTROL of its layers and of the firmware of its machines), grouped by code:
+    [{"code", "rows": [{name, mode, action, typed, source, evidence, notes}]}]. Order: code, then mode. Empty without the data."""
+    try:
+        rows = [dict(r, _src=("layer", d.layers[r["layer_id"]]["name"] if r["layer_id"] in d.layers else "")) for r in
+                d.layered("character_code", ("code", "mode_id"), did) if r["kind"] == "CONTROL"]
+        mids = [m["m"]["id"] for m in machines]
+        fids = sorted({x["firmware_id"] for mid in mids for x in d.q("SELECT firmware_id FROM v_machine_module WHERE machine_id = ?", mid)
+                       if x["firmware_id"]})
+        if fids:
+            for r in d.q("SELECT * FROM character_code WHERE kind = 'CONTROL' AND operation <> 'REMOVE' AND firmware_id IN (%s)"
+                         % ",".join(str(f) for f in fids)):
+                fw = d.q("SELECT name FROM firmware WHERE id = ?", r["firmware_id"])
+                rows.append(dict(r, _src=("firmware", fw[0]["name"] if fw else "")))
+        mode_name = {m["id"]: m["name"] for m in d.q("SELECT id, name FROM character_mode")}
+    except (sqlite3.OperationalError, KeyError):          # database without the columns
+        return []
+    by_code = defaultdict(list)
+    for r in rows:
+        typed = list(dict.fromkeys(typed_by_code[(None, r["code"])] + [t for mid in {m["m"]["id"] for m in machines}
+                                                                   for t in typed_by_code[(mid, r["code"])]]))
+        by_code[r["code"]].append({"name": r["name"], "mode": mode_name.get(r["mode_id"]), "action": r["action"], "typed": typed,
+                                   "source": r["_src"][1], "evidence": r["evidence"], "notes": r["notes"], "_m": r["mode_id"] or 0})
+    out = [{"code": c, "rows": sorted(v, key=lambda x: (x["_m"], x["source"]))} for c, v in sorted(by_code.items())]
     return out
 
 
@@ -2017,8 +2123,9 @@ def operator_rows(d, entries):
 
 def error_rows(d, did):
     """A37: rows of the panel Error messages: numbered errors first (ascending), then the ones without a number (alphabetical by message);
-    each row has `raised_by` (entries of the dialect that list the error, A11) and `trappable` (the column error.trappable, 1 when the
-    database has no such column)."""
+    each row has `raised_by` (entries of the dialect that list the error, A11), `trappable` (False only when error.trappable is 0;
+    NULL means the dialect has no trapping mechanism) and, for a WARNING (severity, behaviour: ONCE, REPEATS, ESCALATES), `escalates`
+    (the error it becomes). A database without these columns reads every row as an ERROR."""
     rows = d.q("SELECT e.* FROM v_dialect_error x JOIN error e ON e.id = x.error_id WHERE x.dialect_id = ?", did)
     raised = {}
     try:
@@ -2030,9 +2137,16 @@ def error_rows(d, did):
     for r in rows:
         r = dict(r)
         r["raised_by"] = sorted((d.entries[i] for i in raised.get(r["id"], ()) if i in d.entries), key=lambda e: e["name"].upper())
-        r["trappable"] = r.get("trappable", 1) != 0
+        r["trappable"] = r.get("trappable", 1) != 0      # NULL (no trapping mechanism) is not "cannot be trapped": only 0 is
+        r["severity"] = r.get("severity") or "ERROR"
+        r["warning"] = r["severity"] == "WARNING"
         r["layer"] = d.layers.get(r["layer_id"])
         out.append(r)
+    by_id = {r["id"]: r for r in out}
+    for r in out:                                     # a warning that ends in an error: the error it becomes (A37)
+        tid = r.get("escalates_to_error_id")
+        if r["warning"] and tid:
+            r["escalates"] = by_id.get(tid) or (dict(d.q("SELECT * FROM error WHERE id = ?", tid)[0]) if d.q("SELECT 1 FROM error WHERE id = ?", tid) else None)
     out.sort(key=lambda r: (r["number"] is None, r["number"] if r["number"] is not None else 0, r["message"].upper()))
     return out
 
@@ -2391,12 +2505,14 @@ def dialect_context(d, dia):
     kind_limits = {k: range_text(*v) for k, v in kind_limits.items() if v != (None, None)}
     parameter_groups_ = parameter_groups(d, parameter_kinds, kind_limits)
     variable_groups_ = variable_groups(d, variable_kinds)
+    variable_notes = variable_use_notes(d, [d.data_types[t] for t in d.active("v_dialect_data_type", "data_type_id", did)])
 
     # operator precedence (rule A35): one row for each precedence, class and associativity, highest first
     operators = operator_rows(d, entries)
 
     # character sets of the machines that host the dialect, with the effective glyphs
     cs_attr, cs_legend = d.charset_colors()
+    cs_cut = d.charset_cuts()
     cs_size = {}          # pixels of a cell when it is not width x height (row_bits: only the dot bits are pixels)
     for sid, lg in cs_legend.items():
         if lg["mode"] == "row_bits":
@@ -2493,7 +2609,7 @@ def dialect_context(d, dia):
         mod = (k.get("modifier") or "").strip()
         if not mod:
             return k["key"]
-        return f"{mod} + {k['key']}" if mod.upper().replace("+", " ").split()[0] in ("SHIFT", "CTRL", "CONTROL", "ALT") \
+        return f"{mod} + {k['key']}" if mod.upper().replace("+", " ").split()[0] in ("SHIFT", "CTRL", "CNTL", "CONTROL", "ALT") \
             else f"{k['key']} ({mod})"
     typed_by_code, typed_by_keyword = defaultdict(list), defaultdict(list)
     for k in key_codes:
@@ -2502,8 +2618,14 @@ def dialect_context(d, dia):
             typed_by_code[(k["machine_id"], k["code"])].append(label)
         if k.get("keyword_text"):
             typed_by_keyword[(k["machine_id"], k["keyword_text"])].append(label)
+    attr_maps = code_attribute_maps(d)
+    char_attrs = {}
+    for cc in d.layered("character_code", ("code", "mode_id"), did):
+        if attr_maps["C"].get(cc["id"]):
+            char_attrs[cc["code"]] = attr_maps["C"][cc["id"]]
     by_set = defaultdict(list)
     for r in rows:
+        r["attrs"] = char_attrs.get(r["code"], [])
         r["evidence"] = code_evidence.get((r["code"], r.get("mode")))
         found = typed_by_code[(None, r["code"])] + typed_by_code[(r["machine_id"], r["code"])]
         if r.get("token_text"):
@@ -2511,6 +2633,7 @@ def dialect_context(d, dia):
         r["typed"] = list(dict.fromkeys(found))
         r["ascii"] = d.ascii_name(r["machine_id"], r["code"])
         r["color_rgb"] = d.color_rgb(r.get("color_id")) if cs_legend.get(r["charset_id"], {}).get("mode") == "glyph" else None
+        r["color_name"] = d.color_name(r.get("color_id")) if r["color_rgb"] else None
         d.mark_no_unicode(r, r["charset_id"], r.get("glyph_code"))
         by_set[r["charset_id"]].append(r)
     # character sets of the machines that have no character codes in this dialect: the table is drawn from the
@@ -2562,8 +2685,11 @@ def dialect_context(d, dia):
         codes = sorted(set().union(*[set(b) for b in by_code]))
         diff = [k for k in codes if len({(b[k]["bitmap"] if k in b else None) for b in by_code}) > 1]
         if diff:
-            compare.append({"sets": members, "attr": cs_attr.get(members[0]["s"]["id"], ""),
+            compare.append({"sets": members, "attr": Markup(str(cs_attr.get(members[0]["s"]["id"], "")) + (' data-cut="%d"' % cs_cut[members[0]["s"]["id"]][0]
+                                                                                             if members[0]["s"]["id"] in cs_cut else "")),
                             "rows": [{"code": k, "cells": [b.get(k) for b in by_code]} for k in diff]})
+
+    control_codes = control_code_rows(d, did, machines, typed_by_code)
 
     # procedures of the dialect (its own and those of the machines that host it)
     procedures = []
@@ -2584,6 +2710,10 @@ def dialect_context(d, dia):
     # screen codes: for each machine that hosts the dialect, the glyph shown by each code of video memory
     # (one grid per character set of the machine; without glyphs, only the glyph number)
     screen_grids = []
+    printed_by = defaultdict(set)          # (machine id, screen code) -> character codes that print it
+    for r in rows:
+        if r.get("screen_code") is not None and r["kind"] in ("PRINTABLE", "UNUSED", "CONTROL"):
+            printed_by[(r["machine_id"], r["screen_code"])].add(r["code"])
     kind_id = next((k["id"] for k in d.table_kinds_ordered if k["code"] == "SCREEN_CODES"), None)
     for m in machines:
         mid = m["m"]["id"]
@@ -2594,20 +2724,30 @@ def dialect_context(d, dia):
         if not codes:
             continue
         sets = [c for c in charsets if c["machine"]["id"] == mid] or [None]
-        for cs in sets:
+        special = special_screen_rows(d, mid, attr_maps, printed_by, {(mid, k): v["primary_character_code"] for k, v in codes.items()
+                                                                       if v.get("primary_character_code") is not None})
+        for si, cs in enumerate(sets):
             glyphs = {}
             if cs:
                 glyphs = {g["code"]: d.mark_no_unicode(dict(g, color_rgb=d.color_rgb(g.get("color_id"))
-                                          if cs_legend.get(cs["s"]["id"], {}).get("mode") == "glyph" else None), cs["s"]["id"], g["code"])
+                                          if cs_legend.get(cs["s"]["id"], {}).get("mode") == "glyph" else None,
+                                          color_name=d.color_name(g.get("color_id"))), cs["s"]["id"], g["code"])
                           for g in d.q("SELECT * FROM v_effective_glyph WHERE charset_id = ?", cs["s"]["id"])}
             rows = []
             for high in sorted({c // 16 for c in codes}):
                 cells = []
                 for code in range(high * 16, high * 16 + 16):
                     sc = codes.get(code)
-                    cells.append({"code": code, "sc": sc, "glyph": glyphs.get(sc["glyph_code"]) if sc else None})
+                    attrs = attr_maps["S"].get(sc["id"], []) if sc else []
+                    pb = sorted(printed_by.get((mid, code), ()))
+                    prim = sc.get("primary_character_code") if sc else None          # chosen by the owner of the machine
+                    cells.append({"code": code, "sc": sc, "glyph": glyphs.get(sc["glyph_code"]) if sc else None, "attrs": attrs,
+                                  "inv": bool(sc and (sc["inverse"] or any(a["inverse"] for a in attrs))),
+                                  "pb": ({"first": [prim], "more": [x for x in pb if x != prim]} if prim in pb else
+                                         {"first": [], "more": pb}) if sc else None})
                 rows.append({"high": high, "cells": cells})
             screen_grids.append({"machine": m["m"], "s": cs["s"] if cs else None, "rows": rows, "n": len(codes),
+                                 "special": special if si == 0 else [],
                                  "state": d.table_status.get((kind_id, "M", mid))})
     with_examples = sum(1 for x in entries if d.examples[x["id"]])
     examples_to_verify = sum(1 for x in entries for y in d.examples[x["id"]] if not y["verified"])
@@ -2616,7 +2756,6 @@ def dialect_context(d, dia):
     tables = d.table_states(layer_ids, machine_ids)
     errors_notes = [st["notes"] for t in tables if t["k"]["code"] == "ERRORS"
                     for _, st in t["owners"] if st and st["notes"]]
-    custom = d.custom_for(layer_ids, machine_ids)
     # colours and palettes of the machines of the dialect (panel Color codes): the same data as the machine page
     machine_colours = []
     for x in machines:
@@ -2635,16 +2774,17 @@ def dialect_context(d, dia):
             year_shown = {"year": dated[0][0], "from_machine": dated[0][1]}
     keys_as_abbr = keyword_columns(d, keywords, machines, key_codes)
     return {"year_shown": year_shown, "dia": dia, "stack": stack, "charsets": charsets, "machines": machines, "by_category": by_category,
-            "tables": tables, "custom": custom, "machine_colours": machine_colours, "kind_na": kind_na, "editing": editing, "layer_rows": layer_rows(d, dia), "program_layout": program_layout, "memory_areas": memory_areas,
+            "tables": tables, "machine_colours": machine_colours, "kind_na": kind_na, "editing": editing, "layer_rows": layer_rows(d, dia), "program_layout": program_layout, "memory_areas": memory_areas,
             "pointers": pointers, "control_structures": control_structures,
             "procedures": procedures, "base_constants": base_constants, "token_grids": token_grids, "screen_grids": screen_grids, "key_grids": key_grids, "key_list": key_list,
             "with_examples": with_examples, "examples_to_verify": examples_to_verify,
-            "key_codes": key_codes, "card_codes": card_codes, "card_grids": card_grids, "cs_attr": cs_attr, "cs_legend": cs_legend, "compare": compare, "no_effect": no_effect, "musical_notes": musical_notes,
+            "key_codes": key_codes, "card_codes": card_codes, "card_grids": card_grids, "cs_attr": cs_attr, "cs_legend": cs_legend, "control_codes": control_codes, "cs_cut": cs_cut, "control_by_code": {g["code"]: [{"m": r["mode"] or "", "a": r["action"] or ""} for r in g["rows"]] for g in control_codes},
+            "colour_note": {sid: ("Colour: index in the row bits" if lg["mode"] == "row_bits" else "") for sid, lg in cs_legend.items()}, "compare": compare, "no_effect": no_effect, "musical_notes": musical_notes,
             "n_entries": len(entries), "keywords": keywords, "keys_as_abbr": keys_as_abbr, "keywords_no_token": sum(1 for k in keywords if not any(k["tokens"])), "types": types, "errors": errors,
             "features": features, "features_missing": features_missing, "features_total": sum(x["total"] for x in features),
             "features_to_verify": features_to_verify, "errors_notes": errors_notes, "constructs": constructs, "operators": operators,
             "variable_kinds": variable_kinds, "parameter_kinds": parameter_kinds,
-            "variable_groups": variable_groups_, "parameter_groups": parameter_groups_}
+            "variable_groups": variable_groups_, "variable_notes": variable_notes, "parameter_groups": parameter_groups_}
 
 
 # ---------------------------------------------------------------------
@@ -3144,6 +3284,45 @@ def firmware_context(d, f, m):
                                                                "overflow_effect", "error_effect"))}
 
 
+def firmware_errors(d, f):
+    """Errors and warnings printed by a firmware (rule M25, D-0321): rows of `error` with firmware_id, "Raised by" = the commands of
+    firmware_error_command and the accesses that end in the error (firmware_access.error_id). Returns {"errors", "notrap", "warnings"}
+    (lists of dict rows) or None when the firmware has none or the database has no such column."""
+    try:
+        rows = d.q("SELECT * FROM error WHERE firmware_id = ?", f["id"])
+    except sqlite3.OperationalError:
+        return None
+    if not rows:
+        return None
+    raised = {}
+    for q_ in ("SELECT error_id, firmware_command_id FROM firmware_error_command WHERE firmware_id = ?",
+               "SELECT error_id, firmware_command_id FROM firmware_access WHERE firmware_id = ? AND error_id IS NOT NULL AND firmware_command_id IS NOT NULL"):
+        try:
+            for r in d.q(q_, f["id"]):
+                raised.setdefault(r["error_id"], [])
+                if r["firmware_command_id"] not in raised[r["error_id"]]:
+                    raised[r["error_id"]].append(r["firmware_command_id"])
+        except sqlite3.OperationalError:
+            pass
+    by_id = {r["id"]: dict(r) for r in rows}
+    out = []
+    for r in rows:
+        r = dict(r)
+        r["warning"] = (r.get("severity") or "ERROR") == "WARNING"
+        r["trappable"] = r.get("trappable", 1) != 0
+        r["commands"] = [d.firmware_commands[i] for i in raised.get(r["id"], []) if i in d.firmware_commands]
+        r["commands"].sort(key=lambda c: c["position"] if c.get("position") is not None else 0)
+        tid = r.get("escalates_to_error_id")
+        r["escalates"] = by_id.get(tid) if r["warning"] and tid else None
+        out.append(r)
+    key = lambda r: (r["number"] is None, r["number"] if r["number"] is not None else 0, r["message"].upper())
+    errs = sorted((r for r in out if not r["warning"]), key=key)
+    return {"errors": [r for r in errs if r["trappable"]], "notrap": [r for r in errs if not r["trappable"]],
+            "warnings": sorted((r for r in out if r["warning"]), key=lambda r: r["message"].upper()),
+            "n_errors": len(errs), "n_warnings": sum(1 for r in out if r["warning"]),
+            "numbered": any(r["number"] is not None for r in errs)}
+
+
 NOTE_SHARE = 0.25      # a note valid for more than this share of the rows goes out of the table (a rough estimate, not a threshold)
 NOTE_LONG = 90        # a note longer than this (characters) goes under the table (rule M23)
 NOTE_MIN_ROWS = 5      # below this number of rows the notes always stay in the table
@@ -3396,18 +3575,21 @@ def ref_base(d, ctx):
     return None
 
 
-def rom_from_layout(table):
-    """Rows (range, content) of the layout table of a ROM image that has a CPU address and a contents column;
-    the file offsets, when the table has them, go with the content."""
-    if not table or "CPU address" not in table["columns"] or "Contents" not in table["columns"]:
+def rom_from_layout(d, firmware):
+    """Rows (range, content) of the ROM areas of a firmware (table firmware_rom_area, ordered by position); the file offsets, when
+    the area has them, go with the content. A database without the table, or a firmware without areas, gives no rows."""
+    if not firmware:
         return []
-    cols = list(table["columns"])
+    try:
+        areas = d.q("SELECT * FROM firmware_rom_area WHERE firmware_id = ? ORDER BY position", firmware["id"])
+    except sqlite3.OperationalError:
+        return []
     rows = []
-    for r in table["rows"]:
-        what = r[cols.index("Contents")] or ""
-        if "File offsets" in cols:
-            what += " (file offsets %s)" % r[cols.index("File offsets")]
-        rows.append((r[cols.index("CPU address")], what))
+    for a in areas:
+        what = a["contents"] or ""
+        if a["file_offsets"]:
+            what += " (file offsets %s)" % a["file_offsets"]
+        rows.append((a["cpu_address"], what))
     return rows
 
 
@@ -3543,11 +3725,8 @@ def machine_sections(d, m, dialects):
                                      "actions": [(d.actions[x["action_id"]], x) for x in d.form_actions[fm["id"]]]})
             show_actions = any(c["actions"] for c in commands)
         sec["commands"], sec["show_actions"] = commands, show_actions
-        tables = d.custom_for([sec["layer"]["id"]], []) if sec.get("layer") else []
-        # tables of the layer that the machine page uses: the layout of a ROM (memory map, in Description); the other tables
-        # of the layer are not shown here
-        sec["rom_table"] = next((t for t in tables if t["t"]["title"].startswith("Layout of")), None)
-        sec["rom"] = rom_from_layout(sec["rom_table"]) or sec["rom"] or rom_rows(None, sec["title"])
+        sec["fw_errors"] = firmware_errors(d, f) if f else None
+        sec["rom"] = rom_from_layout(d, f) or sec["rom"] or rom_rows(None, sec["title"])
         sec["tables"] = []
         out.append(sec)
     return out
@@ -3599,7 +3778,7 @@ def machine_diagnostics(d, m):
         pass
     return {"m": m, "unicode_coverage": unicode_coverage,
             "tables": [t for t in d.table_states([], [m["id"]]) if t["k"]["scope"] == "MACHINE"],
-            "custom": d.custom_for([], [m["id"]]), "attributes": d.attributes[m["id"]]}
+            "attributes": d.attributes[m["id"]]}
 
 
 def actions_context(d):

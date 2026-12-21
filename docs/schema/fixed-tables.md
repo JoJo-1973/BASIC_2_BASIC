@@ -18,7 +18,6 @@ cap: 15 KB
 - **Operator precedence**: `syntax_form.precedence` and `associativity` (`LEFT` / `RIGHT`) at equal precedence, view `v_operator_precedence`.
 - **Memory**: `variable_layout_field` (fields of each variable type) and `program_layout_field` (fields of a program line), each with position, offset, size, byte order and description. A variable type can be stored in more than one way: `layout` and `layout_name` (ZX80 numeric variable: name of one character / of more than one). `memory_area` (follows the layers) says what comes before (`prologue`) and after (`epilogue`) the program and the variables area: `''` = nothing, NULL = not entered. On machines with word sizes that are not bytes (GE-235, 20-bit words) the layouts are described in the notes: `variable_layout_field` counts bytes.
 - **Colours and attributes** (machine): `color`, `attribute` (e.g. INK, PAPER, BRIGHT, FLASH on the ZX Spectrum); see `colour-and-palettes.md`, `machine-page.md`.
-- **One-off tables** for special cases (e.g. the C128 escape sequences): a generic grid on a layer or a machine (`custom_table`, `custom_column`, `custom_row`, `custom_cell`).
 - A parameter can point to a table **kind** (`table_kind_id`, e.g. COLORS); the actual table depends on the machine being viewed.
 
 ## Tables used by an entry (view `v_entry_table_kind`: entry, table kind, rule, detail)

@@ -1,5 +1,5 @@
 # Immagini ROM e programmi COMX in Emma_02/data/Comx (inventario, 2026-12-04)
-Cartella: `C:\Users\stefa\Dropbox\Retrocomputing\B2B\Emma_02\data\Comx` (cartella collegata, per la VM `$HOME/mnt/Emma_02/data/Comx`). 571 voci in totale.
+Cartella: `tools/emulators/external/Emma_02/data/Comx` (cartella collegata, per la VM `$HOME/mnt/Emma_02/data/Comx`). 571 voci in totale.
 
 ## ROM della macchina e schede (primo livello)
 - Base: `comx35.bin` (V1.00, 16 KB, analizzato), `comx35.1.1/1.2/1.3.bin`, `comx.1.04_hsdc.1.00_pal/ntsc.bin` e `comix.1.04_hsdc.1.00_pal/ntsc.bin` (V1.04 + HSDC; "comix" è un'altra serie, da chiarire).

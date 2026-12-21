@@ -51,8 +51,8 @@ def generate():
     dt = c.DATA_TYPE_ID
     # data types: INT32 is LONG; FLOAT is SINGLE (a binary float: the range 0.170141E39 is 2^127; mantissa width to confirm); STRING is dynamic
     w(f"UPDATE data_type SET standard_type_id = {STD['LONG']}, is_bcd = 0 WHERE id = {dt['INT32']};")
-    w(f"UPDATE data_type SET standard_type_id = {STD['SINGLE']}, point_kind = 'FLOATING', is_bcd = 0, "
-      f"notes = notes || ' Binary rather than BCD (INFERRED: the limit 0.170141E39 is 2^127); the width of the mantissa is not read yet.' WHERE id = {dt['FLOAT']};")
+    w(f"UPDATE data_type SET standard_type_id = {STD['SINGLE']}, point_kind = 'FLOATING', is_bcd = 0, mantissa_bits = 23, exponent_bits = 8, exponent_min = -127, exponent_max = 126, "
+      f"notes = notes || ' Binary, in four bytes: the first is the exponent, in excess 128 (value = 1.f x 2^(e-129)); the other three hold the sign bit and a 23-bit fraction with an implicit leading 1; the fraction is rounded, not cut (TESTED on the Emma 02 by reading the variable table: 1 is 129 0 0 0, 0.5 is 128 0 0 0, -1 is 129 128 0 0, 0.1 is 125 76 204 205, 1E38 is 255 22 118 153). The 24th bit of an integer is lost: 16777217 is stored as 2^24. The smallest value is about 1E-38 (1E-39 gives error 15).' WHERE id = {dt['FLOAT']};")
     w(f"UPDATE data_type SET standard_type_id = {STD['STRING_DYNAMIC']} WHERE id = {dt['STRING']};")
     # signed: the user's decision of 2026-12-17 (both numeric types); the manual gives negative limits for both (section 5.2)
     w(f"UPDATE data_type SET is_signed = 1, signed_evidence = 'MANUAL' WHERE id IN ({dt['INT32']}, {dt['FLOAT']});")

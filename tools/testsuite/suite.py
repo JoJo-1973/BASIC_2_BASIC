@@ -89,7 +89,7 @@ def load_examples(dialect, backend=None):
     layer that has some; an entry removed by a layer (remove=True in ENTRIES_x) loses the examples inherited from below."""
     path = os.path.join(ROOT, "data", getattr(backend, "data_file", dialect) + ".py")
     src = open(path, encoding="utf-8").read().split("if __name__")[0]
-    g = {}
+    g = {"__file__": path}   # some data files read __file__ before their main guard
     exec(compile(src, path, "exec"), g)
     layers = getattr(backend, "example_layers", None)
     sets = ([(None, [("EXAMPLES", None)])] if not layers else [(m, layers[m]) for m in backend.machines])

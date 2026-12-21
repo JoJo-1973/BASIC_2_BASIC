@@ -123,7 +123,7 @@
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th>{% if sec.show_actions %}<th>Action</th>{% endif %}</tr></thead>
   <tbody>
   {% for c in sec.commands %}
-  <tr><td class="cmd-name"{% if c.source %} title="{{ c.source.title }}{% if c.page %}, {{ c.page }}{% endif %}"{% endif %}>{% if c.entry %}<a href="{{ root }}{{ entry_url(c.entry) }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %} {{ ev_mark(c.evidence) }}</td>
+  <tr id="fwcmd-{{ c.id }}"><td class="cmd-name"{% if c.source %} title="{{ c.source.title }}{% if c.page %}, {{ c.page }}{% endif %}"{% endif %}>{% if c.entry %}<a href="{{ root }}{{ entry_url(c.entry) }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %} {{ ev_mark(c.evidence) }}</td>
       <td>{% for sx in c.syntaxes %}<code>{{ sx }}</code>{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
       <td>{% if c.lead %}{{ c.lead|mdi }}{% endif %}</td>
       {% if sec.show_actions %}<td>{% for a, r in c.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code" title="{{ a.name }}">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>{% endif %}</tr>
@@ -137,6 +137,39 @@
 <p class="legend">{% if 'MANUAL' in evs %}{{ ev_mark('MANUAL') }} from the manual{% endif %}{% if 'MANUAL' in evs and ('INFERRED' in evs or 'TESTED' in evs) %} · {% endif %}{% if 'INFERRED' in evs %}{{ ev_mark('INFERRED') }} inferred, not tested{% endif %}{% if 'INFERRED' in evs and 'TESTED' in evs %} · {% endif %}{% if 'TESTED' in evs %}{{ ev_mark('TESTED') }} tested{% endif %}</p>
 {% elif not (v and v.language) %}<p class="none">None</p>{% endif %}
 </details>
+{% if sec.fw_errors %}{% set fe = sec.fw_errors %}
+<details class="sub fw-errors">
+<summary>Errors <small>{{ fe.n_errors }}{% if fe.n_warnings %} + {{ fe.n_warnings }} warning{{ '' if fe.n_warnings == 1 else 's' }}{% endif %}</small></summary>
+<p class="note">{{ fe.n_errors }} error{{ '' if fe.n_errors == 1 else 's' }}{% if fe.n_warnings %}, {{ fe.n_warnings }} warning{{ '' if fe.n_warnings == 1 else 's' }}{% endif %}.</p>
+{% macro fw_raised(e) %}{% if not e.commands %}<span class="gap">none recorded</span>{% elif e.commands|length > 5 %}<details><summary>{{ e.commands|length }} commands</summary>{% for c in e.commands %}<a href="#fwcmd-{{ c.id }}">{{ c.syntax }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</details>{% else %}{% for c in e.commands %}<a href="#fwcmd-{{ c.id }}">{{ c.syntax }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% endmacro %}
+{% macro fw_error_table(rows, with_number) %}
+<table class="errors">
+  <thead><tr>{% if with_number %}<th class="num">No.</th>{% endif %}<th>Message</th><th>Meaning</th><th>Raised by</th></tr></thead>
+  <tbody>
+  {% for e in rows %}
+  <tr id="fwerr-{{ e.firmware_id }}-{{ e.code }}">{% if with_number %}<td class="num">{% if e.number is not none %}{{ e.number }}{% else %}<span class="gap">&ndash;</span>{% endif %}</td>{% endif %}
+      <td class="nowrap"><code>{{ e.message }}</code></td><td>{{ (e.description)|mdi }}</td><td>{{ fw_raised(e) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+{{ fw_error_table(fe.errors, fe.numbered) if fe.errors }}
+{% if fe.notrap %}<h4>Errors that cannot be trapped</h4>
+{{ fw_error_table(fe.notrap, fe.numbered) }}{% endif %}
+{% if fe.warnings %}<h4>Warnings</h4>
+<p class="note">{{ fe.n_warnings }} warning{{ '' if fe.n_warnings == 1 else 's' }}: the program is not stopped.</p>
+<table class="errors warnings">
+  <thead><tr><th>Message</th><th>Behaviour</th><th>Meaning</th><th>Raised by</th></tr></thead>
+  <tbody>
+  {% for e in fe.warnings %}
+  <tr id="fwerr-{{ e.firmware_id }}-{{ e.code }}">
+      <td class="nowrap"><code>{{ e.message }}</code></td>
+      <td class="nowrap">{% if e.behaviour == "ONCE" %}once{% elif e.behaviour == "REPEATS" %}repeats{% elif e.escalates %}becomes <a href="#fwerr-{{ e.escalates.firmware_id }}-{{ e.escalates.code }}">{% if e.escalates.number is not none %}error {{ e.escalates.number }}{% else %}<code>{{ e.escalates.message }}</code>{% endif %}</a>{% else %}<span class="gap">becomes an error</span>{% endif %}</td>
+      <td>{{ (e.description)|mdi }}</td><td>{{ fw_raised(e) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>{% endif %}
+</details>{% endif %}
 
 </div>
 </details>

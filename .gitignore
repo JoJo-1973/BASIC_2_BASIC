@@ -16,6 +16,9 @@ _preview/
 # Third-party ROM images (now kept in data/sources/apple1/images/)
 tools/6502/images/
 
+# Third-party emulators and test binaries installed by the user (code not ours, never in the repository)
+tools/emulators/external/
+
 # data/sources: third-party material stays local; public are only the files the
 # generators read and the project's own work. Rules: data/sources/README.md
 data/sources/**

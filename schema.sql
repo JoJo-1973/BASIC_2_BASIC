@@ -307,6 +307,13 @@ CREATE TABLE data_type (
     is_bcd         INTEGER CHECK (is_bcd IN (0,1)),
     -- Real (non-integer) types: FIXED = fixed point, FLOATING = floating point. NULL for integers and strings.
     point_kind     TEXT    CHECK (point_kind IN ('FIXED','FLOATING')),
+    -- Which variables of the dialect have this type (decided 2026-12-21 after the owners' answers on v_data_type_variable_gap):
+    --   SCALAR_AND_INDEXED  scalar variables, and indexed ones when the layer has arrays (default)
+    --   SCALAR_ONLY         no arrays of this type (strings of the ZX80 and the Apple I, the exclusive string $ of the FX-700P)
+    --   NONE                no variable has this type: a type of values only (Dartmouth LONG: line numbers above 65535)
+    -- The view v_data_type_variable_gap lists only what the declaration does not explain; v_data_type_variable_problem
+    -- must be empty (a variable kind that the declaration excludes).
+    variable_use   TEXT    NOT NULL DEFAULT 'SCALAR_AND_INDEXED' CHECK (variable_use IN ('SCALAR_AND_INDEXED','SCALAR_ONLY','NONE')),
     UNIQUE (layer_id, code)
 ) STRICT;
 
@@ -554,44 +561,25 @@ CREATE TABLE table_status (
 CREATE UNIQUE INDEX ux_table_status_layer   ON table_status(table_kind_id, layer_id)   WHERE layer_id IS NOT NULL;
 CREATE UNIQUE INDEX ux_table_status_machine ON table_status(table_kind_id, machine_id) WHERE machine_id IS NOT NULL;
 
--- Optional one-off tables for special cases (e.g. the C128 escape
--- sequences): a generic grid of text cells, on a layer or a machine.
-CREATE TABLE custom_table (
-    id           INTEGER PRIMARY KEY,
-    code         TEXT    NOT NULL UNIQUE,         -- 'C128_ESCAPE_SEQUENCES'
-    title        TEXT    NOT NULL,
-    description  TEXT,
-    layer_id     INTEGER REFERENCES layer(id),
-    machine_id   INTEGER REFERENCES machine(id),
-    position     INTEGER NOT NULL DEFAULT 1,
-    CHECK ((layer_id IS NULL) <> (machine_id IS NULL))
-) STRICT;
-
-CREATE TABLE custom_column (
-    table_id  INTEGER NOT NULL REFERENCES custom_table(id) ON DELETE CASCADE,
-    position  INTEGER NOT NULL,
-    header    TEXT    NOT NULL,
-    PRIMARY KEY (table_id, position)
-) STRICT;
-
-CREATE TABLE custom_row (
-    id        INTEGER PRIMARY KEY,
-    table_id  INTEGER NOT NULL REFERENCES custom_table(id) ON DELETE CASCADE,
-    position  INTEGER NOT NULL,
-    UNIQUE (table_id, position)
-) STRICT;
-
-CREATE TABLE custom_cell (
-    row_id           INTEGER NOT NULL REFERENCES custom_row(id) ON DELETE CASCADE,
-    column_position  INTEGER NOT NULL,
-    value            TEXT,
-    PRIMARY KEY (row_id, column_position)
-) STRICT;
-
--- DIALECT scope: follows the layers.
+-- Errors and warnings printed by the system. Two owners, exactly one: a dialect layer (layer_id: the errors of the
+-- language and those a layer adds with a statement of its own; DIALECT scope, follows the layers) or a firmware
+-- (firmware_id: the messages of a monitor, an executive, a card routine reached with CALL, a program without a BASIC
+-- statement; D-0321, D-0324). The rule: a message sits where the ROM prints it. Firmware errors are not found by
+-- v_dialect_error, entry_error or error_rule (they join on layer_id); the site shows them in the firmware section.
+--  severity   ERROR = stops the program; WARNING = printed by the system, the program goes on (D-0318). BREAK is an
+--             ordinary ERROR (user, 2026-12-21).
+--  behaviour  only WARNING, mandatory there: ONCE (printed once: EXTRA IGNORED), REPEATS (repeated until the cause is
+--             solved, the program goes on: REDO FROM START), ESCALATES (if the cause is not solved it ends in an
+--             error: the COMX printer card; escalates_to_error_id names that error, same owner).
+--  trappable  three values (user, 2026-12-21, D-0318): 1 = the program can trap the error; 0 = the dialect (firmware)
+--             HAS a trapping mechanism and the error escapes it (REDO FROM START, INVALID PARAMETER of USB AIBO X:
+--             examples, not a closed list); NULL = not applicable (it has no mechanism: "No statement traps errors."
+--             in the notes of the table ERRORS). BREAK follows the dialect. Default 1 is kept for the old rows: the
+--             owners of dialects without a mechanism write NULL; a WARNING has NULL (nothing to trap).
 CREATE TABLE error (
     id            INTEGER PRIMARY KEY,
-    layer_id      INTEGER NOT NULL REFERENCES layer(id),
+    layer_id      INTEGER REFERENCES layer(id),
+    firmware_id   INTEGER REFERENCES firmware(id) ON DELETE CASCADE,
     code          TEXT    NOT NULL,               -- stable key: 'ILLEGAL_QUANTITY'
     number        INTEGER,                        -- error number, if any
     message       TEXT    NOT NULL,               -- text shown: 'ILLEGAL QUANTITY'
@@ -599,11 +587,30 @@ CREATE TABLE error (
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES error(id),
     description   TEXT,
-    -- 0 = the program cannot trap it (ON ERROR / ERR_TRAP does not catch it), e.g. REDO FROM START (INPUT with an
-    -- illegal value) or BREAK (the key): examples, not a closed list. Default 1. Only where the dialect HAS a trapping mechanism: a dialect with none keeps 1 on
-    -- every error and says so in the notes of the table ERRORS (user decision 2026-12-20). The site shows the 0 ones in a second table (A37, D-0296).
-    trappable     INTEGER NOT NULL DEFAULT 1 CHECK (trappable IN (0,1)),
-    UNIQUE (layer_id, code)
+    severity      TEXT    NOT NULL DEFAULT 'ERROR' CHECK (severity IN ('ERROR','WARNING')),
+    behaviour     TEXT    CHECK (behaviour IN ('ONCE','REPEATS','ESCALATES')),
+    escalates_to_error_id INTEGER REFERENCES error(id),
+    trappable     INTEGER DEFAULT 1 CHECK (trappable IS NULL OR trappable IN (0,1)),
+    UNIQUE (layer_id, code),
+    UNIQUE (firmware_id, code),
+    UNIQUE (id, firmware_id),                     -- so that firmware_error_command can check the same firmware
+    CHECK ((layer_id IS NULL) <> (firmware_id IS NULL)),
+    CHECK (firmware_id IS NULL OR (operation = 'ADD' AND redefines_id IS NULL)),
+    CHECK ((severity = 'WARNING') = (behaviour IS NOT NULL)),
+    CHECK ((behaviour = 'ESCALATES') = (escalates_to_error_id IS NOT NULL))
+) STRICT;
+
+-- The commands of a firmware that raise a firmware error ("Raised by" in the firmware section of the machine page).
+-- Error and command have the same firmware (composite foreign keys). The accesses that end in the error point to it
+-- with firmware_access.error_id.
+CREATE TABLE firmware_error_command (
+    error_id             INTEGER NOT NULL,
+    firmware_id          INTEGER NOT NULL,
+    firmware_command_id  INTEGER NOT NULL,
+    notes                TEXT,                    -- Markdown: when the command gives it (only what the error row does not say)
+    PRIMARY KEY (error_id, firmware_command_id),
+    FOREIGN KEY (error_id, firmware_id) REFERENCES error(id, firmware_id) ON DELETE CASCADE,
+    FOREIGN KEY (firmware_command_id, firmware_id) REFERENCES firmware_command(id, firmware_id) ON DELETE CASCADE
 ) STRICT;
 
 -- Character codes (DIALECT scope, they follow the layers): what each code
@@ -615,13 +622,45 @@ CREATE TABLE error (
 --  CONTROL    performs action (clear screen, color, cursor, ...)
 --  TOKEN      prints the keyword whose token has this code
 --  UNUSED     no meaning; screen_code = what is printed, if anything (ZX80: '?')
+-- Closed list of the modes of a dialect or of a system in which a character code behaves differently. kind: STATE =
+-- entered by printing a code (Commodore quote and insert, the character after ESC, the parameter bytes of a control
+-- code); DISPLAY = selected by the user or by the video setting (40 / 80 columns of the C128 and of the COMX-35).
+CREATE TABLE character_mode (
+    id            INTEGER PRIMARY KEY,
+    layer_id      INTEGER REFERENCES layer(id),
+    firmware_id   INTEGER REFERENCES firmware(id),
+    code          TEXT    NOT NULL,                   -- 'NORMAL', 'QUOTE', 'INSERT', 'COLUMNS_40', 'COLUMNS_80'
+    name          TEXT    NOT NULL,
+    kind          TEXT    NOT NULL CHECK (kind IN ('STATE','DISPLAY')),
+    description   TEXT,
+    CHECK ((layer_id IS NULL) <> (firmware_id IS NULL))
+) STRICT;
+CREATE UNIQUE INDEX ux_character_mode_layer ON character_mode(layer_id, code) WHERE layer_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_character_mode_fw    ON character_mode(firmware_id, code) WHERE firmware_id IS NOT NULL;
+
 CREATE TABLE character_code (
     id            INTEGER PRIMARY KEY,
-    layer_id      INTEGER NOT NULL REFERENCES layer(id),
+    -- WHO gives the code its meaning (user decision 2026-12-20): the BASIC (a dialect: layer_id) or the system, i.e.
+    -- Kernal, monitor, terminal hardware (a firmware: firmware_id). Exactly one of the two.
+    layer_id      INTEGER REFERENCES layer(id),
+    firmware_id   INTEGER REFERENCES firmware(id),
     code          INTEGER NOT NULL CHECK (code >= 0),
-    mode          TEXT,
+    -- State in which the row holds (quote, insert, 40/80 columns...): a row of character_mode; NULL = always.
+    -- `mode` is the OLD free text, deprecated: it must stay NULL (comx35 still writes mode=None; removed afterwards).
+    mode          TEXT CHECK (mode IS NULL),
+    mode_id       INTEGER REFERENCES character_mode(id),
+    -- Base role: PRINTABLE (prints a glyph), CONTROL (does something: action), UNUSED (no representation: what
+    -- printing it does is unused_behaviour). TOKEN is the OLD value (deprecated: PRINTABLE + is_token = 1;
+    -- view v_character_code_legacy lists the rows to migrate).
     kind          TEXT    NOT NULL CHECK (kind IN ('PRINTABLE','CONTROL','TOKEN','UNUSED')),
-    screen_code   INTEGER,
+    -- Additional role: the code stands for a keyword of the language and printing it prints the keyword.
+    is_token      INTEGER NOT NULL DEFAULT 0 CHECK (is_token IN (0,1)),
+    keyword_id    INTEGER REFERENCES keyword(id),     -- the keyword of a token
+    -- UNUSED only: DEFAULT_GLYPH = the machine prints a default glyph (screen_code says which), NOTHING = prints
+    -- nothing, not even a blank, OTHER = see notes.
+    unused_behaviour TEXT CHECK (unused_behaviour IN ('DEFAULT_GLYPH','NOTHING','OTHER')),
+    screen_code   INTEGER,                            -- code written in the screen map (table screen_code)
+    -- Intrinsic attributes: table code_attribute (closed list attribute_kind).
     action        TEXT,                               -- for CONTROL
     name          TEXT,
     notes         TEXT,
@@ -629,8 +668,12 @@ CREATE TABLE character_code (
     operation     TEXT    NOT NULL DEFAULT 'ADD'
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES character_code(id),
-    CHECK (kind <> 'PRINTABLE' OR screen_code IS NOT NULL),
-    CHECK (kind = 'CONTROL' OR action IS NULL)
+    CHECK ((layer_id IS NULL) <> (firmware_id IS NULL)),
+    CHECK (kind <> 'PRINTABLE' OR is_token = 1 OR screen_code IS NOT NULL),
+    CHECK (kind = 'CONTROL' OR action IS NULL),
+    CHECK (kind = 'UNUSED' OR unused_behaviour IS NULL),
+    CHECK (is_token = 1 OR keyword_id IS NULL),
+    CHECK (unused_behaviour IS NOT 'DEFAULT_GLYPH' OR screen_code IS NOT NULL)
 ) STRICT;
 -- Standard names of the ASCII control codes (vocabulary in data/base.sql): 0-31 and 127. Not a table of
 -- a dialect: a dialect's meaning of a code stays in character_code. Used by machines whose
@@ -643,8 +686,10 @@ CREATE TABLE ascii_control (
     notes         TEXT
 ) STRICT;
 
-CREATE UNIQUE INDEX ux_character_code_all  ON character_code(layer_id, code) WHERE mode IS NULL;
-CREATE UNIQUE INDEX ux_character_code_mode ON character_code(layer_id, code, mode) WHERE mode IS NOT NULL;
+CREATE UNIQUE INDEX ux_character_code_all  ON character_code(layer_id, code) WHERE mode_id IS NULL AND layer_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_character_code_mode ON character_code(layer_id, code, mode_id) WHERE mode_id IS NOT NULL AND layer_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_character_code_fw_all  ON character_code(firmware_id, code) WHERE mode_id IS NULL AND firmware_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_character_code_fw_mode ON character_code(firmware_id, code, mode_id) WHERE mode_id IS NOT NULL AND firmware_id IS NOT NULL;
 
 -- Keyboard codes (DIALECT scope): the code the BASIC gives for a key, also
 -- for keys without a character code (PgUp, NumLock with INKEY in GW-BASIC or
@@ -669,10 +714,17 @@ CREATE TABLE key_code (
     -- 1 = modifier key (SHIFT, CTRL, ALT...): one row of its own, modifier NULL;
     -- it has hw_* only if the hardware sees it.
     is_modifier   INTEGER NOT NULL DEFAULT 0 CHECK (is_modifier IN (0,1)),
+    -- 1 = key with no character code that is not a modifier either (RESET, BREAK, RESTORE, CAPS LOCK seen by the hardware).
+    is_special    INTEGER NOT NULL DEFAULT 0 CHECK (is_special IN (0,1)),
+    -- State of the machine that changes the plane besides the modifiers (ZX Spectrum K, L, C, E, G modes; SHIFT LOCK): NULL = none.
+    plane_state   TEXT,
+    -- Who applies the law key -> code: the key decoder hardware or a ROM routine (key scan); NULL = not known.
+    decoded_by    TEXT    CHECK (decoded_by IN ('HARDWARE','ROM')),
     notes         TEXT,
     operation     TEXT    NOT NULL DEFAULT 'ADD'
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES key_code(id),
+    CHECK (is_special = 0 OR (is_modifier = 0 AND code IS NULL)),
     CHECK ((hw_x IS NULL) = (hw_y IS NULL)),
     CHECK (hw_code IS NULL OR hw_x IS NULL)
 ) STRICT;
@@ -820,7 +872,14 @@ CREATE TABLE charset (
     -- NATIONAL: a variant for a language; REVISION: another revision of the ROM that differs by a few glyphs
     -- (language NULL; a chain of revisions is allowed: V1.04 based on V1.01 based on V1.00). NULL = a set of its own.
     variant_kind     TEXT    CHECK (variant_kind IN ('NATIONAL','REVISION')),
-    language         TEXT,                        -- 'it', 'de', 'fr', 'es', ... (NULL = none)
+    -- Localisation: ISO 639-1 language (two lowercase letters: 'it', 'de', 'fr', 'es') and, if the set depends on the
+    -- country the machine was sold in, ISO 3166-1 alpha-2 country (two capitals: 'GB', 'US', 'DE'); NULL = none.
+    language         TEXT    CHECK (language IS NULL OR (length(language) = 2 AND language NOT GLOB '*[^a-z]*')),
+    country          TEXT    CHECK (country IS NULL OR (length(country) = 2 AND country NOT GLOB '*[^A-Z]*')),
+    -- The set active at power-up (1) and how another one is selected when the machine has several that exclude each
+    -- other (key combination, register, video mode, a control code in video memory, a ROM swap).
+    is_default       INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0,1)),
+    selection        TEXT,
     width            INTEGER NOT NULL DEFAULT 8 CHECK (width > 0),    -- pixels
     height           INTEGER NOT NULL DEFAULT 8 CHECK (height > 0),
     description      TEXT,
@@ -851,10 +910,19 @@ CREATE TABLE glyph (
     charset_id  INTEGER NOT NULL REFERENCES charset(id) ON DELETE CASCADE,
     code        INTEGER NOT NULL CHECK (code >= 0),     -- glyph number
     bitmap      TEXT    NOT NULL CHECK (bitmap NOT GLOB '*[^0-9A-F]*'),
-    inverse_of  INTEGER,                                -- glyph number of the same shape in normal video
+    -- ROM = bitmap read from the character ROM; GENERATED = drawn by the video chip from a rule (SAA5050 and MC6847
+    -- semigraphics): the bitmap is rendered by the project and `generator` says the rule. Only glyphs present at power-up
+    -- count (not RAM glyphs, UDG).
+    -- RECONSTRUCTED = the original is not a bitmap held by the machine (a type cylinder, a print head): the project draws
+    -- it from a documented source (Dartmouth: the TrueType font "TeleType ASR 33 UK", rasterised by the generator).
+    source      TEXT    NOT NULL DEFAULT 'ROM' CHECK (source IN ('ROM','GENERATED','RECONSTRUCTED')),
+    -- GENERATED: the rule that draws the glyph; RECONSTRUCTED: the source of the reconstruction.
+    generator   TEXT,
+    inverse_of  INTEGER,                                -- glyph number of the same shape in normal video (a SEPARATE tile in the ROM; an inverse the hardware makes is screen_code.inverse)
     color_id    INTEGER REFERENCES color(id),           -- fixed color of the glyph (only in a set with color_mode 'glyph')
     unicode     TEXT,                                   -- Unicode equivalent of the shape, if any
     unicode_name TEXT,                                  -- official Unicode name of that code point
+    unicode_evidence TEXT CHECK (unicode_evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the match glyph / code point is known (verified: only the user)
     no_unicode  INTEGER NOT NULL DEFAULT 0 CHECK (no_unicode IN (0, 1)),
                                                         -- 1 = reviewed: no standard Unicode code point has the shape of this glyph
     unicode_pua TEXT,                                   -- project private-use code point for such a glyph (U+F0000-U+FFFFD), one character
@@ -862,6 +930,7 @@ CREATE TABLE glyph (
     name        TEXT,
     notes       TEXT,
     UNIQUE (charset_id, code),
+    CHECK (source <> 'ROM' OR generator IS NULL),
     CHECK (no_unicode = 0 OR (unicode IS NULL AND unicode_name IS NULL)),
     CHECK (unicode IS NULL OR unicode_name IS NOT NULL),
     CHECK ((unicode_pua IS NULL) = (pua_name IS NULL)),
@@ -927,11 +996,23 @@ CREATE TABLE screen_code (
     id          INTEGER PRIMARY KEY,
     machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
     code        INTEGER NOT NULL CHECK (code >= 0),
-    glyph_code  INTEGER NOT NULL,                       -- glyph number in the active character set
-    inverse     INTEGER NOT NULL DEFAULT 0 CHECK (inverse IN (0,1)),   -- inverted by the hardware
+    -- The mode (kind DISPLAY: 40/80 columns) in which the screen code means this; NULL = in every mode.
+    mode_id     INTEGER REFERENCES character_mode(id),
+    glyph_code  INTEGER,                                -- glyph number in the active character set; NULL = no glyph (hw_interpreted)
+    -- DEPRECATED: inverse is the row INVERSE of code_attribute. It must stay 0 (comx35 still writes inverse=0).
+    inverse     INTEGER NOT NULL DEFAULT 0 CHECK (inverse = 0),
+    -- 1 = the video hardware interprets the code instead of drawing it (ZX80/ZX81 NEWLINE ends a line of the display
+    -- file; SAA5050 control codes 0-31): hw_effect says what it does in words; the attributes it sets are in
+    -- code_attribute (scope FOLLOWING) and the character set it selects in selects_charset_id.
+    hw_interpreted INTEGER NOT NULL DEFAULT 0 CHECK (hw_interpreted IN (0,1)),
+    hw_effect   TEXT,
+    selects_charset_id INTEGER REFERENCES charset(id),  -- the set the glyphs that follow in the row are taken from (SAA5050 graphics)
     notes       TEXT,
-    UNIQUE (machine_id, code)
+    CHECK (glyph_code IS NOT NULL OR hw_interpreted = 1),
+    CHECK (hw_interpreted = 1 OR (hw_effect IS NULL AND selects_charset_id IS NULL))
 ) STRICT;
+CREATE UNIQUE INDEX ux_screen_code_all  ON screen_code(machine_id, code) WHERE mode_id IS NULL;
+CREATE UNIQUE INDEX ux_screen_code_mode ON screen_code(machine_id, code, mode_id) WHERE mode_id IS NOT NULL;
 
 -- Color attributes (MACHINE scope), next to the color codes (table color):
 -- e.g. INK, PAPER, BRIGHT, FLASH on the ZX Spectrum.
@@ -2010,6 +2091,7 @@ CREATE TABLE firmware_access (
     parameter_last       INTEGER,                 -- last value of a range of codes (NULL = just parameter)
     outcome              TEXT    NOT NULL CHECK (outcome IN ('RUNS','ERROR','NOT_ASSIGNED','UNDEFINED')),
     message              TEXT,                    -- text printed or error ('<NO-SUCH-COMMAND>', 'WRONG SELECT CODE')
+    error_id             INTEGER REFERENCES error(id), -- the firmware error this access ends in (same firmware: v_firmware_error_problem)
     notes                TEXT,                    -- Markdown
     evidence             TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id            INTEGER REFERENCES source(id),
@@ -2951,13 +3033,24 @@ FROM data_type d WHERE d.mantissa_bits_alt IS NOT NULL AND d.mantissa_bits IS NU
 CREATE VIEW v_data_type_variable_gap AS
 SELECT d.id AS data_type_id, l.code AS layer, d.code, 'no scalar variable kind' AS gap
 FROM data_type d JOIN layer l ON l.id = d.layer_id
-WHERE d.operation <> 'REMOVE' AND NOT EXISTS (SELECT 1 FROM variable_kind v WHERE v.data_type_id = d.id AND v.dimensions = 0)
+WHERE d.operation <> 'REMOVE' AND d.variable_use <> 'NONE'
+  AND NOT EXISTS (SELECT 1 FROM variable_kind v WHERE v.data_type_id = d.id AND v.dimensions = 0)
 UNION ALL
 SELECT d.id, l.code, d.code, 'layer has arrays but no indexed kind of this type'
 FROM data_type d JOIN layer l ON l.id = d.layer_id
-WHERE d.operation <> 'REMOVE'
+WHERE d.operation <> 'REMOVE' AND d.variable_use = 'SCALAR_AND_INDEXED'
   AND EXISTS (SELECT 1 FROM variable_kind v WHERE v.layer_id = d.layer_id AND v.dimensions > 0)
   AND NOT EXISTS (SELECT 1 FROM variable_kind v WHERE v.data_type_id = d.id AND v.dimensions > 0);
+
+-- Must be empty: a variable kind of a type that variable_use excludes.
+CREATE VIEW v_data_type_variable_problem AS
+SELECT d.id AS data_type_id, l.code AS layer, d.code, 'variable kind of a type with variable_use NONE' AS problem
+FROM data_type d JOIN layer l ON l.id = d.layer_id
+WHERE d.variable_use = 'NONE' AND EXISTS (SELECT 1 FROM variable_kind v WHERE v.data_type_id = d.id)
+UNION ALL
+SELECT d.id, l.code, d.code, 'indexed variable kind of a type with variable_use SCALAR_ONLY'
+FROM data_type d JOIN layer l ON l.id = d.layer_id
+WHERE d.variable_use = 'SCALAR_ONLY' AND EXISTS (SELECT 1 FROM variable_kind v WHERE v.data_type_id = d.id AND v.dimensions > 0);
 
 -- Lists: parameter kinds that use a specific type (data_type_id) or a specific class (INTEGER, REAL): the owners confirm each.
 CREATE VIEW v_parameter_specific_type_list AS
@@ -3132,3 +3225,121 @@ CREATE TABLE function_call_precedence (
     redefines_id  INTEGER REFERENCES function_call_precedence(id),
     UNIQUE (layer_id, kind)
 ) STRICT;
+
+-- ---------------------------------------------------------------------
+-- Model of the characters (user decisions 2026-12-20; docs/schema/character-model.md).
+-- ---------------------------------------------------------------------
+
+-- The release of the Unicode repertoire that glyph.unicode / unicode_name were checked against. One row per release
+-- loaded; the newest is the one in force. The chat "Unicode" keeps it up to date.
+CREATE TABLE unicode_release (
+    version     TEXT PRIMARY KEY,                       -- '17.0'
+    released    TEXT,                                   -- YYYY-MM-DD
+    checked_on  TEXT                                    -- YYYY-MM-DD: the day the glyphs were last checked against it
+) STRICT;
+
+-- Rows of character_code still written with the old value TOKEN: migrate to PRINTABLE + is_token = 1.
+CREATE VIEW v_character_code_legacy AS
+SELECT id AS character_code_id, layer_id, firmware_id, code, name FROM character_code WHERE kind = 'TOKEN';
+
+-- Must be empty: a PRINTABLE code whose screen_code is not in the table of its machine is checked by the owners; a
+-- screen code that is hardware-interpreted and has a glyph, or a UNUSED code that says DEFAULT_GLYPH with no screen code.
+CREATE VIEW v_screen_code_problem AS
+SELECT id AS screen_code_id, machine_id, code, 'hw_interpreted with a glyph' AS problem
+FROM screen_code WHERE hw_interpreted = 1 AND glyph_code IS NOT NULL;
+
+-- The keys to press to get a character code, derived from the keyboard law (no stored sequences): one row per key
+-- (and plane) that gives the code. Combined with the modifier(s) of the plane it is the typing sequence.
+CREATE VIEW v_typing_sequence AS
+SELECT k.layer_id, k.machine_id, k.code AS character_code, k.key, k.modifier, k.plane_state, k.keyword_id
+FROM key_code k WHERE k.code IS NOT NULL AND k.operation <> 'REMOVE';
+
+-- Closed list of the intrinsic attributes of a code (user decision 2026-12-20). value_type says what the value is:
+-- BOOLEAN (value 0/1), COLOR (color_id), PALETTE (palette_id). A new attribute is added by this chat on request.
+CREATE TABLE attribute_kind (
+    id          INTEGER PRIMARY KEY,
+    code        TEXT    NOT NULL UNIQUE,              -- 'INVERSE'
+    name        TEXT    NOT NULL,
+    value_type  TEXT    NOT NULL CHECK (value_type IN ('BOOLEAN','COLOR','PALETTE')),
+    description TEXT
+) STRICT;
+
+-- An intrinsic attribute of a screen code or of a character code. scope CELL = the attribute of the cell that holds the
+-- code (Apple II blocks INVERSE, FLASH, NORMAL); FOLLOWING = a hardware control code that sets the attribute for the
+-- following cells of the row (SAA5050: colour, flash, double height) - screen codes only.
+CREATE TABLE code_attribute (
+    id                INTEGER PRIMARY KEY,
+    screen_code_id    INTEGER REFERENCES screen_code(id) ON DELETE CASCADE,
+    character_code_id INTEGER REFERENCES character_code(id) ON DELETE CASCADE,
+    attribute_kind_id INTEGER NOT NULL REFERENCES attribute_kind(id),
+    scope             TEXT    NOT NULL DEFAULT 'CELL' CHECK (scope IN ('CELL','FOLLOWING')),
+    value             INTEGER CHECK (value IN (0,1)),          -- BOOLEAN
+    color_id          INTEGER REFERENCES color(id),            -- COLOR
+    palette_id        INTEGER REFERENCES palette(id),          -- PALETTE
+    notes             TEXT,
+    evidence          TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    CHECK ((screen_code_id IS NULL) <> (character_code_id IS NULL)),
+    CHECK (scope = 'CELL' OR character_code_id IS NULL),
+    CHECK ((value IS NOT NULL) + (color_id IS NOT NULL) + (palette_id IS NOT NULL) = 1)
+) STRICT;
+
+-- The market of a machine: the video standard it was sold with in a country (ISO 3166-1 alpha-2). PAL or NTSC is a
+-- property of the market (user decision 2026-12-20), not of the software or of a control code.
+CREATE TABLE machine_market (
+    id             INTEGER PRIMARY KEY,
+    machine_id     INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    country        TEXT    NOT NULL CHECK (length(country) = 2 AND country NOT GLOB '*[^A-Z]*'),
+    video_standard TEXT    NOT NULL CHECK (video_standard IN ('PAL','NTSC')),
+    notes          TEXT,
+    evidence       TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    UNIQUE (machine_id, country)
+) STRICT;
+
+-- How many rows of the glyph the video hardware shows, by video standard (COMX-35: PAL and NTSC show a different
+-- number of rows of the same set). The colour index of each row, when the ROM fixes it, is in the glyph (charset
+-- color_mode row_bits); the palette that gives it a colour is chosen by software.
+CREATE TABLE charset_display (
+    id             INTEGER PRIMARY KEY,
+    charset_id     INTEGER NOT NULL REFERENCES charset(id) ON DELETE CASCADE,
+    video_standard TEXT    NOT NULL CHECK (video_standard IN ('PAL','NTSC')),
+    rows_displayed INTEGER NOT NULL CHECK (rows_displayed > 0),
+    notes          TEXT,
+    evidence       TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    UNIQUE (charset_id, video_standard)
+) STRICT;
+
+-- ---------------------------------------------------------------------
+-- Areas of the ROM image of a firmware (user decision 2026-12-14, custom tables removal): where each part of the file
+-- sits in the CPU address space and what it holds. The machine page builds its ROM table from here. Replaces the custom
+-- table COMX35_EXPBOX_ROM_LAYOUT. The chip-select note of the ROM goes in firmware.notes.
+-- ---------------------------------------------------------------------
+CREATE TABLE firmware_rom_area (
+    id            INTEGER PRIMARY KEY,
+    firmware_id   INTEGER NOT NULL REFERENCES firmware(id) ON DELETE CASCADE,
+    position      INTEGER NOT NULL DEFAULT 1,
+    file_offsets  TEXT,                               -- offsets in the ROM image file: '$000-$7FF'
+    cpu_address   TEXT    NOT NULL,                   -- range in the CPU address space: '$1000-$17FF'
+    contents      TEXT    NOT NULL,                   -- what the area holds
+    notes         TEXT,
+    evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    UNIQUE (firmware_id, position)
+) STRICT;
+
+-- Must be empty: errors and warnings whose links do not fit (D-0318, D-0321).
+--  ACCESS_ERROR_OTHER_FIRMWARE  firmware_access.error_id is not an error of the same firmware
+--  ESCALATES_OTHER_OWNER        the error a warning escalates to has another owner (layer or firmware), or is itself a WARNING
+--  WARNING_TRAPPABLE            a WARNING with trappable not NULL (nothing to trap)
+CREATE VIEW v_error_problem AS
+SELECT 'ACCESS_ERROR_OTHER_FIRMWARE' AS problem, a.id AS row_id, a.firmware_id AS owner_id, a.syntax AS detail
+FROM firmware_access a
+JOIN error e ON e.id = a.error_id
+WHERE e.firmware_id IS NOT a.firmware_id
+UNION ALL
+SELECT 'ESCALATES_OTHER_OWNER', e.id, COALESCE(e.layer_id, e.firmware_id), e.code
+FROM error e
+JOIN error t ON t.id = e.escalates_to_error_id
+WHERE t.layer_id IS NOT e.layer_id OR t.firmware_id IS NOT e.firmware_id OR t.severity <> 'ERROR'
+UNION ALL
+SELECT 'WARNING_TRAPPABLE', e.id, COALESCE(e.layer_id, e.firmware_id), e.code
+FROM error e
+WHERE e.severity = 'WARNING' AND e.trappable IS NOT NULL;

@@ -45,7 +45,7 @@ item("PLOAD", "USB PLOAD", "Load a program from the PC",
      "(start, end and execution address, or only BASIC), `R` runs the program when it is loaded, and a bank (`Bx`) also loads the `.ram` file of the same name into "
      "that RAM bank or into all of them. A binary file (`.bin`) needs the `B` option and a start address. With a RAM bank or a 32 KB RAM card selected, the program is loaded "
      "straight into it (it must run in the card window and have been saved from its start; `R` does not work there). With a string variable in front, "
-     "an error does not stop the program: the string holds the message (`File not found in directory` or `RAM bank file not found`) and is empty when all went well.",
+     "an error does not stop the program: the string holds the error message and is empty when all went well.",
      "p. 8", [("LINK_PROG_LOAD", "FULL", "From a file of the PC.")],
      par={"start": "First address to load to (rounded down to a multiple of 256); a variable expression cannot start with R, S or B.",
           "x": None})
@@ -63,7 +63,7 @@ item("PSAVE", "USB PSAVE", "Save a program to the PC",
 item("DLOAD", "USB DLOAD", "Load the variables from the PC",
      [("USB DLOAD,filename", None, "STR")],
      "Loads the data area for strings and arrays from a `.comx` file of the PC. With a string variable in front, a missing file does not stop the program: the string holds "
-     "`File not found in directory` (and is empty if the file was found).", "p. 9", [("LINK_DATA_LOAD", "FULL", "From a file of the PC.")])
+     "the error message (error 130 of the DOS) and is empty if the file was found.", "p. 9", [("LINK_DATA_LOAD", "FULL", "From a file of the PC.")])
 item("DSAVE", "USB DSAVE", "Save the variables to the PC",
      [("USB DSAVE,filename", None, None)],
      "Saves the data area for strings and arrays to a `.comx` file of the PC.", "p. 9", [("LINK_DATA_SAVE", "FULL", "To a file of the PC.")])
@@ -77,7 +77,7 @@ item("BSAVE", "USB BSAVE", "Save a RAM bank to the PC",
 item("DEL", "USB DEL", "Delete a file on the PC",
      [("USB DEL,filename [,A] [,B] [,I] [,R] [,T] [,X]", None, "STR")],
      "Deletes a file of the PC. Without an option it is the `.comx` file; `A` deletes the file of all five types (`.comx`, `.bin`, `.img`, `.ram`, `.txt`), `B`, `I`, `R` and `T` "
-     "the binary, image, RAM bank and text file, and `X` also the back-up files. With a string variable in front, a failure does not stop the program: the string holds `Could not delete file`.",
+     "the binary, image, RAM bank and text file, and `X` also the back-up files. With a string variable in front, a failure does not stop the program: the string holds the error message.",
      "p. 10", [("DOS_DELETE", "FULL", "A file of the PC.")])
 item("COMP", "USB COMP", "Compare two files on the PC",
      [("USB COMP(filename1,filename2 [,B] [,I] [,R] [,T])", None, "INT")],
@@ -211,13 +211,11 @@ item("NVPOKE", "USB NVPOKE", "Store a byte in the NVRAM",
 item("NVPUT", "USB NVPUT", "Store data in the NVRAM software area",
      [("USB NVPUT (id, source, bytes)", "Store a block of memory", "STR"), ("USB NVPUT (id, integer, string)", "Store an integer and a string", "STR")],
      "Stores data in the NVRAM software area under an identification number: either a block of memory (from the source address, the given number of bytes) or the value of an integer "
-     "variable together with a string. The returned string is empty when it worked, or says why not: `NVRAM full, data not stored`, `No rtc or nvram found, or nvram not inititiated`, "
-     "`Nvram write enable error`. Without a string variable an error stops the program. A machine-code program can call the block form through a subroutine of the firmware.", "p. 21",
+     "variable together with a string. The returned string is empty when it worked, or holds the error message. Without a string variable an error stops the program. A machine-code program can call the block form through a subroutine of the firmware.", "p. 21",
      par={"source": "First address of the block to store.", "bytes": "Number of bytes to store.", "integer": "An integer variable.", "string": "A string variable."})
 item("NVGET", "USB NVGET", "Get data from the NVRAM software area",
      [("USB NVGET (id, destination)", None, "STR")],
-     "Copies the block stored under an identification number back to memory, starting at the destination address. The returned string is empty when it worked, or `Software ID not found` "
-     "or the NVRAM error. Without a string variable an error stops the program. A machine-code program can call it through a subroutine of the firmware.", "p. 22",
+     "Copies the block stored under an identification number back to memory, starting at the destination address. The returned string is empty when it worked, or holds the error message. Without a string variable an error stops the program. A machine-code program can call it through a subroutine of the firmware.", "p. 22",
      par={"destination": "First address where the block is put."})
 item("NVSGET", "USB NVSGET", "Get a stored string",
      [("USB NVSGET (id)", None, "STR")], "Gives the string stored under an identification number by the second form of `USB NVPUT`; the string is empty if the number is not found or there is no NVRAM.", "p. 23")
@@ -254,26 +252,25 @@ item("ONLINE", "USB ONLINE", "Switch the online features on or off",
 item("URL", "USB URL", "Set the URL to fetch",
      [("USB URL,url", "Set the address from a string", "STR"), ("USB URL (link)", "Set the address from a link on the screen", "STR")],
      "Sets the address used by `USB URLGET`, from a string or from a numbered link on the screen shown. The returned string is the address for the first form and empty for the second, "
-     "or one of the errors `USB transfer timeout`, `USB transfer error`, `Online features disabled`.", "p. 26", par={"url": "The address, as text.", "link": "Number of the link on the screen."})
+     "or the error message.", "p. 26", par={"url": "The address, as text.", "link": "Number of the link on the screen."})
 item("URLGET", "USB URLGET", "Fetch a screen of the set URL",
      [("USB URLGET (screen)", None, "STR")],
-     "Fetches screen number x of the page at the address set with `USB URL`, from the PC. The returned string is empty if it worked, or an error: `USB transfer timeout`, `USB transfer error`, "
-     "`Online features disabled`, `Network error`, `No more data found`, `URL not found`.", "p. 26", par={"screen": "Number of the screen of the page."})
+     "Fetches screen number x of the page at the address set with `USB URL`, from the PC. The returned string is empty if it worked, or the error message.", "p. 26", par={"screen": "Number of the screen of the page."})
 item("URLDISP", "USB URLDISP", "Show the fetched screen",
      [("USB URLDISP", None, None)],
      "Shows the last screen fetched with `USB URLGET`, with the character set of `USB CHAR (7)` and the colours of the page. If no valid data were fetched the machine will most likely crash.", "p. 26")
 item("BROWSER", "USB BROWSER", "Start the text browser",
      [("USB BROWSER [,url]", None, None)],
      "Opens an address in the text browser, or the home page if none is given. The joystick moves between the links and follows them, `+` and `-` scroll, `G` goes to an address, `H` to the "
-     "home page, the digits to the bookmarks, `?` shows the help and [[CNTL + B]] goes back to BASIC.", "p. 27",
+     "home page, the digits to the bookmarks, `?` shows the help and [[CNTL]] + [[B]] goes back to BASIC.", "p. 27",
      par={"url": "Address to open, as text; the home page when omitted."})
 item("EMAIL", "USB EMAIL", "Start the e-mail editor",
      [("USB EMAIL", None, None)],
-     "Starts the e-mail editor: a form is filled in with the keys and the joystick, and aliases defined in the PC program can be used as recipients. [[CNTL + B]] goes back to BASIC.", "p. 30")
+     "Starts the e-mail editor: a form is filled in with the keys and the joystick, and aliases defined in the PC program can be used as recipients. [[CNTL]] + [[B]] goes back to BASIC.", "p. 30")
 item("HSWEB", "USB HSWEB", "Send the high scores to the server",
      [("USB HSWEB", None, "STR")],
      "Synchronises the high scores stored in the NVRAM with the Superboard high-score server, for the games that have a score stored. The player name and location come from the PC program. "
-     "The returned string is empty if it worked, or an error (`USB transfer timeout`, `USB transfer error`, `Network error`, `Server error`, `Online features disabled`); without a string variable an error stops the program.", "p. 30")
+     "The returned string is empty if it worked, or the error message; without a string variable an error stops the program.", "p. 30")
 
 # ---- turbo tape ---------------------------------------------------------------------------------------
 for _k, _n, _what in [("TLOAD", "Load a program from tape, turbo", "loads a program from tape"), ("TSAVE", "Save a program to tape, turbo", "saves a program to tape"),
@@ -321,13 +318,13 @@ item("DMON", "USB DMON", "Start the F&M disk monitor",
      [("USB DMON", None, None)], "Starts the F&M disk monitor. It uses some BASIC RAM: the command saves these areas to RAM bank 15 and restores them on the way back to BASIC (key 3).", "p. 35", [("SYS_MONITOR", "FULL", "The disk monitor. Its menu keys are in the firmware section Superboard disk monitor (USB DMON).")],
      notes="A menu program, not a command-line monitor: the options (address, increment and decrement, speed, track, side, save track, load track, text colour, back) are chosen with the keys named on the screen and no command is typed, so it adds no row to the table of firmware commands: its keys are in the firmware section of the monitor. TESTED by the user on the Emma 02; the names of the options are the texts of the card ROM (INFERRED).")
 item("TENNIS", "USB TENNIS", "Play Tennismania",
-     [("USB TENNIS", None, None)], "Starts the game Tennismania. The BASIC RAM it uses is saved to RAM bank 15 and restored on exit ([[CNTL + B]]); the high scores are kept in the NVRAM under software number 11.", "p. 36")
+     [("USB TENNIS", None, None)], "Starts the game Tennismania. The BASIC RAM it uses is saved to RAM bank 15 and restored on exit ([[CNTL]] + [[B]]); the high scores are kept in the NVRAM under software number 11.", "p. 36")
 item("SPACE", "USB SPACE", "Play Space Invaders",
-     [("USB SPACE", None, None)], "Starts Space Invaders. [[CNTL + B]] goes back to BASIC and `S` switches the sound on and off; the high score and the sound setting are kept in the NVRAM under software number 4. "
+     [("USB SPACE", None, None)], "Starts Space Invaders. [[CNTL]] + [[B]] goes back to BASIC and `S` switches the sound on and off; the high score and the sound setting are kept in the NVRAM under software number 4. "
      "The BASIC RAM it uses is saved to RAM bank 15 and restored on exit.", "p. 36")
 item("WORM", "USB WORM", "Play Eat a Worm",
      [("USB WORM", None, None)], "Starts Eat a Worm, a version without the bonus and level features but with a counter of the worms to eat before a wall forms, and a speed that grows the longer you play. "
-     "[[CNTL + B]] goes back to BASIC and `S` switches the sound on and off; the high score and sound setting are kept in the NVRAM under software number 5. The BASIC RAM it uses is saved to RAM bank 15 and restored on exit.", "p. 36")
+     "[[CNTL]] + [[B]] goes back to BASIC and `S` switches the sound on and off; the high score and sound setting are kept in the NVRAM under software number 5. The BASIC RAM it uses is saved to RAM bank 15 and restored on exit.", "p. 36")
 
 # ---- COMX DOS and images -----------------------------------------------------------------------------------
 item("IMGTEST", "USB IMGTEST", "Check a disk image on the PC",
@@ -345,7 +342,7 @@ item("INIT", "DOS INIT", "Format a disk",
 item("STARTUP", "DOS STARTUP", "Format a disk with a startup program",
      [("DOS STARTUP", None, None)],
      "Formats a disk like `DOS INIT`, but with an F&M boot sector that loads and runs a program called `STARTUP` when the DOS is booted from that disk after a power-up. Right afterwards "
-     "the next DOS command fails with `File not found in directory`, because the DOS boots and finds no `STARTUP` yet; a `DOS NEW` clears it.", "p. 48")
+     "the next DOS command fails with error 130, because the DOS boots and finds no `STARTUP` yet; a `DOS NEW` clears it.", "p. 48")
 item("LABEL", "DOS LABEL", "Change the disk name",
      [("DOS LABEL,diskname [/drive]", None, None)], "Changes the name of the disk to a string of at most 8 characters.", "p. 49", par={"diskname": "The new name, at most 8 characters."})
 item("LOCK", "DOS LOCK", "Protect files",
@@ -406,9 +403,9 @@ item("CPEEK", "USB CPEEK", "Read a byte of the character memory",
      "Reads a value from the character RAM of the video chip, by address or by character and line (as `USB CPOKE`).", "p. 42", [("MEM_PEEK", "PARTIAL", "Character memory of the video chip.")],
      par={"address": "Character RAM address, 0 to 2047.", "character": "Character number.", "line": "Line of the character, 0 to 15."})
 item("DWIDTH", "USB DWIDTH", "Double the pixel width",
-     [("USB DWIDTH (state)", None, None)], "Sets the pixel width to double (1) or normal (0). Half of the lines are no longer shown and the screen editor copes badly: [[CNTL + S]] or state 0 goes back.", "p. 43")
+     [("USB DWIDTH (state)", None, None)], "Sets the pixel width to double (1) or normal (0). Half of the lines are no longer shown and the screen editor copes badly: [[CNTL]] + [[S]] or state 0 goes back.", "p. 43")
 item("DHEIGHT", "USB DHEIGHT", "Double the pixel height",
-     [("USB DHEIGHT (state)", None, None)], "Sets the pixel height to double (1) or normal (0). Half of the lines are no longer shown and the screen editor copes badly: [[CNTL + S]] or state 0 goes back.", "p. 43")
+     [("USB DHEIGHT (state)", None, None)], "Sets the pixel height to double (1) or normal (0). Half of the lines are no longer shown and the screen editor copes badly: [[CNTL]] + [[S]] or state 0 goes back.", "p. 43")
 item("LIGHTRM", "USB LIGHTRM", "Highlight a REM line",
      [("USB LIGHTRM line", None, None)], "Changes the colour of the text of the `REM` on that line from the output colour to the input colour; a second time on the same line goes back.", "p. 44", par={"line": "Line number of the REM."})
 item("HIDERM", "USB HIDERM", "Hide the number of a REM line",
@@ -426,7 +423,7 @@ item("HELP", "USB HELP", "Show the help for a command",
      "Shows the format of a command, or of every command that contains the given text (`USB HELP \"USB\"` shows all `USB` commands). `*` shows all the BASIC commands, and with no text a short explanation is shown. "
      "A page of more than 24 lines waits for a key; Q quits.", "p. 50", par={"command": "Text to look for, between quotation marks."})
 item("HISTORY", "USB HISTORY", "Show the last commands",
-     [("USB HISTORY", None, None)], "Shows the last 8 commands, which the screen editor can recall with [[CNTL + R]].", "p. 50")
+     [("USB HISTORY", None, None)], "Shows the last 8 commands, which the screen editor can recall with [[CNTL]] + [[R]].", "p. 50")
 item("HEX", "USB HEX", "Convert a number to hexadecimal",
      [("USB HEX (value)", None, "STR")], "Gives the hexadecimal text of a number or variable; the largest value is 8388607 (7FFFFF).", "p. 50")
 item("BIN", "USB BIN", "Convert a number to binary",
@@ -442,7 +439,7 @@ item("CLS", "USB CLS", "Clear the screen",
      ev="INFERRED")
 item("AIBO", "USB AIBO", "Tribute text",
      [("USB AIBO", None, None)],
-     "Scrolls the screen clear and prints a tribute to a dog named Aibo: the meaning of the name in Japanese and a farewell from the authors. With an argument (`USB AIBO X`) it answers `INVALID PARAMETER`.",
+     "Scrolls the screen clear and prints a tribute to a dog named Aibo: the meaning of the name in Japanese and a farewell from the authors. With an argument (`USB AIBO X`) it gives an error.",
      None,
      notes="A word of the command table that the manual [30102] does not describe. TESTED on the Emma 02 with Super Board V1.2; the ROM shows the same: it scrolls the screen with nine blank lines and then prints the text.",
      ev="TESTED")

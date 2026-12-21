@@ -47,6 +47,10 @@ add("unary plus: signs together", ["PRINT 3++2", "PRINT 3-+2", "PRINT -+2", "PRI
 add("unary plus: precedence and strings", ["PRINT +2^2", "PRINT -+2^2", "PRINT +" + Q + "A" + Q, "A$=+" + Q + "A" + Q, "PRINT 3--2"], "Precedence against the power, on a string, and the unary minus for comparison.", [U])
 add("unary plus: integer variables", ["DEFINT I", "I=+5", "PRINT I", "PRINT +I/2", "PRINT 5-+-5"], "An integer stays an integer under the unary plus?", [U])
 
+# second round (20/12/2026): the string case of the shared names used two different names (A$ and C$); and the DIM of a string array was refused (ERR 3) even with one subscript
+add("shared names: string, same name", ["A$=" + Q + "X" + Q, "A$(1)=" + Q + "Y" + Q, "PRINT A$", "PRINT A$(1)", "PRINT LEN(A$)"], "A$ and A$(1) with the same name: one string or two.", ["SHARED_NAME_SPACE"])
+add("DIM of a string array: sizes", ["DIM C$(10)", "DIM D$(1)", "DIM E$(0)", "DIM F(10)", "PRINT 1"], "Which DIM of a string array with one subscript is accepted (ERR 3 seen for DIM C$(3)).", ["DIM_REQUIREMENT"])
+
 
 def main():
     cases = []

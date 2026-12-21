@@ -84,7 +84,24 @@ INSERT INTO editor_operation (id, code, name, context, position, description) VA
  (13,'PASTE','Paste','EDIT',13,'Paste copied text'),
  (14,'FIND','Find','EDIT',14,'Search a string in the program'),
  (15,'REPLACE_TEXT','Replace','EDIT',15,'Search and replace a string'),
- (16,'UNDO','Undo','EDIT',16,'Undo the last change');
+ (16,'UNDO','Undo','EDIT',16,'Undo the last change'),
+ (17,'CLEAR_SCREEN','Clear the screen','EDIT',17,'Clear the screen and put the cursor at the top left');
+
+-- The Unicode release the glyphs were checked against (content by the chat Unicode).
+INSERT INTO unicode_release (version, released, checked_on) VALUES ('18.0.0', NULL, '2026-12-20');
+
+-- Closed list of the intrinsic attributes of a code (table code_attribute).
+INSERT INTO attribute_kind (id, code, name, value_type, description) VALUES
+ (1,'INVERSE','Inverse video','BOOLEAN','Foreground and background exchanged'),
+ (2,'FLASH','Flashing','BOOLEAN','The glyph blinks'),
+ (3,'BRIGHT','Bright','BOOLEAN','Higher luminosity'),
+ (4,'COLOR','Colour','COLOR','A fixed colour of the glyph (foreground)'),
+ (5,'BACKGROUND_COLOR','Background colour','COLOR','A fixed colour of the background of the cell'),
+ (6,'PALETTE','Palette','PALETTE','A particular palette of colours'),
+ (7,'UNDERLINE','Underline','BOOLEAN','The glyph is underlined'),
+ (8,'CONCEAL','Conceal','BOOLEAN','The glyph is hidden'),
+ (9,'DOUBLE_HEIGHT','Double height','BOOLEAN','The glyph is twice as tall'),
+ (10,'DOUBLE_WIDTH','Double width','BOOLEAN','The glyph is twice as wide');
 
 -- Optional tables (no rows is not a gap): colors, musical notes, device codes.
 UPDATE table_kind SET is_optional = 1 WHERE code IN ('COLORS','MUSICAL_NOTES','DEVICE_CODES');

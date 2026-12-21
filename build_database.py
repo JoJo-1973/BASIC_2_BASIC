@@ -23,6 +23,7 @@ import sys
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(FOLDER, "data")
 LOAD_LAST = {"lineage.sql"}     # data that refers to the dialects of the other files
+LOAD_FIRST = {"asr33.sql"}       # shared data that several dialects refer to (the Teletype ASR-33 terminal: module, firmware, codes)
 
 
 def empty(conn):
@@ -47,7 +48,7 @@ def scripts_to_load(args):
         # lineage.sql refers to the dialects (lineage_node.dialect_id): it goes last
         others = sorted((f for f in os.listdir(DATA)
                          if f.endswith(".sql") and f != "base.sql"),
-                        key=lambda f: (f in LOAD_LAST, f))
+                        key=lambda f: (f not in LOAD_FIRST, f in LOAD_LAST, f))
         scripts += [os.path.join(DATA, f) for f in others]
     return scripts
 

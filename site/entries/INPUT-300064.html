@@ -6,8 +6,8 @@
 <title>INPUT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797767927">
-<script src="../static/theme.js?v=1797767927"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797863214">
+<script src="../static/theme.js?v=1797863214"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -48,7 +48,7 @@
 
 <p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#entries">Apple I BASIC D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#entries">Apple I BASIC D (Nelson&#39;s Patch)</a> ›</p>
 <h1><span class="entry-name">INPUT</span> <span class="category">Statement</span></h1>
-<div class="subtitle md"><p>Prints a question mark and waits for a value for each item. A message in quotes followed by a comma may come before the list. Items may be string, array or numeric variables; the answers are separated by a comma or by RETURN, but if one item is a string they must be separated by RETURN (no commas).</p></div>
+<div class="subtitle md"><p>Prints a question mark and waits for a value for each item. A message in quotes followed by a comma may come before the list. Items may be string, array or numeric variables; the answers are separated by a comma or by <kbd>RETURN</kbd>, but if one item is a string they must be separated by <kbd>RETURN</kbd> (no commas).</p></div>
 <dl class="facts">
 <dt>Usage</dt><dd>Programs only <small>— only in a program line; not as a direct command</small></dd>  <dt>Layer</dt><dd>Apple I BASIC D</dd>
   <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html">Apple I BASIC D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html">Apple I BASIC D (Nelson&#39;s Patch)</a></dd>
@@ -151,12 +151,15 @@
   <tr><td>—</td>
       <td><code>RANGE</code></td>
       <td>A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element (tested, in reading and in writing). <span class="tag warning">to verify</span></td></tr>
-  <tr><td>—</td>
-      <td><code>RETYPE LINE</code></td>
+  </tbody>
+</table><h3 class="err-warnings">Warnings</h3>
+<table class="entry-errors entry-warnings">
+  <thead><tr><th class="c-msg">Warning message</th><th>Behaviour</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td><code>RETYPE LINE</code></td><td class="nowrap">repeats</td>
       <td>Illegal data typed for a numeric item. <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
-
 <h2>Tables</h2>
 <table class="eq-table entry-tables">
   <thead><tr><th>Table</th><th>Where</th></tr></thead>
@@ -169,7 +172,7 @@
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>The token is $52 if the first item is a string, $53 with a prompt, $54 if the first item is numeric. Bad data: <code>*** SYNTAX ERR</code> and RETYPE LINE (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>). Answers are separated by a comma or RETURN; if an item is a string they must be separated by RETURN <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 10.</span></a></li></ol>
+<ol class="form-notes"><li>The token is $52 if the first item is a string, $53 with a prompt, $54 if the first item is numeric. Bad data: <code>*** SYNTAX ERR</code> and RETYPE LINE (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>). Answers are separated by a comma or RETURN; if an item is a string they must be separated by <kbd>RETURN</kbd> <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 10.</span></a></li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>One variable <span class="tag warning">to verify</span></h4>
@@ -207,8 +210,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797767927"></script>
-<script src="../static/search.js?v=1797767927"></script>
+<script src="../static/search_index.js?v=1797863214"></script>
+<script src="../static/search.js?v=1797863214"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

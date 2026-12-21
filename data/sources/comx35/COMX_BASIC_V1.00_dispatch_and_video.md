@@ -3,7 +3,7 @@
 Addendum to `COMX_BASIC_V1.00_analysis.md`. Evidence: INFERRED (ROM) unless marked.
 
 ## 1. New sources found in `data/sources/comx35`
-- `cdp1869.pdf`: 19-page scan of the RCA data sheet CDP1869C / CDP1870C / CDP1876C (video interface, colour generator, RGB bond-out). No text layer; OCR with `tesseract` (two-column layout, errors). Tables below were read on the OCR text: **check them on the page image** (page 11).
+- `data/sources/datasheets/cdp1869.pdf`: 19-page scan of the RCA data sheet CDP1869C / CDP1870C / CDP1876C (video interface, colour generator, RGB bond-out). No text layer; OCR with `tesseract` (two-column layout, errors). Tables below were read on the OCR text: **check them on the page image** (page 11).
 - `Superboard_V1_2_Manual.pdf` (99 pages): manual of the **COMX-35 Superboard V1.2** (Ed Keefe and Marcel van Tongeren, 2013-2016; firmware build 200, PC software build 91): a modern expansion board with USB, NVRAM and RAM banks. It is **not** the manual of the 80-column card. It does contain: the `USB ...` command set; `GO40`/`GO80` to switch to/from the 80-column card and 80-column auto-start; a commented address-by-address list of the Superboard system ROM (an altered COMX ROM) and of its memory map (appendix "Super Board EPROM Content"); and **appendix E**, a table of every BASIC command with token, jump-table slot and handler address (original COMX, expansion/DOS and Superboard). Secondary source (third party, modern hardware): used only to cross-check the ROM, never as primary evidence.
 
 ## 2. Token dispatch (solves the open point of the first analysis)

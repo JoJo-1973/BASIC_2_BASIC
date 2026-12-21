@@ -28,7 +28,7 @@ FIRMWARE = [
                      "with a key and the screen shows the state of the memory; no command is typed. The options are change memory, hexdump, move a block, "
                      "auto-store and read registers.",
          notes="Slot, bank and NVRAM mode (hex or text) are set from the screens with the keys shown on them ([[S]] slot, [[K]] bank, [[N]] NVRAM, [[V]] mode); the "
-               "key codes of those four, of [[SHIFT + C]], [[SHIFT + P]], [[SHIFT + +]] and [[SHIFT + -]] and of [[CNTL + .]] are not read yet: da verificare. "
+               "key codes of those four, of [[SHIFT]] + [[C]], [[SHIFT]] + [[P]], [[SHIFT]] + [[+]] and [[SHIFT]] + [[-]] and of [[CNTL]] + [[.]] are not read yet: da verificare. "
                "The ROM text says that registers are read by calling a routine of the card ROM from the user program, that R(F).1 is not read and R(F) is destroyed by the call, that AUTO-STORE does not change branches and that memory in ROM cannot be changed. Evidence: the menu texts are in the "
                "ROM image (read there) and the key codes are INFERRED from the disassembly; the user ran the menu on the Emma 02 (TESTED: the menu is a menu program)."),
     dict(id=FW_DMON, code="COMX35_SUPERBOARD_DMON", name="Superboard Disk Monitor (USB DMON)", rom_range="$C000-$DFFF of ROM bank 6 of the Superboard",
@@ -36,7 +36,7 @@ FIRMWARE = [
                      "offers change, hexdump and back to BASIC, and the screens are driven by keys.",
          notes="The first menu has three options (1 change, 2 hexdump, 3 back to BASIC). The change screen lets the user set the address, the track and the side and save or load a track. "
                "Key codes are the constants that the key routine compares with (INFERRED from the disassembly). "
-               "The codes of the keys [[+]], [[-]], [[SHIFT + +]] and [[SHIFT + -]] and of [[CNTL + .]] are not read yet: da verificare."),
+               "The codes of the keys [[+]], [[-]], [[SHIFT]] + [[+]] and [[SHIFT]] + [[-]] and of [[CNTL]] + [[.]] are not read yet: da verificare."),
 ]
 
 # firmware, key code, effect; the codes are those the key routine compares with
@@ -48,22 +48,22 @@ KEYS = [
     (FW_MON, 0x65, "Main menu, [[E]]: READ REGISTERS (shows the registers saved by the last call of the register-read routine from the user program)."),
     (FW_MON, 0x6A, "Main menu, [[J]]: STOP (leave the monitor)."),
     (FW_MON, 0x04, "[[DEL]]: back (the key is shown as DEL in the ROM text)."),
-    (FW_MON, 0x41, "CHANGE screen, [[SHIFT + A]]: AUTO-INCREMENT."),
-    (FW_MON, 0x53, "CHANGE screen, [[SHIFT + S]]: STOP AUTO-INCR."),
-    (FW_MON, 0x44, "CHANGE screen, [[SHIFT + D]]: DELETE."),
-    (FW_MON, 0x49, "CHANGE screen, [[SHIFT + I]]: INSERT."),
-    (FW_MON, 0x54, "CHANGE screen, [[SHIFT + T]]: TEXT CHECK."),
-    (FW_MON, 0x4B, "CHANGE screen, [[SHIFT + K]]: TEXT COLOR."),
+    (FW_MON, 0x41, "CHANGE screen, [[SHIFT]] + [[A]]: AUTO-INCREMENT."),
+    (FW_MON, 0x53, "CHANGE screen, [[SHIFT]] + [[S]]: STOP AUTO-INCR."),
+    (FW_MON, 0x44, "CHANGE screen, [[SHIFT]] + [[D]]: DELETE."),
+    (FW_MON, 0x49, "CHANGE screen, [[SHIFT]] + [[I]]: INSERT."),
+    (FW_MON, 0x54, "CHANGE screen, [[SHIFT]] + [[T]]: TEXT CHECK."),
+    (FW_MON, 0x4B, "CHANGE screen, [[SHIFT]] + [[K]]: TEXT COLOR."),
     (FW_DMON, 0x31, "First menu, [[1]]: CHANGE."),
     (FW_DMON, 0x32, "First menu, [[2]]: HEXDUMP."),
     (FW_DMON, 0x33, "First menu, [[3]]: BACK TO BASIC."),
     (FW_DMON, 0x04, "[[DEL]]: back (the key is shown as DEL in the ROM text)."),
-    (FW_DMON, 0x41, "CHANGE screen, [[SHIFT + A]]: set the address (ADRES:)."),
+    (FW_DMON, 0x41, "CHANGE screen, [[SHIFT]] + [[A]]: set the address (ADRES:)."),
     (FW_DMON, 0x74, "CHANGE screen, [[T]]: set the track (TRACK:)."),
     (FW_DMON, 0x6B, "CHANGE screen, [[K]]: set the side (SIDE:)."),
     (FW_DMON, 0x73, "CHANGE screen, [[S]]: SAVE TRACK."),
     (FW_DMON, 0x6C, "CHANGE screen, [[L]]: LOAD TRACK."),
-    (FW_DMON, 0x4B, "CHANGE screen, [[SHIFT + K]]: TEXT COLOR."),
+    (FW_DMON, 0x4B, "CHANGE screen, [[SHIFT]] + [[K]]: TEXT COLOR."),
 ]
 
 

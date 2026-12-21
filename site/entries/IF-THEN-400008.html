@@ -6,8 +6,8 @@
 <title>IF...THEN · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797767927">
-<script src="../static/theme.js?v=1797767927"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797863214">
+<script src="../static/theme.js?v=1797863214"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -170,13 +170,13 @@
   <tbody>
   <tr><td>1</td>
       <td><code>SN</code></td>
-      <td>The expression is malformed (missing operand, parenthesis or operator). <span class="tag warning">to verify</span></td></tr>
+      <td>No relational operator between the two expressions. <span class="tag warning">to verify</span></td></tr>
   <tr><td>1</td>
       <td><code>SN</code></td>
       <td>The number is above 32759. <span class="tag warning">to verify</span></td></tr>
   <tr><td>1</td>
       <td><code>SN</code></td>
-      <td>No relational operator between the two expressions. <span class="tag warning">to verify</span></td></tr>
+      <td>The expression is malformed (missing operand, parenthesis or operator). <span class="tag warning">to verify</span></td></tr>
   <tr><td>4</td>
       <td><code>FC</code></td>
       <td>A function in the expression gives FC (LOG, USR, removed SIN/COS/ATN, power of a negative number). <span class="tag warning">to verify</span></td></tr>
@@ -197,7 +197,6 @@
       <td>A division by zero in the expression. <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
-
 
 <h2>Notes</h2>
 <ol class="form-notes"><li>If the line <code>line</code> does not exist, an error is reported.</li><li>The relation is any combination of <code>&lt;</code>, <code>=</code> and <code>&gt;</code>, so <code>&lt;=</code>, <code>&gt;=</code>, <code>&lt;&gt;</code>, <code>=&lt;</code>, <code>=&gt;</code> and <code>&gt;&lt;</code> are all accepted. When the relation is false only the rest of the statement is skipped, up to the next <code>:</code> or the end of the line: the statements after a <code>:</code> are executed in both cases.</li></ol>
@@ -236,8 +235,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797767927"></script>
-<script src="../static/search.js?v=1797767927"></script>
+<script src="../static/search_index.js?v=1797863214"></script>
+<script src="../static/search.js?v=1797863214"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

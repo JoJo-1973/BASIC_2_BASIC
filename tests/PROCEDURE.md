@@ -173,3 +173,57 @@ Emma 02 has no headless mode. The suite drives it as an external process with wh
 
 - Coverage cases (tasks 2, 3, 4, 5, 7, 10): `python tools/testsuite/gen_comx35_coverage_cases.py` appends the block `B08-coverage` (75 cases, ids `XB<n>`; `covers` names the 240 report items they try). Every case has no printer, at most five probes (a screen has 24 rows) and a 15 s wait; the result is the screenshot, read by eye (a contact sheet of 20 pictures is one image). The error probes are the author's guesses of what raises each recorded error; the screen decides, and a wrong guess is a finding. Run: `cd B08-coverage; .\RUN_ALL.ps1 -Emma ... -Work ... -Screenshots` (about 30 minutes).
 - Three open points of the box (block `B09-mysteries`, 9 cases, `XM<n>`): (1) with the printer on, `PRINT 1/0` leaves the machine unresponsive while `GOTO 999` goes on (ERR CODE 46 on the screen, printer off, keys lost); (2) `INPUT` of a string stops after the answer; (3) `PSAVE`/`DSAVE` open a file dialog of the operating system. Procedure. (a) Run the block: 1a `CARD P4` (printer and TV), 1b `GOTO 999`, 1c `PRINT 1/0` and four empty lines, 2a..2d the string INPUT with and without printer, quotes and prompt, 3a/3b PSAVE and DSAVE with `<dirname>` and `<filename>` added to the `<cassette>` element of the XML (field `cassette`; the file name `tape.wav` is a guess). (b) Compare the screenshots: if 1a shows the error text, the printer path of the error routine is the cause; if 2a works and 2d does not, the printer path of the INPUT echo is; if 3a/3b show no dialog, `tape.wav` appears in `data\Comx\b2b\run\<case>\` of the private copy. (c) Debugger of Emma (GUI only; the key file cannot be used there, the keys are typed by hand). Start `.\"Emma 02.exe" -p -x="b2b_Cnnn.xml"` in `<Work>\emma` (the XML file name goes between double quotes) (`-p` portable is required, otherwise the XML is not found; `-c=comx` starts without GUI and so without debugger). Press a key at the banner, type `CARD P2`, Enter, Enter. Tick Debug, Back (blue, BEFORE the event) and Break; Trace shows every executed instruction and blocks typing. Stops: Breakpoint (address), Register Trap, Instr. Trap, Mem. Trap; with several breakpoints Run goes to the next one. Back holds the last 256 instructions before a stop; Log writes the trace window to `<Work>\emma\data\<name>.log` (use a new name each time). With Trace on the log also holds the steps. A trap on `IDL` is useless (the ROM idles all the time); a trap on a register fires on every write, also when the register is the program counter. If a case still stops: note P (the register used as program counter), R2, EF1..EF4, Q; a one-instruction loop `34 xx` is a key wait: add it to `<key_input>` of the case. Printer hang (C201, C203, `CARD P2`/`P4`, `PRINT 1/0`): INFERRED, not resolved. The ROM prints the error text one character at a time through `CALL 2CD3`, which does `SEP RD`. RD holds 3302 at the first characters and 4301 (zeroed RAM) at the fourth stop at 322B, after the wait for the printer (`INP 2` loop at C14A); then the CPU runs `IDL` bytes through RAM, one per video interrupt, until it reaches stale bytes near the stack (R2 = BDC4) and loops. The ROM has a register context switch at 03F3 that saves RA..RF to 4193..419B and restores them from the stack frame at BDEA; the change of RD is probably there. Not traced further.
+
+## Internal and external emulators (rule of 21/12/2026, D-0327; owner of the framework: chat "Emulatori", `tools/emulators/`)
+
+- A result of an internal emulator, or of an external emulator that is not the reference of the machine, is INFERRED. It decides which cases the user runs on the reference emulator; only a run on the reference (Emma 02, POM1, DTSS-Win, EightyOne) is TESTED.
+- A difference between an internal or second emulator and the reference is a bug of that emulator, never of the reference. A second emulator joins the reference only by decision of the user.
+- Third-party test binaries (CPU exercisers, test ROMs) are supplied by the user, kept in `tools/emulators/external/_testbins/` and never put in the repository (it is public). Third-party emulators live in `tools/emulators/external/` (excluded from git).
+- The engine for the bulk tests of a machine is chosen machine by machine with the evaluation card of five criteria (automation, state access, fidelity on the behaviour under study, availability and licence, reference status), kept in the dossier of the machine.
+- The suite backends that import the internal emulators by path: `tools/testsuite/backends/apple1.py` (`tools/6502`: `emu6502`, `apple1`, `apple1_images`, `runsuite`) and `tools/testsuite/backends/zx80.py` (`tools/z80`: `emu_z80`, `zx80_keys`, `zx80_runner`, `zx80_tokenize`). The COMX and Dartmouth backends do not import an emulator module.
+
+## Emma debugger sessions (COMX-35; written 21/12/2026, NOT run)
+Source for the controls: the Emma help pages `DebuggerMain`, `DebuggerTrace`, `FaqDebug1` (inside `emma_02.htb`; MANUAL). What the controls do on the COMX is not tested. Files: `tests/comx35/debugger/` (`DBG_START.ps1`, `Dnn.key.txt`, `b2b_Dnn.xml`, `b2b_Dnn_hand.xml`; generator `tools/testsuite/gen_comx35_debug_sessions.py`). Results are TESTED on Emma, `verified` 0.
+
+**Rules of every session**
+- Start with `.\DBG_START.ps1 -Id Dnn -Emma "<Emma folder>" -Hand` (from `tests/comx35/debugger/`). `-Hand` leaves out the key file: Emma cannot be paused before the first fed key, so the user types the keys listed in the session. Without `-Hand` the keys are fed at once (use it only for a session that needs no traps set before the keys).
+- Debugger tab, sub-tab 1802. Debug mode and Trace stay OFF until the step says so: debug slows Emma and the idle loops (`C10C`/`C10D` with the board, `039A` in 40 columns, `01BC` after reset) fill the log with thousands of identical lines.
+- Before each step: Clear the trace window. Back and Break are the only settings Emma keeps between runs: set them as the step says. The SCRT checkbox is on (the XML defines call R4 `2E14`, return R5 `31EB`): CALL and RETURN show as one line.
+- After each step: Log button, save as `tests/comx35/debugger/<Id>-<step>.log`; a screen photo of the stop (F5 dump or a desktop shot) as `<Id>-<step>.png`.
+- A pause or a stop shows in the title of the emulated window. Traps are set with the fields of the Breakpoints and Traps area; Delete removes the selected one, the checkbox before it deactivates it.
+
+**D01 - error with the board on: does the CPU stop at `C24A` (IDL)?** (open question of Emulatori, F2 point 3)
+1. Start `D01 -Hand`. Wait for the reset screen, do not touch the debugger yet.
+2. In the COMX window type `CARD S4` + ENTER. The board is on (80 columns).
+3. Debugger: set Back ON, Break ON. Set the Instr. Trap `IDL`. Set the Breakpoint `108B` (the `OUT 1` of the error routine that deselects the slots, INFERRED by Emulatori; `108B` is not an instruction start and never fires). Do not press Trace.
+4. Type 32 spaces, then `GOTO 999` + ENTER.
+5. Step a: Emma pauses at `108B`. Back ON shows the last 256 instructions before the error: Log it as `D01-a`. Delete the breakpoint `108B`, Clear, press Trace, press Run.
+6. Step b: Emma pauses at `IDL` (if it does). The window holds the path from `108B` to the stop (about a hundred lines): Log it as `D01-b`; read PC and registers R0-RF in the register panel and photo them. If it never pauses within one minute, press Pause, Log what is there, note the PC.
+7. Close Emma.
+
+**D02 - POKE into the board RAM: where does the CPU go?** (C1240-C1243: after the POKE the board shows only the echo)
+1. Start `D02 -Hand`, `CARD S4` + ENTER (as D01 steps 1-2).
+2. Set Back ON, Break ON; Instr. Trap `IDL`; Memory Trap `W` on `D320` (= `D000` + 800 decimal), no value; Breakpoint none.
+3. Type 32 spaces, then `POKE @D000+800,65` + ENTER.
+4. Emma pauses at the first stop (the Memory Trap if the CPU writes `D320`, otherwise the IDL). Back shows the 256 instructions before it: Log as `D02-a`; note which trap fired (the trap line is in the log).
+5. If the Memory Trap fired: delete it, Clear, Trace ON, Run: Log as `D02-b` the path up to the IDL or the next trap; if it does not stop, Pause after one minute and note the PC.
+6. Close Emma.
+
+**D03 - the keyboard path on the board, captured twice** (open 2-cycle difference at reference line 27893 of `trace3.log`)
+1. Start `D03 -Hand`, `CARD S4` + ENTER. Debugger: Breakpoint `C10C` (idle of the board): Emma pauses at the next pass. Delete it.
+2. Set Memory Trap `W` on `41A3` (key buffer, INFERRED) and `W` on range `D000-D7FF` (first write to the video RAM); Clear; Trace ON; Back OFF; Run.
+3. Type one key (`0`) in the COMX window. Emma pauses at the first trap. Log as `D03-a1`.
+4. Repeat steps 1-3 from a fresh Emma start (close and start again): Log as `D03-a2`. The two logs must be line-for-line identical; compare them with `fc` or `diff`. A difference is a capture artefact (the open question), no difference means the reference is reproducible and the internal emulator can be compared with it.
+5. Each log is a few hundred lines at most: the trace window only runs from the idle breakpoint to the first trap.
+
+**D04 - the same error in 40 columns (control for D01)**
+1. Start `D04 -Hand`. Breakpoint `108B`, Instr. Trap `IDL`, Back ON, Break ON.
+2. Type `GOTO 999` + ENTER. At `108B`: Log `D04-a`, delete the breakpoint, Clear, Trace ON, set Breakpoint `039A` (40-column wait loop), Run. Emma pauses when the CPU is back at the wait loop: Log `D04-b`. In 40 columns the CPU is expected to reach `039A` and print `READY`; the difference with D01-b is the point.
+
+**What to skip (do not trace these)**
+- Idle loops: `01BC` (reset screen), `039A` (40 columns), `C10C` (board), `5344` (F&M BASIC). Reach them with a breakpoint, never with Trace ON.
+- The interrupt handler at `04D9` runs once per frame (about 60 lines each time): keep Trace OFF while waiting for a key; the Memory Trap on `41A3` replaces the wait.
+- Character output (`2DB8` and its loop `2DC4`, 29 lines per character): with the traps above the log stops before it; do not trace a whole line of text.
+- Cassette, printer and DMA: leave the DMA, INT and Sync buttons OFF (they add lines for every video field).
+- A taken self-branch wait loop (`B4`/`BN4`) is printed once by Emma (INFERRED by Emulatori): it hides the time spent; the Sync button is the only way to see frames, use it only for a timing question.
+Useful stop points: `108B` (error routine), `C24A` (output hook that leads to IDL), `04D9` (interrupt handler), `C10C`, `039A`, `2DB8` (character output), `IDL` (Instr. Trap), `W 41A3` (key stored), `R 41A3` (key consumed), `W D000-D7FF` (video RAM written), `W D320` (the POKE of D02).

@@ -6,8 +6,8 @@
 <title>Casio FX-700P BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1797767927">
-<script src="../static/theme.js?v=1797767927"></script>
+<link rel="stylesheet" href="../static/style.css?v=1797863214">
+<script src="../static/theme.js?v=1797863214"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -38,7 +38,7 @@
 <p class="breadcrumbs"><a href="../index.html">Machines</a> ›
 <a href="../machines/FX700P.html">Casio FX-700P</a>, <a href="../machines/PB100.html">Casio PB-100</a>, <a href="../machines/TRS80_PC4.html">Tandy Radio Shack TRS-80 PC-4</a> ›</p>
 <h1><span class="entry-name">Casio FX-700P BASIC</span> <span class="category">BASIC dialect</span></h1>
-<div class="subtitle md"><p>The BASIC of the Casio FX-700P pocket computer, shared with the PB-100 and the TRS-80 PC-4: statements and functions are typed with the S and F keys, there is no LET, and comparisons are only possible inside IF.</p></div><dl class="facts">
+<div class="subtitle md"><p>The BASIC of the Casio FX-700P pocket computer, shared with the PB-100 and the TRS-80 PC-4: statements and functions are typed with the <kbd>S</kbd> and <kbd>F</kbd> keys, there is no LET, and comparisons are only possible inside IF.</p></div><dl class="facts">
   <dt>Machines</dt><dd><a href="../machines/FX700P.html">Casio FX-700P</a> <small>rom</small>, <a href="../machines/PB100.html">Casio PB-100</a> <small>rom</small>, <a href="../machines/TRS80_PC4.html">Tandy Radio Shack TRS-80 PC-4</a> <small>rom</small></dd>
   <dt>Year</dt><dd>1982 <small>year of the machine (Casio PB-100)</small></dd>
   <dt>Author</dt><dd>Casio</dd>
@@ -46,7 +46,7 @@
   <dt>Code</dt><dd><code>CASIO_FX700P</code></dd>
 </dl>
 <h2>Notes</h2>
-<div class="md"><p>BASIC of a programmable calculator: numeric variables A-Z, character variables A$-Z$ of up to 7 characters and the exclusive character variable $ of up to 30. The same BASIC runs on the Casio PB-100 (less memory, no F key for the functions) and on its rebrandings TRS-80 PC-4 and Olympia OP-544. Memory addresses in the tables are those of the FX-700P.</p></div>
+<div class="md"><p>BASIC of a programmable calculator: numeric variables A-Z, character variables A$-Z$ of up to 7 characters and the exclusive character variable $ of up to 30. The same BASIC runs on the Casio PB-100 (less memory, no <kbd>F</kbd> key for the functions) and on its rebrandings TRS-80 PC-4 and Olympia OP-544. Memory addresses in the tables are those of the FX-700P.</p></div>
 <nav class="table-bar" aria-label="Dialect tables">
 <div class="bar-group"><span class="bar-label">Language</span><a href="#layers" data-panel>Layers</a><a href="#features" data-panel>Features</a><a href="#keywords" data-panel>Keywords <small>58</small></a><a href="#operators" data-panel>Operators</a><a href="#types" data-panel>Data types</a><a href="#variables" data-panel>Variable types</a><a href="#parameters" data-panel>Parameter types</a><a href="#errors" data-panel>Errors</a><a href="#editing" data-panel>Editing</a></div>
 <div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
@@ -483,67 +483,67 @@
 <td></td><td class="tokens"><code>$04</code></td><td class="tokens"><code>$04</code></td><td class="tokens"><code>$04</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/lt-100056.html">&lt;</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>/</kbd></a></td><td class="tokens"><code>$0E</code></td><td class="tokens"><code>$0E</code></td><td class="tokens"><code>$0E</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>/</kbd></a></td><td class="tokens"><code>$0E</code></td><td class="tokens"><code>$0E</code></td><td class="tokens"><code>$0E</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/eq-100008.html">=</a></td>
 <td></td><td class="tokens"><code>$0C</code></td><td class="tokens"><code>$0C</code></td><td class="tokens"><code>$0C</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/gt-100054.html">&gt;</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>*</kbd></a></td><td class="tokens"><code>$0A</code></td><td class="tokens"><code>$0A</code></td><td class="tokens"><code>$0A</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>*</kbd></a></td><td class="tokens"><code>$0A</code></td><td class="tokens"><code>$0A</code></td><td class="tokens"><code>$0A</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/ABS-100041.html">ABS</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>X</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8C</code></td><td class="tokens"><code>$8C</code></td><td class="tokens"><code>$8C</code></td><td></td>
+<td></td><td class="tokens"><code>$8C</code></td><td class="tokens"><code>$8C</code></td><td class="tokens"><code>$8C</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/ACS-100033.html">ACS</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>G</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$84</code></td><td class="tokens"><code>$84</code></td><td class="tokens"><code>$84</code></td><td></td>
+<td></td><td class="tokens"><code>$84</code></td><td class="tokens"><code>$84</code></td><td class="tokens"><code>$84</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/ASN-100032.html">ASN</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>F</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$83</code></td><td class="tokens"><code>$83</code></td><td class="tokens"><code>$83</code></td><td></td>
+<td></td><td class="tokens"><code>$83</code></td><td class="tokens"><code>$83</code></td><td class="tokens"><code>$83</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/ATN-100034.html">ATN</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>H</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$85</code></td><td class="tokens"><code>$85</code></td><td class="tokens"><code>$85</code></td><td></td>
+<td></td><td class="tokens"><code>$85</code></td><td class="tokens"><code>$85</code></td><td class="tokens"><code>$85</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/CLEAR-100003.html">CLEAR</a></td>
-<td></td><td class="tokens"><code>$C6</code></td><td class="tokens"><code>$C6</code></td><td class="tokens"><code>$C6</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>C</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$C6</code></td><td class="tokens"><code>$C6</code></td><td class="tokens"><code>$C6</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/COS-100030.html">COS</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>S</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$81</code></td><td class="tokens"><code>$81</code></td><td class="tokens"><code>$81</code></td><td></td>
+<td></td><td class="tokens"><code>$81</code></td><td class="tokens"><code>$81</code></td><td class="tokens"><code>$81</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/CSR-100025.html">CSR</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>M</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$94</code></td><td class="tokens"><code>$94</code></td><td class="tokens"><code>$94</code></td><td><a href="../entries/PRINT-100010.html">PRINT</a></td>
+<td></td><td class="tokens"><code>$94</code></td><td class="tokens"><code>$94</code></td><td class="tokens"><code>$94</code></td><td><a href="../entries/PRINT-100010.html">PRINT</a></td>
 </tr>
   <tr><td><a class="kw" href="../entries/DEFM-100004.html">DEFM</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>V</kbd></a></td><td class="tokens"><code>$C0</code></td><td class="tokens"><code>$C0</code></td><td class="tokens"><code>$C0</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>V</kbd></a></td><td class="tokens"><code>$C0</code></td><td class="tokens"><code>$C0</code></td><td class="tokens"><code>$C0</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/END-100018.html">END</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>C</kbd></a></td><td class="tokens"><code>$AA</code></td><td class="tokens"><code>$AA</code></td><td class="tokens"><code>$AA</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>C</kbd></a> <small>(Casio FX-700P, Casio PB-100)</small></td><td class="tokens"><code>$AA</code></td><td class="tokens"><code>$AA</code></td><td class="tokens"><code>$AA</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/EXP-100036.html">EXP</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>L</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$88</code></td><td class="tokens"><code>$88</code></td><td class="tokens"><code>$88</code></td><td></td>
+<td></td><td class="tokens"><code>$88</code></td><td class="tokens"><code>$88</code></td><td class="tokens"><code>$88</code></td><td></td>
 </tr>
   <tr><td><span class="kw">FOR</span></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>S</kbd></a></td><td class="tokens"><code>$A0</code></td><td class="tokens"><code>$A0</code></td><td class="tokens"><code>$A0</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
+<td><a href="#keys" data-panel><kbd>S</kbd></a> <small>(Casio FX-700P, Casio PB-100)</small>, <a href="#keys" data-panel><kbd>F</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$A0</code></td><td class="tokens"><code>$A0</code></td><td class="tokens"><code>$A0</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/FRAC-100040.html">FRAC</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>B</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8B</code></td><td class="tokens"><code>$8B</code></td><td class="tokens"><code>$8B</code></td><td></td>
+<td></td><td class="tokens"><code>$8B</code></td><td class="tokens"><code>$8B</code></td><td class="tokens"><code>$8B</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/GET-100023.html">GET</a></td>
 <td></td><td class="tokens"><code>$B3</code></td><td class="tokens"><code>$B3</code></td><td class="tokens"><code>$B3</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/GOSUB-100013.html">GOSUB</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>A</kbd></a></td><td class="tokens"><code>$A3</code></td><td class="tokens"><code>$A3</code></td><td class="tokens"><code>$A3</code></td><td>GOSUB...RETURN <small>(open)</small></td>
+<td><a href="#keys" data-panel><kbd>A</kbd></a></td><td class="tokens"><code>$A3</code></td><td class="tokens"><code>$A3</code></td><td class="tokens"><code>$A3</code></td><td>GOSUB...RETURN <small>(open)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/GOTO-100011.html">GOTO</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>H</kbd></a></td><td class="tokens"><code>$A2</code></td><td class="tokens"><code>$A2</code></td><td class="tokens"><code>$A2</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>H</kbd></a> <small>(Casio FX-700P, Casio PB-100)</small>, <a href="#keys" data-panel><kbd>D</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$A2</code></td><td class="tokens"><code>$A2</code></td><td class="tokens"><code>$A2</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/IF-100012.html">IF</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>J</kbd></a></td><td class="tokens"><code>$A5</code></td><td class="tokens"><code>$A5</code></td><td class="tokens"><code>$A5</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>J</kbd></a></td><td class="tokens"><code>$A5</code></td><td class="tokens"><code>$A5</code></td><td class="tokens"><code>$A5</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/INPUT-100009.html">INPUT</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>M</kbd></a></td><td class="tokens"><code>$A7</code></td><td class="tokens"><code>$A7</code></td><td class="tokens"><code>$A7</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>M</kbd></a> <small>(Casio FX-700P, Casio PB-100)</small>, <a href="#keys" data-panel><kbd>X</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$A7</code></td><td class="tokens"><code>$A7</code></td><td class="tokens"><code>$A7</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/INT-100039.html">INT</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>V</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8A</code></td><td class="tokens"><code>$8A</code></td><td class="tokens"><code>$8A</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>V</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8A</code></td><td class="tokens"><code>$8A</code></td><td class="tokens"><code>$8A</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/KEY-100024.html">KEY</a></td>
 <td></td><td class="tokens"><code>$93</code></td><td class="tokens"><code>$93</code></td><td class="tokens"><code>$93</code></td><td></td>
@@ -552,16 +552,16 @@
 <td></td><td class="tokens"><code>$90</code></td><td class="tokens"><code>$90</code></td><td class="tokens"><code>$90</code></td><td><a href="../entries/LEN-100026.html">LEN</a></td>
 </tr>
   <tr><td><a class="kw" href="../entries/LIST-100002.html">LIST</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>N</kbd></a></td><td class="tokens"><code>$C4</code></td><td class="tokens"><code>$C4</code></td><td class="tokens"><code>$C4</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>N</kbd></a> <small>(Casio FX-700P)</small>, <a href="#keys" data-panel><kbd>B</kbd></a> <small>(Casio PB-100)</small>, <a href="#keys" data-panel><kbd>L</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$C4</code></td><td class="tokens"><code>$C4</code></td><td class="tokens"><code>$C4</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/LN-100037.html">LN</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>K</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$87</code></td><td class="tokens"><code>$87</code></td><td class="tokens"><code>$87</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>K</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$87</code></td><td class="tokens"><code>$87</code></td><td class="tokens"><code>$87</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/LOAD-100006.html">LOAD</a></td>
-<td></td><td class="tokens"><code>$C2</code></td><td class="tokens"><code>$C2</code></td><td class="tokens"><code>$C2</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>B</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$C2</code></td><td class="tokens"><code>$C2</code></td><td class="tokens"><code>$C2</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/LOG-100038.html">LOG</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>J</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$86</code></td><td class="tokens"><code>$86</code></td><td class="tokens"><code>$86</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>J</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$86</code></td><td class="tokens"><code>$86</code></td><td class="tokens"><code>$86</code></td><td></td>
 </tr>
   <tr><td><span class="kw">MID(</span></td>
 <td></td><td class="tokens"><code>$92</code></td><td class="tokens"><code>$92</code></td><td class="tokens"><code>$92</code></td><td><a href="../entries/MID-100027.html">MID</a></td>
@@ -570,55 +570,55 @@
 <td></td><td class="tokens"><code>$A8</code></td><td class="tokens"><code>$A8</code></td><td class="tokens"><code>$A8</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/NEXT-100016.html">NEXT</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>G</kbd></a></td><td class="tokens"><code>$A1</code></td><td class="tokens"><code>$A1</code></td><td class="tokens"><code>$A1</code></td><td>FOR...NEXT <small>(close)</small></td>
+<td><a href="#keys" data-panel><kbd>G</kbd></a> <small>(Casio FX-700P, Casio PB-100)</small>, <a href="#keys" data-panel><kbd>H</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$A1</code></td><td class="tokens"><code>$A1</code></td><td class="tokens"><code>$A1</code></td><td>FOR...NEXT <small>(close)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/PRINT-100010.html">PRINT</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>L</kbd></a></td><td class="tokens"><code>$A6</code></td><td class="tokens"><code>$A6</code></td><td class="tokens"><code>$A6</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>L</kbd></a> <small>(Casio FX-700P, Casio PB-100)</small>, <a href="#keys" data-panel><kbd>Z</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$A6</code></td><td class="tokens"><code>$A6</code></td><td class="tokens"><code>$A6</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/PUT-100022.html">PUT</a></td>
 <td></td><td class="tokens"><code>$B2</code></td><td class="tokens"><code>$B2</code></td><td class="tokens"><code>$B2</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/RAN-100044.html">RAN#</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>N</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8F</code></td><td class="tokens"><code>$8F</code></td><td class="tokens"><code>$8F</code></td><td></td>
+<td></td><td class="tokens"><code>$8F</code></td><td class="tokens"><code>$8F</code></td><td class="tokens"><code>$8F</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/RETURN-100014.html">RETURN</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>Z</kbd></a></td><td class="tokens"><code>$A4</code></td><td class="tokens"><code>$A4</code></td><td class="tokens"><code>$A4</code></td><td>GOSUB...RETURN <small>(close)</small></td>
+<td><a href="#keys" data-panel><kbd>Z</kbd></a> <small>(Casio FX-700P, Casio PB-100)</small>, <a href="#keys" data-panel><kbd>S</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$A4</code></td><td class="tokens"><code>$A4</code></td><td class="tokens"><code>$A4</code></td><td>GOSUB...RETURN <small>(close)</small></td>
 </tr>
   <tr><td><span class="kw">RND(</span></td>
 <td></td><td class="tokens"><code>$8E</code></td><td class="tokens"><code>$8E</code></td><td class="tokens"><code>$8E</code></td><td><a href="../entries/RND-100043.html">RND</a></td>
 </tr>
   <tr><td><a class="kw" href="../entries/RUN-100001.html">RUN</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>B</kbd></a></td><td class="tokens"><code>$C5</code></td><td class="tokens"><code>$C5</code></td><td class="tokens"><code>$C5</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>B</kbd></a> <small>(Casio FX-700P)</small>, <a href="#keys" data-panel><kbd>N</kbd></a> <small>(Casio PB-100)</small>, <a href="#keys" data-panel><kbd>M</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$C5</code></td><td class="tokens"><code>$C5</code></td><td class="tokens"><code>$C5</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/SAVE-100005.html">SAVE</a></td>
-<td></td><td class="tokens"><code>$C1</code></td><td class="tokens"><code>$C1</code></td><td class="tokens"><code>$C1</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>N</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$C1</code></td><td class="tokens"><code>$C1</code></td><td class="tokens"><code>$C1</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/SET-100021.html">SET</a></td>
 <td></td><td class="tokens"><code>$B1</code></td><td class="tokens"><code>$B1</code></td><td class="tokens"><code>$B1</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/SGN-100042.html">SGN</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>C</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$8D</code></td><td class="tokens"><code>$8D</code></td><td class="tokens"><code>$8D</code></td><td></td>
+<td></td><td class="tokens"><code>$8D</code></td><td class="tokens"><code>$8D</code></td><td class="tokens"><code>$8D</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/SIN-100029.html">SIN</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>A</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$80</code></td><td class="tokens"><code>$80</code></td><td class="tokens"><code>$80</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>A</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$80</code></td><td class="tokens"><code>$80</code></td><td class="tokens"><code>$80</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/SQR-100035.html">SQR</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>Z</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$89</code></td><td class="tokens"><code>$89</code></td><td class="tokens"><code>$89</code></td><td></td>
+<td></td><td class="tokens"><code>$89</code></td><td class="tokens"><code>$89</code></td><td class="tokens"><code>$89</code></td><td></td>
 </tr>
   <tr><td><span class="kw">STEP</span></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>F</kbd></a></td><td class="tokens"><code>$96</code></td><td class="tokens"><code>$96</code></td><td class="tokens"><code>$96</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
+<td><a href="#keys" data-panel><kbd>F</kbd></a> <small>(Casio FX-700P, Casio PB-100)</small></td><td class="tokens"><code>$96</code></td><td class="tokens"><code>$96</code></td><td class="tokens"><code>$96</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/STOP-100017.html">STOP</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>X</kbd></a></td><td class="tokens"><code>$A9</code></td><td class="tokens"><code>$A9</code></td><td class="tokens"><code>$A9</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>X</kbd></a> <small>(Casio FX-700P, Casio PB-100)</small></td><td class="tokens"><code>$A9</code></td><td class="tokens"><code>$A9</code></td><td class="tokens"><code>$A9</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/TAN-100031.html">TAN</a></td>
-<td><a href="#keys" data-panel><kbd>F</kbd> + <kbd>D</kbd></a> <small>(Casio FX-700P)</small></td><td class="tokens"><code>$82</code></td><td class="tokens"><code>$82</code></td><td class="tokens"><code>$82</code></td><td></td>
+<td></td><td class="tokens"><code>$82</code></td><td class="tokens"><code>$82</code></td><td class="tokens"><code>$82</code></td><td></td>
 </tr>
   <tr><td><span class="kw">THEN</span></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>K</kbd></a></td><td class="tokens"><code>$97</code></td><td class="tokens"><code>$97</code></td><td class="tokens"><code>$97</code></td><td><a href="../entries/IF-100012.html">IF</a></td>
+<td><a href="#keys" data-panel><kbd>K</kbd></a></td><td class="tokens"><code>$97</code></td><td class="tokens"><code>$97</code></td><td class="tokens"><code>$97</code></td><td><a href="../entries/IF-100012.html">IF</a></td>
 </tr>
   <tr><td><span class="kw">TO</span></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>D</kbd></a></td><td class="tokens"><code>$95</code></td><td class="tokens"><code>$95</code></td><td class="tokens"><code>$95</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
+<td><a href="#keys" data-panel><kbd>D</kbd></a> <small>(Casio FX-700P, Casio PB-100)</small>, <a href="#keys" data-panel><kbd>G</kbd></a> <small>(Tandy Radio Shack TRS-80 PC-4)</small></td><td class="tokens"><code>$95</code></td><td class="tokens"><code>$95</code></td><td class="tokens"><code>$95</code></td><td><a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a> <small>(FOR...NEXT: open)</small></td>
 </tr>
   <tr><td><a class="kw" href="../entries/VAC-100019.html">VAC</a></td>
 <td></td><td class="tokens"><code>$B0</code></td><td class="tokens"><code>$B0</code></td><td class="tokens"><code>$B0</code></td><td></td>
@@ -630,19 +630,19 @@
 <td></td><td class="tokens"><code>$C3</code></td><td class="tokens"><code>$C3</code></td><td class="tokens"><code>$C3</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/x-100045.html">π</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>EE</kbd></a></td><td class="tokens"><code>$1B</code></td><td class="tokens"><code>$1B</code></td><td class="tokens"><code>$1B</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>E</kbd></a></td><td class="tokens"><code>$1B</code></td><td class="tokens"><code>$1B</code></td><td class="tokens"><code>$1B</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/x-100046.html">↑</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>.</kbd></a></td><td class="tokens"><code>$05</code></td><td class="tokens"><code>$05</code></td><td class="tokens"><code>$05</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>.</kbd></a></td><td class="tokens"><code>$05</code></td><td class="tokens"><code>$05</code></td><td class="tokens"><code>$05</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/x-100053.html">≠</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>=</kbd></a></td><td class="tokens"><code>$0F</code></td><td class="tokens"><code>$0F</code></td><td class="tokens"><code>$0F</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>=</kbd></a></td><td class="tokens"><code>$0F</code></td><td class="tokens"><code>$0F</code></td><td class="tokens"><code>$0F</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/x-100057.html">≤</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>-</kbd></a></td><td class="tokens"><code>$0D</code></td><td class="tokens"><code>$0D</code></td><td class="tokens"><code>$0D</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>-</kbd></a></td><td class="tokens"><code>$0D</code></td><td class="tokens"><code>$0D</code></td><td class="tokens"><code>$0D</code></td><td></td>
 </tr>
   <tr><td><a class="kw" href="../entries/x-100055.html">≥</a></td>
-<td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>+</kbd></a></td><td class="tokens"><code>$0B</code></td><td class="tokens"><code>$0B</code></td><td class="tokens"><code>$0B</code></td><td></td>
+<td><a href="#keys" data-panel><kbd>+</kbd></a></td><td class="tokens"><code>$0B</code></td><td class="tokens"><code>$0B</code></td><td class="tokens"><code>$0B</code></td><td></td>
 </tr>
   </tbody>
 </table>
@@ -1865,6 +1865,7 @@
       <td>Like the numeric array, a view of the memories: A$(0) = A$, A$(1) = B$, ...; an element uses the memory of the numeric element with the same letter and subscript. <code>K$(0)</code> to <code>K$(9)</code> are the memories K to T, so they cannot be used together with K(0)-K(9). <a class="ref" href="../machines/FX700P.html#source-8">[8]<span class="ref-tip"><b>Model PC-4 Pocket Computer Programming Guide</b><br>Tandy / Radio Shack<br>https://archive.org/details/Model_PC-4_Pocket_Computer_Programming_Guide_19xx_Tandy</span></a> The FX-700P manual shows numeric arrays only: not tested.</td></tr>
   </tbody>
 </table>
+<p class="note var-use">No arrays of Exclusive character string.</p>
 </div>
 </dialog>
 
@@ -2029,7 +2030,6 @@
 </tr>
   </tbody>
 </table>
-
 </div>
 </dialog>
 
@@ -2126,7 +2126,7 @@
   <tr class="sec"><th colspan="3">Keyboard <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-MODAL_KEYBOARD"><td>Modal keyboard for entering keywords</td>
       <td>Both <span class="tag warning">to verify</span></td>
-      <td>With S the alphabet keys give statements (one-key commands), with F functions; everything can also be typed letter by letter.</td>
+      <td>With <kbd>S</kbd> the alphabet keys give statements (one-key commands), with <kbd>F</kbd> functions; everything can also be typed letter by letter.</td>
 </tr>
   </tbody>
   <tbody>
@@ -2411,23 +2411,23 @@
     <td class="g-printable ev-manual" title="57 ($39) — screen code 57 — U+005A LATIN CAPITAL LETTER Z — from the manual, not tested">
 <canvas data-b="F80810204080F8"></canvas>      <span class="code-num">57</span>
     </td>
-    <td class="g-unused ev-inferred" title="58 ($3A) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">58</span>
+    <td class="g-unused ev-inferred" title="58 ($3A) — screen code 58 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">58</span>
     </td>
-    <td class="g-unused ev-inferred" title="59 ($3B) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">59</span>
+    <td class="g-unused ev-inferred" title="59 ($3B) — screen code 59 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">59</span>
     </td>
-    <td class="g-unused ev-inferred" title="60 ($3C) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">60</span>
+    <td class="g-unused ev-inferred" title="60 ($3C) — screen code 60 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">60</span>
     </td>
-    <td class="g-unused ev-inferred" title="61 ($3D) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">61</span>
+    <td class="g-unused ev-inferred" title="61 ($3D) — screen code 61 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">61</span>
     </td>
-    <td class="g-unused ev-inferred" title="62 ($3E) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">62</span>
+    <td class="g-unused ev-inferred" title="62 ($3E) — screen code 62 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">62</span>
     </td>
-    <td class="g-unused ev-inferred" title="63 ($3F) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">63</span>
+    <td class="g-unused ev-inferred" title="63 ($3F) — screen code 63 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">63</span>
     </td>
   </tr>
   <tr><th>4_</th>
@@ -2511,11 +2511,11 @@
     <td class="g-printable ev-manual" title="89 ($59) — screen code 89 — U+007A LATIN SMALL LETTER Z — from the manual, not tested">
 <canvas data-b="0000F8102040F8"></canvas>      <span class="code-num">89</span>
     </td>
-    <td class="g-unused ev-inferred" title="90 ($5A) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">90</span>
+    <td class="g-unused ev-inferred" title="90 ($5A) — screen code 90 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">90</span>
     </td>
-    <td class="g-unused ev-inferred" title="91 ($5B) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">91</span>
+    <td class="g-unused ev-inferred" title="91 ($5B) — screen code 91 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">91</span>
     </td>
     <td class="g-printable ev-manual" title="92 ($5C) — screen code 92 — U+003F QUESTION MARK — from the manual, not tested">
 <canvas data-b="70880810200020"></canvas>      <span class="code-num">92</span>
@@ -2611,122 +2611,98 @@
     <td class="g-printable ev-manual" title="121 ($79) — screen code 121 — U+25A0 BLACK SQUARE — from the manual, not tested">
 <canvas data-b="F8F8F8F8F8F8F8"></canvas>      <span class="code-num">121</span>
     </td>
-    <td class="g-unused ev-inferred" title="122 ($7A) — not used: Blank in the image; bas2fx70 maps \ here (the ¥ sign is $71): to be checked. — inferred, not tested">
-      <span class="code-num">122</span>
+    <td class="g-unused ev-inferred" title="122 ($7A) — screen code 122 — no Unicode equivalent: Code with no character: blank in the table (bas2fx70 maps the backslash here: not confirmed) — not used: Blank in the image; bas2fx70 maps \ here (the ¥ sign is $71): to be checked. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">122</span>
     </td>
-    <td class="g-unused ev-inferred" title="123 ($7B) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">123</span>
+    <td class="g-unused ev-inferred" title="123 ($7B) — screen code 123 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">123</span>
     </td>
-    <td class="g-unused ev-inferred" title="124 ($7C) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">124</span>
+    <td class="g-unused ev-inferred" title="124 ($7C) — screen code 124 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">124</span>
     </td>
-    <td class="g-unused ev-inferred" title="125 ($7D) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">125</span>
+    <td class="g-unused ev-inferred" title="125 ($7D) — screen code 125 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">125</span>
     </td>
-    <td class="g-unused ev-inferred" title="126 ($7E) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">126</span>
+    <td class="g-unused ev-inferred" title="126 ($7E) — screen code 126 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">126</span>
     </td>
-    <td class="g-unused ev-inferred" title="127 ($7F) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">127</span>
+    <td class="g-unused ev-inferred" title="127 ($7F) — screen code 127 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">127</span>
     </td>
   </tr>
   <tr><th>8_</th>
-    <td class="g-token typed ev-manual" title="128 ($80) — SIN — token — typed with: A (F) — from the manual, not tested">
-<span class="token">SIN</span>
+    <td class="g-printable ev-manual" title="128 ($80) — from the manual, not tested">
       <span class="code-num">128</span>
     </td>
-    <td class="g-token typed ev-manual" title="129 ($81) — COS — token — typed with: S (F) — from the manual, not tested">
-<span class="token">COS</span>
+    <td class="g-printable ev-manual" title="129 ($81) — from the manual, not tested">
       <span class="code-num">129</span>
     </td>
-    <td class="g-token typed ev-manual" title="130 ($82) — TAN — token — typed with: D (F) — from the manual, not tested">
-<span class="token">TAN</span>
+    <td class="g-printable ev-manual" title="130 ($82) — from the manual, not tested">
       <span class="code-num">130</span>
     </td>
-    <td class="g-token typed ev-manual" title="131 ($83) — ASN — token — typed with: F (F) — from the manual, not tested">
-<span class="token">ASN</span>
+    <td class="g-printable ev-manual" title="131 ($83) — from the manual, not tested">
       <span class="code-num">131</span>
     </td>
-    <td class="g-token typed ev-manual" title="132 ($84) — ACS — token — typed with: G (F) — from the manual, not tested">
-<span class="token">ACS</span>
+    <td class="g-printable ev-manual" title="132 ($84) — from the manual, not tested">
       <span class="code-num">132</span>
     </td>
-    <td class="g-token typed ev-manual" title="133 ($85) — ATN — token — typed with: H (F) — from the manual, not tested">
-<span class="token">ATN</span>
+    <td class="g-printable ev-manual" title="133 ($85) — from the manual, not tested">
       <span class="code-num">133</span>
     </td>
-    <td class="g-token typed ev-manual" title="134 ($86) — LOG — token — typed with: J (F) — from the manual, not tested">
-<span class="token">LOG</span>
+    <td class="g-printable ev-manual" title="134 ($86) — from the manual, not tested">
       <span class="code-num">134</span>
     </td>
-    <td class="g-token typed ev-manual" title="135 ($87) — LN — token — typed with: K (F) — from the manual, not tested">
-<span class="token">LN</span>
+    <td class="g-printable ev-manual" title="135 ($87) — from the manual, not tested">
       <span class="code-num">135</span>
     </td>
-    <td class="g-token typed ev-manual" title="136 ($88) — EXP — token — typed with: L (F) — from the manual, not tested">
-<span class="token">EXP</span>
+    <td class="g-printable ev-manual" title="136 ($88) — from the manual, not tested">
       <span class="code-num">136</span>
     </td>
-    <td class="g-token typed ev-manual" title="137 ($89) — SQR — token — typed with: Z (F) — from the manual, not tested">
-<span class="token">SQR</span>
+    <td class="g-printable ev-manual" title="137 ($89) — from the manual, not tested">
       <span class="code-num">137</span>
     </td>
-    <td class="g-token typed ev-manual" title="138 ($8A) — INT — token — typed with: V (F) — from the manual, not tested">
-<span class="token">INT</span>
+    <td class="g-printable ev-manual" title="138 ($8A) — from the manual, not tested">
       <span class="code-num">138</span>
     </td>
-    <td class="g-token typed ev-manual" title="139 ($8B) — FRAC — token — typed with: B (F) — from the manual, not tested">
-<span class="token">FRAC</span>
+    <td class="g-printable ev-manual" title="139 ($8B) — from the manual, not tested">
       <span class="code-num">139</span>
     </td>
-    <td class="g-token typed ev-manual" title="140 ($8C) — ABS — token — typed with: X (F) — from the manual, not tested">
-<span class="token">ABS</span>
+    <td class="g-printable ev-manual" title="140 ($8C) — from the manual, not tested">
       <span class="code-num">140</span>
     </td>
-    <td class="g-token typed ev-manual" title="141 ($8D) — SGN — token — typed with: C (F) — from the manual, not tested">
-<span class="token">SGN</span>
+    <td class="g-printable ev-manual" title="141 ($8D) — from the manual, not tested">
       <span class="code-num">141</span>
     </td>
-    <td class="g-token ev-manual" title="142 ($8E) — RND( — token — from the manual, not tested">
-<span class="token">RND(</span>
+    <td class="g-printable ev-manual" title="142 ($8E) — from the manual, not tested">
       <span class="code-num">142</span>
     </td>
-    <td class="g-token typed ev-manual" title="143 ($8F) — RAN# — token — typed with: N (F) — from the manual, not tested">
-<span class="token">RAN#</span>
+    <td class="g-printable ev-manual" title="143 ($8F) — from the manual, not tested">
       <span class="code-num">143</span>
     </td>
   </tr>
   <tr><th>9_</th>
-    <td class="g-token ev-manual" title="144 ($90) — LEN( — token — from the manual, not tested">
-<span class="token">LEN(</span>
+    <td class="g-printable ev-manual" title="144 ($90) — from the manual, not tested">
       <span class="code-num">144</span>
     </td>
-    <td class="g-token ev-manual" title="145 ($91) — VAL( — token — from the manual, not tested">
-<span class="token">VAL(</span>
+    <td class="g-printable ev-manual" title="145 ($91) — from the manual, not tested">
       <span class="code-num">145</span>
     </td>
-    <td class="g-token ev-manual" title="146 ($92) — MID( — token — from the manual, not tested">
-<span class="token">MID(</span>
+    <td class="g-printable ev-manual" title="146 ($92) — from the manual, not tested">
       <span class="code-num">146</span>
     </td>
-    <td class="g-token ev-manual" title="147 ($93) — KEY — token — from the manual, not tested">
-<span class="token">KEY</span>
+    <td class="g-printable ev-manual" title="147 ($93) — from the manual, not tested">
       <span class="code-num">147</span>
     </td>
-    <td class="g-token typed ev-manual" title="148 ($94) — CSR — token — typed with: M (F) — from the manual, not tested">
-<span class="token">CSR</span>
+    <td class="g-printable ev-manual" title="148 ($94) — from the manual, not tested">
       <span class="code-num">148</span>
     </td>
-    <td class="g-token typed ev-manual" title="149 ($95) — TO — token — typed with: SHIFT + D — from the manual, not tested">
-<span class="token">TO</span>
+    <td class="g-printable ev-manual" title="149 ($95) — from the manual, not tested">
       <span class="code-num">149</span>
     </td>
-    <td class="g-token typed ev-manual" title="150 ($96) — STEP — token — typed with: SHIFT + F — from the manual, not tested">
-<span class="token">STEP</span>
+    <td class="g-printable ev-manual" title="150 ($96) — from the manual, not tested">
       <span class="code-num">150</span>
     </td>
-    <td class="g-token typed ev-manual" title="151 ($97) — THEN — token — typed with: SHIFT + K — from the manual, not tested">
-<span class="token">THEN</span>
+    <td class="g-printable ev-manual" title="151 ($97) — from the manual, not tested">
       <span class="code-num">151</span>
     </td>
     <td class="g-unused ev-inferred" title="152 ($98) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -2755,48 +2731,37 @@
     </td>
   </tr>
   <tr><th>A_</th>
-    <td class="g-token typed ev-manual" title="160 ($A0) — FOR — token — typed with: SHIFT + S — from the manual, not tested">
-<span class="token">FOR</span>
+    <td class="g-printable ev-manual" title="160 ($A0) — from the manual, not tested">
       <span class="code-num">160</span>
     </td>
-    <td class="g-token typed ev-manual" title="161 ($A1) — NEXT — token — typed with: SHIFT + G — from the manual, not tested">
-<span class="token">NEXT</span>
+    <td class="g-printable ev-manual" title="161 ($A1) — from the manual, not tested">
       <span class="code-num">161</span>
     </td>
-    <td class="g-token typed ev-manual" title="162 ($A2) — GOTO — token — typed with: SHIFT + H — from the manual, not tested">
-<span class="token">GOTO</span>
+    <td class="g-printable ev-manual" title="162 ($A2) — from the manual, not tested">
       <span class="code-num">162</span>
     </td>
-    <td class="g-token typed ev-manual" title="163 ($A3) — GOSUB — token — typed with: SHIFT + A — from the manual, not tested">
-<span class="token">GOSUB</span>
+    <td class="g-printable ev-manual" title="163 ($A3) — from the manual, not tested">
       <span class="code-num">163</span>
     </td>
-    <td class="g-token typed ev-manual" title="164 ($A4) — RETURN — token — typed with: SHIFT + Z — from the manual, not tested">
-<span class="token">RETURN</span>
+    <td class="g-printable ev-manual" title="164 ($A4) — from the manual, not tested">
       <span class="code-num">164</span>
     </td>
-    <td class="g-token typed ev-manual" title="165 ($A5) — IF — token — typed with: SHIFT + J — from the manual, not tested">
-<span class="token">IF</span>
+    <td class="g-printable ev-manual" title="165 ($A5) — from the manual, not tested">
       <span class="code-num">165</span>
     </td>
-    <td class="g-token typed ev-manual" title="166 ($A6) — PRINT — token — typed with: SHIFT + L — from the manual, not tested">
-<span class="token">PRINT</span>
+    <td class="g-printable ev-manual" title="166 ($A6) — from the manual, not tested">
       <span class="code-num">166</span>
     </td>
-    <td class="g-token typed ev-manual" title="167 ($A7) — INPUT — token — typed with: SHIFT + M — from the manual, not tested">
-<span class="token">INPUT</span>
+    <td class="g-printable ev-manual" title="167 ($A7) — from the manual, not tested">
       <span class="code-num">167</span>
     </td>
-    <td class="g-token ev-manual" title="168 ($A8) — MODE — token — from the manual, not tested">
-<span class="token">MODE</span>
+    <td class="g-printable ev-manual" title="168 ($A8) — from the manual, not tested">
       <span class="code-num">168</span>
     </td>
-    <td class="g-token typed ev-manual" title="169 ($A9) — STOP — token — typed with: SHIFT + X — from the manual, not tested">
-<span class="token">STOP</span>
+    <td class="g-printable ev-manual" title="169 ($A9) — from the manual, not tested">
       <span class="code-num">169</span>
     </td>
-    <td class="g-token typed ev-manual" title="170 ($AA) — END — token — typed with: SHIFT + C — from the manual, not tested">
-<span class="token">END</span>
+    <td class="g-printable ev-manual" title="170 ($AA) — from the manual, not tested">
       <span class="code-num">170</span>
     </td>
     <td class="g-unused ev-inferred" title="171 ($AB) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -2816,20 +2781,16 @@
     </td>
   </tr>
   <tr><th>B_</th>
-    <td class="g-token ev-manual" title="176 ($B0) — VAC — token — from the manual, not tested">
-<span class="token">VAC</span>
+    <td class="g-printable ev-manual" title="176 ($B0) — from the manual, not tested">
       <span class="code-num">176</span>
     </td>
-    <td class="g-token ev-manual" title="177 ($B1) — SET — token — from the manual, not tested">
-<span class="token">SET</span>
+    <td class="g-printable ev-manual" title="177 ($B1) — from the manual, not tested">
       <span class="code-num">177</span>
     </td>
-    <td class="g-token ev-manual" title="178 ($B2) — PUT — token — from the manual, not tested">
-<span class="token">PUT</span>
+    <td class="g-printable ev-manual" title="178 ($B2) — from the manual, not tested">
       <span class="code-num">178</span>
     </td>
-    <td class="g-token ev-manual" title="179 ($B3) — GET — token — from the manual, not tested">
-<span class="token">GET</span>
+    <td class="g-printable ev-manual" title="179 ($B3) — from the manual, not tested">
       <span class="code-num">179</span>
     </td>
     <td class="g-unused ev-inferred" title="180 ($B4) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -2870,32 +2831,25 @@
     </td>
   </tr>
   <tr><th>C_</th>
-    <td class="g-token typed ev-manual" title="192 ($C0) — DEFM — token — typed with: SHIFT + V — from the manual, not tested">
-<span class="token">DEFM</span>
+    <td class="g-printable ev-manual" title="192 ($C0) — from the manual, not tested">
       <span class="code-num">192</span>
     </td>
-    <td class="g-token ev-manual" title="193 ($C1) — SAVE — token — from the manual, not tested">
-<span class="token">SAVE</span>
+    <td class="g-printable ev-manual" title="193 ($C1) — from the manual, not tested">
       <span class="code-num">193</span>
     </td>
-    <td class="g-token ev-manual" title="194 ($C2) — LOAD — token — from the manual, not tested">
-<span class="token">LOAD</span>
+    <td class="g-printable ev-manual" title="194 ($C2) — from the manual, not tested">
       <span class="code-num">194</span>
     </td>
-    <td class="g-token ev-manual" title="195 ($C3) — VER — token — from the manual, not tested">
-<span class="token">VER</span>
+    <td class="g-printable ev-manual" title="195 ($C3) — from the manual, not tested">
       <span class="code-num">195</span>
     </td>
-    <td class="g-token typed ev-manual" title="196 ($C4) — LIST — token — typed with: SHIFT + N — from the manual, not tested">
-<span class="token">LIST</span>
+    <td class="g-printable ev-manual" title="196 ($C4) — from the manual, not tested">
       <span class="code-num">196</span>
     </td>
-    <td class="g-token typed ev-manual" title="197 ($C5) — RUN — token — typed with: SHIFT + B — from the manual, not tested">
-<span class="token">RUN</span>
+    <td class="g-printable ev-manual" title="197 ($C5) — from the manual, not tested">
       <span class="code-num">197</span>
     </td>
-    <td class="g-token ev-manual" title="198 ($C6) — CLEAR — token — from the manual, not tested">
-<span class="token">CLEAR</span>
+    <td class="g-printable ev-manual" title="198 ($C6) — from the manual, not tested">
       <span class="code-num">198</span>
     </td>
     <td class="g-unused ev-inferred" title="199 ($C7) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -3069,12 +3023,12 @@
     <td class="g-unused ev-inferred" title="253 ($FD) — not used: Not used by bas2fx70. — inferred, not tested">
       <span class="code-num">253</span>
     </td>
-    <td class="g-control ev-manual" title="254 ($FE) — Statement separator — control: Separates two statements on a line — from the manual, not tested">
-<span class="token">Statement separator</span>
+    <td class="g-control ev-manual" title="254 ($FE) — control: Separates two statements on a line — from the manual, not tested">
+<span class="token">ctrl</span>
       <span class="code-num">254</span>
     </td>
-    <td class="g-control ev-manual" title="255 ($FF) — End of line — control: Ends a program line — from the manual, not tested">
-<span class="token">End of line</span>
+    <td class="g-control ev-manual" title="255 ($FF) — control: Ends a program line — from the manual, not tested">
+<span class="token">ctrl</span>
       <span class="code-num">255</span>
     </td>
   </tr>
@@ -3274,23 +3228,23 @@
     <td class="g-printable ev-manual" title="57 ($39) — screen code 57 — U+005A LATIN CAPITAL LETTER Z — from the manual, not tested">
 <canvas data-b="F80810204080F8"></canvas>      <span class="code-num">57</span>
     </td>
-    <td class="g-unused ev-inferred" title="58 ($3A) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">58</span>
+    <td class="g-unused ev-inferred" title="58 ($3A) — screen code 58 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">58</span>
     </td>
-    <td class="g-unused ev-inferred" title="59 ($3B) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">59</span>
+    <td class="g-unused ev-inferred" title="59 ($3B) — screen code 59 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">59</span>
     </td>
-    <td class="g-unused ev-inferred" title="60 ($3C) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">60</span>
+    <td class="g-unused ev-inferred" title="60 ($3C) — screen code 60 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">60</span>
     </td>
-    <td class="g-unused ev-inferred" title="61 ($3D) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">61</span>
+    <td class="g-unused ev-inferred" title="61 ($3D) — screen code 61 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">61</span>
     </td>
-    <td class="g-unused ev-inferred" title="62 ($3E) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">62</span>
+    <td class="g-unused ev-inferred" title="62 ($3E) — screen code 62 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">62</span>
     </td>
-    <td class="g-unused ev-inferred" title="63 ($3F) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">63</span>
+    <td class="g-unused ev-inferred" title="63 ($3F) — screen code 63 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">63</span>
     </td>
   </tr>
   <tr><th>4_</th>
@@ -3374,11 +3328,11 @@
     <td class="g-printable ev-manual" title="89 ($59) — screen code 89 — U+007A LATIN SMALL LETTER Z — from the manual, not tested">
 <canvas data-b="0000F8102040F8"></canvas>      <span class="code-num">89</span>
     </td>
-    <td class="g-unused ev-inferred" title="90 ($5A) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">90</span>
+    <td class="g-unused ev-inferred" title="90 ($5A) — screen code 90 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">90</span>
     </td>
-    <td class="g-unused ev-inferred" title="91 ($5B) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">91</span>
+    <td class="g-unused ev-inferred" title="91 ($5B) — screen code 91 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">91</span>
     </td>
     <td class="g-printable ev-manual" title="92 ($5C) — screen code 92 — U+003F QUESTION MARK — from the manual, not tested">
 <canvas data-b="70880810200020"></canvas>      <span class="code-num">92</span>
@@ -3474,122 +3428,98 @@
     <td class="g-printable ev-manual" title="121 ($79) — screen code 121 — U+25A0 BLACK SQUARE — from the manual, not tested">
 <canvas data-b="F8F8F8F8F8F8F8"></canvas>      <span class="code-num">121</span>
     </td>
-    <td class="g-unused ev-inferred" title="122 ($7A) — not used: Blank in the image; bas2fx70 maps \ here (the ¥ sign is $71): to be checked. — inferred, not tested">
-      <span class="code-num">122</span>
+    <td class="g-unused ev-inferred" title="122 ($7A) — screen code 122 — no Unicode equivalent: Code with no character: blank in the table (bas2fx70 maps the backslash here: not confirmed) — not used: Blank in the image; bas2fx70 maps \ here (the ¥ sign is $71): to be checked. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">122</span>
     </td>
-    <td class="g-unused ev-inferred" title="123 ($7B) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">123</span>
+    <td class="g-unused ev-inferred" title="123 ($7B) — screen code 123 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">123</span>
     </td>
-    <td class="g-unused ev-inferred" title="124 ($7C) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">124</span>
+    <td class="g-unused ev-inferred" title="124 ($7C) — screen code 124 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">124</span>
     </td>
-    <td class="g-unused ev-inferred" title="125 ($7D) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">125</span>
+    <td class="g-unused ev-inferred" title="125 ($7D) — screen code 125 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">125</span>
     </td>
-    <td class="g-unused ev-inferred" title="126 ($7E) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">126</span>
+    <td class="g-unused ev-inferred" title="126 ($7E) — screen code 126 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">126</span>
     </td>
-    <td class="g-unused ev-inferred" title="127 ($7F) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">127</span>
+    <td class="g-unused ev-inferred" title="127 ($7F) — screen code 127 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">127</span>
     </td>
   </tr>
   <tr><th>8_</th>
-    <td class="g-token ev-manual" title="128 ($80) — SIN — token — from the manual, not tested">
-<span class="token">SIN</span>
+    <td class="g-printable ev-manual" title="128 ($80) — from the manual, not tested">
       <span class="code-num">128</span>
     </td>
-    <td class="g-token ev-manual" title="129 ($81) — COS — token — from the manual, not tested">
-<span class="token">COS</span>
+    <td class="g-printable ev-manual" title="129 ($81) — from the manual, not tested">
       <span class="code-num">129</span>
     </td>
-    <td class="g-token ev-manual" title="130 ($82) — TAN — token — from the manual, not tested">
-<span class="token">TAN</span>
+    <td class="g-printable ev-manual" title="130 ($82) — from the manual, not tested">
       <span class="code-num">130</span>
     </td>
-    <td class="g-token ev-manual" title="131 ($83) — ASN — token — from the manual, not tested">
-<span class="token">ASN</span>
+    <td class="g-printable ev-manual" title="131 ($83) — from the manual, not tested">
       <span class="code-num">131</span>
     </td>
-    <td class="g-token ev-manual" title="132 ($84) — ACS — token — from the manual, not tested">
-<span class="token">ACS</span>
+    <td class="g-printable ev-manual" title="132 ($84) — from the manual, not tested">
       <span class="code-num">132</span>
     </td>
-    <td class="g-token ev-manual" title="133 ($85) — ATN — token — from the manual, not tested">
-<span class="token">ATN</span>
+    <td class="g-printable ev-manual" title="133 ($85) — from the manual, not tested">
       <span class="code-num">133</span>
     </td>
-    <td class="g-token ev-manual" title="134 ($86) — LOG — token — from the manual, not tested">
-<span class="token">LOG</span>
+    <td class="g-printable ev-manual" title="134 ($86) — from the manual, not tested">
       <span class="code-num">134</span>
     </td>
-    <td class="g-token ev-manual" title="135 ($87) — LN — token — from the manual, not tested">
-<span class="token">LN</span>
+    <td class="g-printable ev-manual" title="135 ($87) — from the manual, not tested">
       <span class="code-num">135</span>
     </td>
-    <td class="g-token ev-manual" title="136 ($88) — EXP — token — from the manual, not tested">
-<span class="token">EXP</span>
+    <td class="g-printable ev-manual" title="136 ($88) — from the manual, not tested">
       <span class="code-num">136</span>
     </td>
-    <td class="g-token ev-manual" title="137 ($89) — SQR — token — from the manual, not tested">
-<span class="token">SQR</span>
+    <td class="g-printable ev-manual" title="137 ($89) — from the manual, not tested">
       <span class="code-num">137</span>
     </td>
-    <td class="g-token ev-manual" title="138 ($8A) — INT — token — from the manual, not tested">
-<span class="token">INT</span>
+    <td class="g-printable ev-manual" title="138 ($8A) — from the manual, not tested">
       <span class="code-num">138</span>
     </td>
-    <td class="g-token ev-manual" title="139 ($8B) — FRAC — token — from the manual, not tested">
-<span class="token">FRAC</span>
+    <td class="g-printable ev-manual" title="139 ($8B) — from the manual, not tested">
       <span class="code-num">139</span>
     </td>
-    <td class="g-token ev-manual" title="140 ($8C) — ABS — token — from the manual, not tested">
-<span class="token">ABS</span>
+    <td class="g-printable ev-manual" title="140 ($8C) — from the manual, not tested">
       <span class="code-num">140</span>
     </td>
-    <td class="g-token ev-manual" title="141 ($8D) — SGN — token — from the manual, not tested">
-<span class="token">SGN</span>
+    <td class="g-printable ev-manual" title="141 ($8D) — from the manual, not tested">
       <span class="code-num">141</span>
     </td>
-    <td class="g-token ev-manual" title="142 ($8E) — RND( — token — from the manual, not tested">
-<span class="token">RND(</span>
+    <td class="g-printable ev-manual" title="142 ($8E) — from the manual, not tested">
       <span class="code-num">142</span>
     </td>
-    <td class="g-token ev-manual" title="143 ($8F) — RAN# — token — from the manual, not tested">
-<span class="token">RAN#</span>
+    <td class="g-printable ev-manual" title="143 ($8F) — from the manual, not tested">
       <span class="code-num">143</span>
     </td>
   </tr>
   <tr><th>9_</th>
-    <td class="g-token ev-manual" title="144 ($90) — LEN( — token — from the manual, not tested">
-<span class="token">LEN(</span>
+    <td class="g-printable ev-manual" title="144 ($90) — from the manual, not tested">
       <span class="code-num">144</span>
     </td>
-    <td class="g-token ev-manual" title="145 ($91) — VAL( — token — from the manual, not tested">
-<span class="token">VAL(</span>
+    <td class="g-printable ev-manual" title="145 ($91) — from the manual, not tested">
       <span class="code-num">145</span>
     </td>
-    <td class="g-token ev-manual" title="146 ($92) — MID( — token — from the manual, not tested">
-<span class="token">MID(</span>
+    <td class="g-printable ev-manual" title="146 ($92) — from the manual, not tested">
       <span class="code-num">146</span>
     </td>
-    <td class="g-token ev-manual" title="147 ($93) — KEY — token — from the manual, not tested">
-<span class="token">KEY</span>
+    <td class="g-printable ev-manual" title="147 ($93) — from the manual, not tested">
       <span class="code-num">147</span>
     </td>
-    <td class="g-token ev-manual" title="148 ($94) — CSR — token — from the manual, not tested">
-<span class="token">CSR</span>
+    <td class="g-printable ev-manual" title="148 ($94) — from the manual, not tested">
       <span class="code-num">148</span>
     </td>
-    <td class="g-token typed ev-manual" title="149 ($95) — TO — token — typed with: SHIFT + D — from the manual, not tested">
-<span class="token">TO</span>
+    <td class="g-printable ev-manual" title="149 ($95) — from the manual, not tested">
       <span class="code-num">149</span>
     </td>
-    <td class="g-token typed ev-manual" title="150 ($96) — STEP — token — typed with: SHIFT + F — from the manual, not tested">
-<span class="token">STEP</span>
+    <td class="g-printable ev-manual" title="150 ($96) — from the manual, not tested">
       <span class="code-num">150</span>
     </td>
-    <td class="g-token typed ev-manual" title="151 ($97) — THEN — token — typed with: SHIFT + K — from the manual, not tested">
-<span class="token">THEN</span>
+    <td class="g-printable ev-manual" title="151 ($97) — from the manual, not tested">
       <span class="code-num">151</span>
     </td>
     <td class="g-unused ev-inferred" title="152 ($98) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -3618,48 +3548,37 @@
     </td>
   </tr>
   <tr><th>A_</th>
-    <td class="g-token typed ev-manual" title="160 ($A0) — FOR — token — typed with: SHIFT + S — from the manual, not tested">
-<span class="token">FOR</span>
+    <td class="g-printable ev-manual" title="160 ($A0) — from the manual, not tested">
       <span class="code-num">160</span>
     </td>
-    <td class="g-token typed ev-manual" title="161 ($A1) — NEXT — token — typed with: SHIFT + G — from the manual, not tested">
-<span class="token">NEXT</span>
+    <td class="g-printable ev-manual" title="161 ($A1) — from the manual, not tested">
       <span class="code-num">161</span>
     </td>
-    <td class="g-token typed ev-manual" title="162 ($A2) — GOTO — token — typed with: SHIFT + H — from the manual, not tested">
-<span class="token">GOTO</span>
+    <td class="g-printable ev-manual" title="162 ($A2) — from the manual, not tested">
       <span class="code-num">162</span>
     </td>
-    <td class="g-token typed ev-manual" title="163 ($A3) — GOSUB — token — typed with: SHIFT + A — from the manual, not tested">
-<span class="token">GOSUB</span>
+    <td class="g-printable ev-manual" title="163 ($A3) — from the manual, not tested">
       <span class="code-num">163</span>
     </td>
-    <td class="g-token typed ev-manual" title="164 ($A4) — RETURN — token — typed with: SHIFT + Z — from the manual, not tested">
-<span class="token">RETURN</span>
+    <td class="g-printable ev-manual" title="164 ($A4) — from the manual, not tested">
       <span class="code-num">164</span>
     </td>
-    <td class="g-token typed ev-manual" title="165 ($A5) — IF — token — typed with: SHIFT + J — from the manual, not tested">
-<span class="token">IF</span>
+    <td class="g-printable ev-manual" title="165 ($A5) — from the manual, not tested">
       <span class="code-num">165</span>
     </td>
-    <td class="g-token typed ev-manual" title="166 ($A6) — PRINT — token — typed with: SHIFT + L — from the manual, not tested">
-<span class="token">PRINT</span>
+    <td class="g-printable ev-manual" title="166 ($A6) — from the manual, not tested">
       <span class="code-num">166</span>
     </td>
-    <td class="g-token typed ev-manual" title="167 ($A7) — INPUT — token — typed with: SHIFT + M — from the manual, not tested">
-<span class="token">INPUT</span>
+    <td class="g-printable ev-manual" title="167 ($A7) — from the manual, not tested">
       <span class="code-num">167</span>
     </td>
-    <td class="g-token ev-manual" title="168 ($A8) — MODE — token — from the manual, not tested">
-<span class="token">MODE</span>
+    <td class="g-printable ev-manual" title="168 ($A8) — from the manual, not tested">
       <span class="code-num">168</span>
     </td>
-    <td class="g-token typed ev-manual" title="169 ($A9) — STOP — token — typed with: SHIFT + X — from the manual, not tested">
-<span class="token">STOP</span>
+    <td class="g-printable ev-manual" title="169 ($A9) — from the manual, not tested">
       <span class="code-num">169</span>
     </td>
-    <td class="g-token typed ev-manual" title="170 ($AA) — END — token — typed with: SHIFT + C — from the manual, not tested">
-<span class="token">END</span>
+    <td class="g-printable ev-manual" title="170 ($AA) — from the manual, not tested">
       <span class="code-num">170</span>
     </td>
     <td class="g-unused ev-inferred" title="171 ($AB) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -3679,20 +3598,16 @@
     </td>
   </tr>
   <tr><th>B_</th>
-    <td class="g-token ev-manual" title="176 ($B0) — VAC — token — from the manual, not tested">
-<span class="token">VAC</span>
+    <td class="g-printable ev-manual" title="176 ($B0) — from the manual, not tested">
       <span class="code-num">176</span>
     </td>
-    <td class="g-token ev-manual" title="177 ($B1) — SET — token — from the manual, not tested">
-<span class="token">SET</span>
+    <td class="g-printable ev-manual" title="177 ($B1) — from the manual, not tested">
       <span class="code-num">177</span>
     </td>
-    <td class="g-token ev-manual" title="178 ($B2) — PUT — token — from the manual, not tested">
-<span class="token">PUT</span>
+    <td class="g-printable ev-manual" title="178 ($B2) — from the manual, not tested">
       <span class="code-num">178</span>
     </td>
-    <td class="g-token ev-manual" title="179 ($B3) — GET — token — from the manual, not tested">
-<span class="token">GET</span>
+    <td class="g-printable ev-manual" title="179 ($B3) — from the manual, not tested">
       <span class="code-num">179</span>
     </td>
     <td class="g-unused ev-inferred" title="180 ($B4) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -3733,32 +3648,25 @@
     </td>
   </tr>
   <tr><th>C_</th>
-    <td class="g-token typed ev-manual" title="192 ($C0) — DEFM — token — typed with: SHIFT + V — from the manual, not tested">
-<span class="token">DEFM</span>
+    <td class="g-printable ev-manual" title="192 ($C0) — from the manual, not tested">
       <span class="code-num">192</span>
     </td>
-    <td class="g-token ev-manual" title="193 ($C1) — SAVE — token — from the manual, not tested">
-<span class="token">SAVE</span>
+    <td class="g-printable ev-manual" title="193 ($C1) — from the manual, not tested">
       <span class="code-num">193</span>
     </td>
-    <td class="g-token ev-manual" title="194 ($C2) — LOAD — token — from the manual, not tested">
-<span class="token">LOAD</span>
+    <td class="g-printable ev-manual" title="194 ($C2) — from the manual, not tested">
       <span class="code-num">194</span>
     </td>
-    <td class="g-token ev-manual" title="195 ($C3) — VER — token — from the manual, not tested">
-<span class="token">VER</span>
+    <td class="g-printable ev-manual" title="195 ($C3) — from the manual, not tested">
       <span class="code-num">195</span>
     </td>
-    <td class="g-token typed ev-manual" title="196 ($C4) — LIST — token — typed with: SHIFT + N — from the manual, not tested">
-<span class="token">LIST</span>
+    <td class="g-printable ev-manual" title="196 ($C4) — from the manual, not tested">
       <span class="code-num">196</span>
     </td>
-    <td class="g-token typed ev-manual" title="197 ($C5) — RUN — token — typed with: SHIFT + B — from the manual, not tested">
-<span class="token">RUN</span>
+    <td class="g-printable ev-manual" title="197 ($C5) — from the manual, not tested">
       <span class="code-num">197</span>
     </td>
-    <td class="g-token ev-manual" title="198 ($C6) — CLEAR — token — from the manual, not tested">
-<span class="token">CLEAR</span>
+    <td class="g-printable ev-manual" title="198 ($C6) — from the manual, not tested">
       <span class="code-num">198</span>
     </td>
     <td class="g-unused ev-inferred" title="199 ($C7) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -3932,12 +3840,12 @@
     <td class="g-unused ev-inferred" title="253 ($FD) — not used: Not used by bas2fx70. — inferred, not tested">
       <span class="code-num">253</span>
     </td>
-    <td class="g-control ev-manual" title="254 ($FE) — Statement separator — control: Separates two statements on a line — from the manual, not tested">
-<span class="token">Statement separator</span>
+    <td class="g-control ev-manual" title="254 ($FE) — control: Separates two statements on a line — from the manual, not tested">
+<span class="token">ctrl</span>
       <span class="code-num">254</span>
     </td>
-    <td class="g-control ev-manual" title="255 ($FF) — End of line — control: Ends a program line — from the manual, not tested">
-<span class="token">End of line</span>
+    <td class="g-control ev-manual" title="255 ($FF) — control: Ends a program line — from the manual, not tested">
+<span class="token">ctrl</span>
       <span class="code-num">255</span>
     </td>
   </tr>
@@ -4137,23 +4045,23 @@
     <td class="g-printable ev-manual" title="57 ($39) — screen code 57 — U+005A LATIN CAPITAL LETTER Z — from the manual, not tested">
 <canvas data-b="F80810204080F8"></canvas>      <span class="code-num">57</span>
     </td>
-    <td class="g-unused ev-inferred" title="58 ($3A) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">58</span>
+    <td class="g-unused ev-inferred" title="58 ($3A) — screen code 58 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">58</span>
     </td>
-    <td class="g-unused ev-inferred" title="59 ($3B) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">59</span>
+    <td class="g-unused ev-inferred" title="59 ($3B) — screen code 59 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">59</span>
     </td>
-    <td class="g-unused ev-inferred" title="60 ($3C) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">60</span>
+    <td class="g-unused ev-inferred" title="60 ($3C) — screen code 60 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">60</span>
     </td>
-    <td class="g-unused ev-inferred" title="61 ($3D) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">61</span>
+    <td class="g-unused ev-inferred" title="61 ($3D) — screen code 61 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">61</span>
     </td>
-    <td class="g-unused ev-inferred" title="62 ($3E) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">62</span>
+    <td class="g-unused ev-inferred" title="62 ($3E) — screen code 62 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">62</span>
     </td>
-    <td class="g-unused ev-inferred" title="63 ($3F) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">63</span>
+    <td class="g-unused ev-inferred" title="63 ($3F) — screen code 63 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">63</span>
     </td>
   </tr>
   <tr><th>4_</th>
@@ -4237,11 +4145,11 @@
     <td class="g-printable ev-manual" title="89 ($59) — screen code 89 — U+007A LATIN SMALL LETTER Z — from the manual, not tested">
 <canvas data-b="0000F8102040F8"></canvas>      <span class="code-num">89</span>
     </td>
-    <td class="g-unused ev-inferred" title="90 ($5A) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">90</span>
+    <td class="g-unused ev-inferred" title="90 ($5A) — screen code 90 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">90</span>
     </td>
-    <td class="g-unused ev-inferred" title="91 ($5B) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">91</span>
+    <td class="g-unused ev-inferred" title="91 ($5B) — screen code 91 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">91</span>
     </td>
     <td class="g-printable ev-manual" title="92 ($5C) — screen code 92 — U+003F QUESTION MARK — from the manual, not tested">
 <canvas data-b="70880810200020"></canvas>      <span class="code-num">92</span>
@@ -4337,122 +4245,98 @@
     <td class="g-printable ev-manual" title="121 ($79) — screen code 121 — U+25A0 BLACK SQUARE — from the manual, not tested">
 <canvas data-b="F8F8F8F8F8F8F8"></canvas>      <span class="code-num">121</span>
     </td>
-    <td class="g-unused ev-inferred" title="122 ($7A) — not used: Blank in the image; bas2fx70 maps \ here (the ¥ sign is $71): to be checked. — inferred, not tested">
-      <span class="code-num">122</span>
+    <td class="g-unused ev-inferred" title="122 ($7A) — screen code 122 — no Unicode equivalent: Code with no character: blank in the table (bas2fx70 maps the backslash here: not confirmed) — not used: Blank in the image; bas2fx70 maps \ here (the ¥ sign is $71): to be checked. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">122</span>
     </td>
-    <td class="g-unused ev-inferred" title="123 ($7B) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">123</span>
+    <td class="g-unused ev-inferred" title="123 ($7B) — screen code 123 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">123</span>
     </td>
-    <td class="g-unused ev-inferred" title="124 ($7C) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">124</span>
+    <td class="g-unused ev-inferred" title="124 ($7C) — screen code 124 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">124</span>
     </td>
-    <td class="g-unused ev-inferred" title="125 ($7D) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">125</span>
+    <td class="g-unused ev-inferred" title="125 ($7D) — screen code 125 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">125</span>
     </td>
-    <td class="g-unused ev-inferred" title="126 ($7E) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">126</span>
+    <td class="g-unused ev-inferred" title="126 ($7E) — screen code 126 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">126</span>
     </td>
-    <td class="g-unused ev-inferred" title="127 ($7F) — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
-      <span class="code-num">127</span>
+    <td class="g-unused ev-inferred" title="127 ($7F) — screen code 127 — no Unicode equivalent: Code with no character: blank in the table — not used: Blank in the image of the glyphs: probably not used. — inferred, not tested">
+<canvas data-b="00000000000000"></canvas>      <span class="code-num">127</span>
     </td>
   </tr>
   <tr><th>8_</th>
-    <td class="g-token ev-manual" title="128 ($80) — SIN — token — from the manual, not tested">
-<span class="token">SIN</span>
+    <td class="g-printable ev-manual" title="128 ($80) — from the manual, not tested">
       <span class="code-num">128</span>
     </td>
-    <td class="g-token ev-manual" title="129 ($81) — COS — token — from the manual, not tested">
-<span class="token">COS</span>
+    <td class="g-printable ev-manual" title="129 ($81) — from the manual, not tested">
       <span class="code-num">129</span>
     </td>
-    <td class="g-token ev-manual" title="130 ($82) — TAN — token — from the manual, not tested">
-<span class="token">TAN</span>
+    <td class="g-printable ev-manual" title="130 ($82) — from the manual, not tested">
       <span class="code-num">130</span>
     </td>
-    <td class="g-token ev-manual" title="131 ($83) — ASN — token — from the manual, not tested">
-<span class="token">ASN</span>
+    <td class="g-printable ev-manual" title="131 ($83) — from the manual, not tested">
       <span class="code-num">131</span>
     </td>
-    <td class="g-token ev-manual" title="132 ($84) — ACS — token — from the manual, not tested">
-<span class="token">ACS</span>
+    <td class="g-printable ev-manual" title="132 ($84) — from the manual, not tested">
       <span class="code-num">132</span>
     </td>
-    <td class="g-token ev-manual" title="133 ($85) — ATN — token — from the manual, not tested">
-<span class="token">ATN</span>
+    <td class="g-printable ev-manual" title="133 ($85) — from the manual, not tested">
       <span class="code-num">133</span>
     </td>
-    <td class="g-token ev-manual" title="134 ($86) — LOG — token — from the manual, not tested">
-<span class="token">LOG</span>
+    <td class="g-printable ev-manual" title="134 ($86) — from the manual, not tested">
       <span class="code-num">134</span>
     </td>
-    <td class="g-token ev-manual" title="135 ($87) — LN — token — from the manual, not tested">
-<span class="token">LN</span>
+    <td class="g-printable ev-manual" title="135 ($87) — from the manual, not tested">
       <span class="code-num">135</span>
     </td>
-    <td class="g-token ev-manual" title="136 ($88) — EXP — token — from the manual, not tested">
-<span class="token">EXP</span>
+    <td class="g-printable ev-manual" title="136 ($88) — from the manual, not tested">
       <span class="code-num">136</span>
     </td>
-    <td class="g-token ev-manual" title="137 ($89) — SQR — token — from the manual, not tested">
-<span class="token">SQR</span>
+    <td class="g-printable ev-manual" title="137 ($89) — from the manual, not tested">
       <span class="code-num">137</span>
     </td>
-    <td class="g-token ev-manual" title="138 ($8A) — INT — token — from the manual, not tested">
-<span class="token">INT</span>
+    <td class="g-printable ev-manual" title="138 ($8A) — from the manual, not tested">
       <span class="code-num">138</span>
     </td>
-    <td class="g-token ev-manual" title="139 ($8B) — FRAC — token — from the manual, not tested">
-<span class="token">FRAC</span>
+    <td class="g-printable ev-manual" title="139 ($8B) — from the manual, not tested">
       <span class="code-num">139</span>
     </td>
-    <td class="g-token ev-manual" title="140 ($8C) — ABS — token — from the manual, not tested">
-<span class="token">ABS</span>
+    <td class="g-printable ev-manual" title="140 ($8C) — from the manual, not tested">
       <span class="code-num">140</span>
     </td>
-    <td class="g-token ev-manual" title="141 ($8D) — SGN — token — from the manual, not tested">
-<span class="token">SGN</span>
+    <td class="g-printable ev-manual" title="141 ($8D) — from the manual, not tested">
       <span class="code-num">141</span>
     </td>
-    <td class="g-token ev-manual" title="142 ($8E) — RND( — token — from the manual, not tested">
-<span class="token">RND(</span>
+    <td class="g-printable ev-manual" title="142 ($8E) — from the manual, not tested">
       <span class="code-num">142</span>
     </td>
-    <td class="g-token ev-manual" title="143 ($8F) — RAN# — token — from the manual, not tested">
-<span class="token">RAN#</span>
+    <td class="g-printable ev-manual" title="143 ($8F) — from the manual, not tested">
       <span class="code-num">143</span>
     </td>
   </tr>
   <tr><th>9_</th>
-    <td class="g-token ev-manual" title="144 ($90) — LEN( — token — from the manual, not tested">
-<span class="token">LEN(</span>
+    <td class="g-printable ev-manual" title="144 ($90) — from the manual, not tested">
       <span class="code-num">144</span>
     </td>
-    <td class="g-token ev-manual" title="145 ($91) — VAL( — token — from the manual, not tested">
-<span class="token">VAL(</span>
+    <td class="g-printable ev-manual" title="145 ($91) — from the manual, not tested">
       <span class="code-num">145</span>
     </td>
-    <td class="g-token ev-manual" title="146 ($92) — MID( — token — from the manual, not tested">
-<span class="token">MID(</span>
+    <td class="g-printable ev-manual" title="146 ($92) — from the manual, not tested">
       <span class="code-num">146</span>
     </td>
-    <td class="g-token ev-manual" title="147 ($93) — KEY — token — from the manual, not tested">
-<span class="token">KEY</span>
+    <td class="g-printable ev-manual" title="147 ($93) — from the manual, not tested">
       <span class="code-num">147</span>
     </td>
-    <td class="g-token ev-manual" title="148 ($94) — CSR — token — from the manual, not tested">
-<span class="token">CSR</span>
+    <td class="g-printable ev-manual" title="148 ($94) — from the manual, not tested">
       <span class="code-num">148</span>
     </td>
-    <td class="g-token typed ev-manual" title="149 ($95) — TO — token — typed with: SHIFT + D — from the manual, not tested">
-<span class="token">TO</span>
+    <td class="g-printable ev-manual" title="149 ($95) — from the manual, not tested">
       <span class="code-num">149</span>
     </td>
-    <td class="g-token typed ev-manual" title="150 ($96) — STEP — token — typed with: SHIFT + F — from the manual, not tested">
-<span class="token">STEP</span>
+    <td class="g-printable ev-manual" title="150 ($96) — from the manual, not tested">
       <span class="code-num">150</span>
     </td>
-    <td class="g-token typed ev-manual" title="151 ($97) — THEN — token — typed with: SHIFT + K — from the manual, not tested">
-<span class="token">THEN</span>
+    <td class="g-printable ev-manual" title="151 ($97) — from the manual, not tested">
       <span class="code-num">151</span>
     </td>
     <td class="g-unused ev-inferred" title="152 ($98) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -4481,48 +4365,37 @@
     </td>
   </tr>
   <tr><th>A_</th>
-    <td class="g-token typed ev-manual" title="160 ($A0) — FOR — token — typed with: SHIFT + S — from the manual, not tested">
-<span class="token">FOR</span>
+    <td class="g-printable ev-manual" title="160 ($A0) — from the manual, not tested">
       <span class="code-num">160</span>
     </td>
-    <td class="g-token typed ev-manual" title="161 ($A1) — NEXT — token — typed with: SHIFT + G — from the manual, not tested">
-<span class="token">NEXT</span>
+    <td class="g-printable ev-manual" title="161 ($A1) — from the manual, not tested">
       <span class="code-num">161</span>
     </td>
-    <td class="g-token typed ev-manual" title="162 ($A2) — GOTO — token — typed with: SHIFT + H — from the manual, not tested">
-<span class="token">GOTO</span>
+    <td class="g-printable ev-manual" title="162 ($A2) — from the manual, not tested">
       <span class="code-num">162</span>
     </td>
-    <td class="g-token typed ev-manual" title="163 ($A3) — GOSUB — token — typed with: SHIFT + A — from the manual, not tested">
-<span class="token">GOSUB</span>
+    <td class="g-printable ev-manual" title="163 ($A3) — from the manual, not tested">
       <span class="code-num">163</span>
     </td>
-    <td class="g-token typed ev-manual" title="164 ($A4) — RETURN — token — typed with: SHIFT + Z — from the manual, not tested">
-<span class="token">RETURN</span>
+    <td class="g-printable ev-manual" title="164 ($A4) — from the manual, not tested">
       <span class="code-num">164</span>
     </td>
-    <td class="g-token typed ev-manual" title="165 ($A5) — IF — token — typed with: SHIFT + J — from the manual, not tested">
-<span class="token">IF</span>
+    <td class="g-printable ev-manual" title="165 ($A5) — from the manual, not tested">
       <span class="code-num">165</span>
     </td>
-    <td class="g-token typed ev-manual" title="166 ($A6) — PRINT — token — typed with: SHIFT + L — from the manual, not tested">
-<span class="token">PRINT</span>
+    <td class="g-printable ev-manual" title="166 ($A6) — from the manual, not tested">
       <span class="code-num">166</span>
     </td>
-    <td class="g-token typed ev-manual" title="167 ($A7) — INPUT — token — typed with: SHIFT + M — from the manual, not tested">
-<span class="token">INPUT</span>
+    <td class="g-printable ev-manual" title="167 ($A7) — from the manual, not tested">
       <span class="code-num">167</span>
     </td>
-    <td class="g-token ev-manual" title="168 ($A8) — MODE — token — from the manual, not tested">
-<span class="token">MODE</span>
+    <td class="g-printable ev-manual" title="168 ($A8) — from the manual, not tested">
       <span class="code-num">168</span>
     </td>
-    <td class="g-token typed ev-manual" title="169 ($A9) — STOP — token — typed with: SHIFT + X — from the manual, not tested">
-<span class="token">STOP</span>
+    <td class="g-printable ev-manual" title="169 ($A9) — from the manual, not tested">
       <span class="code-num">169</span>
     </td>
-    <td class="g-token typed ev-manual" title="170 ($AA) — END — token — typed with: SHIFT + C — from the manual, not tested">
-<span class="token">END</span>
+    <td class="g-printable ev-manual" title="170 ($AA) — from the manual, not tested">
       <span class="code-num">170</span>
     </td>
     <td class="g-unused ev-inferred" title="171 ($AB) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -4542,20 +4415,16 @@
     </td>
   </tr>
   <tr><th>B_</th>
-    <td class="g-token ev-manual" title="176 ($B0) — VAC — token — from the manual, not tested">
-<span class="token">VAC</span>
+    <td class="g-printable ev-manual" title="176 ($B0) — from the manual, not tested">
       <span class="code-num">176</span>
     </td>
-    <td class="g-token ev-manual" title="177 ($B1) — SET — token — from the manual, not tested">
-<span class="token">SET</span>
+    <td class="g-printable ev-manual" title="177 ($B1) — from the manual, not tested">
       <span class="code-num">177</span>
     </td>
-    <td class="g-token ev-manual" title="178 ($B2) — PUT — token — from the manual, not tested">
-<span class="token">PUT</span>
+    <td class="g-printable ev-manual" title="178 ($B2) — from the manual, not tested">
       <span class="code-num">178</span>
     </td>
-    <td class="g-token ev-manual" title="179 ($B3) — GET — token — from the manual, not tested">
-<span class="token">GET</span>
+    <td class="g-printable ev-manual" title="179 ($B3) — from the manual, not tested">
       <span class="code-num">179</span>
     </td>
     <td class="g-unused ev-inferred" title="180 ($B4) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -4596,32 +4465,25 @@
     </td>
   </tr>
   <tr><th>C_</th>
-    <td class="g-token typed ev-manual" title="192 ($C0) — DEFM — token — typed with: SHIFT + V — from the manual, not tested">
-<span class="token">DEFM</span>
+    <td class="g-printable ev-manual" title="192 ($C0) — from the manual, not tested">
       <span class="code-num">192</span>
     </td>
-    <td class="g-token ev-manual" title="193 ($C1) — SAVE — token — from the manual, not tested">
-<span class="token">SAVE</span>
+    <td class="g-printable ev-manual" title="193 ($C1) — from the manual, not tested">
       <span class="code-num">193</span>
     </td>
-    <td class="g-token ev-manual" title="194 ($C2) — LOAD — token — from the manual, not tested">
-<span class="token">LOAD</span>
+    <td class="g-printable ev-manual" title="194 ($C2) — from the manual, not tested">
       <span class="code-num">194</span>
     </td>
-    <td class="g-token ev-manual" title="195 ($C3) — VER — token — from the manual, not tested">
-<span class="token">VER</span>
+    <td class="g-printable ev-manual" title="195 ($C3) — from the manual, not tested">
       <span class="code-num">195</span>
     </td>
-    <td class="g-token typed ev-manual" title="196 ($C4) — LIST — token — typed with: SHIFT + N — from the manual, not tested">
-<span class="token">LIST</span>
+    <td class="g-printable ev-manual" title="196 ($C4) — from the manual, not tested">
       <span class="code-num">196</span>
     </td>
-    <td class="g-token typed ev-manual" title="197 ($C5) — RUN — token — typed with: SHIFT + B — from the manual, not tested">
-<span class="token">RUN</span>
+    <td class="g-printable ev-manual" title="197 ($C5) — from the manual, not tested">
       <span class="code-num">197</span>
     </td>
-    <td class="g-token ev-manual" title="198 ($C6) — CLEAR — token — from the manual, not tested">
-<span class="token">CLEAR</span>
+    <td class="g-printable ev-manual" title="198 ($C6) — from the manual, not tested">
       <span class="code-num">198</span>
     </td>
     <td class="g-unused ev-inferred" title="199 ($C7) — not used: Not used by bas2fx70. — inferred, not tested">
@@ -4795,12 +4657,12 @@
     <td class="g-unused ev-inferred" title="253 ($FD) — not used: Not used by bas2fx70. — inferred, not tested">
       <span class="code-num">253</span>
     </td>
-    <td class="g-control ev-manual" title="254 ($FE) — Statement separator — control: Separates two statements on a line — from the manual, not tested">
-<span class="token">Statement separator</span>
+    <td class="g-control ev-manual" title="254 ($FE) — control: Separates two statements on a line — from the manual, not tested">
+<span class="token">ctrl</span>
       <span class="code-num">254</span>
     </td>
-    <td class="g-control ev-manual" title="255 ($FF) — End of line — control: Ends a program line — from the manual, not tested">
-<span class="token">End of line</span>
+    <td class="g-control ev-manual" title="255 ($FF) — control: Ends a program line — from the manual, not tested">
+<span class="token">ctrl</span>
       <span class="code-num">255</span>
     </td>
   </tr>
@@ -6435,84 +6297,110 @@
   <div class="panel-body"><table>
   <thead><tr><th>Key</th><th>Modifier</th><th class="num">Code</th><th>Read with</th><th>Keyword</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td><kbd>A</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">GOSUB</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>S</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">FOR</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>D</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">TO</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>F</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">STEP</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>G</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">NEXT</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>H</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">GOTO</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>J</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">IF</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>K</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">THEN</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>L</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">PRINT</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>Z</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">RETURN</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>X</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">STOP</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>C</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">END</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>V</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">DEFM</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>B</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">RUN</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>N</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">LIST</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>M</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">INPUT</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>A</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">SIN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>S</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">COS</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>D</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">TAN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>F</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">ASN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>G</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">ACS</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>H</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">ATN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>J</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">LOG</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>K</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">LN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>L</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">EXP</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>Z</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">SQR</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>X</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">ABS</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>C</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">SGN</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>V</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">INT</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>B</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">FRAC</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>N</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">RAN#</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>M</kbd></td><td>F</td><td class="num"></td>
-      <td></td><td><span class="kw">CSR</span></td><td>pp. 5-7. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a></td></tr>
-  <tr><td><kbd>+</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">≥</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>-</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">≤</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>*</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">&gt;</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>/</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">&lt;</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>=</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">≠</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>.</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">↑</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
-  <tr><td><kbd>EE</kbd></td><td>SHIFT</td><td class="num"></td>
-      <td></td><td><span class="kw">π</span></td><td>pp. 5-7 p. 7 pp. 5-6. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> <a class="ref" href="../machines/FX700P.html#source-13">[13]<span class="ref-tip"><b>TRS-80 PC-4 Owner&#39;s Manual (Cat. No. 26-3650A)</b><br>Tandy / Radio Shack · Tandy / Radio Shack</span></a></td></tr>
+  <tr><td><kbd>M</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">INPUT</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>M</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">INPUT</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>X</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">INPUT</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>L</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">PRINT</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>L</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">PRINT</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>Z</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">PRINT</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>H</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">GOTO</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>H</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">GOTO</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>D</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">GOTO</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>J</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">IF</span></td><td>Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>K</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">THEN</span></td><td>Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>A</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">GOSUB</span></td><td>Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>Z</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">RETURN</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>Z</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">RETURN</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>S</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">RETURN</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>S</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">FOR</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>S</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">FOR</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>F</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">FOR</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>D</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">TO</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>D</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">TO</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>G</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">TO</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>F</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">STEP</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>F</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">STEP</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>G</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">NEXT</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>G</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">NEXT</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>H</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">NEXT</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>X</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">STOP</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>X</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">STOP</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>C</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">END</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>C</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">END</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>N</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">LIST</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>B</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">LIST</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>L</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">LIST</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>B</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">RUN</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>N</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">RUN</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>M</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">RUN</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>C</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">CLEAR</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>V</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">DEFM</span></td><td>Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>N</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">SAVE</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>B</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">LOAD</span></td><td>. <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>A</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">SIN</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>K</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">LN</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>J</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">LOG</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>V</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">INT</span></td><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
+  <tr><td><kbd>E</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">π</span></td><td>The exponent key (E in a box), not the letter E. Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>.</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">↑</span></td><td>Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>=</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">≠</span></td><td>Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>*</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">&gt;</span></td><td>Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>+</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">≥</span></td><td>Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>/</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">&lt;</span></td><td>Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>-</kbd></td><td></td><td class="num"></td>
+      <td></td><td><span class="kw">≤</span></td><td>Keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a> </td></tr>
+  <tr><td><kbd>S</kbd></td><td></td><td class="num"></td>
+      <td></td><td></td><td>Pressed before the key, not together. On the PB-100 and PC-4 the legend SHIFT is printed where the FX-700P has the <kbd>F</kbd> key; it is only informative. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>pp. 5-7</span></a> <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-17">[17]<span class="ref-tip"><b>Casio PB-100 keyboard (photo)</b></span></a> <a class="ref" href="../machines/FX700P.html#source-18">[18]<span class="ref-tip"><b>TRS-80 PC-4 keyboard (photo)</b></span></a></td></tr>
   </tbody>
 </table>
 </div>
@@ -6651,31 +6539,31 @@
 <table class="editing-rows">
   <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
   <tbody><tr><td>Delete the character</td>
-    <td>DEL</td>
-    <td>Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>19</span></a></td>
+    <td><kbd>DEL</kbd></td>
+    <td>Key identified on the keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a>  <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>19</span></a></td>
     <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Cancel the line</td>
-    <td>AC</td>
-    <td>Key not named in the readable text: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a></td>
+    <td><kbd>AC</kbd></td>
+    <td>Key identified on the keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a>  <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a></td>
     <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>End the line</td>
-    <td>EXE</td>
-    <td>Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>36</span></a></td>
+    <td><kbd>EXE</kbd></td>
+    <td>Key identified on the keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a>  <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>36</span></a></td>
     <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr></tbody>
 </table><h3>Line editor: Line editing</h3>
 <p><small>Editor: a command or a key recalls the line.</small></p>
 <table class="editing-rows">
   <thead><tr><th>Operation</th><th>Key or command</th><th>Notes</th><th>Evidence</th></tr></thead>
   <tbody><tr><td>Delete the character</td>
-    <td>DEL</td>
-    <td>Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>19</span></a></td>
+    <td><kbd>DEL</kbd></td>
+    <td>Key identified on the keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a>  <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>19</span></a></td>
     <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Cancel the line</td>
-    <td>AC</td>
-    <td>Releases the change condition of a line. Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>37</span></a></td>
+    <td><kbd>AC</kbd></td>
+    <td>Releases the change condition of a line. Key identified on the keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a>  <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>37</span></a></td>
     <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Move the cursor</td>
     <td>Cursor keys, left and right</td>
     <td>Held for more than 1 second the cursor moves continuously. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>18, 35</span></a></td>
     <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Insert</td>
-    <td>INS</td>
-    <td>Opens one character space. Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>19</span></a></td>
+    <td><kbd>S</kbd> then <kbd>DEL</kbd></td>
+    <td>Opens one character space. The legend INS is printed above <kbd>DEL</kbd>; that it is reached with <kbd>S</kbd> is to verify. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a>  <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>19</span></a></td>
     <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Replace the character</td>
     <td>Type over the character at the cursor</td>
     <td> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>18</span></a></td>
@@ -6683,13 +6571,19 @@
     <td><a href="../entries/LIST-100002.html">LIST</a></td>
     <td> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>34-35</span></a></td>
     <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Choose the line</td>
-    <td><a href="../entries/LIST-100002.html">LIST</a>, Line number after LIST; a cursor key steps to the next line</td>
-    <td>Which key steps: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>34</span></a></td>
-    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Put the line back</td>
-    <td>EXE</td>
-    <td>Without it only the display changes. Key symbol damaged in the scan: to verify. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>35</span></a></td>
+    <td><a href="../entries/LIST-100002.html">LIST</a>, Line number after LIST</td>
+    <td> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>34</span></a></td>
+    <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr><tr><td>Choose the line</td>
+    <td><kbd>EXE</kbd> on a line that has not been changed</td>
+    <td>Shows the next line. Key identified on the keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a>  <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>34</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Choose the line</td>
+    <td><kbd>S</kbd> then <kbd>EXE</kbd></td>
+    <td>Shows the previous line. Statement of the user, not in the pages read. Not tested. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a></td>
+    <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Put the line back</td>
+    <td><kbd>EXE</kbd></td>
+    <td>Without it only the display changes. Key identified on the keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a>  <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>35</span></a></td>
     <td><span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td></tr><tr><td>Delete a line</td>
-    <td>Line number alone, then EXE</td>
+    <td>Line number alone, then <kbd>EXE</kbd></td>
     <td> <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html<br>38</span></a></td>
     <td><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr></tbody>
 </table></div>
@@ -6768,7 +6662,7 @@
       <td>The printer and the tape recorder are not addressed by a name or number: MODE 7 and 8 switch the printer on and off, and SAVE, LOAD, VER, PUT and GET use the tape recorder.</td></tr>
   <tr><td rowspan="1">Editing</td>      <td><code>FX700P_core</code></td>
       <td class="st-partial">partial</td>
-      <td>One editor of class RECALL, from the PB-100 manual, which describes the same editing. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> The key symbols are damaged in the scan, so the key names are to verify.</td></tr>
+      <td>One editor of class RECALL, from the PB-100 manual, which describes the same editing. <a class="ref" href="../machines/FX700P.html#source-12">[12]<span class="ref-tip"><b>Casio PB-100 Instruction Manual</b><br>Casio · Casio<br>https://www.manualslib.com/manual/3495998/Casio-Pb-100.html</span></a> The key symbols are damaged in the scan: the keys are identified on the keyboard photos. <a class="ref" href="../machines/FX700P.html#source-16">[16]<span class="ref-tip"><b>Casio FX-700P keyboard (photo)</b></span></a></td></tr>
   </tbody>
 </table>
 <p class="note">Tables of the dialect belong to its layers, the others to the machines that host it.</p>
@@ -6777,8 +6671,8 @@
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1797767927"></script>
-<script src="../static/search.js?v=1797767927"></script>
-<script src="../static/dialect.js?v=1797767927"></script>
+<script src="../static/search_index.js?v=1797863214"></script>
+<script src="../static/search.js?v=1797863214"></script>
+<script src="../static/dialect.js?v=1797863214"></script>
 </body>
 </html>

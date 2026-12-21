@@ -819,7 +819,7 @@ OPEN_QUESTIONS_1 = [
 TABLES_1 = [
     # table kind, status, notes (DIALECT scope)
     ("DEVICE_CODES", "NOT_APPLICABLE", "No statement names a device: the output goes to the Teletype, or to the high-speed printer in Card BASIC [2] p. 50, and the input comes from the keyboard or from the cards."),
-    ("CHARACTER_CODES", "COMPLETE", "The codes of the Teletype ASR-33 (ASCII-1963, 64 printable characters, upper case "
+    ("CHARACTER_CODES", "COMPLETE", "The codes of the Teletype ASR-33 terminal, a firmware shared with the Altair (data/asr33.py) (ASCII-1963, 64 printable characters, upper case "
                                     "only [10]; DTSS-Win accepts the commands OLD, NEW, LIST and RUN typed in lower case, but a program line typed in lower case loses its letters: `10 pRINT 5` is compiled as `10 RINT 5` and gives ILLEGAL INSTRUCTION IN 10, `10 print 1+12` becomes line 101 with the statement `+12` (log of 2026-11-29; INFERRED: the lower case letters reach the compiler with codes that the table s2 deletes, like the blanks)), as the terminal handles them: the printer decodes eight control codes "
                                     "(ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL "
                                     "and RUB-OUT are punched on tape (information supplied by the editor). The table "
@@ -828,13 +828,13 @@ TABLES_1 = [
                                     "them at RUN (`ILLEGAL INSTRUCTION IN 10`); it prints ( and [ of a label alike, "
                                     "as [."),
     ("KEYBOARD_CODES", "COMPLETE", "The keyboard of the Teletype Model 33 (non-parity), which the GE machines used as "
-                                   "terminal: planes none, SHIFT, CTRL, SHIFT + CTRL. Only the combinations that send a "
+                                   "terminal: planes none, [[SHIFT]], [[CTRL]], [[SHIFT]] + [[CTRL]]. Only the combinations that send a "
                                    "code have a row (the others are locked out); the code is the 7-bit one, the eighth "
-                                   "bit is always marking. ALT MODE ($7D) and ESC ($1B) are two keys. No statement "
+                                   "bit is always marking. [[ALT MODE]] ($7D) and [[ESC]] ($1B) are two keys. No statement "
                                    "reads the keyboard: INPUT reads whole lines. Card BASIC has no keyboard (cards): "
                                    "this table does not apply to it. [Teletype 33 Keyboard 574-121-100TC]"),
     ("ERRORS", "PARTIAL", "Printed with the line number: `ILLEGAL FORMULA IN 30` [1] p. 19 (some messages without "
-                          "it, e.g. `NO DATA`). The May manual shows five messages; the others are from [2]. No statement of the language "
+                          "it, e.g. `NO DATA`). The May manual shows five messages; the others are from [2]. No statement "
                           "traps errors. INFERRED from the lists of statements [1] [2] [3] [4]."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Parentheses, then the change of sign (before the power, source [6]), the "
                                         "power, * and /, + and -, left to right at the same level [2] p. 10."),
@@ -972,9 +972,16 @@ FIRMWARE_DTSS = [
          ]),
     dict(id=FW_1965, machine=GE235, code="DTSS_D30_EXEC_1965",
          name="Dartmouth Time-Sharing System, Datanet-30 Executive (1965)",
-         error_effect="An unknown command is answered {{WHAT?}} (decoded from the listing [12] lines 2882-2886); a "
-                      "command typed before the `HELLO` sequence is answered {{YOU HAVE FORGOTTEN TO TYPE -HELLO-...}} "
-                      "([12] line 3421).",
+         error_effect="A line that is not a valid command, or a command typed before the `HELLO` sequence, is not "
+                      "carried out: the executive answers with one of its own error messages and waits for the next "
+                      "line (decoded from the listing [12]).",
+         errors=[("UNKNOWN_COMMAND", "WHAT?", "Printed when a word is not a command: the first word of a line is not one of the commands of "
+                  "the executive, so no command raises it (listing [12] lines 2882-2886). INFERRED.", []),
+                 ("NO_HELLO", "YOU HAVE FORGOTTEN TO TYPE -HELLO-...", "Printed when a command is typed before the "
+                  "`HELLO` sequence is completed (listing [12] line 3421). INFERRED.", "ALL_BUT_HELLO"),
+                 ("ILLEGAL_USER_NUMBER", "ILLEGAL USER NUMBER/RETYPE IT--", "Printed when the answer to the user number "
+                  "prompt is not a letter and five digits, or six digits other than 000000 (listing [12] lines "
+                  "3200-3310). INFERRED.", ["HELLO"])],
          prompt="READY.",
          keys=[(13, "RETURN: the computer ignores the line being typed until this key is pushed [3] p. 39."),
                (24, "[[CTRL]] + [[X]]: deletes the whole line being typed; it also acts as a carriage return [3] p. 39."),
@@ -1025,7 +1032,7 @@ FIRMWARE_DTSS = [
                 "Asks for the user number, the system, {{NEW OR OLD}} and the problem name [3] p. 40:\n\n"
                 "```dialogue\n{{USER NUMBER--}}999999\n{{SYSTEM--}}BASIC\n{{NEW OR OLD--}}NEW\n{{NEW PROBLEM NAME--}}M36-2\n{{READY.}}\n```\n\n"
                 "From the listing [12] lines 3200-3310: the user number must be a letter and five digits or six "
-                "digits (not 000000), else {{ILLEGAL USER NUMBER/RETYPE IT--}}; of the system name the first three "
+                "digits (not 000000), else it is asked again; of the system name the first three "
                 "letters are kept, and EDI is refused; `HELLO` or `STOP` typed as an answer restarts or abandons the "
                 "sequence.", "MANUAL", SRC_GE67, "39-40"),
              C_("Run", "RUN", [("PROG_RUN", "FULL", "Compiles and runs")],
@@ -1327,7 +1334,7 @@ TABLES_2 = [
     ("KEYBOARD_CODES", "COMPLETE", "The same Teletype keyboard as the 1st edition: no rows of its own. No statement "
                                    "reads single keys."),
     ("ERRORS", "COMPLETE", "Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not "
-                           "run, checked on DTSS-Win with `ILLEGAL FORMULA IN 20`); printed with the line number: `INCORRECT FORMAT IN 5` [2] p. 24. The compiler of "
+                           "run, checked on DTSS-Win with `ILLEGAL FORMULA IN 20`); printed with the line number: `INCORRECT FORMAT IN 5` [2] p. 24. No statement traps errors. The compiler of "
                            "February 1965 (DTSS-Win) also has run-time messages that do **not** stop the program: "
                            "`SQUARE ROOT OF NEGATIVE NUMBER IN 20` is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Checked on DTSS-Win with the test suite of 2026-11-30 (tests/dartmouth/CHECKLIST.md): `UNDEFINED NUMBER 99` prints the missing "
                            "number, with no `IN line`; NO DATA and FOR WITHOUT NEXT print no line number; a RETURN before any GOSUB prints "
@@ -1637,7 +1644,7 @@ TABLES_3 = [
     ("KEYBOARD_CODES", "COMPLETE", "The same Teletype keyboard as the 1st edition: no rows of its own. INPUT reads "
                                    "whole lines, not single keys."),
     ("ERRORS", "COMPLETE", "From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time "
-                           "errors only print a message and the program goes on. Printed with the line number, as in the 2nd edition."),
+                           "errors only print a message and the program goes on. Printed with the line number, as in the 2nd edition. No statement traps errors."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "The change of sign now comes after the power. [5]"),
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented."),
     ("PROGRAM_LAYOUT", "TO_DO", "Not documented."),
@@ -1695,6 +1702,9 @@ FEATURES_4 = [
     ("STRING_STORAGE", "Dynamic up to 60 characters, declared beyond", False, 'No fixed maximum length; a string longer than 60 characters needs a DIM, e.g. `DIM A$(1000)`. [4] p. 75'),
     ("STRING_TERMINATOR", REMOVED, False, 'No source read says how a string ends in memory.'),
 ]
+WARNINGS = {"TOO_MUCH_INPUT": "ONCE"}   # severity WARNING and its behaviour (D-0318)
+
+
 ERRORS_4 = [
     ("INCORRECT_FORMAT", "ILLEGAL FORMAT", "The form of the statement is wrong [4] p. 70.", "REPLACE"),
     ("NO_DATA", None, None, "REMOVE"),
@@ -1732,7 +1742,7 @@ ERRORS_4 = [
     ("TIME_UP", "TIME UP - LOOPING", "Only in TEACH programs [4] p. 72.", None),
     ("INPUT_FORMAT", "INPUT DATA NOT IN CORRECT FORMAT--RETYPE IT", "[4] p. 73.", None),
     ("NOT_ENOUGH_INPUT", "NOT ENOUGH INPUT--ADD MORE", "[4] p. 73.", None),
-    ("TOO_MUCH_INPUT", "TOO MUCH INPUT--EXCESS IGNORED", "[4] p. 73.", None),
+    ("TOO_MUCH_INPUT", "TOO MUCH INPUT--EXCESS IGNORED", "Printed when a line typed for INPUT holds more values than the statement has variables: the extra values are ignored and the program goes on. [4] p. 73.", None),
 ]
 ERROR_RULES_4 = [
     ("PARAMETER_KIND", "STR_EXPR", "MISMATCHED_STRING", "A number where a string is wanted.", True),
@@ -1947,7 +1957,7 @@ TABLES_4 = [
                            "program or let it go on, input messages. Printed with the line: `OUT OF DATA IN 20`. "
                            "Messages about the whole program or line, not tied to one statement (so no statement "
                            "lists them): ILLEGAL INSTRUCTION, ILLEGAL CHARACTER, ILLEGAL LINE NUMBER, TOO MANY "
-                           "CONSTANTS, USELESS LOOP, OUT OF ROOM, TIME UP, SYSTEM ERROR."),
+                           "CONSTANTS, USELESS LOOP, OUT OF ROOM, TIME UP, SYSTEM ERROR. No statement traps errors."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "As in the 3rd edition [4] p. 12."),
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented. Size rule of thumb: C/4 + M + S < 8000 (C characters of the "
                                  "program, M array elements, S strings) [4] p. 74."),
@@ -2062,12 +2072,12 @@ OPEN_QUESTIONS_C = [
     "manual does not say. Are the other limits (constants, GO TO) those of the Teletype version?",
 ]
 TABLES_C = [
-    ("CHARACTER_CODES", "TO_DO", "The rows shown are inherited from the Teletype version. On the cards: single quote "
+    ("CHARACTER_CODES", "TO_DO", "The rows shown are those of the Teletype terminal. On the cards: single quote "
                                  "for the double quote, multiple punch 5-8 for the semicolon [2] p. 50. The card codes "
                                  "are in card_code (from the table s2 of the compiler [7], punches INFERRED); the codes "
                                  "of the printer are not entered (no source)."),
     ("KEYBOARD_CODES", "NOT_APPLICABLE", "No keyboard: punched cards. The keyboard rows of the core are REMOVEd."),
-    ("ERRORS", "COMPLETE", "The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards)."),
+    ("ERRORS", "COMPLETE", "The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards). No statement traps errors."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "As in the 2nd edition; relations as three-letter words."),
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented."),
     ("PROGRAM_LAYOUT", "TO_DO", "A deck of cards, one statement per card."),
@@ -2089,12 +2099,13 @@ TABLES_C = [
 # box filter, ink > 45 %.
 GLYPH_SIZE = 24                   # 16 or 24: which of the two rasterizations is entered
 POUND = 163                       # key of the pound sign (glyph 0x60 of the font) in the dicts below
-CHARSET = dict(code="ASR33", name="Teletype ASR-33, US print head (reconstruction)", language="us",
+CHARSET = dict(code="ASR33", name="Teletype ASR-33, US print head (reconstruction)", language="en", country="US", is_default=1,
                width=GLYPH_SIZE, height=GLYPH_SIZE,
                description="Reconstruction: the ASR-33 printed with a type cylinder, so these bitmaps are rasterized "
                            "from the TrueType font \"TeleType ASR 33 UK\" (c) 2015 David Bonham, drawn from "
                            "photographs of Teletype listings. 64 glyphs, codes 32-95 of ASCII-1963, no lower case.")
-CHARSET_UK = dict(code="ASR33_UK", name="Teletype ASR-33, UK print head (reconstruction)", language="uk",
+CHARSET_UK = dict(code="ASR33_UK", name="Teletype ASR-33, UK print head (reconstruction)", language="en", country="GB",
+                  selection="The type cylinder is changed by hand.",
                   width=GLYPH_SIZE, height=GLYPH_SIZE,
                   description="Variant of the US set: the pound sign in place of $ (code 36); the other glyphs "
                               "are inherited. Reconstruction from the same font, made for the ICL 2903 emulator, "
@@ -2234,41 +2245,10 @@ ASR33_GLYPHS_24 = {
     163: "00000000000000F80001FE00030F0002030003000003000001800001C00001F00001F80001F80000300000300001F00003F00007780007FBE007FFE001FFC0014F80000000000000",
 }
 ASR33_GLYPHS = ASR33_GLYPHS_16 if GLYPH_SIZE == 16 else ASR33_GLYPHS_24
+GLYPH_GENERATOR = "TrueType font TeleType ASR 33 UK (David Bonham, 2015), rasterized by data/dartmouth.py"
 GLYPH_NAMES = {32: "Space", 94: "Up arrow", 95: "Back arrow"}
 GLYPH_UNICODE = {94: ("\u2191", "UPWARDS ARROW"), 95: ("\u2190", "LEFTWARDS ARROW")}
-# Codes the 4th edition lists in the table of CHANGE [4] p. 68.
-CONTROL_CODES = {4: ("EOT", "End of transmission"), 7: ("BELL", "Rings the bell of the Teletype"),
-                 10: ("LF", "Line feed"), 13: ("CR", "Carriage return"), 127: ("RUB-OUT", "Tape use only")}
-# The labels of the manual that differ from the standard ASCII abbreviation. The standard names of the
-# control codes are not copied here: they come from the table ascii_control (data/base.sql), shown because
-# the GE machines have char_encoding ASCII; the first item of each tuple below is only a reminder.
-MANUAL_LABELS = {"BELL", "RUB-OUT"}
-# What the ASR-33 itself does with the codes that print nothing (information supplied by the editor; DC2
-# and DC4 from the Teletype manual read by the database chat, which is authoritative).
-TTY_CONTROL = {
-    4: ("EOT", "Acts only through the optional function contacts", "Ignored by a standard ASR-33; machines with the "
-       "optional function contacts behind the printer can drive an external relay with it."),
-    5: ("ENQ (WRU)", "Starts the answerback drum", "[[CTRL]] + [[E]], \"Who Are You\": the answerback drum, if fitted, sends "
-       "up to 20 coded characters; on some machines it also stops the tape reader."),
-    7: ("BEL", "Rings the bell", "[[CTRL]] + [[G]]."),
-    10: ("LF", "Line feed", "[[LINE FEED]] ([[CTRL]] + [[J]]): moves the paper up one line, the carriage stays where it is."),
-    13: ("CR", "Carriage return", "[[RETURN]] ([[CTRL]] + [[M]]): moves the carriage back to column 1 without moving the paper."),
-    17: ("DC1 (X-ON)", "Starts the tape reader", "[[CTRL]] + [[Q]], TAPE ON."),
-    18: ("DC2", "Starts the tape punch", "TAPE PUNCH ON: the punch perforates what is printed (Teletype manual, read "
-         "by the database chat)."),
-    19: ("DC3 (X-OFF)", "Stops the tape reader", "[[CTRL]] + [[S]], TAPE OFF."),
-    20: ("DC4", "Stops the tape punch", "TAPE PUNCH OFF (Teletype manual, read by the database chat)."),
-    127: ("RUB-OUT", "Punched with all holes, ignored by the printer", "DEL: punched on tape with all holes, to "
-          "cancel a wrong character; the printer and the carriage ignore it."),
-}
-TTY_IGNORED = {
-    0: "NUL: ignored by the printer and the carriage, punched on tape with no data holes; often sent after CR as "
-       "padding, to give the carriage time to return.",
-    8: "BS: the ASR-33 has no backspace mechanism; ignored.",
-    9: "HT: the ASR-33 has no tabulation mechanism; ignored.",
-    11: "VT: the ASR-33 has no vertical tabulation; ignored, unless the optional function contacts use it.",
-    12: "FF: the ASR-33 has no form feed; ignored.",
-}
+# The law of the 128 character codes of the Teletype is in data/asr33.py (firmware of the terminal, shared with the Altair).
 
 
 # ---------------------------------------------------------------------
@@ -2296,11 +2276,11 @@ def tty_key_rows(layer_id):
     for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
         c = ord(ch)
         add(ch, None, c)
-        add(ch, "CTRL", c - 0x40, "CTRL + letter: control code %d." % (c - 0x40))
+        add(ch, "CTRL", c - 0x40, "[[CTRL]] + a letter: control code %d." % (c - 0x40))
         if ch in shifted_letter:
             sc = shifted_letter[ch]
-            add(ch, "SHIFT", sc, "SHIFT + %s gives the character printed above the key." % ch)
-            add(ch, "SHIFT + CTRL", sc - 0x40 if sc >= 0x40 else sc, "Note 7: SHIFT + CTRL + %s." % ch)
+            add(ch, "SHIFT", sc, "[[SHIFT]] + [[%s]] gives the character printed above the key." % ch)
+            add(ch, "SHIFT + CTRL", sc - 0x40 if sc >= 0x40 else sc, "Note 7: [[SHIFT]] + [[CTRL]] + [[%s]]." % ch)
     for ch in "123456789":
         add(ch, None, ord(ch))
         add(ch, "SHIFT", ord(ch) - 0x10)
@@ -2318,9 +2298,9 @@ def tty_key_rows(layer_id):
     # of its own machine and with no modifier, key_label_of): ALT MODE (125) and the left arrow (95), one row for each machine.
     for _mid in (GE225, GE235, GE635):
         add("ALT MODE", None, 0x7D, "Note 5: on non-parity keyboards the ALT MODE key generates this code, which is "
-            "not ESC ($1B). ALT MODE was the name of code $7D in ASCII-1963.", machine_id=_mid)
+            "not [[ESC]] ($1B). ALT MODE was the name of code $7D in ASCII-1963.", machine_id=_mid)
         add("\u2190", None, 0x5F, "The left arrow of the manuals [1] p. 16, [2] p. 16: the character printed above the O key, "
-            "so the same code as SHIFT + O; it erases the last character typed.", machine_id=_mid)
+            "so the same code as [[SHIFT]] + [[O]]; it erases the last character typed.", machine_id=_mid)
     add("RUBOUT", None, 0x7F, "Printed DELETE on the keyboard of figure 12. Blocked by CTRL.")
     add("REPT", None, None, "Repeats the character being sent while it is held; no code of its own (5.16).")
     add("BREAK", None, None, "Opens the line (a long space), no code (5.15).")
@@ -2341,42 +2321,7 @@ def glyph_rows(charset_id):
     for code in range(32, 96):
         u, uname = GLYPH_UNICODE.get(code, (chr(code), unicodedata.name(chr(code))))
         yield dict(charset_id=charset_id, code=code, bitmap=ASR33_GLYPHS[code], unicode=u, unicode_name=uname,
-                   name=GLYPH_NAMES.get(code), notes="Reconstruction from a TrueType font, not an original bitmap.")
-
-
-def character_code_rows(layer_id, base_id, manual, redefines=None):
-    """Codes 0-127, all MANUAL. In the core: what the Teletype ASR-33 does with each code (TTY_CONTROL,
-    TTY_IGNORED, source [10] for the 64 characters). In the 4th edition (manual=True): only the codes of the
-    table of CHANGE [4] p. 68, as REPLACE of the core rows."""
-    for code in range(128):
-        listed = 32 <= code <= 95 or code in CONTROL_CODES
-        if manual and not listed:
-            continue
-        r = dict(id=base_id + code, layer_id=layer_id, code=code, evidence="MANUAL")
-        if redefines:
-            r.update(operation="REPLACE", redefines_id=redefines + code)
-        if 32 <= code <= 95:
-            r.update(kind="PRINTABLE", screen_code=code)
-            if code == 95:
-                r["notes"] = "Back arrow: \"useful on output\" [4] p. 68 (underscore in later ASCII)."
-            elif code == 94:
-                r["notes"] = "The power operator (circumflex in later ASCII)."
-        elif manual:
-            name, action = CONTROL_CODES[code]
-            r.update(kind="CONTROL", action=action)
-            if name in MANUAL_LABELS:
-                r["notes"] = f"Called {name} in the table of [4] p. 68."
-        elif code in TTY_CONTROL:
-            name, action, notes = TTY_CONTROL[code]
-            r.update(kind="CONTROL", action=action, notes=notes)
-        elif 96 <= code <= 126:
-            r.update(kind="UNUSED", notes="Not on the ASR-33: no lower case, no ` { | } ~ [10]. What the printer does "
-                                          "when it receives them is not stated; on some Teletypes these codes duplicate "
-                                          "the upper-case ones [4] p. 68.")
-        else:
-            r.update(kind="UNUSED", notes=TTY_IGNORED.get(code, "Ignored by the ASR-33: no printing, no carriage "
-                                                                 "movement."))
-        yield r
+                   name=GLYPH_NAMES.get(code), source="RECONSTRUCTED", generator=GLYPH_GENERATOR, unicode_evidence="INFERRED" if code in GLYPH_UNICODE else "MANUAL")
 
 
 # Programs distributed with the DTSS-Win simulator [8] (BAS* test programs and LIB), unchanged except
@@ -2795,7 +2740,7 @@ EDITOR_CONFIGS = {
         ("END_LINE", (_RET, None, None), None, "MANUAL", SRC_OCT64, "16")]),
     L3: dict(id=ID + 7002, code="TELETYPE", name="Teletype line", redefines=ID + 7001, operation="REPLACE", rows=[
         ("DELETE_CHAR", (_LEFT, None, GE235), "Typed N times, the N characters before it.", "MANUAL", SRC_GE67, "39"),
-        ("CANCEL_LINE", (_CTRLX, "CTRL", None), "Also acts as a carriage return. ALT MODE is not listed in [3]: to verify.",
+        ("CANCEL_LINE", (_CTRLX, "CTRL", None), "Also acts as a carriage return. [[ALT MODE]] is not listed in [3]: to verify.",
          "MANUAL", SRC_GE67, "39"),
         ("END_LINE", (_RET, None, None), None, "MANUAL", SRC_GE67, "39")]),
     L5: dict(id=ID + 7003, code="TELETYPE", name="Teletype line", redefines=ID + 7001, operation="REMOVE", rows=[]),
@@ -2803,14 +2748,14 @@ EDITOR_CONFIGS = {
 EDITOR_TABLE_STATUS = {
     L1: ("COMPLETE", "Class NONE: the line is retyped whole. Keys of the Teletype [1] p. 16."),
     L2: ("COMPLETE", "As in the 1st edition, with the notes of [2] p. 16."),
-    L3: ("COMPLETE", "Keys of the GE manual [3] p. 39: CTRL+X cancels the line."),
+    L3: ("COMPLETE", "Keys of the GE manual [3] p. 39: [[CTRL]] + [[X]] cancels the line."),
     L4: ("PARTIAL", "The keys of the 4th edition are not listed in the sources read, and the EDIT command (appendix C of [4]) is "
                     "not read: to verify."),
     L5: ("NOT_APPLICABLE", "No keyboard: punched cards."),
 }
 
 LAYER_DATA = [
-    dict(layer=LAYERS[0], base=None, src=SRC_MAY64, character_codes=list(character_code_rows(L1, ID, False)), key_codes=TTY_KEYS, data_types=DATA_TYPES_1, variable_kinds=VARIABLE_KINDS_1,
+    dict(layer=LAYERS[0], base=None, src=SRC_MAY64, key_codes=TTY_KEYS, data_types=DATA_TYPES_1, variable_kinds=VARIABLE_KINDS_1,
          parameter_kinds=PARAMETER_KINDS_1, features=FEATURES_1,
          errors=[(c, m, d, None) for c, m, d in ERRORS_1], error_rules=ERROR_RULES_1, keywords=KEYWORDS_1,
          entries=ENTRIES_1, entry_errors=ENTRY_ERRORS_1, examples=EXAMPLES_1, references=REFERENCES_1,
@@ -2824,7 +2769,7 @@ LAYER_DATA = [
          entry_errors=ENTRY_ERRORS_3, examples=EXAMPLES_3, references=REFERENCES_3, open_questions=OPEN_QUESTIONS_3,
          tables=TABLES_3, control_structures=CONTROL_STRUCTURES_3),
     dict(layer=LAYERS[3], base=L3, src=SRC_4ED,
-         character_codes=list(character_code_rows(L4, ID + 1000, True, redefines=ID)), data_types=DATA_TYPES_4, variable_kinds=VARIABLE_KINDS_4,
+         data_types=DATA_TYPES_4, variable_kinds=VARIABLE_KINDS_4,
          parameter_kinds=PARAMETER_KINDS_4, features=FEATURES_4, errors=ERRORS_4, error_rules=ERROR_RULES_4,
          keywords=KEYWORDS_4, entries=ENTRIES_4, entry_errors=ENTRY_ERRORS_4, examples=EXAMPLES_4,
          references=REFERENCES_4, open_questions=OPEN_QUESTIONS_4, tables=TABLES_4,
@@ -2968,8 +2913,9 @@ def generate():
         w(row("charset", dict(id=uk_id, machine_id=m["id"], base_charset_id=cs_id,
                               **dict(CHARSET_UK, code=f"ASR33_UK_{m['code']}"))))
         w(row("glyph", dict(charset_id=uk_id, code=36, bitmap=ASR33_GLYPHS[POUND], unicode="\u00a3",
-                            unicode_name="POUND SIGN", name="Pound sign",
-                            notes="UK print head: in place of $. Reconstruction from a TrueType font.")))
+                            unicode_name="POUND SIGN", name="Pound sign", source="RECONSTRUCTED", generator=GLYPH_GENERATOR, unicode_evidence="INFERRED")))
+        w(row("machine_hardware_module", dict(machine_id=m["id"], hardware_module_id=290001, connection="PORT",
+                                              port="Teletype line", notes="The terminal of the time-sharing system.")))
         for code in range(32, 96):
             w(row("screen_code", dict(machine_id=m["id"], code=code, glyph_code=code)))
         for kind, status, notes in MACHINE_TABLES + [("FIRMWARE_COMMANDS",) + MACHINE_FW_STATUS[m["id"]]]:
@@ -2988,6 +2934,7 @@ def generate():
             if code in EDITING_KEY_CODES:
                 continue
             w(row("firmware_input_key", dict(firmware_id=fw["id"], code=code, effect=effect)))
+        fw_cids = {}
         for pos, (name, syntax, actions, descr, ev, src, page) in enumerate(fw["commands"], start=1):
             cid = fw["id"] * 100 - ID * 99 + pos          # ID + 100 * n + position, n = number of the firmware
             w(row("firmware_command", dict(id=cid, firmware_id=fw["id"], position=pos, name=name, syntax=syntax,
@@ -2995,6 +2942,7 @@ def generate():
             for action, coverage, anotes in actions:
                 w(f"INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) "
                   f"SELECT {cid}, id, {q(coverage)}, {q(anotes)} FROM action WHERE code = {q(action)};")
+            fw_cids[syntax] = cid
             params, tree = fw_tree(fw["id"], syntax)
             par_ids = {}
             for name, pdescr in params:
@@ -3022,6 +2970,16 @@ def generate():
                 for j, c in enumerate(nd["children"], start=1):
                     fw_node(c, nid, j)
             fw_node(tree, None, 1)
+        # the messages printed by the executive: errors of the firmware (D-0321), raised by the commands listed
+        for n, (ecode, emsg, edescr, raised) in enumerate(fw.get("errors", []), start=1):
+            eid = ID + 9000 + (fw["id"] - ID) * 10 + n
+            w(row("error", dict(id=eid, firmware_id=fw["id"], code=ecode, message=emsg, operation="ADD",
+                                description=edescr, severity="ERROR", trappable=None)))
+            if raised == "ALL_BUT_HELLO":
+                raised = [sx for sx in fw_cids if sx != "HELLO"]
+            for sx in raised:
+                w(f"INSERT INTO firmware_error_command (error_id, firmware_id, firmware_command_id) "
+                  f"VALUES ({eid}, {fw['id']}, {fw_cids[sx]});")
     for k, pr in enumerate(PROCEDURES_DTSS, start=1):
         pid = ID + k
         w(row("procedure", dict(id=pid, code=pr["code"], name=pr["name"], dialect_id=None, machine_id=pr["machine"],
@@ -3124,6 +3082,7 @@ def generate():
             old = type_id.get(code)
             w(row("data_type", dict(id=counter["dt"], layer_id=lid, code=code, name=name, suffix=suffix,
                                     **TYPE_FORMAL.get((lid, code), {}),
+                                    **({"variable_use": "NONE"} if code == "LONG" else {}),   # type of values only
                                     type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, max_length=maxlen,
                                     precision=prec, operation="REPLACE" if old else "ADD", redefines_id=old,
                                     notes=notes)))
@@ -3165,13 +3124,15 @@ def generate():
             if op == "REMOVE":
                 assert old, code
                 w(row("error", dict(id=counter["err"], layer_id=lid, code=code, message=error_msg[code],
-                                    operation="REMOVE", redefines_id=old)))
+                                    operation="REMOVE", redefines_id=old, trappable=None)))
                 del error_id[code]
                 continue
             operation = "REPLACE" if old else "ADD"
             assert (op == "REPLACE") == bool(old) or op is None, (code, op)
             w(row("error", dict(id=counter["err"], layer_id=lid, code=code, message=message, operation=operation,
-                                redefines_id=old, description=descr)))
+                                redefines_id=old, description=descr,
+                                severity="WARNING" if code in WARNINGS else "ERROR",
+                                behaviour=WARNINGS.get(code), trappable=None)))
             error_id[code], error_msg[code] = counter["err"], message
         for selector, value, code, cause, verified in ld["error_rules"]:
             assert code in error_id, code

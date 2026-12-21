@@ -194,7 +194,7 @@
 {% if error_groups %}
 {% for g in error_groups %}
 {% if error_groups|length > 1 or g.count < dialects|length %}<h3 class="err-dialects">{% for fam, members, alone in g.families %}{% if not alone %}<b>{{ fam }}</b> {% endif %}{% for x, label in members %}<a href="{{ root }}{{ dialect_url(x) }}#errors">{{ label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %} · {% endif %}{% endfor %}</h3>{% endif %}
-<table class="entry-errors">
+{% if g.rows %}<table class="entry-errors">
   <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
   <tbody>
   {% for x in g.rows %}
@@ -203,7 +203,17 @@
       <td>{% for f in x.forms %}<span class="tag">{{ f }}</span> {% endfor %}{{ (x.cause)|mdi }}{% if not x.verified %} <span class="tag warning">to verify</span>{% endif %}</td></tr>
   {% endfor %}
   </tbody>
-</table>
+</table>{% endif %}
+{% if g.warnings %}<h3 class="err-warnings">Warnings</h3>
+<table class="entry-errors entry-warnings">
+  <thead><tr><th class="c-msg">Warning message</th><th>Behaviour</th><th>When</th></tr></thead>
+  <tbody>
+  {% for x in g.warnings %}
+  <tr><td><code>{{ x.error.message }}</code></td><td class="nowrap">{{ x.behaviour }}</td>
+      <td>{% for f in x.forms %}<span class="tag">{{ f }}</span> {% endfor %}{{ (x.cause)|mdi }}{% if not x.verified %} <span class="tag warning">to verify</span>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>{% endif %}
 {% endfor %}
 {% else %}
 {% if e.no_errors %}<p class="note">This statement cannot cause errors.</p>{% else %}<p class="note"><span class="tag warning">errors not recorded</span></p>{% endif %}
