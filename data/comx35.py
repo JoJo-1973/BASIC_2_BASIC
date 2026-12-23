@@ -59,9 +59,9 @@ DIALECTS = [
           notes="The BASIC of the ROM V1.00, with its words, errors and tables, read in the ROM and in the Introduction manual [2]. "
                 "The versions V1.01 to V1.03 of the ROM are the same dialect. Line numbers up to 65534 are accepted; 65535 corrupts the screen (a known bug of this ROM, fixed in later releases) and 65536 wraps to line 0 (TESTED on the Emma 02)."),
      [L_CORE], [(COMX35, 1, "ROM")]),
-    # The family of the expansion box (id fixed by comx35_expbox.py: DIALECT_EXP = ID + 70001). The row and the core are here
-    # because comx35_dos.sql (procedures) loads before comx35_expbox.sql; the box layer and the optional layers of the
-    # cards (DOS, printer, 80 columns) are stacked on it by comx35_expbox.py and comx35_zmodules.py.
+    # The family of the expansion box (id fixed by comx35_030_expbox.py: DIALECT_EXP = ID + 70001). The row and the core are here
+    # because comx35_020_dos.sql (procedures) loads before comx35_030_expbox.sql; the box layer and the optional layers of the
+    # cards (DOS, printer, 80 columns) are stacked on it by comx35_030_expbox.py and comx35_100_modules.py.
     (dict(id=ID + 70001, code="COMX35_BASIC_V100_EXPBOX", name="COMX BASIC",
           version="V1.00 (Expansion Box)", author="COMX World Operations", year=None,
           description="The COMX-35 BASIC with the expansion box, which adds the CARD statement and lets a disk controller, a printer interface and an 80-column board be fitted.",
@@ -1499,38 +1499,31 @@ CHARACTER_CODE_ID = ID + 4000
 
 def screen_code_rows():
     for c in range(256):
-        yield dict(id=SCREEN_CODE_ID + c, machine_id=COMX35, code=c, glyph_code=c & 0x7F, inverse=0,
-                   notes=("Bit 7 clear: character shown in the first half of the colour indexes (output of the computer: "
-                          "black, blue, green, cyan)." if c < 128 else
-                          "Bit 7 set: same glyph as code %d, colour indexes of the second half (red, magenta, yellow, white: "
-                          "the colours of the keyboard echo). Manual A.2 shows the same shapes with the colour column "
-                          "w/Y/M/R instead of c/G/B/Blk. The role of bit 7 as the CDP1869 PCB line is INFERRED from the manual." % (c - 128)))
+        yield dict(id=SCREEN_CODE_ID + c, machine_id=COMX35, code=c, glyph_code=c & 0x7F, inverse=0, notes=None)
+
+COLOUR_NOTE = ("Bits 7 and 6 of each row of a glyph are not printed: read as an index 0 to 3 (CCB1, CCB0) they select the colour of the palette "
+               "that draws the row. [5] Table 3. Bit 7 of the screen code is taken as the PCB line of the CDP1869 and selects the second half of the "
+               "palette (INFERRED). [2] app. A.2")
 
 CC_CONTROL = {   # code: (name in the manual or None, action, notes)
     0x80: ("Vertical tab", "Moves the cursor up one row.",
            "ROM table entry `$041C`. TESTED in Emma (2026-12-04): the next character appears one row up in the same column."),
     0x81: ("Cursor left", "Moves the cursor one column to the right.",
-           "The manual (A.2) calls code 129 cursor left, but the ROM table entry `$0373` increments the column and TESTED in the Emma emulator "
-           "(2026-12-04, COMX_cursor_codes_test.bas): the cursor moves one column to the RIGHT. The manual's label is wrong or "
-           "the two directions are swapped; not checked on a real machine."),
+           "Manual A.2 calls code 129 cursor left, but the cursor moves one column to the RIGHT. TESTED in Emma; not checked on a real machine."),
     0x82: ("Line feed", "Moves the cursor down one row.",
            "ROM `$032C`. TESTED in Emma (2026-12-04): the next character appears one row down in the same column."),
     0x83: ("Cursor right", "Moves the cursor one column to the left.",
-           "The manual (A.2) calls code 131 cursor right, but the ROM table entry `$0357` decrements the column and TESTED in the Emma emulator "
-           "(2026-12-04): the cursor moves one column to the LEFT (the X overwrote the last character). Not checked on a real machine."),
+           "Manual A.2 calls code 131 cursor right, but the cursor moves one column to the LEFT. TESTED in Emma; not checked on a real machine."),
     0x84: ("Carriage return", "Moves the cursor to the start of the row.",
-           "ROM `$0322`; TESTED in Emma 2026-12-04: the next character appears in column 0 of the same row. Also handled before the table: the print routine compares the code with `$0D`."),
+           "TESTED in Emma: the next character appears in column 0 of the same row."),
     0x85: ("Clear to end of screen", "Blanks from the cursor to the end of the screen.",
            "ROM routine `$0441-$0463` writes spaces up to the pointer in RB, then restores the cursor. TESTED in Emma (2026-12-04, COMX_clear_test.bas)."),
     0x86: (None, "Moves the cursor one column to the left.",
-           "As output the ROM table entry is `$0357` (same as `$83`) and TESTED in Emma (2026-12-04): the cursor moves one column to the left. "
-           "The 80-column board treats the same code as a delete (one column left and a space), see its layer."),
+           "As output it moves the cursor one column to the left, like code 131. TESTED in Emma. The 80-column board treats it as a delete, see its layer."),
     0x0A: (None, "Moves the cursor down one row.",
-           "Manual A.2 shows a graphic symbol for code 10, but the print routine (ROM `$0258`) compares the code with `$0D` and then with `$0A` before anything else "
-           "(`XRI 0D; LBZ 0322; XRI 07; LBZ 032C`): the same as code 130. The symbol is reachable only as screen code (not through PRINT). Read from the ROM, not run."),
+           "Manual A.2 shows a graphic symbol for code 10, but the ROM treats it as a cursor move down, like code 130. The symbol is reachable only as a screen code. INFERRED from the ROM."),
     0x0D: (None, "Moves the cursor to the start of the row.",
-           "Manual A.2 shows a graphic symbol for code 13, but the print routine (ROM `$0258`) tests `$0D` first and branches to `$0322`: "
-           "the same as code 132. The symbol is reachable only as screen code (not through PRINT). Read from the ROM, not run."),
+           "Manual A.2 shows a graphic symbol for code 13, but the ROM treats it as a carriage return, like code 132. The symbol is reachable only as a screen code. INFERRED from the ROM."),
 }
 # Codes the 80-column board treats differently: the core rows are the 40-column ones (mode COLUMNS_40), the rows of the board are COLUMNS_80.
 CC_COLUMNS_40 = {2, 6, 8, 10, 12, 13, 17, 20, 0x84, 0x85, 0x86}
@@ -1732,12 +1725,27 @@ KEY_CODE_ROWS = (
     + [("SHIFT-" + chr(c - 32), c, "SHIFT", chr(c - 32)) for c in range(97, 123)])
 
 
+CHARSET_SELECTION = {
+    "COMX35_40COL_V100": "Fixed in the ROM V1.00: the set of the machine, with no choice.",
+    "COMX35_40COL_V101_V103": "Fixed in the ROM V1.01, V1.02 or V1.03: the set of the machine, with no choice.",
+    "COMX35_40COL_V104": "Fixed in the ROM V1.04: the set of the machine, with no choice.",
+    "COMX35_80COL_V10": "The 80-column board hooks, installed by the ROM v1.0 of the board; [[CNTL]] + [[Q]] returns to 40 columns.",
+    "COMX35_80COL_V11": "The 80-column board hooks, installed by the ROM v1.1 of the board; [[CNTL]] + [[Q]] returns to 40 columns.",
+}
+# ROM sets and the dialects of their ROM version (the dialects stacked on the core layer carry the core ROM V1.00 to V1.03); the
+# sets of the 80-column board have no row: they belong to the board, any dialect
+CHARSET_DIALECTS = {
+    ID + 301: (ID + 1, ID + 50001, ID + 70001, ID + 90001),
+    ID + 302: (ID + 1, ID + 50001, ID + 70001, ID + 90001),
+    ID + 303: (ID + 10001,),
+}
+
+
 def charset_row(cs):
     r = dict(id=cs["id"], machine_id=COMX35, code=cs["code"], name=cs["name"], base_charset_id=cs.get("base"), language=None,
              width=cs["width"], height=cs["height"], description=cs["description"])
     r.update(variant_kind="REVISION" if cs.get("base") else None, is_default=0 if cs["code"].startswith("COMX35_80COL") else 1,
-             selection=("The 80-column board hooks, installed by its ROM; [[CNTL]] + [[Q]] returns to 40 columns."
-                        if cs["code"].startswith("COMX35_80COL") else None))
+             selection=CHARSET_SELECTION[cs["code"]])
     if cs["color"]:
         r.update(color_mode="row_bits", dot_bits="5-0", color_bits="7-6", default_palette_id=DEFAULT_PALETTE)
     else:
@@ -1776,10 +1784,10 @@ LOGO_INTRO = ("Character of the start-up logo (COMX in large letters) drawn by t
               "expanded video mode (double width and height, 20 columns). ")
 GLYPH_LOGO = {
     0x78: ("Logo, upper line", "Green line in row 6 of the cell; shown 7 times side by side above the letters. "),
-    0x79: ("Logo, letter C", "Cyan letter C, 8 rows tall. "),
-    0x7A: ("Logo, letter O", "Letter O; the logo uses it as screen code $FA (bit 7 set), so it is yellow. "),
-    0x7B: ("Logo, letter M", "Letter M; the logo uses it as screen code $FB (bit 7 set), so it is magenta. "),
-    0x7C: ("Logo, letter X", "Letter X; the logo uses it as screen code $FC (bit 7 set), so it is red. "),
+    0x79: ("Logo, large piece 1", "First piece of the large logo, the letter C in cyan, 8 rows tall. "),
+    0x7A: ("Logo, large piece 2", "Second piece, the letter O; the logo uses it as screen code $FA (bit 7 set), so it is yellow. "),
+    0x7B: ("Logo, large piece 3", "Third piece, the letter M; the logo uses it as screen code $FB (bit 7 set), so it is magenta. "),
+    0x7C: ("Logo, large piece 4", "Fourth piece, the letter X; the logo uses it as screen code $FC (bit 7 set), so it is red. "),
     0x7D: ("Logo, lower line", "Green line in row 3 of the cell; shown 7 times side by side below the letters. "),
 }
 
@@ -1992,12 +2000,11 @@ def generate():
         w(row("character_mode", cm))
     for cc in character_code_rows():
         w(row("character_code", cc))
-    w("INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, %d, 'COMPLETE', "
-      "'Codes 0-255 -> glyph code & $7F; bit 7 selects the colour half (INFERRED from the manual, not tested).' "
-      "FROM table_kind WHERE code = 'SCREEN_CODES';" % COMX35)
-    w("INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, %d, 'COMPLETE', "
-      "'Codes 0-255 from manual A.2 and the ROM print routine; two output control codes disagree with the manual (see notes).' "
-      "FROM table_kind WHERE code = 'CHARACTER_CODES';" % L_CORE)
+    w("INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, %d, 'COMPLETE', %s "
+      "FROM table_kind WHERE code = 'SCREEN_CODES';" % (COMX35, q("Codes 0-255 -> glyph code & $7F. " + COLOUR_NOTE)))
+    w("INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, %d, 'COMPLETE', %s "
+      "FROM table_kind WHERE code = 'CHARACTER_CODES';"
+      % (L_CORE, q("Codes 0-255 from manual A.2 and the ROM print routine; two output control codes disagree with the manual (see notes). " + COLOUR_NOTE)))
     for hx, name, role, payload, notes in INTERNAL_TOKENS:
         w(row("internal_token", dict(id=INTERNAL_ID[hx], layer_id=L_CORE, machine_id=None, hex_value=hx, name=name,
                                      role=role, payload=payload, notes=notes, evidence="INFERRED", operation="ADD",

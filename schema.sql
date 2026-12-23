@@ -711,6 +711,22 @@ CREATE TABLE key_code (
     hw_code       INTEGER CHECK (hw_code >= 0),
     hw_x          INTEGER CHECK (hw_x >= 0),
     hw_y          INTEGER CHECK (hw_y >= 0),
+    -- Place of the key in the keyboard SCHEME (what the site draws), apart from the matrix: x to the right, y downwards, in units
+    -- of one ordinary key, in steps of a quarter of a unit (staggered rows: 0.25, 0.5, 0.75 ...; the Apple-1 pads give quarters). layout_width = width of the key in the same
+    -- unit (space bar 6, SHIFT 2.5), NULL = 1. Both coordinates or none. A scheme, not a scale drawing; the evidence is in
+    -- key_position_evidence. Two physical keys on the same matrix point (left and right SHIFT) have the same hw_x/hw_y and
+    -- different layout_x/layout_y.
+    layout_x      REAL CHECK (layout_x >= 0 AND layout_x * 4 = CAST(layout_x * 4 AS INTEGER)),
+    layout_y      REAL CHECK (layout_y >= 0 AND layout_y * 4 = CAST(layout_y * 4 AS INTEGER)),
+    layout_width  REAL CHECK (layout_width > 0 AND layout_width * 4 = CAST(layout_width * 4 AS INTEGER)),
+    -- Which of several physical keys with the same label this row is: 'LEFT' / 'RIGHT' (the two SHIFT), or a short word that says
+    -- what the key is when the label is the same ('EXPONENT' for the E key of the FX-700P, 'MODIFIER' for its S and F keys);
+    -- NULL = the only key with that label. The planes of the other keys still use the label printed on the cap ('SHIFT').
+    -- Each physical key has its own rows.
+    key_instance  TEXT    CHECK (key_instance IS NULL OR (length(key_instance) > 0 AND key_instance = upper(key_instance))),
+    -- 1 = the legend of this row is the one printed on the keycap (letters, digits, some symbols): the main plane of the
+    -- keyboard grid. At most one plane per key and machine should have it; none = the site uses the first plane.
+    is_keycap     INTEGER NOT NULL DEFAULT 0 CHECK (is_keycap IN (0,1)),
     -- 1 = modifier key (SHIFT, CTRL, ALT...): one row of its own, modifier NULL;
     -- it has hw_* only if the hardware sees it.
     is_modifier   INTEGER NOT NULL DEFAULT 0 CHECK (is_modifier IN (0,1)),
@@ -726,7 +742,19 @@ CREATE TABLE key_code (
     redefines_id  INTEGER REFERENCES key_code(id),
     CHECK (is_special = 0 OR (is_modifier = 0 AND code IS NULL)),
     CHECK ((hw_x IS NULL) = (hw_y IS NULL)),
-    CHECK (hw_code IS NULL OR hw_x IS NULL)
+    CHECK (hw_code IS NULL OR hw_x IS NULL),
+    CHECK ((layout_x IS NULL) = (layout_y IS NULL)),
+    CHECK (layout_width IS NULL OR layout_x IS NOT NULL)
+) STRICT;
+
+-- Where the scheme of a keyboard (layout_x, layout_y, layout_width) comes from: one row per keyboard (machine). MATRIX = derived
+-- from the hardware key matrix, PHOTO / DIAGRAM = read on a photograph or a drawing of the keyboard (approximate, a scheme).
+CREATE TABLE key_position_evidence (
+    machine_id  INTEGER PRIMARY KEY REFERENCES machine(id) ON DELETE CASCADE,
+    evidence    TEXT    NOT NULL CHECK (evidence IN ('MATRIX','PHOTO','DIAGRAM')),
+    source_id   INTEGER REFERENCES source(id),
+    page        TEXT,
+    notes       TEXT
 ) STRICT;
 
 
@@ -865,7 +893,10 @@ CREATE TABLE color_space (
 -- E.g. C128: 'C128_UPPER_GFX' (base) <- 'C128_UPPER_GFX_DE' (language 'de').
 CREATE TABLE charset (
     id               INTEGER PRIMARY KEY,
-    machine_id       INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    -- Owner, exactly one: a machine, or a hardware module that is one device on every machine that hosts it (Teletype ASR-33: user
+    -- decision 2026-12-23, the sets are shown on every machine with the module: v_machine_charset).
+    machine_id       INTEGER REFERENCES machine(id) ON DELETE CASCADE,
+    hardware_module_id INTEGER REFERENCES hardware_module(id) ON DELETE CASCADE,
     code             TEXT    NOT NULL,            -- 'ZX80_ROM'
     name             TEXT    NOT NULL,
     base_charset_id  INTEGER REFERENCES charset(id),   -- set it inherits from
@@ -895,12 +926,31 @@ CREATE TABLE charset (
     color_bits       TEXT,                        -- bits of the row byte that hold the color index: '7-6'
     default_palette_id INTEGER REFERENCES palette(id),
     UNIQUE (machine_id, code),
+    UNIQUE (hardware_module_id, code),
+    CHECK ((machine_id IS NULL) <> (hardware_module_id IS NULL)),
     CHECK (base_charset_id IS NULL OR base_charset_id <> id),
     CHECK (base_charset_id IS NOT NULL OR variant_kind IS NULL),
     CHECK (color_mode <> 'row_bits' OR (color_bits IS NOT NULL AND dot_bits IS NOT NULL)),
     CHECK (color_mode = 'row_bits' OR (color_bits IS NULL AND dot_bits IS NULL)),
     CHECK (color_mode <> 'none' OR default_palette_id IS NULL)
 ) STRICT;
+
+-- The dialects a character set belongs to, when it is tied to some of them (COMX-35: each ROM version has its own set; the
+-- sets of the 80-column board belong to the board, any dialect). No row = the set is shown on every dialect of the machine.
+-- The dialect must be hosted by the machine of the set (v_charset_dialect_problem).
+CREATE TABLE charset_dialect (
+    charset_id  INTEGER NOT NULL REFERENCES charset(id) ON DELETE CASCADE,
+    dialect_id  INTEGER NOT NULL REFERENCES dialect(id),
+    PRIMARY KEY (charset_id, dialect_id)
+) STRICT;
+
+-- Must be empty: a character set tied to a dialect that no machine showing the set hosts.
+CREATE VIEW v_charset_dialect_problem AS
+SELECT cd.charset_id, cd.dialect_id
+FROM charset_dialect cd
+JOIN charset c ON c.id = cd.charset_id
+WHERE NOT EXISTS (SELECT 1 FROM v_machine_charset ms JOIN machine_dialect md ON md.machine_id = ms.machine_id
+                  WHERE ms.charset_id = c.id AND md.dialect_id = cd.dialect_id);
 
 -- Glyphs of a character set: one bitmap per glyph number (position in the
 -- character set). bitmap: one row per group of bytes, in hexadecimal, bit 7 =
@@ -934,7 +984,7 @@ CREATE TABLE glyph (
     CHECK (no_unicode = 0 OR (unicode IS NULL AND unicode_name IS NULL)),
     CHECK (unicode IS NULL OR unicode_name IS NOT NULL),
     CHECK ((unicode_pua IS NULL) = (pua_name IS NULL)),
-    CHECK (unicode_pua IS NULL OR (no_unicode = 1 AND unicode IS NULL AND unicode_name IS NULL AND inverse_of IS NULL
+    CHECK (unicode_pua IS NULL OR (no_unicode = 1 AND unicode IS NULL AND unicode_name IS NULL
                                    AND length(unicode_pua) = 1 AND unicode(unicode_pua) BETWEEN 983040 AND 1048573))
 ) STRICT;
 
@@ -942,11 +992,13 @@ CREATE TABLE glyph (
 -- A glyph is accounted for when it has a Unicode code point (unicode), or has been
 -- reviewed and has no equivalent (no_unicode = 1; with_pua counts those that have a project private-use code point,
 -- a subset of no_equivalent), or is a copy of another glyph in
--- inverse video (inverse_of: the normal glyph carries the Unicode). The others are to do.
+-- inverse video (inverse_of). Since 2026-12-23 an inverse glyph is classified like any other: either unicode (the complement is a
+-- character that exists; the inverse of a blank is U+2588) or unicode_pua with pua_name 'B2B INVERSE <name of the original>', never
+-- both; until classified it is to do.
 CREATE VIEW v_glyph_unicode_todo AS
 SELECT g.charset_id, c.name AS charset_name, g.code, g.bitmap, g.name
 FROM glyph g JOIN charset c ON c.id = g.charset_id
-WHERE g.unicode IS NULL AND g.no_unicode = 0 AND g.inverse_of IS NULL;
+WHERE g.unicode IS NULL AND g.no_unicode = 0;
 
 CREATE VIEW v_glyph_unicode_coverage AS
 SELECT c.id AS charset_id, c.name AS charset_name,
@@ -954,8 +1006,8 @@ SELECT c.id AS charset_id, c.name AS charset_name,
        COALESCE(SUM(g.unicode IS NOT NULL), 0)                               AS with_unicode,
        COALESCE(SUM(g.no_unicode = 1), 0)                                    AS no_equivalent,
        COALESCE(SUM(g.unicode_pua IS NOT NULL), 0)                           AS with_pua,
-       COALESCE(SUM(g.inverse_of IS NOT NULL AND g.unicode IS NULL AND g.no_unicode = 0), 0) AS inverse_copy,
-       COALESCE(SUM(g.unicode IS NULL AND g.no_unicode = 0 AND g.inverse_of IS NULL), 0)     AS to_do
+       COALESCE(SUM(g.inverse_of IS NOT NULL AND g.unicode IS NULL AND g.no_unicode = 0), 0) AS inverse_copy,   -- inverse glyphs not classified yet (a subset of to_do)
+       COALESCE(SUM(g.unicode IS NULL AND g.no_unicode = 0), 0)                               AS to_do
 FROM charset c LEFT JOIN glyph g ON g.charset_id = c.id
 GROUP BY c.id;
 
@@ -994,7 +1046,9 @@ END;
 -- each one shows. Codes missing from the table are not used.
 CREATE TABLE screen_code (
     id          INTEGER PRIMARY KEY,
-    machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    -- Owner, exactly one: a machine, or a hardware module (the screen codes of the ASR-33 print head: v_machine_screen_code).
+    machine_id  INTEGER REFERENCES machine(id) ON DELETE CASCADE,
+    hardware_module_id INTEGER REFERENCES hardware_module(id) ON DELETE CASCADE,
     code        INTEGER NOT NULL CHECK (code >= 0),
     -- The mode (kind DISPLAY: 40/80 columns) in which the screen code means this; NULL = in every mode.
     mode_id     INTEGER REFERENCES character_mode(id),
@@ -1007,12 +1061,32 @@ CREATE TABLE screen_code (
     hw_interpreted INTEGER NOT NULL DEFAULT 0 CHECK (hw_interpreted IN (0,1)),
     hw_effect   TEXT,
     selects_charset_id INTEGER REFERENCES charset(id),  -- the set the glyphs that follow in the row are taken from (SAA5050 graphics)
+    -- When several character codes print this screen code (Commodore), the one the popup of the glyph shows first. It is NOT
+    -- the lowest code. NULL = not chosen. Must be a character code of the machine whose screen_code is this one
+    -- (v_screen_code_problem).
+    primary_character_code INTEGER CHECK (primary_character_code >= 0),
     notes       TEXT,
+    CHECK ((machine_id IS NULL) <> (hardware_module_id IS NULL)),
     CHECK (glyph_code IS NOT NULL OR hw_interpreted = 1),
     CHECK (hw_interpreted = 1 OR (hw_effect IS NULL AND selects_charset_id IS NULL))
 ) STRICT;
 CREATE UNIQUE INDEX ux_screen_code_all  ON screen_code(machine_id, code) WHERE mode_id IS NULL;
 CREATE UNIQUE INDEX ux_screen_code_mode ON screen_code(machine_id, code, mode_id) WHERE mode_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_screen_code_module_all  ON screen_code(hardware_module_id, code) WHERE hardware_module_id IS NOT NULL AND mode_id IS NULL;
+CREATE UNIQUE INDEX ux_screen_code_module_mode ON screen_code(hardware_module_id, code, mode_id) WHERE hardware_module_id IS NOT NULL AND mode_id IS NOT NULL;
+
+-- The character sets and the screen codes a machine shows: its own and those of the hardware modules it hosts.
+CREATE VIEW v_machine_charset AS
+SELECT machine_id, id AS charset_id, 'MACHINE' AS source, NULL AS hardware_module_id FROM charset WHERE machine_id IS NOT NULL
+UNION ALL
+SELECT mm.machine_id, c.id, 'MODULE', c.hardware_module_id
+FROM charset c JOIN machine_hardware_module mm ON mm.hardware_module_id = c.hardware_module_id;
+
+CREATE VIEW v_machine_screen_code AS
+SELECT machine_id, id AS screen_code_id, 'MACHINE' AS source, code, mode_id FROM screen_code WHERE machine_id IS NOT NULL
+UNION ALL
+SELECT mm.machine_id, sc.id, 'MODULE', sc.code, sc.mode_id
+FROM screen_code sc JOIN machine_hardware_module mm ON mm.hardware_module_id = sc.hardware_module_id;
 
 -- Color attributes (MACHINE scope), next to the color codes (table color):
 -- e.g. INK, PAPER, BRIGHT, FLASH on the ZX Spectrum.
@@ -2453,21 +2527,35 @@ FROM candidates WHERE rn = 1;
 -- Character codes of a dialect rebuilt from its layers.
 CREATE VIEW v_dialect_character_code AS
 WITH candidates AS (
-    SELECT dl.dialect_id, c.id AS character_code_id, c.layer_id, c.code, c.mode, c.operation,
-           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, c.code, c.mode
+    SELECT dl.dialect_id, c.id AS character_code_id, c.layer_id, c.code, c.mode, c.mode_id, c.operation,
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, c.code, c.mode, c.mode_id
                               ORDER BY dl.position DESC) AS rn
     FROM dialect_layer dl
     JOIN character_code c ON c.layer_id = dl.layer_id
 )
-SELECT dialect_id, character_code_id, layer_id, code, mode
+SELECT dialect_id, character_code_id, layer_id, code, mode, mode_id
 FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
+
+-- Character codes of a machine: those of each dialect it hosts (v_dialect_character_code, rebuilt from the layers) and those of
+-- the firmware of the machine and of its hardware modules (Teletype ASR-33, WozMon, ...). source DIALECT or FIRMWARE.
+CREATE VIEW v_machine_character_code AS
+SELECT md.machine_id, 'DIALECT' AS source, md.dialect_id, NULL AS firmware_id,
+       dc.character_code_id, dc.layer_id, dc.code, dc.mode_id
+FROM machine_dialect md
+JOIN v_dialect_character_code dc ON dc.dialect_id = md.dialect_id
+UNION ALL
+SELECT fm.machine_id, 'FIRMWARE', NULL, fm.firmware_id, c.id, NULL, c.code, c.mode_id
+FROM (SELECT f.machine_id, f.id AS firmware_id FROM firmware f WHERE f.machine_id IS NOT NULL
+      UNION
+      SELECT m.machine_id, m.firmware_id FROM v_machine_module m WHERE m.firmware_id IS NOT NULL) fm
+JOIN character_code c ON c.firmware_id = fm.firmware_id AND c.operation <> 'REMOVE';
 
 -- Keyboard codes, musical notes and program line layout of a dialect,
 -- rebuilt from its layers.
 CREATE VIEW v_dialect_key_code AS
 WITH candidates AS (
     SELECT dl.dialect_id, k.id AS key_code_id, k.layer_id, k.operation,
-           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, k.key, k.modifier, k.machine_id
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, k.key, k.key_instance, k.modifier, k.plane_state, k.machine_id
                               ORDER BY dl.position DESC) AS rn
     FROM dialect_layer dl
     JOIN key_code k ON k.layer_id = dl.layer_id
@@ -2595,8 +2683,10 @@ SELECT md.machine_id, md.dialect_id, s.id AS charset_id, s.code AS charset_code,
 FROM machine_dialect md
 JOIN v_dialect_character_code dc ON dc.dialect_id = md.dialect_id
 JOIN character_code c            ON c.id = dc.character_code_id
-JOIN charset s                   ON s.machine_id = md.machine_id
-LEFT JOIN screen_code sc         ON sc.machine_id = md.machine_id AND sc.code = c.screen_code
+JOIN v_machine_charset ms        ON ms.machine_id = md.machine_id
+JOIN charset s                   ON s.id = ms.charset_id
+LEFT JOIN v_machine_screen_code msc ON msc.machine_id = md.machine_id AND msc.code = c.screen_code
+LEFT JOIN screen_code sc         ON sc.id = msc.screen_code_id
 LEFT JOIN v_effective_glyph g    ON g.charset_id = s.id AND g.code = sc.glyph_code;
 
 -- Notes derived from the dialect features (view v_entry_feature_note): each
@@ -3246,7 +3336,16 @@ SELECT id AS character_code_id, layer_id, firmware_id, code, name FROM character
 -- screen code that is hardware-interpreted and has a glyph, or a UNUSED code that says DEFAULT_GLYPH with no screen code.
 CREATE VIEW v_screen_code_problem AS
 SELECT id AS screen_code_id, machine_id, code, 'hw_interpreted with a glyph' AS problem
-FROM screen_code WHERE hw_interpreted = 1 AND glyph_code IS NOT NULL;
+FROM screen_code WHERE hw_interpreted = 1 AND glyph_code IS NOT NULL
+UNION ALL
+SELECT NULL, machine_id, code, 'screen code defined by the machine and by one of its modules'
+FROM v_machine_screen_code GROUP BY machine_id, code, mode_id HAVING COUNT(DISTINCT source) > 1
+UNION ALL
+SELECT sc.id, sc.machine_id, sc.code, 'primary_character_code does not print this screen code'
+FROM screen_code sc
+WHERE sc.primary_character_code IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM character_code c WHERE c.code = sc.primary_character_code AND c.screen_code = sc.code
+                  AND c.operation <> 'REMOVE');
 
 -- The keys to press to get a character code, derived from the keyboard law (no stored sequences): one row per key
 -- (and plane) that gives the code. Combined with the modifier(s) of the plane it is the typing sequence.

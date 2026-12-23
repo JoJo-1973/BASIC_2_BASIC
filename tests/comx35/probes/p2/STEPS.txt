@@ -29,7 +29,7 @@ Note: the slot 1 ROM of this XML is f&m.printer.1.2.bin; the manual card ROM is 
 
 ROUND 4 (17/12/2026): results of round 3 explained
 Round 3 (user): CARD P1 gives READY and the output stays on the screen; CALL (@C050) resets the machine while the key file keeps going; ESC closes Emma; no printout.txt.
-Reading: the card entries are PMODE0 = printer OFF (n = 0 = CARD P1 = CALL (@C050)), PMODE1 = printer on (n = 1 = CARD P2 = CALL (@C060)), PMODE3 = printer on with the TV (n = 3 = CARD P4); see data/comx35_firmware.py and the printer analysis. So round 3 only switched the printer off, which is why nothing changed (the reset after CALL (@C050) is unexplained: write it down as it is).
+Reading: the card entries are PMODE0 = printer OFF (n = 0 = CARD P1 = CALL (@C050)), PMODE1 = printer on (n = 1 = CARD P2 = CALL (@C060)), PMODE3 = printer on with the TV (n = 3 = CARD P4); see data/comx35_040_firmware.py and the printer analysis. So round 3 only switched the printer off, which is why nothing changed (the reset after CALL (@C050) is unexplained: write it down as it is).
 Two variants (same setup: b2b_p2d.xml, b2b_p2e.xml to data\Xml\Comx; p2d.key.txt, p2e.key.txt to data\Comx\b2b\p2\):
   d: CARD P2 (printer on, text only: the screen should show nothing of what follows)
   e: CARD P4 (printer on with TV: the text appears on screen AND goes to the printer)

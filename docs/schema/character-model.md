@@ -52,4 +52,7 @@ The screen is a map of glyph indexes; the screen code is the index written in th
 ## Checks
 
 - `v_character_code_legacy`: rows to migrate (TOKEN).
-- `v_screen_code_problem`: must be empty (hardware-interpreted code with a glyph).
+- `v_screen_code_problem`: must be empty (hardware-interpreted code with a glyph; `primary_character_code` that is not a character code printing that screen code).
+- `screen_code.primary_character_code`: when several character codes print one screen code (Commodore), the one the popup of the glyph shows first; not necessarily the lowest. NULL = not chosen.
+- `v_machine_character_code`: the character codes of a machine, from its dialects (layers resolved, `source` DIALECT) and from the firmware of the machine and its modules (`source` FIRMWARE), with `mode_id`. `v_dialect_character_code` has `mode_id` too and resolves the layers per code and mode.
+- Keyboard: `hw_x`, `hw_y`, `hw_code` are the MATRIX (what the hardware sees); the drawing of the keyboard is `layout_x`, `layout_y` (units of one key, steps of a quarter unit for staggered rows) and `layout_width`; `key_instance` (LEFT / RIGHT, or a short upper-case word such as EXPONENT) tells apart two physical keys with the same label, which may share a matrix point (left and right SHIFT). `is_keycap` marks the keycap plane. The evidence of the scheme is one row of `key_position_evidence` (MATRIX, PHOTO or DIAGRAM, source, page). Without a scheme the key has none: nothing is invented.

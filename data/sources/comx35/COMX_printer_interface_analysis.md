@@ -5,4 +5,4 @@ Sources: `comxprinterinterfacemanual.pdf` (Dutch, 4 scanned sheets, read on the 
 - Settings RAM `$41B0-$41B3` (defaults `$02 $16 $08 $05` from the V2.00 ROM `$C7FC-$C7FF`), flag `$41AE`. In `printer.bin` V1.00 these ROM bytes are `$FF`.
 - Programs: memory dump `$C109`, copy `$C10C`, modify `$C10F` (table at `$C100`, three more unnamed entries).
 - `f&m.printer.1.2.bin` (4 KB) is the F&M variant (TABELSEL, CHARACTER, RECALL, turbo tape): to be seen with the F&M task.
-- Database: layer `COMX35_PRINTER_layer` (id 580001), generator `data/comx35_printer.py`; resolves the P7/P9/P11 question of the expansion box layer.
+- Database: layer `COMX35_PRINTER_layer` (id 580001), generator `data/comx35_060_printer.py`; resolves the P7/P9/P11 question of the expansion box layer.

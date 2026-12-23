@@ -1,8 +1,8 @@
 ﻿percorso;byte;righe;titolo;proprietario_proposto;destinazione_proposta;azione_proposta;stato;n_decisioni;n_aperti;md5
 PROJECT.md;8727;75;BASIC 2 BASIC: working rules;Documentazione;PROJECT.md -> thin + docs/;riorganizzare;in corso;13;2;1fbe7840443e9fc39fd85c43afb6c56c
 README.md;2245;50;BASIC 2 BASIC;Documentazione;rules (README del repository);resta, indicizzare;attivo;1;0;55bffa844892db13edf6648be138bfdd
-data/sources/MANUALS.md;7108;156;Technical documentation on disk: inventory for the chats;da_decidere;da_rivedere;da_rivedere;da_verificare;0;0;c18bce0128983a4f5e85b3a0afe31e9e
-data/sources/README.md;4287;41;data/sources;da_decidere;da_rivedere;da_rivedere;da_verificare;0;0;356bd3fd1d09bfda46506d7ca141239d
+data/sources/MANUALS.md;7260;159;Technical documentation on disk: inventory for the chats;da_decidere;da_rivedere;da_rivedere;da_verificare;0;0;4107eb36cf6be35ffb514dce3f26b2b0
+data/sources/README.md;4442;41;data/sources;da_decidere;da_rivedere;da_rivedere;da_verificare;0;0;4d349fd48a84531bdc92e7cbab14d4e1
 data/sources/altair/BASIC_8K_Ver_2-0_memory_map.md;14142;297;Altair 8K BASIC 2.0: memory layout and language;altair;systems/altair (analisi, link);resta, linkare dal dossier;attivo;0;2;b2e652d33d18a5e3a656eee802f7643f
 data/sources/altair/BASIC_Ver_1-0_memory_map.md;11516;242;Altair BASIC 1.0 — memory layout;altair;systems/altair (analisi, link);resta, linkare dal dossier;attivo;0;0;03a3325b9ee54d042e6c246bb428aad4
 data/sources/comx35/COMX_80col_analysis.md;1979;12;COMX-35 80-column board: analysis (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;8f2adffda3097d490bfc83cb8abd31df
@@ -11,30 +11,30 @@ data/sources/comx35/COMX_BASIC_V1.00_dispatch_and_video.md;18597;185;COMX BASIC 
 data/sources/comx35/COMX_BASIC_V1.00_errors_by_statement.md;4084;57;COMX BASIC V1.00: ROM errors per statement against the manual (appendix A.1);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;e6c4cbc86ae68c9f3ab89cc35130db2b
 data/sources/comx35/COMX_BASIC_V1.00_syntax_draft.md;19969;156;COMX BASIC V1.00: syntax draft from the Introduction manual ver2 (2026-12-04);comx35;systems/comx35 (bozza);verificare, poi decidere;bozza;0;0;a2c8aa8d13eb07570b766f5970dacbd1
 data/sources/comx35/COMX_CTONE_test_results.md;6147;43;CTONE test (Emma emulator, 2026-12-04);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;2;0;7ece7b124260a85edc178313a739dd72
-data/sources/comx35/COMX_DOS_commands_analysis.md;10647;64;COMX-35 DOS commands — first reading of the DOS Technical Manual (2026-12-04);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;4;ed4605a55a08aba5a2d44088f9c33a30
+data/sources/comx35/COMX_DOS_commands_analysis.md;10655;64;COMX-35 DOS commands — first reading of the DOS Technical Manual (2026-12-04);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;4;37f5e4f51a935bfffb0949af64a90936
 data/sources/comx35/COMX_DOS_disk_format.md;2156;17;DOS disk format (moved out of the entry notes, 2026-12-13);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;cb8fc3f955b7a5bb8e589be902e5db0c
 data/sources/comx35/COMX_DOS_parser_table_note.md;1265;6;DOS: parser sub-command table and calling the handler (moved out of the entry no;comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;ef727f81f721686e53521cc5f9c68b08
 data/sources/comx35/COMX_FH_BASIC_notes.md;5274;41;F&M BASIC V2.00 per COMX-35 (FMBasicManual.pdf, 4 pagine, olandese);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;654f7a2bbde775f70921e6dd264061e2
-data/sources/comx35/COMX_FM_BASIC_analysis.md;2689;12;F&M BASIC V2.00 for the COMX-35: analysis of the program image (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;1;835758e73db1c3d9ddfc9796a8a10937
+data/sources/comx35/COMX_FM_BASIC_analysis.md;2693;12;F&M BASIC V2.00 for the COMX-35: analysis of the program image (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;1;d0c7caaa1fb34714d7c107c53a50d332
 data/sources/comx35/COMX_PL80_service_manual_notes.md;4451;22;COMX PL-80 service manual: notes (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;1;d780c7270c85d0423cd80d1f4205b107
 data/sources/comx35/COMX_Superboard_firmware_analysis.md;3492;27;COMX-35 Superboard V1.2: analysis of the firmware images (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;508f7ae3f59481709827b20a8f8f5d51
 data/sources/comx35/COMX_Superboard_notes.md;3215;22;COMX-35 Superboard V1.2: notes on the manual (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;3a960310f5e72ddbac7a33a49a4f17f3
 data/sources/comx35/COMX_card_api_analysis.md;13067;105;COMX-35 expansion cards: how BASIC reaches the ROM of a card (CARD and CALL) - a;comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;4;00c5da3ff3726ac4da0b8f979f5f8bf5
 data/sources/comx35/COMX_charsets.md;22204;243;COMX-35 character sets (40 and 80 columns) — extraction from the ROMs (2026-12-0;comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;3;0;63528481026b94ed2bad51542b9bfc01
-data/sources/comx35/COMX_expansion_box_analysis.md;2141;11;COMX-35 expansion box: analysis (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;4325daa9b4433ff9650602b2562cb672
+data/sources/comx35/COMX_expansion_box_analysis.md;2145;11;COMX-35 expansion box: analysis (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;a9fe994d65ea34b40a3f37317376c3b1
 data/sources/comx35/COMX_memory_tests_results.md;5114;38;COMX BASIC V1.00 - memory dumps taken with PEEK in Emma (2026-12-04);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;1;a121fc003e65a46b94e6a1d1249cec93
 data/sources/comx35/COMX_new_manuals_inventory.md;1143;13;Manuali nuovi in sources/comx35 (04/12/2026): inventario iniziale;comx35;systems/comx35 (inventari);resta, da aggiornare;da_aggiornare;0;0;5ef1f7b70db465e772ebcd9afb99daac
-data/sources/comx35/COMX_printer_interface_analysis.md;1277;9;COMX-35 printer interface card: analysis (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;0331bec28c4c7bab477c83564c08afd3
+data/sources/comx35/COMX_printer_interface_analysis.md;1281;9;COMX-35 printer interface card: analysis (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;8c234787abc0be5ca55f4290f8ac7a3d
 data/sources/comx35/COMX_rom_images_inventory.md;2696;23;Immagini ROM e programmi COMX in Emma_02/data/Comx (inventario, 2026-12-04);comx35;systems/comx35 (inventari);resta, da aggiornare;da_aggiornare;1;0;be98cf4a16eb73a536f67868e3f8f102
 data/sources/comx35/COMX_rs232_FM_printer_FM_expansion_identification.md;8725;72;COMX-35: identification of rs232.bin, f&m.printer.1.2.bin, f&m.expansion.3.1.bin;comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;1;2;94267aec6d5b71189b285924fdc966a2
-data/sources/comx35/COMX_thermal_printer_card_analysis.md;2028;9;COMX-35 thermal printer card firmware: analysis of thermal.bin (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;ce150beb9f9706c401fe739afda3840e
+data/sources/comx35/COMX_thermal_printer_card_analysis.md;2032;9;COMX-35 thermal printer card firmware: analysis of thermal.bin (2026-12-05);comx35;systems/comx35 (analisi, link);resta, linkare dal dossier;attivo;0;0;831a621b1d0082f2b5455e02b766fa72
 data/sources/comx35/COMX_web_sources_notes.md;2699;22;"Notes from the comx35.com pages (read 2026-12-04; secondary source)";comx35;systems/comx35 (inventari);resta, da aggiornare;da_aggiornare;0;0;c991990edeaa0d4650236d2a7f28c595
 data/sources/dartmouth/D30_vs_DTSSWin.md;2922;52;D-30 Executive (Phase Four, 5 Oct 1965) vs DTSS-Win shell;dartmouth;systems/dartmouth (analisi, link);resta, linkare dal dossier;attivo;0;0;fb7fcb2cf418bfb215ae8df21b0b355e
 data/sources/lineage/README.md;6380;62;Lineage export (phase 0);Tassonomia;schema/lineage (link);resta, linkare;attivo;3;0;551d6beb9556bb09191016e1628ad7b5
-docs/DECISIONS.md;12201;71;Decision log;Documentazione;docs/;resta;attivo;29;1;e27e7219378c09a0bb301580254f47c6
-docs/INDEX.md;25026;137;Index of the .md files;Documentazione;docs/;resta;attivo;44;6;c154cb31257b9d0621402a44f63bf493
-docs/INDEX_archive.md;6802;52;Index of the .md files;Documentazione;docs/;resta;attivo;4;1;69b8311b5edd3a1e0fc1585dfa912095
-docs/INDEX_sources.md;4814;46;Index of the .md files;Documentazione;docs/;resta;attivo;0;0;d509691515c476534edca300c0253958
+docs/DECISIONS.md;10368;70;Decision log;Documentazione;docs/;resta;attivo;30;0;0de0c6f35cc9270612b8bf1be2ad2fb6
+docs/INDEX.md;25691;140;Index of the .md files;Documentazione;docs/;resta;attivo;52;6;a9cfb7a2b1db303c581e05c5e16a34b8
+docs/INDEX_archive.md;6802;52;Index of the .md files;Documentazione;docs/;resta;attivo;4;1;2c2b7f74e35643df13a1815a4ab6d276
+docs/INDEX_sources.md;4814;46;Index of the .md files;Documentazione;docs/;resta;attivo;0;0;82cbd42dc1d952818f016af858d4bd0a
 docs/OPEN_QUESTIONS.md;2355;20;Open questions;Documentazione;docs/;resta;attivo;0;5;bd17c34d776b4d4d705638eee4d8d028
 docs/STYLE_SITE.md;10433;96;"Style rules of the site (owner: chat ""Interfaccia web"")";Interfaccia web;docs/site/;migra in docs/site/;attivo;6;0;77353234750ad00360590241bcf9700b
 docs/TEMPLATE_DOSSIER.md;2073;56;<Title>;Documentazione;docs/;resta;attivo;5;2;dd965d979a31cdf1764bef4fdce877db
@@ -75,28 +75,30 @@ docs/archive/comx35/COMX_request_to_organizzazione_4.md;3334;41;Proposta per Org
 docs/archive/comx35/COMX_request_to_organizzazione_5.md;3615;30;Richiesta per Organizzazione: azioni mancanti per il COMX BASIC V1.00;Documentazione;docs/;resta;attivo;0;0;fb4e4cbc05dc3f936d1dcc33d6375c8e
 docs/archive/comx35/COMX_risposta_a_documentazione.md;4153;35;Risposta della chat COMX-35 alla chat Documentazione (2026-12-06);Documentazione;docs/;resta;attivo;2;1;48e4211ed990823820a461160b64bb7c
 docs/archive/comx35/COMX_rollout_plan.md;5463;65;Rollout plan: machines and BASIC dialects into the database (2026-12-04);Documentazione;docs/;resta;attivo;2;2;a55a217b33d8523a910fc4326b065b52
-docs/decisions/process.md;10086;60;Decisions: Process: documentation, files, repository, ids and chats;Documentazione;docs/;resta;attivo;19;2;adfa6c85c07f6ee6df28fb1993a13dcc
-docs/decisions/schema-editing-characters.md;6667;33;;Documentazione;docs/;resta;attivo;3;0;50762eaa4a26978977b8beeff4dd133c
+docs/decisions/process.md;11545;64;Decisions: Process: documentation, files, repository, ids and chats;Documentazione;docs/;resta;attivo;20;2;95802ad7389b755567c339e05af60ee5
+docs/decisions/schema-editing-characters.md;9775;44;;Documentazione;docs/;resta;attivo;3;0;0891befbf1b8f7869096a218b5cc269f
 docs/decisions/schema-entries-and-types.md;9055;37;;Documentazione;docs/;resta;attivo;4;1;8f56d59b63932f500e27509d1ede248b
-docs/decisions/schema.md;4365;32;Decisions: Schema and database: tables, vocabularies, glyphs and Unicode;Documentazione;docs/;resta;attivo;7;0;05440641c835436ab57073c61bd251f1
+docs/decisions/schema.md;4419;32;Decisions: Schema and database: tables, vocabularies, glyphs and Unicode;Documentazione;docs/;resta;attivo;7;0;9336022a7e14b521d9e1683f42f7704f
 docs/decisions/site-entry-page.md;8347;36;;Documentazione;docs/;resta;attivo;4;0;ed53748197a57da694de17078891043c
-docs/decisions/site-panels.md;10157;42;;Documentazione;docs/;resta;attivo;4;0;68b04e13bd09b47911e7cac7f9d0ec52
+docs/decisions/site-panels-2.md;8072;30;;Documentazione;docs/;resta;attivo;4;1;aef2d21a609a39596cdd10441b4bcb9b
+docs/decisions/site-panels.md;6002;29;;Documentazione;docs/;resta;attivo;4;0;7d5be1b8997d5684cdf95d3868474b37
 docs/decisions/site.md;9000;49;Decisions: Site: design, machine page, style rules;Documentazione;docs/;resta;attivo;8;0;c3c995cca9550b434bf473393b3d6087
-docs/decisions/systems.md;11368;63;Decisions: Systems: decisions and facts of each machine and dialect;Documentazione;docs/;resta;attivo;10;0;1df44c7421d38fd4320c58d137684d80
+docs/decisions/systems-2.md;4524;27;;Documentazione;docs/;resta;attivo;4;0;0fa971026d283c919d2c6bfbbaf497e6
+docs/decisions/systems.md;8158;49;Decisions: Systems: decisions and facts of each machine and dialect;Documentazione;docs/;resta;attivo;9;0;5a2a16d03fa8d13d95211cfb8c56d565
 docs/decisions/taxonomy.md;2280;20;Decisions: Taxonomy and lineage;Documentazione;docs/;resta;attivo;6;0;a0cd2823c6adbdee0e0f353185a60bea
-docs/decisions/tests.md;5841;36;Decisions: Tests and verification;Documentazione;docs/;resta;attivo;6;0;61ae15ed6ca32f91c50b00ba8f5e3127
+docs/decisions/tests.md;6066;37;Decisions: Tests and verification;Documentazione;docs/;resta;attivo;6;0;0ed63185afa78724ad80421717c1dcd4
 docs/rules/chat-messages.md;4808;83;Messages between chats;Documentazione;docs/;resta;attivo;8;0;24ef519eecf151be7bb209c82ff4ab29
-docs/rules/data-generators.md;2600;46;Data generators and the source of truth;Documentazione;docs/;resta;attivo;0;0;d2697e8ae7d5280c6874f30e5a8f249f
+docs/rules/data-generators.md;3021;47;Data generators and the source of truth;Documentazione;docs/;resta;attivo;0;0;da54afae3b4c54778cc82d36901da953
 docs/rules/extraction-checklist.md;7384;32;Checklist: what to extract when a dump or disassembly is known;Documentazione;docs/;resta;attivo;0;2;f18d0d85f020bf3e57c67795f5eb6fae
-docs/rules/files.md;8689;97;Files and folders;Documentazione;docs/;resta;attivo;1;1;a1ea229157bc99c2f438e3320bb01c50
-docs/rules/id-blocks.md;4683;62;Id blocks of the data generators;Documentazione;docs/;resta;attivo;2;0;5b214151f8489723bceeb4b3c5794e7d
-docs/rules/project-rules.md;7396;65;Project rules: repository, language, schema rules, web interface, goals;Documentazione;docs/;resta;attivo;11;2;8bea04fdf059c1d4ea292cc7adabf80d
+docs/rules/files.md;8720;97;Files and folders;Documentazione;docs/;resta;attivo;1;1;d557f1a53716049721416abf4bdbe648
+docs/rules/id-blocks.md;4859;63;Id blocks of the data generators;Documentazione;docs/;resta;attivo;2;0;0a20b7d59667541560cd1be1b14fc59f
+docs/rules/project-rules.md;7422;65;Project rules: repository, language, schema rules, web interface, goals;Documentazione;docs/;resta;attivo;11;2;ec83b4473bdaa97f3aa0a0e64509e7f3
 docs/rules/shared-files.md;2721;43;Shared files: where they live and how they are edited;Documentazione;docs/;resta;attivo;1;1;7c3ee8debb2d325ceab71dcb0ac6bbf6
 docs/rules/test-suites.md;9373;82;Test suites for the dialects;Documentazione;docs/;resta;attivo;0;0;9953d05e57fd10dc824d71e409485701
 docs/rules/types-filling-order.md;2540;23;Filling the types of a dialect: order;Documentazione;docs/;resta;attivo;0;0;f51e14962ebbecdbfd9dac4a040a235a
 docs/schema/action-rules-and-special-entries.md;3933;38;Action rules and special entries;Documentazione;docs/;resta;attivo;1;0;6975f58bd0b6beb18820d62d24958cd1
-docs/schema/character-model.md;6886;56;Model of the characters;Documentazione;docs/;resta;attivo;1;0;ef8dab66f155ec67ec13353e109cf5ac
-docs/schema/character-sets-and-glyphs.md;2279;17;Character sets and glyphs;Documentazione;docs/;resta;attivo;2;0;256810a000890eaf46b16ac430c99388
+docs/schema/character-model.md;8054;59;Model of the characters;Documentazione;docs/;resta;attivo;1;0;fb9131fbf174b5731cd65bb6a0643bd3
+docs/schema/character-sets-and-glyphs.md;3723;20;Character sets and glyphs;Documentazione;docs/;resta;attivo;4;1;8a0efc1b29890753e597df439724ffcf
 docs/schema/colour-and-palettes.md;3203;46;Colour and palettes;Documentazione;docs/;resta;attivo;1;0;023e03de1d6cf0b581e8674e91d75ef2
 docs/schema/control-codes.md;2641;35;Control codes and standard names;Documentazione;docs/;resta;attivo;0;0;0784a075bd7359c50057f223a48e2174
 docs/schema/control-structures.md;10065;62;Control structures and SYS_NO_EFFECT;Documentazione;docs/;resta;attivo;1;0;89712826d8c7c21231c827b0f8453739
@@ -107,7 +109,7 @@ docs/schema/firmware.md;11877;58;Firmware, procedures and firmware access;Docume
 docs/schema/fixed-tables.md;9083;57;Tables that always exist;Documentazione;docs/;resta;attivo;1;0;af69b85e6b19a1cdc5602dd4875d2c8f
 docs/schema/formulaic-parameters.md;7433;99;Formulaic parameter names;Documentazione;docs/;resta;attivo;0;0;d26e9251537abb8f77d655debf164307
 docs/schema/hardware-modules.md;5154;37;Hardware modules and dialects as families;Documentazione;docs/;resta;attivo;0;0;b1133423937a0cd7982cd89aedc71a3e
-docs/schema/keyboard-codes.md;2936;45;Keyboard codes;Documentazione;docs/;resta;attivo;0;0;6dbb46ab901351fd9927ff6376334d63
+docs/schema/keyboard-codes.md;4465;54;Keyboard codes;Documentazione;docs/;resta;attivo;0;0;3daa6281eec2450e0b8a7a9bfe32ca03
 docs/schema/levels-and-dialects.md;5463;34;Layers: dialects as stacks of layers;Documentazione;docs/;resta;attivo;1;0;a78609af9a94984e71ce6ef4123b390d
 docs/schema/lexicon-and-syntax.md;3183;53;Lexicon and syntax;Documentazione;docs/;resta;attivo;0;0;8c67a9175d2d2625774ba21ba885670d
 docs/schema/lineage.md;8147;50;Lineage and sources of the lineage facts;Documentazione;docs/;resta;attivo;0;0;84e02efd7d78228a6e686cc232365535
@@ -117,32 +119,32 @@ docs/schema/parameter-types-and-returns.md;12126;52;Types, parameters and return
 docs/schema/storage-actions.md;3519;20;Storage and device actions;Documentazione;docs/;resta;attivo;2;0;6c9fd4573e753c945cb2518903740e59
 docs/schema/syntax-forms-types-tree.md;6720;55;Syntax forms and actions, types and parameters, syntax tree;Documentazione;docs/;resta;attivo;5;0;102f1f2385e12e1b5a4c20cf6bd42ba4
 docs/schema/typical-queries.md;1193;42;Typical queries;Documentazione;docs/;resta;attivo;0;0;7cbab2b0c5d2b88d104201a108dc3373
-docs/schema/unicode-pua.md;2308;19;Private-use code points;Documentazione;docs/;resta;attivo;0;0;18fb69212c8a5324f9f68fbb1a3c2ea2
-docs/schema/unicode-state.md;3703;33;Unicode: state and procedures;Documentazione;docs/;resta;attivo;0;2;8d05f56d7e89d1c541ef24a951d4f8e8
-docs/schema/unicode.md;8168;45;Unicode for the glyphs;Documentazione;docs/;resta;attivo;2;3;993bb2a80f3703512688d7ec9b39f27f
+docs/schema/unicode-pua.md;2357;19;Private-use code points;Documentazione;docs/;resta;attivo;0;0;8d434f5138dd6cb4917479003aee67a3
+docs/schema/unicode-state.md;3825;33;Unicode: state and procedures;Documentazione;docs/;resta;attivo;0;2;657a9c46d68800bfadeabe36c656e620
+docs/schema/unicode.md;10075;48;Unicode for the glyphs;Documentazione;docs/;resta;attivo;5;3;4e5c922e3cf43169b1ec780340d96a94
 docs/schema/variable-types-and-base-marks.md;2865;38;Variable types and constants with a base mark;Documentazione;docs/;resta;attivo;1;0;0c8ac4c10faab8aad6d391a4d9bf350b
 docs/site/design-rules.md;6121;47;Site design rules;Documentazione;docs/;resta;attivo;0;0;e093d32a4e9b4d50620fa5de2c520052
 docs/site/dialect-page-panels.md;4747;49;Dialect page: panels;Documentazione;docs/;resta;attivo;0;1;ab7a60d9e5cb6125150e0d9b97f0fe6c
 docs/site/generator-status.md;8189;57;Site generator;Documentazione;docs/;resta;attivo;3;1;a280225a6847fc32e4f2e06bb884a79f
 docs/site/machine-page.md;7946;51;Machine page and Actions page;Documentazione;docs/;resta;attivo;0;0;d7a20aff8d11deeeb29fe1245d0905c8
-docs/site/style-dialect-page.md;6290;22;"Style rules of the dialect page (owner: chat ""Interfaccia web"")";Documentazione;docs/;resta;attivo;0;0;c8731d0156a16e1a2d69254d825f4be6
-docs/site/style-dialect-panels-codes.md;4917;16;"Style rules of the panels of the codes of the dialect page (owner: chat ""Interfa";Documentazione;docs/;resta;attivo;0;0;6ae21022af330f6922d7546a6eb975ed
+docs/site/style-dialect-page.md;6374;22;"Style rules of the dialect page (owner: chat ""Interfaccia web"")";Documentazione;docs/;resta;attivo;0;0;0393f0d9e843c5020c6ab526dc0e31df
+docs/site/style-dialect-panels-codes.md;7972;36;"Style rules of the panels of the codes of the dialect page (owner: chat ""Interfa";Documentazione;docs/;resta;attivo;0;0;e1a1ebe2566a8d1777d3dfbc1f0d8cf9
 docs/site/style-dialect-panels.md;10437;28;"Style rules of the panels of the dialect page (owner: chat ""Interfaccia web"")";Documentazione;docs/;resta;attivo;0;0;d02c6eeb4e62601105d06a34a79d427e
 docs/site/style-entry-page.md;12283;30;"Style rules of the entry page (owner: chat ""Interfaccia web"")";Documentazione;docs/;resta;attivo;4;0;f06ca8421c957a4f8050cc23a2b321bd
 docs/site/style-entry-sections.md;9394;24;"Style rules of the entry page, sections (owner: chat ""Interfaccia web"")";Documentazione;docs/;resta;attivo;1;0;580f80b9711f10a582a6430df7670314
 docs/site/style-machine-page.md;9663;80;"Style rules of the machine page (owner: chat ""Interfaccia web"")";Documentazione;docs/;resta;attivo;5;0;c3bd4a6eed2cf0be21f7a2a8354bf3bd
 docs/site/style-other-pages.md;774;17;"Style rules of the other pages (owner: chat ""Interfaccia web"")";Documentazione;docs/;resta;attivo;0;0;377ef25a3a663f3b7a31b21b1bb15c57
-docs/systems/altair-data-rules.md;7970;54;Altair BASIC: data rules;Documentazione;docs/;resta;attivo;0;2;519cf19ee5f2ebcf6482d42310bc3714
+docs/systems/altair-data-rules.md;8482;58;Altair BASIC: data rules;Documentazione;docs/;resta;attivo;0;2;5bc8bb7daa2b102adaa68e1baaf8d1d9
 docs/systems/altair-sources.md;2791;31;Altair BASIC: analyses and sources;Documentazione;docs/;resta;attivo;0;0;d690e584a20055d731fdc8551eaaab7e
 docs/systems/altair.md;7563;57;Altair BASIC;Documentazione;docs/;resta;attivo;3;2;a4397733e1c8001d84e8911700da3f59
 docs/systems/apple1-data.md;2983;23;Apple I BASIC: data and generators;Documentazione;docs/;resta;attivo;0;0;8accddbae28af3c9f17d72cbff6541b8
 docs/systems/apple1-decisions.md;6129;29;Apple I BASIC: live decisions;Documentazione;docs/;resta;attivo;3;0;fcca177c9b2bf5a76eb51bf648e0bdd1
-docs/systems/apple1-hardware.md;4401;31;Apple I: firmware, keyboard, glyphs and machine page;Documentazione;docs/;resta;attivo;1;2;c910259a8bb6fa245352e0e62bfd2474
+docs/systems/apple1-hardware.md;6268;33;Apple I: firmware, keyboard, glyphs and machine page;Documentazione;docs/;resta;attivo;1;2;5c92aaa0a23f46476db6634db5df2fee
 docs/systems/apple1.md;5511;49;Apple I BASIC;Documentazione;docs/;resta;attivo;3;2;34b769b1ee8034a8933189b7a51ed7aa
 docs/systems/comx35-layers.md;6185;49;COMX-35: the layers in full;Documentazione;docs/;resta;attivo;1;1;7a3385830ceb433212f5a14f9ec86596
-docs/systems/comx35-open.md;10346;58;COMX-35: open questions and test items;Documentazione;docs/;resta;attivo;0;5;51229b5bd575ec7ed62989e174d67b4f
-docs/systems/comx35-test-results.md;7149;60;COMX-35: Emma 02 test results;Documentazione;docs/;resta;attivo;0;1;8f9e250128bfb4ab035ac7d299fc3086
-docs/systems/comx35.md;11868;81;COMX-35 (and derivatives);Documentazione;docs/;resta;attivo;2;5;de636acfe12ba3f700430113bc996542
+docs/systems/comx35-open.md;10351;58;COMX-35: open questions and test items;Documentazione;docs/;resta;attivo;0;5;3b7e58e501d0fa2ef19657539f1844fb
+docs/systems/comx35-test-results.md;7149;60;COMX-35: Emma 02 test results;Documentazione;docs/;resta;attivo;0;1;655f23d94c6b3417798dfb0797d86736
+docs/systems/comx35.md;11904;81;COMX-35 (and derivatives);Documentazione;docs/;resta;attivo;2;5;112a6dbff77cc215c9ebe05f516c3537
 docs/systems/dartmouth-actions.md;1275;17;Dartmouth BASIC: actions added to `data/base.sql`;Documentazione;docs/;resta;attivo;0;0;cc0606f91f6154d61cc31c3fa6de8a0e
 docs/systems/dartmouth-asr33-keyboard.md;1809;20;Dartmouth: ASR-33 keyboard codes;Documentazione;docs/;resta;attivo;1;0;351f5b456d9cdc29459e58e5c59a0aae
 docs/systems/dartmouth-card-basic.md;2154;29;Card BASIC;Documentazione;docs/;resta;attivo;0;0;250dab2f86d999fdce70036a45acdc37

@@ -439,29 +439,34 @@
 
 {% if charsets or control_codes %}
 {% call panel("characters", "Character codes") %}
-{% for g in charsets %}
+{% for grp in char_groups %}
+<div class="setbox" data-main="0">
+{% if grp.sets|length > 1 %}<p class="plane-bar"><label>Set <select class="set-select">{% for g in grp.sets %}<option value="{{ loop.index0 }}">{{ g.s.name }}</option>{% endfor %}</select></label> <small>{{ grp.machine.name }} · {{ grp.sets|length }} sets</small></p>{% endif %}
+{% for g in grp.sets %}
+<div class="setblock" data-set="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
 {% set lg = cs_legend.get(g.s.id) %}{% set cut = cs_cut.get(g.s.id) %}
 <h3>{{ g.s.name }}{% if g.s.language %} ({{ g.s.language }}){% endif %} <small>{{ g.machine.name }} · {{ g.size[0] }}×{{ g.size[1] }} pixels{% if g.base %} · based on {{ g.base.name }}: {{ g.n_own }} different {{ 'glyph' if g.n_own == 1 else 'glyphs' }}{% endif %}</small></h3>
 {% if g.s.description %}<div class="md note">{{ g.s.description|md }}</div>{% endif %}
+{% if g.s.selection %}<p class="note">Selected by: {{ g.s.selection|mdi }}.</p>{% endif %}
 {% if g.base %}
 <p class="glyph-options">
   {% if g.base %}<label><input type="checkbox" data-only-diff="glyphs-{{ g.s.id }}"> only the glyphs that differ from the base set</label>{% endif %}
 </p>
 {% endif %}
 <div class="scroll">
-<table class="glyphs" id="glyphs-{{ g.s.id }}" data-width="{{ g.size[0] }}" data-height="{{ g.size[1] }}"{{ cs_attr.get(g.s.id, '') }}{% if cut %} data-cut="{{ cut[0] }}"{% endif %}>
+<table class="glyphs" id="glyphs-{{ g.s.id }}" data-width="{{ g.size[0] }}" data-height="{{ g.size[1] }}"{% if colour_note.get(g.s.id) %} data-cb="{{ colour_note[g.s.id] }}"{% endif %}{{ cs_attr.get(g.s.id, '') }}{% if cut %} data-cut="{{ cut[0] }}"{% endif %}>
   <thead><tr><th></th>{% for i in range(16) %}<th>_{{ '%X'|format(i) }}</th>{% endfor %}</tr></thead>
   <tbody>
   {% for row in g.rows %}
   <tr><th>{{ '%X'|format(row[0].code // 16) }}_</th>
     {% for c in row %}
     <td class="g-{{ c.kind|lower }}{% if c.own %} own{% endif %}{% if c.typed %} typed{% endif %}{% if c.evidence and c.evidence != 'TESTED' %} ev-{{ c.evidence|lower }}{% endif %}" data-pop='{{ {
-   "c": c.code, "h": "%02X"|format(c.code),
+   "c": c.code,
    "t": c.code_name or c.name or "",
    "k": {"PRINTABLE": "Printable", "UNUSED": "Not used", "TOKEN": "Token", "CONTROL": "Control code"}.get(c.kind, ""),
    "sc": (c.screen_code|default(none)) if c.kind in ("PRINTABLE", "UNUSED") else none,
    "u": (c.unicode|codepoint ~ (" " ~ c.unicode_name if c.unicode_name else "")) if c.unicode else "",
-   "nu": ("No Unicode equivalent" ~ (": " ~ c.no_unicode_notes if c.no_unicode_notes else "")) if c.no_unicode else "",
+   "nu": (c.no_unicode_notes or 1) if c.no_unicode else "",
    "pua": (c.unicode_pua|codepoint ~ (" " ~ c.pua_name if c.pua_name else "") ~ " (project private-use code point, not a Unicode character)") if c.unicode_pua else "",
    "un": (c.code_notes or "") if c.kind == "UNUSED" else "",
    "inv": c.inverse_of|default(none),
@@ -470,10 +475,11 @@
    "kw": c.token_text or "" if c.kind == "TOKEN" else "",
    "ctl": control_by_code.get(c.code, []) if c.kind == "CONTROL" else [],
    "col": ({"rgb": c.color_rgb, "name": c.color_name or ""} if c.color_rgb else none),
-   "ev": {"TESTED": "tested", "MANUAL": "from the manual, not tested", "INFERRED": "inferred, not tested"}.get(c.evidence, ""),
+   "ev": {"TESTED": "t", "MANUAL": "m", "INFERRED": "i"}.get(c.evidence, ""),
    "attrs": c.attrs or [],
-   "cb": colour_note.get(g.s.id, "")
- }|tojson }}'
+   "alt": set_alts.get(g.machine.id, {}).get(g.s.id, {}).get(c.code, []),
+   "cur": g.s.id
+ }|slim|tojson }}'
       {% if c.kind == 'TOKEN' %}<span class="token">{{ c.token_text or '' }}</span>
       {% elif c.kind == 'CONTROL' %}<span class="token">{{ c.ascii.abbreviation if c.ascii else (c.code_name or 'ctrl') }}</span>
       {% elif c.bitmap %}<canvas data-b="{{ c.bitmap }}"{% if c.inverse %} data-inverse="1"{% endif %}{% if c.color_rgb %} data-color="{{ c.color_rgb }}"{% endif %}></canvas>{% endif %}
@@ -503,6 +509,9 @@
   <span class="swatch-g dot-typed"></span> the keys that give it are in the tooltip (from the keyboard codes) ·
   {% if g.base %}<span class="swatch-g own-mark"></span> a glyph of this set itself (the others come from the base set) ·{% endif %}
   hover over a character for the details.</p>
+</div>
+{% endfor %}
+</div>
 {% endfor %}
 {% for cmp in compare %}
 <h3>Differences between revisions <small>{{ cmp.sets[0].machine.name }} · {{ cmp.rows|length }} {{ 'code' if cmp.rows|length == 1 else 'codes' }}</small></h3>
@@ -561,18 +570,18 @@
   <tr><th>{{ '%X'|format(row.high) }}_</th>
     {% for c in row.cells %}
     <td class="{{ 'g-printable' if c.sc else 'g-unused' }}" data-pop='{{ {
-   "c": c.code, "h": "%02X"|format(c.code),
+   "c": c.code,
    "t": (c.glyph.name or "") if c.glyph else "",
    "k": "" if c.sc else "Not used",
-   "g": ((c.sc.glyph_code|string) ~ " of the set") if c.sc and c.sc.glyph_code is not none else "",
+   "g": c.sc.glyph_code if c.sc and c.sc.glyph_code is not none else "",
    "hw": (c.sc.hw_effect or "Interpreted by the hardware") if c.sc and c.sc.hw_interpreted else "",
    "u": (c.glyph.unicode|codepoint ~ (" " ~ c.glyph.unicode_name if c.glyph.unicode_name else "")) if c.glyph and c.glyph.unicode else "",
-   "nu": ("No Unicode equivalent" ~ (": " ~ c.glyph.no_unicode_notes if c.glyph.no_unicode_notes else "")) if c.glyph and c.glyph.no_unicode else "",
+   "nu": (c.glyph.no_unicode_notes or 1) if c.glyph and c.glyph.no_unicode else "",
    "pua": (c.glyph.unicode_pua|codepoint ~ (" " ~ c.glyph.pua_name if c.glyph.pua_name else "") ~ " (project private-use code point, not a Unicode character)") if c.glyph and c.glyph.unicode_pua else "",
    "sn": (c.sc.notes or "") if c.sc else "",
    "attrs": c.attrs, "pb": c.pb,
    "col": ({"rgb": c.glyph.color_rgb, "name": c.glyph.color_name or ""} if c.glyph and c.glyph.color_rgb else none)
- }|tojson }}'>
+ }|slim|tojson }}'>
 
       {% if c.glyph and c.glyph.bitmap %}<canvas data-b="{{ c.glyph.bitmap }}"{% if c.inv %} data-inverse="1"{% endif %}{% if c.glyph.color_rgb %} data-color="{{ c.glyph.color_rgb }}"{% endif %}></canvas>
       {% elif c.sc %}<span class="token">{{ c.sc.glyph_code }}</span>{% endif %}
@@ -611,52 +620,33 @@
 {% call panel("keys", "Keyboard codes") %}
 {% macro key_glyph(c) %}{% for v in c.variants[:1] %}{% if v.char and v.char.bitmap %}<canvas data-b="{{ v.char.bitmap }}"{% if v.char.color_rgb %} data-color="{{ v.char.color_rgb }}"{% endif %}{% if v.char.inverse %} data-inverse="1"{% endif %}></canvas>{% elif v.char and v.char.kind in ('CONTROL', 'TOKEN') %}<span class="token">{{ (v.char.code_name or 'ctrl') if v.char.kind == 'CONTROL' else (v.char.token_text or '') }}</span>{% endif %}{% endfor %}{% endmacro %}
 {% macro key_cell(c) %}{% for k in c.labels %}<span class="kk">{{ k }}</span>{% endfor %}{% endmacro %}
-{% macro key_code_text(c) %}{% for v in c.variants %}{% if v.code is not none %}<span class="kv">{{ v.code }}</span>{% if v.ascii %}<span class="kn" title="{{ v.ascii.title }}">{{ v.ascii.abbreviation }}</span>{% endif %}{% elif v.keyword %}<span class="kv">{{ v.keyword }}</span>{% endif %}{% endfor %}{% endmacro %}
+{% macro key_code_text(c) %}{% for v in c.variants %}{% if v.keyword and v.code is not none %}<span class="kv kwv">{{ v.keyword }}</span>{% endif %}{% if v.code is not none %}<span class="kv">{{ v.code }}</span>{% if v.ascii %}<span class="kn" title="{{ v.ascii.title }}">{{ v.ascii.abbreviation }}</span>{% endif %}{% elif v.keyword %}<span class="kv">{{ v.keyword }}</span>{% endif %}{% endfor %}{% endmacro %}
 {% macro key_title(c) %}{% for v in c.variants %}{% if not loop.first %}; {% endif %}{{ c.labels|join('/') }}{% if v.code is not none %} → software code {{ v.code }} (${{ '%02X'|format(v.code) }}){% if v.ascii %}, {{ v.ascii.title }}{% endif %}{% elif v.keyword %} → enters {{ v.keyword }}{% endif %}{% if v.read_with %}, read with {{ v.read_with }}{% endif %}{% if v.notes %} — {{ v.notes }}{% endif %}{% endfor %}{% endmacro %}
+{% macro key_td(c) %}<div class="kd {{ 'k-mod' if c.modifier else ('k-used' if c.labels else 'k-free') }}" style="left:{{ c.x * 3.1 }}rem;top:{{ c.y * 3.1 }}rem;width:{{ c.w * 3.1 - 0.2 }}rem" tabindex="0" data-kpop='{{ c.kp|tojson }}'>{% if c.labels %}{{ key_glyph(c) }}{% if c.corner %}<span class="kc">{{ c.corner }}</span>{% else %}<span class="kk">{{ c.label }}</span>{% endif %}{{ key_code_text(c) }}{% else %}<span class="kc">{{ c.label }}</span>{% endif %}</div>{% endmacro %}
 {% for g in key_grids %}
-<h3>{{ g.machine.name }}: {{ 'hardware code' if g.kind == 'SCALAR' else 'matrix position (X, Y)' }} — {{ g.plane }} <small>{{ g.n }} {{ 'codes' if g.kind == 'SCALAR' else 'positions' }}</small></h3>
-<div class="scroll">
-{% if g.kind == 'SCALAR' %}
-<table class="keygrid"{% if g.cs %} data-width="{{ g.cs.width }}" data-height="{{ g.cs.height }}"{{ cs_attr.get(g.cs.id, '') }}{% endif %}>
-  <thead><tr><th></th>{% for i in range(16) %}<th>_{{ '%X'|format(i) }}</th>{% endfor %}</tr></thead>
-  <tbody>
-  {% for row in g.rows %}
-  <tr><th>{{ '%X'|format(row.high) }}_</th>
-    {% for c in row.cells %}
-    <td class="{{ 'k-mod' if c.modifier else ('k-used' if c.labels else 'k-free') }}" title="hardware code {{ c.code }} (${{ '%02X'|format(c.code) }}), {{ g.plane|lower }}{% if c.labels %} — {{ key_title(c) }}{% else %} — no key{% endif %}">{{ key_glyph(c) }}{{ key_cell(c) }}{{ key_code_text(c) }}<span class="code-num">{{ c.code }}</span></td>
-    {% endfor %}
-  </tr>
-  {% endfor %}
-  </tbody>
-</table>
-{% else %}
-<table class="keygrid"{% if g.cs %} data-width="{{ g.cs.width }}" data-height="{{ g.cs.height }}"{{ cs_attr.get(g.cs.id, '') }}{% endif %}>
-  <thead><tr><th>Y \ X</th>{% for x in g.xs %}<th>{{ x }}</th>{% endfor %}</tr></thead>
-  <tbody>
-  {% for row in g.rows %}
-  <tr><th>{{ row.y }}</th>
-    {% for c in row.cells %}
-    <td class="{{ 'k-mod' if c.modifier else ('k-used' if c.labels else 'k-free') }}" title="X {{ c.x }}, Y {{ c.y }}, {{ g.plane|lower }}{% if c.labels %} — {{ key_title(c) }}{% else %} — no key{% endif %}">{{ key_glyph(c) }}{{ key_cell(c) }}{{ key_code_text(c) }}</td>
-    {% endfor %}
-  </tr>
-  {% endfor %}
-  </tbody>
-</table>
-{% endif %}
+<h3>{{ g.machine.name }}</h3>
+<div class="keyplanes" data-main="{{ g.main }}">
+{% if g.planes|length > 1 %}<p class="plane-bar"><label>Plane <select class="plane-select">{% for p in g.planes %}<option value="{{ loop.index0 }}"{% if loop.index0 == g.main %} selected{% endif %}>{{ p.name }}{% if loop.index0 == g.main and g.has_keycap %} (keycap){% endif %}</option>{% endfor %}</select></label> <small class="plane-count"></small></p>{% endif %}
+{% for p in g.planes %}
+<div class="scroll plane" data-plane="{{ loop.index0 }}" data-n="{{ p.n }}"{% if loop.index0 != g.main %} hidden{% endif %}>
+<div class="keydraw"{% if g.cs %} data-width="{{ g.cs.width }}" data-height="{{ g.cs.height }}"{{ cs_attr.get(g.cs.id, '') }}{% endif %} style="width:{{ g.w * 3.1 }}rem;height:{{ g.h * 3.1 }}rem">
+{% for c in p.cells %}{{ key_td(c) }}{% endfor %}
+</div>
+</div>
+{% endfor %}
 </div>
 {% endfor %}
 {% if key_grids %}
-<p class="note legend">The hardware code is what the keyboard gives to the input ports of the machine: the position of the switch, before any program interprets it. It is the only level at which the press of a modifier key can be told apart.
-  Each cell shows the glyph that appears on the screen, the main label of the key (the one printed on the keycap, whatever the plane) and the software code, the one the BASIC reads (GET, INKEY$, the keyboard port), which is the character code. There is one grid for each plane of the keyboard (unmodified, SHIFT, CTRL, SHIFT + CTRL...), because the same switch gives a different code in each.
-  <span class="swatch-g k-mod"></span> modifier key · hover over a cell for the details.{% if key_list %} The keys that are not in a grid are listed below.{% endif %}</p>
-{% if key_list %}<h3>Keys without a hardware position</h3>{% endif %}
+<p class="note legend">The keyboard is drawn after the scheme of its keycaps. The Plane menu chooses what the keys give: a mode of the keyboard (K mode...) or a modifier held (SHIFT, CTRL...). In the plane of the keycap the cell shows the legend of the key and its code; in the other planes the centre shows what the key gives (glyph, keyword or code) and the legend of the key is in the corner.
+  <span class="swatch-g k-mod"></span> modifier key · dashed: the key gives nothing in this plane · hover over a key, or click it, for all its planes and its position in the matrix of the hardware.{% if key_list %} The keys that are not on a drawing are listed below.{% endif %}</p>
+{% if key_list %}<h3>Keys without a drawing</h3>{% endif %}
 {% endif %}
 {% if key_list %}
 <table>
-  <thead><tr><th>Key</th><th>Modifier</th><th class="num">Code</th><th>Read with</th><th>Keyword</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Key</th>{% if key_list|selectattr('plane_state')|list %}<th>Mode</th>{% endif %}<th>Modifier</th><th class="num">Code</th><th>Read with</th><th>Keyword</th><th>Notes</th></tr></thead>
   <tbody>
   {% for k in key_list %}
-  <tr><td><kbd>{{ k.key }}</kbd></td><td>{{ k.modifier or '' }}</td><td class="num">{{ k.code if k.code is not none else '' }}{% if k.ascii %}<br><small title="{{ k.ascii.title }}">{{ k.ascii.abbreviation }}</small>{% endif %}</td>
+  <tr class="{{ 'grp-first' if k.grp_first else 'grp-next' }}"><td>{% if k.grp_first %}<kbd>{{ k.key }}</kbd>{% if k.key_instance %} <small>({{ k.key_instance|lower }})</small>{% endif %}{% endif %}</td>{% if key_list|selectattr('plane_state')|list %}<td>{{ k.plane_state or '' }}</td>{% endif %}<td>{{ k.modifier or '' }}</td><td class="num">{{ k.code if k.code is not none else '' }}{% if k.ascii %}<br><small title="{{ k.ascii.title }}">{{ k.ascii.abbreviation }}</small>{% endif %}</td>
       <td>{{ k.read_with or '' }}</td><td>{% if k.keyword_text %}<span class="kw">{{ k.keyword_text }}</span>{% endif %}</td><td>{{ (k.notes)|mdi }}</td></tr>
   {% endfor %}
   </tbody>

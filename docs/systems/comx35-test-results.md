@@ -29,7 +29,7 @@ Entered in the data: the printed values of ATN, EXP, `^`, NOT, RESTORE and PEEK 
 
 ## 6. Blocks B08-B10 of the Emma 02 (Test chat, 2026-12-18; INFERRED, verified stays 0)
 
-Entered in the data (`data/comx35_zzzzerrors.py` and the entries): the errors seen (15 for + - * and OR/XOR, 9 for `0^-1`, 30 for a comparison in PRINT, 44, 6 for TAB, 54 for ASC(5), 9 for CHR$(), 11 for FOR I=1, 42 for FVAL("1") and for an argument after CLD, CLS, DEG, RAD, NEW, RESTORE, EOD, EOP, 1 for LEN(), 28 for TIMOUT(1,2), 32 for READ), the ROM errors not raised by the machine (SQR 15, LOG 15, DIM 3, IF 47, LIST 23, DATA 31: noted in the cause), the limits of FLOAT and INT32, CPOS, FORMAT, FIXED, `@` with four hex digits, line numbers (65535 is a known bug of this ROM). `no_errors` stays only on REM (CLS and NEW give error 42 with an argument).
+Entered in the data (`data/comx35_170_errors.py` and the entries): the errors seen (15 for + - * and OR/XOR, 9 for `0^-1`, 30 for a comparison in PRINT, 44, 6 for TAB, 54 for ASC(5), 9 for CHR$(), 11 for FOR I=1, 42 for FVAL("1") and for an argument after CLD, CLS, DEG, RAD, NEW, RESTORE, EOD, EOP, 1 for LEN(), 28 for TIMOUT(1,2), 32 for READ), the ROM errors not raised by the machine (SQR 15, LOG 15, DIM 3, IF 47, LIST 23, DATA 31: noted in the cause), the limits of FLOAT and INT32, CPOS, FORMAT, FIXED, `@` with four hex digits, line numbers (65535 is a known bug of this ROM). `no_errors` stays only on REM (CLS and NEW give error 42 with an argument).
 Open: the codes of the ROM list that the machine does not give for the same text (ASC 1, CHR$ 37, FOR 12, FVAL 1, LEN 20, TIMOUT 46, READ 18, PRINT 30): the ROM rows stay; the 248 of the printer and `PRINT 1/0` with `CARD P2` (debugger); PSAVE/DSAVE write a .wav with a file name in the XML (tape not reloaded yet); `INPUT "NAME" A$` without the semicolon is to test (the example used `;` and gave error 21); COS and SIN of 1E38 are busy for more than a minute; CPOS E29, CTONE E69, DEFINT E4, DIM E2, STR$ E9, SQR E15 and GOSUB E13 were confirmed in block B10 only in part.
 
 ## 7. Blocks B11-B13 and the debugger (Test chat, 2026-12-18; INFERRED)
@@ -38,11 +38,11 @@ Entered: DSAVE/DLOAD restore arrays only, simple variables stay 0 (the manual sa
 
 ## 8. Block B14 (Test, 2026-12-18; INFERRED)
 
-Entered as error rows and notes in `data/comx35_zzzzerrors.py`. Not entered: the DOS error 126 (DOS layer, already in the DOS note) and E62 of DOS. Open: RENUMBER E63; `DIM A$(2)` error 3 on a fresh machine; E62 on a machine without the DOS card or printer ROM. The `no_errors` candidates CALL, USR, TOUT, PSAVE, DSAVE raise errors with an argument.
+Entered as error rows and notes in `data/comx35_170_errors.py`. Not entered: the DOS error 126 (DOS layer, already in the DOS note) and E62 of DOS. Open: RENUMBER E63; `DIM A$(2)` error 3 on a fresh machine; E62 on a machine without the DOS card or printer ROM. The `no_errors` candidates CALL, USR, TOUT, PSAVE, DSAVE raise errors with an argument.
 
 ## 9. The 22 words (blocks B16-B18, Test, 2026-12-18; INFERRED)
 
-Entered in `data/comx35_zzzzerrors.py`. Every V1.00 entry now has error rows or `no_errors`: END, RETURN and EDIT gave no error for any text tried (`no_errors=1`). Open: `IF NOT(0)=255` not tried; EDIT closed with CR after a change not recorded; each probe typed once.
+Entered in `data/comx35_170_errors.py`. Every V1.00 entry now has error rows or `no_errors`: END, RETURN and EDIT gave no error for any text tried (`no_errors=1`). Open: `IF NOT(0)=255` not tried; EDIT closed with CR after a change not recorded; each probe typed once.
 
 ## 10. Blocks B19-B26 and the 80-column board (Test, 2026-12-20/21; TESTED on the Emma 02, verified stays 0)
 

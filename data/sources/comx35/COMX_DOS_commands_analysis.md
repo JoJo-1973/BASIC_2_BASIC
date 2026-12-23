@@ -41,7 +41,7 @@ Printed as `ERR CODE n`. OCR mangled the numbers after 124 (the lines are in ord
 3. Introduction manual ver1 vs ver2 section comparison and chapter 5 syntax from page images.
 4. Technical Manual: System Software Bulletin, memory map, I/O ports (needed for the video-chip colour question: CDP1869/1870 data sheet).
 
-## 5. Second reading (2026-12-04, DOS layer built: `data/comx35_dos.py` -> `data/comx35_dos.sql`)
+## 5. Second reading (2026-12-04, DOS layer built: `data/comx35_020_dos.py` -> `data/comx35_020_dos.sql`)
 Manual re-read with tesseract page by page (33 pages, two manual pages per sheet; the old text layer was empty). Checked on the page image: error numbers 100-137 (the list has no 108, 109, 119; 125-137 had lost the leading 1), "70 tracks" for double density (the first OCR said 79), error 132 says "5 files" while the text says six, error 134 says 51 entries while chapter 4 says 52.
 
 **DOS ROM `fdc.bin`** (8 KB, md5 6e1118a26b94749729ef2a2fda6b4008, $C000-$DFFF): the sub-command table is at file offset $1200 (CPU $D200): each entry = count byte `$80 | (length+1)`, the word, one command-code byte; `$FF` ends the table. RUN ($83), READ ($9C) and NEW ($82) are stored as the BASIC tokens, URUN as `U` + token $83. Codes: CAT A0, SAVE A1, LOAD B1, RUN C1, DEL D1, OPEN A2, CREATE B2, APPF C2, URUN A4, REN A5, CLOSE A6, GETRD A7, PUTRD B7, GETWR C7, PUTWR D7, READ A8, WRITE B8, RDALT C8, WRALT D8, NEW AA. Message strings in the ROM: `DISK NAME  : `, `FREE BLOCK : `, `DBL TRK DSTY`, `DBL SIDES`, `FILE NAME`, `TYPE  SIZE`, `BAS/ASM/TEX/BIN/A&B/FTH`, `OVERWRITE FILE(Y/N) ? `. Error texts are not in this ROM (the HELP utility holds them).

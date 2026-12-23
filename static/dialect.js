@@ -120,7 +120,7 @@
       }
     });
   }
-  document.querySelectorAll("table.glyphs, table.keygrid[data-width]").forEach(draw);
+  document.querySelectorAll("table.glyphs, table.keygrid[data-width], .keydraw[data-width]").forEach(draw);
 
   // option of a character table: only the glyphs that differ from the base set
   function table(id) { return document.getElementById(id); }
@@ -155,18 +155,18 @@
     } else { var tk = td.querySelector(".token"); gl.textContent = tk ? tk.textContent : ""; gl.classList.add("gp-text"); }
     var tt = document.createElement("div");
     var h = document.createElement("p"); h.className = "gp-title";
-    h.textContent = "Code " + data.c + " "; var sm = document.createElement("small"); sm.textContent = "$" + data.h; h.appendChild(sm);
+    h.textContent = "Code " + data.c + " "; var sm = document.createElement("small"); sm.textContent = "$" + ("0" + data.c.toString(16).toUpperCase()).slice(-2); h.appendChild(sm);
     tt.appendChild(h);
     if (data.t) { var sb = document.createElement("p"); sb.className = "gp-sub"; sb.textContent = data.t; tt.appendChild(sb); }
     hd.appendChild(gl); hd.appendChild(tt); pop.appendChild(hd);
     var dl = document.createElement("dl");
     if (data.k) pf(dl, "Kind", data.k);
     if (data.sc !== null && data.sc !== undefined) pf(dl, "Screen code", String(data.sc));
-    if (data.g) pf(dl, "Glyph", data.g);
+    if (data.g !== undefined && data.g !== "") pf(dl, "Glyph", data.g + " of the set");
     if (data.hw) pf(dl, "Effect", data.hw);
     if (data.kw) pf(dl, "Keyword", data.kw);
     if (data.u) pf(dl, "Unicode", data.u);
-    if (data.nu) pf(dl, "Unicode", data.nu);
+    if (data.nu) pf(dl, "Unicode", "No Unicode equivalent" + (typeof data.nu === "string" ? ": " + data.nu : ""));
     if (data.pua) pf(dl, "Private code point", data.pua);
     if (data.inv !== null && data.inv !== undefined) pf(dl, "Inverse of", String(data.inv));
     if (data.asc) pf(dl, "ASCII", data.asc);
@@ -175,7 +175,7 @@
       var sp = document.createElement("span"), sw = document.createElement("span");
       sw.className = "gp-sw"; sw.style.background = data.col.rgb; sp.appendChild(sw); sp.appendChild(document.createTextNode(data.col.name || data.col.rgb));
       pf(dl, "Colour", sp);
-    } else if (data.cb) pf(dl, "Colour", data.cb.replace(/^Colour: /, ""));
+    } else { var tbl = td.closest("table"); if (tbl && tbl.dataset.cb) pf(dl, "Colour", tbl.dataset.cb.replace(/^Colour: /, "")); }
     if (data.attrs && data.attrs.length) {
       var at = document.createElement("span");
       data.attrs.forEach(function (a, i) {
@@ -205,7 +205,21 @@
       });
       pf(dl, "Typed as", kb);
     }
-    if (data.ev) pf(dl, "Evidence", data.ev);
+    if (data.alt && data.alt.length) {           // the glyph in each set of the machine (rule A43)
+      var tb = td.closest("table.glyphs"), alt = document.createElement("span");
+      data.alt.forEach(function (a) {
+        var row = document.createElement("div"), hostEl = document.createElement("span");
+        ["width", "height", "colorHi", "colorLo", "dotHi", "dotLo", "palette"].forEach(function (k) { if (tb && tb.dataset[k] !== undefined) hostEl.dataset[k] = tb.dataset[k]; });
+        var c3 = document.createElement("canvas"); c3.dataset.b = a.b; if (a.c) c3.dataset.color = a.c; if (a.i) c3.dataset.inverse = "1";
+        c3.className = "gp-canvas"; hostEl.appendChild(c3); pop.appendChild(hostEl); draw(hostEl);
+        row.appendChild(c3); pop.removeChild(hostEl);
+        var nm = document.createElement("span"); nm.textContent = a.n + (a.s === data.cur ? " (shown)" : "");
+        if (a.s === data.cur) nm.style.fontWeight = "700";
+        row.appendChild(nm); alt.appendChild(row);
+      });
+      pf(dl, "In the sets", alt);
+    }
+    if (data.ev) pf(dl, "Evidence", {t: "tested", m: "from the manual, not tested", i: "inferred, not tested"}[data.ev] || data.ev);
     pop.appendChild(dl);
     if (data.ctl && data.ctl.length && document.getElementById("control-codes")) {
       var a = document.createElement("a"); a.href = "#control-codes"; a.className = "gp-link"; a.textContent = "Details in the control codes table";
@@ -224,6 +238,78 @@
     td.addEventListener("mouseenter", function () { clearTimeout(popTimer); popOpen(td); });
     td.addEventListener("mouseleave", function () { popTimer = setTimeout(popClose, 150); });
     td.addEventListener("click", function (e) { e.stopPropagation(); popOpen(td); });
+  });
+  // ---------------------------------------------------------------- keyboard planes and key popup (rule A42)
+  // each keyboard grid has one table per plane (div.plane); the Plane menu shows one of them. The popup of a key
+  // (data-kpop: label, position, planes) lists the key in every plane and marks the one on view.
+  function kpopOpen(td) {
+    var data;
+    try { data = JSON.parse(td.dataset.kpop); } catch (e) { return; }
+    popClose();
+    var box = td.closest(".keyplanes"), sel = box && box.querySelector(".plane-select");
+    var cur = sel ? sel.options[sel.selectedIndex].textContent.replace(/ \(keycap\)$/, "") : null;
+    if (!sel) { var only = data.pl.length === 1 ? data.pl[0].p : null; cur = only; }
+    var host = td.closest("dialog") || document.body, kd = td.closest(".keydraw");
+    pop = document.createElement("div"); pop.className = "gpop";
+    var hd = document.createElement("div"); hd.className = "gp-head";
+    var tt = document.createElement("div");
+    var h = document.createElement("p"); h.className = "gp-title"; h.textContent = "Key " + data.k; tt.appendChild(h);
+    if (data.w) { var sb = document.createElement("p"); sb.className = "gp-sub"; sb.textContent = data.w; tt.appendChild(sb); }
+    hd.appendChild(tt); pop.appendChild(hd);
+    var dl = document.createElement("dl");
+    data.pl.forEach(function (p) {
+      var dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = p.p;
+      p.v.forEach(function (v, i) {
+        var line = document.createElement("div");
+        if (v.g && kd) {            // the glyph, drawn by the same code as the tables
+          var hostEl = document.createElement("span");
+          ["width", "height", "colorHi", "colorLo", "dotHi", "dotLo", "palette"].forEach(function (k) { if (kd.dataset[k] !== undefined) hostEl.dataset[k] = kd.dataset[k]; });
+          var cv = document.createElement("canvas"); cv.dataset.b = v.g; if (v.gc) cv.dataset.color = v.gc; if (v.gi) cv.dataset.inverse = "1";
+          cv.className = "gp-canvas"; hostEl.appendChild(cv); line.appendChild(hostEl); pop.appendChild(hostEl); draw(hostEl); line.appendChild(cv); pop.removeChild(hostEl);
+        }
+        var t = [];
+        if (v.kw) { var kb = document.createElement("b"); kb.textContent = v.kw + " "; line.appendChild(kb); }
+        if (v.c !== undefined) t.push("code " + v.c + " ($" + v.h + ")" + (v.a ? " " + v.a : ""));
+        if (v.rw) t.push("read with " + v.rw);
+        if (v.n) t.push(v.n);
+        line.appendChild(document.createTextNode(t.join(", ")));
+        dd.appendChild(line);
+      });
+      if (p.p === cur) { dt.className = "kplane cur"; dd.className = "kplane cur"; }
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    pop.appendChild(dl); host.appendChild(pop);
+    var r = td.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+    var x = Math.min(r.right + 6, window.innerWidth - pr.width - 8), y = Math.min(Math.max(8, r.top), window.innerHeight - pr.height - 8);
+    if (x < 8 || r.right + 6 + pr.width > window.innerWidth) x = Math.max(8, r.left - pr.width - 6);
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+    pop.addEventListener("mouseenter", function () { clearTimeout(popTimer); });
+    pop.addEventListener("mouseleave", function () { popTimer = setTimeout(popClose, 150); });
+  }
+  document.querySelectorAll(".keydraw .kd[data-kpop]").forEach(function (td) {
+    td.addEventListener("mouseenter", function () { clearTimeout(popTimer); kpopOpen(td); });
+    td.addEventListener("mouseleave", function () { popTimer = setTimeout(popClose, 150); });
+    td.addEventListener("click", function (e) { e.stopPropagation(); kpopOpen(td); });
+    td.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kpopOpen(td); } });
+  });
+  document.querySelectorAll(".setbox").forEach(function (box) {      // Set drop-down (rule A43)
+    var sel = box.querySelector(".set-select");
+    if (!sel) return;
+    sel.addEventListener("change", function () {
+      box.querySelectorAll(".setblock").forEach(function (b) { b.hidden = b.dataset.set !== sel.value; });
+    });
+  });
+  document.querySelectorAll(".keyplanes").forEach(function (box) {
+    var sel = box.querySelector(".plane-select"), cnt = box.querySelector(".plane-count");
+    function show() {
+      var i = sel ? sel.value : box.dataset.main;
+      box.querySelectorAll(".plane").forEach(function (p) {
+        var on = p.dataset.plane === String(i); p.hidden = !on;
+        if (on && cnt) cnt.textContent = p.dataset.n + " keys in this plane";
+      });
+    }
+    if (sel) { sel.addEventListener("change", show); show(); }
   });
   document.addEventListener("click", function (e) { if (pop && !pop.contains(e.target)) popClose(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") popClose(); });

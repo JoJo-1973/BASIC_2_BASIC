@@ -52,7 +52,7 @@ def usage_mode(e):
 # Sources
 # ---------------------------------------------------------------------
 (SRC_MANUAL, SRC_OPMAN, SRC_DISASM, SRC_SANDER, SRC_HOWELL, SRC_HUSTON, SRC_FORUM, SRC_ANALYSIS,
- SRC_WILLEGAL, SRC_MM5740, SRC_CHARSET, SRC_2513, SRC_PAGETABLE, SRC_WOZ, SRC_ACI, SRC_REPLICA_WIKI, SRC_BRIEL, SRC_EDITOR) = (ID + k for k in range(1, 19))
+ SRC_WILLEGAL, SRC_MM5740, SRC_CHARSET, SRC_2513, SRC_PAGETABLE, SRC_WOZ, SRC_ACI, SRC_REPLICA_WIKI, SRC_BRIEL, SRC_EDITOR, SRC_REPLICA_KBD, SRC_REVB_PHOTO, SRC_BUILD_GUIDE, SRC_REVB_GERBER) = (ID + k for k in range(1, 23))
 SOURCES = [
     (SRC_MANUAL, "Preliminary Apple BASIC Users Manual", "Apple Computer Company", "Apple Computer Company", 1976,
      "MANUAL", None,
@@ -129,6 +129,28 @@ SOURCES = [
     (SRC_EDITOR, "Statements of the editor of the project", "editor of the project", None, None, "OTHER", None,
      "Facts stated by the editor in the chat \"Apple I\" and not read in a document: CALL -256 from BASIC invokes the "
      "monitor (2026-12-14) and works on the Replica 1 too; the editor states that it was tested on POM1 for the Apple-1 and verified for the Replica 1."),
+    (SRC_REVB_PHOTO, "Photograph of an original Datanetics Rev B keyboard", "J. Calande (credit given on the page of M. Willegal)", "willegal.net", None, "WEB",
+     "https://www.willegal.net/appleii/apple1-datanetics.htm",
+     "Local copy data/sources/apple1/dataneticsrevb_original.jpg, saved by the editor; the page of [9] credits a photograph of an original Rev B "
+     "to John Calande (the page was read through a summary, which does not say that this file is the one shown there). It shows 56 keys, "
+     "five of them blank (end of the first three rows and the two sides of the space bar). Used for the scheme of the keys (key_position_evidence)."),
+    (SRC_BUILD_GUIDE, "Datanetics Keyboard Reproduction - Build Guide (Draft-4)", None, "applefritter.com", None, "WEB",
+     "https://www.applefritter.com/files/Datanetics_Build.pdf",
+     "Guide to build the reproduction of [9] and to make its cable to the Apple-1; read through a summary. Gives two assignments of reset and "
+     "clear screen to the keys outside the matrix, the way to add a true underscore (blank key switch on X4 and Y3, Shift held) and a trace "
+     "of the reproduction to cut. The author is not stated in the part read."),
+    (SRC_REVB_GERBER, "Datanetics Rev B reproduction: design files (Gerber, drill, outline)", "M. Willegal (per the page of [9])", "willegal.net", None, "WEB",
+     "https://www.willegal.net/appleii/apple1-datanetics.htm",
+     "Local copy data/sources/apple1/dc-6e.zip, saved by the editor (the page was not checked for the file name): LAYER1.GBR front, LAYER2.GBR back, AUX1.GBR outline "
+     "(11.75 x 5.5 in), DRILL.TXT, dc-revb-v6e.osm. Design of the reproduction, not a scan of an original board. Read in this project by rebuilding the nets "
+     "from the copper: the MM5740 pin map, the 47 key switches of the matrix (all agree with [9]), the five keys outside it with their connector pins, and the contact "
+     "between the X2 trace and the pin-14 trace of BL2 (TESTED on the files, not on a board). Third-party file: not to be published."),
+    (SRC_REPLICA_KBD, "replica-datanetics: a modern replica of the Datanetics ASCII keyboard", "schlae (GitHub user)", "GitHub", None, "WEB",
+     "https://github.com/schlae/replica-datanetics",
+     "README of the replica, based on the replica of M. Willegal, read through a summary (the tree of the repository could not be fetched). "
+     "The firmware file main.c, saved by the editor, was read: 359 of the 360 codes of its key_rom array equal the table of MM5740AAE.xlsx "
+     "(the one difference is Ctrl-P at X3/Y3, an apparent slip of the replica). The photograph replica-datanetics.jpg, saved by the editor, "
+     "gives the scheme of the keys. CC BY-SA 4.0. Uses an ATMega644P in place of the MM5740: it is not the original circuit."),
 ]
 
 # ---------------------------------------------------------------------
@@ -1572,6 +1594,12 @@ def key_value(raw):
     return 0x80 | (raw & 0x7F)
 
 
+KEY_EXTRA_NOTES = {
+    ("P", "CTRL"): "The firmware of the replica [19] gives $50 (P) here and $10 at X3/Y8, a position without a key that has the same codes as "
+                   "X3/Y3: apparently a slip of the replica, whose Shift + Control gives $00 as the table does (INFERRED; not checked on the chip).",
+}
+
+
 def key_rows():
     """(key, modifier, code, notes, hw_x, hw_y, is_modifier) for each key of the board. hw_x, hw_y: position in the matrix of the
     MM5740, the same in every plane. A key whose four planes give the same code has one row (modifier NULL)."""
@@ -1591,28 +1619,71 @@ def key_rows():
                 note += " " + KEY_BASIC[v]
             if k == 0:
                 note = where + " " + note
+            if (key, mod) in KEY_EXTRA_NOTES:
+                note += " " + KEY_EXTRA_NOTES[(key, mod)]
             rows.append((key, mod, v, note, x, y, 0))
     return rows
 
 
+# Scheme of the keyboard (key_code.layout_*): the pads of the key switches on the Gerber files of the Rev B reproduction [22] (pitch of exactly 0.75 in,
+# offsets of the rows measured in units of one key, quarter steps), whose order and legends were read on the photograph of an original Rev B [20]
+# (data/sources/apple1/dataneticsrevb_original.jpg) and checked on the one of the replica of [19]: the two have the same grid. x to the right and y downwards in units of
+# one key; staggered rows: digits +0.5, ESC row 0, CTRL row +0.25, bottom letter row +0.75 (Shift keys 0.75 and 11.75), bottom row: BL1 at 1.75, space bar from 2.75 (width 8),
+# BL2 at 10.75. The pads give the position of the switches, not the size of the caps (INFERRED). The three blank keys BL1-BL3 have a row each.
+LAYOUT = {}
+for _k, _name in enumerate("1234567890:-"):
+    LAYOUT[_name] = (0.5 + _k, 0)
+LAYOUT["RESET"] = (12.5, 0)
+for _k, _name in enumerate(["ESC", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "LINE FEED", "RETURN", "CLEAR SCREEN"]):
+    LAYOUT[_name] = (_k, 1)
+for _k, _name in enumerate(["CTRL", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "RUBOUT", "REPT"]):
+    LAYOUT[_name] = (0.25 + _k, 2)
+for _k, _name in enumerate("ZXCVBNM,./"):
+    LAYOUT[_name] = (1.75 + _k, 3)
+LAYOUT["SPACE"] = (2.75, 4, 8)
+LAYOUT["BL1"] = (1.75, 4)
+LAYOUT["BL2"] = (10.75, 4)
+LAYOUT["BL3"] = (13.25, 2)
+SHIFT_LAYOUT = {"LEFT": (0.75, 3), "RIGHT": (11.75, 3)}
+
+
 UNWIRED_NOTE = ("A key switch fitted at X4/Y3 gives $5F (underscore) with Shift: the Datanetics Rev B has no key for it, "
-                "so the backspace of the monitor and of BASIC cannot be typed without this change (blog [9]).")
+                "so the backspace of the monitor and of BASIC cannot be typed without this change (blog [9]; build guide [21], which says that Shift must be held). It is a free position of the matrix, not one of the blank keys BL1-BL4 outside it.")
 
 
 KEY_ROWS = key_rows() + [
     ("SHIFT", None, None,
-     "Two keys (left and right) in parallel, wired to pin 21 (SHFT) of the MM5740 [9]. Changes the code of the keys marked "
+     "Two keys in parallel, wired to pin 21 (SHFT) of the MM5740 [9]. Changes the code of the keys marked "
      "in the table; the shift lock input (pin 20) is not connected.", None, None, 1),
+    ("SHIFT", None, None, "In parallel with the left key.", None, None, 1),
     ("CTRL", None, None, "Wired to pin 19 (CNTRL) of the MM5740 [9]. With a letter it gives the code of the letter minus $40.", None, None, 1),
+    ("BL1", None, None,
+     "Blank key outside the matrix, at the bottom left of the board (blank cap on the original; HERE IS or a logo on the replica [19]). Its two pins are 12 and 13 of the rear connector "
+     "(blog [9]; pads read on the Gerber of the Rev B reproduction); it can be wired to any one X row and one Y column through the non-plated vias, or to a line of the connector. "
+     "It has no function on the original.", None, None, 0),
+    ("BL2", None, None,
+     "Blank key outside the matrix, at the bottom right (right of the space bar). Pins 14 and 15 of the rear connector. In the Byte Shop layout of the build guide [21] it is the clear-screen key. "
+     "On the Gerber of the Rev B reproduction the pin-14 trace crosses the vertical trace of the matrix row X2 near the lower left of the board, which is why the guide asks to score "
+     "the trace on both sides and to add a jumper (INFERRED: the netlist shows the contact, the effect was not tested).", None, None, 0),
+    ("BL3", None, None,
+     "Blank key outside the matrix, at the end of the third row (right of REPT). Pins 10 and 11 of the rear connector. In the Byte Shop layout of the build guide [21] it is the reset key.",
+     None, None, 0),
     ("REPT", None, None,
      "Repeat key: while it is held the character of the key pressed is generated again and again; it feeds the repeat clock "
      "input of the encoder (RPT CLK, pin 16) from a second 555 timer at about 2.43 Hz (INFERRED [9]).", None, None, 0),
-    ("Blank key", "SHIFT", 0xDF, "The blank key at X4/Y3 is not on the board: " + UNWIRED_NOTE + " The ROM gives ASCII $5F with Shift.", 4, 3, 0),
+    ("Underscore key (to fit)", "SHIFT", 0xDF, "The key at X4/Y3 is not on the board: " + UNWIRED_NOTE + " The ROM gives ASCII $5F with Shift.", 4, 3, 0),
     ("CLEAR SCREEN", None, None,
      "Not a code and not in the matrix: the board has a clear-screen line on the connector, active when pulled to +5 V; it can be wired "
-     "to one of the four blank keys of the board (INFERRED [9]). The Apple-1 video then clears the screen without any character.", None, None, 0),
+     "to one of the four blank keys of the board (INFERRED [9]). The Apple-1 video then clears the screen without any character. "
+     "On the board of the original (Gerber of the Rev B reproduction, netlist read in this project) this key is BL4 of the blog [9], at the end of the second row, "
+     "on pins 8 and 9 of the rear connector. The replica [19] brings four keys outside the matrix to the connector and uses the extra key 4 (pins 8 and 9) for it. The original has no legend on "
+     "these keys and each user assigned reset and clear screen to them at will: the build guide [21] gives two assignments (Apple II: clear screen below "
+     "and to the right of reset; Byte Shop: reset right of REPT, i.e. BL3, clear screen right of the space bar, i.e. BL2). The scheme draws the key where the replica has it.", None, None, 0),
     ("RESET", None, None,
-     "Not a code: it joins the connector lines RSTA and RSTB and resets the 6502; the monitor prints a backslash [2][9].", None, None, 0),
+     "Not a code: it joins the connector lines RSTA and RSTB and resets the 6502; the monitor prints a backslash [2][9]. Its place on the board "
+     "is the choice of the user (see CLEAR SCREEN); the scheme draws it where the replica has it [19]. It is the fifth key outside the matrix: the board of the Rev B has "
+     "a dedicated pair of pads for it (RSTa/RSTb of the blog [9], front fingers J and K) at the end of the first row, while BL1-BL4 are the four blank keys on the rear connector; "
+     "the blog does not call it BL5. In the Byte Shop layout reset is on BL3 instead.", None, None, 0),
 ]
 
 
@@ -1684,7 +1755,7 @@ def apple1_screen_codes(machine_id):
                        hw_effect="The video terminal moves the cursor to the beginning of the next line.", notes=None)
         elif g is not None:
             yield dict(machine_id=machine_id, code=code, glyph_code=g,
-                       notes=None if code == g else "Same glyph as $%02X." % g)
+                       notes=None)
 
 
 def keyboard_codes():
@@ -1708,7 +1779,7 @@ def apple1_character_codes():
         else:
             r["firmware_id"] = ID + 1
         if code in (0x0D, 0x8D):
-            r.update(kind="CONTROL", action="Moves the cursor to the beginning of the next line")
+            r.update(kind="CONTROL", action="Moves the cursor to the beginning of the next line", screen_code=code)
         elif code == 0x84:
             r.update(kind="CONTROL", action="BASIC: ends AUTO (INFERRED [3])")
         elif code == 0x9B:
@@ -2290,10 +2361,21 @@ def generate():
                     deferred_chars.append(cc)
                 else:
                     w(row("character_code", cc))
+            shift_idx = [i for i, r in enumerate(KEY_ROWS, start=1) if r[0] == "SHIFT" and r[2] is None]
+            shift_instance = dict(zip(shift_idx, ("LEFT", "RIGHT")))
             for kk, (key, mod, code, note, hx, hy, ismod) in enumerate(KEY_ROWS, start=1):
                 w(row("key_code", dict(id=ID * 10 + 700000 + kk, layer_id=lid, machine_id=APPLE1, key=key, modifier=mod, code=code,
-                                       hw_x=hx, hw_y=hy, is_modifier=ismod, is_special=1 if (code is None and not ismod) else 0, decoded_by="HARDWARE",
+                                       hw_x=hx, hw_y=hy, is_keycap=1 if (mod is None and code is not None) else 0,
+                                       layout_x=(SHIFT_LAYOUT[shift_instance[kk]] if kk in shift_instance else LAYOUT.get(key, (None, None)))[0],
+                                       layout_y=(SHIFT_LAYOUT[shift_instance[kk]] if kk in shift_instance else LAYOUT.get(key, (None, None)))[1],
+                                       layout_width=None if kk in shift_instance else (LAYOUT[key][2] if len(LAYOUT.get(key, ())) > 2 else None),
+                                       key_instance=shift_instance.get(kk), is_modifier=ismod, is_special=1 if (code is None and not ismod) else 0, decoded_by="HARDWARE",
                                        read_with=KEY_READ if code is not None else None, notes=note, operation="ADD")))
+            w(row("key_position_evidence", dict(machine_id=APPLE1, evidence="DIAGRAM", source_id=SRC_REVB_GERBER,
+                                                notes="Positions of the switches from the pads of the copper drawing of the Rev B reproduction [22] (pitch 0.75 in, quarter steps); "
+                                                      "order and legends from a photograph of an original Rev B [20], and the replica of [19] has the same grid. The sizes of the caps are not "
+                                                      "measured (width 1, except the space bar). The five keys outside the matrix are blank on the original: RESET and CLEAR SCREEN "
+                                                      "are drawn where the replica has them (any other assignment would do); BL1-BL3 have a row each.")))
             # Editing tables (docs/schema/editing.md): no editor, the line is retyped whole.
             cid = ID * 10 + 800000 + 1
             w(row("editor_config", dict(id=cid, layer_id=lid, code="LINE_ENTRY", name="Line entry", editor_class="NONE",

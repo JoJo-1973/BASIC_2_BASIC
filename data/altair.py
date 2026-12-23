@@ -26,6 +26,8 @@ Syntax trees (as in data/zx80.py):
 import os
 import re
 
+import asr33     # shared Teletype terminal: codes and keyboard drawing (owner Dartmouth)
+
 ID = 400000                       # offset of every explicit id of this dialect
 
 # ---------------------------------------------------------------------
@@ -763,41 +765,10 @@ MACHINE_TABLES = [
 
 # ---------------------------------------------------------------------
 # The console: a Teletype ASR-33 (stated by the editor, 2026-11-29)
-# Character codes = what BASIC 1.0 does with each code [1] plus what the ASR-33 does with it; keyboard = the
-# ASR-33 keyboard. The ASR-33 facts are copied from data/dartmouth.py (TTY_CONTROL, TTY_IGNORED, tty_key_rows,
-# sources [4] and [5] there: Wikipedia and the Teletype keyboard manual; TTY_CONTROL partly from the editor).
-# Glyphs are left open (Tassonomia decision of 2026-11-28 under review): screen_code of a printable row is
-# the ASCII code itself, the position on the typewheel.
+# The terminal is the shared module TELETYPE_ASR33 (data/asr33.py, owner Dartmouth): its character codes, sets, glyphs
+# and keyboard drawing are there. Here only the rows of the keyboard (tty_key_rows, from the Teletype keyboard manual [5])
+# and what the BASIC itself decides on the codes (character_code_rows) are written.
 # ---------------------------------------------------------------------
-TTY_CONTROL = {
-    4: ("EOT", "Acts only through the optional function contacts", "Ignored by a standard ASR-33; machines with the "
-       "optional function contacts behind the printer can drive an external relay with it."),
-    5: ("ENQ (WRU)", "Starts the answerback drum", "\"Who Are You\": the answerback drum, if fitted, sends up to 20 coded "
-       "characters; on some machines it also stops the tape reader."),
-    7: ("BEL", "Rings the bell", ""),
-    10: ("LF", "Line feed", "Moves the paper up one line; the carriage stays where it is."),
-    13: ("CR", "Carriage return", "Moves the carriage back to column 1 without moving the paper."),
-    17: ("DC1 (X-ON)", "Starts the tape reader", ""),
-    18: ("DC2", "Starts the tape punch", "TAPE PUNCH ON: the punch perforates what is printed."),
-    19: ("DC3 (X-OFF)", "Stops the tape reader", ""),
-    20: ("DC4", "Stops the tape punch", ""),
-    127: ("RUB-OUT", "Punched with all holes, ignored by the printer", "DEL: punched on tape with all holes, to "
-          "cancel a wrong character; the printer and the carriage ignore it."),
-}
-TTY_IGNORED = {
-    0: "NUL: ignored by the printer and the carriage, punched on tape with no data holes; often sent after CR as "
-       "padding, to give the carriage time to return.",
-    8: "BS: the ASR-33 has no backspace mechanism; ignored.",
-    9: "HT: the ASR-33 has no tabulation mechanism; ignored.",
-    11: "VT: the ASR-33 has no vertical tabulation; ignored, unless the optional function contacts use it.",
-    12: "FF: the ASR-33 has no form feed; ignored.",
-}
-# What BASIC 1.0 does on input (INCHR 03F1H, INLIN 0386H) and output (OUTCHR 03D4H) [1].
-BASIC_IN = ("BASIC: the console routine masks bit 7 and echoes every character it receives; the line editor ignores the "
-            "codes 00H-0FH (they are echoed but not stored).")
-BASIC_STORED = "BASIC: stored in the input line like a printable character (only 00H-0FH are ignored)."
-
-
 # The law of the 128 codes (what the printer, the carriage and the tape do) is the firmware of the shared module
 # Teletype ASR-33 (data/asr33.py). Here only what the BASIC decides on input stays (rows of the dialect).
 BASIC_CODES_1 = list(range(16)) + [0x40, 0x5F]
@@ -827,6 +798,9 @@ TTYKB = "[Teletype 33 Keyboard, 574-121-100TC] "
 KEY_READ = "INCHR (03F1H): the line editor of INPUT and of direct mode"
 KEY_BASIC = {0x0D: "BASIC: ends the input line.", 0x5F: "BASIC: deletes the last character typed.",
              0x40: "BASIC: cancels the line being typed."}
+
+
+# The drawing of the keyboard (layout_*) is shared with Dartmouth: data/asr33.py (layout_of), figure 12 of [5] p. 12.
 
 
 def tty_key_rows(layer_id, machine_id):
@@ -873,8 +847,18 @@ def tty_key_rows(layer_id, machine_id):
     add("REPT", None, None, "Repeats the character being sent while it is held; no code of its own (5.16).")
     add("BREAK", None, None, "Opens the line (a long space), no code (5.15).")
     add("HERE IS", None, None, "Starts the local answerback of the typing unit; no code is sent by the keyboard (5.17).")
-    add("SHIFT", None, None, "Two keys: inverts code element 5.", is_modifier=1)
+    for side in ("LEFT", "RIGHT"):
+        add("SHIFT", None, None, "Inverts code element 5. Two keys that work the same, a left one and a right one.",
+            is_modifier=1)
+        rows[-1]["key_instance"] = side
     add("CTRL", None, None, "Clears code element 7 and blocks the keys with element 6 set.", is_modifier=1)
+    for r in rows:
+        lay = asr33.layout_of(r["key"], r.get("key_instance"))
+        if not lay:
+            continue
+        r.update(lay)
+        if r["modifier"] is None:
+            r["is_keycap"] = 1
     return rows
 
 
@@ -1181,6 +1165,8 @@ def generate():
         w(row("hardware_module", m))
     for mm in MACHINE_MODULES:
         w(row("machine_hardware_module", mm))
+    w(row("key_position_evidence", dict(machine_id=MACHINE["id"], evidence="DIAGRAM", source_id=SRC_TTYKB, page="12",
+          notes=asr33.LAYOUT_EVIDENCE_NOTES)))
     for spec in LAYER_SPECS:
         w(row("layer", spec["layer"]))
     for k, (d, layers) in enumerate(DIALECTS):

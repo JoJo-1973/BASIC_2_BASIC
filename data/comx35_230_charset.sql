@@ -1,0 +1,11 @@
+BEGIN;
+INSERT INTO charset_dialect (charset_id, dialect_id) VALUES (500301, 500001);
+INSERT INTO charset_dialect (charset_id, dialect_id) VALUES (500301, 550001);
+INSERT INTO charset_dialect (charset_id, dialect_id) VALUES (500301, 570001);
+INSERT INTO charset_dialect (charset_id, dialect_id) VALUES (500301, 590001);
+INSERT INTO charset_dialect (charset_id, dialect_id) VALUES (500302, 500001);
+INSERT INTO charset_dialect (charset_id, dialect_id) VALUES (500302, 550001);
+INSERT INTO charset_dialect (charset_id, dialect_id) VALUES (500302, 570001);
+INSERT INTO charset_dialect (charset_id, dialect_id) VALUES (500302, 590001);
+INSERT INTO charset_dialect (charset_id, dialect_id) VALUES (500303, 510001);
+COMMIT;
