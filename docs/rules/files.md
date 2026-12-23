@@ -41,15 +41,15 @@ Generated `.sql` files are not edited by hand. The load order of the COMX-35 fil
 | `data/apple1.py` / `.sql` | Apple I BASIC (four layers, four dialects: C, D, Huston, Nelson's patch) |
 | `data/altair.py` / `.sql` | Altair BASIC: dialects `ALTAIR_BASIC_1_0` and `ALTAIR_BASIC_2_0_8K` |
 | `data/comx35.py` / `.sql` | COMX-35 BASIC V1.00: core layer `COMX35_V100_core` (id 500001), dialect `COMX35_BASIC_V100` (500001), machine COMX-35, its character sets |
-| `data/comx35_dos.py` / `.sql` | DOS layer `COMX35_DOS_layer` (id 550001); no dialect of its own. Depends on `comx35.sql` |
-| `data/comx35_80col.py` / `.sql` | 80-column board layer `COMX35_80COL_layer` (id 560001); no dialect of its own. Depends on `comx35.sql`: it has `character_code` REPLACE rows that point at ids 504000 + code of the base layer |
-| `data/comx35_expbox.py` / `.sql` | Expansion box layer `COMX35_EXPBOX_layer` (id 570001) and the family dialect `COMX35_BASIC_V100_EXPBOX` (id 570001). Depends on `comx35.sql` |
-| `data/comx35_printer.py` / `.sql` | Printer card layer `COMX35_PRINTER_layer` (id 580001); no dialect of its own. Depends on `comx35.sql` |
-| `data/comx35_fm.py` / `.sql` | F&M BASIC V2.00: layer `COMX35_FM_V200_layer` and dialect `COMX35_FM_BASIC_V200` (both id 590001). Depends on `comx35.sql` |
-| `data/comx35_zmodules.py` / `.sql` | COMX-35 hardware modules, connections, layers |
-| `data/comx35_firmware.py` / `.sql` | Firmware with its own ROM (thermal printer card, Superboard V1.2) and its commands |
-| `data/comx35_zzcards.py` / `.sql` | Cards reached by CARD/CALL: firmware, sources, commands and accesses |
-| `data/comx35_zzusb.py` / `.sql` | Superboard V1.2: dialect `COMX35_SUPERBOARD_BASIC` (id 550001), layer `COMX35_SUPERBOARD_layer` (id 550002), USB commands |
+| `data/comx35_020_dos.py` / `.sql` | DOS layer `COMX35_DOS_layer` (id 550001); no dialect of its own. Depends on `comx35.sql` |
+| `data/comx35_010_80col.py` / `.sql` | 80-column board layer `COMX35_80COL_layer` (id 560001); no dialect of its own. Depends on `comx35.sql`: it has `character_code` REPLACE rows that point at ids 504000 + code of the base layer |
+| `data/comx35_030_expbox.py` / `.sql` | Expansion box layer `COMX35_EXPBOX_layer` (id 570001) and the family dialect `COMX35_BASIC_V100_EXPBOX` (id 570001). Depends on `comx35.sql` |
+| `data/comx35_060_printer.py` / `.sql` | Printer card layer `COMX35_PRINTER_layer` (id 580001); no dialect of its own. Depends on `comx35.sql` |
+| `data/comx35_050_fm.py` / `.sql` | F&M BASIC V2.00: layer `COMX35_FM_V200_layer` and dialect `COMX35_FM_BASIC_V200` (both id 590001). Depends on `comx35.sql` |
+| `data/comx35_100_modules.py` / `.sql` | COMX-35 hardware modules, connections, layers |
+| `data/comx35_040_firmware.py` / `.sql` | Firmware with its own ROM (thermal printer card, Superboard V1.2) and its commands |
+| `data/comx35_110_cards.py` / `.sql` | Cards reached by CARD/CALL: firmware, sources, commands and accesses |
+| `data/comx35_120_usb.py` / `.sql` | Superboard V1.2: dialect `COMX35_SUPERBOARD_BASIC` (id 550001), layer `COMX35_SUPERBOARD_layer` (id 550002), USB commands |
 | `data/lineage.py` / `.sql` | Lineage (genealogy of all BASIC dialects, see `docs/schema/lineage.md`): reads `data/sources/lineage/*.csv` |
 
 ## `data/sources/` (one subfolder per system)

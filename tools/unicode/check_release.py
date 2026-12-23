@@ -3,6 +3,7 @@
 Read-only. Usage: python tools/unicode/check_release.py [--db basic2basic.db] [--previous DIR_WITH_OLD_UnicodeData.txt]
 
 1. every glyph.unicode is assigned and glyph.unicode_name is its official name (or a NameAliases alias);
+1b. no glyph.unicode is a Deprecated character (PropList.txt);
 2. every glyph.unicode_pua is in plane 15 and its pua_name is in the registry pua-b2b.txt;
 3. with --previous: characters added since the old release, and names changed (these decide which glyphs with
    no_unicode = 1 to look at again); the list of those glyphs is printed for a manual shape comparison.
@@ -51,6 +52,16 @@ def main():
                 bad.append((gid, 'U+%04X' % cp, 'not assigned'))
         if len(u) == 1 and names.get(ord(u)) != un and un not in alias.get(ord(u), ()):
             bad.append((gid, 'U+%04X' % ord(u), 'name %r, official %r' % (un, names.get(ord(u)))))
+    dep = set()
+    for l in open(os.path.join(SRC, 'PropList.txt'), encoding='utf-8'):
+        f = l.split('#')[0].split(';')
+        if len(f) == 2 and f[1].strip() == 'Deprecated':
+            r = f[0].strip().split('..')
+            dep.update(range(int(r[0], 16), int(r[-1], 16) + 1))
+    for gid, u in c.execute('SELECT id, unicode FROM glyph WHERE unicode IS NOT NULL'):
+        for ch in u:
+            if ord(ch) in dep:
+                bad.append((gid, 'U+%04X' % ord(ch), 'deprecated (PropList.txt)'))
     for gid, p, pn in c.execute('SELECT id, unicode_pua, pua_name FROM glyph WHERE unicode_pua IS NOT NULL'):
         if not (len(p) == 1 and 0xF0000 <= ord(p) <= 0xFFFFD) or reg.get(ord(p)) != pn:
             bad.append((gid, 'U+%05X' % ord(p), 'private name %r not in the registry' % pn))

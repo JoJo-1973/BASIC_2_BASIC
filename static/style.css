@@ -776,3 +776,26 @@ table.control-codes kbd { border: 1px solid var(--border); border-bottom-width: 
 .gpop kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 0.3rem; background: var(--bg); }
 .gpop .gp-sw { display: inline-block; width: 0.75rem; height: 0.75rem; border: 1px solid var(--border); border-radius: 2px; margin-right: 0.3rem; vertical-align: -1px; }
 .gpop .gp-link { display: block; margin-top: 0.4rem; font-size: 0.78rem; }
+
+/* keyboard planes (rule A42) */
+.plane-bar { margin: 0 0 0.4rem; font-size: 0.85rem; }
+.plane-bar small { color: var(--muted); margin-left: 0.5rem; }
+table.keygrid td { position: relative; }
+table.keygrid .kc { position: absolute; top: 1px; left: 3px; font-family: var(--mono); font-size: 0.5rem; color: var(--muted); }
+table.keygrid td.k-cur { outline: 2px solid var(--accent); }
+.gpop .kplane.cur { font-weight: 700; }
+table.keygrid .kwv { color: var(--kw); font-weight: 700; }
+
+.keydraw { position: relative; margin: 0.2rem 0 0.5rem; }
+.keydraw .kd { position: absolute; box-sizing: border-box; height: 2.9rem; border: 1px solid var(--border); border-radius: 5px; text-align: center; padding-top: 0.2rem; overflow: hidden; cursor: pointer; }
+.keydraw .kd.k-free { background: transparent; border-style: dashed; }
+.keydraw .kd.k-used { background: var(--accent-light); }
+.keydraw .kd.k-mod { background: var(--paper); border-style: dashed; border-color: var(--accent); }
+.keydraw .kd:hover, .keydraw .kd:focus { outline: 2px solid var(--accent); }
+.keydraw .kc { position: absolute; top: 1px; left: 3px; font-family: var(--mono); font-size: 0.5rem; color: var(--muted); }
+.keydraw .kk { display: block; font-family: var(--mono); font-size: 0.7rem; font-weight: 700; color: var(--kw); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.keydraw .kv { display: block; font-family: var(--mono); font-size: 0.58rem; color: var(--muted); line-height: 1.2; white-space: nowrap; }
+.keydraw .kwv { color: var(--kw); font-weight: 700; }
+.keydraw canvas { display: block; margin: 0 auto 0.1rem; image-rendering: pixelated; color: var(--text); }
+.keydraw .token { display: flex; align-items: center; justify-content: center; height: 24px; font-family: var(--mono); font-size: 0.6rem; font-weight: 700; color: var(--muted); overflow: hidden; }
+.gpop .gp-canvas { image-rendering: pixelated; vertical-align: middle; margin-right: 0.4rem; }

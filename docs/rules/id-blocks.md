@@ -23,6 +23,7 @@ cap: 15 KB
 | 1, 2, 3... | Sinclair ZX80 (`data/zx80.py`) | no offset |
 | 100000 | Casio FX-700P (`data/fx700p.py`) | `ID = 100000` is added to every id except those of the machine FX700P, its dialect and its layer, which are 2 (the other machines PB100 and TRS80_PC4 are 100002 and 100003) |
 | 200000 | Dartmouth BASIC (`data/dartmouth.py`) | `ID = 200000` |
+| 290000 | Teletype Model 33 ASR (`data/asr33.py`, shared by Dartmouth and Altair; loaded before the other data files) | `ID = 290000` |
 | 300000 | Apple I BASIC (`data/apple1.py`) | `ID = 300000` |
 | 400000 | Altair BASIC (`data/altair.py`) | `ID = 400000` |
 | 500000 | COMX-35 (`data/comx35.py`) | `ID = 500000`; 500000-509999 is reserved for the core (machine, BASIC V1.00 core layer, dialect 500001, character codes; its real extent is not verified); sub-blocks below |
@@ -37,17 +38,17 @@ The generator of each sub-block is in `data/`; ids are explicit unless stated.
 
 | Sub-block | Content | Generator |
 |---|---|---|
-| 510000+ | COMX BASIC V1.04 (HSDC): dialect 510001, layer 510002, sources 510101-510102, entries 512000-512004, forms 512000+; syntax nodes from 6,600,001 (`(block + 150000) * 10`) | `comx35_v104.py` |
-| 520000+ | hardware modules (11 modules in the COMX block: expansion box, cards, SUPERBOARD...), connections, layers | `comx35_zmodules.py` |
-| 530000+ | firmware with its own ROM: firmware 530001 (thermal printer card) and 530002 (Superboard V1.2), commands 531000+, sources 530101-530102 | `comx35_firmware.py` |
-| 540000+ | cards reached by CARD/CALL: CARD/CALL entries of the printer, serial, F&M, 80-column and USB V1.0 variants, firmware 540001-540005, sources 540101-540103, commands and accesses (`firmware_access` without a fixed id), and the Superboard V1.2 block | `comx35_zzcards.py` |
-| 550000+ | shared by the DOS layer and the USB commands of the Superboard V1.2 (commands 551001-551112, source 550101); no id is used twice in the same table. Dialect `COMX-35 Superboard BASIC`: id 550001, layer 550002 (chat COMX, 2026-12-06). Id 550001 is both the DOS layer and the Superboard dialect: different tables, no conflict | `comx35_dos.py`, `comx35_zzusb.py` |
-| 560000+ | 80-column board layer | `comx35_80col.py` |
-| 570000+ | expansion box layer: family of dialects 570001, sources 570002 (manual) and 570003 (ROM) | `comx35_expbox.py` |
-| 580000+ | printer card layer: sources 580002 and 580003 | `comx35_printer.py` |
-| 590000+ | F&M BASIC V2.00: layer 590001 | `comx35_fm.py` |
+| 510000+ | COMX BASIC V1.04 (HSDC): dialect 510001, layer 510002, sources 510101-510102, entries 512000-512004, forms 512000+; syntax nodes from 6,600,001 (`(block + 150000) * 10`) | `comx35_070_v104.py` |
+| 520000+ | hardware modules (11 modules in the COMX block: expansion box, cards, SUPERBOARD...), connections, layers | `comx35_100_modules.py` |
+| 530000+ | firmware with its own ROM: firmware 530001 (thermal printer card) and 530002 (Superboard V1.2), commands 531000+, sources 530101-530102 | `comx35_040_firmware.py` |
+| 540000+ | cards reached by CARD/CALL: CARD/CALL entries of the printer, serial, F&M, 80-column and USB V1.0 variants, firmware 540001-540005, sources 540101-540103, commands and accesses (`firmware_access` without a fixed id), and the Superboard V1.2 block | `comx35_110_cards.py` |
+| 550000+ | shared by the DOS layer and the USB commands of the Superboard V1.2 (commands 551001-551112, source 550101); no id is used twice in the same table. Dialect `COMX-35 Superboard BASIC`: id 550001, layer 550002 (chat COMX, 2026-12-06). Id 550001 is both the DOS layer and the Superboard dialect: different tables, no conflict | `comx35_020_dos.py`, `comx35_120_usb.py` |
+| 560000+ | 80-column board layer | `comx35_010_80col.py` |
+| 570000+ | expansion box layer: family of dialects 570001, sources 570002 (manual) and 570003 (ROM) | `comx35_030_expbox.py` |
+| 580000+ | printer card layer: sources 580002 and 580003 | `comx35_060_printer.py` |
+| 590000+ | F&M BASIC V2.00: layer 590001 | `comx35_050_fm.py` |
 
-- Ids of `syntax_node`, to avoid collisions between files: the generator of a block starts at `(block + 150000) * 10`, except `zzcards` and `zzusb`, which start at `(block + 300000) * 10` (6,900,000 was already used by `comx35_fm`).
+- Ids of `syntax_node`, to avoid collisions between files: the generator of a block starts at `(block + 150000) * 10`, except `zzcards` and `zzusb`, which start at `(block + 300000) * 10` (6,900,000 was already used by `comx35_050_fm`).
 
 ## Load order
 

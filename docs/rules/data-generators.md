@@ -24,6 +24,7 @@ cap: 15 KB
 
 - Block structures are written by each dialect generator in its own block (tables `block_structure`, `block_structure_part`; `docs/schema/control-structures.md`); the transitional converter was removed on 2026-12-13.
 - `data/lineage.py` (owner Tassonomia) loads the lineage after the dialects.
+- `data/asr33.py` is shared data, not a dialect: the Teletype Model 33 ASR terminal (hardware module, firmware, the 128 character codes and the keyboard drawing with its evidence). Owner chat Dartmouth, id block 290000-299999; `build_database.py` loads it BEFORE the other data files because `data/dartmouth.py` and `data/altair.py` refer to its ids (module 290001). Run `python data/asr33.py` to write `data/asr33.sql`.
 
 ## Tables read from a ROM
 

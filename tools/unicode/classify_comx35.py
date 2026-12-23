@@ -17,7 +17,7 @@ f40, n40 = {}, {}
 f40[0x00] = 0x00A0                       # blank, same shape as 0x20 (which carries U+0020)
 f40[0x01] = 0x03A0                       # capital pi (7 rows, same height as the capital sigma of 0x02)
 f40[0x02] = 0x03A3                       # capital sigma
-f40[0x03] = ord('C')                     # a capital C drawn without the end hooks of 0x43 (decision of the user, 2026-12-04: like 0x79, the same letter in another drawing)
+n40[0x03] = "A capital C drawn without the end hooks of 0x43: a different drawing of the letter, so its own private-use code point (one drawing per code point, decision of the user 2026-12-23); the approximation table gives U+0043"
 f40[0x04] = 0x25AF                       # white vertical rectangle (outline 6x9)
 f40[0x05] = 0x25AE                       # black vertical rectangle (4x7)
 f40[0x06] = 0x23BA                       # top row only = horizontal scan line-1 of nine (decision of the user, 2026-12-04: edges are scan lines, not eighths)
@@ -62,12 +62,10 @@ n40[0x70] = "Part 2 of 3 (0x6F-0x71, side by side) of the pictogram of an airlin
 f40[0x72] = 0x266A                       # eighth note
 n40[0x73] = "Pictogram of a stylised alien (like the invaders of Space Invaders): no code point has this shape (U+1F47E ALIEN MONSTER is a different emoji picture)"
 for c, ch in ((0x74, 'C'), (0x75, 'O'), (0x76, 'M'), (0x77, 'X')):
-    n40[c] = "Piece %d of 4 of the COMX logo (0x74-0x77): a small capital letter %s of four rows between two horizontal lines across the cell; no code point has this shape" % (c - 0x73, ch)
+    n40[c] = "Piece %d of 4 of the small COMX logo (0x74-0x77): the letter %s in four rows between two horizontal lines across the cell; no code point has this shape" % (c - 0x73, ch)
 n40[0x78] = "Horizontal line across the cell at the sixth of nine rows (part of the COMX logo): no code point has this shape (the scan-line characters U+23BA-U+23BD are rows 1, 3, 7 and 9)"
-f40[0x79] = ord('C')                     # large logo letters (8 rows, wider than 0x43 etc.): the same capital letters (decision of the user, 2026-12-04)
-f40[0x7A] = ord('O')
-f40[0x7B] = ord('M')
-f40[0x7C] = ord('X')
+for c, ch in ((0x79, 'C'), (0x7A, 'O'), (0x7B, 'M'), (0x7C, 'X')):
+    n40[c] = "Piece %d of 4 of the large COMX logo (0x79-0x7C): the letter %s in eight rows, no lines; a logo piece and not a letter (decision of the user 2026-12-23), so its own private-use code point; the approximation table gives the letter" % (c - 0x78, ch)
 f40[0x7D] = 0x23BB                       # horizontal scan line-3: a line across the whole cell at the third of nine rows (part of the COMX logo)
 f40[0x7E] = 0x00A9
 f40[0x7F] = 0x25C6
@@ -82,9 +80,10 @@ _PUA40_NAMES = {
     0x07: "B2B RIGHT ONE SIXTH BLOCK", 0x0C: "B2B LEFT ONE SIXTH BLOCK",
     0x10: "B2B LEFT ONE SIXTH AND UPPER ONE NINTH BLOCK", 0x11: "B2B RIGHT ONE SIXTH AND UPPER ONE NINTH BLOCK",
     0x14: "B2B LEFT ONE SIXTH AND LOWER ONE NINTH BLOCK", 0x1A: "B2B RIGHT ONE SIXTH AND LOWER ONE NINTH BLOCK",
-    0x40: "B2B UPPER EIGHT NINTHS BLOCK", 0x6E: "B2B SPACESHIP", 0x6F: "B2B AIRLINER LEFT PART 1",
-    0x70: "B2B AIRLINER LEFT PART 2", 0x71: "B2B AIRLINER LEFT PART 3", 0x73: "B2B ALIEN INVADER", 0x74: "B2B COMX LOGO PIECE 1",
-    0x75: "B2B COMX LOGO PIECE 2", 0x76: "B2B COMX LOGO PIECE 3", 0x77: "B2B COMX LOGO PIECE 4", 0x78: "B2B HORIZONTAL SCAN LINE-6",
+    0x03: "B2B LATIN CAPITAL LETTER C WITHOUT HOOKS", 0x40: "B2B UPPER EIGHT NINTHS BLOCK", 0x6E: "B2B SPACESHIP", 0x6F: "B2B AIRLINER LEFT PART 1",
+    0x70: "B2B AIRLINER LEFT PART 2", 0x71: "B2B AIRLINER LEFT PART 3", 0x73: "B2B ALIEN INVADER", 0x74: "B2B COMX SMALL LOGO PIECE 1",
+    0x75: "B2B COMX SMALL LOGO PIECE 2", 0x76: "B2B COMX SMALL LOGO PIECE 3", 0x77: "B2B COMX SMALL LOGO PIECE 4", 0x78: "B2B HORIZONTAL SCAN LINE-6",
+    0x79: "B2B COMX LARGE LOGO PIECE 1", 0x7A: "B2B COMX LARGE LOGO PIECE 2", 0x7B: "B2B COMX LARGE LOGO PIECE 3", 0x7C: "B2B COMX LARGE LOGO PIECE 4",
 }
 
 
@@ -126,7 +125,7 @@ if __name__ == "__main__":
     for fn, name, f, n, extra, pua in (
         ("x-comx35-40col.txt", "COMX-35 40-column character set (ROM V1.00; the revisions V1.01-V1.03 and V1.04 redraw only 0x21, 0x23, 0x26)", f40, n40,
          ["Code = screen code 0-127 (colour bits ignored). Several codes share a shape: 0x00 and 0x20 blank; 0x09 0x0A 0x0B 0x0D 0x12 0x13 repeat I J K M R S;",
-          "0x60-0x6A are a second set of digits; 0x79-0x7C are large logo letters C O M X (8 rows)."], p40),
+          "0x60-0x6A are a second set of digits; 0x74-0x77 and 0x79-0x7C are the small and the large COMX logo (pieces, not letters)."], p40),
         ("x-comx35-80col-v1.0.txt", "COMX-35 80-column board character set, ROM v1.0", f80a, n80a,
          ["Codes 0x80-0xFF are the video-inverse copy of 0x00-0x7F (complement of the bitmap): in the glyph table they carry inverse_of, not their own code point;",
           "only the inverse of a blank glyph is a Unicode character (U+2588 FULL BLOCK). 0x5E is an up arrow in v1.0 (a caret in v1.1)."], None),

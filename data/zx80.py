@@ -119,6 +119,17 @@ KEY_MATRIX = [
 
 KEY_READ = "Keyboard routine of the ROM, then the editor"
 
+# Drawing of the keyboard (source 4, zx80_keyboard.png): four rows; units of one key, steps of half a unit. The picture
+# staggers the second row by a quarter key and the third by a half key (read by eye, quarter-unit steps).
+LAYOUT_ROWS = [
+    (0, 0, ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]),
+    (0.25, 1, ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"]),
+    (0.5, 2, ["A", "S", "D", "F", "G", "H", "J", "K", "L", "NEWLINE"]),
+    (0, 3, ["SHIFT", "Z", "X", "C", "V", "B", "N", "M", ".", "SPACE"]),
+]
+LAYOUT = {key: (x0 + i, y) for x0, y, keys in LAYOUT_ROWS for i, key in enumerate(keys)}
+LAYOUT["NEWLINE"] = (9.5, 2)
+
 
 def shift_note(code, what):
     """Note of a key in the SHIFT plane, from the label in the ROM listing."""
@@ -153,6 +164,9 @@ def zx80_key_rows(keyword_id):
             rows.append(dict(base, modifier=None, code=plain, keyword_id=kid(plain), notes=note))
         rows.append(dict(base, modifier="SHIFT", code=shifted, keyword_id=kid(shifted),
                          notes=shift_note(shifted, what)))
+    for r in rows:
+        r["layout_x"], r["layout_y"] = LAYOUT[r["key"]]
+        r["is_keycap"] = 1 if r["modifier"] is None and r.get("plane_state") in (None, "L mode") else 0
     return rows
 
 
@@ -509,7 +523,7 @@ def zx80_character_codes():
         elif code < 64 or 128 <= code < 192:
             r.update(kind="PRINTABLE", screen_code=code)
         elif code == 0x76:
-            r.update(kind="CONTROL", name="NEWLINE", action="Ends a program line")
+            r.update(kind="CONTROL", name="NEWLINE", action="Ends a program line", screen_code=0x76)
         elif code in PRINTED_AS_QUESTION_MARK:
             r.update(kind="UNUSED", unused_behaviour="DEFAULT_GLYPH", screen_code=15)
         else:
@@ -1376,6 +1390,8 @@ def generate():
             w(row("token", dict(keyword_id=i, hex_value=tok)))
     for cc in zx80_character_codes():
         w(row("character_code", cc))
+    w(row("key_position_evidence", dict(machine_id=MACHINE["id"], evidence="DIAGRAM", source_id=4,
+                                        notes="Drawing of the keyboard legends; positions read by eye from the picture, in quarter-unit steps (rows 2 and 3 are staggered by 0.25 and 0.5).")))
     for kr in zx80_key_rows(keyword_id):
         w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], operation="ADD", **kr)))
     w("")

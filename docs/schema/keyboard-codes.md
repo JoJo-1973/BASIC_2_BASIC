@@ -1,8 +1,8 @@
 ---
 owner: chat "Documentazione"
-scope: the key_code table: software codes, hardware encoding, modifiers and planes; consolidated 2026-12-06 from two overlapping sections of PROJECT.md; per-system rows are in the dossiers
+scope: the key_code table: software codes, hardware encoding, modifiers, planes, drawing of the keyboard and its evidence; consolidated 2026-12-06 from two overlapping sections of PROJECT.md; per-system rows are in the dossiers
 status: stable
-last_review: 2026-12-06
+last_review: 2026-12-22
 cap: 15 KB
 ---
 
@@ -25,6 +25,15 @@ cap: 15 KB
 - The plane is the `modifier` of the row (NULL = unmodified), always written in the same way because the site makes one grid per distinct value: `SHIFT`, `CTRL`, `SHIFT + CTRL` (fixed order, ` + ` between modifiers).
 - Rows of the same key in different planes share `hw_*` and have different software codes.
 - A plane whose name contains "mode" (ZX80 `K mode`, `L mode`) is a **mode**: the system decides which applies, and the grid of a mode also shows the keys that have no plane.
+
+## Matrix and drawing of the keyboard
+
+- `hw_x`, `hw_y` and `hw_code` are the MATRIX: what the hardware sees. The drawing of the keyboard that the site shows is separate: `layout_x`, `layout_y` (units of one ordinary key, in steps of a quarter of a unit) and `layout_width` (width in the same unit, NULL = 1; space bar 6, SHIFT 2.5). Both coordinates or none. `hw_width` no longer exists (replaced by `layout_width`).
+- `key_instance` (LEFT, RIGHT or a short upper-case word such as EXPONENT or MODIFIER; NULL = the only one) tells apart two physical keys with the same label (left and right SHIFT, the FX-700P E, S, F keys): each has its own rows, the label stays the one printed on the cap, the other keys' planes still say `SHIFT`, and the two may share a matrix point.
+- `is_keycap` = 1 marks the main plane: the legend printed on the keycap (letters, digits, some symbols). At most one plane per key and machine; none = the site uses the first plane. `plane_state` is the state of the machine that changes the plane besides the modifiers (Spectrum K, L, C, E, G modes).
+- The positions are a SCHEME, not a scale drawing, and their evidence is one row per keyboard in `key_position_evidence` (`machine_id`, `evidence` MATRIX, PHOTO or DIAGRAM, `source_id`, `page`). Without a scheme a key has no position: nothing is invented.
+- `v_dialect_key_code` partitions by key, `key_instance`, `modifier` and `plane_state`.
+- Details of the columns and views: `docs/schema/character-model.md`.
 
 ## Standard names
 

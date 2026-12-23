@@ -7,4 +7,4 @@ Sources: `expansionboxmanual.pdf` (10 sheets of two printed pages, 15 printed pa
 - Firmware parameters: `$BF41` card id (1 printer, 2 thermal, 3 DOS, 4 80-column, 5 EPROM programmer), `$BF42` slot byte (`%00000010`, `%00000100`, `%00001000`, `%00010000`), `$BF43` DOS slot, `$BF44` 80-column slot, `$BF45` source, `$BF47` target, `$BF49` length.
 - Messages in the ROM: EMPTY SLOT, NO DOS CARD, NO THERMAL PRINTER CARD, NO PRINTER CARD, NO RAM CARD, SYNTAX ERROR, O.K., MEMORY MATCH, MEMORY NOT MATCH.
 - Open: BANK entry (`$EA5D` in the manual, `$EA6D` in the dispatch); pin-out table not entered; P7/P9/P11.
-- Database: layer `COMX35_EXPBOX_layer` (id 570001), generator `data/comx35_expbox.py`; proposal for base.sql: actions for CARD S (select card), CARD M (memory move), CARD V (memory compare); the CARD forms have no action for them yet.
+- Database: layer `COMX35_EXPBOX_layer` (id 570001), generator `data/comx35_030_expbox.py`; proposal for base.sql: actions for CARD S (select card), CARD M (memory move), CARD V (memory compare); the CARD forms have no action for them yet.

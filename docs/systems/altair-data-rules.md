@@ -51,3 +51,7 @@ One configuration `LINE_EDITOR`, class NONE, default, in the 1.0 layer; the 2.0 
 
 - The law code -> what the terminal (ASR-33) does is the shared firmware of the module Teletype ASR-33 (owner Dartmouth, loaded first); the machine installs the module on the port of the console. The dialect keeps only what the line editor decides: 1.0 the codes 00H-0FH (ignored), 0DH, 40H and 5FH; 2.0 the codes 00H-1FH and 7DH-7FH (REPLACE or ADD). No tokens among the character codes (the keywords are 80H and up), no modes, no intrinsic attributes (paper, no video).
 - Notes of the character codes carry no keys and no repeated sentence (2.0: one short sentence for the ignored codes). Key codes: BREAK, REPT and HERE IS are `is_special`; the codes of the keys are `decoded_by` HARDWARE (the encoder of the keyboard [5]).
+
+## Keyboard drawing (2026-12-22)
+
+- The keyboard is the ASR-33 of Dartmouth: the drawing (figure 12, page 12 of the Teletype keyboard manual [5]) is shared in `data/asr33.py` (`layout_of`, `LAYOUT_EVIDENCE_NOTES`), which the generator imports; do not copy the constants. `hw_x`, `hw_y`, `hw_code` stay empty (mechanical codebar, no matrix). SHIFT is two rows (`key_instance` LEFT and RIGHT), `is_keycap` = 1 on the plain plane, evidence row DIAGRAM (approximate). ALT MODE has no position (not on the drawing).

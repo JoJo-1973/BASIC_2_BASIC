@@ -1,0 +1,23 @@
+# Name: BASIC 2 BASIC approximations of the private-use code points
+# Unicode version: 18.0.0
+# Table version: 1.0
+# Table format: Format A
+# Date: 2026-12-23
+#
+# Format: Three tab-separated columns
+#     Column #1 is a private-use code point of the project (pua-b2b.txt, hex as 0xFXXXX)
+#     Column #2 is the Unicode character it looks like (hex as 0xXXXX)
+#     Column #3 is our name, a tilde, the official name of the character
+#
+# General notes: optional and lossy. The exact tables x-<set>.txt are the reference; use this one only to turn
+#     a text into plain Unicode without the fonts of the project. Written by tools/unicode/pua_approx.py.
+#     Several private-use code points may give the same character (the logo pieces give C, O, M, X).
+0xF0007	0x0043	# B2B COMX SMALL LOGO PIECE 1 ~ LATIN CAPITAL LETTER C
+0xF0008	0x004F	# B2B COMX SMALL LOGO PIECE 2 ~ LATIN CAPITAL LETTER O
+0xF0009	0x004D	# B2B COMX SMALL LOGO PIECE 3 ~ LATIN CAPITAL LETTER M
+0xF000A	0x0058	# B2B COMX SMALL LOGO PIECE 4 ~ LATIN CAPITAL LETTER X
+0xF0012	0x0043	# B2B LATIN CAPITAL LETTER C WITHOUT HOOKS ~ LATIN CAPITAL LETTER C
+0xF0013	0x0043	# B2B COMX LARGE LOGO PIECE 1 ~ LATIN CAPITAL LETTER C
+0xF0014	0x004F	# B2B COMX LARGE LOGO PIECE 2 ~ LATIN CAPITAL LETTER O
+0xF0015	0x004D	# B2B COMX LARGE LOGO PIECE 3 ~ LATIN CAPITAL LETTER M
+0xF0016	0x0058	# B2B COMX LARGE LOGO PIECE 4 ~ LATIN CAPITAL LETTER X

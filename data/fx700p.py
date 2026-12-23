@@ -380,13 +380,41 @@ _ABBR_RAW = {
 }
 
 # Keyboard photos (sources [16] [17] [18], 2026-12-20): the operators and pi are the same on the three machines; the
-# PB-100 has RUN on N and LIST on B; the PC-4 has its own layout of the keywords above the letter keys.
+# PB-100 is as the FX-700P (its photo has the caps of B and N swapped); the PC-4 has its own layout of the keywords above the letter keys.
 _OPS_RAW = {k: _ABBR_RAW[k] for k in ("≥", "≤", ">", "<", "≠", "↑", "π")}
 _PB_RAW = {k: v for k, v in _ABBR_RAW.items() if not v.startswith("F + ")}
-_PB_RAW.update({"RUN": "S + N", "LIST": "S + B"})
 _PC4_RAW = dict(_OPS_RAW, GOSUB="S + A", RETURN="S + S", GOTO="S + D", FOR="S + F", TO="S + G", NEXT="S + H",
                 IF="S + J", THEN="S + K", LIST="S + L", PRINT="S + Z", INPUT="S + X", CLEAR="S + C", DEFM="S + V",
                 LOAD="S + B", SAVE="S + N", RUN="S + M")
+# Scheme of the keyboards from the photos [16] [17] [18] (units of one key, y downwards, quarter steps). Measured on the frontal
+# photo of the FX-700P [16] (horizontal unit = key pitch of the letter rows; vertical unit = row pitch of the numeric block) and
+# checked on [17] and [18] (differences up to about 0.15 unit, the photos are not exactly frontal): the letter rows are one
+# block (x 0-9; rows MODE y 1.5, Q 2.25, A 3.25, Z 4); the numeric block (x 10-13; rows AC, 7, 4, 1, 0 at y 0-4) is next to it;
+# the keys of the rows are not aligned between the two blocks in y. The three keyboards have the same grid, only the F key
+# (FX-700P) is missing on the others. The order of the keys B and N is the same on the three. On the PB-100 photo [17] the caps of B and N are swapped (the unit was reassembled wrongly, user 2026-12-22); the legends of the panel and the manual [12] (RUN LIST INPUT over B N M) give the same order as the FX-700P. The matrix is not known.
+def _layout():
+    """Rows (machine ids or None for all, key, x, y, width)."""
+    out = []
+    for k, ch in enumerate("QWERTYUIOP"):
+        out.append((None, ch, k, 2.25, None))
+    for k, ch in enumerate(["A", "S", "D", "F", "G", "H", "J", "K", "L", "ANS"]):
+        out.append((None, ch, k, 3.25, None))
+    for k, ch in enumerate(["Z", "X", "C", "V"]):
+        out.append((None, ch, k, 4, None))
+    for k, ch in enumerate(["M", "SPC", "=", "E"]):
+        out.append((None, ch, 6 + k, 4, None))
+    for k, ch in enumerate("BN"):
+        out.append((None, ch, 4 + k, 4, None))
+    for k, ch in enumerate(["MODE", "⇦", "⇨"]):
+        out.append((None, ch, 5 + k, 1.5, None))
+    for k, row in enumerate((["AC", "DEL", "STOP", "/"], ["7", "8", "9", "*"], ["4", "5", "6", "-"],
+                             ["1", "2", "3", "+"], ["0", "."])):
+        for j, ch in enumerate(row):
+            out.append((None, ch, 10 + j, k, None))
+    out.append((None, "EXE", 12, 4, 2))
+    return out
+
+
 KEYSETS = {ID * 0 + 2: _ABBR_RAW, ID + 2: _PB_RAW, ID + 3: _PC4_RAW}      # machine id -> {keyword: key combination}
 # PB-100 and TRS-80 PC-4 (PC-4 manual pp. 5-6, the same as the PB-100 manual; images from the
 # editor, who read the key legends): the shift-in keys are those of the FX-700P (S + A = GOSUB,
@@ -1440,13 +1468,24 @@ def generate():
                 groups = [(g, "The exponent key (E in a box), not the letter E. " + n) for g, n in groups]
             for mid, note in groups:
                 w(row("key_code", dict(layer_id=layer_id, machine_id=mid, key=key, plane_state=state,
+                                       key_instance="EXPONENT" if key == "E" else None,
                                        keyword_id=keyword_id[text], notes=note)))
     # the keys pressed BEFORE the key to modify (manual: "and then"): they set the plane_state of the next key
-    w(row("key_code", dict(layer_id=layer_id, machine_id=None, key="S", is_modifier=1,
+    w(row("key_code", dict(layer_id=layer_id, machine_id=None, key="S", is_modifier=1, is_keycap=1, key_instance="MODIFIER", layout_x=8, layout_y=1.5,
                            notes="Pressed before the key, not together. On the PB-100 and PC-4 the legend SHIFT is printed "
                                  "where the FX-700P has the [[F]] key; it is only informative. [1] pp. 5-7 [16] [17] [18]")))
-    w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], key="F", is_modifier=1,
+    w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], key="F", is_modifier=1, is_keycap=1, key_instance="MODIFIER", layout_x=9, layout_y=1.5,
                            notes="Pressed before the key, not together. [1] pp. 5-7 [16]")))
+    # the caps of the other keys (S and F are above), with the scheme of the keyboard
+    for mid, key, x, y, width in _layout():
+        expo = key == "E" and x == 9
+        w(row("key_code", dict(layer_id=layer_id, machine_id=mid, key=key, is_keycap=1, layout_x=x, layout_y=y,
+                               layout_width=width, key_instance="EXPONENT" if expo else None,
+                               notes="The exponent key (E in a box), not the letter E." if expo else None)))
+    for m, src in zip(machines, (ID + 16, ID + 17, ID + 18)):
+        w(row("key_position_evidence", dict(machine_id=m["id"], evidence="PHOTO", source_id=src,
+                                            notes="Scheme read on the photo; the three keyboards have the same grid. The "
+                                                  "hardware matrix is not known.")))
     w("")
 
     names = [(e["name"], e["cat"]) for e in ENTRIES]

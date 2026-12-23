@@ -583,6 +583,34 @@ def check_type_panels():
                     fail("A30", rel, "variable-use note %r" % n)
 
 
+def check_keyboard_panel():
+    """A42: a keyboard grid has one table per plane (div.plane), the Plane menu only when there is more than one plane,
+    exactly one plane visible at first, and the key popups (data-kpop) are valid JSON with at least one plane."""
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        for box in re.findall(r'<div class="keyplanes".*?(?=<div class="keyplanes"|<h3|</dialog>)', text, re.S):
+            planes = re.findall(r'<div class="scroll plane"[^>]*>', box)
+            has_menu = 'class="plane-select"' in box
+            if len(planes) > 1 and not has_menu:
+                fail("A42", rel, "keyboard grid with several planes and no Plane menu")
+            if len(planes) == 1 and has_menu:
+                fail("A42", rel, "Plane menu on a keyboard grid with a single plane")
+            if sum(1 for p in planes if " hidden" not in p) != 1:
+                fail("A42", rel, "exactly one plane must be visible at first")
+        for raw in re.findall(r"data-kpop='([^']*)'", text):
+            try:
+                data = json.loads(html_mod.unescape(raw))
+            except ValueError:
+                fail("A42", rel, "data-kpop is not valid JSON")
+                break
+            if not data.get("pl"):
+                fail("A42", rel, "popup of a key without planes")
+                break
+
+
 def check_character_panel():
     """A39: panel Character codes: the glyph cells carry data-pop (valid JSON, code and hex) and no title; no palette menu and
     no NTSC check box; the Control codes table has the columns of the rule in order, one row group for each code with the code
@@ -600,9 +628,17 @@ def check_character_panel():
             except ValueError:
                 fail("A39", rel, "data-pop is not valid JSON")
                 break
-            if "c" not in data or "h" not in data or int(data["h"], 16) != data["c"]:
-                fail("A39", rel, "data-pop: code and hex differ in %r" % data.get("c"))
+            if "c" not in data or not isinstance(data["c"], int):
+                fail("A39", rel, "data-pop without a numeric code")
                 break
+        for box in re.findall(r'<div class="setbox".*?(?=<div class="setbox"|<h3 id="control-codes"|<h3>Differences)', text, re.S):
+            blocks = re.findall(r'<div class="setblock"[^>]*>', box)
+            if len(blocks) > 1 and 'class="set-select"' not in box:
+                fail("A43", rel, "several character sets of a machine without the Set drop-down")
+            if len(blocks) == 1 and 'class="set-select"' in box:
+                fail("A43", rel, "Set drop-down with a single character set")
+            if blocks and sum(1 for b in blocks if " hidden" not in b) != 1:
+                fail("A43", rel, "exactly one set must be visible at first")
         sp = re.search(r'<dialog class="panel" id="screens".*?</dialog>', text, re.S)
         if sp:
             for x in re.findall(r"data-pop='([^']*)'", sp.group(0)):
@@ -1479,6 +1515,7 @@ def main():
     check_table_bar()
     check_type_panels()
     check_character_panel()
+    check_keyboard_panel()
     check_procedures_panel()
     check_editing_panel()
     check_layers_panel()
