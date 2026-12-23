@@ -14,7 +14,7 @@ Owners outside `docs/` are PROPOSED until the user reviews the inventory. Sizes 
 | File | Owner | State | Bytes | Line |
 |---|---|---|---|---|
 | data/sources/MANUALS.md | Documentazione | attivo | 7260 | Technical documentation on disk: inventory for the chats |
-| data/sources/README.md | GitHub/SQL | stable | 4442 | data/sources |
+| data/sources/README.md | GitHub/SQL | stable | 5202 | data/sources |
 | data/sources/altair/BASIC_8K_Ver_2-0_memory_map.md | altair | attivo | 14142 | Altair 8K BASIC 2.0: memory layout and language |
 | data/sources/altair/BASIC_Ver_1-0_memory_map.md | altair | attivo | 11516 | Altair BASIC 1.0 — memory layout |
 | data/sources/comx35/COMX_80col_analysis.md | comx35 | attivo | 1979 | COMX-35 80-column board: analysis (2026-12-05) |

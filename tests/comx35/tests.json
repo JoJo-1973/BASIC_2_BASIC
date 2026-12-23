@@ -20043,5 +20043,177 @@
   "wait_s": 30,
   "screen_only": true,
   "covers": []
+ },
+ {
+  "id": "XG136 80 columns v1.1: 32 spaces, codes 128-134 each followed by |",
+  "machines": [
+   "box"
+  ],
+  "block": "B26-screen",
+  "title": "80 columns v1.1: 32 spaces, codes 128-134 each followed by |",
+  "description": "B. Board on. The glyph row is read on the screen (photo) and the codes stored in the board RAM with PEEK: is the glyph the inverse of the code - 128? Codes 128-134 are output control codes of the board. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CARD S4",
+   "                                NEW",
+   "                                10 CLS",
+   "                                20 FOR N=128 TO 134:PRINT CHR$(N);\"|\";:NEXT",
+   "                                30 PRINT",
+   "                                40 FOR N=0 TO 13:PRINT PEEK(@D000+N);\" \";:NEXT",
+   "                                RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 90,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XG137 80 columns v1.1: 32 spaces, codes 135-191 in one row, PEEK",
+  "machines": [
+   "box"
+  ],
+  "block": "B26-screen",
+  "title": "80 columns v1.1: 32 spaces, codes 135-191 in one row, PEEK",
+  "description": "B. Board on. The glyph row is read on the screen (photo) and the codes stored in the board RAM with PEEK: is the glyph the inverse of the code - 128? Codes 135-191. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CARD S4",
+   "                                NEW",
+   "                                10 CLS",
+   "                                20 FOR N=135 TO 191:PRINT CHR$(N);:NEXT",
+   "                                30 PRINT",
+   "                                40 FOR N=0 TO 56:PRINT PEEK(@D000+N);\" \";:NEXT",
+   "                                RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 90,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XG138 80 columns v1.1: 32 spaces, codes 192-255 in one row, PEEK",
+  "machines": [
+   "box"
+  ],
+  "block": "B26-screen",
+  "title": "80 columns v1.1: 32 spaces, codes 192-255 in one row, PEEK",
+  "description": "B. Board on. The glyph row is read on the screen (photo) and the codes stored in the board RAM with PEEK: is the glyph the inverse of the code - 128? Codes 192-255. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CARD S4",
+   "                                NEW",
+   "                                10 CLS",
+   "                                20 FOR N=192 TO 255:PRINT CHR$(N);:NEXT",
+   "                                30 PRINT",
+   "                                40 FOR N=0 TO 63:PRINT PEEK(@D000+N);\" \";:NEXT",
+   "                                RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 90,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XG139 80 columns v1.0: 32 spaces, codes 135-191 in one row, PEEK",
+  "machines": [
+   "box"
+  ],
+  "block": "B26-screen",
+  "title": "80 columns v1.0: 32 spaces, codes 135-191 in one row, PEEK",
+  "description": "B. Board on. The glyph row is read on the screen (photo) and the codes stored in the board RAM with PEEK: is the glyph the inverse of the code - 128? ROM 80column.1.0.bin of the board. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CARD S4",
+   "                                NEW",
+   "                                10 CLS",
+   "                                20 FOR N=135 TO 191:PRINT CHR$(N);:NEXT",
+   "                                30 PRINT",
+   "                                40 FOR N=0 TO 56:PRINT PEEK(@D000+N);\" \";:NEXT",
+   "                                RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 90,
+  "screen_only": true,
+  "covers": [],
+  "slot3_rom": "80column.1.0.bin"
+ },
+ {
+  "id": "XG140 80 columns v1.0: 32 spaces, codes 192-255 in one row, PEEK",
+  "machines": [
+   "box"
+  ],
+  "block": "B26-screen",
+  "title": "80 columns v1.0: 32 spaces, codes 192-255 in one row, PEEK",
+  "description": "B. Board on. The glyph row is read on the screen (photo) and the codes stored in the board RAM with PEEK: is the glyph the inverse of the code - 128? ROM 80column.1.0.bin of the board; the glyphs 0xDC, 0xDF, 0xE3, 0xE5, 0xE7 have stray pixels in the v1.0 bitmaps. [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CARD S4",
+   "                                NEW",
+   "                                10 CLS",
+   "                                20 FOR N=192 TO 255:PRINT CHR$(N);:NEXT",
+   "                                30 PRINT",
+   "                                40 FOR N=0 TO 63:PRINT PEEK(@D000+N);\" \";:NEXT",
+   "                                RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 90,
+  "screen_only": true,
+  "covers": [],
+  "slot3_rom": "80column.1.0.bin"
+ },
+ {
+  "id": "XG141 80 columns: 32 spaces, CNTL-B then PRINT ABC, CNTL-B, PRINT ABC",
+  "machines": [
+   "box"
+  ],
+  "block": "B26-screen",
+  "title": "80 columns: 32 spaces, CNTL-B then PRINT ABC, CNTL-B, PRINT ABC",
+  "description": "B. Board on: CNTL-B (raw $02) is the inverse key of the manual. Are the typed line and the PRINT output inverse after the first CNTL-B, normal after the second? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CARD S4",
+   "                                \u0002",
+   "                                PRINT \"ABC\"",
+   "                                \u0002",
+   "                                PRINT \"ABC\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XG142 80 columns: 32 spaces, PRINT CHR$(2) as inverse",
+  "machines": [
+   "box"
+  ],
+  "block": "B26-screen",
+  "title": "80 columns: 32 spaces, PRINT CHR$(2) as inverse",
+  "description": "B. Board on: code 2 is in the output dispatch of the board (C29B). Does PRINT CHR$(2) toggle the inverse mask for the following characters? [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CARD S4",
+   "                                PRINT CHR$(2);\"ABC\";CHR$(2);\"DEF\"",
+   "                                PRINT \"GHI\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": []
+ },
+ {
+  "id": "XG143 80 columns: 32 spaces, CHR$(2) inverse and the stored codes",
+  "machines": [
+   "box"
+  ],
+  "block": "B26-screen",
+  "title": "80 columns: 32 spaces, CHR$(2) inverse and the stored codes",
+  "description": "B. Board on: the codes stored in the RAM of the board for inverse ABC and normal DEF (65 66 67 68 69 70 if the inverse is a glyph of its own, 193 194 195 ... if the mask is stored). [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CARD S4",
+   "                                NEW",
+   "                                10 CLS",
+   "                                20 PRINT CHR$(2);\"ABC\";CHR$(2);\"DEF\"",
+   "                                30 PRINT",
+   "                                40 FOR N=0 TO 5:PRINT PEEK(@D000+N);\" \";:NEXT",
+   "                                RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": []
  }
 ]

@@ -4,7 +4,9 @@ A glyph whose shape has no Unicode equivalent (glyph.no_unicode = 1) may get a c
 Private Use Area, plane 15 (U+F0000-U+FFFFD): glyph.unicode_pua and glyph.pua_name. Rules:
 * the registry is data/sources/unicode/pua-b2b.txt, written only by this module; a code point once assigned is never
   reassigned, moved or reused;
-* the same bitmap (same width, height and pixels) always gets the same code point, on every machine and set;
+* the same bitmap (same width, height and pixels) always gets the same code point, on every machine and set, except for the
+  video-inverse glyphs (names `B2B INVERSE <official name>`): there the code point stands for the meaning (the inverse of that
+  character), whatever a set draws, so the key is the name and the bitmap stored is the first one seen (decision 2026-12-23);
 * a name is unique; private-use code points have no official name, the name is ours.
 
 Line format (tab separated, `#` starts a comment line):
@@ -18,6 +20,7 @@ import re
 UCD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "sources", "unicode")
 REGISTRY = "pua-b2b.txt"
 FIRST, LAST = 0xF0000, 0xFFFFD
+MEANING_PREFIX = "B2B INVERSE "
 
 HEADER = [
     "# Name: BASIC 2 BASIC private-use code points (Unicode Private Use Area, plane 15)",
@@ -66,7 +69,7 @@ def _check(entries):
             raise ValueError("%s: U+%X assigned twice" % (REGISTRY, e["cp"]))
         if e["name"] in names:
             raise ValueError("%s: name %r used twice" % (REGISTRY, e["name"]))
-        if key in shapes:
+        if key in shapes and not e["name"].startswith(MEANING_PREFIX):
             raise ValueError("%s: U+%X and U+%X have the same bitmap" % (REGISTRY, shapes[key], e["cp"]))
         cps.add(e["cp"])
         names.add(e["name"])
@@ -94,14 +97,19 @@ def _save(entries):
 
 def assign(w, h, rows, name, note=""):
     """Code point of a bitmap: the existing one if the same bitmap is already registered (the name given is then
-    ignored), otherwise the next free code point of plane 15 with this name. rows: list of ints, one per pixel row."""
+    ignored; for a name starting `B2B INVERSE ` the key is the name, not the bitmap), otherwise the next free code point of plane 15 with this name. rows: list of ints, one per pixel row."""
     rows = tuple(rows)
     if len(rows) != h or any(not 0 <= r < 256 for r in rows) or w > 8:
         raise ValueError("bitmap must be at most 8 pixels wide, %d rows of one byte" % h)
     entries = load()
-    for e in entries:
-        if (e["w"], e["h"], e["rows"]) == (w, h, rows):
-            return e["cp"]
+    if name.startswith(MEANING_PREFIX):
+        for e in entries:
+            if e["name"] == name:
+                return e["cp"]
+    else:
+        for e in entries:
+            if (e["w"], e["h"], e["rows"]) == (w, h, rows) and not e["name"].startswith(MEANING_PREFIX):
+                return e["cp"]
     if any(e["name"] == name for e in entries):
         raise ValueError("name %r is already used by another bitmap" % name)
     cp = max([e["cp"] for e in entries] + [FIRST - 1]) + 1

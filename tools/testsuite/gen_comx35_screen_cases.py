@@ -264,6 +264,24 @@ add("40 columns: CPOS(5,10) then PRINT X (control)", ["NEW", "10 CPOS(5,10)", '2
     "B. Control without the board: the X appears at row 5, column 10 of the 40-column screen?", wait=30)
 
 
+# Thirteenth round (23/12/2026, request of Unicode): the inverse glyphs 0x80-0xFF of the 80-column board; ROM v1.1 (default) and v1.0 (slot3_rom); CNTL-B and CHR$(2) as the inverse mask
+def _gl(lo, hi):
+    return ["NEW", "10 CLS", "20 FOR N=%d TO %d:PRINT CHR$(N);:NEXT" % (lo, hi), "30 PRINT", "40 FOR N=0 TO %d:PRINT PEEK(@D000+N);%s %s;:NEXT" % (hi - lo, Q, Q), "RUN"]
+def _gl7():
+    return ["NEW", "10 CLS", "20 FOR N=128 TO 134:PRINT CHR$(N);%s|%s;:NEXT" % (Q, Q), "30 PRINT", "40 FOR N=0 TO 13:PRINT PEEK(@D000+N);%s %s;:NEXT" % (Q, Q), "RUN"]
+_W = "B. Board on. The glyph row is read on the screen (photo) and the codes stored in the board RAM with PEEK: is the glyph the inverse of the code - 128? "
+add("80 columns v1.1: 32 spaces, codes 128-134 each followed by |", ["CARD S4"] + _sp32(_gl7()), _W + "Codes 128-134 are output control codes of the board.", wait=90)
+add("80 columns v1.1: 32 spaces, codes 135-191 in one row, PEEK", ["CARD S4"] + _sp32(_gl(135, 191)), _W + "Codes 135-191.", wait=90)
+add("80 columns v1.1: 32 spaces, codes 192-255 in one row, PEEK", ["CARD S4"] + _sp32(_gl(192, 255)), _W + "Codes 192-255.", wait=90)
+add("80 columns v1.0: 32 spaces, codes 135-191 in one row, PEEK", ["CARD S4"] + _sp32(_gl(135, 191)), _W + "ROM 80column.1.0.bin of the board.", wait=90, slot3_rom="80column.1.0.bin")
+add("80 columns v1.0: 32 spaces, codes 192-255 in one row, PEEK", ["CARD S4"] + _sp32(_gl(192, 255)), _W + "ROM 80column.1.0.bin of the board; the glyphs 0xDC, 0xDF, 0xE3, 0xE5, 0xE7 have stray pixels in the v1.0 bitmaps.", wait=90, slot3_rom="80column.1.0.bin")
+add("80 columns: 32 spaces, CNTL-B then PRINT ABC, CNTL-B, PRINT ABC", ["CARD S4"] + _sp32(["\x02", "PRINT " + Q + "ABC" + Q, "\x02", "PRINT " + Q + "ABC" + Q]),
+    "B. Board on: CNTL-B (raw $02) is the inverse key of the manual. Are the typed line and the PRINT output inverse after the first CNTL-B, normal after the second?", wait=60)
+add("80 columns: 32 spaces, PRINT CHR$(2) as inverse", ["CARD S4"] + _sp32(["PRINT CHR$(2);" + Q + "ABC" + Q + ";CHR$(2);" + Q + "DEF" + Q, "PRINT " + Q + "GHI" + Q]),
+    "B. Board on: code 2 is in the output dispatch of the board (C29B). Does PRINT CHR$(2) toggle the inverse mask for the following characters?", wait=60)
+add("80 columns: 32 spaces, CHR$(2) inverse and the stored codes", ["CARD S4"] + _sp32(["NEW", "10 CLS", "20 PRINT CHR$(2);" + Q + "ABC" + Q + ";CHR$(2);" + Q + "DEF" + Q, "30 PRINT", "40 FOR N=0 TO 5:PRINT PEEK(@D000+N);" + Q + " " + Q + ";:NEXT", "RUN"]),
+    "B. Board on: the codes stored in the RAM of the board for inverse ABC and normal DEF (65 66 67 68 69 70 if the inverse is a glyph of its own, 193 194 195 ... if the mask is stored).", wait=60)
+
 
 def main():
     cases = []

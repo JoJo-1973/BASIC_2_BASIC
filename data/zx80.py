@@ -20,6 +20,7 @@ of the ROM of the Sinclair ZX80"; [3] Wikipedia, "ZX80 character set".
 """
 
 import os
+import sys
 
 # ---------------------------------------------------------------------
 # References to the base data (data/base.sql)
@@ -382,95 +383,11 @@ ZX80_GLYPHS = [
     "FFC1BFC1FEBEC1FF", "FF80F7F7F7F7F7FF", "FFBEBEBEBEBEC1FF", "FFBEBEBEDDEBF7FF", "FFBEBEBEB6AADDFF", "FFDEEDF3F3EDDEFF", "FFBEDDE3F7F7F7FF", "FF80FDFBF7EF80FF",
 ]
 
-ZX80_UNICODE = {
-    0: " ", 1: '"', 2: "▌", 3: "▄", 4: "▘", 5: "▝", 6: "▖", 7: "▗",
-    8: "▞", 9: "▒", 10: "\U0001FB8F", 11: "\U0001FB8E", 12: "£", 13: "$", 14: ":", 15: "?",
-    16: "(", 17: ")", 18: "-", 19: "+", 20: "*", 21: "/", 22: "=", 23: ">", 24: "<", 25: ";", 26: ",", 27: ".",
-    128: "█", 130: "▐", 131: "▀", 132: "▟", 133: "▙", 134: "▜", 135: "▛",
-    136: "▚", 137: "\U0001FB90", 138: "\U0001FB91", 139: "\U0001FB92",
-}
-ZX80_UNICODE.update({28 + i: str(i) for i in range(10)})
-ZX80_UNICODE.update({38 + i: chr(65 + i) for i in range(26)})
-
-# Official Unicode names of the code points above (Unicode Character Database).
-# Written out here so that the result does not depend on the Unicode version of Python.
-UNICODE_NAMES = {
-    ' ': "SPACE",
-    '"': "QUOTATION MARK",
-    '$': "DOLLAR SIGN",
-    '(': "LEFT PARENTHESIS",
-    ')': "RIGHT PARENTHESIS",
-    '*': "ASTERISK",
-    '+': "PLUS SIGN",
-    ',': "COMMA",
-    '-': "HYPHEN-MINUS",
-    '.': "FULL STOP",
-    '/': "SOLIDUS",
-    '0': "DIGIT ZERO",
-    '1': "DIGIT ONE",
-    '2': "DIGIT TWO",
-    '3': "DIGIT THREE",
-    '4': "DIGIT FOUR",
-    '5': "DIGIT FIVE",
-    '6': "DIGIT SIX",
-    '7': "DIGIT SEVEN",
-    '8': "DIGIT EIGHT",
-    '9': "DIGIT NINE",
-    ':': "COLON",
-    ';': "SEMICOLON",
-    '<': "LESS-THAN SIGN",
-    '=': "EQUALS SIGN",
-    '>': "GREATER-THAN SIGN",
-    '?': "QUESTION MARK",
-    'A': "LATIN CAPITAL LETTER A",
-    'B': "LATIN CAPITAL LETTER B",
-    'C': "LATIN CAPITAL LETTER C",
-    'D': "LATIN CAPITAL LETTER D",
-    'E': "LATIN CAPITAL LETTER E",
-    'F': "LATIN CAPITAL LETTER F",
-    'G': "LATIN CAPITAL LETTER G",
-    'H': "LATIN CAPITAL LETTER H",
-    'I': "LATIN CAPITAL LETTER I",
-    'J': "LATIN CAPITAL LETTER J",
-    'K': "LATIN CAPITAL LETTER K",
-    'L': "LATIN CAPITAL LETTER L",
-    'M': "LATIN CAPITAL LETTER M",
-    'N': "LATIN CAPITAL LETTER N",
-    'O': "LATIN CAPITAL LETTER O",
-    'P': "LATIN CAPITAL LETTER P",
-    'Q': "LATIN CAPITAL LETTER Q",
-    'R': "LATIN CAPITAL LETTER R",
-    'S': "LATIN CAPITAL LETTER S",
-    'T': "LATIN CAPITAL LETTER T",
-    'U': "LATIN CAPITAL LETTER U",
-    'V': "LATIN CAPITAL LETTER V",
-    'W': "LATIN CAPITAL LETTER W",
-    'X': "LATIN CAPITAL LETTER X",
-    'Y': "LATIN CAPITAL LETTER Y",
-    'Z': "LATIN CAPITAL LETTER Z",
-    '£': "POUND SIGN",
-    '▀': "UPPER HALF BLOCK",
-    '▄': "LOWER HALF BLOCK",
-    '█': "FULL BLOCK",
-    '▌': "LEFT HALF BLOCK",
-    '▐': "RIGHT HALF BLOCK",
-    '▒': "MEDIUM SHADE",
-    '▖': "QUADRANT LOWER LEFT",
-    '▗': "QUADRANT LOWER RIGHT",
-    '▘': "QUADRANT UPPER LEFT",
-    '▙': "QUADRANT UPPER LEFT AND LOWER LEFT AND LOWER RIGHT",
-    '▚': "QUADRANT UPPER LEFT AND LOWER RIGHT",
-    '▛': "QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER LEFT",
-    '▜': "QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER RIGHT",
-    '▝': "QUADRANT UPPER RIGHT",
-    '▞': "QUADRANT UPPER RIGHT AND LOWER LEFT",
-    '▟': "QUADRANT UPPER RIGHT AND LOWER LEFT AND LOWER RIGHT",
-    "\U0001FB8E": "UPPER HALF MEDIUM SHADE",
-    "\U0001FB8F": "LOWER HALF MEDIUM SHADE",
-    "\U0001FB90": "INVERSE MEDIUM SHADE",
-    "\U0001FB91": "UPPER HALF BLOCK AND LOWER HALF INVERSE MEDIUM SHADE",
-    "\U0001FB92": "UPPER HALF INVERSE MEDIUM SHADE AND LOWER HALF BLOCK",
-}
+# Unicode of every glyph: the exact table of the chat "Unicode" (data/sources/unicode/x-zx80-b2b.txt): 75 characters and 53
+# private-use code points of the project for the inverse glyphs whose complement is not a character.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "unicode"))
+import unicode_tables as ut
+UNICODE_TABLE = ut.load_table("x-zx80-b2b.txt")
 
 ZX80_NAMES = {0: "space", 1: "quote", 128: "inverse space"}
 ZX80_NAMES.update({i: "graphic" for i in range(2, 12)})
@@ -491,12 +408,13 @@ GLYPH_CODES = list(range(64)) + list(range(128, 192))     # glyph number = scree
 def zx80_glyphs():
     """Rows of the glyph table: 128 glyphs, numbered like the screen codes."""
     for i, code in enumerate(GLYPH_CODES):
+        uni = ut.glyph_unicode(UNICODE_TABLE, code)
+        evidence = "MANUAL" if uni.get("unicode") else ("INFERRED" if uni.get("unicode_pua") else None)
         yield dict(charset_id=CHARSET["id"], code=code, bitmap=ZX80_GLYPHS[i],
                    inverse_of=code - 128 if code >= 128 else None,
-                   unicode=ZX80_UNICODE.get(code),
-                   unicode_name=UNICODE_NAMES[ZX80_UNICODE[code]] if code in ZX80_UNICODE else None,
-                   unicode_evidence="MANUAL" if code in ZX80_UNICODE else None,
-                   name=ZX80_NAMES.get(code))
+                   unicode=uni.get("unicode"), unicode_name=uni.get("unicode_name"), unicode_evidence=evidence,
+                   no_unicode=uni.get("no_unicode", 0), unicode_pua=uni.get("unicode_pua"), pua_name=uni.get("pua_name"),
+                   name=ZX80_NAMES.get(code), notes=uni.get("notes"))
 
 
 def zx80_screen_codes():

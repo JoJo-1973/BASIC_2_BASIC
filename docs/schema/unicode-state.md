@@ -13,10 +13,10 @@ Entry file: [unicode.md](unicode.md).
 ## State (database of 2026-12-06, `v_glyph_unicode_coverage`)
 
 `v_glyph_unicode_todo` is empty: every glyph is settled. 20 glyph rows have a private-use code point: 18 distinct code points (the FX-700P glyph is shared by its three machines).
-- ZX80: 128 glyphs, 75 with Unicode, 53 inverse copies.
+- ZX80: 128 glyphs (64 characters and 64 video-inverse copies). Exact table `x-zx80-b2b.txt` (2026-12-23): 75 with a Unicode character, 53 inverse copies with a private-use code point `B2B INVERSE <name>`; the table of Rebecca Bettencourt maps the inverse codes to the normal characters and is the approximation. The database of 2026-12-23 still has 53 inverse copies with no Unicode until the generator `data/zx80.py` reads the new table (message to the ZX80 chat).
 - FX-700P (three machines): 128 each, 113 with Unicode, 15 without, 1 with a private code point (0x1E, a small capital E with a minus). The 14 other NONE codes are blank (0x3A-0x3F, 0x5A-0x5B, 0x7A-0x7F). Open: 0x7A is a backslash in `bas2fx70.c` but blank in the image of the glyphs; recorded in `OPEN_QUESTIONS` of `data/fx700p.py`; needs the real machine or its ROM.
 - Teletype ASR-33 (US, three machines) and UK print head (the pound sign): all mapped. Apple-1 and Replica 1: 64 each, all mapped.
-- COMX-35: 40-column ROM V1.00 128 glyphs (tables of 2026-12-23: 101 with Unicode, 27 without, 22 with a private code point, 5 blank; the database still has 106/22/17 until the next rebuild); 80-column board v1.0 256 (129 with, 38 without, 89 inverse copies); smaller sets for ROM V1.01-V1.04 and board v1.1. The generator `data/comx35.py` reads the three `x-comx35-*.txt` tables and merges `unicode_pua` and `pua_name`.
+- COMX-35: 40-column ROM V1.00 128 glyphs (tables of 2026-12-23: 101 with Unicode, 27 without, 22 with a private code point, 5 blank; the database still has 106/22/17 until the next rebuild); 80-column board v1.0 and v1.1 256 each (tables of 2026-12-23: 129 with Unicode, 94 inverse copies with a private-use code point `B2B INVERSE <name>` (shared with the ZX80 where the meaning is the same), 33 blank on control codes; the database still has the older split until the next rebuild); smaller sets for ROM V1.01-V1.04 and board v1.1. The generator `data/comx35.py` reads the three `x-comx35-*.txt` tables and merges `unicode_pua` and `pua_name`.
 
 ## Site display
 

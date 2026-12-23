@@ -4,9 +4,9 @@ Strategy and the probes that support it: tests/PROCEDURE.md ("COMX-35 on Emma 02
 17/12/2026 after five probes, NOT RUN end to end (the run script was never executed). Results are INFERRED until the user sets `verified`.
 
 How a case runs (all of it TESTED in the probes, but not yet together):
-- machine "box": the XML of the box with the parallel printer card (fdc-print-32k-80col.xml of Emma 02, changed per case: printer dirname
-  and file, <keyfile>). Emma 02 itself is not part of the repository: --export reads the XML from the folder named by the environment
-  variable B2B_EMMA_DIR (the folder with `Emma 02.exe`), or from ../Emma_02 next to the project folder.
+- machine "box": the XML of the box with the parallel printer card, written from a template of the project (`comx35_xml/box.xml`: only the
+  elements and values Emma 02 reads, no text of Emma), changed per case: printer dirname and file, <keyfile>. Emma 02 itself is not part
+  of the repository and the export does not read it; the templates of the other machines are in the same folder.
 - keys (file `Cnnn.key.txt`, CR LF, an empty first line as the COMX needs): the program lines, `CARD P2` (printer on, text only: the
   results go to the printer file, not to the screen), an empty line (the card waits for a key after its banner), the commands
   of the case (`run`, default `RUN`), and `PRINT "B2B-END"` as the end sentinel. Capitals only (Emma types them unshifted).
@@ -93,17 +93,15 @@ class Backend:
         return out, skipped
 
     # ---- export
-    def _emma_dir(self):
-        for d in (os.environ.get("B2B_EMMA_DIR"), os.path.join(self.root, "..", "Emma_02"), os.path.join(self.root, "..", "Emma 02")):
-            if d and os.path.exists(os.path.join(d, "data", "Xml", "Comx", "fdc-print-32k-80col.xml")):
-                return d
-        raise SystemExit("Emma 02 folder not found: set B2B_EMMA_DIR to the folder with `Emma 02.exe` (data\\Xml\\Comx\\fdc-print-32k-80col.xml)")
+    @staticmethod
+    def _template(name):
+        """The XML template of a machine (comx35_xml/<name>.xml, written by the project: only the elements and values Emma 02 reads; no text of Emma)."""
+        return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "comx35_xml", name + ".xml"), encoding="utf-8", newline="").read()
 
     def _xml_hsdc(self, c):
         """Case field `base` = "hsdc": the XML of the High Speed Direct Connect machine of Emma 02 (BASIC V1.04, no box, no cards; PSAVE/PLOAD go to a
         VT100 on the serial line); `vt_show` shows the window of the terminal. Key file and screen dump are added before the hexmodem element."""
-        fn = {"hsdc": "pal_high_speed_direct_connect.xml", "hsdc_ntsc": "ntsc_high_speed_direct_connect.xml", "bare_pal": "bare-pal.xml", "bare_ntsc": "bare-ntsc.xml"}[c["base"]]   # bare: the COMX-35 with the V1.00 ROM and no card (no VT 100, no hex modem)
-        s = open(os.path.join(self._emma_dir(), "data", "Xml", "Comx", fn), encoding="utf-8", newline="").read()
+        s = self._template(c["base"])   # hsdc, hsdc_ntsc, bare_pal, bare_ntsc (bare: the COMX-35 with the V1.00 ROM and no card: no VT 100, no hex modem)
         d = "Comx/b2b/run/%s" % c["file"]
         s = re.sub(r"<config>.*?</config>", "<config>B2B %s</config>" % c["file"], s, count=1)
         if c["base"].startswith("bare"):
@@ -127,7 +125,7 @@ class Backend:
     def _xml(self, c):
         if c.get("base") in ("hsdc", "hsdc_ntsc", "bare_pal", "bare_ntsc"):
             return self._xml_hsdc(c)
-        s = open(os.path.join(self._emma_dir(), "data", "Xml", "Comx", "fdc-print-32k-80col.xml"), encoding="utf-8", newline="").read()
+        s = self._template("box")
         d = "Comx/b2b/run/%s" % c["file"]
         if c.get("rom"):   # another BASIC ROM in the box (a file of data\Comx, e.g. comix.1.04_hsdc.1.00_pal.bin)
             assert s.count("comx35.1.3.bin") == 1
@@ -136,9 +134,12 @@ class Backend:
         if c.get("slot1_rom"):
             assert s.count("f&amp;m.printer.1.2.bin") == 1
             s = s.replace("f&amp;m.printer.1.2.bin", c["slot1_rom"].replace("&", "&amp;"))
+        if c.get("slot3_rom"):   # another ROM of the 80-column board (a file of data\Comx, e.g. 80column.1.0.bin)
+            assert s.count("80column.1.1.bin") == 1
+            s = s.replace("80column.1.1.bin", c["slot3_rom"])
         s = s.replace("<config>FDC, Standard Printer, 32K RAM &amp; 80 Column Card</config>", "<config>B2B %s</config>" % c["file"])
         m = re.search(r"    <printer type=\"parallel\">.*?</printer>\r?\n", s, re.S)
-        assert m, "printer element not found in the Emma XML"
+        assert m, "printer element not found in the box template"
         if c.get("no_printer"):   # no printer element: the card finds no printer; result on the screen only
             pr = ""
             s = s.replace("<key_input>0x1bc, 0x39a, 0x5344, 0xc10c</key_input>", "<key_input>0x1bc, 0x39a, 0x5344, 0xc10c, 0xc26e</key_input>")   # the card waits for a key at 0xC26E (debugger, user, 18/12/2026)

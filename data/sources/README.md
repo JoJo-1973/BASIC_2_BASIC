@@ -33,6 +33,14 @@ The rule is written as a whitelist in the root `.gitignore`. A new file in a sub
 - `unicode/x-zx80.txt` and `unicode/x-petscii82.txt` are mapping tables by Rebecca Bettencourt, from https://kreativekorp.com/charset, which states no licence for them; they stay local until their licence is known. No generator needs them: the ZX80 code points are written inline in `data/zx80.py`.
 - Some tools read local files and do not run from a clone: `tools/gecos/numfmt.py` (`dartmouth/BASICCOMPILER.TRU`), `tools/6502/apple1_images.py` (the Apple I listings in `apple1/`).
 
+## Third-party material
+
+The licences of the project (PolyForm Noncommercial 1.0.0 for the code, CC BY-NC-SA 4.0 for data and text; see the root `LICENSE`) cover only the project's own work. Where third-party material or material derived from it appears in the repository, this notice applies:
+
+> Glyph shapes and other material derived from the ROM, manuals or products of the machines documented here are the property of their respective rights holders. They are reproduced here for non-commercial documentation and preservation only, without any claim of ownership. No licence is granted on them by this project. Rights holders who object can contact the maintainer, and the material will be removed promptly.
+
+Details: `docs/rules/rights-and-licence.md`.
+
 ## Unicode Character Database
 
 The `.txt` files in `unicode/` whose names do not start with `pua-` or `x-` (`Blocks.txt`, `NameAliases.txt`, `NamesList.txt`, `ReadMe.txt`, `StandardizedVariants.txt`, `UnicodeData.txt`, and any other UCD file added later, such as `PropList.txt`) are the Unicode Character Database, version 18.0.0, copied unchanged.
