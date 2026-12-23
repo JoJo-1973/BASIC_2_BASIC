@@ -8,7 +8,7 @@ cap: 15 KB
 
 # Fonts, sheets and mapping files of the character sets
 
-Entry file: [unicode.md](unicode.md). Decided by the user on 2026-12-23; generated so far: `zx80-rom` and `casio-lcd` (2026-12-23).
+Entry file: [unicode.md](unicode.md). Decided by the user on 2026-12-23; generated so far: `zx80-rom`, `casio-lcd`, `asr33-us`, `asr33-uk`, `apple1` and the three COMX-35 40-column sets `comx35-40col-v1.00`, `comx35-40col-v1.01-v1.03`, `comx35-40col-v1.04` (2026-12-23).
 
 ## Units
 
@@ -41,11 +41,11 @@ The folder and the prefix of every file are the slug of the set: lower case, hyp
 - **Notice** in the font files (copyright and description of the TTF, comment lines of the BDF) and on the sheet (notes, "Rights"): the short form "BASIC 2 BASIC, derived from the ROM of the <machine>; rights not assessed." and the full third-party notice of `docs/rules/rights-and-licence.md`. The files that carry shapes: `.ttf`, `.bdf`, `.sheet.pdf`; the mapping files carry none.
 - **Sheet** (PDF, landscape A4, vector, base-14 fonts): page 1 code chart (rows = high digit, columns = low digit, glyph drawn from the bitmap, code point under it, private-use code points tinted); list of the glyphs (code, glyph, code point, name, evidence, inverse of); last page notes (files, use of the fonts, private-use code points, evidence counts, rights, notes of the set). The layout is provisional.
 - **Mappings**: `.glyph.txt` (glyph code), `.screen.txt` (screen code; a hardware-interpreted code is a NONE line), `.char-<space>.txt` (character code; the printable codes that show a glyph, plus the controls the user maps to a Unicode control: the ZX80 NEWLINE, code 118, is U+000D CARRIAGE RETURN (user decision 2026-12-23); tokens, unused codes and the other controls have no line).
-- **Checks done on `zx80-rom`** (database built in a temporary copy from the regenerated `data/zx80.sql`): the TTF rendered at 8, 16 and 32 px gives every bitmap pixel for pixel (0 differences); `.glyph.txt` is identical to `x-zx80-b2b.txt` (128 codes); the BDF has 128 glyphs; two runs give the same bytes.
+- **Sets of a hardware module** (the ASR-33): the entry has `module_id` and `firmware_id` instead of `machine_id`; screen codes come from `screen_code.hardware_module_id`, character codes from `character_code.firmware_id`. The two ASR-33 sets are `asr33-us` (`ASR33`) and `asr33-uk` (`ASR33_UK`: the pound sign at code 36); the character space is `ascii1963`, codes 0-127, every control code 0-31 and 127 maps to the C0 control of the same number (user decision 2026-12-23: the terminal sends them all - CTRL, tape - and a machine, such as a future PDP, chooses which to accept; whether the terminal itself reacts to a code is in `character_code.kind`, not in the mapping). 0x60-0x7E have no line.
+- **Glyphs wider than 8 pixels**: `glyph.bitmap` has ceil(width/8) bytes per row (the ASR-33: 24 pixels, 3 bytes); `fontfiles.rows_from_hex` reads them and the TTF, the BDF and the sheet use rows of `width` bits. The old sets give the same bytes as before (checked file by file). In the list of the sheet the glyph is scaled to the row height (24-pixel glyphs: 0.75 pt per pixel).
 
 ## Open
 
 - Layout of the sheet (provisional); formats beyond TTF and BDF; names of the Commodore sets and of the C128 localisations.
-- Casio LCD: character codes 254 (separates two statements) and 255 (ends a program line) have no mapping line; the user may choose Unicode controls for them (255 like the ZX80 NEWLINE would be U+000D).
-- COMX-35 80-column: the mappings wait for the test of Test (is the inverse a glyph reached by a code or an attribute?).
-- The other sets are not generated yet; the 6x9 cell of the COMX 40 columns is cut to six columns in the BDF.
+
+The sets, their rules and their open items are in [unicode-charsets-sets.md](unicode-charsets-sets.md).

@@ -38,6 +38,7 @@ Anything else is "to do", listed by `v_glyph_unicode_todo`; `v_glyph_unicode_cov
 - [unicode-pua.md](unicode-pua.md): private-use code points (plane 15), registry `pua-b2b.txt`, names of ours, rename.
 - [unicode-state.md](unicode-state.md): state per character set, site display, procedures (new machine, check at each release).
 - [unicode-charsets.md](unicode-charsets.md): fonts, documentation sheets and code mapping files of the sets (folder `charsets/`, names, rules); draft.
+- [unicode-charsets-sets.md](unicode-charsets-sets.md): the sets generated so far (decisions, checks, open items of each); draft.
 
 ## Open
 

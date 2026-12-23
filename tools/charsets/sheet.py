@@ -7,6 +7,8 @@ from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfgen import canvas
 
+from fontfiles import rows_from_hex
+
 PW, PH = landscape(A4)
 M = 28
 INK, GREY, TINT, LINE = (0.1, 0.1, 0.1), (0.45, 0.45, 0.45), (1.0, 0.93, 0.75), (0.8, 0.8, 0.8)
@@ -16,9 +18,9 @@ def _glyph(c, rows, width, x, y, s, color=INK):
     """Draw a bitmap with the lower left corner at (x, y), s points per pixel."""
     c.setFillColorRGB(*color)
     h = len(rows)
-    for r, byte in enumerate(rows):
+    for r, row in enumerate(rows):
         for col in range(width):
-            if byte >> (7 - col) & 1:
+            if row >> (width - 1 - col) & 1:
                 c.rect(x + col * s, y + (h - 1 - r) * s, s, s, stroke=0, fill=1)
 
 
@@ -80,7 +82,7 @@ def _chart(c, cfg, data, top):
                 c.rect(x, ytop - ch, cw, ch, stroke=1, fill=1)
             else:
                 c.rect(x, ytop - ch, cw, ch, stroke=1, fill=0)
-            _glyph(c, [int(b) for b in bytes.fromhex(g[code]["bitmap"])], w, x + (cw - w * s) / 2, ytop - 5 - h * s, s)
+            _glyph(c, rows_from_hex(g[code]["bitmap"], w), w, x + (cw - w * s) / 2, ytop - 5 - h * s, s)
             c.setFont("Helvetica", 5.5)
             c.setFillColorRGB(*GREY)
             c.drawString(x + 2, ytop - ch + 3, "%02X" % code)
@@ -99,7 +101,8 @@ def _chart(c, cfg, data, top):
 def _list(c, cfg, data, slug, date, page):
     g, cs = data["glyphs"], data["charset"]
     w, h = cs["width"], cs["height"]
-    rh, s = 11.6, 1.2
+    s = min(1.2, 18.0 / h)
+    rh = max(11.6, h * s + 2)
     cols = [M, M + 36, M + 36 + w * s + 26, M + 36 + w * s + 84, M + 36 + w * s + 84 + 330, M + 36 + w * s + 84 + 405]
     codes = sorted(g)
     i = 0
@@ -125,7 +128,7 @@ def _list(c, cfg, data, slug, date, page):
             if private:
                 c.setFillColorRGB(*TINT)
                 c.rect(M - 3, y - 3, PW - 2 * M + 6, rh, stroke=0, fill=1)
-            _glyph(c, [int(b) for b in bytes.fromhex(gl["bitmap"])], w, cols[1], y - 1, s)
+            _glyph(c, rows_from_hex(gl["bitmap"], w), w, cols[1], y + 3.8 - h * s / 2, s)
             c.setFillColorRGB(*INK)
             c.setFont("Helvetica", 7)
             c.drawString(cols[0], y, "0x%02X" % code)
@@ -161,6 +164,8 @@ def _notes(c, cfg, data, slug, date, page):
                      ". MANUAL: a source states it; INFERRED: deduced from the shape. Only the user marks a fact as verified."),
         ("Rights", cfg["notice"] + " " + cfg["full_notice"]),
     ] + [(t, x) for t, x in cfg.get("sheet_notes", [])]
+    if not any(x["unicode_pua"] for x in g.values()):    # no private-use code point in this set: nothing to explain
+        paras = [p for p in paras if p[0] != "Private-use code points"]
     y = PH - M - 6
     c.setFillColorRGB(*INK)
     c.setFont("Helvetica-Bold", 10)
