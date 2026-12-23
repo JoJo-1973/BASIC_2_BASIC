@@ -26,6 +26,21 @@ FULL_NOTICE = ("Glyph shapes and other material derived from the ROM, manuals or
                "They are reproduced here for non-commercial documentation and preservation only, without any claim of ownership. "
                "No licence is granted on them by this project. Rights holders who object can contact the maintainer, and the material will be removed promptly.")
 
+ASR_NOTICE = 'BASIC 2 BASIC, reconstruction of the print of the Teletype ASR-33, from the TrueType font "TeleType ASR 33 UK" (c) 2015 David Bonham; rights not assessed.'
+ASR_FULL = ('The glyph shapes are rasterized and cleaned from the TrueType font "TeleType ASR 33 UK" (c) 2015 David Bonham (drawn from photographs of Teletype listings); the Teletype ASR-33 and its type cylinder belong to their respective rights holders. They are reproduced here for non-commercial documentation and preservation only, without any claim of ownership. No licence is granted on them by this project. Rights holders who object can contact the maintainer, and the material will be removed promptly.')
+ASR_NOTES = [("What is in the set", "64 characters, codes 0x20-0x5F of ASCII-1963, upper case only (0x5E is the up arrow and 0x5F the back arrow, which later ASCII turned into the circumflex and the underscore). "
+                                    "The terminal printed with a type cylinder, so it has no bitmaps of its own: the glyphs are a reconstruction. Each shape was rasterized from the TrueType font above at a high "
+                                    "resolution, smoothed to lose the ragged edge of a worn printout and reduced to a 24 x 24 cell; the shapes of ! and X, the up arrow and the pound sign were then touched up by hand "
+                                    "(the up arrow lost two stray dots, the pound sign has the eyelet of the font drawn back in). In the UK variant the pound sign takes the place of the dollar sign (code 0x24). "
+                                    "The codes 0x00-0x1F and 0x7F have no glyph: the terminal can send every one of them (CTRL, the tape) and what a machine does with them is its own choice, so the character-code file maps all of them to the control of the same number.")]
+
+COMX_NOTES = [("What is in the set", "128 glyphs of the character generator of the CDP1869 video chip, drawn in 6 x 9 dots (the ROM stores each row in the low six bits of a byte; the two high bits are not pixels and are dropped). "
+                                     "Capital letters, digits and punctuation are 5 x 7 dots with a blank column and two blank rows; the rows under the baseline (the last two) are used by the descending marks and by "
+                                     "the graphic symbols, so the baseline of the fonts is above the last two rows. The screen codes 128-255 show the glyph of the code 0-127 (the machine has no inverse glyphs in 40 columns). "
+                                     "The codes 0x1B-0x1F are blank and have no character; some graphic symbols have private-use code points. The three ROM revisions have three sets: V1.01-V1.03 differ from V1.00 "
+                                     "by the stray pixel in the exclamation mark, V1.04 by the order of the rows of the number sign and by the position of the ampersand. "
+                                     "The character-code file lists the codes of the core BASIC (the 80-column board layer treats a few codes as controls). Of the control codes only 128 (vertical tab), 130 (line feed), 132 (carriage return) and 134 (delete) map to the C0 controls of the same function; the cursor codes and 133 (clear to end of screen) have no equivalent and no line.")]
+
 # One entry per set. char_spaces: the spaces of character codes with a mapping file (name -> description).
 SETS = {
     "zx80-rom": dict(charset_code="ZX80_ROM", machine_id=1, machine="Sinclair ZX80", title="Sinclair ZX80 ROM character set",
@@ -48,6 +63,40 @@ SETS = {
                                                            "Code 0x1E, the exponent sign of a negative exponent (a small capital E with a minus), has a private-use code point. Codes 0x3A-0x3F, 0x5A, 0x5B and 0x7A-0x7F "
                                                            "are blank and have no character (0x7A: another converter, bas2fx70, maps the backslash there; not confirmed). "
                                                            "The character cell of the fonts is 6 x 8: the bitmap of 5 x 7 plus one empty column on the right and one empty row under the baseline.")]),
+    "apple1": dict(charset_code="APPLE1_DISPLAY", same_charsets=["APPLE1_DISPLAY_REPLICA1"], machine_id=300001, same_machines=[300002],
+                   machine="Apple-1 and Replica 1", title="Apple-1 display character set (Signetics 2513, Replica 1)", family="B2B Apple1", char_space="apple1",
+                   char_space_note="the 8-bit codes that the display of the Apple-1 receives (bit 7 is ignored), 0-255",
+                   controls={**{c: c for c in range(0x20)}, **{c: c - 0x80 for c in range(0x80, 0xA0)}, 0xDF: 0x005F},   # the keyboard always sends bit 7 set (hardware): by meaning 0x80-0x9F are the controls 0x00-0x1F, which the display can receive too; 0xDF is the underscore (the monitor treats it as backspace, the mapping follows the glyph) (user decisions 2026-12-23)
+                   notice=NOTICE % "Apple-1 (Signetics 2513 CM2140 character generator) and Replica 1",
+                   full_notice=FULL_NOTICE % "Apple-1 and Replica 1 (Signetics 2513 CM2140 datasheet)",
+                   sheet_notes=[("What is in the set", "64 glyphs of the Signetics 2513 CM2140 character generator: codes 0x20-0x5F of ASCII, upper case only, 5 x 7 dots in a cell of 7 x 8 "
+                                                       "(the top row and the two outer columns are empty). The Apple-1 and the Replica 1 have the same glyphs, the same screen codes and the same character codes "
+                                                       "(checked in the database), so they share this set. The display ignores bit 7, and the lower-case codes 0x60-0x7E show the glyph of the upper-case code 0x40-0x5E, "
+                                                       "so the character-code file has several codes for one character (the lowest is canonical). "
+                                                       "The keyboard always sends bit 7 set, a consequence of the hardware, so by meaning the codes 0x80-0x9F (CTRL and a key) are the controls 0x00-0x1F: they map to U+0000-U+001F (0x84 is CTRL-D, 0x8D new line, 0x9B ESC), and so do the codes 0x00-0x1F themselves (software can write them to the display). The code 0xDF is the underscore key: the display shows an underscore, and the monitor and BASIC use it as backspace; the mapping follows the glyph (U+005F), what a program does with the code is in the data of the character code. "
+                                                       "The chip also exists as CM4800 with katakana: not entered.")]),
+    "comx35-40col-v1.00": dict(charset_code="COMX35_40COL_V100", machine_id=500001, layer_id=500001, machine="COMX-35 (40 columns)", title="COMX-35 40-column character set, ROM V1.00",
+                       family="B2B COMX35 40 V1.00", char_space="comx35", crop=(2, 6), cell=(6, 9), below=2, controls={128: 0x0B, 130: 0x0A, 132: 0x0D, 134: 0x7F},
+                       char_space_note="the codes of the COMX-35 (CHR$ and the program text) in the core BASIC, 0-255",
+                       notice=NOTICE % "COMX-35 (character set of the ROM V1.00)", full_notice=FULL_NOTICE % "COMX-35 (ROM V1.00)", sheet_notes=COMX_NOTES),
+    "comx35-40col-v1.01-v1.03": dict(charset_code="COMX35_40COL_V101_V103", machine_id=500001, layer_id=500001, machine="COMX-35 (40 columns)", title="COMX-35 40-column character set, ROM V1.01-V1.03",
+                       family="B2B COMX35 40 V1.01-V1.03", char_space="comx35", crop=(2, 6), cell=(6, 9), below=2, controls={128: 0x0B, 130: 0x0A, 132: 0x0D, 134: 0x7F},
+                       char_space_note="the codes of the COMX-35 (CHR$ and the program text) in the core BASIC, 0-255",
+                       notice=NOTICE % "COMX-35 (character set of the ROM V1.01-V1.03)", full_notice=FULL_NOTICE % "COMX-35 (ROM V1.01-V1.03)", sheet_notes=COMX_NOTES),
+    "comx35-40col-v1.04": dict(charset_code="COMX35_40COL_V104", machine_id=500001, layer_id=500001, machine="COMX-35 (40 columns)", title="COMX-35 40-column character set, ROM V1.04",
+                       family="B2B COMX35 40 V1.04", char_space="comx35", crop=(2, 6), cell=(6, 9), below=2, controls={128: 0x0B, 130: 0x0A, 132: 0x0D, 134: 0x7F},
+                       char_space_note="the codes of the COMX-35 (CHR$ and the program text) in the core BASIC, 0-255",
+                       notice=NOTICE % "COMX-35 (character set of the ROM V1.04)", full_notice=FULL_NOTICE % "COMX-35 (ROM V1.04)", sheet_notes=COMX_NOTES),
+    "asr33-us": dict(charset_code="ASR33", module_id=290001, firmware_id=290001, machine="Teletype ASR-33 terminal (US print head)",
+                     title="Teletype ASR-33 character set (US print head)", family="B2B ASR33 US", char_space="ascii1963",
+                     char_space_note="the codes of ASCII-1963 as the ASR-33 receives them, 0-127",
+                     controls={c: c for c in list(range(32)) + [127]},   # the keyboard (CTRL), the tape and the host can send every control code: the C0 control of the same number (user decision 2026-12-23)
+                     notice=ASR_NOTICE, full_notice=ASR_FULL, sheet_notes=ASR_NOTES),
+    "asr33-uk": dict(charset_code="ASR33_UK", module_id=290001, firmware_id=290001, machine="Teletype ASR-33 terminal (UK print head)",
+                     title="Teletype ASR-33 character set (UK print head)", family="B2B ASR33 UK", char_space="ascii1963",
+                     char_space_note="the codes of ASCII-1963 as the ASR-33 receives them, 0-127",
+                     controls={c: c for c in list(range(32)) + [127]},
+                     notice=ASR_NOTICE, full_notice=ASR_FULL, sheet_notes=ASR_NOTES),
 }
 
 
@@ -60,11 +109,18 @@ def load(db, cfg):
                                  g.unicode_evidence FROM v_effective_glyph e
                           JOIN glyph g ON g.charset_id = e.source_charset_id AND g.code = e.code WHERE e.charset_id = ? ORDER BY e.code""", (cs["id"],)):
         glyphs[r["code"]] = dict(r)
-    screen = {r["code"]: dict(r) for r in c.execute(
-        "SELECT code, glyph_code, hw_interpreted, hw_effect FROM screen_code WHERE machine_id = ? AND mode_id IS NULL ORDER BY code", (cfg["machine_id"],))}
-    chars = {r["code"]: dict(r) for r in c.execute(
-        """SELECT cc.code, cc.kind, cc.screen_code, cc.is_token, cc.name, cc.action FROM character_code cc
-           WHERE cc.id IN (SELECT character_code_id FROM v_machine_character_code WHERE machine_id = ?) ORDER BY cc.code""", (cfg["machine_id"],))}
+    if "module_id" in cfg:    # a set of a hardware module (a terminal), not of a machine: its screen codes and the character codes of its firmware
+        screen = {r["code"]: dict(r) for r in c.execute(
+            "SELECT code, glyph_code, hw_interpreted, hw_effect FROM screen_code WHERE hardware_module_id = ? AND mode_id IS NULL ORDER BY code", (cfg["module_id"],))}
+        chars = {r["code"]: dict(r) for r in c.execute(
+            "SELECT code, kind, screen_code, is_token, name, action FROM character_code WHERE firmware_id = ? ORDER BY code", (cfg["firmware_id"],))}
+    else:
+        screen = {r["code"]: dict(r) for r in c.execute(
+            "SELECT code, glyph_code, hw_interpreted, hw_effect FROM screen_code WHERE machine_id = ? AND mode_id IS NULL ORDER BY code", (cfg["machine_id"],))}
+        chars = {r["code"]: dict(r) for r in c.execute(
+            """SELECT cc.code, cc.kind, cc.screen_code, cc.is_token, cc.name, cc.action FROM character_code cc
+               WHERE cc.id IN (SELECT character_code_id FROM v_machine_character_code WHERE machine_id = ?%s) ORDER BY cc.code""" % (
+                " AND layer_id = %d" % cfg["layer_id"] if "layer_id" in cfg else ""), (cfg["machine_id"],))}
     for other in cfg.get("same_charsets", []):
         o = c.execute("SELECT id FROM charset WHERE code = ?", (other,)).fetchone()
         og = {r["code"]: (r["bitmap"], r["unicode"], r["unicode_pua"]) for r in c.execute("SELECT code, bitmap, unicode, unicode_pua FROM v_effective_glyph WHERE charset_id = ?", (o["id"],))}
@@ -76,6 +132,13 @@ def load(db, cfg):
             "SELECT cc.* FROM character_code cc WHERE cc.id IN (SELECT character_code_id FROM v_machine_character_code WHERE machine_id = ?)", (m,))}
         if s2 != {k: (v["glyph_code"], v["hw_interpreted"]) for k, v in screen.items()} or c2 != {k: (v["kind"], v["screen_code"], v["is_token"]) for k, v in chars.items()}:
             raise SystemExit("machine %s has other screen or character codes than machine %s: they cannot share one set of files" % (m, cfg["machine_id"]))
+    if "crop" in cfg:    # the pixels are some of the bits of the row (COMX: the low six bits of a byte): keep only those, left-aligned
+        skip, count = cfg["crop"]
+        full = cs["width"]
+        bpr = (count + 7) // 8
+        for g in glyphs.values():
+            g["bitmap"] = "".join("%0*X" % (2 * bpr, ((r >> (full - skip - count)) & ((1 << count) - 1)) << (bpr * 8 - count)) for r in fontfiles.rows_from_hex(g["bitmap"], full))
+        cs = dict(cs, width=count)
     rel = c.execute("SELECT version FROM unicode_release ORDER BY version DESC LIMIT 1").fetchone()
     return dict(charset=dict(cs), glyphs=glyphs, screen=screen, chars=chars, unicode_version=rel["version"] if rel else ut.ucd_version())
 
@@ -89,8 +152,8 @@ def cp_of(g):
     return None, None, False
 
 
-def rows_of(g):
-    return list(bytes.fromhex(g["bitmap"]))
+def rows_of(g, width):
+    return fontfiles.rows_from_hex(g["bitmap"], width)
 
 
 def header(title, what, data, slug, code_what, extra=()):
@@ -131,7 +194,7 @@ def build(slug, db, out):
         cp, name, private = cp_of(g)
         if cp is None:
             continue
-        rows = rows_of(g)
+        rows = rows_of(g, width)
         if cp in font and font[cp] != rows:
             raise SystemExit("U+%04X has two bitmaps in %s (codes 0x%02X and 0x%02X): one drawing per code point" % (cp, slug, seen[cp], code))
         font[cp] = rows
@@ -139,8 +202,8 @@ def build(slug, db, out):
     prefix = os.path.join(folder, slug)
     n = fontfiles.build_ttf(prefix + ".ttf", cfg["family"], font, width, height, cfg["notice"],
                             "Bitmap font: %s, generated from the database of BASIC 2 BASIC. Render at a whole multiple of %d px. %s" % (cfg["title"], cfg.get("cell", (width, height))[1], cfg["full_notice"]), DATE,
-                            cell=cfg.get("cell"), descent=cfg.get("descent", 0))
-    fontfiles.build_bdf(prefix + ".bdf", cfg["family"], font, width, height, cfg["notice"], cfg["full_notice"], cell=cfg.get("cell"), descent=cfg.get("descent", 0))
+                            cell=cfg.get("cell"), descent=cfg.get("descent", 0), below=cfg.get("below", 0))
+    fontfiles.build_bdf(prefix + ".bdf", cfg["family"], font, width, height, cfg["notice"], cfg["full_notice"], cell=cfg.get("cell"), descent=cfg.get("descent", 0), below=cfg.get("below", 0))
     # --- mappings
     lines = header(cfg["title"], "glyph mapping", data, slug, "code of the glyph in the set")
     for code in sorted(glyphs):

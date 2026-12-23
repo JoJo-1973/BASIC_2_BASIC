@@ -30,7 +30,7 @@ Font files and sheets also carry the short form: "BASIC 2 BASIC, derived from th
 ## What stays local (decision 2026-12-23)
 
 - The font files (`.ttf`, `.bdf` in `charsets/<set>/`) stay local for now, not in the public repository: they carry the shapes of third-party glyphs. They are made and kept on the editor disk.
-- Public in `charsets/`: the documentation sheet (`.sheet.pdf`, user decision 2026-12-23; it shows the shapes and carries the third-party notice) and the code mappings (`.glyph.txt`, `.screen.txt`, `.char-<space>.txt`), which are tables of codes and hold no shapes.
+- Public in `charsets/`: the documentation sheet (`.sheet.pdf`, user decision 2026-12-23, also for the ASR-33 sets whose shapes derive from a font with no stated licence; it shows the shapes and carries the third-party notice) and the code mappings (`.glyph.txt`, `.screen.txt`, `.char-<space>.txt`), which are tables of codes and hold no shapes.
 - Third-party material in general (manuals, ROM images, listings, tables of other authors) stays in `data/sources/`, local (`data/sources/README.md`).
 - The decision can be revisited when the rights are clear; the lines of `.gitignore` are asked from GitHub/SQL.
 

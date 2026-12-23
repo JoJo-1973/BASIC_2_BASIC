@@ -1520,9 +1520,9 @@ CC_CONTROL = {   # code: (name in the manual or None, action, notes)
            "ROM routine `$0441-$0463` writes spaces up to the pointer in RB, then restores the cursor. TESTED in Emma (2026-12-04, COMX_clear_test.bas)."),
     0x86: (None, "Moves the cursor one column to the left.",
            "As output it moves the cursor one column to the left, like code 131. TESTED in Emma. The 80-column board treats it as a delete, see its layer."),
-    0x0A: (None, "Moves the cursor down one row.",
+    0x0A: ("Line feed", "Moves the cursor down one row.",
            "Manual A.2 shows a graphic symbol for code 10, but the ROM treats it as a cursor move down, like code 130. The symbol is reachable only as a screen code. INFERRED from the ROM."),
-    0x0D: (None, "Moves the cursor to the start of the row.",
+    0x0D: ("Carriage return", "Moves the cursor to the start of the row.",
            "Manual A.2 shows a graphic symbol for code 13, but the ROM treats it as a carriage return, like code 132. The symbol is reachable only as a screen code. INFERRED from the ROM."),
 }
 # Codes the 80-column board treats differently: the core rows are the 40-column ones (mode COLUMNS_40), the rows of the board are COLUMNS_80.

@@ -52,7 +52,7 @@ def usage_mode(e):
 # Sources
 # ---------------------------------------------------------------------
 (SRC_MANUAL, SRC_OPMAN, SRC_DISASM, SRC_SANDER, SRC_HOWELL, SRC_HUSTON, SRC_FORUM, SRC_ANALYSIS,
- SRC_WILLEGAL, SRC_MM5740, SRC_CHARSET, SRC_2513, SRC_PAGETABLE, SRC_WOZ, SRC_ACI, SRC_REPLICA_WIKI, SRC_BRIEL, SRC_EDITOR, SRC_REPLICA_KBD, SRC_REVB_PHOTO, SRC_BUILD_GUIDE, SRC_REVB_GERBER) = (ID + k for k in range(1, 23))
+ SRC_WILLEGAL, SRC_MM5740, SRC_CHARSET, SRC_2513, SRC_PAGETABLE, SRC_WOZ, SRC_ACI, SRC_REPLICA_WIKI, SRC_BRIEL, SRC_EDITOR, SRC_REPLICA_KBD, SRC_REVB_PHOTO, SRC_BUILD_GUIDE, SRC_REVB_GERBER, SRC_MM5740_DS) = (ID + k for k in range(1, 24))
 SOURCES = [
     (SRC_MANUAL, "Preliminary Apple BASIC Users Manual", "Apple Computer Company", "Apple Computer Company", 1976,
      "MANUAL", None,
@@ -92,7 +92,16 @@ SOURCES = [
     (SRC_MM5740, "MM5740/AAE keyboard encoder: contents of the code ROM", "editor of the project (decoded from the National "
      "Semiconductor MOS/LSI data book)", "National Semiconductor", None, "OTHER", None,
      "Local copy data/sources/apple1/MM5740AAE.xlsx: for each of the 9 x 10 matrix positions the outputs B1-B8 without modifier, with "
-     "Shift, with Control and with both, decoded by the editor because the data book scan is hard to read."),
+     "Shift, with Control and with both, decoded by the editor because the data book scan is hard to read. Compared with the code assignment charts of the "
+     "data sheet [23]: the 90 rows x (B1-B4 and the four planes B5-B8) agree (read by eye on the scan, by Claude, 2026-12-23)."),
+    (SRC_MM5740_DS, "MM5740 keyboard encoder: data sheet with the code assignment charts of the MM5740AAE and MM5740AAF (pages 10-8 and 10-9)", None,
+     "National Semiconductor (per the note of [10]; the pages read do not say it)", None, "OTHER", None,
+     "Local copy data/sources/datasheets/MM5740.pdf (8 pages, scan without text layer; the charts are the last two pages, the second ends with the "
+     "typical keyboard arrangement of the ASR 33). Columns: matrix address X, Y; common B1-B4 and B9 (selective repeat); the four planes B5-B8; the "
+     "characters (hard to read, not transcribed). Read by eye on the images: the printed values are used as they are (the note says negative true logic; "
+     "B8 is even parity on B1-B7). All 90 positions agree with [10], including X3/Y3: $50, $40, $10, $00. X6/Y6 has B8 = 0 with Control and with "
+     "Shift + Control where even parity gives 1: the printed table is inconsistent there (and [10] repeats it); no effect on the Apple-1, which forces "
+     "bit 7 to 1."),
     (SRC_CHARSET, "Apple-1 character set: screenshot of a program that prints the 256 codes", "editor of the project", None, None,
      "OTHER", None,
      "Local copy data/sources/apple1/apple1_charset.png (280 x 24 pixels = 3 lines of 40 characters, cells of 7 x 8 pixels, 1 pixel per "
@@ -1596,7 +1605,8 @@ def key_value(raw):
 
 KEY_EXTRA_NOTES = {
     ("P", "CTRL"): "The firmware of the replica [19] gives $50 (P) here and $10 at X3/Y8, a position without a key that has the same codes as "
-                   "X3/Y3: apparently a slip of the replica, whose Shift + Control gives $00 as the table does (INFERRED; not checked on the chip).",
+                   "X3/Y3: apparently a slip of the replica, whose Shift + Control gives $00 as the table does. The data sheet [23] and [10] both give $10 here "
+                   "(MANUAL); that the replica's value is a slip is INFERRED, it was not tried on the chip.",
 }
 
 
@@ -1606,7 +1616,7 @@ def key_rows():
     rows = []
     for (x, y), (key, cap) in sorted(KEY_SWITCHES.items(), key=lambda kv: (kv[0][1], kv[0][0])):
         vals = [key_value(r) for r in MM5740_ROM[(x, y)]]
-        where = (f"Keycap {cap} " if cap else "") + "[9][10]."
+        where = (f"Keycap {cap} " if cap else "") + "[9][10][23]."
         if len(set(vals)) == 1:
             states = [(None, vals[0])]
         else:
@@ -1660,7 +1670,8 @@ KEY_ROWS = key_rows() + [
     ("BL1", None, None,
      "Blank key outside the matrix, at the bottom left of the board (blank cap on the original; HERE IS or a logo on the replica [19]). Its two pins are 12 and 13 of the rear connector "
      "(blog [9]; pads read on the Gerber of the Rev B reproduction); it can be wired to any one X row and one Y column through the non-plated vias, or to a line of the connector. "
-     "It has no function on the original.", None, None, 0),
+     "It has no function on the original. Like BL2-BL4 it could be wired to a free position of the matrix: the only codes that no key of the board gives are $9C "
+     "(X2/Y3 in every plane, X4/Y5 with Shift and Control) and $9F (X4/Y3 with Shift and Control).", None, None, 0),
     ("BL2", None, None,
      "Blank key outside the matrix, at the bottom right (right of the space bar). Pins 14 and 15 of the rear connector. In the Byte Shop layout of the build guide [21] it is the clear-screen key. "
      "On the Gerber of the Rev B reproduction the pin-14 trace crosses the vertical trace of the matrix row X2 near the lower left of the board, which is why the guide asks to score "
@@ -1671,7 +1682,12 @@ KEY_ROWS = key_rows() + [
     ("REPT", None, None,
      "Repeat key: while it is held the character of the key pressed is generated again and again; it feeds the repeat clock "
      "input of the encoder (RPT CLK, pin 16) from a second 555 timer at about 2.43 Hz (INFERRED [9]).", None, None, 0),
+    ("Underscore key (to fit)", None, 0xCF, "Not on the board: the codes of the key if somebody fits it at X4/Y3 (code ROM [10]). Without Shift or Control it gives ASCII $4F, "
+     "the letter O, the same as the O key; only with Shift does it give the underscore.", 4, 3, 0),
     ("Underscore key (to fit)", "SHIFT", 0xDF, "The key at X4/Y3 is not on the board: " + UNWIRED_NOTE + " The ROM gives ASCII $5F with Shift.", 4, 3, 0),
+    ("Underscore key (to fit)", "CTRL", 0x8F, "Fitted at X4/Y3 (see the Shift plane): ASCII $0F with Control.", 4, 3, 0),
+    ("Underscore key (to fit)", "SHIFT + CTRL", 0x9F, "Fitted at X4/Y3: ASCII $1F with Shift and Control (Ctrl + underscore). No key of the board gives $9F; "
+     "the code ROM [10] has it only at this position.", 4, 3, 0),
     ("CLEAR SCREEN", None, None,
      "Not a code and not in the matrix: the board has a clear-screen line on the connector, active when pulled to +5 V; it can be wired "
      "to one of the four blank keys of the board (INFERRED [9]). The Apple-1 video then clears the screen without any character. "
@@ -2023,6 +2039,30 @@ PROCEDURES = [
                      "(RUN would clear the variables) [1] p. 3.",
          steps=[("BASIC", "GOTO X", None, ("GOTO", "STATEMENT"), "execution goes on at line X, variables kept")],
          actions=[("FLOW_CONTINUE", "FULL", None)]),
+    dict(code="APPLE1_READ_KEY", name="Read a key without waiting", machine=APPLE1, source=SRC_EDITOR, page=None,
+         description="The BASIC has no INKEY$: the keyboard port of the PIA is read directly, as the monitor does [14]. $D011 is -12271 and $D010 is -12272 "
+                     "(negative addresses count from the top of memory [1] p. 13). Bit 7 of $D011 is set when a key is waiting; the other bits are control "
+                     "bits of the PIA (the monitor writes $A7 to it), so the value is tested with `> 127`, never against zero. As on the Apple II, where "
+                     "`PEEK(-16384)` is above 127 when a key was pressed, the code is kept as it is read, with bit 7 set: 193 for A, 141 for [[RETURN]], "
+                     "and 0 means no key (user decision, 2026-12-24; the Integer BASIC of the Apple II is not in the encyclopedia yet and its behaviour is to be checked). "
+                     "Difference from the Apple II: there the program clears the strobe with `POKE -16368,0`; here reading $D010 clears the flag. "
+                     "The key [[CTRL]] + [[SHIFT]] + [[P]] gives 128, so it is told from `no key`. Tried on our emulator only (INFERRED).",
+         steps=[("BASIC", "K = 0", None, ("LET", "STATEMENT"), "0 means no key"),
+                ("BASIC", "IF PEEK(-12271) > 127 THEN K = PEEK(-12272)", None, ("IF...THEN", "STATEMENT"),
+                 "K is the code of the key with bit 7 set (128 to 255) if one was waiting, 0 if not; the key is consumed")],
+         actions=[("IO_KEY", "FULL", "the program goes on when no key was pressed")]),
+    dict(code="APPLE1_PRINT_CODE", name="Print a character from its code", machine=APPLE1, source=SRC_EDITOR, page=None,
+         description="The BASIC has no CHR$: the code is written to the display port of the PIA, $D012 = -12270. Bit 7 of the port is 1 while the display "
+                     "is busy: the monitor routine ECHO waits for it to be 0 before writing [14]. As on the Apple II, where a character in NORMAL mode "
+                     "has the code of its ASCII plus 128, the code is written with bit 7 set: 193 prints A, 141 goes to the next line (user decision, 2026-12-24). "
+                     "The display of the Apple I ignores bit 7, so 65 and 193 print the same A; the codes with bit 7 set are those that the keyboard gives, "
+                     "and the value read by the procedure Read a key without waiting can be written back as it is. Tried on our emulator only (INFERRED); the wait cannot be shown there, "
+                     "the display is always ready.",
+         steps=[("BASIC", "IF PEEK(-12270) > 127 THEN GOTO the same line", None, ("IF...THEN", "STATEMENT"),
+                 "the program goes on when the display is ready (bit 7 = 0)"),
+                ("BASIC", "POKE -12270, C", None, ("POKE", "STATEMENT"), "the character of code C (128 to 255, e.g. 193) is printed")],
+         actions=[("STR_CHR", "PARTIAL", "the character is printed, it cannot be stored in a string"),
+                  ("IO_PRINT", "PARTIAL", "one character from its code")]),
 ]
 
 # ---------------------------------------------------------------------
@@ -2365,7 +2405,7 @@ def generate():
             shift_instance = dict(zip(shift_idx, ("LEFT", "RIGHT")))
             for kk, (key, mod, code, note, hx, hy, ismod) in enumerate(KEY_ROWS, start=1):
                 w(row("key_code", dict(id=ID * 10 + 700000 + kk, layer_id=lid, machine_id=APPLE1, key=key, modifier=mod, code=code,
-                                       hw_x=hx, hw_y=hy, is_keycap=1 if (mod is None and code is not None) else 0,
+                                       hw_x=hx, hw_y=hy, is_keycap=1 if (mod is None and code is not None and not key.endswith("(to fit)")) else 0,
                                        layout_x=(SHIFT_LAYOUT[shift_instance[kk]] if kk in shift_instance else LAYOUT.get(key, (None, None)))[0],
                                        layout_y=(SHIFT_LAYOUT[shift_instance[kk]] if kk in shift_instance else LAYOUT.get(key, (None, None)))[1],
                                        layout_width=None if kk in shift_instance else (LAYOUT[key][2] if len(LAYOUT.get(key, ())) > 2 else None),
