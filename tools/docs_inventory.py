@@ -217,6 +217,7 @@ def inventory_md_files():
     rows = []
     for dp, dns, fns in os.walk(ROOT):
         dns[:] = sorted(d for d in dns if d not in SKIP_DIRS or (d == 'site' and dp != ROOT))
+        if os.path.relpath(dp, ROOT).replace('\\', '/') == '.': dns[:] = [d for d in dns if d != 'LICENSES']   # verbatim licence texts (GitHub/SQL): not documentation
         if os.path.relpath(dp, ROOT).replace('\\', '/') == 'tools/emulators': dns[:] = [d for d in dns if d != 'external']   # third-party emulators: not ours, not in the repository
         if os.path.basename(dp) == '_inbox': dns[:] = []   # messages between chats are not indexed (docs/rules/chat-messages.md)
         for fn in sorted(fns):

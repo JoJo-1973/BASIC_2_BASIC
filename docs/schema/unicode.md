@@ -37,11 +37,12 @@ Anything else is "to do", listed by `v_glyph_unicode_todo`; `v_glyph_unicode_cov
 
 - [unicode-pua.md](unicode-pua.md): private-use code points (plane 15), registry `pua-b2b.txt`, names of ours, rename.
 - [unicode-state.md](unicode-state.md): state per character set, site display, procedures (new machine, check at each release).
+- [unicode-charsets.md](unicode-charsets.md): fonts, documentation sheets and code mapping files of the sets (folder `charsets/`, names, rules); draft.
 
 ## Open
 
 - Licence of the tables of Rebecca Bettencourt: if it allows redistribution, tell GitHub/SQL (they would become public).
 - 0x7A of the FX-700P ([unicode-state.md](unicode-state.md)).
 - The check at a new release has never run on a change of version (first version is 18.0.0); `check_release.py --previous` is untested for that reason.
-- Inverse glyphs (user decision 2026-12-23): a copy that is the exact complement takes the character that has that shape if one exists (inverse of a blank U+2588), otherwise a private-use code point named `B2B INVERSE <name of the original>`; needs the schema to allow `unicode_pua` with `inverse_of` (request to Organizzazione); not implemented.
+- Inverse glyphs (user decision 2026-12-23, schema ready): video-inverse is a style, so a private-use code point stands for the meaning and not for the drawing. An inverse copy takes the character that has its shape if one exists (inverse of a blank U+2588, the inverse medium shade U+1FB90-U+1FB92), otherwise the private-use code point `B2B INVERSE <official name of the original>`, the same in every set; the fonts draw it differently (COMX 80-column v1.0 stray pixels included) and `pua_approx.py` approximates it by the character of the original. Unicode allows no private variation sequences (FAQ on variation sequences), hence a private-use code point. Done: ZX80 and COMX-35 80-column v1.0 and v1.1 (96 code points in all).
 - Release date of 18.0.0 for `unicode_release.released`.

@@ -47,3 +47,9 @@ python rebuild_all.py
 
 The design decisions and the current state of the work are described in
 detail in [PROJECT.md](PROJECT.md).
+
+## Licence
+
+The project's own work is released under two non-commercial licences: the **code** (Python scripts, site templates, CSS and JavaScript, the database schema) under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), and the **data and text** (the database, tables, classifications, analyses, documentation, drawings, the pages of the site and the files of `charsets/` made by the project) under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0). [LICENSE](LICENSE) says which licence applies to which files.
+
+Neither licence covers third-party material: glyph shapes, manuals, ROM contents, emulators and other material of the original rights holders remain theirs, and no licence is granted on them. The notice for third-party material is in [docs/rules/rights-and-licence.md](docs/rules/rights-and-licence.md).

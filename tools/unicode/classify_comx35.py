@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from x_tables import write_table  # noqa: E402
 import csv  # noqa: E402
 import pua_registry  # noqa: E402
+import unicode_tables as ut  # noqa: E402
 
 # --------------------------------------------------------------------------- 40 columns (6x9, screen code 0-127)
 f40, n40 = {}, {}
@@ -98,8 +99,19 @@ p40 = _pua40()
 assert set(p40) <= set(n40)
 
 # --------------------------------------------------------------------------- 80 columns (5x8 in an 8-bit cell, 256 codes)
+_SRC80 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "sources", "comx35", "COMX_charset_80col_v%s.csv")
+
+
+def _rows80(v10):
+    with open(_SRC80 % ("1.0" if v10 else "1.1"), encoding="utf-8", newline="") as f:
+        return {int(r[0], 16): bytes(int(x, 16) for x in r[1:]) for r in list(csv.reader(f))[1:]}
+
+
 def table80(v10):
-    f, n = {}, {}
+    """Forward table, NONE notes and private-use code points of one 80-column set. The pixels are the 8 bits of each row
+    byte (leftmost = most significant bit), as in the registry."""
+    f, n, p = {}, {}, {}
+    rows = _rows80(v10)
     for c in range(0x00, 0x20):
         n[c] = "Blank glyph on a control code"
     f[0x20] = 0x20
@@ -108,18 +120,28 @@ def table80(v10):
     n[0x7F] = "Blank glyph on a control code"
     if v10:
         f[0x5E] = 0x2191                 # an up arrow in v1.0, a caret in v1.1
-    # 0x80-0xFF: video-inverse copy of 0x00-0x7F (inverse_of where the bitmap is the exact complement)
-    for c in range(0x80, 0xA1):
-        f[c] = 0x2588                    # inverse of a blank glyph: a full cell
-    f[0xFF] = 0x2588
-    if v10:
-        for c, base in ((0xDC, '\\'), (0xDF, '_'), (0xE3, 'c'), (0xE5, 'e'), (0xE7, 'g')):
-            n[c] = "Inverse video of %r with stray pixels in the v1.0 ROM (an exact complement in v1.1)" % base
-    return f, n
+    # 0x80-0xFF: video-inverse copy of 0x00-0x7F. The inverse of a blank glyph is a full cell (U+2588); any other inverse
+    # has no character of its own: private-use code point `B2B INVERSE <official name of the original>`. The code point
+    # stands for the meaning (decision of the user 2026-12-23): every set draws it its own way, and a ROM v1.0 glyph with
+    # stray pixels has the code point of the exact inverse.
+    for c in range(0x80, 0x100):
+        base = c - 0x80
+        full = bytes([0xFF] * 8)
+        if rows[c] == full:
+            f[c] = 0x2588
+            continue
+        assert base in f and base != 0x20, "inverse 0x%02X of a code with no character" % c
+        exact = rows[c] == bytes(b ^ 0xFF for b in rows[base])
+        p[c] = pua_registry.assign(8, 8, list(rows[c]), "B2B INVERSE " + ut.name(f[base]),
+                                   "COMX-35 80-column %s 0x%02X" % ("v1.0" if v10 else "v1.1", c))
+        n[c] = ("Video-inverse copy of 0x%02X (the exact complement of its bitmap): no character has this shape; the approximation table gives U+%04X" % (base, f[base])
+                if exact else
+                "Video-inverse copy of 0x%02X drawn with stray pixels (not the exact complement of %s, a ROM v1.0 error corrected in v1.1): the private-use code point stands for the meaning, so it is the one of the exact inverse; the approximation table gives U+%04X" % (base, ut.name(f[base]), f[base]))
+    return f, n, p
 
 
-f80a, n80a = table80(True)
-f80b, n80b = table80(False)
+f80a, n80a, p80a = table80(True)
+f80b, n80b, p80b = table80(False)
 
 if __name__ == "__main__":
     for fn, name, f, n, extra, pua in (
@@ -127,10 +149,10 @@ if __name__ == "__main__":
          ["Code = screen code 0-127 (colour bits ignored). Several codes share a shape: 0x00 and 0x20 blank; 0x09 0x0A 0x0B 0x0D 0x12 0x13 repeat I J K M R S;",
           "0x60-0x6A are a second set of digits; 0x74-0x77 and 0x79-0x7C are the small and the large COMX logo (pieces, not letters)."], p40),
         ("x-comx35-80col-v1.0.txt", "COMX-35 80-column board character set, ROM v1.0", f80a, n80a,
-         ["Codes 0x80-0xFF are the video-inverse copy of 0x00-0x7F (complement of the bitmap): in the glyph table they carry inverse_of, not their own code point;",
-          "only the inverse of a blank glyph is a Unicode character (U+2588 FULL BLOCK). 0x5E is an up arrow in v1.0 (a caret in v1.1)."], None),
+         ["Codes 0x80-0xFF are the video-inverse copy of 0x00-0x7F (complement of the bitmap): the inverse of a blank glyph is U+2588 FULL BLOCK,",
+          "every other inverse has the private-use code point `B2B INVERSE <name>` (shared with the other sets). 0x5E is an up arrow in v1.0 (a caret in v1.1)."], p80a),
         ("x-comx35-80col-v1.1.txt", "COMX-35 80-column board character set, ROM v1.1", f80b, n80b,
-         ["Codes 0x80-0xFF are the video-inverse copy of 0x00-0x7F (complement of the bitmap): in the glyph table they carry inverse_of, not their own code point;",
-          "only the inverse of a blank glyph is a Unicode character (U+2588 FULL BLOCK)."], None),
+         ["Codes 0x80-0xFF are the video-inverse copy of 0x00-0x7F (complement of the bitmap): the inverse of a blank glyph is U+2588 FULL BLOCK,",
+          "every other inverse has the private-use code point `B2B INVERSE <name>` (shared with the other sets: it stands for the meaning, not the drawing)."], p80b),
     ):
         print(write_table(fn, name, f, n, extra=extra, pua=pua))

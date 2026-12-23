@@ -1,0 +1,43 @@
+BASIC 2 BASIC - an encyclopedia of the BASIC dialects of the 8-bit era
+https://github.com/JoJo-1973/BASIC_2_BASIC
+
+Required Notice: Copyright (c) 2026 JoJo-1973 (https://github.com/JoJo-1973/BASIC_2_BASIC)
+Attribution: "BASIC 2 BASIC" by JoJo-1973, https://github.com/JoJo-1973/BASIC_2_BASIC
+
+The project's own work in this repository is released under two
+non-commercial licences, chosen by the type of file.
+
+1. CODE: PolyForm Noncommercial License 1.0.0 (PolyForm-Noncommercial-1.0.0)
+   https://polyformproject.org/licenses/noncommercial/1.0.0
+   Full text: LICENSES/PolyForm-Noncommercial-1.0.0.md
+
+   Applies to the programs written by the project:
+   - Python scripts (*.py) anywhere in the repository: the generators in
+     data/, build_database.py, build_site.py, rebuild_all.py,
+     render_syntax.py, the tools in tools/ and the test scripts in tests/;
+   - the site templates in templates/, and the CSS and JavaScript files
+     (*.css, *.js) in static/ and their copies in site/;
+   - the database schema, schema.sql.
+
+2. DATA AND TEXT: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+   International (CC BY-NC-SA 4.0)
+   https://creativecommons.org/licenses/by-nc-sa/4.0/
+   Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+   Full text: LICENSES/CC-BY-NC-SA-4.0.txt
+
+   Applies to everything else made by the project: the database
+   (basic2basic.db) and the SQL data scripts (data/*.sql, test_data.sql),
+   tables (CSV and text), classifications (taxonomy/, data/sources/lineage/),
+   analyses, documentation (*.md, docs/), test cases and their results,
+   drawings, the pages of the generated site (site/, except the CSS and
+   JavaScript files) and the files of charsets/ made by the project.
+
+The full texts of the two licences are in the folder LICENSES/.
+
+NOT COVERED: third-party material. Neither licence grants anything on
+material of other rights holders, wherever it appears: in particular the
+emulators and test binaries under tools/emulators/external/, the manuals, ROM
+images, listings and other sources under data/sources/ (see
+data/sources/README.md), and the glyph shapes and other material derived from
+the ROMs, manuals or products of the machines documented. The notice for
+third-party material is in docs/rules/rights-and-licence.md.

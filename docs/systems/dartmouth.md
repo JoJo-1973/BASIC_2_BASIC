@@ -8,7 +8,7 @@ cap: 15 KB
 
 # Dartmouth BASIC (editions 1-4)
 
-Related files: `dartmouth-limits-and-errors.md`, `dartmouth-card-basic.md`, `dartmouth-punched-cards.md`, `dartmouth-firmware.md`, `dartmouth-verification.md`, `dartmouth-asr33-keyboard.md`, `dartmouth-actions.md`, `ge235.md`, `ge235-compiler-analysis.md`.
+Related files: `dartmouth-limits-and-errors.md`, `dartmouth-card-basic.md`, `dartmouth-punched-cards.md`, `dartmouth-firmware.md`, `dartmouth-verification.md`, `dartmouth-asr33-keyboard.md`, `dartmouth-glyphs.md`, `dartmouth-actions.md`, `ge235.md`, `ge235-compiler-analysis.md`.
 
 ## Layers and dialects
 
@@ -34,11 +34,7 @@ Related files: `dartmouth-limits-and-errors.md`, `dartmouth-card-basic.md`, `dar
 
 ## Character set
 
-- The Teletype ASR-33: 64 characters, codes 32-95 of ASCII-1963, upper case only (94 `^`, 95 left arrow). Each machine has a charset `ASR33_<machine>` (language `us`) of 64 glyphs and a national variant `ASR33_UK_<machine>` (language `uk`, `base_charset_id` = the US set) holding only the pound sign at code 36 (the UK print head printed the pound where the US head printed `$`; glyph 0x60 of the font).
-- They are a **reconstruction** rasterized from the font `data/sources/dartmouth/teletype.ttf`. Two rasterizations are kept in `data/dartmouth.py`, `ASR33_GLYPHS_16` and `ASR33_GLYPHS_24` (one scale for all glyphs, the ink band mapped to rows 1-14 or 1-21, centred, box filter, ink > 45 %); `GLYPH_SIZE` = 24 (the editor's choice) picks the one entered. Screen codes 32-95 link code to glyph with the same number (no screen).
-- Character codes 0-127 in the core, all MANUAL: what the ASR-33 does with each code. 32-95 printable. Controls: EOT 4 only with the optional function contacts, ENQ/WRU 5 answerback drum, BEL 7, LF 10, CR 13, DC1 17 tape reader on, DC2 18 tape punch on, DC3 19 tape reader off, DC4 20 tape punch off (DC2 and DC4 from the Teletype manual), RUB-OUT 127 punched with all holes. Unused: NUL 0 punched with no data holes and used as padding after CR, BS HT VT FF with no mechanism, the other controls ignored, 96-126 not on the ASR-33 (source [10] Wikipedia "Teletype Model 33"). The control behaviour was supplied by the editor (`TTY_CONTROL`, `TTY_IGNORED`).
-- The GE machines have `char_encoding` ASCII, so the control codes take their standard names from `ascii_control` and the rows carry no `name` (the 4th edition's labels BELL and RUB-OUT are in the notes). The 4th edition REPLACEs the listed codes as MANUAL from the CHANGE table, p. 68 of its PDF. Card BASIC inherits them, with its character table TO_DO.
-- Keyboard codes: `dartmouth-asr33-keyboard.md`.
+Moved to `dartmouth-glyphs.md` (sets and glyphs of the ASR-33 on the hardware module, the font and its sources, control codes 0-127, `char_encoding`). Keyboard codes: `dartmouth-asr33-keyboard.md`.
 
 ## Control structures, limits and errors
 

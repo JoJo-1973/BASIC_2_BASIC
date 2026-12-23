@@ -19,6 +19,11 @@ tools/6502/images/
 # Third-party emulators and test binaries installed by the user (code not ours, never in the repository)
 tools/emulators/external/
 
+# charsets: the font files carry third-party glyph shapes and stay local (D-0379);
+# the sheets (.sheet.pdf) and the code mappings (.txt) are public
+charsets/**/*.ttf
+charsets/**/*.bdf
+
 # data/sources: third-party material stays local; public are only the files the
 # generators read and the project's own work. Rules: data/sources/README.md
 data/sources/**

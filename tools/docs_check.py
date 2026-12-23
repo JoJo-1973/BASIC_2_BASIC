@@ -20,7 +20,7 @@ def all_md():
     out = []
     for dp, dn, fn in os.walk(ROOT):
         rel = os.path.relpath(dp, ROOT).replace('\\', '/')
-        dn[:] = [d for d in dn if d not in SKIP_DIRS and not (d == 'site' and rel == '.') and not (rel == 'tools/emulators' and d == 'external')]   # third-party emulators: not ours, not in the repository
+        dn[:] = [d for d in dn if d not in SKIP_DIRS and not (d == 'site' and rel == '.') and not (rel == '.' and d == 'LICENSES') and not (rel == 'tools/emulators' and d == 'external')]   # third-party emulators: not ours, not in the repository
         for f in fn:
             if f.lower().endswith('.md'):
                 out.append(os.path.normpath(os.path.join(rel, f)).replace('\\', '/'))

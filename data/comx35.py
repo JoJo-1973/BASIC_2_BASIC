@@ -1815,9 +1815,9 @@ def glyph_rows(cs):
             notes.append(uni.pop("notes"))
         inverse = None
         # 80-column sets: codes $80-$FF are the inverse video of $00-$7F where the bitmap is the exact complement
-        # (not for the codes the table marks NONE: v1.0 has stray pixels in $DC, $DF, $E3, $E5, $E7)
-        if cs["id"] in (ID + 304, ID + 305) and code >= 0x80 and not uni.get("no_unicode") \
-                and full.get(code - 0x80) == _complement(bm):
+        # (v1.0 has stray pixels in $DC, $DF, $E3, $E5, $E7: no inverse_of there, only the code point of the exact inverse;
+        # the Unicode table gives every inverse code U+2588 or a private-use code point since 2026-12-23)
+        if cs["id"] in (ID + 304, ID + 305) and code >= 0x80 and full.get(code - 0x80) == _complement(bm):
             inverse = code - 0x80
         gname = None
         if cs["id"] == ID + 301 and code in GLYPH_LOGO:

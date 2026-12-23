@@ -26,7 +26,7 @@ The list of the `.md` files is `docs/INDEX.md`. How files are shared and edited:
 | `PROJECT.md` | Project rules (being replaced by a thin version, see `docs/DECISIONS.md`) |
 | `TODO.txt` | Not described in PROJECT.md (owner to describe) |
 
-Folders of the root: `data/`, `tools/`, `tests/`, `taxonomy/` (owner: chat Tassonomia), `docs/`, `templates/`, `static/`, `site/` (generated), `_preview/`.
+Folders of the root: `data/`, `tools/`, `tests/`, `taxonomy/` (owner: chat Tassonomia), `docs/`, `templates/`, `static/`, `site/` (generated), `_preview/`, and `charsets/` (generated fonts, documentation sheets and code mappings, one subfolder per character set, owner chat Unicode; public: only the project's own work, third-party material stays in `data/sources/`).
 
 ## `data/`
 
