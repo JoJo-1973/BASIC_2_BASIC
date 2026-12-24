@@ -11,6 +11,11 @@ MODULE = ID + 1
 FIRMWARE = ID + 1
 CHARSET_US, CHARSET_UK_ID = ID + 2, ID + 3     # the two sets of the module
 CODE_BASE = ID + 1000          # character_code of code n: CODE_BASE + n
+# The second version of the terminal: the keyboard of 1974 has ESC (code 27) where the original of 1963 has ALT MODE.
+MODULE_ESC = ID + 2
+FIRMWARE_ESC = ID + 2
+CHARSET_US_ESC, CHARSET_UK_ESC = ID + 4, ID + 5
+CODE_BASE_ESC = ID + 2000
 
 
 def q(v):
@@ -30,6 +35,18 @@ def row(table, values):
 
 # Names that the 4th edition manual [4] p. 68 gives to two codes (the others are the standard ASCII names).
 MANUAL_NAMES = {7: "BELL", 127: "RUB-OUT"}
+# Names of the control codes: the legend printed on the key, one spelling per version, as printed (D-0398; user rule 2026-12-24:
+# a legend only where a figure shows it). BELL and RUB-OUT in the notes are the 4th edition manual's spelling [4] p. 68.
+# 1963: Teletype Bulletin 273B, figure 7-12, page 7-12: WRU on E, TAPE on R, TAPE struck through on T, TAB on I, X OFF on S,
+# EOT on D, RU on F (the user remembered RJ), BELL on G, VT on K, FORM on L, keys LINE FEED, RE-TURN, RUB OUT, ALT MODE.
+# Q has no legend, so code 17 has no name here (the site shows DC1).
+KEY_NAMES = {4: "EOT", 5: "WRU", 6: "RU", 7: "BELL", 9: "TAB", 10: "LINE FEED", 11: "VT", 12: "FORM", 13: "RETURN",
+             18: "TAPE", 19: "X OFF", 20: "TAPE (struck through)", 125: "ALT MODE", 127: "RUB OUT"}
+# Later version (ESC): where a photograph and a diagram differ, the photograph wins (user rule 2026-12-24). The photograph is
+# data/sources/dartmouth/Teletype Model 33_files/teletype-model-33-top.jpg (a keyboard with ESC, undated): Q X-ON, S X OFF,
+# G BELL, keys LINE FEED, RE-TURN, RUB OUT, ESC; no other control legend. (Figure 12 of 574-121-100TC issue 4, June 1974, a
+# diagram, prints the ASCII abbreviations on the letters and DELETE for code 127: not used.)
+KEY_NAMES_ESC = {7: "BELL", 10: "LINE FEED", 13: "RETURN", 17: "X-ON", 19: "X OFF", 27: "ESC", 127: "RUB OUT"}
 
 # What the ASR-33 itself does with the codes that print nothing (information supplied by the editor; DC2
 # and DC4 from the Teletype manual read by the database chat, which is authoritative).
@@ -57,12 +74,16 @@ TTY_IGNORED = {
 }
 
 
-def character_code_rows():
-    """Codes 0-127: what the Teletype ASR-33 does with each code. Printable: 32-95 (64 characters, upper case only)."""
+def character_code_rows(variant="ORIGINAL"):
+    """Codes 0-127: what the Teletype ASR-33 does with each code. Printable: 32-95 (64 characters, upper case only).
+    variant ORIGINAL: the terminal of 1963 (ALT MODE, code 125); ESC: the later terminal (ESC key, code 27)."""
+    esc = variant == "ESC"
     for code in range(128):
-        r = dict(id=CODE_BASE + code, firmware_id=FIRMWARE, code=code, evidence="MANUAL")
-        if code in MANUAL_NAMES:
-            r["name"] = MANUAL_NAMES[code]
+        r = dict(id=(CODE_BASE_ESC if esc else CODE_BASE) + code, firmware_id=FIRMWARE_ESC if esc else FIRMWARE, code=code,
+                 evidence="MANUAL")
+        names = KEY_NAMES_ESC if esc else KEY_NAMES
+        if code in names:
+            r["name"] = names[code]
         if 32 <= code <= 95:
             r.update(kind="PRINTABLE", screen_code=code)
             if code == 95:
@@ -76,8 +97,16 @@ def character_code_rows():
             r.update(kind="UNUSED", unused_behaviour="OTHER",
                      notes="Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; "
                            "on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68")
+            if code == 125 and not esc:
+                r["notes"] = ("Sent by the ALT MODE key of the keyboard of 1963 (Teletype Bulletin 273B, figure 7-12); the "
+                              "Dartmouth systems read it as \"delete the line being typed\" [1] p. 16. What the printer does "
+                              "with it is not stated.")
         else:
             r.update(kind="UNUSED", unused_behaviour="NOTHING", notes=TTY_IGNORED.get(code))
+            if code == 27 and esc:
+                r["notes"] = ("Sent by the ESC key of the keyboard of 1974 (Teletype 574-121-100TC issue 4, figure 12), the key "
+                              "that the keyboard of 1963 has as ALT MODE. What the printer does with it is not stated "
+                              "(to verify); what a program does with it belongs to the dialect.")
         yield r
 
 
@@ -233,7 +262,7 @@ def glyph_rows(charset_id):
 def generate():
     out = ["PRAGMA foreign_keys = ON;", "BEGIN;", ""]
     out.append(row("hardware_module", dict(
-        id=MODULE, code="TELETYPE_ASR33", name="Teletype Model 33 ASR", kind="EXTERNAL_DEVICE",
+        id=MODULE, code="TELETYPE_ASR33", name="Teletype Model 33 ASR (keyboard of 1963)", kind="EXTERNAL_DEVICE",
         description="The terminal of the time-sharing systems of the 1960s and of the first microcomputers: keyboard, printer "
                     "with a type cylinder (64 characters, upper case only), paper tape reader and punch.",
         evidence="MANUAL")))
@@ -251,7 +280,35 @@ def generate():
                                  unicode_name="POUND SIGN", name="Pound sign", source="RECONSTRUCTED", generator=GLYPH_GENERATOR,
                                  unicode_evidence="INFERRED")))
     for code in range(32, 96):
-        out.append(row("screen_code", dict(hardware_module_id=MODULE, code=code, glyph_code=code)))
+        out.append(row("screen_code", dict(hardware_module_id=MODULE, code=code, glyph_code=code,
+                                          **({"name": "SPACE"} if code == 32 else {}))))
+    # The later version of the terminal (user decision 2026-12-24): its own module, firmware, codes and screen codes; its
+    # sets inherit the glyphs of the original ones (base_charset_id), so nothing is drawn twice.
+    out.append(row("hardware_module", dict(
+        id=MODULE_ESC, code="TELETYPE_ASR33_ESC", name="Teletype Model 33 ASR (keyboard of 1974)", kind="EXTERNAL_DEVICE",
+        description="The later version of the terminal: same printer, tape reader and punch as TELETYPE_ASR33; the keyboard "
+                    "(Teletype 574-121-100TC, issue 4, June 1974) has an ESC key (code 27) where the original of 1963 has ALT "
+                    "MODE (code 125). The years in which each version was in use, and which computer used which, are not known.",
+        evidence="MANUAL")))
+    out.append(row("firmware", dict(
+        id=FIRMWARE_ESC, machine_id=None, hardware_module_id=MODULE_ESC, code="TELETYPE_ASR33_ESC_CODES",
+        name="Teletype ASR-33 terminal (keyboard of 1974)", kind="OTHER",
+        notes="The law of the 128 character codes of the later version: as the original, with ESC at code 27.")))
+    for r in character_code_rows("ESC"):
+        out.append(row("character_code", r))
+    out.append(row("charset", dict(id=CHARSET_US_ESC, hardware_module_id=MODULE_ESC, base_charset_id=CHARSET_US,
+                                    variant_kind="REVISION", code="ASR33_ESC",
+                                    name="Teletype ASR-33, US print head, keyboard of 1974 (reconstruction)", language=None,
+                                    country=None, is_default=1, width=GLYPH_SIZE, height=GLYPH_SIZE,
+                                    description="The print head does not change: all the glyphs are those of ASR33.")))
+    out.append(row("charset", dict(id=CHARSET_UK_ESC, hardware_module_id=MODULE_ESC, base_charset_id=CHARSET_UK_ID,
+                                    variant_kind="REVISION", code="ASR33_UK_ESC",
+                                    name="Teletype ASR-33, UK print head, keyboard of 1974 (reconstruction)", language=None,
+                                    country=None, selection="The type cylinder is changed by hand.", width=GLYPH_SIZE,
+                                    height=GLYPH_SIZE, description="The glyphs are those of ASR33_UK.")))
+    for code in range(32, 96):
+        out.append(row("screen_code", dict(hardware_module_id=MODULE_ESC, code=code, glyph_code=code,
+                                          **({"name": "SPACE"} if code == 32 else {}))))
     out.append("COMMIT;")
     return "\n".join(out) + "\n"
 

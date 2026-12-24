@@ -1768,18 +1768,18 @@ def apple1_screen_codes(machine_id):
         g = glyph_of(code)
         if code in (0x0D, 0x8D):
             yield dict(machine_id=machine_id, code=code, glyph_code=None, hw_interpreted=1,
-                       hw_effect="The video terminal moves the cursor to the beginning of the next line.", notes=None)
+                       hw_effect="The video terminal moves the cursor to the beginning of the next line.", name="RETURN", notes=None)
         elif g is not None:
             yield dict(machine_id=machine_id, code=code, glyph_code=g,
                        notes=None)
 
 
 def keyboard_codes():
-    """code -> list of "KEY" / "MODIFIER+KEY" that give it on the Datanetics Rev B (from KEY_ROWS, bit 7 always set)."""
+    """code -> list of "KEY" / "MODIFIER + KEY" that give it on the Datanetics Rev B (from KEY_ROWS, bit 7 always set)."""
     keys = {}
     for key, mod, code, _note, _x, _y, _m in KEY_ROWS:
         if code is not None and not key.startswith("("):
-            keys.setdefault(code, []).append(key if mod is None else f"{mod} {key}")
+            keys.setdefault(code, []).append(key if mod is None else f"{mod} + {key}")
     return keys
 
 
@@ -1788,6 +1788,7 @@ def apple1_character_codes():
     return): the rows belong to the firmware WozMon, one for both machines. The codes that BASIC itself interprets ($84, $9B, $DF) are
     rows of the dialect. The standard names of the control codes come from the table ascii_control, on code & $7F. The keys that give a
     code are derived from key_code, not written here."""
+    key_names = keyboard_codes()
     for code in range(256):
         r = dict(code=code, evidence="INFERRED")
         if code in (0x84, 0x9B, 0xDF):
@@ -1796,10 +1797,12 @@ def apple1_character_codes():
             r["firmware_id"] = ID + 1
         if code in (0x0D, 0x8D):
             r.update(kind="CONTROL", action="Moves the cursor to the beginning of the next line", screen_code=code)
+            if code == 0x8D:
+                r["name"] = "RETURN"   # the keycap
         elif code == 0x84:
             r.update(kind="CONTROL", action="BASIC: ends AUTO (INFERRED [3])")
         elif code == 0x9B:
-            r.update(kind="CONTROL", action="BASIC: cancels the line being typed (INFERRED [3])")
+            r.update(kind="CONTROL", name="ESC", action="BASIC: cancels the line being typed (INFERRED [3])")
         elif code == 0x7F:
             r.update(kind="UNUSED", unused_behaviour="NOTHING")
         elif glyph_of(code) is not None:
@@ -1809,10 +1812,21 @@ def apple1_character_codes():
             elif code == 0xDF:
                 # The manual shows it as the underscore, but BASIC and the monitor run it as the backspace: the kind follows the code.
                 r.pop("screen_code", None)
-                r.update(kind="CONTROL", action="Backspace: erases the last character typed (BASIC and the monitor)",
-                         notes="The display prints an underscore for it (screen code $5F), but BASIC and the monitor do not store it.")
+                r.update(kind="CONTROL", name="BACKSPACE", action="Backspace: erases the last character typed (BASIC and the monitor)",
+                         notes="The name is the label of the monitor routine in the listing of the operation manual [2] (BACKSPACE); the comment of the "
+                               "monitor source says that Woz treated the underscore as a backspace. The display prints an underscore for it "
+                               "(screen code $5F), but BASIC and the monitor do not store it.")
         else:
             r.update(kind="UNUSED", unused_behaviour="NOTHING")
+        if 0x80 <= code <= 0x9F:
+            # Names (user rule 2026-12-24): a code with no glyph is named after the key that gives it: the keycap when it has one (RETURN, ESC,
+            # LINE FEED), else CTRL (or SHIFT + CTRL) + the key. The codes 0-31 have no name (the site shows the ASCII abbreviation); the
+            # keys "to fit" and the codes no key gives ($9C, $9F) stay without a name.
+            names = [k for k in key_names.get(code, []) if "(to fit)" not in k]
+            if names:
+                r["name"] = names[0]
+            if code == 0x9F:
+                r["name"] = "SHIFT + CTRL + Underscore"   # the key to fit at X4/Y3 (user decision 2026-12-24)
         yield r
 
 

@@ -105,8 +105,9 @@ MACHINE_MODULES = [
          connects_to_id=None, notes=None),
     dict(machine_id=MACHINE["id"], hardware_module_id=ID + 2, connection="BUS", port="S-100 bus", slot=None,
          connects_to_id=None, notes=None),
-    # The console: the shared module of the Teletype ASR-33 (data/asr33.py, owner Dartmouth); its firmware holds the codes.
-    dict(machine_id=MACHINE["id"], hardware_module_id=290001, connection="PORT", port="Teletype line", slot=None,
+    # The console: the later version of the shared module Teletype ASR-33, with the ESC key (290002, data/asr33.py, owner
+    # Dartmouth); its firmware holds the codes.
+    dict(machine_id=MACHINE["id"], hardware_module_id=290002, connection="PORT", port="Teletype line", slot=None,
          connects_to_id=None, notes="Console of the Altair 8800 through a serial board."),
 ]
 
@@ -782,10 +783,10 @@ def character_code_rows(layer_id, base_id):
                      notes="BASIC answers with a line feed. On output every new line is CR followed by LF, and the "
                            "column counter is reset.")
         elif code == 0x5F:
-            r.update(kind="CONTROL", action="Deletes the last character typed",
+            r.update(kind="PRINTABLE", screen_code=0x5F, action="Deletes the last character typed",
                      notes="Echoed, so the ASR-33 prints a back arrow. It cannot be stored in a line.")
         elif code == 0x40:
-            r.update(kind="CONTROL", action="Cancels the line being typed",
+            r.update(kind="PRINTABLE", screen_code=0x40, action="Cancels the line being typed",
                      notes="It cannot be stored in a line.")
         else:
             r.update(kind="UNUSED", unused_behaviour="OTHER",
@@ -840,10 +841,8 @@ def tty_key_rows(layer_id, machine_id):
     add("RETURN", None, 0x0D, "Dedicated key: the same code as [[CTRL]] + [[M]].")
     add("LINE FEED", None, 0x0A, "Dedicated key: the same code as [[CTRL]] + [[J]].")
     add("ESC", None, 0x1B, "The [[ESC]] key (note 6); also [[SHIFT]] + [[CTRL]] + [[K]].")
-    add("ALT MODE", None, 0x7D, "Note 5: on non-parity keyboards the ALT MODE key generates this code, which is "
-        "not ESC ($1B).")
-    add("RUBOUT", None, 0x7F, "Printed DELETE on the keyboard of figure 12. Blocked by CTRL. In BASIC 1.0 it does not "
-        "delete: the key to delete is [[SHIFT]] + [[O]] (back arrow).")
+    add("RUBOUT", None, 0x7F, "Printed RUB OUT on the keyboard of the photograph, DELETE on figure 12 of [5]. Blocked by "
+        "CTRL. In BASIC 1.0 it does not delete: the key to delete is [[SHIFT]] + [[O]] (back arrow).")
     add("REPT", None, None, "Repeats the character being sent while it is held; no code of its own (5.16).")
     add("BREAK", None, None, "Opens the line (a long space), no code (5.15).")
     add("HERE IS", None, None, "Starts the local answerback of the typing unit; no code is sent by the keyboard (5.17).")
@@ -859,6 +858,8 @@ def tty_key_rows(layer_id, machine_id):
         r.update(lay)
         if r["modifier"] is None:
             r["is_keycap"] = 1
+        if r["key"] == "RUBOUT":
+            r["key"] = "RUB OUT"     # the legend as printed on the photograph of the keyboard with ESC
     return rows
 
 
@@ -2162,10 +2163,10 @@ def character_code_rows2(layer_id, base_id):
             r.update(kind="CONTROL", action="Ends the input line",
                      notes="On output CR, LF and the NUL characters set by NULL.")
         elif code == 3:
-            r.update(kind="CONTROL", action="Stops the running program",
+            r.update(kind="CONTROL", name="CTRL + C", action="Stops the running program",
                      notes="Checked before every statement and while listing; the program stops with {{BREAK IN n}}.")
         elif code == 15:
-            r.update(kind="CONTROL", action="Switches the output off and on", notes="The output flag is at 020FH.")
+            r.update(kind="CONTROL", name="CTRL + O", action="Switches the output off and on", notes="The output flag is at 020FH.")
         elif code == 7:
             r.update(kind="CONTROL", action="Rings the bell",
                      notes="Sent when the input line is full (71 characters).")

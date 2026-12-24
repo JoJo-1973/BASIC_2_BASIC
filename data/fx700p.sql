@@ -1331,8 +1331,8 @@ INSERT INTO character_code (layer_id, code, evidence, notes, kind) VALUES (2, 25
 INSERT INTO character_code (layer_id, code, evidence, notes, kind) VALUES (2, 251, 'INFERRED', 'Not used by bas2fx70.', 'UNUSED');
 INSERT INTO character_code (layer_id, code, evidence, notes, kind) VALUES (2, 252, 'INFERRED', 'Not used by bas2fx70.', 'UNUSED');
 INSERT INTO character_code (layer_id, code, evidence, notes, kind) VALUES (2, 253, 'INFERRED', 'Not used by bas2fx70.', 'UNUSED');
-INSERT INTO character_code (layer_id, code, evidence, notes, kind, action) VALUES (2, 254, 'MANUAL', 'The colon of a multistatement; the printable colon is $5F.', 'CONTROL', 'Separates two statements on a line');
-INSERT INTO character_code (layer_id, code, evidence, notes, kind, action) VALUES (2, 255, 'MANUAL', NULL, 'CONTROL', 'Ends a program line');
+INSERT INTO character_code (layer_id, code, evidence, notes, kind, name, action) VALUES (2, 254, 'MANUAL', 'The colon of a multistatement; the printable colon is $5F.', 'CONTROL', 'COLON', 'Separates two statements on a line');
+INSERT INTO character_code (layer_id, code, evidence, notes, kind, name, action) VALUES (2, 255, 'MANUAL', NULL, 'CONTROL', 'EOL', 'Ends a program line');
 INSERT INTO key_code (layer_id, machine_id, key, plane_state, key_instance, keyword_id, notes) VALUES (2, 2, 'M', 'Shift-in mode', NULL, 100001, '[1] pp. 5-7 [16]');
 INSERT INTO key_code (layer_id, machine_id, key, plane_state, key_instance, keyword_id, notes) VALUES (2, 100002, 'M', 'Shift-in mode', NULL, 100001, '. [17]');
 INSERT INTO key_code (layer_id, machine_id, key, plane_state, key_instance, keyword_id, notes) VALUES (2, 100003, 'X', 'Shift-in mode', NULL, 100001, '. [18]');

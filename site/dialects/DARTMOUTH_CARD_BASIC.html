@@ -6,8 +6,8 @@
 <title>Dartmouth Card BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798068204">
-<script src="../static/theme.js?v=1798068204"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798137159">
+<script src="../static/theme.js?v=1798137159"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -829,7 +829,7 @@
   <tr class="sec"><th colspan="4">Program lines and statements <small>(4 of 6 entered)</small></th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
       <td>1-99999 <span class="tag warning">to verify</span></td>
-      <td>Called instruction numbers; the statements run in the order of their numbers, whatever the order they were typed in. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 4</span></a> A line with the number of an existing one replaces it; a number alone deletes the line. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a> DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a <code>GO TO</code>, <code>GOSUB</code> or <code>IF...THEN</code> whose target is 10002 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604; the same for 99999 and 100000), and a jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391): the largest target accepted and the largest line stored are being measured (T605-T616).</td>
+      <td>Called instruction numbers; the statements run in the order of their numbers, whatever the order they were typed in. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 4</span></a> A line with the number of an existing one replaces it; a number alone deletes the line. <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 19</span></a> DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a <code>GO TO</code>, <code>GOSUB</code> or <code>IF...THEN</code> whose target is 10000 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604, T605-T612; the same for 99999 and 100000), while the targets 100, 999, 1000, 2000, 5000, 9000 and 9999 are accepted: the largest jump target is 9999. Stored lines go higher: a last line numbered 11000, 20000, 32767 and 99999 is accepted and the program runs (T613-T616). A jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391). All OBSERVED on DTSS-Win, 2026-12-24; the limit of 9999 for the target is shown for the compiler of February 1965 only and is not entered as a limit of the parameter. Long lines: the source text of a line is stored whole (LIST shows it, the terminal wraps at 80 characters), but when the program is run (compiled) the characters 83 and 84 of the line, line number included, are replaced by <code>'0</code>: a PRINT label whose closing quote falls there never closes (72 or 73 letters after <code>10 PRINT "</code>: INCORRECT FORMAT IN 10), a pair after the closing quote gives ILLEGAL FORMULA (71 letters), otherwise the pair is printed in the text (T617-T638, T651-T655, T652 by hand; OBSERVED on DTSS-Win, INFERRED rule; whether it belongs to the original compiler of 1965 and to the other editions is not known; a REM line of 200 letters is unaffected).</td>
 <td class="layer"><code>DARTMOUTH_1ED_core</code></td></tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
       <td>No <span class="tag warning">to verify</span></td>
@@ -1016,869 +1016,907 @@
 <p class="plane-bar"><label>Set <select class="set-select"><option value="0">Teletype ASR-33, US print head (reconstruction)</option><option value="1">Teletype ASR-33, UK print head (reconstruction)</option></select></label> <small>General Electric GE-235 · 2 sets</small></p><div class="setblock" data-set="0">
 <h3>Teletype ASR-33, US print head (reconstruction) (en) <small>General Electric GE-235 · 24×24 pixels</small></h3>
 <div class="md note"><p>Reconstruction: the ASR-33 printed with a type cylinder, so these bitmaps are rasterized from the TrueType font "TeleType ASR 33 UK" (c) 2015 David Bonham, drawn from photographs of Teletype listings. 64 glyphs, codes 32-95 of ASCII-1963, no lower case.</p></div><div class="scroll">
-<table class="glyphs" id="glyphs-290002" data-width="24" data-height="24">
+<table class="glyphs fmt2" id="glyphs-290002" data-width="24" data-height="24">
   <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
   <tbody>
   <tr><th>0_</th>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code NUL: Null", "attrs": [], "c": 0, "cur": 290002, "ev": "m", "k": "Not used", "un": "Punched on tape with no data holes; often sent after CR as padding, to give the carriage time to return."}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code NUL: Null", "attrs": [], "c": 0, "cur": 290002, "ev": "m", "k": "Not used", "un": "Punched on tape with no data holes; often sent after CR as padding, to give the carriage time to return."}'>
+<span class="token">NUL</span>
       <span class="code-num">0</span>
-<span class="ascii-ab">NUL</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SOH: Start of Heading", "attrs": [], "c": 1, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SOH: Start of Heading", "attrs": [], "c": 1, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">SOH</span>
       <span class="code-num">1</span>
-<span class="ascii-ab">SOH</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code STX: Start of Text", "attrs": [], "c": 2, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code STX: Start of Text", "attrs": [], "c": 2, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">STX</span>
       <span class="code-num">2</span>
-<span class="ascii-ab">STX</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ETX: End of Text", "attrs": [], "c": 3, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ETX: End of Text", "attrs": [], "c": 3, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">ETX</span>
       <span class="code-num">3</span>
-<span class="ascii-ab">ETX</span>    </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code EOT: End of Transmission", "attrs": [], "c": 4, "ctl": [{"a": "Acts only through the optional function contacts", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code"}'
+    </td>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code EOT: End of Transmission", "attrs": [], "c": 4, "ctl": [{"a": "Acts only through the optional function contacts", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "EOT"}'>
 <span class="token">EOT</span>
       <span class="code-num">4</span>
     </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code ENQ: Enquiry (also WRU (Teletype: \u0027Who are you?\u0027))", "attrs": [], "c": 5, "ctl": [{"a": "Starts the answerback drum", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code"}'
-<span class="token">ENQ</span>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code ENQ: Enquiry", "attrs": [], "c": 5, "ctl": [{"a": "Starts the answerback drum", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "WRU"}'>
+<span class="token">WRU</span>
       <span class="code-num">5</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ACK: Acknowledge", "attrs": [], "c": 6, "cur": 290002, "ev": "m", "k": "Not used"}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ACK: Acknowledge", "attrs": [], "c": 6, "cur": 290002, "ev": "m", "k": "Not used", "t": "RU"}'>
+<span class="token">RU</span>
       <span class="code-num">6</span>
-<span class="ascii-ab">ACK</span>    </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code BEL: Bell", "attrs": [], "c": 7, "ctl": [{"a": "Rings the bell", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "BELL"}'
-<span class="token">BEL</span>
+    </td>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code BEL: Bell", "attrs": [], "c": 7, "ctl": [{"a": "Rings the bell", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "BELL"}'>
+<span class="token">BELL</span>
       <span class="code-num">7</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code BS: Backspace", "attrs": [], "c": 8, "cur": 290002, "ev": "m", "k": "Not used", "un": "The ASR-33 has no backspace mechanism."}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code BS: Backspace", "attrs": [], "c": 8, "cur": 290002, "ev": "m", "k": "Not used", "un": "The ASR-33 has no backspace mechanism."}'>
+<span class="token">BS</span>
       <span class="code-num">8</span>
-<span class="ascii-ab">BS</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code HT: Horizontal Tab (also TAB)", "attrs": [], "c": 9, "cur": 290002, "ev": "m", "k": "Not used", "un": "The ASR-33 has no tabulation mechanism."}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code HT: Horizontal Tab (also TAB)", "attrs": [], "c": 9, "cur": 290002, "ev": "m", "k": "Not used", "t": "TAB", "un": "The ASR-33 has no tabulation mechanism."}'>
+<span class="token">TAB</span>
       <span class="code-num">9</span>
-<span class="ascii-ab">HT</span>    </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code LF: Line Feed", "attrs": [], "c": 10, "ctl": [{"a": "Line feed", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code"}'
-<span class="token">LF</span>
+    </td>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code LF: Line Feed", "attrs": [], "c": 10, "ctl": [{"a": "Line feed", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "LINE FEED"}'>
+<span class="token">LINE FEED</span>
       <span class="code-num">10</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code VT: Vertical Tab", "attrs": [], "c": 11, "cur": 290002, "ev": "m", "k": "Not used", "un": "The ASR-33 has no vertical tabulation, unless the optional function contacts use it."}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code VT: Vertical Tab", "attrs": [], "c": 11, "cur": 290002, "ev": "m", "k": "Not used", "t": "VT", "un": "The ASR-33 has no vertical tabulation, unless the optional function contacts use it."}'>
+<span class="token">VT</span>
       <span class="code-num">11</span>
-<span class="ascii-ab">VT</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code FF: Form Feed", "attrs": [], "c": 12, "cur": 290002, "ev": "m", "k": "Not used", "un": "The ASR-33 has no form feed."}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code FF: Form Feed", "attrs": [], "c": 12, "cur": 290002, "ev": "m", "k": "Not used", "t": "FORM", "un": "The ASR-33 has no form feed."}'>
+<span class="token">FORM</span>
       <span class="code-num">12</span>
-<span class="ascii-ab">FF</span>    </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code CR: Carriage Return (also RETURN)", "attrs": [], "c": 13, "ctl": [{"a": "Carriage return", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code"}'
-<span class="token">CR</span>
+    </td>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code CR: Carriage Return (also RETURN)", "attrs": [], "c": 13, "ctl": [{"a": "Carriage return", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "RETURN"}'>
+<span class="token">RETURN</span>
       <span class="code-num">13</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SO: Shift Out", "attrs": [], "c": 14, "cur": 290002, "ev": "m", "k": "Not used"}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SO: Shift Out", "attrs": [], "c": 14, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">SO</span>
       <span class="code-num">14</span>
-<span class="ascii-ab">SO</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SI: Shift In", "attrs": [], "c": 15, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SI: Shift In", "attrs": [], "c": 15, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">SI</span>
       <span class="code-num">15</span>
-<span class="ascii-ab">SI</span>    </td>
+    </td>
   </tr>
   <tr><th>1_</th>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code DLE: Data Link Escape", "attrs": [], "c": 16, "cur": 290002, "ev": "m", "k": "Not used"}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code DLE: Data Link Escape", "attrs": [], "c": 16, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">DLE</span>
       <span class="code-num">16</span>
-<span class="ascii-ab">DLE</span>    </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code DC1: Device Control 1 (also XON; TAPE READER ON (Teletype))", "attrs": [], "c": 17, "ctl": [{"a": "Starts the tape reader", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code"}'
+    </td>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code DC1: Device Control 1 (also XON)", "attrs": [], "c": 17, "ctl": [{"a": "Starts the tape reader", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code"}'>
 <span class="token">DC1</span>
       <span class="code-num">17</span>
     </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code DC2: Device Control 2 (also TAPE PUNCH ON (Teletype))", "attrs": [], "c": 18, "ctl": [{"a": "Starts the tape punch", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code"}'
-<span class="token">DC2</span>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code DC2: Device Control 2", "attrs": [], "c": 18, "ctl": [{"a": "Starts the tape punch", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "TAPE"}'>
+<span class="token">TAPE</span>
       <span class="code-num">18</span>
     </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code DC3: Device Control 3 (also XOFF; TAPE READER OFF (Teletype))", "attrs": [], "c": 19, "ctl": [{"a": "Stops the tape reader", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code"}'
-<span class="token">DC3</span>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code DC3: Device Control 3 (also XOFF)", "attrs": [], "c": 19, "ctl": [{"a": "Stops the tape reader", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "X OFF"}'>
+<span class="token">X OFF</span>
       <span class="code-num">19</span>
     </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code DC4: Device Control 4 (also TAPE PUNCH OFF (Teletype))", "attrs": [], "c": 20, "ctl": [{"a": "Stops the tape punch", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code"}'
-<span class="token">DC4</span>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code DC4: Device Control 4", "attrs": [], "c": 20, "ctl": [{"a": "Stops the tape punch", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "TAPE (struck through)"}'>
+<span class="token">TAPE (struck through)</span>
       <span class="code-num">20</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code NAK: Negative Acknowledge", "attrs": [], "c": 21, "cur": 290002, "ev": "m", "k": "Not used"}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code NAK: Negative Acknowledge", "attrs": [], "c": 21, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">NAK</span>
       <span class="code-num">21</span>
-<span class="ascii-ab">NAK</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SYN: Synchronous Idle", "attrs": [], "c": 22, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SYN: Synchronous Idle", "attrs": [], "c": 22, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">SYN</span>
       <span class="code-num">22</span>
-<span class="ascii-ab">SYN</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ETB: End of Transmission Block", "attrs": [], "c": 23, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ETB: End of Transmission Block", "attrs": [], "c": 23, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">ETB</span>
       <span class="code-num">23</span>
-<span class="ascii-ab">ETB</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code CAN: Cancel", "attrs": [], "c": 24, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code CAN: Cancel", "attrs": [], "c": 24, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">CAN</span>
       <span class="code-num">24</span>
-<span class="ascii-ab">CAN</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code EM: End of Medium", "attrs": [], "c": 25, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code EM: End of Medium", "attrs": [], "c": 25, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">EM</span>
       <span class="code-num">25</span>
-<span class="ascii-ab">EM</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SUB: Substitute", "attrs": [], "c": 26, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SUB: Substitute", "attrs": [], "c": 26, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">SUB</span>
       <span class="code-num">26</span>
-<span class="ascii-ab">SUB</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ESC: Escape (also ALT MODE (Teletype))", "attrs": [], "c": 27, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ESC: Escape", "attrs": [], "c": 27, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">ESC</span>
       <span class="code-num">27</span>
-<span class="ascii-ab">ESC</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code FS: File Separator", "attrs": [], "c": 28, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code FS: File Separator", "attrs": [], "c": 28, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">FS</span>
       <span class="code-num">28</span>
-<span class="ascii-ab">FS</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code GS: Group Separator", "attrs": [], "c": 29, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code GS: Group Separator", "attrs": [], "c": 29, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">GS</span>
       <span class="code-num">29</span>
-<span class="ascii-ab">GS</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code RS: Record Separator", "attrs": [], "c": 30, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code RS: Record Separator", "attrs": [], "c": 30, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">RS</span>
       <span class="code-num">30</span>
-<span class="ascii-ab">RS</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code US: Unit Separator", "attrs": [], "c": 31, "cur": 290002, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code US: Unit Separator", "attrs": [], "c": 31, "cur": 290002, "ev": "m", "k": "Not used"}'>
+<span class="token">US</span>
       <span class="code-num">31</span>
-<span class="ascii-ab">US</span>    </td>
+    </td>
   </tr>
   <tr><th>2_</th>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 32, "cur": 290002, "ev": "m", "k": "Printable", "sc": 32, "t": "Space", "u": "U+0020 SPACE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 32, "cur": 290002, "ev": "m", "k": "Printable", "sc": 32, "t": "Space", "u": "U+0020 SPACE"}'>
 <canvas data-b="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">32</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 33, "cur": 290002, "ev": "m", "k": "Printable", "sc": 33, "u": "U+0021 EXCLAMATION MARK"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 33, "cur": 290002, "ev": "m", "k": "Printable", "sc": 33, "u": "U+0021 EXCLAMATION MARK"}'>
 <canvas data-b="000000000000003C00007E00007E00007E00007C00007C00003C00007E00007C00007C00007C00003C00003800001800003C00007E00007E00007E00007C00003C00000000000000"></canvas>      <span class="code-num">33</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 34, "cur": 290002, "ev": "m", "k": "Printable", "sc": 34, "u": "U+0022 QUOTATION MARK"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 34, "cur": 290002, "ev": "m", "k": "Printable", "sc": 34, "u": "U+0022 QUOTATION MARK"}'>
 <canvas data-b="00000000000003C38007C7C007C7C00787C007878003878003C780038300000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">34</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 35, "cur": 290002, "ev": "m", "k": "Printable", "sc": 35, "u": "U+0023 NUMBER SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 35, "cur": 290002, "ev": "m", "k": "Printable", "sc": 35, "u": "U+0023 NUMBER SIGN"}'>
 <canvas data-b="000000000000000000000CC0001CC0001CC00019C00019C000FFE000FFC000378000F78003FFC003FFC001EE0001CE0001DC0003DC0003BC00019800000000000000000000000000"></canvas>      <span class="code-num">35</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"alt": [{"b": "000000000000003C0000FF0003FF8007FBC003B8C007380007B80003F80001FC0000FF80003F800039E00038E00038E00038E00639E007FFC007FF8001FE00001C00000000000000", "c": null, "i": null, "n": "Teletype ASR-33, US print head (reconstruction)", "s": 290002}, {"b": "00000000000000F80001FE00030F0003030003000003000001800001C00001F00001F80001F80000700000700001F00003F00007780007FFE007FFE003FFC000CF80000000000000", "c": null, "i": null, "n": "Teletype ASR-33, UK print head (reconstruction)", "s": 290003}], "attrs": [], "c": 36, "cur": 290002, "ev": "m", "k": "Printable", "sc": 36, "u": "U+0024 DOLLAR SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"alt": [{"b": "000000000000003C0000FF0003FF8007FBC003B8C007380007B80003F80001FC0000FF80003F800039E00038E00038E00038E00639E007FFC007FF8001FE00001C00000000000000", "c": null, "i": null, "n": "Teletype ASR-33, US print head (reconstruction)", "s": 290002}, {"b": "00000000000000F80001FE00030F0003030003000003000001800001C00001F00001F80001F80000700000700001F00003F00007780007FFE007FFE003FFC000CF80000000000000", "c": null, "i": null, "n": "Teletype ASR-33, UK print head (reconstruction)", "s": 290003}], "attrs": [], "c": 36, "cur": 290002, "ev": "m", "k": "Printable", "sc": 36, "u": "U+0024 DOLLAR SIGN"}'>
 <canvas data-b="000000000000003C0000FF0003FF8007FBC003B8C007380007B80003F80001FC0000FF80003F800039E00038E00038E00038E00639E007FFC007FF8001FE00001C00000000000000"></canvas>      <span class="code-num">36</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 37, "cur": 290002, "ev": "m", "k": "Printable", "sc": 37, "u": "U+0025 PERCENT SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 37, "cur": 290002, "ev": "m", "k": "Printable", "sc": 37, "u": "U+0025 PERCENT SIGN"}'>
 <canvas data-b="00000000000003FF8007FF800FE3800E63000E66000FEE0007FE00001C0000180000380000700000600000E78001FFE003DCE0039CE0079FE0078FC0060780000000000000000000"></canvas>      <span class="code-num">37</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 38, "cur": 290002, "ev": "m", "k": "Printable", "sc": 38, "u": "U+0026 AMPERSAND"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 38, "cur": 290002, "ev": "m", "k": "Printable", "sc": 38, "u": "U+0026 AMPERSAND"}'>
 <canvas data-b="000000000000007C00007E0000FF0000E70000E70000E70000FE0001FE0003FC0007F0000FF9E00F3FE00E3FC00F1F800FBF800FFFE007FFE003F9E0018000000000000000000000"></canvas>      <span class="code-num">38</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 39, "cur": 290002, "ev": "m", "k": "Printable", "sc": 39, "u": "U+0027 APOSTROPHE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 39, "cur": 290002, "ev": "m", "k": "Printable", "sc": 39, "u": "U+0027 APOSTROPHE"}'>
 <canvas data-b="000000000000003C00007E00007E00007E00003E00003E00003C00003C00001C00000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">39</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 40, "cur": 290002, "ev": "m", "k": "Printable", "sc": 40, "u": "U+0028 LEFT PARENTHESIS"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 40, "cur": 290002, "ev": "m", "k": "Printable", "sc": 40, "u": "U+0028 LEFT PARENTHESIS"}'>
 <canvas data-b="000000000000000600000F00001E00003C0000780000700000F00000E00000E00000E00000F00000F00000F000007800003E00003F00001F00000F00000600000000000000000000"></canvas>      <span class="code-num">40</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 41, "cur": 290002, "ev": "m", "k": "Printable", "sc": 41, "u": "U+0029 RIGHT PARENTHESIS"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 41, "cur": 290002, "ev": "m", "k": "Printable", "sc": 41, "u": "U+0029 RIGHT PARENTHESIS"}'>
 <canvas data-b="00000000000000F000007800007C00003C00001E00000E00000F00000700000700000700000700000F00000E00001E00003E00007C0000780000F00000E000000000000000000000"></canvas>      <span class="code-num">41</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 42, "cur": 290002, "ev": "m", "k": "Printable", "sc": 42, "u": "U+002A ASTERISK"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 42, "cur": 290002, "ev": "m", "k": "Printable", "sc": 42, "u": "U+002A ASTERISK"}'>
 <canvas data-b="00000000000000000000000000180000380000380003BDE007FFE003FFC000FF8000FF8003FFC007FFE007FDE0003C00003C00003800000000000000000000000000000000000000"></canvas>      <span class="code-num">42</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 43, "cur": 290002, "ev": "m", "k": "Printable", "sc": 43, "u": "U+002B PLUS SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 43, "cur": 290002, "ev": "m", "k": "Printable", "sc": 43, "u": "U+002B PLUS SIGN"}'>
 <canvas data-b="000000000000000000000000000000001C00003C00003C00007E0003FFE007FFF007FFF001FFE0003E00003C00003C00003C00001800000000000000000000000000000000000000"></canvas>      <span class="code-num">43</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 44, "cur": 290002, "ev": "m", "k": "Printable", "sc": 44, "u": "U+002C COMMA"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 44, "cur": 290002, "ev": "m", "k": "Printable", "sc": 44, "u": "U+002C COMMA"}'>
 <canvas data-b="000000000000000000000000000000000000000000000000000000000000000000000000001E00001F00001F00001F00001F00007E0000FE0001F80001F000000000000000000000"></canvas>      <span class="code-num">44</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 45, "cur": 290002, "ev": "m", "k": "Printable", "sc": 45, "u": "U+002D HYPHEN-MINUS"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 45, "cur": 290002, "ev": "m", "k": "Printable", "sc": 45, "u": "U+002D HYPHEN-MINUS"}'>
 <canvas data-b="00000000000000000000000000000000000000000000000000E88007FFE00FFFF00FFFF007FFE00399C0000000000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">45</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 46, "cur": 290002, "ev": "m", "k": "Printable", "sc": 46, "u": "U+002E FULL STOP"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 46, "cur": 290002, "ev": "m", "k": "Printable", "sc": 46, "u": "U+002E FULL STOP"}'>
 <canvas data-b="000000000000000000000000000000000000000000000000000000000000000000000000000000000000003800007C00007C00007C00003800000000000000000000000000000000"></canvas>      <span class="code-num">46</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 47, "cur": 290002, "ev": "m", "k": "Printable", "sc": 47, "u": "U+002F SOLIDUS"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 47, "cur": 290002, "ev": "m", "k": "Printable", "sc": 47, "u": "U+002F SOLIDUS"}'>
 <canvas data-b="0000000000000000E00001E00001E00003C00007C0000F80000F80001F00003E00007C0000FC0000F80001F00001E00003E00007C00007C000078000030000000000000000000000"></canvas>      <span class="code-num">47</span>
     </td>
   </tr>
   <tr><th>3_</th>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 48, "cur": 290002, "ev": "m", "k": "Printable", "sc": 48, "u": "U+0030 DIGIT ZERO"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 48, "cur": 290002, "ev": "m", "k": "Printable", "sc": 48, "u": "U+0030 DIGIT ZERO"}'>
 <canvas data-b="00000000380000FE0001FF0003FF0003CF8003C78003878003878003870003830003830003838003878003878003878003878003EF8001FF0001FE00007C00000000000000000000"></canvas>      <span class="code-num">48</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 49, "cur": 290002, "ev": "m", "k": "Printable", "sc": 49, "u": "U+0031 DIGIT ONE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 49, "cur": 290002, "ev": "m", "k": "Printable", "sc": 49, "u": "U+0031 DIGIT ONE"}'>
 <canvas data-b="000000000000001C00003C00003E00003E00001E00001C00001C00001C00001C00001C00001C00001C00001C00001C00003E00003E00007F00007F00007F00001800000000000000"></canvas>      <span class="code-num">49</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 50, "cur": 290002, "ev": "m", "k": "Printable", "sc": 50, "u": "U+0032 DIGIT TWO"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 50, "cur": 290002, "ev": "m", "k": "Printable", "sc": 50, "u": "U+0032 DIGIT TWO"}'>
 <canvas data-b="000000000000007E0001FF0003FF800783C00701C00701E00601E00001E00003C0000FC0003F0000FC0001E00003C0000780000780E007FFE007FFE003FFC0000000000000000000"></canvas>      <span class="code-num">50</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 51, "cur": 290002, "ev": "m", "k": "Printable", "sc": 51, "u": "U+0033 DIGIT THREE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 51, "cur": 290002, "ev": "m", "k": "Printable", "sc": 51, "u": "U+0033 DIGIT THREE"}'>
 <canvas data-b="00000000000000FF0001FF8003FFC00381C00101C00001C00001C00003C00007C00007C00003C00001E00001E00701E00781E007C3E003FFC001FF8000FF00000000000000000000"></canvas>      <span class="code-num">51</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 52, "cur": 290002, "ev": "m", "k": "Printable", "sc": 52, "u": "U+0034 DIGIT FOUR"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 52, "cur": 290002, "ev": "m", "k": "Printable", "sc": 52, "u": "U+0034 DIGIT FOUR"}'>
 <canvas data-b="0000000000000018000038000038000038C00079C000F1E000E1E001E1E001C1E003C1E007C1E00FC1E00FFFF00FFFF007FFF00087F00003F00003F00001F0000000000000000000"></canvas>      <span class="code-num">52</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 53, "cur": 290002, "ev": "m", "k": "Printable", "sc": 53, "u": "U+0035 DIGIT FIVE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 53, "cur": 290002, "ev": "m", "k": "Printable", "sc": 53, "u": "U+0035 DIGIT FIVE"}'>
 <canvas data-b="00000000000000FF8001FF8003FF0003800003000003800007FC0003FF0003FF800007C00003C00001E00001E00001E00203E00787C007FFC003FF8000FE00000000000000000000"></canvas>      <span class="code-num">53</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 54, "cur": 290002, "ev": "m", "k": "Printable", "sc": 54, "u": "U+0036 DIGIT SIX"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 54, "cur": 290002, "ev": "m", "k": "Printable", "sc": 54, "u": "U+0036 DIGIT SIX"}'>
 <canvas data-b="000000000000001E00003E00007C0000F00001C00003C00003E00007FF0007FF8007C3C00781C00700E00700E00700E00781E003C3C003FFC001FF80007E00000000000000000000"></canvas>      <span class="code-num">54</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 55, "cur": 290002, "ev": "m", "k": "Printable", "sc": 55, "u": "U+0037 DIGIT SEVEN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 55, "cur": 290002, "ev": "m", "k": "Printable", "sc": 55, "u": "U+0037 DIGIT SEVEN"}'>
 <canvas data-b="00000000070001FFE003FFE003FFE00383E00103C0000380000780000700000700000E00000E00001E00001C00001C00001C00003C00003C00003800001800000000000000000000"></canvas>      <span class="code-num">55</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 56, "cur": 290002, "ev": "m", "k": "Printable", "sc": 56, "u": "U+0038 DIGIT EIGHT"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 56, "cur": 290002, "ev": "m", "k": "Printable", "sc": 56, "u": "U+0038 DIGIT EIGHT"}'>
 <canvas data-b="00000000000000FE0001FFC003FFC00383C00303C003838003C78003FF8001FF8001FFC003C3C00781E00700E00700E00781E003C1E003FFC001FF8000FF00001800000000000000"></canvas>      <span class="code-num">56</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 57, "cur": 290002, "ev": "m", "k": "Printable", "sc": 57, "u": "U+0039 DIGIT NINE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 57, "cur": 290002, "ev": "m", "k": "Printable", "sc": 57, "u": "U+0039 DIGIT NINE"}'>
 <canvas data-b="00000000000000FE0001FF0003FF800783C00701C00701E00700E00701E00381E003C7E001FFC000FFC0003FC0000F80000F00003F00007E0000FC0000F000000000000000000000"></canvas>      <span class="code-num">57</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 58, "cur": 290002, "ev": "m", "k": "Printable", "sc": 58, "u": "U+003A COLON"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 58, "cur": 290002, "ev": "m", "k": "Printable", "sc": 58, "u": "U+003A COLON"}'>
 <canvas data-b="000000000000000000000000000000001800003C00007E00007E00007E00003C00001800000000000000003C00007E00007E00007E00007C00003C00001800000000000000000000"></canvas>      <span class="code-num">58</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 59, "cur": 290002, "ev": "m", "k": "Printable", "sc": 59, "u": "U+003B SEMICOLON"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 59, "cur": 290002, "ev": "m", "k": "Printable", "sc": 59, "u": "U+003B SEMICOLON"}'>
 <canvas data-b="000000000000000800001E00003F00007F00007F00003E00001C00000000000800003E00003E00003F00003E00003E00007C0001F80001F80001E000000000000000000000000000"></canvas>      <span class="code-num">59</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 60, "cur": 290002, "ev": "m", "k": "Printable", "sc": 60, "u": "U+003C LESS-THAN SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 60, "cur": 290002, "ev": "m", "k": "Printable", "sc": 60, "u": "U+003C LESS-THAN SIGN"}'>
 <canvas data-b="0000000000000000000000000000F00007F0001FF000FFC003FE0007F0000FC0000FE00007F80001FF00007FC0000FE00003E00000C0000000000000000000000000000000000000"></canvas>      <span class="code-num">60</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 61, "cur": 290002, "ev": "m", "k": "Printable", "sc": 61, "u": "U+003D EQUALS SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 61, "cur": 290002, "ev": "m", "k": "Printable", "sc": 61, "u": "U+003D EQUALS SIGN"}'>
 <canvas data-b="00000000000000000000000000000000000000000001FFC003FFE001FFC000000000000001FFE003FFE001E7C0000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">61</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 62, "cur": 290002, "ev": "m", "k": "Printable", "sc": 62, "u": "U+003E GREATER-THAN SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 62, "cur": 290002, "ev": "m", "k": "Printable", "sc": 62, "u": "U+003E GREATER-THAN SIGN"}'>
 <canvas data-b="00000000000000000000000000000001C00003F00001FC0000FF80003FC0001FE0000FE0000FE0003FC001FF0003FC0003F00003C000000000000000000000000000000000000000"></canvas>      <span class="code-num">62</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 63, "cur": 290002, "ev": "m", "k": "Printable", "sc": 63, "u": "U+003F QUESTION MARK"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 63, "cur": 290002, "ev": "m", "k": "Printable", "sc": 63, "u": "U+003F QUESTION MARK"}'>
 <canvas data-b="00000000000000780001FE0003FF0003FF80038780000780000780000F80001F00001E00003C00003800001800000000000000003800003C00003C00003800001000000000000000"></canvas>      <span class="code-num">63</span>
     </td>
   </tr>
   <tr><th>4_</th>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 64, "cur": 290002, "ev": "m", "k": "Printable", "sc": 64, "u": "U+0040 COMMERCIAL AT"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 64, "cur": 290002, "ev": "m", "k": "Printable", "sc": 64, "u": "U+0040 COMMERCIAL AT"}'>
 <canvas data-b="000000000000007E0001FF8001FFC00381C00300E0073CE007FFE007FFE006F7E007E7E007E7E007FFE007FFC007BF8003840003830001FF8000FF80007E00000000000000000000"></canvas>      <span class="code-num">64</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 65, "cur": 290002, "ev": "m", "k": "Printable", "sc": 65, "u": "U+0041 LATIN CAPITAL LETTER A"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 65, "cur": 290002, "ev": "m", "k": "Printable", "sc": 65, "u": "U+0041 LATIN CAPITAL LETTER A"}'>
 <canvas data-b="000000000000001000003C00007C00007E0000FE0000C70001C3000183800183800381C00383C003FFC007FFC007FFC00701E00701E00F81F00F81F00F81F0000000000000000000"></canvas>      <span class="code-num">65</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 66, "cur": 290002, "ev": "m", "k": "Printable", "sc": 66, "u": "U+0042 LATIN CAPITAL LETTER B"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 66, "cur": 290002, "ev": "m", "k": "Printable", "sc": 66, "u": "U+0042 LATIN CAPITAL LETTER B"}'>
 <canvas data-b="00000000000007FF0007FFE007FFF00780F003807003803003807003C0F003FFF003FFF003FFF00380F80380780380380380780780780FFFF00FFFE00FFFC0000C00000000000000"></canvas>      <span class="code-num">66</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 67, "cur": 290002, "ev": "m", "k": "Printable", "sc": 67, "u": "U+0043 LATIN CAPITAL LETTER C"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 67, "cur": 290002, "ev": "m", "k": "Printable", "sc": 67, "u": "U+0043 LATIN CAPITAL LETTER C"}'>
 <canvas data-b="000000000000003F8000FFC001FFE003C1E00380E00300000700000700000700000700000700000700000700000780E00781E003C3E003FFC001FF8000FF00001C00000000000000"></canvas>      <span class="code-num">67</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 68, "cur": 290002, "ev": "m", "k": "Printable", "sc": 68, "u": "U+0044 LATIN CAPITAL LETTER D"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 68, "cur": 290002, "ev": "m", "k": "Printable", "sc": 68, "u": "U+0044 LATIN CAPITAL LETTER D"}'>
 <canvas data-b="00000000000007FE000FFF800FFFC00781E00700E00700E00700700700700700700300700300700300F00300F00780E00781E007C7C00FFFC00FFF000FFE00000000000000000000"></canvas>      <span class="code-num">68</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 69, "cur": 290002, "ev": "m", "k": "Printable", "sc": 69, "u": "U+0045 LATIN CAPITAL LETTER E"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 69, "cur": 290002, "ev": "m", "k": "Printable", "sc": 69, "u": "U+0045 LATIN CAPITAL LETTER E"}'>
 <canvas data-b="00000000000007FFC00FFFE00787E0030060030000030000038C0003FE0003FE0003FE0003FE0003800003800003802007807007FFF00FFFF00FFFE007FFC0000000000000000000"></canvas>      <span class="code-num">69</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 70, "cur": 290002, "ev": "m", "k": "Printable", "sc": 70, "u": "U+0046 LATIN CAPITAL LETTER F"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 70, "cur": 290002, "ev": "m", "k": "Printable", "sc": 70, "u": "U+0046 LATIN CAPITAL LETTER F"}'>
 <canvas data-b="000000001C000FFFE00FFFF00FFFF0078070078000038000039C0003FE0003FE0003FE0003FE0003CC000380000380000780000780000FC0000FC000078000000000000000000000"></canvas>      <span class="code-num">70</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 71, "cur": 290002, "ev": "m", "k": "Printable", "sc": 71, "u": "U+0047 LATIN CAPITAL LETTER G"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 71, "cur": 290002, "ev": "m", "k": "Printable", "sc": 71, "u": "U+0047 LATIN CAPITAL LETTER G"}'>
 <canvas data-b="000000000000007F8000FFC001FFC003C3C00381C00300000300000700000701800707C00707E00703E00781E00781E00781E003C3E001FFE001FFE0007FC0000000000000000000"></canvas>      <span class="code-num">71</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 72, "cur": 290002, "ev": "m", "k": "Printable", "sc": 72, "u": "U+0048 LATIN CAPITAL LETTER H"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 72, "cur": 290002, "ev": "m", "k": "Printable", "sc": 72, "u": "U+0048 LATIN CAPITAL LETTER H"}'>
 <canvas data-b="0000000600001F83F01F83F01F03F00F01E00F01E00781E00783E007FFC007FFC007FFC00FC7C00F83C00F03C00F03E00F83E00F83F01F83F01F83F00F01E0000000000000000000"></canvas>      <span class="code-num">72</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 73, "cur": 290002, "ev": "m", "k": "Printable", "sc": 73, "u": "U+0049 LATIN CAPITAL LETTER I"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 73, "cur": 290002, "ev": "m", "k": "Printable", "sc": 73, "u": "U+0049 LATIN CAPITAL LETTER I"}'>
 <canvas data-b="00000000000000FF0000FF0000FE00007C00003C00003800003800003800003800003800003800003C00003C00003C00003C0000FE0001FF8001FF8001FF80000000000000000000"></canvas>      <span class="code-num">73</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 74, "cur": 290002, "ev": "m", "k": "Printable", "sc": 74, "u": "U+004A LATIN CAPITAL LETTER J"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 74, "cur": 290002, "ev": "m", "k": "Printable", "sc": 74, "u": "U+004A LATIN CAPITAL LETTER J"}'>
 <canvas data-b="0000000000000001C00003E00003E00001C00001C00001C00001C00001C00001C00001C00381C00781C00781C007C3C007C3C003FF8003FF0000FE00001800000000000000000000"></canvas>      <span class="code-num">74</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 75, "cur": 290002, "ev": "m", "k": "Printable", "sc": 75, "u": "U+004B LATIN CAPITAL LETTER K"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 75, "cur": 290002, "ev": "m", "k": "Printable", "sc": 75, "u": "U+004B LATIN CAPITAL LETTER K"}'>
 <canvas data-b="0000000000000701E00F03F00703E00303C0030780030F00031E0003BE0003FE0003FE0003EF000387000387800783800703C00783E00F83F00F83F00301E0000000000000000000"></canvas>      <span class="code-num">75</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 76, "cur": 290002, "ev": "m", "k": "Printable", "sc": 76, "u": "U+004C LATIN CAPITAL LETTER L"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 76, "cur": 290002, "ev": "m", "k": "Printable", "sc": 76, "u": "U+004C LATIN CAPITAL LETTER L"}'>
 <canvas data-b="00000000000007800007C00007800007800003800003800003800003800003800003800003800003800003800003C07007C1F007FFF00FFFF00FFFE000FCC0000000000000000000"></canvas>      <span class="code-num">76</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 77, "cur": 290002, "ev": "m", "k": "Printable", "sc": 77, "u": "U+004D LATIN CAPITAL LETTER M"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 77, "cur": 290002, "ev": "m", "k": "Printable", "sc": 77, "u": "U+004D LATIN CAPITAL LETTER M"}'>
 <canvas data-b="0000000000000600300F00F80F81F007C3F007C3F007E3F007FFF0077FF0063FF0063E70063C70071C700708700700700700F00F80F00F81F80FC1F80780F8000000000000000000"></canvas>      <span class="code-num">77</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 78, "cur": 290002, "ev": "m", "k": "Printable", "sc": 78, "u": "U+004E LATIN CAPITAL LETTER N"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 78, "cur": 290002, "ev": "m", "k": "Printable", "sc": 78, "u": "U+004E LATIN CAPITAL LETTER N"}'>
 <canvas data-b="0000000000000F01F00F81F00FC1F007E0F007E0E007F0E007F0F00778F00638F0061CF0061EF0061FE0070FE0070FE00F87E00F87E00F83E00F81C0060080000000000000000000"></canvas>      <span class="code-num">78</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 79, "cur": 290002, "ev": "m", "k": "Printable", "sc": 79, "u": "U+004F LATIN CAPITAL LETTER O"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 79, "cur": 290002, "ev": "m", "k": "Printable", "sc": 79, "u": "U+004F LATIN CAPITAL LETTER O"}'>
 <canvas data-b="00000000000001FF8003FFC00701E00700E00600E00200E00600E00600E00700E00700E00700E00700E00700E00700E00700E00781E007FFE003FFC003FFC000F000000000000000"></canvas>      <span class="code-num">79</span>
     </td>
   </tr>
   <tr><th>5_</th>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 80, "cur": 290002, "ev": "m", "k": "Printable", "sc": 80, "u": "U+0050 LATIN CAPITAL LETTER P"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 80, "cur": 290002, "ev": "m", "k": "Printable", "sc": 80, "u": "U+0050 LATIN CAPITAL LETTER P"}'>
 <canvas data-b="00000000000007FF000FFFC00FFFE00787F00781F00380F00380F00381F00383F003FFE003FFC003FF800380000380000780000780000F80000FC000078000000000000000000000"></canvas>      <span class="code-num">80</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 81, "cur": 290002, "ev": "m", "k": "Printable", "sc": 81, "u": "U+0051 LATIN CAPITAL LETTER Q"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 81, "cur": 290002, "ev": "m", "k": "Printable", "sc": 81, "u": "U+0051 LATIN CAPITAL LETTER Q"}'>
 <canvas data-b="000000000000007F0000FF8001FFC00383C00301C00700E00700E00700E00600E00600E00600E00638E0063CE0071FE0039FE003FFE003FFF001FFF0007FF0000000000000000000"></canvas>      <span class="code-num">81</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 82, "cur": 290002, "ev": "m", "k": "Printable", "sc": 82, "u": "U+0052 LATIN CAPITAL LETTER R"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 82, "cur": 290002, "ev": "m", "k": "Printable", "sc": 82, "u": "U+0052 LATIN CAPITAL LETTER R"}'>
 <canvas data-b="00000000000007FC000FFF000FFF800FFFC00781C00300E00300C00383C003FFC003FF8003FF800387000303000301000301800701C00F81F00F81F00700F0000000000000000000"></canvas>      <span class="code-num">82</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 83, "cur": 290002, "ev": "m", "k": "Printable", "sc": 83, "u": "U+0053 LATIN CAPITAL LETTER S"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 83, "cur": 290002, "ev": "m", "k": "Printable", "sc": 83, "u": "U+0053 LATIN CAPITAL LETTER S"}'>
 <canvas data-b="000000000000007E0001FF8003FF8003870003800003800003800003E00001FC0000FF00001F800003800001C00001C00001C00783C007FF8007FF0003FE00000000000000000000"></canvas>      <span class="code-num">83</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 84, "cur": 290002, "ev": "m", "k": "Printable", "sc": 84, "u": "U+0054 LATIN CAPITAL LETTER T"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 84, "cur": 290002, "ev": "m", "k": "Printable", "sc": 84, "u": "U+0054 LATIN CAPITAL LETTER T"}'>
 <canvas data-b="00000000000007FF800FFFC00FFFE00FFFE00E38E0003800003800003800003800003800003800003800003800003800003800007C0000FC0000FC00007800000000000000000000"></canvas>      <span class="code-num">84</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 85, "cur": 290002, "ev": "m", "k": "Printable", "sc": 85, "u": "U+0055 LATIN CAPITAL LETTER U"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 85, "cur": 290002, "ev": "m", "k": "Printable", "sc": 85, "u": "U+0055 LATIN CAPITAL LETTER U"}'>
 <canvas data-b="0000000000000F80F80F81F80F80F80700F00700F00700600700600700600300600700600700700700700700F00780F00380E003C1E003FFC001FF8000FF00000000000000000000"></canvas>      <span class="code-num">85</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 86, "cur": 290002, "ev": "m", "k": "Printable", "sc": 86, "u": "U+0056 LATIN CAPITAL LETTER V"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 86, "cur": 290002, "ev": "m", "k": "Printable", "sc": 86, "u": "U+0056 LATIN CAPITAL LETTER V"}'>
 <canvas data-b="0000000000000780F00FC1F80FC1F807C0F00380F00380F00380E003C0E003C1E003C1E001E1E001E3C001F7C000FF8000FF80007F00007F00003E00001C00000000000000000000"></canvas>      <span class="code-num">86</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 87, "cur": 290002, "ev": "m", "k": "Printable", "sc": 87, "u": "U+0057 LATIN CAPITAL LETTER W"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 87, "cur": 290002, "ev": "m", "k": "Printable", "sc": 87, "u": "U+0057 LATIN CAPITAL LETTER W"}'>
 <canvas data-b="0000000000000700E00F81F00F81F00781E00700E00700E00700E00701C00311C003B9C003FFC003FFC003FFC001FFC001FF8001FF8001FF8000E700004300000000000000000000"></canvas>      <span class="code-num">87</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 88, "cur": 290002, "ev": "m", "k": "Printable", "sc": 88, "u": "U+0058 LATIN CAPITAL LETTER X"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 88, "cur": 290002, "ev": "m", "k": "Printable", "sc": 88, "u": "U+0058 LATIN CAPITAL LETTER X"}'>
 <canvas data-b="0000000000000F81E00F81F00F81F003C1C001E38000E78000FF00003E00001C00003C00003E00007E0000E70000C3800183800381C00F81E00F81F00F81F00701F0000000000000"></canvas>      <span class="code-num">88</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 89, "cur": 290002, "ev": "m", "k": "Printable", "sc": 89, "u": "U+0059 LATIN CAPITAL LETTER Y"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 89, "cur": 290002, "ev": "m", "k": "Printable", "sc": 89, "u": "U+0059 LATIN CAPITAL LETTER Y"}'>
 <canvas data-b="0000000000000601E00F81F00F83F00783E003C3E001C7C000FF8000FF00007E00007C00003C00003C00003C00003C00003C00003C00003C00007E00003C00000000000000000000"></canvas>      <span class="code-num">89</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 90, "cur": 290002, "ev": "m", "k": "Printable", "sc": 90, "u": "U+005A LATIN CAPITAL LETTER Z"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 90, "cur": 290002, "ev": "m", "k": "Printable", "sc": 90, "u": "U+005A LATIN CAPITAL LETTER Z"}'>
 <canvas data-b="00000000000001FF8003FFC007FFC0079F80030F80000F00001E00003C0000380000700000E00000E00001C00003C0000380F007C3F007FFF007FFF003FFE0000000000000000000"></canvas>      <span class="code-num">90</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 91, "cur": 290002, "ev": "m", "k": "Printable", "sc": 91, "u": "U+005B LEFT SQUARE BRACKET"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 91, "cur": 290002, "ev": "m", "k": "Printable", "sc": 91, "u": "U+005B LEFT SQUARE BRACKET"}'>
 <canvas data-b="000000000000003F00007F0000FF0000FC0000E00000E00000E00000E00000E00000F00000F00000F00000F00000E00000F00000FE0000FF8000FF80007F00000000000000000000"></canvas>      <span class="code-num">91</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 92, "cur": 290002, "ev": "m", "k": "Printable", "sc": 92, "u": "U+005C REVERSE SOLIDUS"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 92, "cur": 290002, "ev": "m", "k": "Printable", "sc": 92, "u": "U+005C REVERSE SOLIDUS"}'>
 <canvas data-b="00000000000007000007000007800003C00003C00001E00001F00000F800007800007C00003E00001E00000F00000F800007800007C00003C00001C0000080000000000000000000"></canvas>      <span class="code-num">92</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 93, "cur": 290002, "ev": "m", "k": "Printable", "sc": 93, "u": "U+005D RIGHT SQUARE BRACKET"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 93, "cur": 290002, "ev": "m", "k": "Printable", "sc": 93, "u": "U+005D RIGHT SQUARE BRACKET"}'>
 <canvas data-b="00000000200000FF0000FF80007F80000780000780000780000780000780000780000780000780000780000780000780000780000F80007F8000FF8000FF00000000000000000000"></canvas>      <span class="code-num">93</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 94, "cur": 290002, "ev": "m", "k": "Printable", "sc": 94, "t": "Up arrow", "u": "U+2191 UPWARDS ARROW"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 94, "cur": 290002, "ev": "m", "k": "Printable", "sc": 94, "t": "Up arrow", "u": "U+2191 UPWARDS ARROW"}'>
 <canvas data-b="000000000000000000001000003C00007E0000FF8001FF0000FF00003C00003C00003C00003C00001C00003C00003C00003C00001C00000000000000000000000000000000000000"></canvas>      <span class="code-num">94</span>
     </td>
-    <td class="g-printable typed ev-manual" data-pop='{"attrs": [], "c": 95, "cur": 290002, "ev": "m", "k": "Printable", "sc": 95, "t": "Back arrow", "typed": ["\u2190"], "u": "U+2190 LEFTWARDS ARROW"}'
+    <td class="g-printable typed kb ev-manual" data-pop='{"attrs": [], "c": 95, "cur": 290002, "ev": "m", "k": "Printable", "sc": 95, "t": "Back arrow", "typed": ["\u2190"], "u": "U+2190 LEFTWARDS ARROW"}'>
 <canvas data-b="00000000000000000000000000000000000000000000C00001C00003F38007FFE007FFE003FFC001C00000C000000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">95</span>
     </td>
   </tr>
   <tr><th>6_</th>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 96, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 96, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">96</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 97, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 97, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">97</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 98, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 98, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">98</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 99, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 99, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">99</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 100, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 100, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">100</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 101, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 101, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">101</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 102, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 102, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">102</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 103, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 103, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">103</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 104, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 104, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">104</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 105, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 105, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">105</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 106, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 106, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">106</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 107, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 107, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">107</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 108, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 108, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">108</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 109, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 109, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">109</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 110, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 110, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">110</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 111, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 111, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">111</span>
     </td>
   </tr>
   <tr><th>7_</th>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 112, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 112, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">112</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 113, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 113, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">113</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 114, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 114, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">114</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 115, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 115, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">115</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 116, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 116, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">116</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 117, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 117, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">117</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 118, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 118, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">118</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 119, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 119, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">119</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 120, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 120, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">120</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 121, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 121, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">121</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 122, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 122, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">122</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 123, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 123, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">123</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 124, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 124, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">124</span>
     </td>
-    <td class="g-unused typed ev-manual" data-pop='{"attrs": [], "c": 125, "cur": 290002, "ev": "m", "k": "Not used", "typed": ["ALT MODE"], "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused typed kb ev-manual" data-pop='{"attrs": [], "c": 125, "cur": 290002, "ev": "m", "k": "Not used", "t": "ALT MODE", "typed": ["ALT MODE"], "un": "Sent by the ALT MODE key of the keyboard of 1963 (Teletype Bulletin 273B, figure 7-12); the Dartmouth systems read it as \"delete the line being typed\" [1] p. 16. What the printer does with it is not stated."}'>
+<span class="token">ALT MODE</span>
       <span class="code-num">125</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 126, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 126, "cur": 290002, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">126</span>
     </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code DEL: Delete (also RUBOUT (Teletype))", "attrs": [], "c": 127, "ctl": [{"a": "Punched with all holes, ignored by the printer", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "RUB-OUT"}'
-<span class="token">DEL</span>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code DEL: Delete", "attrs": [], "c": 127, "ctl": [{"a": "Punched with all holes, ignored by the printer", "m": ""}], "cur": 290002, "ev": "m", "k": "Control code", "t": "RUB OUT"}'>
+<span class="token">RUB OUT</span>
       <span class="code-num">127</span>
     </td>
   </tr>
   </tbody>
 </table>
 </div>
-<p class="note legend"><span class="g-unused swatch-g"></span> not used (what it prints, if anything) ·
+<p class="note legend"><span class="swatch-g kb-yes"></span> can be typed on the keyboard ·
+  <span class="swatch-g kb-no"></span> cannot be typed ·
+  <span class="g-control swatch-g act-sw">ABC</span> control code with an action (its name is highlighted) ·
   <span class="g-token swatch-g"></span> token: shown as its keyword ·
-  <span class="g-control swatch-g"></span> control code ·
   <span class="swatch-g corner-manual"></span> from the manual, not tested ·
   <span class="swatch-g corner-inferred"></span> inferred, not tested ·
-  <span class="swatch-g dot-typed"></span> the keys that give it are in the tooltip (from the keyboard codes) ·
-  hover over a character for the details.</p>
+  Above: the glyph, or the name of the control code; below: the code in decimal. Click a cell for the details.</p>
 </div>
 <div class="setblock" data-set="1" hidden>
 <h3>Teletype ASR-33, UK print head (reconstruction) (en) <small>General Electric GE-235 · 24×24 pixels · based on Teletype ASR-33, US print head (reconstruction): 1 different glyph</small></h3>
 <div class="md note"><p>Variant of the US set: the pound sign in place of $ (code 36); the other glyphs are inherited. Reconstruction from the same font, made for the ICL 2903 emulator, which imitates an ASR-33 with a UK print head.</p></div><p class="note">Selected by: The type cylinder is changed by hand..</p><p class="glyph-options">
-<label><input type="checkbox" data-only-diff="glyphs-290003"> only the glyphs that differ from the base set</label></p>
+<label><input type="checkbox" data-only-diff="glyphs-290003" checked> only the glyphs that differ from the base set</label></p>
 <div class="scroll">
-<table class="glyphs" id="glyphs-290003" data-width="24" data-height="24">
+<table class="glyphs fmt2 only-diff" id="glyphs-290003" data-width="24" data-height="24">
   <thead><tr><th></th><th>_0</th><th>_1</th><th>_2</th><th>_3</th><th>_4</th><th>_5</th><th>_6</th><th>_7</th><th>_8</th><th>_9</th><th>_A</th><th>_B</th><th>_C</th><th>_D</th><th>_E</th><th>_F</th></tr></thead>
   <tbody>
   <tr><th>0_</th>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code NUL: Null", "attrs": [], "c": 0, "cur": 290003, "ev": "m", "k": "Not used", "un": "Punched on tape with no data holes; often sent after CR as padding, to give the carriage time to return."}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code NUL: Null", "attrs": [], "c": 0, "cur": 290003, "ev": "m", "k": "Not used", "un": "Punched on tape with no data holes; often sent after CR as padding, to give the carriage time to return."}'>
+<span class="token">NUL</span>
       <span class="code-num">0</span>
-<span class="ascii-ab">NUL</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SOH: Start of Heading", "attrs": [], "c": 1, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SOH: Start of Heading", "attrs": [], "c": 1, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">SOH</span>
       <span class="code-num">1</span>
-<span class="ascii-ab">SOH</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code STX: Start of Text", "attrs": [], "c": 2, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code STX: Start of Text", "attrs": [], "c": 2, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">STX</span>
       <span class="code-num">2</span>
-<span class="ascii-ab">STX</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ETX: End of Text", "attrs": [], "c": 3, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ETX: End of Text", "attrs": [], "c": 3, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">ETX</span>
       <span class="code-num">3</span>
-<span class="ascii-ab">ETX</span>    </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code EOT: End of Transmission", "attrs": [], "c": 4, "ctl": [{"a": "Acts only through the optional function contacts", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code"}'
+    </td>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code EOT: End of Transmission", "attrs": [], "c": 4, "ctl": [{"a": "Acts only through the optional function contacts", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "EOT"}'>
 <span class="token">EOT</span>
       <span class="code-num">4</span>
     </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code ENQ: Enquiry (also WRU (Teletype: \u0027Who are you?\u0027))", "attrs": [], "c": 5, "ctl": [{"a": "Starts the answerback drum", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code"}'
-<span class="token">ENQ</span>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code ENQ: Enquiry", "attrs": [], "c": 5, "ctl": [{"a": "Starts the answerback drum", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "WRU"}'>
+<span class="token">WRU</span>
       <span class="code-num">5</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ACK: Acknowledge", "attrs": [], "c": 6, "cur": 290003, "ev": "m", "k": "Not used"}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ACK: Acknowledge", "attrs": [], "c": 6, "cur": 290003, "ev": "m", "k": "Not used", "t": "RU"}'>
+<span class="token">RU</span>
       <span class="code-num">6</span>
-<span class="ascii-ab">ACK</span>    </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code BEL: Bell", "attrs": [], "c": 7, "ctl": [{"a": "Rings the bell", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "BELL"}'
-<span class="token">BEL</span>
+    </td>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code BEL: Bell", "attrs": [], "c": 7, "ctl": [{"a": "Rings the bell", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "BELL"}'>
+<span class="token">BELL</span>
       <span class="code-num">7</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code BS: Backspace", "attrs": [], "c": 8, "cur": 290003, "ev": "m", "k": "Not used", "un": "The ASR-33 has no backspace mechanism."}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code BS: Backspace", "attrs": [], "c": 8, "cur": 290003, "ev": "m", "k": "Not used", "un": "The ASR-33 has no backspace mechanism."}'>
+<span class="token">BS</span>
       <span class="code-num">8</span>
-<span class="ascii-ab">BS</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code HT: Horizontal Tab (also TAB)", "attrs": [], "c": 9, "cur": 290003, "ev": "m", "k": "Not used", "un": "The ASR-33 has no tabulation mechanism."}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code HT: Horizontal Tab (also TAB)", "attrs": [], "c": 9, "cur": 290003, "ev": "m", "k": "Not used", "t": "TAB", "un": "The ASR-33 has no tabulation mechanism."}'>
+<span class="token">TAB</span>
       <span class="code-num">9</span>
-<span class="ascii-ab">HT</span>    </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code LF: Line Feed", "attrs": [], "c": 10, "ctl": [{"a": "Line feed", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code"}'
-<span class="token">LF</span>
+    </td>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code LF: Line Feed", "attrs": [], "c": 10, "ctl": [{"a": "Line feed", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "LINE FEED"}'>
+<span class="token">LINE FEED</span>
       <span class="code-num">10</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code VT: Vertical Tab", "attrs": [], "c": 11, "cur": 290003, "ev": "m", "k": "Not used", "un": "The ASR-33 has no vertical tabulation, unless the optional function contacts use it."}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code VT: Vertical Tab", "attrs": [], "c": 11, "cur": 290003, "ev": "m", "k": "Not used", "t": "VT", "un": "The ASR-33 has no vertical tabulation, unless the optional function contacts use it."}'>
+<span class="token">VT</span>
       <span class="code-num">11</span>
-<span class="ascii-ab">VT</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code FF: Form Feed", "attrs": [], "c": 12, "cur": 290003, "ev": "m", "k": "Not used", "un": "The ASR-33 has no form feed."}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code FF: Form Feed", "attrs": [], "c": 12, "cur": 290003, "ev": "m", "k": "Not used", "t": "FORM", "un": "The ASR-33 has no form feed."}'>
+<span class="token">FORM</span>
       <span class="code-num">12</span>
-<span class="ascii-ab">FF</span>    </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code CR: Carriage Return (also RETURN)", "attrs": [], "c": 13, "ctl": [{"a": "Carriage return", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code"}'
-<span class="token">CR</span>
+    </td>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code CR: Carriage Return (also RETURN)", "attrs": [], "c": 13, "ctl": [{"a": "Carriage return", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "RETURN"}'>
+<span class="token">RETURN</span>
       <span class="code-num">13</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SO: Shift Out", "attrs": [], "c": 14, "cur": 290003, "ev": "m", "k": "Not used"}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SO: Shift Out", "attrs": [], "c": 14, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">SO</span>
       <span class="code-num">14</span>
-<span class="ascii-ab">SO</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SI: Shift In", "attrs": [], "c": 15, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SI: Shift In", "attrs": [], "c": 15, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">SI</span>
       <span class="code-num">15</span>
-<span class="ascii-ab">SI</span>    </td>
+    </td>
   </tr>
   <tr><th>1_</th>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code DLE: Data Link Escape", "attrs": [], "c": 16, "cur": 290003, "ev": "m", "k": "Not used"}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code DLE: Data Link Escape", "attrs": [], "c": 16, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">DLE</span>
       <span class="code-num">16</span>
-<span class="ascii-ab">DLE</span>    </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code DC1: Device Control 1 (also XON; TAPE READER ON (Teletype))", "attrs": [], "c": 17, "ctl": [{"a": "Starts the tape reader", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code"}'
+    </td>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code DC1: Device Control 1 (also XON)", "attrs": [], "c": 17, "ctl": [{"a": "Starts the tape reader", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code"}'>
 <span class="token">DC1</span>
       <span class="code-num">17</span>
     </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code DC2: Device Control 2 (also TAPE PUNCH ON (Teletype))", "attrs": [], "c": 18, "ctl": [{"a": "Starts the tape punch", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code"}'
-<span class="token">DC2</span>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code DC2: Device Control 2", "attrs": [], "c": 18, "ctl": [{"a": "Starts the tape punch", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "TAPE"}'>
+<span class="token">TAPE</span>
       <span class="code-num">18</span>
     </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code DC3: Device Control 3 (also XOFF; TAPE READER OFF (Teletype))", "attrs": [], "c": 19, "ctl": [{"a": "Stops the tape reader", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code"}'
-<span class="token">DC3</span>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code DC3: Device Control 3 (also XOFF)", "attrs": [], "c": 19, "ctl": [{"a": "Stops the tape reader", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "X OFF"}'>
+<span class="token">X OFF</span>
       <span class="code-num">19</span>
     </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code DC4: Device Control 4 (also TAPE PUNCH OFF (Teletype))", "attrs": [], "c": 20, "ctl": [{"a": "Stops the tape punch", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code"}'
-<span class="token">DC4</span>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code DC4: Device Control 4", "attrs": [], "c": 20, "ctl": [{"a": "Stops the tape punch", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "TAPE (struck through)"}'>
+<span class="token">TAPE (struck through)</span>
       <span class="code-num">20</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code NAK: Negative Acknowledge", "attrs": [], "c": 21, "cur": 290003, "ev": "m", "k": "Not used"}'
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code NAK: Negative Acknowledge", "attrs": [], "c": 21, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">NAK</span>
       <span class="code-num">21</span>
-<span class="ascii-ab">NAK</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SYN: Synchronous Idle", "attrs": [], "c": 22, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SYN: Synchronous Idle", "attrs": [], "c": 22, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">SYN</span>
       <span class="code-num">22</span>
-<span class="ascii-ab">SYN</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ETB: End of Transmission Block", "attrs": [], "c": 23, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ETB: End of Transmission Block", "attrs": [], "c": 23, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">ETB</span>
       <span class="code-num">23</span>
-<span class="ascii-ab">ETB</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code CAN: Cancel", "attrs": [], "c": 24, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code CAN: Cancel", "attrs": [], "c": 24, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">CAN</span>
       <span class="code-num">24</span>
-<span class="ascii-ab">CAN</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code EM: End of Medium", "attrs": [], "c": 25, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code EM: End of Medium", "attrs": [], "c": 25, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">EM</span>
       <span class="code-num">25</span>
-<span class="ascii-ab">EM</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SUB: Substitute", "attrs": [], "c": 26, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code SUB: Substitute", "attrs": [], "c": 26, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">SUB</span>
       <span class="code-num">26</span>
-<span class="ascii-ab">SUB</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ESC: Escape (also ALT MODE (Teletype))", "attrs": [], "c": 27, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code ESC: Escape", "attrs": [], "c": 27, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">ESC</span>
       <span class="code-num">27</span>
-<span class="ascii-ab">ESC</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code FS: File Separator", "attrs": [], "c": 28, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code FS: File Separator", "attrs": [], "c": 28, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">FS</span>
       <span class="code-num">28</span>
-<span class="ascii-ab">FS</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code GS: Group Separator", "attrs": [], "c": 29, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code GS: Group Separator", "attrs": [], "c": 29, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">GS</span>
       <span class="code-num">29</span>
-<span class="ascii-ab">GS</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code RS: Record Separator", "attrs": [], "c": 30, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code RS: Record Separator", "attrs": [], "c": 30, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">RS</span>
       <span class="code-num">30</span>
-<span class="ascii-ab">RS</span>    </td>
-    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code US: Unit Separator", "attrs": [], "c": 31, "cur": 290003, "ev": "m", "k": "Not used"}'
+    </td>
+    <td class="g-unused ev-manual" data-pop='{"asc": "ASCII control code US: Unit Separator", "attrs": [], "c": 31, "cur": 290003, "ev": "m", "k": "Not used"}'>
+<span class="token">US</span>
       <span class="code-num">31</span>
-<span class="ascii-ab">US</span>    </td>
+    </td>
   </tr>
   <tr><th>2_</th>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 32, "cur": 290003, "ev": "m", "k": "Printable", "sc": 32, "t": "Space", "u": "U+0020 SPACE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 32, "cur": 290003, "ev": "m", "k": "Printable", "sc": 32, "t": "Space", "u": "U+0020 SPACE"}'>
 <canvas data-b="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">32</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 33, "cur": 290003, "ev": "m", "k": "Printable", "sc": 33, "u": "U+0021 EXCLAMATION MARK"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 33, "cur": 290003, "ev": "m", "k": "Printable", "sc": 33, "u": "U+0021 EXCLAMATION MARK"}'>
 <canvas data-b="000000000000003C00007E00007E00007E00007C00007C00003C00007E00007C00007C00007C00003C00003800001800003C00007E00007E00007E00007C00003C00000000000000"></canvas>      <span class="code-num">33</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 34, "cur": 290003, "ev": "m", "k": "Printable", "sc": 34, "u": "U+0022 QUOTATION MARK"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 34, "cur": 290003, "ev": "m", "k": "Printable", "sc": 34, "u": "U+0022 QUOTATION MARK"}'>
 <canvas data-b="00000000000003C38007C7C007C7C00787C007878003878003C780038300000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">34</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 35, "cur": 290003, "ev": "m", "k": "Printable", "sc": 35, "u": "U+0023 NUMBER SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 35, "cur": 290003, "ev": "m", "k": "Printable", "sc": 35, "u": "U+0023 NUMBER SIGN"}'>
 <canvas data-b="000000000000000000000CC0001CC0001CC00019C00019C000FFE000FFC000378000F78003FFC003FFC001EE0001CE0001DC0003DC0003BC00019800000000000000000000000000"></canvas>      <span class="code-num">35</span>
     </td>
-    <td class="g-printable own ev-manual" data-pop='{"alt": [{"b": "000000000000003C0000FF0003FF8007FBC003B8C007380007B80003F80001FC0000FF80003F800039E00038E00038E00038E00639E007FFC007FF8001FE00001C00000000000000", "c": null, "i": null, "n": "Teletype ASR-33, US print head (reconstruction)", "s": 290002}, {"b": "00000000000000F80001FE00030F0003030003000003000001800001C00001F00001F80001F80000700000700001F00003F00007780007FFE007FFE003FFC000CF80000000000000", "c": null, "i": null, "n": "Teletype ASR-33, UK print head (reconstruction)", "s": 290003}], "attrs": [], "c": 36, "cur": 290003, "ev": "m", "k": "Printable", "sc": 36, "t": "Pound sign", "u": "U+00A3 POUND SIGN"}'
+    <td class="g-printable own ev-manual" data-pop='{"alt": [{"b": "000000000000003C0000FF0003FF8007FBC003B8C007380007B80003F80001FC0000FF80003F800039E00038E00038E00038E00639E007FFC007FF8001FE00001C00000000000000", "c": null, "i": null, "n": "Teletype ASR-33, US print head (reconstruction)", "s": 290002}, {"b": "00000000000000F80001FE00030F0003030003000003000001800001C00001F00001F80001F80000700000700001F00003F00007780007FFE007FFE003FFC000CF80000000000000", "c": null, "i": null, "n": "Teletype ASR-33, UK print head (reconstruction)", "s": 290003}], "attrs": [], "c": 36, "cur": 290003, "ev": "m", "k": "Printable", "sc": 36, "t": "Pound sign", "u": "U+00A3 POUND SIGN"}'>
 <canvas data-b="00000000000000F80001FE00030F0003030003000003000001800001C00001F00001F80001F80000700000700001F00003F00007780007FFE007FFE003FFC000CF80000000000000"></canvas>      <span class="code-num">36</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 37, "cur": 290003, "ev": "m", "k": "Printable", "sc": 37, "u": "U+0025 PERCENT SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 37, "cur": 290003, "ev": "m", "k": "Printable", "sc": 37, "u": "U+0025 PERCENT SIGN"}'>
 <canvas data-b="00000000000003FF8007FF800FE3800E63000E66000FEE0007FE00001C0000180000380000700000600000E78001FFE003DCE0039CE0079FE0078FC0060780000000000000000000"></canvas>      <span class="code-num">37</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 38, "cur": 290003, "ev": "m", "k": "Printable", "sc": 38, "u": "U+0026 AMPERSAND"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 38, "cur": 290003, "ev": "m", "k": "Printable", "sc": 38, "u": "U+0026 AMPERSAND"}'>
 <canvas data-b="000000000000007C00007E0000FF0000E70000E70000E70000FE0001FE0003FC0007F0000FF9E00F3FE00E3FC00F1F800FBF800FFFE007FFE003F9E0018000000000000000000000"></canvas>      <span class="code-num">38</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 39, "cur": 290003, "ev": "m", "k": "Printable", "sc": 39, "u": "U+0027 APOSTROPHE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 39, "cur": 290003, "ev": "m", "k": "Printable", "sc": 39, "u": "U+0027 APOSTROPHE"}'>
 <canvas data-b="000000000000003C00007E00007E00007E00003E00003E00003C00003C00001C00000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">39</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 40, "cur": 290003, "ev": "m", "k": "Printable", "sc": 40, "u": "U+0028 LEFT PARENTHESIS"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 40, "cur": 290003, "ev": "m", "k": "Printable", "sc": 40, "u": "U+0028 LEFT PARENTHESIS"}'>
 <canvas data-b="000000000000000600000F00001E00003C0000780000700000F00000E00000E00000E00000F00000F00000F000007800003E00003F00001F00000F00000600000000000000000000"></canvas>      <span class="code-num">40</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 41, "cur": 290003, "ev": "m", "k": "Printable", "sc": 41, "u": "U+0029 RIGHT PARENTHESIS"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 41, "cur": 290003, "ev": "m", "k": "Printable", "sc": 41, "u": "U+0029 RIGHT PARENTHESIS"}'>
 <canvas data-b="00000000000000F000007800007C00003C00001E00000E00000F00000700000700000700000700000F00000E00001E00003E00007C0000780000F00000E000000000000000000000"></canvas>      <span class="code-num">41</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 42, "cur": 290003, "ev": "m", "k": "Printable", "sc": 42, "u": "U+002A ASTERISK"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 42, "cur": 290003, "ev": "m", "k": "Printable", "sc": 42, "u": "U+002A ASTERISK"}'>
 <canvas data-b="00000000000000000000000000180000380000380003BDE007FFE003FFC000FF8000FF8003FFC007FFE007FDE0003C00003C00003800000000000000000000000000000000000000"></canvas>      <span class="code-num">42</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 43, "cur": 290003, "ev": "m", "k": "Printable", "sc": 43, "u": "U+002B PLUS SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 43, "cur": 290003, "ev": "m", "k": "Printable", "sc": 43, "u": "U+002B PLUS SIGN"}'>
 <canvas data-b="000000000000000000000000000000001C00003C00003C00007E0003FFE007FFF007FFF001FFE0003E00003C00003C00003C00001800000000000000000000000000000000000000"></canvas>      <span class="code-num">43</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 44, "cur": 290003, "ev": "m", "k": "Printable", "sc": 44, "u": "U+002C COMMA"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 44, "cur": 290003, "ev": "m", "k": "Printable", "sc": 44, "u": "U+002C COMMA"}'>
 <canvas data-b="000000000000000000000000000000000000000000000000000000000000000000000000001E00001F00001F00001F00001F00007E0000FE0001F80001F000000000000000000000"></canvas>      <span class="code-num">44</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 45, "cur": 290003, "ev": "m", "k": "Printable", "sc": 45, "u": "U+002D HYPHEN-MINUS"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 45, "cur": 290003, "ev": "m", "k": "Printable", "sc": 45, "u": "U+002D HYPHEN-MINUS"}'>
 <canvas data-b="00000000000000000000000000000000000000000000000000E88007FFE00FFFF00FFFF007FFE00399C0000000000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">45</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 46, "cur": 290003, "ev": "m", "k": "Printable", "sc": 46, "u": "U+002E FULL STOP"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 46, "cur": 290003, "ev": "m", "k": "Printable", "sc": 46, "u": "U+002E FULL STOP"}'>
 <canvas data-b="000000000000000000000000000000000000000000000000000000000000000000000000000000000000003800007C00007C00007C00003800000000000000000000000000000000"></canvas>      <span class="code-num">46</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 47, "cur": 290003, "ev": "m", "k": "Printable", "sc": 47, "u": "U+002F SOLIDUS"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 47, "cur": 290003, "ev": "m", "k": "Printable", "sc": 47, "u": "U+002F SOLIDUS"}'>
 <canvas data-b="0000000000000000E00001E00001E00003C00007C0000F80000F80001F00003E00007C0000FC0000F80001F00001E00003E00007C00007C000078000030000000000000000000000"></canvas>      <span class="code-num">47</span>
     </td>
   </tr>
   <tr><th>3_</th>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 48, "cur": 290003, "ev": "m", "k": "Printable", "sc": 48, "u": "U+0030 DIGIT ZERO"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 48, "cur": 290003, "ev": "m", "k": "Printable", "sc": 48, "u": "U+0030 DIGIT ZERO"}'>
 <canvas data-b="00000000380000FE0001FF0003FF0003CF8003C78003878003878003870003830003830003838003878003878003878003878003EF8001FF0001FE00007C00000000000000000000"></canvas>      <span class="code-num">48</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 49, "cur": 290003, "ev": "m", "k": "Printable", "sc": 49, "u": "U+0031 DIGIT ONE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 49, "cur": 290003, "ev": "m", "k": "Printable", "sc": 49, "u": "U+0031 DIGIT ONE"}'>
 <canvas data-b="000000000000001C00003C00003E00003E00001E00001C00001C00001C00001C00001C00001C00001C00001C00001C00003E00003E00007F00007F00007F00001800000000000000"></canvas>      <span class="code-num">49</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 50, "cur": 290003, "ev": "m", "k": "Printable", "sc": 50, "u": "U+0032 DIGIT TWO"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 50, "cur": 290003, "ev": "m", "k": "Printable", "sc": 50, "u": "U+0032 DIGIT TWO"}'>
 <canvas data-b="000000000000007E0001FF0003FF800783C00701C00701E00601E00001E00003C0000FC0003F0000FC0001E00003C0000780000780E007FFE007FFE003FFC0000000000000000000"></canvas>      <span class="code-num">50</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 51, "cur": 290003, "ev": "m", "k": "Printable", "sc": 51, "u": "U+0033 DIGIT THREE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 51, "cur": 290003, "ev": "m", "k": "Printable", "sc": 51, "u": "U+0033 DIGIT THREE"}'>
 <canvas data-b="00000000000000FF0001FF8003FFC00381C00101C00001C00001C00003C00007C00007C00003C00001E00001E00701E00781E007C3E003FFC001FF8000FF00000000000000000000"></canvas>      <span class="code-num">51</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 52, "cur": 290003, "ev": "m", "k": "Printable", "sc": 52, "u": "U+0034 DIGIT FOUR"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 52, "cur": 290003, "ev": "m", "k": "Printable", "sc": 52, "u": "U+0034 DIGIT FOUR"}'>
 <canvas data-b="0000000000000018000038000038000038C00079C000F1E000E1E001E1E001C1E003C1E007C1E00FC1E00FFFF00FFFF007FFF00087F00003F00003F00001F0000000000000000000"></canvas>      <span class="code-num">52</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 53, "cur": 290003, "ev": "m", "k": "Printable", "sc": 53, "u": "U+0035 DIGIT FIVE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 53, "cur": 290003, "ev": "m", "k": "Printable", "sc": 53, "u": "U+0035 DIGIT FIVE"}'>
 <canvas data-b="00000000000000FF8001FF8003FF0003800003000003800007FC0003FF0003FF800007C00003C00001E00001E00001E00203E00787C007FFC003FF8000FE00000000000000000000"></canvas>      <span class="code-num">53</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 54, "cur": 290003, "ev": "m", "k": "Printable", "sc": 54, "u": "U+0036 DIGIT SIX"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 54, "cur": 290003, "ev": "m", "k": "Printable", "sc": 54, "u": "U+0036 DIGIT SIX"}'>
 <canvas data-b="000000000000001E00003E00007C0000F00001C00003C00003E00007FF0007FF8007C3C00781C00700E00700E00700E00781E003C3C003FFC001FF80007E00000000000000000000"></canvas>      <span class="code-num">54</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 55, "cur": 290003, "ev": "m", "k": "Printable", "sc": 55, "u": "U+0037 DIGIT SEVEN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 55, "cur": 290003, "ev": "m", "k": "Printable", "sc": 55, "u": "U+0037 DIGIT SEVEN"}'>
 <canvas data-b="00000000070001FFE003FFE003FFE00383E00103C0000380000780000700000700000E00000E00001E00001C00001C00001C00003C00003C00003800001800000000000000000000"></canvas>      <span class="code-num">55</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 56, "cur": 290003, "ev": "m", "k": "Printable", "sc": 56, "u": "U+0038 DIGIT EIGHT"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 56, "cur": 290003, "ev": "m", "k": "Printable", "sc": 56, "u": "U+0038 DIGIT EIGHT"}'>
 <canvas data-b="00000000000000FE0001FFC003FFC00383C00303C003838003C78003FF8001FF8001FFC003C3C00781E00700E00700E00781E003C1E003FFC001FF8000FF00001800000000000000"></canvas>      <span class="code-num">56</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 57, "cur": 290003, "ev": "m", "k": "Printable", "sc": 57, "u": "U+0039 DIGIT NINE"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 57, "cur": 290003, "ev": "m", "k": "Printable", "sc": 57, "u": "U+0039 DIGIT NINE"}'>
 <canvas data-b="00000000000000FE0001FF0003FF800783C00701C00701E00700E00701E00381E003C7E001FFC000FFC0003FC0000F80000F00003F00007E0000FC0000F000000000000000000000"></canvas>      <span class="code-num">57</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 58, "cur": 290003, "ev": "m", "k": "Printable", "sc": 58, "u": "U+003A COLON"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 58, "cur": 290003, "ev": "m", "k": "Printable", "sc": 58, "u": "U+003A COLON"}'>
 <canvas data-b="000000000000000000000000000000001800003C00007E00007E00007E00003C00001800000000000000003C00007E00007E00007E00007C00003C00001800000000000000000000"></canvas>      <span class="code-num">58</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 59, "cur": 290003, "ev": "m", "k": "Printable", "sc": 59, "u": "U+003B SEMICOLON"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 59, "cur": 290003, "ev": "m", "k": "Printable", "sc": 59, "u": "U+003B SEMICOLON"}'>
 <canvas data-b="000000000000000800001E00003F00007F00007F00003E00001C00000000000800003E00003E00003F00003E00003E00007C0001F80001F80001E000000000000000000000000000"></canvas>      <span class="code-num">59</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 60, "cur": 290003, "ev": "m", "k": "Printable", "sc": 60, "u": "U+003C LESS-THAN SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 60, "cur": 290003, "ev": "m", "k": "Printable", "sc": 60, "u": "U+003C LESS-THAN SIGN"}'>
 <canvas data-b="0000000000000000000000000000F00007F0001FF000FFC003FE0007F0000FC0000FE00007F80001FF00007FC0000FE00003E00000C0000000000000000000000000000000000000"></canvas>      <span class="code-num">60</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 61, "cur": 290003, "ev": "m", "k": "Printable", "sc": 61, "u": "U+003D EQUALS SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 61, "cur": 290003, "ev": "m", "k": "Printable", "sc": 61, "u": "U+003D EQUALS SIGN"}'>
 <canvas data-b="00000000000000000000000000000000000000000001FFC003FFE001FFC000000000000001FFE003FFE001E7C0000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">61</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 62, "cur": 290003, "ev": "m", "k": "Printable", "sc": 62, "u": "U+003E GREATER-THAN SIGN"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 62, "cur": 290003, "ev": "m", "k": "Printable", "sc": 62, "u": "U+003E GREATER-THAN SIGN"}'>
 <canvas data-b="00000000000000000000000000000001C00003F00001FC0000FF80003FC0001FE0000FE0000FE0003FC001FF0003FC0003F00003C000000000000000000000000000000000000000"></canvas>      <span class="code-num">62</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 63, "cur": 290003, "ev": "m", "k": "Printable", "sc": 63, "u": "U+003F QUESTION MARK"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 63, "cur": 290003, "ev": "m", "k": "Printable", "sc": 63, "u": "U+003F QUESTION MARK"}'>
 <canvas data-b="00000000000000780001FE0003FF0003FF80038780000780000780000F80001F00001E00003C00003800001800000000000000003800003C00003C00003800001000000000000000"></canvas>      <span class="code-num">63</span>
     </td>
   </tr>
   <tr><th>4_</th>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 64, "cur": 290003, "ev": "m", "k": "Printable", "sc": 64, "u": "U+0040 COMMERCIAL AT"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 64, "cur": 290003, "ev": "m", "k": "Printable", "sc": 64, "u": "U+0040 COMMERCIAL AT"}'>
 <canvas data-b="000000000000007E0001FF8001FFC00381C00300E0073CE007FFE007FFE006F7E007E7E007E7E007FFE007FFC007BF8003840003830001FF8000FF80007E00000000000000000000"></canvas>      <span class="code-num">64</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 65, "cur": 290003, "ev": "m", "k": "Printable", "sc": 65, "u": "U+0041 LATIN CAPITAL LETTER A"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 65, "cur": 290003, "ev": "m", "k": "Printable", "sc": 65, "u": "U+0041 LATIN CAPITAL LETTER A"}'>
 <canvas data-b="000000000000001000003C00007C00007E0000FE0000C70001C3000183800183800381C00383C003FFC007FFC007FFC00701E00701E00F81F00F81F00F81F0000000000000000000"></canvas>      <span class="code-num">65</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 66, "cur": 290003, "ev": "m", "k": "Printable", "sc": 66, "u": "U+0042 LATIN CAPITAL LETTER B"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 66, "cur": 290003, "ev": "m", "k": "Printable", "sc": 66, "u": "U+0042 LATIN CAPITAL LETTER B"}'>
 <canvas data-b="00000000000007FF0007FFE007FFF00780F003807003803003807003C0F003FFF003FFF003FFF00380F80380780380380380780780780FFFF00FFFE00FFFC0000C00000000000000"></canvas>      <span class="code-num">66</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 67, "cur": 290003, "ev": "m", "k": "Printable", "sc": 67, "u": "U+0043 LATIN CAPITAL LETTER C"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 67, "cur": 290003, "ev": "m", "k": "Printable", "sc": 67, "u": "U+0043 LATIN CAPITAL LETTER C"}'>
 <canvas data-b="000000000000003F8000FFC001FFE003C1E00380E00300000700000700000700000700000700000700000700000780E00781E003C3E003FFC001FF8000FF00001C00000000000000"></canvas>      <span class="code-num">67</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 68, "cur": 290003, "ev": "m", "k": "Printable", "sc": 68, "u": "U+0044 LATIN CAPITAL LETTER D"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 68, "cur": 290003, "ev": "m", "k": "Printable", "sc": 68, "u": "U+0044 LATIN CAPITAL LETTER D"}'>
 <canvas data-b="00000000000007FE000FFF800FFFC00781E00700E00700E00700700700700700700300700300700300F00300F00780E00781E007C7C00FFFC00FFF000FFE00000000000000000000"></canvas>      <span class="code-num">68</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 69, "cur": 290003, "ev": "m", "k": "Printable", "sc": 69, "u": "U+0045 LATIN CAPITAL LETTER E"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 69, "cur": 290003, "ev": "m", "k": "Printable", "sc": 69, "u": "U+0045 LATIN CAPITAL LETTER E"}'>
 <canvas data-b="00000000000007FFC00FFFE00787E0030060030000030000038C0003FE0003FE0003FE0003FE0003800003800003802007807007FFF00FFFF00FFFE007FFC0000000000000000000"></canvas>      <span class="code-num">69</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 70, "cur": 290003, "ev": "m", "k": "Printable", "sc": 70, "u": "U+0046 LATIN CAPITAL LETTER F"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 70, "cur": 290003, "ev": "m", "k": "Printable", "sc": 70, "u": "U+0046 LATIN CAPITAL LETTER F"}'>
 <canvas data-b="000000001C000FFFE00FFFF00FFFF0078070078000038000039C0003FE0003FE0003FE0003FE0003CC000380000380000780000780000FC0000FC000078000000000000000000000"></canvas>      <span class="code-num">70</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 71, "cur": 290003, "ev": "m", "k": "Printable", "sc": 71, "u": "U+0047 LATIN CAPITAL LETTER G"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 71, "cur": 290003, "ev": "m", "k": "Printable", "sc": 71, "u": "U+0047 LATIN CAPITAL LETTER G"}'>
 <canvas data-b="000000000000007F8000FFC001FFC003C3C00381C00300000300000700000701800707C00707E00703E00781E00781E00781E003C3E001FFE001FFE0007FC0000000000000000000"></canvas>      <span class="code-num">71</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 72, "cur": 290003, "ev": "m", "k": "Printable", "sc": 72, "u": "U+0048 LATIN CAPITAL LETTER H"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 72, "cur": 290003, "ev": "m", "k": "Printable", "sc": 72, "u": "U+0048 LATIN CAPITAL LETTER H"}'>
 <canvas data-b="0000000600001F83F01F83F01F03F00F01E00F01E00781E00783E007FFC007FFC007FFC00FC7C00F83C00F03C00F03E00F83E00F83F01F83F01F83F00F01E0000000000000000000"></canvas>      <span class="code-num">72</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 73, "cur": 290003, "ev": "m", "k": "Printable", "sc": 73, "u": "U+0049 LATIN CAPITAL LETTER I"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 73, "cur": 290003, "ev": "m", "k": "Printable", "sc": 73, "u": "U+0049 LATIN CAPITAL LETTER I"}'>
 <canvas data-b="00000000000000FF0000FF0000FE00007C00003C00003800003800003800003800003800003800003C00003C00003C00003C0000FE0001FF8001FF8001FF80000000000000000000"></canvas>      <span class="code-num">73</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 74, "cur": 290003, "ev": "m", "k": "Printable", "sc": 74, "u": "U+004A LATIN CAPITAL LETTER J"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 74, "cur": 290003, "ev": "m", "k": "Printable", "sc": 74, "u": "U+004A LATIN CAPITAL LETTER J"}'>
 <canvas data-b="0000000000000001C00003E00003E00001C00001C00001C00001C00001C00001C00001C00381C00781C00781C007C3C007C3C003FF8003FF0000FE00001800000000000000000000"></canvas>      <span class="code-num">74</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 75, "cur": 290003, "ev": "m", "k": "Printable", "sc": 75, "u": "U+004B LATIN CAPITAL LETTER K"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 75, "cur": 290003, "ev": "m", "k": "Printable", "sc": 75, "u": "U+004B LATIN CAPITAL LETTER K"}'>
 <canvas data-b="0000000000000701E00F03F00703E00303C0030780030F00031E0003BE0003FE0003FE0003EF000387000387800783800703C00783E00F83F00F83F00301E0000000000000000000"></canvas>      <span class="code-num">75</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 76, "cur": 290003, "ev": "m", "k": "Printable", "sc": 76, "u": "U+004C LATIN CAPITAL LETTER L"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 76, "cur": 290003, "ev": "m", "k": "Printable", "sc": 76, "u": "U+004C LATIN CAPITAL LETTER L"}'>
 <canvas data-b="00000000000007800007C00007800007800003800003800003800003800003800003800003800003800003800003C07007C1F007FFF00FFFF00FFFE000FCC0000000000000000000"></canvas>      <span class="code-num">76</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 77, "cur": 290003, "ev": "m", "k": "Printable", "sc": 77, "u": "U+004D LATIN CAPITAL LETTER M"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 77, "cur": 290003, "ev": "m", "k": "Printable", "sc": 77, "u": "U+004D LATIN CAPITAL LETTER M"}'>
 <canvas data-b="0000000000000600300F00F80F81F007C3F007C3F007E3F007FFF0077FF0063FF0063E70063C70071C700708700700700700F00F80F00F81F80FC1F80780F8000000000000000000"></canvas>      <span class="code-num">77</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 78, "cur": 290003, "ev": "m", "k": "Printable", "sc": 78, "u": "U+004E LATIN CAPITAL LETTER N"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 78, "cur": 290003, "ev": "m", "k": "Printable", "sc": 78, "u": "U+004E LATIN CAPITAL LETTER N"}'>
 <canvas data-b="0000000000000F01F00F81F00FC1F007E0F007E0E007F0E007F0F00778F00638F0061CF0061EF0061FE0070FE0070FE00F87E00F87E00F83E00F81C0060080000000000000000000"></canvas>      <span class="code-num">78</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 79, "cur": 290003, "ev": "m", "k": "Printable", "sc": 79, "u": "U+004F LATIN CAPITAL LETTER O"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 79, "cur": 290003, "ev": "m", "k": "Printable", "sc": 79, "u": "U+004F LATIN CAPITAL LETTER O"}'>
 <canvas data-b="00000000000001FF8003FFC00701E00700E00600E00200E00600E00600E00700E00700E00700E00700E00700E00700E00700E00781E007FFE003FFC003FFC000F000000000000000"></canvas>      <span class="code-num">79</span>
     </td>
   </tr>
   <tr><th>5_</th>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 80, "cur": 290003, "ev": "m", "k": "Printable", "sc": 80, "u": "U+0050 LATIN CAPITAL LETTER P"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 80, "cur": 290003, "ev": "m", "k": "Printable", "sc": 80, "u": "U+0050 LATIN CAPITAL LETTER P"}'>
 <canvas data-b="00000000000007FF000FFFC00FFFE00787F00781F00380F00380F00381F00383F003FFE003FFC003FF800380000380000780000780000F80000FC000078000000000000000000000"></canvas>      <span class="code-num">80</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 81, "cur": 290003, "ev": "m", "k": "Printable", "sc": 81, "u": "U+0051 LATIN CAPITAL LETTER Q"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 81, "cur": 290003, "ev": "m", "k": "Printable", "sc": 81, "u": "U+0051 LATIN CAPITAL LETTER Q"}'>
 <canvas data-b="000000000000007F0000FF8001FFC00383C00301C00700E00700E00700E00600E00600E00600E00638E0063CE0071FE0039FE003FFE003FFF001FFF0007FF0000000000000000000"></canvas>      <span class="code-num">81</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 82, "cur": 290003, "ev": "m", "k": "Printable", "sc": 82, "u": "U+0052 LATIN CAPITAL LETTER R"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 82, "cur": 290003, "ev": "m", "k": "Printable", "sc": 82, "u": "U+0052 LATIN CAPITAL LETTER R"}'>
 <canvas data-b="00000000000007FC000FFF000FFF800FFFC00781C00300E00300C00383C003FFC003FF8003FF800387000303000301000301800701C00F81F00F81F00700F0000000000000000000"></canvas>      <span class="code-num">82</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 83, "cur": 290003, "ev": "m", "k": "Printable", "sc": 83, "u": "U+0053 LATIN CAPITAL LETTER S"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 83, "cur": 290003, "ev": "m", "k": "Printable", "sc": 83, "u": "U+0053 LATIN CAPITAL LETTER S"}'>
 <canvas data-b="000000000000007E0001FF8003FF8003870003800003800003800003E00001FC0000FF00001F800003800001C00001C00001C00783C007FF8007FF0003FE00000000000000000000"></canvas>      <span class="code-num">83</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 84, "cur": 290003, "ev": "m", "k": "Printable", "sc": 84, "u": "U+0054 LATIN CAPITAL LETTER T"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 84, "cur": 290003, "ev": "m", "k": "Printable", "sc": 84, "u": "U+0054 LATIN CAPITAL LETTER T"}'>
 <canvas data-b="00000000000007FF800FFFC00FFFE00FFFE00E38E0003800003800003800003800003800003800003800003800003800003800007C0000FC0000FC00007800000000000000000000"></canvas>      <span class="code-num">84</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 85, "cur": 290003, "ev": "m", "k": "Printable", "sc": 85, "u": "U+0055 LATIN CAPITAL LETTER U"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 85, "cur": 290003, "ev": "m", "k": "Printable", "sc": 85, "u": "U+0055 LATIN CAPITAL LETTER U"}'>
 <canvas data-b="0000000000000F80F80F81F80F80F80700F00700F00700600700600700600300600700600700700700700700F00780F00380E003C1E003FFC001FF8000FF00000000000000000000"></canvas>      <span class="code-num">85</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 86, "cur": 290003, "ev": "m", "k": "Printable", "sc": 86, "u": "U+0056 LATIN CAPITAL LETTER V"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 86, "cur": 290003, "ev": "m", "k": "Printable", "sc": 86, "u": "U+0056 LATIN CAPITAL LETTER V"}'>
 <canvas data-b="0000000000000780F00FC1F80FC1F807C0F00380F00380F00380E003C0E003C1E003C1E001E1E001E3C001F7C000FF8000FF80007F00007F00003E00001C00000000000000000000"></canvas>      <span class="code-num">86</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 87, "cur": 290003, "ev": "m", "k": "Printable", "sc": 87, "u": "U+0057 LATIN CAPITAL LETTER W"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 87, "cur": 290003, "ev": "m", "k": "Printable", "sc": 87, "u": "U+0057 LATIN CAPITAL LETTER W"}'>
 <canvas data-b="0000000000000700E00F81F00F81F00781E00700E00700E00700E00701C00311C003B9C003FFC003FFC003FFC001FFC001FF8001FF8001FF8000E700004300000000000000000000"></canvas>      <span class="code-num">87</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 88, "cur": 290003, "ev": "m", "k": "Printable", "sc": 88, "u": "U+0058 LATIN CAPITAL LETTER X"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 88, "cur": 290003, "ev": "m", "k": "Printable", "sc": 88, "u": "U+0058 LATIN CAPITAL LETTER X"}'>
 <canvas data-b="0000000000000F81E00F81F00F81F003C1C001E38000E78000FF00003E00001C00003C00003E00007E0000E70000C3800183800381C00F81E00F81F00F81F00701F0000000000000"></canvas>      <span class="code-num">88</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 89, "cur": 290003, "ev": "m", "k": "Printable", "sc": 89, "u": "U+0059 LATIN CAPITAL LETTER Y"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 89, "cur": 290003, "ev": "m", "k": "Printable", "sc": 89, "u": "U+0059 LATIN CAPITAL LETTER Y"}'>
 <canvas data-b="0000000000000601E00F81F00F83F00783E003C3E001C7C000FF8000FF00007E00007C00003C00003C00003C00003C00003C00003C00003C00007E00003C00000000000000000000"></canvas>      <span class="code-num">89</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 90, "cur": 290003, "ev": "m", "k": "Printable", "sc": 90, "u": "U+005A LATIN CAPITAL LETTER Z"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 90, "cur": 290003, "ev": "m", "k": "Printable", "sc": 90, "u": "U+005A LATIN CAPITAL LETTER Z"}'>
 <canvas data-b="00000000000001FF8003FFC007FFC0079F80030F80000F00001E00003C0000380000700000E00000E00001C00003C0000380F007C3F007FFF007FFF003FFE0000000000000000000"></canvas>      <span class="code-num">90</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 91, "cur": 290003, "ev": "m", "k": "Printable", "sc": 91, "u": "U+005B LEFT SQUARE BRACKET"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 91, "cur": 290003, "ev": "m", "k": "Printable", "sc": 91, "u": "U+005B LEFT SQUARE BRACKET"}'>
 <canvas data-b="000000000000003F00007F0000FF0000FC0000E00000E00000E00000E00000E00000F00000F00000F00000F00000E00000F00000FE0000FF8000FF80007F00000000000000000000"></canvas>      <span class="code-num">91</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 92, "cur": 290003, "ev": "m", "k": "Printable", "sc": 92, "u": "U+005C REVERSE SOLIDUS"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 92, "cur": 290003, "ev": "m", "k": "Printable", "sc": 92, "u": "U+005C REVERSE SOLIDUS"}'>
 <canvas data-b="00000000000007000007000007800003C00003C00001E00001F00000F800007800007C00003E00001E00000F00000F800007800007C00003C00001C0000080000000000000000000"></canvas>      <span class="code-num">92</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 93, "cur": 290003, "ev": "m", "k": "Printable", "sc": 93, "u": "U+005D RIGHT SQUARE BRACKET"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 93, "cur": 290003, "ev": "m", "k": "Printable", "sc": 93, "u": "U+005D RIGHT SQUARE BRACKET"}'>
 <canvas data-b="00000000200000FF0000FF80007F80000780000780000780000780000780000780000780000780000780000780000780000780000F80007F8000FF8000FF00000000000000000000"></canvas>      <span class="code-num">93</span>
     </td>
-    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 94, "cur": 290003, "ev": "m", "k": "Printable", "sc": 94, "t": "Up arrow", "u": "U+2191 UPWARDS ARROW"}'
+    <td class="g-printable ev-manual" data-pop='{"attrs": [], "c": 94, "cur": 290003, "ev": "m", "k": "Printable", "sc": 94, "t": "Up arrow", "u": "U+2191 UPWARDS ARROW"}'>
 <canvas data-b="000000000000000000001000003C00007E0000FF8001FF0000FF00003C00003C00003C00003C00001C00003C00003C00003C00001C00000000000000000000000000000000000000"></canvas>      <span class="code-num">94</span>
     </td>
-    <td class="g-printable typed ev-manual" data-pop='{"attrs": [], "c": 95, "cur": 290003, "ev": "m", "k": "Printable", "sc": 95, "t": "Back arrow", "typed": ["\u2190"], "u": "U+2190 LEFTWARDS ARROW"}'
+    <td class="g-printable typed kb ev-manual" data-pop='{"attrs": [], "c": 95, "cur": 290003, "ev": "m", "k": "Printable", "sc": 95, "t": "Back arrow", "typed": ["\u2190"], "u": "U+2190 LEFTWARDS ARROW"}'>
 <canvas data-b="00000000000000000000000000000000000000000000C00001C00003F38007FFE007FFE003FFC001C00000C000000000000000000000000000000000000000000000000000000000"></canvas>      <span class="code-num">95</span>
     </td>
   </tr>
   <tr><th>6_</th>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 96, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 96, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">96</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 97, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 97, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">97</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 98, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 98, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">98</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 99, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 99, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">99</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 100, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 100, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">100</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 101, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 101, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">101</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 102, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 102, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">102</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 103, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 103, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">103</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 104, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 104, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">104</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 105, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 105, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">105</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 106, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 106, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">106</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 107, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 107, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">107</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 108, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 108, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">108</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 109, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 109, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">109</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 110, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 110, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">110</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 111, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 111, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">111</span>
     </td>
   </tr>
   <tr><th>7_</th>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 112, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 112, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">112</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 113, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 113, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">113</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 114, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 114, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">114</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 115, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 115, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">115</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 116, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 116, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">116</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 117, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 117, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">117</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 118, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 118, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">118</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 119, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 119, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">119</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 120, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 120, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">120</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 121, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 121, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">121</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 122, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 122, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">122</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 123, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 123, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">123</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 124, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 124, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">124</span>
     </td>
-    <td class="g-unused typed ev-manual" data-pop='{"attrs": [], "c": 125, "cur": 290003, "ev": "m", "k": "Not used", "typed": ["ALT MODE"], "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused typed kb ev-manual" data-pop='{"attrs": [], "c": 125, "cur": 290003, "ev": "m", "k": "Not used", "t": "ALT MODE", "typed": ["ALT MODE"], "un": "Sent by the ALT MODE key of the keyboard of 1963 (Teletype Bulletin 273B, figure 7-12); the Dartmouth systems read it as \"delete the line being typed\" [1] p. 16. What the printer does with it is not stated."}'>
+<span class="token">ALT MODE</span>
       <span class="code-num">125</span>
     </td>
-    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 126, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'
+    <td class="g-unused ev-manual" data-pop='{"attrs": [], "c": 126, "cur": 290003, "ev": "m", "k": "Not used", "un": "Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68"}'>
       <span class="code-num">126</span>
     </td>
-    <td class="g-control ev-manual" data-pop='{"asc": "ASCII control code DEL: Delete (also RUBOUT (Teletype))", "attrs": [], "c": 127, "ctl": [{"a": "Punched with all holes, ignored by the printer", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "RUB-OUT"}'
-<span class="token">DEL</span>
+    <td class="g-control act ev-manual" data-pop='{"asc": "ASCII control code DEL: Delete", "attrs": [], "c": 127, "ctl": [{"a": "Punched with all holes, ignored by the printer", "m": ""}], "cur": 290003, "ev": "m", "k": "Control code", "t": "RUB OUT"}'>
+<span class="token">RUB OUT</span>
       <span class="code-num">127</span>
     </td>
   </tr>
   </tbody>
 </table>
 </div>
-<p class="note legend"><span class="g-unused swatch-g"></span> not used (what it prints, if anything) ·
+<p class="note legend"><span class="swatch-g kb-yes"></span> can be typed on the keyboard ·
+  <span class="swatch-g kb-no"></span> cannot be typed ·
+  <span class="g-control swatch-g act-sw">ABC</span> control code with an action (its name is highlighted) ·
   <span class="g-token swatch-g"></span> token: shown as its keyword ·
-  <span class="g-control swatch-g"></span> control code ·
-  <span class="swatch-g corner-manual"></span> from the manual, not tested ·
+<span class="swatch-g own-mark"></span> a glyph of this set itself (the others come from the base set) ·  <span class="swatch-g corner-manual"></span> from the manual, not tested ·
   <span class="swatch-g corner-inferred"></span> inferred, not tested ·
-  <span class="swatch-g dot-typed"></span> the keys that give it are in the tooltip (from the keyboard codes) ·
-<span class="swatch-g own-mark"></span> a glyph of this set itself (the others come from the base set) ·  hover over a character for the details.</p>
+  Above: the glyph, or the name of the control code; below: the code in decimal. Click a cell for the details.</p>
 </div>
-</div>
-<h3>Differences between revisions <small>General Electric GE-235 · 1 code</small></h3>
-<div class="scroll">
-<table class="glyphs compare" data-width="24" data-height="24">
-  <thead><tr><th>Code</th><th class="cmp-head">Teletype ASR-33, US print head (reconstruction)</th><th class="cmp-head">Teletype ASR-33, UK print head (reconstruction)</th></tr></thead>
-  <tbody>
-  <tr><th>36 <small>$24</small></th>
-<td class=""><canvas data-b="000000000000003C0000FF0003FF8007FBC003B8C007380007B80003F80001FC0000FF80003F800039E00038E00038E00038E00639E007FFC007FF8001FE00001C00000000000000"></canvas></td><td class="own"><canvas data-b="00000000000000F80001FE00030F0003030003000003000001800001C00001F00001F80001F80000700000700001F00003F00007780007FFE007FFE003FFC000CF80000000000000"></canvas></td>  </tr>
-  </tbody>
-</table>
 </div>
 <h3 id="control-codes">Control codes <small>10</small></h3>
 <p class="note">The codes that do something instead of printing a glyph. Those that print one are in the grids above.</p>
@@ -1886,34 +1924,34 @@
   <thead><tr><th>Code</th><th>Name</th><th>Action</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
   <tbody>
   <tr class="grp-first">
-<td rowspan="1" class="nowrap"><b>4</b> <small>$04</small></td><td></td>    <td>Acts only through the optional function contacts</td>
+<td rowspan="1" class="nowrap"><b>4</b> <small>$04</small></td><td>EOT</td>    <td>Acts only through the optional function contacts</td>
 <td>Ignored by a standard ASR-33; machines with the optional function contacts behind the printer can drive an external relay with it.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr class="grp-first">
-<td rowspan="1" class="nowrap"><b>5</b> <small>$05</small></td><td></td>    <td>Starts the answerback drum</td>
+<td rowspan="1" class="nowrap"><b>5</b> <small>$05</small></td><td>WRU</td>    <td>Starts the answerback drum</td>
 <td>"Who Are You": the answerback drum, if fitted, sends up to 20 coded characters; on some machines it also stops the tape reader.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr class="grp-first">
 <td rowspan="1" class="nowrap"><b>7</b> <small>$07</small></td><td>BELL</td>    <td>Rings the bell</td>
 <td></td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr class="grp-first">
-<td rowspan="1" class="nowrap"><b>10</b> <small>$0A</small></td><td></td>    <td>Line feed</td>
+<td rowspan="1" class="nowrap"><b>10</b> <small>$0A</small></td><td>LINE FEED</td>    <td>Line feed</td>
 <td>Moves the paper up one line, the carriage stays where it is.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr class="grp-first">
-<td rowspan="1" class="nowrap"><b>13</b> <small>$0D</small></td><td></td>    <td>Carriage return</td>
+<td rowspan="1" class="nowrap"><b>13</b> <small>$0D</small></td><td>RETURN</td>    <td>Carriage return</td>
 <td>Moves the carriage back to column 1 without moving the paper.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr class="grp-first">
 <td rowspan="1" class="nowrap"><b>17</b> <small>$11</small></td><td></td>    <td>Starts the tape reader</td>
 <td></td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr class="grp-first">
-<td rowspan="1" class="nowrap"><b>18</b> <small>$12</small></td><td></td>    <td>Starts the tape punch</td>
+<td rowspan="1" class="nowrap"><b>18</b> <small>$12</small></td><td>TAPE</td>    <td>Starts the tape punch</td>
 <td>The punch perforates what is printed.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr class="grp-first">
-<td rowspan="1" class="nowrap"><b>19</b> <small>$13</small></td><td></td>    <td>Stops the tape reader</td>
+<td rowspan="1" class="nowrap"><b>19</b> <small>$13</small></td><td>X OFF</td>    <td>Stops the tape reader</td>
 <td></td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr class="grp-first">
-<td rowspan="1" class="nowrap"><b>20</b> <small>$14</small></td><td></td>    <td>Stops the tape punch</td>
+<td rowspan="1" class="nowrap"><b>20</b> <small>$14</small></td><td>TAPE (struck through)</td>    <td>Stops the tape punch</td>
 <td></td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   <tr class="grp-first">
-<td rowspan="1" class="nowrap"><b>127</b> <small>$7F</small></td><td>RUB-OUT</td>    <td>Punched with all holes, ignored by the printer</td>
+<td rowspan="1" class="nowrap"><b>127</b> <small>$7F</small></td><td>RUB OUT</td>    <td>Punched with all holes, ignored by the printer</td>
 <td>Punched on tape with all holes, to cancel a wrong character; the printer and the carriage ignore it.</td><td class="ev-col"><span class="evm evm-manual" title="Stated by a source, not tested">M</span></td></tr>
   </tbody>
 </table>
@@ -2594,7 +2632,7 @@
   </tbody>
 </table>
 </div>
-<p class="note legend"><span class="g-unused swatch-g"></span> code not used · hover over a cell, or click it, for the glyph, the attributes, the character codes that print it and the notes. Codes are in decimal.</p>
+<p class="note legend"><span class="g-unused swatch-g"></span> code not used · click a cell for the glyph, the attributes, the character codes that print it and the notes. Codes are in decimal.</p>
 </div>
 </dialog>
 <dialog class="panel" id="keys" aria-labelledby="keys-title">
@@ -2607,7 +2645,7 @@
 </div>
 </div>
 <p class="note legend">The keyboard is drawn after the scheme of its keycaps. The Plane menu chooses what the keys give: a mode of the keyboard (K mode...) or a modifier held (SHIFT, CTRL...). In the plane of the keycap the cell shows the legend of the key and its code; in the other planes the centre shows what the key gives (glyph, keyword or code) and the legend of the key is in the corner.
-  <span class="swatch-g k-mod"></span> modifier key · dashed: the key gives nothing in this plane · hover over a key, or click it, for all its planes and its position in the matrix of the hardware. The keys that are not on a drawing are listed below.</p>
+  <span class="swatch-g k-mod"></span> modifier key · dashed: the key gives nothing in this plane · click a key for all its planes and its position in the matrix of the hardware. The keys that are not on a drawing are listed below.</p>
 <h3>Keys without a drawing</h3><table>
   <thead><tr><th>Key</th><th>Modifier</th><th class="num">Code</th><th>Read with</th><th>Keyword</th><th>Notes</th></tr></thead>
   <tbody>
@@ -3150,8 +3188,8 @@ title="63: not assigned">
 </dialog>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798068204"></script>
-<script src="../static/search.js?v=1798068204"></script>
-<script src="../static/dialect.js?v=1798068204"></script>
+<script src="../static/search_index.js?v=1798137159"></script>
+<script src="../static/search.js?v=1798137159"></script>
+<script src="../static/dialect.js?v=1798137159"></script>
 </body>
 </html>

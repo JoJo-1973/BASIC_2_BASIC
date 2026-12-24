@@ -1,0 +1,21 @@
+old t639
+list
+
+
+T639    12:02   DEC 24, 2026
+
+10 PRINT +5
+20 PRINT 3*+2
+30 END
+
+run
+
+
+T639    12:02   DEC 24, 2026
+
+
+ILLEGAL FORMULA      IN 20 
+  
+  
+TIME   0 SECS.
+

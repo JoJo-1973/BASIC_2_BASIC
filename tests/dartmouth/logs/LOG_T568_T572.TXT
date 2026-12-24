@@ -1,0 +1,55 @@
+OLD T568
+RUN
+
+
+T568    11:45   DEC 18, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T569
+RUN
+
+
+T569    11:45   DEC 18, 2026
+
+ 0   
+  
+  
+TIME   0 SECS.
+
+OLD T570
+RUN
+
+
+T570    11:45   DEC 18, 2026
+
+ 5.00000 E 76 
+  
+  
+TIME   0 SECS.
+
+OLD T571
+RUN
+
+
+T571    11:45   DEC 18, 2026
+
+ 5.00000 E 76 
+  
+  
+TIME   0 SECS.
+
+OLD T572
+RUN
+
+
+T572    11:45   DEC 18, 2026
+
+ 1.00000 E 40 
+  
+  
+TIME   0 SECS.
+

@@ -1518,7 +1518,7 @@ CC_CONTROL = {   # code: (name in the manual or None, action, notes)
            "TESTED in Emma: the next character appears in column 0 of the same row."),
     0x85: ("Clear to end of screen", "Blanks from the cursor to the end of the screen.",
            "ROM routine `$0441-$0463` writes spaces up to the pointer in RB, then restores the cursor. TESTED in Emma (2026-12-04, COMX_clear_test.bas)."),
-    0x86: (None, "Moves the cursor one column to the left.",
+    0x86: ("CNTL + C", "Moves the cursor one column to the left.",
            "As output it moves the cursor one column to the left, like code 131. TESTED in Emma. The 80-column board treats it as a delete, see its layer."),
     0x0A: ("Line feed", "Moves the cursor down one row.",
            "Manual A.2 shows a graphic symbol for code 10, but the ROM treats it as a cursor move down, like code 130. The symbol is reachable only as a screen code. INFERRED from the ROM."),
@@ -1527,6 +1527,8 @@ CC_CONTROL = {   # code: (name in the manual or None, action, notes)
 }
 # Codes the 80-column board treats differently: the core rows are the 40-column ones (mode COLUMNS_40), the rows of the board are COLUMNS_80.
 CC_COLUMNS_40 = {2, 6, 8, 10, 12, 13, 17, 20, 0x84, 0x85, 0x86}
+CC_KEYBOARD_NAME = {0x87: "CNTL + S", 0x88: "Joystick up", 0x89: "Joystick right", 0x8A: "Joystick down", 0x8B: "Joystick left",
+                    0x8C: "CNTL + R", 0x8D: "DEL"}   # the key that gives the code (manual A.2, column "Read from keyboard")
 CC_KEYBOARD = {0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D}   # read from the keyboard (manual A.2): printed as glyphs by the ROM
 MODE_40_ID = ID + 4700
 
@@ -1551,7 +1553,7 @@ def character_code_rows():
                 name = chr(base) if base != 32 else "Space"
             sc = c
             if c in CC_KEYBOARD:
-                name = None
+                name = CC_KEYBOARD_NAME[c]
                 notes = "Manual A.2 lists it as a keyboard code, not as an output code; the ROM print routine (codes `$87` and above skip the control table, test at `$0278`) prints its glyph."
         elif c in CC_CONTROL:
             kind = "CONTROL"; sc = None

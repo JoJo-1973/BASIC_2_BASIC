@@ -1,0 +1,310 @@
+OLD T244
+RUN
+
+
+T244    14:33   DEC  6, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T245
+RUN
+
+
+T245    14:33   DEC  6, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T246
+RUN
+
+
+T246    14:33   DEC  6, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T247
+RUN
+
+
+T247    14:33   DEC  6, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T248
+RUN
+
+
+T248    14:33   DEC  6, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T249
+RUN
+
+
+T249    14:33   DEC  6, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T250
+RUN
+
+
+T250    14:34   DEC  6, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T251
+RUN
+
+
+T251    14:34   DEC  6, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T252
+RUN
+
+
+T252    14:34   DEC  6, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T253
+RUN
+
+
+T253    14:34   DEC  6, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T254
+RUN
+
+
+T254    14:34   DEC  6, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T255
+RUN
+
+
+T255    14:34   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T256
+RUN
+
+
+T256    14:34   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T 257
+
+PROGRAM NOT SAVED--T 257
+RUN
+
+
+T 257   14:34   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T258
+RUN
+
+
+T258    14:35   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T259
+RUN
+
+
+T259    14:35   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T260
+RUN
+
+
+T260    14:35   DEC  6, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T261
+RUN
+
+
+T261    14:35   DEC  6, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T262
+RUN
+
+
+T262    14:35   DEC  6, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+

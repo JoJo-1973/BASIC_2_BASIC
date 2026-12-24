@@ -1,0 +1,200 @@
+OLD T172
+RUN
+
+
+T172    13:32   DEC  1, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+(NOTA PER LA CHAT DI TEST: HO DOVUTO INTERROMPERE IL SIMULATORE PERCHE' ANDAVA IN UN LOOP INFINITO)

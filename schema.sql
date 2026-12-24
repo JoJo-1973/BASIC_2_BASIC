@@ -670,7 +670,7 @@ CREATE TABLE character_code (
     redefines_id  INTEGER REFERENCES character_code(id),
     CHECK ((layer_id IS NULL) <> (firmware_id IS NULL)),
     CHECK (kind <> 'PRINTABLE' OR is_token = 1 OR screen_code IS NOT NULL),
-    CHECK (kind = 'CONTROL' OR action IS NULL),
+    CHECK (kind IN ('CONTROL','PRINTABLE') OR action IS NULL),   -- a printable code can also have an effect (Altair BASIC: @ cancels the line)
     CHECK (kind = 'UNUSED' OR unused_behaviour IS NULL),
     CHECK (is_token = 1 OR keyword_id IS NULL),
     CHECK (unused_behaviour IS NOT 'DEFAULT_GLYPH' OR screen_code IS NOT NULL)
@@ -682,7 +682,7 @@ CREATE TABLE ascii_control (
     code          INTEGER PRIMARY KEY CHECK (code BETWEEN 0 AND 31 OR code = 127),
     abbreviation  TEXT    NOT NULL UNIQUE,            -- 'NUL', 'BEL', 'ESC', 'DEL'
     name          TEXT    NOT NULL,                   -- 'Null', 'Bell', 'Escape', 'Delete'
-    aliases       TEXT,                               -- other names: 'XON', 'ALT MODE (Teletype)', 'RUBOUT (Teletype)'
+    aliases       TEXT,                               -- other names in general use: 'XON', 'TAB', 'RETURN' (no machine names)
     notes         TEXT
 ) STRICT;
 
@@ -1060,6 +1060,9 @@ CREATE TABLE screen_code (
     -- code_attribute (scope FOLLOWING) and the character set it selects in selects_charset_id.
     hw_interpreted INTEGER NOT NULL DEFAULT 0 CHECK (hw_interpreted IN (0,1)),
     hw_effect   TEXT,
+    -- Name of the screen code when it is not enough to show the printed character (user rule 2026-12-24, D-0398): a hardware-interpreted
+    -- code (NEWLINE, CR) or a code with no glyph of its own; the owner decides it, nothing is invented. NULL = the printed character.
+    name        TEXT,
     selects_charset_id INTEGER REFERENCES charset(id),  -- the set the glyphs that follow in the row are taken from (SAA5050 graphics)
     -- When several character codes print this screen code (Commodore), the one the popup of the glyph shows first. It is NOT
     -- the lowest code. NULL = not chosen. Must be a character code of the machine whose screen_code is this one

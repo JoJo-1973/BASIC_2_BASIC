@@ -22,7 +22,7 @@ The rule is written as a whitelist in the root `.gitignore`. A new file in a sub
 | `apple1/` | nothing | manuals, disassemblies (`.asm`, `.s`), ROM listing, images, the MM5740 keyboard table, the ROM images in `images/` |
 | `comx35/` | analyses `*.md`, tables `*.csv`, test programs `*.bas` and `*_keyfile.txt`, emulator screenshots `ctone_*.png` | manuals (PDF; two of them are over the 100 MB limit of GitHub), page scans in `_pagine/` |
 | `datasheets/` | nothing | datasheets of CPUs, video and I/O chips |
-| `dartmouth/` | `D30_vs_DTSSWin.md`, the DTSS-Win logs `DTSS-Win_LOG_*.txt` | manuals, listings `BA-1.txt` to `BA-3.txt` and `D-30 Exec.txt`, `BASICCOMPILER.TRU`, `DTSS.EXE`, `teletype.ttf`, images |
+| `dartmouth/` | `D30_vs_DTSSWin.md` (the DTSS-Win logs are in `tests/dartmouth/logs/exploration/`) | manuals, listings `BA-1.txt` to `BA-3.txt` and `D-30 Exec.txt`, `BASICCOMPILER.TRU`, `DTSS.EXE`, `teletype.ttf`, images |
 | `fx700p/` | nothing | manuals, saved web pages, `bas2fx70/`, `casutil/`, `basic-compare.ods`, `fx700p_charset.png` |
 | `lineage/` | everything | nothing |
 | `unicode/` | the UCD text files, `pua-b2b.txt`, `pua-b2b-approx.txt`, the project's tables `x-fx700p.txt`, `x-comx35-40col.txt`, `x-comx35-80col-v1.0.txt`, `x-comx35-80col-v1.1.txt` | the proposal documents (`*-terminals-*.pdf`), `x-zx80.txt` and `x-petscii82.txt` (see below) |

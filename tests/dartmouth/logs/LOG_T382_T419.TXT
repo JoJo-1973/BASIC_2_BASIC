@@ -1,0 +1,462 @@
+OLD T382
+RUN
+
+
+T382    23:48   DEC 17, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T383
+RUN
+
+
+T383    23:49   DEC 17, 2026
+
+
+UNDEFINED NUMBER  
+  
+  
+TIME   0 SECS.
+
+OLD T384
+RUN
+
+
+T384    23:49   DEC 17, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T385
+RUN
+
+
+T385    23:49   DEC 17, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T386
+RUN
+
+
+T386    23:49   DEC 17, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T387
+RUN
+
+
+T387    23:49   DEC 17, 2026
+
+
+UNDEFINED NUMBER  
+  
+  
+TIME   0 SECS.
+
+OLD T388
+RUN
+
+
+T388    23:49   DEC 17, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T389
+RUN
+
+
+T389    23:49   DEC 17, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T390
+RUN
+
+
+T390    23:49   DEC 17, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T391
+RUN
+
+
+T391    23:49   DEC 17, 2026
+
+
+UNDEFINED NUMBER  
+  
+  
+TIME   0 SECS.
+
+OLD T392
+RUN
+
+
+T392    23:49   DEC 17, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T393
+RUN
+
+
+T393    23:49   DEC 17, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T394
+RUN
+
+
+T394    23:50   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T395
+RUN
+
+
+T395    23:50   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T396
+RUN
+
+
+T396    23:50   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T397
+RUN
+
+
+T397    23:50   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T398
+RUN
+
+
+T398    23:50   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T399
+RUN
+
+
+T399    23:50   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T400
+RUN
+
+
+T400    23:50   DEC 17, 2026
+
+ 1.     
+-1.     
+ 0   
+  
+  
+TIME   0 SECS.
+
+OLD T401
+RUN
+
+
+T401    23:50   DEC 17, 2026
+
+ 1   
+-1.     
+-3.66895 E-6  
+  
+  
+TIME   0 SECS.
+
+OLD T402
+RUN
+
+
+T402    23:50   DEC 17, 2026
+
+ 5   
+ 0   
+ 5   
+  
+  
+TIME   0 SECS.
+
+OLD T403
+RUN
+
+
+T403    23:50   DEC 17, 2026
+
+ .746478
+ .196324
+ 4.12519 E-2  
+  
+  
+TIME   0 SECS.
+
+OLD T404
+RUN
+
+
+T404    23:50   DEC 17, 2026
+
+
+SQUARE ROOT OF NEGATIVE NUMBER IN  10     
+ 1.73205
+ 0   
+ 2.23607
+  
+  
+TIME   0 SECS.
+
+OLD T405
+RUN
+
+
+T405    23:50   DEC 17, 2026
+
+ 0   
+ 10  
+ 1.41421
+  
+  
+TIME   0 SECS.
+
+OLD T406
+RUN
+
+
+T406    23:51   DEC 17, 2026
+
+ 1   
+ 2.71828
+ 3.72008 E-44 
+  
+  
+TIME   0 SECS.
+
+OLD T407
+RUN
+
+
+T407    23:51   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T408
+RUN
+
+
+T408    23:51   DEC 17, 2026
+
+
+UNDEFINED FUNCTION  
+  
+  
+TIME   0 SECS.
+
+OLD T409
+RUN
+
+
+T409    23:51   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T410
+RUN
+
+
+T410    23:51   DEC 17, 2026
+
+
+UNDEFINED FUNCTION  
+  
+  
+TIME   0 SECS.
+
+OLD T411
+RUN
+
+
+T411    23:51   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T412
+RUN
+
+
+T412    23:51   DEC 17, 2026
+
+
+UNDEFINED FUNCTION  
+  
+  
+TIME   0 SECS.
+
+OLD T413
+RUN
+
+
+T413    23:51   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T414
+RUN
+
+
+T414    23:51   DEC 17, 2026
+
+
+UNDEFINED FUNCTION  
+  
+  
+TIME   0 SECS.
+
+OLD T415
+RUN
+
+
+T415    23:51   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T416
+RUN
+
+
+T416    23:51   DEC 17, 2026
+
+
+UNDEFINED FUNCTION  
+  
+  
+TIME   0 SECS.
+
+OLD T417
+RUN
+
+
+T417    23:51   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T418
+RUN
+
+
+T418    23:52   DEC 17, 2026
+
+
+UNDEFINED FUNCTION  
+  
+  
+TIME   0 SECS.
+
+OLD T419
+RUN
+
+
+T419    23:52   DEC 17, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

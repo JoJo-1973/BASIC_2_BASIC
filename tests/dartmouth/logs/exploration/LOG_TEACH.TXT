@@ -1,0 +1,29 @@
+OLD PIE***
+LIST
+
+
+PIE***  16:14   DEC  1, 2026
+
+10 GO TO 10
+20 END
+
+REN PIE
+LIST
+
+
+PIE     16:14   DEC  1, 2026
+
+10 GO TO 10
+20 END
+
+TEST
+
+
+PIE     16:15   DEC  1, 2026
+
+
+PROGRAM OVER TIME LIMIT. TEST ABORTED IN  10     
+  
+  
+TIME   1 MINS.  4 SECS.
+

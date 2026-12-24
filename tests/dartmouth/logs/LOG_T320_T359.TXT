@@ -1,0 +1,477 @@
+OLD T320
+RUN
+
+
+T320    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T321
+RUN
+
+
+T321    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T322
+RUN
+
+
+T322    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T323
+RUN
+
+
+T323    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T324
+RUN
+
+
+T324    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T325
+RUN
+
+
+T325    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T326
+RUN
+
+
+T326    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T327
+RUN
+
+
+T327    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T328
+RUN
+
+
+T328    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T329
+RUN
+
+
+T329    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T330
+RUN
+
+
+T330    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T331
+RUN
+
+
+T331    23:44   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T332
+RUN
+
+
+T332    23:45   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T333
+RUN
+
+
+T333    23:45   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T334
+RUN
+
+
+T334    23:45   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T335
+RUN
+
+
+T335    23:45   DEC 14, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T336
+RUN
+
+
+T336    23:45   DEC 14, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T337
+RUN
+
+
+T337    23:45   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T338
+RUN
+
+
+T338    23:45   DEC 14, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T339
+RUN
+
+
+T339    23:45   DEC 14, 2026
+
+YES  
+  
+  
+TIME   0 SECS.
+
+OLD T340
+RUN
+
+
+T340    23:45   DEC 14, 2026
+
+YES  
+  
+  
+TIME   0 SECS.
+
+OLD T341
+RUN
+
+
+T341    23:45   DEC 14, 2026
+
+NO  
+  
+  
+TIME   0 SECS.
+
+OLD T342
+RUN
+
+
+T342    23:45   DEC 14, 2026
+
+
+ILLEGAL FORMULA      IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T343
+RUN
+
+
+T343    23:45   DEC 14, 2026
+
+
+ILLEGAL FORMULA      IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T344
+RUN
+
+
+T344    23:45   DEC 14, 2026
+
+
+ILLEGAL FORMULA      IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T345
+RUN
+
+
+T345    23:45   DEC 14, 2026
+
+YES  
+  
+  
+TIME   0 SECS.
+
+OLD T346
+RUN
+
+
+T346    23:46   DEC 14, 2026
+
+YES  
+  
+  
+TIME   0 SECS.
+
+OLD T347
+RUN
+
+
+T347    23:46   DEC 14, 2026
+
+NO  
+  
+  
+TIME   0 SECS.
+
+OLD T348
+RUN
+
+
+T348    23:46   DEC 14, 2026
+
+
+ILLEGAL FORMULA      IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T349
+RUN
+
+
+T349    23:46   DEC 14, 2026
+
+
+ILLEGAL FORMULA      IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T350
+RUN
+
+
+T350    23:46   DEC 14, 2026
+
+
+ILLEGAL FORMULA      IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T351
+RUN
+
+
+T351    23:46   DEC 14, 2026
+
+ 1.00000 E 76 
+ 0   
+  
+  
+TIME   0 SECS.
+
+OLD T352
+RUN
+
+
+T352    23:46   DEC 14, 2026
+
+ 0   
+  
+  
+TIME   0 SECS.
+
+OLD T353
+RUN
+
+
+T353    23:46   DEC 14, 2026
+
+ 0   
+ 0   
+  
+  
+TIME   0 SECS.
+
+OLD T354
+RUN
+
+
+T354    23:46   DEC 14, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T355
+RUN
+
+
+T355    23:46   DEC 14, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T356
+RUN
+
+
+T356    23:46   DEC 14, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T 357
+
+PROGRAM NOT SAVED--T 357
+RUN
+
+
+T 357   23:46   DEC 14, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T357
+RUN
+
+
+T357    23:47   DEC 14, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T358
+RUN
+
+
+T358    23:47   DEC 14, 2026
+
+ 2   
+  
+  
+TIME   0 SECS.
+
+OLD T359
+RUN
+
+
+T359    23:47   DEC 14, 2026
+
+  
+  
+TIME   0 SECS.
+

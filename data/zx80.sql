@@ -270,7 +270,7 @@ INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 188, 188);
 INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 189, 189);
 INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 190, 190);
 INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 191, 191);
-INSERT INTO screen_code (machine_id, code, glyph_code, hw_interpreted, hw_effect) VALUES (1, 118, NULL, 1, 'NEWLINE: ends a line of the display file; the rest of the screen line stays blank.');
+INSERT INTO screen_code (machine_id, code, glyph_code, name, hw_interpreted, hw_effect) VALUES (1, 118, NULL, 'NEWLINE', 1, 'NEWLINE: ends a line of the display file; the rest of the screen line stays blank.');
 
 INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'PROGRAM', 'PROGRAM_START', 'START', NULL, NULL, NULL, 16424, 'First byte of the first line.', 'The program follows the 40 ($28) system variables; the start is fixed.', 'INFERRED');
 INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'PROGRAM', 'VARS', 'END', 16392, 2, 'LITTLE', NULL, 'First byte after the last program line (= start of the variables).', 'No end marker in the program: the end is the start of the variables.', 'INFERRED');
@@ -501,7 +501,7 @@ INSERT INTO keyword (id, layer_id, text, notes) VALUES (46, 1, 'STR$', NULL);
 INSERT INTO keyword (id, layer_id, text, notes) VALUES (47, 1, 'TL$', NULL);
 INSERT INTO keyword (id, layer_id, text, notes) VALUES (48, 1, 'USR', NULL);
 INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 0, 'TESTED', 'PRINTABLE', 0);
-INSERT INTO character_code (layer_id, code, evidence, kind, action, notes) VALUES (1, 1, 'TESTED', 'CONTROL', 'Ends a string', 'PRINT CHR$(1) prints nothing. It is also the byte with which typed quotes are stored in the program. The printable quote is code $D4.');
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action, notes) VALUES (1, 1, 'TESTED', 'CONTROL', 'Quote', 'Ends a string', 'PRINT CHR$(1) prints nothing. It is also the byte with which typed quotes are stored in the program. The printable quote is code $D4.');
 INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 2, 'TESTED', 'PRINTABLE', 2);
 INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 3, 'TESTED', 'PRINTABLE', 3);
 INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 4, 'TESTED', 'PRINTABLE', 4);

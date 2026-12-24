@@ -57,14 +57,14 @@ POINTERS = [  # name, kind, (address, size) or fixed value, points_to, evidence
 CTRL = "$%02X (%d)"
 # control codes whose meaning changes with the board: (code, kind, action, name, notes)
 CHARCODES = [
-    (2, "CONTROL", "Toggles the inverse mask.", None, "In the 40-column BASIC this code prints graphic symbol 2."),
-    (6, "CONTROL", "Toggles the keyword mode.", None, "In keyword mode [[CNTL]] + [[A]] to [[Z]] type words. Not in the manual."),
-    (8, "CONTROL", "Clears the screen and moves the cursor to the top left.", None, None),
-    (10, "CONTROL", "Moves the cursor down one row, scrolling at the bottom.", None, None),
-    (12, "CONTROL", "Toggles the case mask (shift lock).", None, None),
-    (13, "CONTROL", "Moves the cursor to column 0 of the same row.", None, None),
-    (17, "CONTROL", "Restores the 40-column hooks.", None, None),
-    (20, "CONTROL", "Runs the built-in test.", None, "The loop ends on [[CNTL]] + [[Q]]."),
+    (2, "CONTROL", "Toggles the inverse mask.", "Inverse toggle", "In the 40-column BASIC this code prints graphic symbol 2."),
+    (6, "CONTROL", "Toggles the keyword mode.", "Keyword mode toggle", "In keyword mode [[CNTL]] + [[A]] to [[Z]] type words. Not in the manual."),
+    (8, "CONTROL", "Clears the screen and moves the cursor to the top left.", "Clear screen", None),
+    (10, "CONTROL", "Moves the cursor down one row, scrolling at the bottom.", "Line feed", None),
+    (12, "CONTROL", "Toggles the case mask (shift lock).", "Shift lock toggle", None),
+    (13, "CONTROL", "Moves the cursor to column 0 of the same row.", "Carriage return", None),
+    (17, "CONTROL", "Restores the 40-column hooks.", "40 columns", None),
+    (20, "CONTROL", "Runs the built-in test.", "Self test", "The loop ends on [[CNTL]] + [[Q]]."),
     (132, "UNUSED", None, None, "Not handled by the output routine of the board: written to the screen as a glyph."),
     (133, "UNUSED", None, None, "Not handled by the output routine of the board: written to the screen as a glyph."),
     (134, "CONTROL", "Moves one column left and writes a space.", "Delete", None),

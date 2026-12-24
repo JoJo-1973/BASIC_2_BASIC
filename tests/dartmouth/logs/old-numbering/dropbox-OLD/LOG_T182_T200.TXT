@@ -1,0 +1,237 @@
+OLD T182
+RUN
+
+
+T182    13:35   DEC  1, 2026
+
+ 1              2              3              4              5   
+ 6   
+  
+  
+TIME   0 SECS.
+
+OLD T183
+RUN
+
+
+T183    13:35   DEC  1, 2026
+
+
+SQUARE ROOT OF NEGATIVE NUMBER IN  10     
+ 2   
+ 2   
+  
+  
+TIME   0 SECS.
+
+OLD T184
+RUN
+
+
+T184    13:35   DEC  1, 2026
+
+
+LOG OF NEGATIVE NUMBER IN  10     
+ .693147
+ .693147
+  
+  
+TIME   0 SECS.
+
+OLD T185
+RUN
+
+
+T185    13:35   DEC  1, 2026
+
+-7   
+ 7   
+ 0   
+  
+  
+TIME   0 SECS.
+
+OLD T186
+RUN
+
+
+T186    13:35   DEC  1, 2026
+
+ 1   
+ 0   
+  
+  
+TIME   0 SECS.
+
+OLD T187
+RUN
+
+
+T187    13:35   DEC  1, 2026
+
+
+ZERO TO A NEGATIVE POWER IN  30     
+ 5.78960 E 76 
+ 2   
+  
+  
+TIME   0 SECS.
+
+OLD T188
+RUN
+
+
+T188    13:35   DEC  1, 2026
+
+-8   
+ 4   
+  
+  
+TIME   0 SECS.
+
+OLD T189
+RUN
+
+
+T189    13:35   DEC  1, 2026
+
+
+ABSOLUTE VALUE RAISED TO POWER IN  30     
+ 1.41421
+ 1.41421
+  
+  
+TIME   0 SECS.
+
+OLD T190
+RUN
+
+
+T190    13:35   DEC  1, 2026
+
+ .25    
+  
+  
+TIME   0 SECS.
+
+OLD T191
+RUN
+
+
+T191    13:36   DEC  1, 2026
+
+ 1   
+ 0   
+ 5   
+ 2   
+  
+  
+TIME   0 SECS.
+
+OLD T192
+RUN
+
+
+T192    13:36   DEC  1, 2026
+
+ 0   
+ 1.65164 E 38 
+ 4.48961 E 38 
+ 8.19401 E-40 
+  
+  
+TIME   0 SECS.
+
+OLD T193
+RUN
+
+
+T193    13:36   DEC  1, 2026
+
+ 1.73205
+  
+  
+TIME   0 SECS.
+
+OLD T194
+RUN
+
+
+T194    13:36   DEC  1, 2026
+
+ 3.14159
+ .841471
+ .540302
+ 1.     
+  
+  
+TIME   0 SECS.
+
+OLD T195
+RUN
+
+
+T195    13:36   DEC  1, 2026
+
+ 1.00000 E 38 
+ 1.00000 E 39 
+ 1.00000 E 40 
+  
+  
+TIME   0 SECS.
+
+OLD T196
+RUN
+
+
+T196    13:36   DEC  1, 2026
+
+ 1.00000 E 39 
+  
+  
+TIME   0 SECS.
+
+OLD T197
+RUN
+
+
+T197    13:36   DEC  1, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T198
+RUN
+
+
+T198    13:36   DEC  1, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T199
+RUN
+
+
+T199    13:36   DEC  1, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T200
+RUN
+
+
+T200    13:36   DEC  1, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+

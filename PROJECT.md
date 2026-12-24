@@ -29,7 +29,7 @@ This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/IN
 | Interfaccia web | `build_site.py`, `templates/`, `static/`, `render_syntax.py`, `docs/STYLE_SITE.md`, `tests/site_rules.py` |
 | Tassonomia | `taxonomy/`, `data/sources/lineage/*.csv`, `data/lineage.py` |
 | Dartmouth | `data/dartmouth.py`, `data/sources/dartmouth/`, dossier `docs/systems/dartmouth*.md` |
-| Disassemblatore GE-235 | `tools/gecos/`, `tests/dartmouth/emulator/`, dossier `docs/systems/ge235*.md` (`tests/dartmouth/EMULATOR_COMPARE.md` is kept by Test) |
+| Disassemblatore GE-235 | `tools/gecos/` (disassembler, tables, checks, shims with the old emulator names; the emulator itself is in `tools/emulators/ge235/`, kept by Emulatori), `tests/dartmouth/emulator/`, dossier `docs/systems/ge235*.md` (`tests/dartmouth/EMULATOR_COMPARE.md` is kept by Test) |
 | COMX-35 | `data/comx35*.py`, `data/sources/comx35/`, `docs/systems/comx35.md` |
 | Apple I, Altair | `data/apple1.py`, `data/altair.py`, their `data/sources/` folders and dossiers |
 | GitHub/SQL | `data/sources/` as a whole (what is kept, what is public), `.gitignore`, `.gitattributes`, repository and GitHub Pages; each system chat keeps writing its own subfolder |

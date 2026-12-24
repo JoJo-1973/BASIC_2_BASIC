@@ -1,0 +1,233 @@
+OLD T061
+RUN
+
+
+T061    11:23   DEC  1, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+NOT MATCHED WITH FOR IN 20 
+  
+  
+TIME   0 SECS.
+
+OLD T062
+RUN
+
+
+T062    11:23   DEC  1, 2026
+
+
+TOO  MANY  LOOPS     IN 530
+NOT MATCHED WITH FOR IN 540
+  
+  
+TIME   0 SECS.
+
+OLD T063
+RUN
+
+
+T063    11:23   DEC  1, 2026
+
+
+FOR WITHOUT NEXT    
+  
+  
+TIME   0 SECS.
+
+OLD T064
+RUN
+
+
+T064    11:24   DEC  1, 2026
+
+
+NOT MATCHED WITH FOR IN 20 
+FOR WITHOUT NEXT    
+  
+  
+TIME   0 SECS.
+
+OLD T065
+RUN
+
+
+T065    11:24   DEC  1, 2026
+
+
+ILLEGAL  VARIABLE    IN 20 
+FOR WITHOUT NEXT    
+  
+  
+TIME   0 SECS.
+
+OLD T066
+RUN
+
+
+T066    11:24   DEC  1, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T067
+RUN
+
+
+T067    11:24   DEC  1, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T068
+RUN
+
+
+T068    11:24   DEC  1, 2026
+
+
+UNDEFINED NUMBER  99
+  
+  
+TIME   0 SECS.
+
+OLD T069
+RUN
+
+
+T069    11:24   DEC  1, 2026
+
+
+NO DATA             
+  
+  
+TIME   0 SECS.
+
+OLD T070
+RUN
+
+
+T070    11:24   DEC  1, 2026
+
+
+ILLEGAL  VARIABLE    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T071
+RUN
+
+
+T071    11:24   DEC  1, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+OLD T072
+RUN
+
+
+T072    11:24   DEC  1, 2026
+
+
+RETURN BEFORE GOSUB IN  10     
+  
+  
+TIME   0 SECS.
+
+OLD T073
+RUN
+
+
+T073    11:24   DEC  1, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T074
+RUN
+
+
+T074    11:24   DEC  1, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T075
+RUN
+
+
+T075    11:24   DEC  1, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T076
+RUN
+
+
+T076    11:25   DEC  1, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T077
+RUN
+
+
+T077    11:25   DEC  1, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T078
+RUN
+
+
+T078    11:25   DEC  1, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T079
+RUN
+
+
+T079    11:25   DEC  1, 2026
+
+  
+  
+TIME   1 SECS.
+
+OLD T080
+RUN
+
+
+T080    11:25   DEC  1, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

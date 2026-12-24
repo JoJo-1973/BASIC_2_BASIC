@@ -44,8 +44,11 @@ Applied to what passed on DTSS-Win (compiler of Feb 1965): 32 examples (plus ide
 
 Tassonomia added the lineage node "Telebasic rev. 1" (code DARTMOUTH_TELEBASIC_REV_1, VERSION, 1965, between the 2nd and 3rd edition, reservation 21) with a SAME_HARDWARE relation to CARD_BASIC. DTSS-Win and the D-30 Executive stay out of the tree and relations (simulator/firmware, not dialects). TEACH is a note only. The note of source [7] in `dartmouth.py` carries the cross-reference; no dialect was created for the compiler. The placement is not contradicted (240-line limit matches the table-f reading). Pending for Tassonomia: date/cause of the "Changed for TEACH" change if found.
 
+## DTSS-Win edge cases for the GE-235 emulator
+
+The model of DTSS.EXE (executive, line handling, limits, run time, the unexplained cases: no END, DATA over 64 values, characters 83-84) is in `dtss-model.md`.
+
 ## Open
 
 - T004 / T027: decided on 2026-12-06 (D-0083): the expected value stays the manual's and the DTSS-Win difference stays in the notes. Closed.
-- DATA over 64 values and programs without END: see `ge235.md`.
-- The database was rebuilt on 2026-12-06 (09:48), after the last change of `data/dartmouth.py` (2026-12-05): nothing pending.
+- DATA over 64 values and programs without END: see `dtss-model.md` and `ge235.md`.

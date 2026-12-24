@@ -242,7 +242,7 @@
 <p class="note legend"><span class="g-token swatch-g"></span> byte used as a token ·
   <span class="swatch-g g-internal"></span> internal token (marker written by the tokenizer, not a keyword) ·
   <span class="swatch-g g-unimpl"></span> token of a command that is not implemented (see its page) ·
-  ×n: the byte is used n times, depending on the context (hover for each) · only the rows in use are shown.</p>
+  ×n: the byte is used n times, depending on the context (click for each) · only the rows in use are shown.</p>
 {% endcall %}
 {% endif %}
 
@@ -450,17 +450,19 @@
 {% if g.s.selection %}<p class="note">Selected by: {{ g.s.selection|mdi }}.</p>{% endif %}
 {% if g.base %}
 <p class="glyph-options">
-  {% if g.base %}<label><input type="checkbox" data-only-diff="glyphs-{{ g.s.id }}"> only the glyphs that differ from the base set</label>{% endif %}
+  {% if g.base %}<label><input type="checkbox" data-only-diff="glyphs-{{ g.s.id }}" checked> only the glyphs that differ from the base set</label>{% endif %}
 </p>
 {% endif %}
 <div class="scroll">
-<table class="glyphs" id="glyphs-{{ g.s.id }}" data-width="{{ g.size[0] }}" data-height="{{ g.size[1] }}"{% if colour_note.get(g.s.id) %} data-cb="{{ colour_note[g.s.id] }}"{% endif %}{{ cs_attr.get(g.s.id, '') }}{% if cut %} data-cut="{{ cut[0] }}"{% endif %}>
+{% set fmt2 = fmt2_machines is none or g.machine.code in fmt2_machines %}
+<table class="glyphs{% if fmt2 %} fmt2{% endif %}{% if g.base %} only-diff{% endif %}" id="glyphs-{{ g.s.id }}" data-width="{{ g.size[0] }}" data-height="{{ g.size[1] }}"{% if colour_note.get(g.s.id) %} data-cb="{{ colour_note[g.s.id] }}"{% endif %}{{ cs_attr.get(g.s.id, '') }}{% if cut %} data-cut="{{ cut[0] }}"{% endif %}>
   <thead><tr><th></th>{% for i in range(16) %}<th>_{{ '%X'|format(i) }}</th>{% endfor %}</tr></thead>
   <tbody>
   {% for row in g.rows %}
   <tr><th>{{ '%X'|format(row[0].code // 16) }}_</th>
     {% for c in row %}
-    <td class="g-{{ c.kind|lower }}{% if c.own %} own{% endif %}{% if c.typed %} typed{% endif %}{% if c.evidence and c.evidence != 'TESTED' %} ev-{{ c.evidence|lower }}{% endif %}" data-pop='{{ {
+    {% set acts = (control_by_code.get(c.code, []) if c.kind == 'CONTROL' else [])|selectattr('a')|list %}
+    <td class="g-{{ c.kind|lower }}{% if c.own %} own{% endif %}{% if c.typed %} typed{% endif %}{% if fmt2 %}{% if c.typed %} kb{% endif %}{% if acts %} act{% endif %}{% endif %}{% if c.evidence and c.evidence != 'TESTED' %} ev-{{ c.evidence|lower }}{% endif %}" data-pop='{{ {
    "c": c.code,
    "t": c.code_name or c.name or "",
    "k": {"PRINTABLE": "Printable", "UNUSED": "Not used", "TOKEN": "Token", "CONTROL": "Control code"}.get(c.kind, ""),
@@ -474,17 +476,19 @@
    "asc": c.ascii.title if c.ascii else "",
    "kw": c.token_text or "" if c.kind == "TOKEN" else "",
    "ctl": control_by_code.get(c.code, []) if c.kind == "CONTROL" else [],
+   "ac": (c.action or "") if c.kind in ("PRINTABLE", "UNUSED") else "",
    "col": ({"rgb": c.color_rgb, "name": c.color_name or ""} if c.color_rgb else none),
    "ev": {"TESTED": "t", "MANUAL": "m", "INFERRED": "i"}.get(c.evidence, ""),
    "attrs": c.attrs or [],
    "alt": set_alts.get(g.machine.id, {}).get(g.s.id, {}).get(c.code, []),
    "cur": g.s.id
- }|slim|tojson }}'
+ }|slim|tojson }}'>
       {% if c.kind == 'TOKEN' %}<span class="token">{{ c.token_text or '' }}</span>
-      {% elif c.kind == 'CONTROL' %}<span class="token">{{ c.ascii.abbreviation if c.ascii else (c.code_name or 'ctrl') }}</span>
+      {% elif c.kind == 'CONTROL' %}<span class="token">{% if fmt2 %}{{ (c.code_name or c.name) or (c.ascii.abbreviation if c.ascii else '?') }}{% else %}{{ c.ascii.abbreviation if c.ascii else (c.code_name or 'ctrl') }}{% endif %}</span>
+      {% elif fmt2 and not c.bitmap and (c.code_name or c.name or c.ascii) %}<span class="token">{{ (c.code_name or c.name) or c.ascii.abbreviation }}</span>
       {% elif c.bitmap %}<canvas data-b="{{ c.bitmap }}"{% if c.inverse %} data-inverse="1"{% endif %}{% if c.color_rgb %} data-color="{{ c.color_rgb }}"{% endif %}></canvas>{% endif %}
       <span class="code-num">{{ c.code }}</span>
-      {% if c.ascii and c.kind != 'CONTROL' %}<span class="ascii-ab">{{ c.ascii.abbreviation }}</span>{% endif %}
+      {% if c.ascii and c.kind != 'CONTROL' and not fmt2 %}<span class="ascii-ab">{{ c.ascii.abbreviation }}</span>{% endif %}
     </td>
     {% endfor %}
   </tr>
@@ -501,31 +505,25 @@
   <p class="note"><a href="{{ root }}{{ machine_url(g.machine) }}#palettes">Colours and palettes of {{ g.machine.name }}</a></p>
 </div>
 {% endif %}
-<p class="note legend"><span class="g-unused swatch-g"></span> not used (what it prints, if anything) ·
+{% if fmt2 %}<p class="note legend"><span class="swatch-g kb-yes"></span> can be typed on the keyboard ·
+  <span class="swatch-g kb-no"></span> cannot be typed ·
+  <span class="g-control swatch-g act-sw">ABC</span> control code with an action (its name is highlighted) ·
+  <span class="g-token swatch-g"></span> token: shown as its keyword ·
+  {% if g.base %}<span class="swatch-g own-mark"></span> a glyph of this set itself (the others come from the base set) ·{% endif %}
+  <span class="swatch-g corner-manual"></span> from the manual, not tested ·
+  <span class="swatch-g corner-inferred"></span> inferred, not tested ·
+  Above: the glyph, or the name of the control code; below: the code in decimal. Click a cell for the details.</p>
+{% else %}<p class="note legend"><span class="g-unused swatch-g"></span> not used (what it prints, if anything) ·
   <span class="g-token swatch-g"></span> token: shown as its keyword ·
   <span class="g-control swatch-g"></span> control code ·
   <span class="swatch-g corner-manual"></span> from the manual, not tested ·
   <span class="swatch-g corner-inferred"></span> inferred, not tested ·
   <span class="swatch-g dot-typed"></span> the keys that give it are in the tooltip (from the keyboard codes) ·
   {% if g.base %}<span class="swatch-g own-mark"></span> a glyph of this set itself (the others come from the base set) ·{% endif %}
-  hover over a character for the details.</p>
+  click a character for the details.</p>
+{% endif %}
 </div>
 {% endfor %}
-</div>
-{% endfor %}
-{% for cmp in compare %}
-<h3>Differences between revisions <small>{{ cmp.sets[0].machine.name }} · {{ cmp.rows|length }} {{ 'code' if cmp.rows|length == 1 else 'codes' }}</small></h3>
-<div class="scroll">
-<table class="glyphs compare" data-width="{{ cmp.sets[0].size[0] }}" data-height="{{ cmp.sets[0].size[1] }}"{{ cmp.attr }}>
-  <thead><tr><th>Code</th>{% for c in cmp.sets %}<th class="cmp-head">{{ c.s.name }}</th>{% endfor %}</tr></thead>
-  <tbody>
-  {% for r in cmp.rows %}
-  <tr><th>{{ r.code }} <small>${{ '%02X'|format(r.code) }}</small></th>
-    {% for c in r.cells %}<td class="{% if c and c.own %}own{% endif %}">{% if c and c.bitmap %}<canvas data-b="{{ c.bitmap }}"{% if c.inverse %} data-inverse="1"{% endif %}{% if c.color_rgb %} data-color="{{ c.color_rgb }}"{% endif %}></canvas>{% else %}<span class="code-num">–</span>{% endif %}</td>{% endfor %}
-  </tr>
-  {% endfor %}
-  </tbody>
-</table>
 </div>
 {% endfor %}
 {% if control_codes %}
@@ -546,7 +544,7 @@
     {% if loop.first %}<td rowspan="{{ g.rows|length }}" class="nowrap"><b>{{ g.code }}</b> <small>${{ '%02X'|format(g.code) }}</small></td>{% endif %}
     {% if ns.name %}<td>{{ r.name or '' }}</td>{% endif %}{% if ns.mode %}<td class="nowrap">{{ r.mode or '' }}</td>{% endif %}
     <td>{{ (r.action or '')|mdi }}</td>
-    {% if ns.typed %}<td class="nowrap">{% for t in r.typed %}{% if not loop.first %}, {% endif %}<a href="#keys" data-panel>{% for part in t.split(' + ') %}{% if not loop.first %} + {% endif %}<kbd>{{ part }}</kbd>{% endfor %}</a>{% endfor %}</td>{% endif %}
+    {% if ns.typed %}<td class="nowrap">{% for t in r.typed %}<div><a href="#keys" data-panel>{% for part in t.split(' + ') %}{% if not loop.first %} + {% endif %}<kbd>{{ part }}</kbd>{% endfor %}</a></div>{% endfor %}</td>{% endif %}
     {% if ns.notes %}<td>{{ (r.notes or '')|mdi }}</td>{% endif %}{% if ns.srcs|length > 1 %}<td>{{ r.source }}</td>{% endif %}
     {% if ns.ev %}<td class="ev-col">{{ ev_mark(r.evidence) }}</td>{% endif %}</tr>
   {% endfor %}
@@ -613,7 +611,7 @@
 </table>
 {% endif %}
 {% endfor %}
-<p class="note legend"><span class="g-unused swatch-g"></span> code not used · hover over a cell, or click it, for the glyph, the attributes, the character codes that print it and the notes. Codes are in decimal.</p>
+<p class="note legend"><span class="g-unused swatch-g"></span> code not used · click a cell for the glyph, the attributes, the character codes that print it and the notes. Codes are in decimal.</p>
 {% endcall %}
 {% endif %}
 {% if key_codes %}
@@ -638,7 +636,7 @@
 {% endfor %}
 {% if key_grids %}
 <p class="note legend">The keyboard is drawn after the scheme of its keycaps. The Plane menu chooses what the keys give: a mode of the keyboard (K mode...) or a modifier held (SHIFT, CTRL...). In the plane of the keycap the cell shows the legend of the key and its code; in the other planes the centre shows what the key gives (glyph, keyword or code) and the legend of the key is in the corner.
-  <span class="swatch-g k-mod"></span> modifier key · dashed: the key gives nothing in this plane · hover over a key, or click it, for all its planes and its position in the matrix of the hardware.{% if key_list %} The keys that are not on a drawing are listed below.{% endif %}</p>
+  <span class="swatch-g k-mod"></span> modifier key · dashed: the key gives nothing in this plane · click a key for all its planes and its position in the matrix of the hardware.{% if key_list %} The keys that are not on a drawing are listed below.{% endif %}</p>
 {% if key_list %}<h3>Keys without a drawing</h3>{% endif %}
 {% endif %}
 {% if key_list %}

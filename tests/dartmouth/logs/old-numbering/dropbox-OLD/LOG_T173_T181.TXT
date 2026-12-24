@@ -1,0 +1,295 @@
+OLD T173
+RUN
+
+
+T173    13:33   DEC  1, 2026
+
+ .000001
+ 9.99999 E-2  
+  
+  
+TIME   0 SECS.
+
+OLD T174
+RUN
+
+
+T174    13:33   DEC  1, 2026
+
+ 1.00000 E-7  
+  
+  
+TIME   0 SECS.
+
+OLD T175
+RUN
+
+
+T175    13:33   DEC  1, 2026
+
+ .333333
+ 3.14286
+ 3.14159
+  
+  
+TIME   0 SECS.
+
+OLD T176
+RUN
+
+
+T176    13:33   DEC  1, 2026
+
+ 1.00000 E 6  
+ 999999.
+  
+  
+TIME   0 SECS.
+
+OLD T177
+RUN
+
+
+T177    13:33   DEC  1, 2026
+
+ 123457.
+ 100000.
+  
+  
+TIME   0 SECS.
+
+OLD T178
+RUN
+
+
+T178    13:34   DEC  1, 2026
+
+ 9.99999 E-2  
+  
+  
+TIME   0 SECS.
+
+OLD T179
+RUN
+
+
+T179    13:34   DEC  1, 2026
+
+-45.    
+ 0   
+-.5     
+  
+  
+TIME   0 SECS.
+
+OLD T180
+RUN
+
+
+T180    13:34   DEC  1, 2026
+
+ 1000000   
+  
+  
+TIME   0 SECS.
+
+OLD T181
+RUN
+
+
+T181    13:34   DEC  1, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+(NOTA PER LA CHAT DI TEST: HO DOVUTO INTERROMPERE IL SIMULATORE PERCHE' ANDAVA IN UN LOOP INFINITO)

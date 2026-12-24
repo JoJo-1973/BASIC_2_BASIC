@@ -1,0 +1,274 @@
+OLD T545
+RUN
+
+
+T545    00:20   DEC 18, 2026
+
+ 0   
+  
+  
+TIME   0 SECS.
+
+OLD T546
+RUN
+
+
+T546    00:20   DEC 18, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T547
+RUN
+
+
+T547    00:20   DEC 18, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T548
+RUN
+
+
+T548    00:20   DEC 18, 2026
+
+
+ILLEGAL  NUMBER      IN 20 
+  
+  
+TIME   0 SECS.
+
+OLD T549
+RUN
+
+
+T549    00:20   DEC 18, 2026
+
+AB  
+  
+  
+TIME   0 SECS.
+
+OLD T550
+RUN
+
+
+T550    00:20   DEC 18, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T551
+RUN
+
+
+T551    00:21   DEC 18, 2026
+
+ 9   
+ 7   
+  
+  
+TIME   0 SECS.
+
+OLD T552
+RUN
+
+
+T552    00:21   DEC 18, 2026
+
+ 7   
+  
+  
+TIME   0 SECS.
+
+OLD T553
+RUN
+
+
+T553    00:21   DEC 18, 2026
+
+ 4   
+  
+  
+TIME   0 SECS.
+
+OLD T554
+RUN
+
+
+T554    00:21   DEC 18, 2026
+
+
+ILLEGAL  VARIABLE    IN 20 
+  
+  
+TIME   0 SECS.
+
+OLD T 555
+
+PROGRAM NOT SAVED--T 555
+OLD T555
+RUN
+
+
+T555    00:21   DEC 18, 2026
+
+
+INCORRECT  FORMAT    IN 20 
+  
+  
+TIME   0 SECS.
+
+OLD T556
+RUN
+
+
+T556    00:21   DEC 18, 2026
+
+ 4   
+  
+  
+TIME   0 SECS.
+
+OLD T557
+RUN
+
+
+T557    00:21   DEC 18, 2026
+
+
+ILLEGAL  VARIABLE    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T558
+RUN
+
+
+T558    00:21   DEC 18, 2026
+
+
+ILLEGAL  VARIABLE    IN 10 
+ILLEGAL FORMULA      IN 20 
+  
+  
+TIME   0 SECS.
+
+OLD T559
+RUN
+
+
+T559    00:21   DEC 18, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+ILLEGAL FORMULA      IN 20 
+  
+  
+TIME   0 SECS.
+
+OLD T560
+RUN
+
+
+T560    00:21   DEC 18, 2026
+
+
+ILLEGAL RELATION     IN 20 
+  
+  
+TIME   0 SECS.
+
+OLD T561
+RUN
+
+
+T561    00:22   DEC 18, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T562
+RUN
+
+
+T562    00:22   DEC 18, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T563
+RUN
+
+
+T563    00:22   DEC 18, 2026
+
+
+ILLEGAL  VARIABLE    IN 10 
+ILLEGAL  VARIABLE    IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T564
+RUN
+
+
+T564    00:22   DEC 18, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T565
+RUN
+
+
+T565    00:22   DEC 18, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T566
+RUN
+
+
+T566    00:22   DEC 18, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T567
+RUN
+
+
+T567    00:22   DEC 18, 2026
+
+ 2   
+-2   
+ 2   
+ 0   
+ 0   
+  
+  
+TIME   0 SECS.
+

@@ -17,7 +17,7 @@ Contract: see tools/testsuite/backends/zx80.py and tests/PROCEDURE.md ("Paste ex
   (INDEX.md records the key of every Tnnn).
 - expectations: the `expected` text of the example (INFERRED: written from the manuals, not from DTSS-Win); an example with
   no `expected`, or that needs INPUT, is an observation. A line `...` in the expected text stands for any number of lines.
-- reading the log (format of data/sources/dartmouth/DTSS-Win_LOG_sample.txt, md5 46d55860): a block starts at the line
+- reading the log (format of tests/dartmouth/logs/exploration/DTSS-Win_LOG_sample.txt, md5 46d55860): a block starts at the line
   `OLD PROGRAM NAME--Tnnn` (the name typed at the question) or `OLD Tnnn` (the name typed with the command; OLD prints no READY.); in it, the output of the run is what follows the heading of the line after
   `run` (`Tnnn  hh:mm   MON dd, yyyy`) up to the line `TIME n SECS.`. The echo of the commands (`old`, `list`, `run`, in lower
   case too), the listing, the heading, blank lines and the lines `READY` are dropped; blanks are compared collapsed (the

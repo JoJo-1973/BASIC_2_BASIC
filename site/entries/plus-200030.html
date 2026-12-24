@@ -6,8 +6,8 @@
 <title>+ · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798068204">
-<script src="../static/theme.js?v=1798068204"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798137159">
+<script src="../static/theme.js?v=1798137159"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -198,7 +198,8 @@
   </tbody>
 </table>
 
-
+<h2>Notes</h2>
+<ol class="form-notes"><li>Unary plus on DTSS-Win (compiler of February 1965, OBSERVED 2026-12-24, T639-T650): accepted at the start of an expression (<code>PRINT +5</code> prints 5, <code>PRINT +2^2</code> prints 4, <code>LET A=+5</code>, <code>+(2+3)</code>, <code>+A</code>, <code>IF +1&lt;2</code>); refused with ILLEGAL FORMULA after an operator or another sign (<code>3*+2</code>, <code>3++2</code>, <code>3-+2</code>, <code>-+2</code>, <code>+-2</code>, <code>-+2^2</code>) and before a string. The unary minus is refused after an operator too (<code>3*-2</code>, <code>3--2</code>). The manuals do not describe a unary plus, so it is not entered as a form.</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Sum</h4>
@@ -256,8 +257,8 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798068204"></script>
-<script src="../static/search.js?v=1798068204"></script>
+<script src="../static/search_index.js?v=1798137159"></script>
+<script src="../static/search.js?v=1798137159"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {
