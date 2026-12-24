@@ -1,0 +1,2570 @@
+OLD T121
+RUN
+
+
+T121    11:31   DEC  1, 2026
+
+
+GOSUBS NESTED TOO DEEPLY IN  10     
+  
+  
+TIME   0 SECS.
+
+OLD T122
+RUN
+
+
+T122    11:32   DEC  1, 2026
+
+ 1   
+ 2   
+ 3   
+ 4   
+ 5   
+ 6   
+ 7   
+ 8   
+ 9   
+ 10  
+ 11  
+ 12  
+ 13  
+ 14  
+ 15  
+ 16  
+ 17  
+ 18  
+ 19  
+ 20  
+ 21  
+ 22  
+ 23  
+ 24  
+ 25  
+ 26  
+ 27  
+ 28  
+ 29  
+ 30  
+ 31  
+ 32  
+ 33  
+ 34  
+ 35  
+ 36  
+ 37  
+ 38  
+ 39  
+ 40  
+ 41  
+ 42  
+ 43  
+ 44  
+ 45  
+ 46  
+ 47  
+ 48  
+ 49  
+ 50  
+ 51  
+ 52  
+ 53  
+ 54  
+ 55  
+ 56  
+ 57  
+ 58  
+ 59  
+ 60  
+ 61  
+ 62  
+ 63  
+ 64  
+ 65  
+ 66  
+ 67  
+ 68  
+ 69  
+ 70  
+ 71  
+ 72  
+ 73  
+ 74  
+ 75  
+ 76  
+ 77  
+ 78  
+ 79  
+ 80  
+ 81  
+ 82  
+ 83  
+ 84  
+ 85  
+ 86  
+ 87  
+ 88  
+ 89  
+ 90  
+ 91  
+ 92  
+ 93  
+ 94  
+ 95  
+ 96  
+ 97  
+ 98  
+ 99  
+ 100 
+ 101 
+ 102 
+ 103 
+ 104 
+ 105 
+ 106 
+ 107 
+ 108 
+ 109 
+ 110 
+ 111 
+ 112 
+ 113 
+ 114 
+ 115 
+ 116 
+ 117 
+ 118 
+ 119 
+ 120 
+ 121 
+ 122 
+ 123 
+ 124 
+ 125 
+ 126 
+ 127 
+ 128 
+ 129 
+ 130 
+ 131 
+ 132 
+ 133 
+ 134 
+ 135 
+ 136 
+ 137 
+ 138 
+ 139 
+ 140 
+ 141 
+ 142 
+ 143 
+ 144 
+ 145 
+ 146 
+ 147 
+ 148 
+ 149 
+ 150 
+ 151 
+ 152 
+ 153 
+ 154 
+ 155 
+ 156 
+ 157 
+ 158 
+ 159 
+ 160 
+ 161 
+ 162 
+
+GOSUBS NESTED TOO DEEPLY IN  30     
+  
+  
+TIME   0 SECS.
+
+OLD T123
+RUN
+
+
+T123    11:32   DEC  1, 2026
+
+? 15
+
+ 15  
+  
+  
+TIME  32 SECS.
+
+OLD T124
+RUN
+
+
+T124    11:32   DEC  1, 2026
+
+
+NOT MATCHED WITH FOR IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T125
+RUN
+
+
+T125    11:33   DEC  1, 2026
+
+
+NOT MATCHED WITH FOR IN 20 
+FOR WITHOUT NEXT    
+  
+  
+TIME   0 SECS.
+
+OLD T126
+RUN
+
+
+T126    11:33   DEC  1, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T127
+RUN
+
+
+T127    11:33   DEC  1, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T128
+RUN
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+
+T128    11:33   DEC  1, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+S
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+T
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+O
+Bad 37 Op: 3777777 at 4
+P
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+S
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+T
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+O
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      P
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+Bad 37 Op: 3777777 at 4
+
+WHAT?
+
+Bad 37 Op: 3777777 at 4
+
+
+WHAT?
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+S
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+T
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+O
+Bad 37 Op: 3777777 at 4
+P
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+
+Bad 37 Op: 3777777 at 4
+
+WHAT?
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+Bad 37 Op: 3777777 at 4
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+Bad 37 Op: 3777777 at 4
+
+(NOTA PER LA CHAT DI TEST: HO DOVUTO INTERROMPERE IL SIMULATORE PERCHE' ANDAVA IN UN LOOP INFINITO)

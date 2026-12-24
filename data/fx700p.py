@@ -590,10 +590,10 @@ def fx700p_character_codes(keyword_id):
         elif code in token_of:
             r.update(kind="PRINTABLE", is_token=1, keyword_id=keyword_id[token_of[code]])
         elif code == 0xFE:
-            r.update(kind="CONTROL", action="Separates two statements on a line",
+            r.update(kind="CONTROL", name="COLON", action="Separates two statements on a line",
                      notes="The colon of a multistatement; the printable colon is $5F.")
         elif code == 0xFF:
-            r.update(kind="CONTROL", action="Ends a program line")
+            r.update(kind="CONTROL", name="EOL", action="Ends a program line")
         else:
             r.update(kind="UNUSED", evidence="INFERRED", notes="Not used by bas2fx70.")
         yield r

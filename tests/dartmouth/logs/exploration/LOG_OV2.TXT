@@ -1,0 +1,219 @@
+OLD T171
+LIST
+
+
+T171    15:50   DEC  1, 2026
+
+10 PRINT 999999999
+20 PRINT 1000000000
+30 PRINT 1073741823
+40 END
+
+10
+10 PRINT 1000000000
+20 END
+30
+40
+RENAME
+
+RENAME PROGRAM NAME--OV2
+SAVE
+
+READY
+RUN
+
+
+OV2     15:51   DEC  1, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      

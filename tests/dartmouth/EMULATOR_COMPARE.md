@@ -108,3 +108,19 @@ run_basic.py 2bb68280, emu235.py d8bfe441, run_suite.py 6c9f101d; `--dtss-win` n
   2. T238, T239: the emulator also prints TOO MUCH DATA after NO END INSTRUCTION; DTSS-Win does not (residue of the restart hypothesis).
   3. Loops on OVERFLOW IN 0 (T097, T140, T141, T150, T187, T188, T237): equivalent (same message repeated until stopped).
   4. T129, T130 (DATA 5000/5200): the emulator times out, DTSS-Win prints garbage / nothing: not comparable.
+
+## Sixth run (24/12/2026): `emulator/LOG_EMU_T001_T655_v6.TXT`, md5 3ded0ad0952a38a763747bacbba12e0f, 655 blocks (INFERRED: predictions of the emulator)
+Compared with the DTSS-Win observations of `CHECKLIST.md` (T001..T655, editions 1-3 read with the same reader as the checklist; spacing collapsed).
+The log has no blocks missing; the five old names T361, T461..T464 (retired programs, replaced by T568..T572) are in the log and in the checklist and are identical.
+- **Identical: 624 of 655. Different: 31** (listed below). T573..T655 (series U: columns, unary plus, labels, T639, T649, T652 included) are all identical, including the `'0` pair of T652/T653.
+  T639, T649, T652 were typed by hand on DTSS-Win (logs in `tests/dartmouth/logs/`): their text agrees with the emulator.
+- Differences, by group:
+  1. **Program without END, 15 tests** (T001, T052, T241, T242, T243, T496..T505): the emulator adds one `NO END INSTRUCTION` line that DTSS-Win does not print (ten garbled ILLEGAL NUMBER there). Known; mechanism unknown (see the fourth run).
+  2. **Loops that DTSS-Win has to be stopped on, 10 tests** (T097, T140, T141, T150, T187, T188, T237, T508, T510, T544): same message `OVERFLOW IN 0` repeated; the number of repetitions depends on the time (DTSS-Win x96..x768, emulator x1100..x2700 then `[TIMEOUT]`). Equivalent, not comparable.
+  3. **Hangs of DTSS-Win, 4 tests** (T451, T453, T455, T457): DTSS-Win prints nothing and hangs, the emulator ends with `[TIMEOUT]`. Equivalent, not comparable.
+  4. **Real differences, 2 tests**: T129 (DTSS-Win: ILLEGAL NUMBER lines, garbled; emulator: NO END INSTRUCTION) and T130 (DTSS-Win: nothing printed; emulator: NO END INSTRUCTION). Before v6 the emulator timed out on both.
+- Not compared by this reader: the timing lines (`TIME n SECS.`), the heading, the spacing inside lines.
+
+## Seventh run (24/12/2026): `emulator/LOG_EMU_T001_T667_v7.TXT`, md5 0a8db40b2abc21d2dbce17fdcddb1ffa (INFERRED)
+Same procedure as the sixth run, against the checklist with T656..T667 added: **identical 636 of 667, different 31** (the same 31 tests as in the sixth run, same groups). T656..T667 are all identical (DIM limit between 2061 and 2099, DATA 65 gives NO END INSTRUCTION alone, wrap at 80, T665 with 78 characters). The five retired names T361, T461..T464 are in the log and identical.
+The 31: 15 programs without END (extra `NO END INSTRUCTION`); 10 loops stopped by hand on DTSS-Win and 4 hangs (equivalent, not comparable); T129 and T130 (DTSS-Win garbage or nothing, emulator `NO END INSTRUCTION`; not comparable). The remaining differences are classed tolerated or equivalent by `ge235`.

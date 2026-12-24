@@ -799,3 +799,23 @@ table.keygrid .kwv { color: var(--kw); font-weight: 700; }
 .keydraw canvas { display: block; margin: 0 auto 0.1rem; image-rendering: pixelated; color: var(--text); }
 .keydraw .token { display: flex; align-items: center; justify-content: center; height: 24px; font-family: var(--mono); font-size: 0.6rem; font-weight: 700; color: var(--muted); overflow: hidden; }
 .gpop .gp-canvas { image-rendering: pixelated; vertical-align: middle; margin-right: 0.4rem; }
+
+/* Character grid, cell format 2 (user rule 2026-12-24): typed on the keyboard = paper, otherwise the tint of the theme; control code with an action = name in the accent colour */
+table.glyphs.fmt2 td { background: var(--accent-light); }
+table.glyphs.fmt2 td.kb { background: var(--paper); }
+table.glyphs.fmt2 td.g-unused canvas { opacity: 0.35; }
+table.glyphs.fmt2 td.typed::before { display: none; }
+table.glyphs.fmt2 td.g-control .token { color: var(--muted); }
+table.glyphs.fmt2 td.g-control.act .token { color: var(--accent); font-weight: 700; }
+.swatch-g.kb-yes { background: var(--paper); }
+.swatch-g.kb-no { background: var(--accent-light); }
+.swatch-g.act-sw { background: var(--accent-light); color: var(--accent); font-size: 0.4rem; font-weight: 700; line-height: 0.9rem; text-align: center; width: 1.6rem; overflow: hidden; }
+table.glyphs.fmt2 td.g-unused .token { color: var(--muted); }
+table.glyphs.fmt2 .token { font-size: 0.52rem; line-height: 1.05; white-space: normal; text-align: center; overflow-wrap: anywhere; padding: 0 1px; }
+
+/* cell format 2: the same size for every cell, wide enough for a key name (CTRL + A, SHIFT + CTRL + P) */
+table.glyphs.fmt2 td { width: 3.7rem; height: 3.5rem; }
+table.glyphs.fmt2 .token { height: 2.1rem; font-size: 0.55rem; }
+table.glyphs.fmt2 canvas { margin: 0.3rem auto 0.3rem; }
+dialog#characters { width: min(68rem, 97vw); }
+table.glyphs.fmt2 td { overflow: hidden; }

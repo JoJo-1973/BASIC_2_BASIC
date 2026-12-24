@@ -421,7 +421,7 @@ def zx80_screen_codes():
     """Rows of the screen_code table: each screen code shows the glyph with the same number."""
     for code in GLYPH_CODES:
         yield dict(machine_id=MACHINE["id"], code=code, glyph_code=code)
-    yield dict(machine_id=MACHINE["id"], code=0x76, glyph_code=None, hw_interpreted=1,
+    yield dict(machine_id=MACHINE["id"], code=0x76, glyph_code=None, name="NEWLINE", hw_interpreted=1,
                hw_effect="NEWLINE: ends a line of the display file; the rest of the screen line stays blank.")
 
 
@@ -432,7 +432,7 @@ def zx80_character_codes():
         r = dict(layer_id=LAYER["id"], code=code, evidence="TESTED")
         if code == 0x01:
             # glyph 1 is the quote, but code 1 does not print it: it ends the strings
-            r.update(kind="CONTROL", action="Ends a string",
+            r.update(kind="CONTROL", name="Quote", action="Ends a string",
                      notes="PRINT CHR$(1) prints nothing. It is also the byte with which typed quotes are stored in the program. "
                            "The printable quote is code $D4.")
         elif code == 212:

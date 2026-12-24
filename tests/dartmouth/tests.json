@@ -25400,5 +25400,340 @@
   "covers": [
    "mandatory:UNARY_PLUS"
   ]
+ },
+ {
+  "id": "U8 unary plus: +5 alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT +5",
+   "20 END"
+  ],
+  "title": "Unary plus: +5 alone",
+  "description": "The line 10 of T639 alone: is a unary plus before a constant accepted after PRINT (no other faulty line, so the program runs)? Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U8 unary plus: +2^2 alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT +2^2",
+   "20 END"
+  ],
+  "title": "Unary plus: +2^2 alone",
+  "description": "The line 10 of T645 alone: unary plus before a power. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U8 unary plus: -5 alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT -5",
+   "20 END"
+  ],
+  "title": "Unary plus: -5 alone",
+  "description": "The line 10 of T647 alone: the unary minus before a constant after PRINT. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "Dartmouth 3rd edition, mandatory check: the unary plus (request of the chats Organizzazione and Dartmouth)",
+  "covers": [
+   "mandatory:UNARY_PLUS"
+  ]
+ },
+ {
+  "id": "U9 PRINT label: label of 71 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "PRINT label: label of 71 letters",
+  "description": "A label of 71 letters (between 70, which prints whole, and 72, which gives INCORRECT FORMAT). Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat Dartmouth, 2026-12-24-1330 (is the limit of the compiler line or of the terminal?); proposed by Test 2026-12-24-1345, TESTED on DTSS-Win when run"
+ },
+ {
+  "id": "U9 PRINT label: label of 74 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 END"
+  ],
+  "title": "PRINT label: label of 74 letters",
+  "description": "A label of 74 letters (between 73, INCORRECT FORMAT, and 75, which prints with the pair at the columns 73-74). Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat Dartmouth, 2026-12-24-1330 (is the limit of the compiler line or of the terminal?); proposed by Test 2026-12-24-1345, TESTED on DTSS-Win when run"
+ },
+ {
+  "id": "U9 PRINT label: label of 75 different characters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ABC\"",
+   "20 END"
+  ],
+  "title": "PRINT label: label of 75 different characters",
+  "description": "A label of 75 different characters: which of them are replaced at the columns 73-74? Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat Dartmouth, 2026-12-24-1330 (is the limit of the compiler line or of the terminal?); proposed by Test 2026-12-24-1345, TESTED on DTSS-Win when run"
+ },
+ {
+  "id": "U9 PRINT label: two labels of 40 letters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\";\"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\"",
+   "20 END"
+  ],
+  "title": "PRINT label: two labels of 40 letters",
+  "description": "Two short labels in one PRINT: 80 columns in one line from labels that are each short. A garbled pair at the columns 73-74 would belong to the output column. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat Dartmouth, 2026-12-24-1330 (is the limit of the compiler line or of the terminal?); proposed by Test 2026-12-24-1345, TESTED on DTSS-Win when run"
+ },
+ {
+  "id": "U9 PRINT label: label of 70 letters and one of 5",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\";\"BCDEF\"",
+   "20 END"
+  ],
+  "title": "PRINT label: label of 70 letters and one of 5",
+  "description": "A label of 70 letters (prints whole alone) followed by one of 5 in the same PRINT: the second one crosses the columns 73-74. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat Dartmouth, 2026-12-24-1330 (is the limit of the compiler line or of the terminal?); proposed by Test 2026-12-24-1345, TESTED on DTSS-Win when run"
+ },
+ {
+  "id": "U10 DIM A(2050)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2050)",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "DIM A(2050) then PRINT OK",
+  "description": "Is DIM A(2050) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 DIM A(2060)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2060)",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "DIM A(2060) then PRINT OK",
+  "description": "Is DIM A(2060) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 DIM A(2061)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2061)",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "DIM A(2061) then PRINT OK",
+  "description": "Is DIM A(2061) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 DIM A(2100)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2100)",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "DIM A(2100) then PRINT OK",
+  "description": "Is DIM A(2100) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 DIM A(2250)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2250)",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "DIM A(2250) then PRINT OK",
+  "description": "Is DIM A(2250) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 DIM A(2400)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2400)",
+   "20 PRINT \"OK\"",
+   "30 END"
+  ],
+  "title": "DIM A(2400) then PRINT OK",
+  "description": "Is DIM A(2400) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 DATA: 64 values, 64 read",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"START\"",
+   "20 FOR I=1 TO 64",
+   "30 READ X",
+   "40 PRINT X;",
+   "50 NEXT I",
+   "60 DATA 1,2,3,4,5,6,7,8,9,10",
+   "70 DATA 11,12,13,14,15,16,17,18,19,20",
+   "80 DATA 21,22,23,24,25,26,27,28,29,30",
+   "90 DATA 31,32,33,34,35,36,37,38,39,40",
+   "100 DATA 41,42,43,44,45,46,47,48,49,50",
+   "110 DATA 51,52,53,54,55,56,57,58,59,60",
+   "120 DATA 61,62,63,64",
+   "900 PRINT",
+   "910 PRINT \"END OF RUN\"",
+   "920 END"
+  ],
+  "title": "DATA with 64 values, 64 read, a PRINT before the first READ",
+  "description": "Is START printed? Are all 64 values printed? Is a message printed (NO END INSTRUCTION, restart)? Report each output line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 DATA: 65 values, 65 read",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"START\"",
+   "20 FOR I=1 TO 65",
+   "30 READ X",
+   "40 PRINT X;",
+   "50 NEXT I",
+   "60 DATA 1,2,3,4,5,6,7,8,9,10",
+   "70 DATA 11,12,13,14,15,16,17,18,19,20",
+   "80 DATA 21,22,23,24,25,26,27,28,29,30",
+   "90 DATA 31,32,33,34,35,36,37,38,39,40",
+   "100 DATA 41,42,43,44,45,46,47,48,49,50",
+   "110 DATA 51,52,53,54,55,56,57,58,59,60",
+   "120 DATA 61,62,63,64,65",
+   "900 PRINT",
+   "910 PRINT \"END OF RUN\"",
+   "920 END"
+  ],
+  "title": "DATA with 65 values, 65 read, a PRINT before the first READ",
+  "description": "Is START printed? Are all 65 values printed? Is a message printed (NO END INSTRUCTION, restart)? Report each output line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 DATA: 65 values, 64 read",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"START\"",
+   "20 FOR I=1 TO 64",
+   "30 READ X",
+   "40 PRINT X;",
+   "50 NEXT I",
+   "60 DATA 1,2,3,4,5,6,7,8,9,10",
+   "70 DATA 11,12,13,14,15,16,17,18,19,20",
+   "80 DATA 21,22,23,24,25,26,27,28,29,30",
+   "90 DATA 31,32,33,34,35,36,37,38,39,40",
+   "100 DATA 41,42,43,44,45,46,47,48,49,50",
+   "110 DATA 51,52,53,54,55,56,57,58,59,60",
+   "120 DATA 61,62,63,64,65",
+   "900 PRINT",
+   "910 PRINT \"END OF RUN\"",
+   "920 END"
+  ],
+  "title": "DATA with 65 values, 64 read, a PRINT before the first READ",
+  "description": "Is START printed? Are all 64 values printed? Is a message printed (NO END INSTRUCTION, restart)? Report each output line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 line of 79 characters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\";",
+   "20 PRINT \"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\";",
+   "30 PRINT",
+   "40 PRINT \"NEXT LINE\"",
+   "50 END"
+  ],
+  "title": "An output line of exactly 79 characters, then PRINT, then NEXT LINE",
+  "description": "Report each output line: is there an empty line between the 79 characters and NEXT LINE (wrap at 80)? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 line of 80 characters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\";",
+   "20 PRINT \"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\";",
+   "30 PRINT",
+   "40 PRINT \"NEXT LINE\"",
+   "50 END"
+  ],
+  "title": "An output line of exactly 80 characters, then PRINT, then NEXT LINE",
+  "description": "Report each output line: is there an empty line between the 80 characters and NEXT LINE (wrap at 80)? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
+ },
+ {
+  "id": "U10 line of 81 characters",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\";",
+   "20 PRINT \"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\";",
+   "30 PRINT",
+   "40 PRINT \"NEXT LINE\"",
+   "50 END"
+  ],
+  "title": "An output line of exactly 81 characters, then PRINT, then NEXT LINE",
+  "description": "Report each output line: is there an empty line between the 81 characters and NEXT LINE (wrap at 80)? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on]",
+  "source": "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run",
+  "covers": []
  }
 ]

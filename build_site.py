@@ -1911,6 +1911,10 @@ def special_screen_rows(d, mid, attr_maps, printed_by, primary):
     return [{"code": c, "rows": v} for c, v in sorted(by.items())]
 
 
+# machines whose character grid uses the new cell format (user rule of 2026-12-24, tried on the Apple I first)
+FMT2_MACHINES = None          # None = every machine (being tried: the rule is not frozen)
+
+
 def control_code_rows(d, did, machines, typed_by_code):
     """A39: the control codes of the dialect (kind CONTROL of its layers and of the firmware of its machines), grouped by code:
     [{"code", "rows": [{name, mode, action, typed, source, evidence, notes}]}]. Order: code, then mode. Empty without the data."""
@@ -2756,20 +2760,7 @@ def dialect_context(d, dia):
         while allsets[i]["base_charset_id"]:
             i = allsets[i]["base_charset_id"]
         return i
-    compare = []
-    by_root = defaultdict(list)
-    for c in charsets:
-        by_root[root(c["s"]["id"])].append(c)
-    for rid, members in by_root.items():
-        if len(members) < 2:
-            continue
-        by_code = [{r["code"]: r for r in c["glyphs"]} for c in members]
-        codes = sorted(set().union(*[set(b) for b in by_code]))
-        diff = [k for k in codes if len({(b[k]["bitmap"] if k in b else None) for b in by_code}) > 1]
-        if diff:
-            compare.append({"sets": members, "attr": Markup(str(cs_attr.get(members[0]["s"]["id"], "")) + (' data-cut="%d"' % cs_cut[members[0]["s"]["id"]][0]
-                                                                                             if members[0]["s"]["id"] in cs_cut else "")),
-                            "rows": [{"code": k, "cells": [b.get(k) for b in by_code]} for k in diff]})
+    compare = []          # the side-by-side table of the differences was removed (user decision 2026-12-24)
 
     # alternative character sets of one machine (rule A43): the sets are chosen with a drop-down, and the popup of a
     # glyph lists the glyph in the other sets when it differs
@@ -2792,6 +2783,20 @@ def dialect_context(d, dia):
             if len(members) < 2:
                 continue
             per = [{r["code"]: r for r in c["glyphs"]} for c in members]
+            # the first set of the machine drawn this way is the base of the others (user rule 2026-12-24): a glyph is "own"
+            # when it differs from the base's glyph of the same code; the base itself has no such mark
+            def gkey(v):
+                return (v["bitmap"], v.get("color_rgb"), bool(v.get("inverse"))) if v and v.get("bitmap") else None
+            for c in members:
+                c["base"], c["n_own"] = None, None
+                for r in c["glyphs"]:
+                    r["own"] = False
+            for c, bmap in zip(members[1:], per[1:]):
+                for r in c["glyphs"]:
+                    r["own"] = gkey(r) != gkey(per[0].get(r["code"]))
+                c["base"] = members[0]["s"]
+                c["n_own"] = sum(1 for r in c["glyphs"] if r["own"])
+                c["disp_base"] = True
             same = {}
             for code in sorted(set().union(*[set(b) for b in per])):
                 vals = [(c["s"], b.get(code)) for c, b in zip(members, per)]
@@ -2803,6 +2808,12 @@ def dialect_context(d, dia):
                 alts[c["s"]["id"]] = same
         set_alts[grp["machine"]["id"]] = alts
 
+    shown_sets = {c["s"]["id"] for c in charsets}
+    for c in charsets:            # a base set that is not on the page cannot be compared with: no "only the differences"
+        if c.get("base") and not c.get("disp_base") and c["base"]["id"] not in shown_sets:
+            c["base"], c["n_own"] = None, None
+            for r in c["glyphs"]:
+                r["own"] = False
     control_codes = control_code_rows(d, did, machines, typed_by_code)
 
     # procedures of the dialect (its own and those of the machines that host it)
@@ -2896,7 +2907,7 @@ def dialect_context(d, dia):
             "pointers": pointers, "control_structures": control_structures,
             "procedures": procedures, "base_constants": base_constants, "token_grids": token_grids, "screen_grids": screen_grids, "key_grids": key_grids, "key_list": key_list,
             "with_examples": with_examples, "examples_to_verify": examples_to_verify,
-            "key_codes": key_codes, "card_codes": card_codes, "card_grids": card_grids, "cs_attr": cs_attr, "cs_legend": cs_legend, "control_codes": control_codes, "cs_cut": cs_cut, "char_groups": char_groups, "set_alts": set_alts, "control_by_code": {g["code"]: [{"m": r["mode"] or "", "a": r["action"] or ""} for r in g["rows"]] for g in control_codes},
+            "key_codes": key_codes, "card_codes": card_codes, "card_grids": card_grids, "cs_attr": cs_attr, "cs_legend": cs_legend, "control_codes": control_codes, "cs_cut": cs_cut, "char_groups": char_groups, "set_alts": set_alts, "fmt2_machines": FMT2_MACHINES, "control_by_code": {g["code"]: list({(r["mode"] or "", r["action"] or ""): {"m": r["mode"] or "", "a": r["action"] or ""} for r in g["rows"]}.values()) for g in control_codes},
             "colour_note": {sid: ("Colour: index in the row bits" if lg["mode"] == "row_bits" else "") for sid, lg in cs_legend.items()}, "compare": compare, "no_effect": no_effect, "musical_notes": musical_notes,
             "n_entries": len(entries), "keywords": keywords, "keys_as_abbr": keys_as_abbr, "keywords_no_token": sum(1 for k in keywords if not any(k["tokens"])), "types": types, "errors": errors,
             "features": features, "features_missing": features_missing, "features_total": sum(x["total"] for x in features),
@@ -4218,7 +4229,9 @@ def main():
 
     output = Path(args.output)
     if output.exists():
-        if not (output / "index.html").exists():
+        generated = {"entries", "dialects", "machines", "lineage", "static"}      # what a build writes: an interrupted build leaves part of it
+        leftovers = [x for x in output.iterdir() if x.name not in generated and x.suffix != ".html"]
+        if not (output / "index.html").exists() and leftovers:
             sys.exit(f"{output} exists and does not look like a generated site: not deleting it.")
         shutil.rmtree(output)
     for sub in ("entries", "dialects", "machines") + (("lineage",) if L else ()):

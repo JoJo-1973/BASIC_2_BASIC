@@ -55,3 +55,9 @@ One configuration `LINE_EDITOR`, class NONE, default, in the 1.0 layer; the 2.0 
 ## Keyboard drawing (2026-12-22)
 
 - The keyboard is the ASR-33 of Dartmouth: the drawing (figure 12, page 12 of the Teletype keyboard manual [5]) is shared in `data/asr33.py` (`layout_of`, `LAYOUT_EVIDENCE_NOTES`), which the generator imports; do not copy the constants. `hw_x`, `hw_y`, `hw_code` stay empty (mechanical codebar, no matrix). SHIFT is two rows (`key_instance` LEFT and RIGHT), `is_keycap` = 1 on the plain plane, evidence row DIAGRAM (approximate). ALT MODE has no position (not on the drawing).
+
+## Codes 40H and 5FH, keyboard variant (2026-12-24)
+
+- 40H and 5FH are PRINTABLE (the terminal prints them, screen code = the code) and the effect of BASIC is in `action`. The Altair keyboard is the later variant (ESC, no ALT MODE): the key row ALT MODE is removed; the ESC key stays. The names of the codes: the printed character for printable codes (no `name`), the ASCII abbreviation derived by the site for the control codes, except 03H and 0FH of the 2.0, which the manual names after the keys (`CTRL + C`, `CTRL + O`).
+- The machine is linked to the later ASR-33 module (290002, ESC), not to the original of 1963 (290001, ALT MODE).
+- The legends printed above the letters of the keyboard with ESC (X-ON on Q, X OFF on S, BELL on G; photograph wins over the diagram) are not key rows: the keys stay `CTRL + Q`, `CTRL + S`, `CTRL + G` and the legends are the names of the codes 17, 19 and 7 in the ASR-33 module (user, 2026-12-24). The key of code 127 is `RUB OUT`, as printed on the photograph.

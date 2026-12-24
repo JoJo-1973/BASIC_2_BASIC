@@ -28,7 +28,7 @@ Existing internal tools (owners as in `docs/rules/files.md`; sizes at 2026-12-21
 | `tools/z80/emu_z80.py`, `zx80_keys.py`, `zx80_runner.py` | Z80 CPU, ZX80 keys and runner | current, retrofit F3 |
 | `tools/6502/emu6502.py`, `apple1.py`, `pom1_tcp.py` | 6502 CPU, Apple I images; driver of POM1 over TCP | current, retrofit F3 |
 | `tools/8080/dis8080.py`, `mklst*.py` | 8080 disassembler and listings, no emulator | F4 |
-| `tools/gecos/emu235.py`, `run_basic.py` | GE-235 emulator and BASIC runner | own chat, outside the framework |
+| `tools/emulators/ge235/` (`emu235.py`, `run_basic.py`, `run_suite.py`) | GE-235 emulator and BASIC runner (test emulator for Dartmouth; shims in `tools/gecos/`) | chat `ge235`, inside `tools/emulators/` |
 
 Backends that import emulator modules by path (to keep working at the retrofit): `tools/testsuite/backends/apple1.py` (`tools/6502`: `emu6502`, `apple1`, `apple1_images`, `runsuite`) and `zx80.py` (`tools/z80`: `emu_z80`, `zx80_keys`, `zx80_runner`, `zx80_tokenize`); the COMX and Dartmouth backends import none, and nothing imports `tools/1802`.
 

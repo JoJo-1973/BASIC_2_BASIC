@@ -622,6 +622,8 @@ def check_character_panel():
         rel = "dialects/" + path.name
         if "data-palette-for" in text or "data-limit-rows" in text:
             fail("A39", rel, "palette menu or NTSC check box (replaced by the default palette and the dimmed rows)")
+        if re.search(r"<td class=\"g-[^>]*? data-pop='[^']*'\s*<", text):
+            fail("A39", rel, "the start tag of a glyph cell is not closed (its content becomes attributes: no glyph, no style)")
         for m in re.finditer(r"<td class=\"g-[^>]*? data-pop='([^']*)'", text):
             try:
                 data = json.loads(html_mod.unescape(m.group(1)))

@@ -1,0 +1,193 @@
+OLD T201
+RUN
+
+
+T201    13:37   DEC  1, 2026
+
+FINE  
+  
+  
+TIME   0 SECS.
+
+OLD T202
+RUN
+
+
+T202    13:37   DEC  1, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T203
+RUN
+
+
+T203    13:37   DEC  1, 2026
+
+
+TOO  MANY  LOOPS     IN 530
+NOT MATCHED WITH FOR IN 540
+  
+  
+TIME   0 SECS.
+
+OLD T204
+RUN
+
+
+T204    13:37   DEC  1, 2026
+
+
+ILLEGAL CONSTANT     IN 30 
+NO DATA             
+  
+  
+TIME   0 SECS.
+
+OLD T205
+RUN
+
+
+T205    13:37   DEC  1, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T206
+RUN
+
+
+T206    13:37   DEC  1, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   0 SECS.
+
+OLD T207
+RUN
+
+
+T207    13:38   DEC  1, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   0 SECS.
+
+OLD T208
+RUN
+
+
+T208    13:38   DEC  1, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   0 SECS.
+
+OLD T209
+RUN
+
+
+T209    13:38   DEC  1, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   0 SECS.
+
+OLD T210
+RUN
+
+
+T210    13:38   DEC  1, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+
+OLD T211
+RUN
+
+
+T211    13:38   DEC  1, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+OLD T212
+RUN
+
+
+T212    13:38   DEC  1, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+OLD T213
+RUN
+
+
+T213    13:39   DEC  1, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+OLD T214
+RUN
+
+
+T214    13:39   DEC  1, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T205
+RUN
+
+
+T205    13:39   DEC  1, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T216
+RUN
+
+
+T216    13:39   DEC  1, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+

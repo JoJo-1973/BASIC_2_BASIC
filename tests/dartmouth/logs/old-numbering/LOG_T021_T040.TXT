@@ -1,0 +1,226 @@
+OLD T021
+RUN
+
+
+T021    20:17   NOV 30, 2026
+
+ 2.71828
+  
+  
+TIME   0 SECS.
+
+OLD T022
+RUN
+
+
+T022    20:17   NOV 30, 2026
+
+
+SQUARE ROOT OF NEGATIVE NUMBER IN  10     
+ 2   
+  
+  
+TIME   0 SECS.
+
+OLD T023
+RUN
+
+
+T023    20:17   NOV 30, 2026
+
+ 3.5    
+  
+  
+TIME   0 SECS.
+
+OLD T024
+RUN
+
+
+T024    20:17   NOV 30, 2026
+
+ .746478        .196324        4.12519 E-2     
+  
+TIME   0 SECS.
+
+OLD T025
+RUN
+
+
+T025    20:17   NOV 30, 2026
+
+ROOT OF FUNCTION.  
+ROOT = .837585
+  
+  
+TIME   0 SECS.
+
+OLD T026
+RUN
+
+
+T026    20:17   NOV 30, 2026
+
+-8   
+  
+  
+TIME   0 SECS.
+
+OLD T027
+RUN
+
+
+T027    20:17   NOV 30, 2026
+
+ 42  
+  
+  
+TIME   0 SECS.
+
+OLD T028
+RUN
+
+
+T028    20:17   NOV 30, 2026
+
+ 3   
+  
+  
+TIME   0 SECS.
+
+OLD T029
+RUN
+
+
+T029    20:17   NOV 30, 2026
+
+ 1593   
+  
+  
+TIME   0 SECS.
+
+OLD T030
+RUN
+
+
+T030    20:17   NOV 30, 2026
+
+ 5   
+  
+  
+TIME   0 SECS.
+
+OLD T031
+RUN
+
+
+T031    20:17   NOV 30, 2026
+
+YES  
+  
+  
+TIME   0 SECS.
+
+OLD T032
+RUN
+
+
+T032    20:17   NOV 30, 2026
+
+YES  
+  
+  
+TIME   0 SECS.
+
+OLD T033
+RUN
+
+
+T033    20:18   NOV 30, 2026
+
+YES  
+  
+  
+TIME   0 SECS.
+
+OLD T034
+RUN
+
+
+T034    20:18   NOV 30, 2026
+
+YES  
+  
+  
+TIME   0 SECS.
+
+OLD T035
+RUN
+
+
+T035    20:18   NOV 30, 2026
+
+YES  
+  
+  
+TIME   0 SECS.
+
+OLD T036
+RUN
+
+
+T036    20:18   NOV 30, 2026
+
+YES  
+  
+  
+TIME   0 SECS.
+
+OLD T037
+RUN
+
+
+T037    20:18   NOV 30, 2026
+
+ 4   
+  
+  
+TIME   0 SECS.
+
+OLD T038
+RUN
+
+
+T038    20:18   NOV 30, 2026
+
+ 1              2              3   
+ 1     2     3   
+  
+  
+TIME   0 SECS.
+
+OLD T039
+RUN
+
+
+T039    20:18   NOV 30, 2026
+
+? 3,5
+
+ 8   
+  
+  
+TIME   3 SECS.
+
+OLD T040
+RUN
+
+
+T040    20:18   NOV 30, 2026
+
+
+ILLEGAL INSTRUCTION  IN 20 
+  
+  
+TIME   0 SECS.
+

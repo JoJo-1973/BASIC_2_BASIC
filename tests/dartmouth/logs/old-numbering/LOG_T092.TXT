@@ -1,0 +1,37 @@
+old T092
+list
+
+
+T092    22:07   DEC  1, 2026
+
+10 INPUT X
+20 PRINT X
+30 END
+
+	
+
+WHAT?
+run
+
+
+T092    22:08   DEC  1, 2026
+
+? ABC
+
+ 1.12271 E-5  
+  
+  
+TIME   3 SECS.
+
+RUN
+
+
+T092    22:08   DEC  1, 2026
+
+? 5
+
+ 5   
+  
+  
+TIME   1 SECS.
+

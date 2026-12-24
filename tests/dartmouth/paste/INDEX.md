@@ -2516,7 +2516,7 @@ Then Print the whole session to one log and give it to `suite.py dartmouth --com
 
 Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (already verified); 2: FOR...TO...STEP #3 (already verified); 2: FOR...TO...STEP #4 (already verified); 2: STOP #1 (already verified); 2: STOP #2 (already verified); 2: PRINT #1 (already verified); 2: PRINT #2 (already verified); 2: PRINT #3 (already verified); 2: PRINT #4 (already verified)
 
-## Version 3: 146 cases
+## Version 3: 166 cases
 
 | File | Cases |
 |---|---|
@@ -2666,6 +2666,26 @@ Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (a
 | `3/T645` | U8 unary plus: +2^2 and -+2^2 |
 | `3/T646` | U8 unary plus: + on a string |
 | `3/T647` | U8 unary plus: comparison: -5, 3*-2, 3--2 |
+| `3/T648` | U8 unary plus: +5 alone |
+| `3/T649` | U8 unary plus: +2^2 alone |
+| `3/T650` | U8 unary plus: -5 alone |
+| `3/T651` | U9 PRINT label: label of 71 letters |
+| `3/T652` | U9 PRINT label: label of 74 letters |
+| `3/T653` | U9 PRINT label: label of 75 different characters |
+| `3/T654` | U9 PRINT label: two labels of 40 letters |
+| `3/T655` | U9 PRINT label: label of 70 letters and one of 5 |
+| `3/T656` | U10 DIM A(2050) |
+| `3/T657` | U10 DIM A(2060) |
+| `3/T658` | U10 DIM A(2061) |
+| `3/T659` | U10 DIM A(2100) |
+| `3/T660` | U10 DIM A(2250) |
+| `3/T661` | U10 DIM A(2400) |
+| `3/T662` | U10 DATA: 64 values, 64 read |
+| `3/T663` | U10 DATA: 65 values, 65 read |
+| `3/T664` | U10 DATA: 65 values, 64 read |
+| `3/T665` | U10 line of 79 characters |
+| `3/T666` | U10 line of 80 characters |
+| `3/T667` | U10 line of 81 characters |
 
 | Name | Example | What | Expected (INFERRED) | Note |
 |---|---|---|---|---|
@@ -2815,6 +2835,26 @@ Not exported: 2: FOR...TO...STEP #1 (already verified); 2: FOR...TO...STEP #2 (a
 | T645 | U8 unary plus: +2^2 and -+2^2 | Unary plus: +2^2 and -+2^2 | (observation) | Precedence of the unary plus against the power. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T646 | U8 unary plus: + on a string | Unary plus: + on a string | (observation) | Unary plus before a string literal (a syntax or type error?). Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 | T647 | U8 unary plus: comparison: -5, 3*-2, 3--2 | Unary plus: comparison: -5, 3*-2, 3--2 | (observation) | For comparison: the unary minus in the same places. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T648 | U8 unary plus: +5 alone | Unary plus: +5 alone | (observation) | The line 10 of T639 alone: is a unary plus before a constant accepted after PRINT (no other faulty line, so the program runs)? Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T649 | U8 unary plus: +2^2 alone | Unary plus: +2^2 alone | (observation) | The line 10 of T645 alone: unary plus before a power. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T650 | U8 unary plus: -5 alone | Unary plus: -5 alone | (observation) | The line 10 of T647 alone: the unary minus before a constant after PRINT. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T651 | U9 PRINT label: label of 71 letters | PRINT label: label of 71 letters | (observation) | A label of 71 letters (between 70, which prints whole, and 72, which gives INCORRECT FORMAT). Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T652 | U9 PRINT label: label of 74 letters | PRINT label: label of 74 letters | (observation) | A label of 74 letters (between 73, INCORRECT FORMAT, and 75, which prints with the pair at the columns 73-74). Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T653 | U9 PRINT label: label of 75 different characters | PRINT label: label of 75 different characters | (observation) | A label of 75 different characters: which of them are replaced at the columns 73-74? Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T654 | U9 PRINT label: two labels of 40 letters | PRINT label: two labels of 40 letters | (observation) | Two short labels in one PRINT: 80 columns in one line from labels that are each short. A garbled pair at the columns 73-74 would belong to the output column. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T655 | U9 PRINT label: label of 70 letters and one of 5 | PRINT label: label of 70 letters and one of 5 | (observation) | A label of 70 letters (prints whole alone) followed by one of 5 in the same PRINT: the second one crosses the columns 73-74. Report each output line or the error with its line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T656 | U10 DIM A(2050) | DIM A(2050) then PRINT OK | (observation) | Is DIM A(2050) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T657 | U10 DIM A(2060) | DIM A(2060) then PRINT OK | (observation) | Is DIM A(2060) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T658 | U10 DIM A(2061) | DIM A(2061) then PRINT OK | (observation) | Is DIM A(2061) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T659 | U10 DIM A(2100) | DIM A(2100) then PRINT OK | (observation) | Is DIM A(2100) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T660 | U10 DIM A(2250) | DIM A(2250) then PRINT OK | (observation) | Is DIM A(2250) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T661 | U10 DIM A(2400) | DIM A(2400) then PRINT OK | (observation) | Is DIM A(2400) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071). [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T662 | U10 DATA: 64 values, 64 read | DATA with 64 values, 64 read, a PRINT before the first READ | (observation) | Is START printed? Are all 64 values printed? Is a message printed (NO END INSTRUCTION, restart)? Report each output line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T663 | U10 DATA: 65 values, 65 read | DATA with 65 values, 65 read, a PRINT before the first READ | (observation) | Is START printed? Are all 65 values printed? Is a message printed (NO END INSTRUCTION, restart)? Report each output line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T664 | U10 DATA: 65 values, 64 read | DATA with 65 values, 64 read, a PRINT before the first READ | (observation) | Is START printed? Are all 64 values printed? Is a message printed (NO END INSTRUCTION, restart)? Report each output line. [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T665 | U10 line of 79 characters | An output line of exactly 79 characters, then PRINT, then NEXT LINE | (observation) | Report each output line: is there an empty line between the 79 characters and NEXT LINE (wrap at 80)? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T666 | U10 line of 80 characters | An output line of exactly 80 characters, then PRINT, then NEXT LINE | (observation) | Report each output line: is there an empty line between the 80 characters and NEXT LINE (wrap at 80)? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
+| T667 | U10 line of 81 characters | An output line of exactly 81 characters, then PRINT, then NEXT LINE | (observation) | Report each output line: is there an empty line between the 81 characters and NEXT LINE (wrap at 80)? [observation: expected = what DTSS-Win prints; report every output line and whether the program runs on] |
 
 Lines to type in DTSS-Win, in this order (lower case is accepted for the commands; the name is the file name):
 
@@ -3256,6 +3296,66 @@ T646
 run
 old
 T647
+run
+old
+T648
+run
+old
+T649
+run
+old
+T650
+run
+old
+T651
+run
+old
+T652
+run
+old
+T653
+run
+old
+T654
+run
+old
+T655
+run
+old
+T656
+run
+old
+T657
+run
+old
+T658
+run
+old
+T659
+run
+old
+T660
+run
+old
+T661
+run
+old
+T662
+run
+old
+T663
+run
+old
+T664
+run
+old
+T665
+run
+old
+T666
+run
+old
+T667
 run
 ```
 

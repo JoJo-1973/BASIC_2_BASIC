@@ -1,0 +1,574 @@
+OLD T257
+RUN
+
+
+T257    14:38   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T263
+RUN
+
+
+T263    14:38   DEC  6, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T264
+RUN
+
+
+T264    14:38   DEC  6, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T265
+RUN
+
+
+T265    14:38   DEC  6, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T266
+RUN
+
+
+T266    14:38   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T267
+RUN
+
+
+T267    14:38   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T268
+RUN
+
+
+T268    14:38   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T269
+RUN
+
+
+T269    14:38   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T270
+RUN
+
+
+T270    14:38   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T271
+RUN
+
+
+T271    14:39   DEC  6, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T272
+RUN
+
+
+T272    14:39   DEC  6, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T273
+RUN
+
+
+T273    14:39   DEC  6, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T274
+RUN
+
+
+T274    14:39   DEC  6, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T275
+RUN
+
+
+T275    14:39   DEC  6, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T276
+RUN
+
+
+T276    14:39   DEC  6, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T277
+RUN
+
+
+T277    14:39   DEC  6, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T278
+RUN
+
+
+T278    14:39   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T279
+RUN
+
+
+T279    14:39   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T280
+RUN
+
+
+T280    14:39   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T281
+RUN
+
+
+T281    14:39   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T282
+RUN
+
+
+T282    14:39   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T283
+RUN
+
+
+T283    14:40   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T284
+RUN
+
+
+T284    14:40   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T285
+RUN
+
+
+T285    14:40   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T286
+RUN
+
+
+T286    14:40   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T287
+RUN
+
+
+T287    14:40   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T288
+RUN
+
+
+T288    14:40   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T289
+RUN
+
+
+T289    14:40   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T290
+RUN
+
+
+T290    14:40   DEC  6, 2026
+
+
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+

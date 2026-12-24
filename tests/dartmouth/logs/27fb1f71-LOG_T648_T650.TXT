@@ -1,0 +1,36 @@
+OLD T648
+RUN
+
+
+T648    12:07   DEC 24, 2026
+
+ 5   
+  
+  
+TIME   0 SECS.
+
+OLD T649
+RUN
+
+
+T649    12:07   DEC 24, 2026
+
+ 4   
+  
+  
+TIME   0 SECS.
+
+OLD T 650
+
+PROGRAM NOT SAVED--T 650
+OLD T650
+RUN
+
+
+T650    12:07   DEC 24, 2026
+
+-5   
+  
+  
+TIME   0 SECS.
+

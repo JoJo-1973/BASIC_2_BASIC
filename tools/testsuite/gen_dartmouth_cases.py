@@ -288,8 +288,40 @@ def build_type_groups():
             ("-+2 and +-2", ["10 PRINT -+2", "20 PRINT +-2", "30 END"], "The two orders of the signs."),
             ("+2^2 and -+2^2", ["10 PRINT +2^2", "20 PRINT -+2^2", "30 END"], "Precedence of the unary plus against the power."),
             ("+ on a string", ['10 PRINT +"A"', "20 END"], "Unary plus before a string literal (a syntax or type error?)."),
-            ("comparison: -5, 3*-2, 3--2", ["10 PRINT -5", "20 PRINT 3*-2", "30 PRINT 3--2", "40 END"], "For comparison: the unary minus in the same places.")):
+            ("comparison: -5, 3*-2, 3--2", ["10 PRINT -5", "20 PRINT 3*-2", "30 PRINT 3--2", "40 END"], "For comparison: the unary minus in the same places."),
+            # 24/12/2026: in T639, T645 and T647 the first PRINT printed nothing because a later line gave ILLEGAL FORMULA (probably found when the program is compiled at RUN, before any line runs); the same statements alone
+            ("+5 alone", ["10 PRINT +5", "20 END"], "The line 10 of T639 alone: is a unary plus before a constant accepted after PRINT (no other faulty line, so the program runs)?"),
+            ("+2^2 alone", ["10 PRINT +2^2", "20 END"], "The line 10 of T645 alone: unary plus before a power."),
+            ("-5 alone", ["10 PRINT -5", "20 END"], "The line 10 of T647 alone: the unary minus before a constant after PRINT.")):
         out.append(case("U8 unary plus: %s" % title, "3", lines, "Unary plus: %s" % title, what + " Report each output line or the error with its line.", SRC8, covers=["mandatory:UNARY_PLUS"]))
+    # U9 (24/12/2026): T626-T634 showed an error for labels of 72-73 letters, whole output at 60-70, and a garbled pair `'0` at the columns 73-74 for labels of 75 and more; is the cause the label (compiler) or the output column (terminal)?
+    ab = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    for title, lines, what in (
+            ("label of 71 letters", ['10 PRINT "' + "A" * 71 + '"', "20 END"], "A label of 71 letters (between 70, which prints whole, and 72, which gives INCORRECT FORMAT)."),
+            ("label of 74 letters", ['10 PRINT "' + "A" * 74 + '"', "20 END"], "A label of 74 letters (between 73, INCORRECT FORMAT, and 75, which prints with the pair at the columns 73-74)."),
+            ("label of 75 different characters", ['10 PRINT "' + (ab * 3)[:75] + '"', "20 END"], "A label of 75 different characters: which of them are replaced at the columns 73-74?"),
+            ("two labels of 40 letters", ['10 PRINT "' + "A" * 40 + '";"' + "B" * 40 + '"', "20 END"], "Two short labels in one PRINT: 80 columns in one line from labels that are each short. A garbled pair at the columns 73-74 would belong to the output column."),
+            ("label of 70 letters and one of 5", ['10 PRINT "' + "A" * 70 + '";"BCDEF"', "20 END"], "A label of 70 letters (prints whole alone) followed by one of 5 in the same PRINT: the second one crosses the columns 73-74.")):
+        out.append(case("U9 PRINT label: %s" % title, "3", lines, "PRINT label: %s" % title, what + " Report each output line or the error with its line.", "request of the chat Dartmouth, 2026-12-24-1330 (is the limit of the compiler line or of the terminal?); proposed by Test 2026-12-24-1345, TESTED on DTSS-Win when run"))
+    # U10 (24/12/2026, request of the chat GE-235, message 2026-12-24-1150, via Emulatori): three questions of the internal emulator that DTSS-Win can settle.
+    SRC10 = "request of the chat GE-235 (2026-12-24-1150): points the internal emulator cannot settle; proposed by Test 2026-12-24-1500, TESTED on DTSS-Win when run"
+    # A. where between 2000 (accepted, T046) and 2500 (refused, T071) does DIM stop?
+    for n in (2050, 2060, 2061, 2100, 2250, 2400):
+        out.append(case("U10 DIM A(%d)" % n, "3", ["10 DIM A(%d)" % n, '20 PRINT "OK"', "30 END"], "DIM A(%d) then PRINT OK" % n,
+                        "Is DIM A(%d) accepted (OK printed) or refused (which message)? Accepted at 2000 (T046), refused at 2500 (T071)." % n, SRC10, covers=[]))
+    # B. DATA: 64 values (all read), 65 values (all read), 65 values (64 read): is the output before the restart lost and does the 65th value alone trigger it?
+    def data_lines(count, first=60):
+        vals = [str(k) for k in range(1, count + 1)]
+        return ["%d DATA %s" % (first + 10 * (k // 10), ",".join(vals[k:k + 10])) for k in range(0, count, 10)]
+    for title, count, read in (("64 values, 64 read", 64, 64), ("65 values, 65 read", 65, 65), ("65 values, 64 read", 65, 64)):
+        lines = ['10 PRINT "START"', "20 FOR I=1 TO %d" % read, "30 READ X", "40 PRINT X;", "50 NEXT I"] + data_lines(count) + ["900 PRINT", '910 PRINT "END OF RUN"', "920 END"]
+        out.append(case("U10 DATA: %s" % title, "3", lines, "DATA with %d values, %d read, a PRINT before the first READ" % (count, read),
+                        "Is START printed? Are all %d values printed? Is a message printed (NO END INSTRUCTION, restart)? Report each output line." % read, SRC10, covers=[]))
+    # C. does a line of exactly 80 characters wrap (an empty second line)? Two PRINT with a semicolon build the line, the labels stay short.
+    for k in (39, 40, 41):
+        lines = ['10 PRINT "' + "A" * 40 + '";', '20 PRINT "' + "B" * k + '";', "30 PRINT", '40 PRINT "NEXT LINE"', "50 END"]
+        out.append(case("U10 line of %d characters" % (40 + k), "3", lines, "An output line of exactly %d characters, then PRINT, then NEXT LINE" % (40 + k),
+                        "Report each output line: is there an empty line between the %d characters and NEXT LINE (wrap at 80)?" % (40 + k), SRC10, covers=[]))
     return out
 
 

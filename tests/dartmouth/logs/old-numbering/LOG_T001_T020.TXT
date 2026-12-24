@@ -1,0 +1,311 @@
+OLD
+
+OLD PROGRAM NAME--T001
+RUN
+
+
+T001    00:23   NOV 30, 2026
+
+ 4   
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T002
+RUN
+
+
+T002    00:23   NOV 30, 2026
+
+SINE OF 30, 60, 90 DEGREES.  
+ .5             .866025        1.     
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T003
+RUN
+
+
+T003    00:23   NOV 30, 2026
+
+ROOTS = 3   
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T004
+RUN
+
+
+T004    00:23   NOV 30, 2026
+
+
+ILLEGAL  NUMBER      IN L  
+ILLEGAL  NUMBER      IN P  
+ILLEGAL  NUMBER      IN E  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T005
+RUN
+
+
+T005    00:24   NOV 30, 2026
+
+SUM OF 100 FIFTH POWERS.  
+ 1.71708 E 11 
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T006
+RUN
+
+
+T006    00:24   NOV 30, 2026
+
+ 8.84167 E 10 
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T007
+RUN
+
+
+T007    00:24   NOV 30, 2026
+
+X              EXP[X]  
+ 0              1   
+ 1              2.71828
+ 2              7.38906
+ 3              20.0855
+ 4              54.5982
+ 5              148.413
+ 6              403.429
+ 7              1096.63
+ 8              2980.96
+ 9              8103.08
+ 10             22026.5
+ 11             59874.1
+ 12             162755.
+ 13             442413.
+ 14             1.20260 E 6  
+ 15             3.26902 E 6  
+ 16             8.88611 E 6  
+ 17             2.41550 E 7  
+ 18             6.56600 E 7  
+ 19             1.78482 E 8  
+ 20             4.85165 E 8  
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T008
+RUN
+
+
+T008    00:24   NOV 30, 2026
+
+ 1              1   
+ 2              4   
+ 3              9   
+
+OUT OF DATA IN  10     
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T009
+RUN
+
+
+T009    00:24   NOV 30, 2026
+
+ 1.57           1.     
+  
+  
+TIME   1 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T010
+RUN
+
+
+T010    00:24   NOV 30, 2026
+
+ .5             2   
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T011
+RUN
+
+
+T011    00:24   NOV 30, 2026
+
+ 1.23           2.14377
+-.2345          .276595
+ 12.3           1999.86
+ 1.00000 E-17  -1.00000 E-17 
+ 123456815      1.88168 E 24 
+
+OUT OF DATA IN  10     
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T012
+RUN
+
+
+T012    00:25   NOV 30, 2026
+
+ 1              7   
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T013
+RUN
+
+
+T013    00:25   NOV 30, 2026
+
+ 9   
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T014
+RUN
+
+
+T014    00:25   NOV 30, 2026
+
+HELLO  
+HELLO  
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T015
+RUN
+
+
+T015    00:25   NOV 30, 2026
+
+ 400 
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T016
+RUN
+
+
+T016    00:25   NOV 30, 2026
+
+ 9   
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T017
+RUN
+
+
+T017    00:25   NOV 30, 2026
+
+ .5     
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T018
+RUN
+
+
+T018    00:25   NOV 30, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T019
+RUN
+
+
+T019    00:25   NOV 30, 2026
+
+ 1.     
+  
+  
+TIME   0 SECS.
+
+OLD
+
+OLD PROGRAM NAME--T020
+RUN
+
+
+T020    00:26   NOV 30, 2026
+
+ 3.14159
+  
+  
+TIME   0 SECS.
+

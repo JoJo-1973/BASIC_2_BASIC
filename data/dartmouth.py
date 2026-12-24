@@ -84,6 +84,7 @@ SRC_MAY64, SRC_OCT64, SRC_GE67, SRC_4ED, SRC_WIKI, SRC_KURTZ, SRC_LISTINGS, SRC_
     ID + k for k in range(1, 11))
 SRC_TTYKB = ID + 11
 SRC_TTY1963 = ID + 15
+SRC_TTYPHOTO = ID + 16
 SRC_D30 = ID + 12
 SRC_DTSSCMD = ID + 13
 SRC_GE235 = ID + 14
@@ -141,6 +142,11 @@ SOURCES = [
      "keyboard: SHIFT and CTRL characters, lockouts, notes 1-7), 5.21-5.28 (how SHIFT and CTRL change the code "
      "elements), figure 12 (typical keyboard). Read by the database chat. The Model 33 typewheel chart "
      "(data/sources/dartmouth/33-typewheel-chart_orig.jpg) gives the printing characters."),
+    (SRC_TTYPHOTO, "Photograph of an ASR-33 with an ALT MODE keyboard (Tymshare terminal, for sale)", None, None, None, "WEB", None,
+     "Local copy: data/sources/dartmouth/ASR-33_ALT_MODE.jpg (undated; provenance not recorded, added by the user 2026-12-24). The "
+     "caps show ALT MODE, WRU (E), TAPE (R), TAPE struck through (T), TAB (I), X OFF (S), EOT (D), RU (F), BELL (G), VT (K), FORM (L), "
+     "LINE FEED, RE-TURN, RUB OUT; Q has no legend; keys HERE IS, REPT and BREAK are present. Where a photograph and a diagram "
+     "differ the photograph wins (user rule 2026-12-24)."),
     (SRC_TTY1963, "Teletype Bulletin 273B, Model 32 and Model 33 (January 1963, Change 1)", None, None, 1963, "MANUAL", None,
      "Local copy: data/sources/dartmouth/273bmod32-33jan63.pdf (no text layer; read as an image). Paragraph 7-5.c.(5), figure "
      "7-12 \"Keyboard Arrangement - Model 33\", page 7-12 (page 248 of the pdf): the first key of the Q row is ALT MODE, where "
@@ -387,7 +393,7 @@ FEATURES_1 = [
     # code, value, verified, notes
     ("LINE_NUMBERS", "1-99999", False,
      "Called instruction numbers; the statements run in the order of their numbers, whatever the order they were "
-     "typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10002 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604; the same for 99999 and 100000), and a jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391): the largest target accepted and the largest line stored are being measured (T605-T616)."),
+     "typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10000 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604, T605-T612; the same for 99999 and 100000), while the targets 100, 999, 1000, 2000, 5000, 9000 and 9999 are accepted: the largest jump target is 9999. Stored lines go higher: a last line numbered 11000, 20000, 32767 and 99999 is accepted and the program runs (T613-T616). A jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391). All OBSERVED on DTSS-Win, 2026-12-24; the limit of 9999 for the target is shown for the compiler of February 1965 only and is not entered as a limit of the parameter. Long lines: the source text of a line is stored whole (LIST shows it, the terminal wraps at 80 characters), but when the program is run (compiled) the characters 83 and 84 of the line, line number included, are replaced by `'0`: a PRINT label whose closing quote falls there never closes (72 or 73 letters after `10 PRINT \"`: INCORRECT FORMAT IN 10), a pair after the closing quote gives ILLEGAL FORMULA (71 letters), otherwise the pair is printed in the text (T617-T638, T651-T655, T652 by hand; OBSERVED on DTSS-Win, INFERRED rule; whether it belongs to the original compiler of 1965 and to the other editions is not known; a REM line of 200 letters is unaffected)."),
     ("MULTIPLE_STATEMENTS", "No", False, None),
     ("STATEMENT_SEPARATOR", "None", False, None),
     ("LET", "Mandatory", False, '`10 A=5*5` is not a statement. [5]'),
@@ -662,6 +668,10 @@ ENTRIES_1 = [
             "is in the dossier docs/systems/ge235-compiler-analysis.md (INFERRED, 2026-12-01).", page="5"),
     E("+", "OPERATOR", "Addition.", [
         F(binary("+"), {}, [("OP_ADD", "FULL", None)], prec=2, assoc=LEFT, op="ARITHMETIC", ret=("REAL", None, None))],
+      notes="Unary plus on DTSS-Win (compiler of February 1965, OBSERVED 2026-12-24, T639-T650): accepted at the start of an expression "
+            "(`PRINT +5` prints 5, `PRINT +2^2` prints 4, `LET A=+5`, `+(2+3)`, `+A`, `IF +1<2`); refused with ILLEGAL FORMULA after an operator or "
+            "another sign (`3*+2`, `3++2`, `3-+2`, `-+2`, `+-2`, `-+2^2`) and before a string. The unary minus is refused after an operator "
+            "too (`3*-2`, `3--2`). The manuals do not describe a unary plus, so it is not entered as a form.",
       page="5"),
     E("( )", "OPERATOR", "Parentheses: the formula inside is computed first.", [
         F(S(L("("), P("f", att=True), L(")", att=True)), {"f": dict(descr="Any formula.")}, [("OP_GROUP", "FULL", None)],
@@ -2162,10 +2172,14 @@ def tty_key_rows(layer_id):
             "not [[ESC]] ($1B). ALT MODE was the name of code $7D in ASCII-1963.", machine_id=_mid)
         add("\u2190", None, 0x5F, "The left arrow of the manuals [1] p. 16, [2] p. 16: the character printed above the O key, "
             "so the same code as [[SHIFT]] + [[O]]; it erases the last character typed.", machine_id=_mid)
-    add("RUBOUT", None, 0x7F, "Printed DELETE on the keyboard of figure 12. Blocked by CTRL.")
-    add("REPT", None, None, "Repeats the character being sent while it is held; no code of its own (5.16).")
-    add("BREAK", None, None, "Opens the line (a long space), no code (5.15).")
-    add("HERE IS", None, None, "Starts the local answerback of the typing unit; no code is sent by the keyboard (5.17).")
+    add("RUBOUT", None, 0x7F, "Blocked by CTRL. Printed RUB OUT on the keyboard of 1963 (figure 7-12 of [Teletype 273B]), DELETE on the keyboard of 1974.")
+    # REPT, BREAK and HERE IS are not drawn in figure 7-12 of 1963, but the photograph of an ALT MODE keyboard shows them [SRC_TTYPHOTO]
+    add("REPT", None, None, "Repeats the character being sent while it is held; no code of its own (5.16). Not drawn in figure 7-12 of 1963; "
+        "seen on the photograph of an ALT MODE keyboard.")
+    add("BREAK", None, None, "Opens the line (a long space), no code (5.15). Not drawn in figure 7-12 of 1963; seen on the photograph of "
+        "an ALT MODE keyboard.")
+    add("HERE IS", None, None, "Starts the local answerback of the typing unit; no code is sent by the keyboard (5.17). Not drawn in "
+        "figure 7-12 of 1963; seen on the photograph of an ALT MODE keyboard.")
     for _side in ("LEFT", "RIGHT"):
         add("SHIFT", None, None, "Inverts code element 5. Two keys that work the same, a left one and a right one.", is_modifier=1)
         rows[-1]["key_instance"] = _side
@@ -2199,6 +2213,9 @@ def tty_key_rows(layer_id):
                            "that of the figure of 1974." % TTY1963.strip())
         if r["modifier"] == "CTRL" and r["key"] in CTRL_LEGEND_1963:
             r["notes"] += " Keytop of 1963 (figure 7-12 of %s): %s printed above the key." % (TTY1963.strip(), CTRL_LEGEND_1963[r["key"]])
+    for r in rows:
+        if r["key"] == "RUBOUT":
+            r["key"] = "RUB OUT"     # the legend of the keyboard of 1963, as printed
     return rows
 
 
@@ -2799,7 +2816,7 @@ def generate():
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
     for m in MACHINES:
         w(row("key_position_evidence", dict(machine_id=m["id"], evidence="DIAGRAM", source_id=SRC_TTYKB, page="12",
-              notes=asr33.LAYOUT_EVIDENCE_NOTES + " Dartmouth uses the keyboard of 1963: ALT MODE in place of ESC (Teletype 273B figure 7-12, p. 7-12); the other keys are those of the figure of 1974, which the 1963 photo of the keyboard shows in the same places (Altair, 2026-12-22).")))
+              notes=asr33.LAYOUT_EVIDENCE_NOTES + " The caps and the keys HERE IS, REPT and BREAK of the ALT MODE keyboard are read on a photograph (data/sources/dartmouth/ASR-33_ALT_MODE.jpg), the positions of the keys are those of the diagram. Dartmouth uses the keyboard of 1963: ALT MODE in place of ESC (Teletype 273B figure 7-12, p. 7-12); the other keys are those of the figure of 1974, which the 1963 photo of the keyboard shows in the same places (Altair, 2026-12-22).")))
 
     # the commands of the time-sharing system, as firmware of the machines (after the sources: source_id)
     fw_pkind, fw_counter = {}, dict(par=ID + 5000, node=ID * 10 + 50000)

@@ -1,0 +1,266 @@
+OLD T360
+RUN
+
+
+T360    23:48   DEC 14, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T361
+RUN
+
+
+T361    23:48   DEC 14, 2026
+
+
+UNDEFINED NUMBER  100
+  
+  
+TIME   0 SECS.
+
+OLD T362
+RUN
+
+
+T362    23:48   DEC 14, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T363
+RUN
+
+
+T363    23:48   DEC 14, 2026
+
+ .746478
+  
+  
+TIME   0 SECS.
+
+OLD T364
+RUN
+
+
+T364    23:48   DEC 14, 2026
+
+ .746478
+  
+  
+TIME   0 SECS.
+
+OLD T365
+RUN
+
+
+T365    23:48   DEC 14, 2026
+
+ .746478
+  
+  
+TIME   0 SECS.
+
+OLD T366
+RUN
+
+
+T366    23:48   DEC 14, 2026
+
+ .746478
+  
+  
+TIME   0 SECS.
+
+OLD T367
+RUN
+
+
+T367    23:48   DEC 14, 2026
+
+ .746478
+  
+  
+TIME   0 SECS.
+
+OLD T368
+RUN
+
+
+T368    23:48   DEC 14, 2026
+
+
+ILLEGAL INSTRUCTION  IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T369
+RUN
+
+
+T369    23:48   DEC 14, 2026
+
+
+ILLEGAL INSTRUCTION  IN 1  
+  
+  
+TIME   0 SECS.
+
+OLD T370
+RUN
+
+
+T370    23:49   DEC 14, 2026
+
+
+ILLEGAL INSTRUCTION  IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T371
+RUN
+
+
+T371    23:49   DEC 14, 2026
+
+
+ILLEGAL INSTRUCTION  IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T372
+RUN
+
+
+T372    23:49   DEC 14, 2026
+
+? 123
+
+ 123 
+  
+  
+TIME  23 SECS.
+
+OLD T373
+RUN
+
+
+T373    23:49   DEC 14, 2026
+
+? 123
+
+ 123 
+  
+  
+TIME  26 SECS.
+
+OLD T374
+RUN
+
+
+T374    23:50   DEC 14, 2026
+
+? 123
+
+ 123 
+  
+  
+TIME   2 SECS.
+
+OLD T375
+RUN
+
+
+T375    23:50   DEC 14, 2026
+
+? 123
+
+ 123 
+  
+  
+TIME   2 SECS.
+
+OLD T376
+RUN
+
+
+T376    23:50   DEC 14, 2026
+
+? 123
+
+ 123 
+  
+  
+TIME   3 SECS.
+
+OLD T377
+RUN
+
+
+T377    23:50   DEC 14, 2026
+
+? 123
+
+ 123 
+  
+  
+TIME   2 SECS.
+
+OLD T378
+RUN
+
+
+T378    23:50   DEC 14, 2026
+
+? 123
+
+ 123 
+  
+  
+TIME   2 SECS.
+
+OLD T379
+RUN
+
+
+T379    23:51   DEC 14, 2026
+
+? 123
+
+ 123 
+  
+  
+TIME   2 SECS.
+
+OLD T380
+RUN
+
+
+T380    23:51   DEC 14, 2026
+
+? 123
+
+ 123 
+  
+  
+TIME   2 SECS.
+
+OLD T381
+RUN
+
+
+T381    23:51   DEC 14, 2026
+
+? 123
+
+ 123 
+  
+  
+TIME   2 SECS.
+

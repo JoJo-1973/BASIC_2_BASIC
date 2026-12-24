@@ -6,6 +6,11 @@
     return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   }
 
+  // the glyphs are drawn first and one table at a time, so that an error elsewhere on the page (or in another table) never leaves the grids empty
+  document.querySelectorAll("table.glyphs, table.keygrid[data-width], .keydraw[data-width]").forEach(function (t) {
+    try { draw(t); } catch (e) { console.error("glyphs not drawn", t.id || t.className, e); }
+  });
+
   // ---------------------------------------------------------------- entries
   var selCat = document.getElementById("filter-category");
   var text = document.getElementById("filter-text");
@@ -120,7 +125,6 @@
       }
     });
   }
-  document.querySelectorAll("table.glyphs, table.keygrid[data-width], .keydraw[data-width]").forEach(draw);
 
   // option of a character table: only the glyphs that differ from the base set
   function table(id) { return document.getElementById(id); }
@@ -129,7 +133,7 @@
   });
   // ---------------------------------------------------------------- popup of a glyph (rule A39)
   // the cell has data-pop (JSON): glyph or label enlarged, code, name, then only the fields the cell has; a control code
-  // lists its action for each mode. Opens on hover or click, closes with Escape, a click elsewhere or leaving the cell.
+  // lists its action for each mode. Opens on click (no hover), a second click on the same cell, Escape or a click elsewhere closes it.
   var pop = null, popTimer = null;
   function pf(dl, label, node) {
     var dt = document.createElement("dt"), dd = document.createElement("dd");
@@ -137,7 +141,12 @@
     if (typeof node === "string") dd.textContent = node; else dd.appendChild(node);
     dl.appendChild(dt); dl.appendChild(dd);
   }
-  function popClose() { if (pop) { pop.remove(); pop = null; } }
+  var popCell = null;
+  function popClose() { if (pop) { pop.remove(); pop = null; } popCell = null; }
+  function popToggle(td, open) {      // a click opens the popup of the cell, a second click on the same cell closes it
+    if (pop && popCell === td) { popClose(); return; }
+    open(td); popCell = td;
+  }
   function popOpen(td) {
     var data;
     try { data = JSON.parse(td.dataset.pop); } catch (e) { return; }
@@ -194,14 +203,16 @@
       pf(dl, "Printed by", txt);
     }
     (data.ctl || []).forEach(function (r) { pf(dl, r.m || "Action", r.a); });
+    if (data.ac) pf(dl, "Action", data.ac);          // a printable code that also does something (Altair: @ cancels the line)
     if (data.typed && data.typed.length) {
-      var kb = document.createElement("span");
-      data.typed.forEach(function (t, i) {
-        if (i) kb.appendChild(document.createTextNode(", "));
+      var kb = document.createElement("div");          // one way of typing it per line
+      data.typed.forEach(function (t) {
+        var line = document.createElement("div");
         t.split(" + ").forEach(function (part, j) {
-          if (j) kb.appendChild(document.createTextNode(" + "));
-          var k = document.createElement("kbd"); k.textContent = part; kb.appendChild(k);
+          if (j) line.appendChild(document.createTextNode(" + "));
+          var k = document.createElement("kbd"); k.textContent = part; line.appendChild(k);
         });
+        kb.appendChild(line);
       });
       pf(dl, "Typed as", kb);
     }
@@ -231,13 +242,9 @@
     var x = Math.min(r.right + 6, window.innerWidth - pr.width - 8), y = Math.min(Math.max(8, r.top), window.innerHeight - pr.height - 8);
     if (x < 8 || r.right + 6 + pr.width > window.innerWidth) x = Math.max(8, r.left - pr.width - 6);
     pop.style.left = x + "px"; pop.style.top = y + "px";
-    pop.addEventListener("mouseenter", function () { clearTimeout(popTimer); });
-    pop.addEventListener("mouseleave", function () { popTimer = setTimeout(popClose, 150); });
   }
   document.querySelectorAll("table.glyphs td[data-pop]").forEach(function (td) {
-    td.addEventListener("mouseenter", function () { clearTimeout(popTimer); popOpen(td); });
-    td.addEventListener("mouseleave", function () { popTimer = setTimeout(popClose, 150); });
-    td.addEventListener("click", function (e) { e.stopPropagation(); popOpen(td); });
+    td.addEventListener("click", function (e) { e.stopPropagation(); popToggle(td, popOpen); });
   });
   // ---------------------------------------------------------------- keyboard planes and key popup (rule A42)
   // each keyboard grid has one table per plane (div.plane); the Plane menu shows one of them. The popup of a key
@@ -284,14 +291,10 @@
     var x = Math.min(r.right + 6, window.innerWidth - pr.width - 8), y = Math.min(Math.max(8, r.top), window.innerHeight - pr.height - 8);
     if (x < 8 || r.right + 6 + pr.width > window.innerWidth) x = Math.max(8, r.left - pr.width - 6);
     pop.style.left = x + "px"; pop.style.top = y + "px";
-    pop.addEventListener("mouseenter", function () { clearTimeout(popTimer); });
-    pop.addEventListener("mouseleave", function () { popTimer = setTimeout(popClose, 150); });
   }
   document.querySelectorAll(".keydraw .kd[data-kpop]").forEach(function (td) {
-    td.addEventListener("mouseenter", function () { clearTimeout(popTimer); kpopOpen(td); });
-    td.addEventListener("mouseleave", function () { popTimer = setTimeout(popClose, 150); });
-    td.addEventListener("click", function (e) { e.stopPropagation(); kpopOpen(td); });
-    td.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kpopOpen(td); } });
+    td.addEventListener("click", function (e) { e.stopPropagation(); popToggle(td, kpopOpen); });
+    td.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); popToggle(td, kpopOpen); } });
   });
   document.querySelectorAll(".setbox").forEach(function (box) {      // Set drop-down (rule A43)
     var sel = box.querySelector(".set-select");
