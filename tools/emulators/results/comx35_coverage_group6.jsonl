@@ -1,0 +1,126 @@
+{"example_id": "146", "code": "USB NVSAVE", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB NVSAVE\nOVERWRITE FILE(Y/N) ?", "note": ""}
+{"example_id": "147", "code": "USB SYSSAVE", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB SYSSAVE\nOVERWRITE FILE(Y/N) ?", "note": ""}
+{"example_id": "148", "code": "USB PSAVE,\"TEST\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PSAVE,\"TEST\"\nOVERWRITE FILE(Y/N) ?", "note": ""}
+{"example_id": "149", "code": "USB PSAVE,\"BLOCK\",@4400,@44FF", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PSAVE,\"BLOCK\",@4400,@44FF\nOVERWRITE FILE(Y/N) ?", "note": ""}
+{"example_id": "150", "code": "USB NVLOAD", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB NVLOAD\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "151", "code": "USB SYSLOAD", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB SYSLOAD\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "152", "code": "USB PLOAD,\"TEST\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PLOAD,\"TEST\"\n\nREADY", "note": ""}
+{"example_id": "153", "code": "USB PLOAD,\"BLOCK\",@4400,B", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PLOAD,\"BLOCK\",@4400,B\n\nREADY", "note": ""}
+{"example_id": "154", "code": "USB DSAVE,\"DATA\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB DSAVE,\"DATA\"\nOVERWRITE FILE(Y/N) ?", "note": ""}
+{"example_id": "155", "code": "USB DLOAD,\"DATA\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB DLOAD,\"DATA\"\n\nREADY", "note": ""}
+{"example_id": "156", "code": "USB CAT", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB CAT", "note": ""}
+{"example_id": "157", "code": "USB CD,\"GAMES\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB CD,\"GAMES\"", "note": ""}
+{"example_id": "158", "code": "USB RTCFT (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB RTCFT (1)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "159", "code": "USB RTCPC", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB RTCPC\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "160", "code": "USB VER", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB VER\n\nSUPER BOARD V1.2 BUILD 201, ~ 21/01/17\nHW DESIGN: ED KEEFE\nSW DESIGN: MARCEL VAN TONGEREN\n\nREADY", "note": ""}
+{"example_id": "161", "code": "USB MKDIR,\"GAMES\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB MKDIR,\"GAMES\"\n\nREADY", "note": ""}
+{"example_id": "162", "code": "USB RMDIR,\"GAMES\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB RMDIR,\"GAMES\"\n\nREADY", "note": ""}
+{"example_id": "163", "code": "USB DEL,\"TEST\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB DEL,\"TEST\"\n\nREADY", "note": ""}
+{"example_id": "164", "code": "USB OLD", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB OLD\n\nREADY", "note": ""}
+{"example_id": "165", "code": "USB CLOCK (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB CLOCK (1)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "166", "code": "USB DCHAR (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB DCHAR (1)\n\nREADY", "note": ""}
+{"example_id": "167", "code": "USB CHAR (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB CHAR (1)\n\nREADY", "note": ""}
+{"example_id": "168", "code": "10 A=USB JOY(1)\n20 PRINT A\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A=USB JOY(1)\n20 PRINT A\nRUN\n0\n\nREADY", "note": ""}
+{"example_id": "169", "code": "USB LINE", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB LINE\n\nREADY\n:", "note": ""}
+{"example_id": "170", "code": "USB LINE (0,0,1,50,30)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB LINE (0,0,1,50,30)", "note": ""}
+{"example_id": "171", "code": "USB SCREEN", "screen": "\nREADY", "note": ""}
+{"example_id": "172", "code": "USB SCREEN (2)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB SCREEN (2)\n\nREADY", "note": ""}
+{"example_id": "173", "code": "USB LOGOTUNE (0)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB LOGOTUNE (0)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "174", "code": "USB GO40", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB GO40\n\nREADY", "note": ""}
+{"example_id": "175", "code": "USB GO80", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB GO80\n\n80 COLUMN CARD NOT FOUND\nREADY", "note": ""}
+{"example_id": "176", "code": "USB BOOTMSG (0)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB BOOTMSG (0)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "177", "code": "USB SYSDEF", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB SYSDEF\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "178", "code": "10 A$=USB DATE\n20 PRINT A$\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A$=USB DATE\n20 PRINT A$\nRUN\n00/00/00\n\nREADY", "note": ""}
+{"example_id": "179", "code": "USB DATE,\"2026-12-13\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB DATE,\"2026-12-13\"\n\nINCORRECT DATE OR TIME FORMAT\nREADY", "note": ""}
+{"example_id": "180", "code": "USB TIMEPM,\"03:30\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB TIMEPM,\"03:30\"\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "181", "code": "USB TIMEAM,\"09:15\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB TIMEAM,\"09:15\"\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "182", "code": "10 A$=USB TIME\n20 PRINT A$\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A$=USB TIME\n20 PRINT A$\nRUN\n00:00:00\n\nREADY", "note": ""}
+{"example_id": "183", "code": "USB TIME,\"15:30\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB TIME,\"15:30\"\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "184", "code": "USB NVPOKE (100,65)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB NVPOKE (100,65)\n\nNVPOKE OR NVSTART ADDRESS OUT OF NVRAM\nRANGE\nREADY", "note": ""}
+{"example_id": "185", "code": "USB PPOKE (17408,65)", "screen": "A\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PPOKE (17408,65)\n\nREADY", "note": ""}
+{"example_id": "186", "code": "USB CPOKE (0,255)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB CPOKE (0,255)\n\nREADY", "note": ""}
+{"example_id": "187", "code": "USB CPOKE (65,3,255)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB CPOKE (65,3,255)\n\nREADY", "note": ""}
+{"example_id": "188", "code": "USB HELP", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB HELP\n\nUSB HELP, \"COMMAND\"<STR>\n\nHELP DEFINITIONS:\n[] = OPTIONAL PARAMETER\n<> = VALID VALUES OR RANGE\n\nEXAMPLES:\nUSB PLOAD, \"FILENAME\"<STR> [,R]\nUSB PLOAD, \"TENNISMANIA\"\nUSB PLOAD, \"TENNISMANIA\", R\n\nUSB CHAR", "note": ""}
+{"example_id": "189", "code": "10 A=USB INP(3)\n20 PRINT A\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A=USB INP(3)\n20 PRINT A\nRUN\n0\n\nREADY", "note": ""}
+{"example_id": "190", "code": "USB OUT (5,1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB OUT (5,1)\n\nREADY", "note": ""}
+{"example_id": "191", "code": "USB HISTORY", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB HISTORY\n\nUSB HISTORY\n\nREADY", "note": ""}
+{"example_id": "192", "code": "USB SYSDISP", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB SYSDISP\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "193", "code": "10 A$=USB HEX(255)\n20 PRINT A$\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A$=USB HEX(255)\n20 PRINT A$\nRUN\nFF\n\nREADY", "note": ""}
+{"example_id": "194", "code": "10 A$=USB BIN(5)\n20 PRINT A$\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A$=USB BIN(5)\n20 PRINT A$\nRUN\n00000101\n\nREADY", "note": ""}
+{"example_id": "195", "code": "10 A=USB POS(2,5)\n20 PRINT A\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A=USB POS(2,5)\n20 PRINT A\nRUN\n32\n\nREADY", "note": ""}
+{"example_id": "196", "code": "10 A=USB CPEEK(0)\n20 PRINT A\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A=USB CPEEK(0)\n20 PRINT A\nRUN\n0\n\nREADY", "note": ""}
+{"example_id": "197", "code": "10 A=USB CPEEK(65,3)\n20 PRINT A\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A=USB CPEEK(65,3)\n20 PRINT A\nRUN\n0\n\nREADY", "note": ""}
+{"example_id": "198", "code": "USB TSAVE", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB TSAVE", "note": ""}
+{"example_id": "199", "code": "USB TLOAD", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB TLOAD", "note": ""}
+{"example_id": "200", "code": "USB TDSAVE", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB TDSAVE", "note": ""}
+{"example_id": "201", "code": "USB TDLOAD", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB TDLOAD", "note": ""}
+{"example_id": "202", "code": "DOS LOCK,\"TEST\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nDOS LOCK,\"TEST\"\n\nCOMX DOS  V1.4\nCOPYRIGHT BY COMX - 1984\n\nSEEK ERROR\nREADY", "note": ""}
+{"example_id": "203", "code": "DOS UNLOCK,\"TEST\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nDOS UNLOCK,\"TEST\"\n\nCOMX DOS  V1.4\nCOPYRIGHT BY COMX - 1984\n\nSEEK ERROR\nREAD", "note": ""}
+{"example_id": "204", "code": "DOS INIT", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nDOS INIT\n\nCOMX DOS  V1.4\nCOPYRIGHT BY COMX - 1984\nINSERT FORMAT DISK THEN PRESS ANY KEY", "note": ""}
+{"example_id": "205", "code": "DOS BOOT", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nDOS BOOT\n\nCOMX DOS  V1.4\nCOPYRIGHT BY COMX - 1984\n\nREADY", "note": ""}
+{"example_id": "206", "code": "DOS STARTUP", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nDOS STARTUP\n\nCOMX DOS  V1.4\nCOPYRIGHT BY COMX - 1984\nINSERT FORMAT DISK THEN PRESS ANY KEY", "note": ""}
+{"example_id": "207", "code": "DOS FILECOPY", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nDOS FILECOPY", "note": ""}
+{"example_id": "208", "code": "USB MON", "screen": " kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\n\n k   k kkkk k   k kkk kkk kkkk kkkk   k\n kk kk k  k kk  k  k   k  k  k k   k  k\n k k k k  k k k k  k   k  k  k k  k   k\n k   k k  k k  kk  k   k  k  k kkk\n k   k kkkk k   k kkk  k  kkkk k  k   k\n\n kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\n\n\n       WRITTEN BY: MARCEL & FRANK\n                   VAN TONGEREN\n\n                   ~ 1984 - 2013", "note": ""}
+{"example_id": "209", "code": "USB TENNIS", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB TENNIS\nOVERWRITE FILE(Y/N) ?", "note": ""}
+{"example_id": "210", "code": "DOS LABEL,\"MYDISK\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nDOS LABEL,\"MYDISK\"\n\nCOMX DOS  V1.4\nCOPYRIGHT BY COMX - 1984", "note": ""}
+{"example_id": "211", "code": "USB NVPUT (1,@4400,16)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB NVPUT (1,@4400,16)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "212", "code": "USB NVPUT (2,42,\"HELLO\")", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB NVPUT (2,42,\"HELLO\")\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "213", "code": "10 A=USB NVIGET(2)\n20 PRINT A\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A=USB NVIGET(2)\n20 PRINT A\nRUN\n0\n\nREADY", "note": ""}
+{"example_id": "214", "code": "10 A$=USB NVSGET(2)\n20 PRINT A$\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A$=USB NVSGET(2)\n20 PRINT A$\nRUN\n\n\nREADY", "note": ""}
+{"example_id": "215", "code": "USB NVGET (1,@4400)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB NVGET (1,@4400)\n\nNO RTC OR NVRAM FOUND, OR NVRAM NOT\nINITIATED\nREADY", "note": ""}
+{"example_id": "216", "code": "USB NVSTART (0)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB NVSTART (0)\n\nNVPOKE OR NVSTART ADDRESS OUT OF NVRAM\nRANGE\nREADY", "note": ""}
+{"example_id": "217", "code": "USB NVCLR", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB NVCLR\nCLEAR PROGRAM AREA NVRAM (Y/N)?", "note": ""}
+{"example_id": "218", "code": "USB NVDEL (2)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB NVDEL (2)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "219", "code": "USB NVLIST", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB NVLIST\n\n    SW AREA USED : @F000 - @F000\n    SW AREA FREE : @F001 - @F3E7\n\n ID      NAME           BYTES\n\n\nREADY", "note": ""}
+{"example_id": "220", "code": "USB CLS", "screen": "\nREADY", "note": ""}
+{"example_id": "221", "code": "USB DMON", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB DMON\n\nCOMX DOS  V1.4\nCOPYRIGHT BY COMX - 1984", "note": ""}
+{"example_id": "222", "code": "USB POFF", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB POFF\n\nREADY", "note": ""}
+{"example_id": "223", "code": "USB PTV (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PTV (1)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "224", "code": "USB PON", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PON", "note": ""}
+{"example_id": "225", "code": "USB PKB (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PKB (1)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "226", "code": "USB PMEMDUMP (@4400,@44FF)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PMEMDUMP (@4400,@44FF)", "note": ""}
+{"example_id": "227", "code": "USB PTEST", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PTEST", "note": ""}
+{"example_id": "228", "code": "USB PCNTL (12)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PCNTL (12)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "229", "code": "USB PSET", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PSET\n\nNO OR INCORRECT PRINTER CARD FOUND\nREADY", "note": ""}
+{"example_id": "230", "code": "USB PLIST", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PLIST", "note": ""}
+{"example_id": "231", "code": "USB PPR", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PPR", "note": ""}
+{"example_id": "232", "code": "USB MEMDUMP (@4400,@44FF)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB MEMDUMP (@4400,@44FF)\n\n4400  00 00 00 00 00 00 00 00  ........\n4408  00 00 00 00 FF FF 03 84  ........\n4410  0D 00 00 00 00 00 00 00  ........\n4418  00 00 00 00 00 00 00 00", "note": ""}
+{"example_id": "233", "code": "USB PLOT (10,10,1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PLOT (10,10,1)\n\nREADY", "note": ""}
+{"example_id": "234", "code": "USB PLOT (10,10,1,65)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB PLOT (10,10,1,65)\n\nREADY", "note": ""}
+{"example_id": "235", "code": "USB CIRCLE (40,30,1,20)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB CIRCLE (40,30,1,20)", "note": ""}
+{"example_id": "236", "code": "USB ELLIPSE (40,30,1,30,15)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB ELLIPSE (40,30,1,30,15)", "note": ""}
+{"example_id": "237", "code": "USB GRAPH", "screen": "", "note": ""}
+{"example_id": "238", "code": "USB GRAPH (1)", "screen": "", "note": ""}
+{"example_id": "239", "code": "DOS DISKCOPY", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nDOS DISKCOPY\n\nCOMX DOS  V1.4\nCOPYRIGHT BY COMX - 1984", "note": ""}
+{"example_id": "240", "code": "USB RSAVE (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB RSAVE (1)\n\nINVALID RAM BANK\nREADY", "note": ""}
+{"example_id": "241", "code": "USB RLOAD (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB RLOAD (1)\n\nINVALID RAM BANK\nREADY", "note": ""}
+{"example_id": "242", "code": "USB MOVE (@4400,@44FF,@5000)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB MOVE (@4400,@44FF,@5000)\n\nREADY", "note": ""}
+{"example_id": "243", "code": "USB SPACE", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB SPACE\nOVERWRITE FILE(Y/N) ?", "note": ""}
+{"example_id": "244", "code": "USB WORM", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB WORM\nOVERWRITE FILE(Y/N) ?", "note": ""}
+{"example_id": "245", "code": "USB IMGTODISK,\"DISK.IMG\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB IMGTODISK,\"DISK.IMG\"\n\nCOMX DOS  V1.4\nCOPYRIGHT BY COMX - 1984", "note": ""}
+{"example_id": "246", "code": "USB DISKTOIMG,\"DISK.IMG\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB DISKTOIMG,\"DISK.IMG\"\n\nCOMX DOS  V1.4\nCOPYRIGHT BY COMX - 1984", "note": ""}
+{"example_id": "247", "code": "USB TV (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB TV (1)\n\nREADY", "note": ""}
+{"example_id": "248", "code": "USB IMGTEST,\"DISK.IMG\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB IMGTEST,\"DISK.IMG\"\nDISK IMAGE: SINGLE SIDED/SINGLE DENSITY\n\nREADY", "note": ""}
+{"example_id": "249", "code": "USB Q (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB Q (1)\n\nREADY", "note": ""}
+{"example_id": "250", "code": "10 A=USB Q\n20 PRINT A\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A=USB Q\n20 PRINT A\nRUN\n0\n\nREADY", "note": ""}
+{"example_id": "251", "code": "10 A=USB EF(1)\n20 PRINT A\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A=USB EF(1)\n20 PRINT A\nRUN\n0\n\nREADY", "note": ""}
+{"example_id": "252", "code": "USB DWIDTH (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB DWIDTH (1)\n\nREADY", "note": ""}
+{"example_id": "253", "code": "USB DHEIGHT (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB DHEIGHT (1)\n\nREADY", "note": ""}
+{"example_id": "254", "code": "USB BSAVE,\"BLOCK\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB BSAVE,\"BLOCK\"\nOVERWRITE FILE(Y/N) ?", "note": ""}
+{"example_id": "255", "code": "USB BLOAD,\"BLOCK\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB BLOAD,\"BLOCK\"\n\nREADY", "note": ""}
+{"example_id": "256", "code": "10 A=USB COMP(\"A.BAS\",\"B.BAS\")\n20 PRINT A\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A=USB COMP(\"A.BAS\",\"B.BAS\")\n20 PRINT A\nRUN\n0\n\nREADY", "note": ""}
+{"example_id": "257", "code": "10 A$=USB HSWEB\n20 PRINT A$\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A$=USB HSWEB\n20 PRINT A$\nRUN\nOVERWRITE FILE(Y/N) ?", "note": ""}
+{"example_id": "258", "code": "USB ONLINE (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB ONLINE (1)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}
+{"example_id": "259", "code": "10 A$=USB URLGET(1)\n20 PRINT A$\nRUN", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\n10 A$=USB URLGET(1)\n20 PRINT A$\nRUN", "note": ""}
+{"example_id": "260", "code": "USB URLDISP", "screen": "", "note": ""}
+{"example_id": "261", "code": "USB URL,\"HTTP://EXAMPLE.COM\"", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB URL,\"HTTP://EXAMPLE.COM\"\n\nREADY", "note": ""}
+{"example_id": "262", "code": "USB URL (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB URL (1)\n\nREADY", "note": ""}
+{"example_id": "263", "code": "USB BROWSER", "screen": "", "note": ""}
+{"example_id": "264", "code": "USB COLOR (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB COLOR (1)\n\nREADY", "note": ""}
+{"example_id": "265", "code": "USB CTONE (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB CTONE (1)\n\nREADY", "note": ""}
+{"example_id": "266", "code": "USB EMAIL", "screen": "", "note": ""}
+{"example_id": "267", "code": "USB AIBO", "screen": "\n\n\n\n\n\n\n\n\nIN JAPANESE, AIBO MEANS:\n\nCOMPANION, LOVE, AND ADORATION\n\nALL OF THESE DESCRIBE OUR DOG AIBO.\nSHE WILL BE DEARLY MISSED.", "note": ""}
+{"example_id": "268", "code": "USB SHAPE (65,\"0000111100001111\")", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB SHAPE (65,\"0000111100001111\")\n\nUNACCEPTABLE CHARACTER IN HEXADECIMAL\nNUMBER\nREADY", "note": ""}
+{"example_id": "269", "code": "USB LIGHTRM 10", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB LIGHTRM 10\n\nNO SUCH LINE NUMBER FOUND\nREADY", "note": ""}
+{"example_id": "270", "code": "USB HIDERM 10", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB HIDERM 10\n\nNO SUCH LINE NUMBER FOUND\nREADY", "note": ""}
+{"example_id": "271", "code": "USB FLASH (1)", "screen": "\ntuvw BASIC V1.02\nSUPER BOARD V1.2\nF&M SCREEN EDITOR V2.00\n\nREADY\nUSB FLASH (1)\n\nNVRAM WRITE ENABLE ERROR\nREADY", "note": ""}

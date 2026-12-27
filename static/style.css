@@ -584,21 +584,25 @@ ul.diag-ev-list li { padding: 0.2rem 0; }
 ul.diag-ev-list li.ev-row-inferred { font-weight: 600; }
 
 /* evidence marks on the entry and dialect pages */
-.evm { display: inline-block; min-width: 1.05rem; height: 1.05rem; line-height: 1rem; margin-left: 0.25rem;
-       text-align: center; font-size: 0.66rem; font-weight: 700; font-family: var(--sans); font-style: normal;
-       border-radius: 3px; border: 1px solid var(--border); vertical-align: middle; cursor: help; }
-.evm-inferred { background: var(--warning); border-color: var(--warning); color: #fff; }
-.evm-manual { color: var(--warning); border-color: var(--warning); background: transparent; }
-.evm-tested { color: var(--accent); border-color: transparent; background: transparent; font-size: 0.8rem; }
+.evm { display: inline-flex; align-items: center; justify-content: center; min-width: 1.05rem; height: 1.05rem; margin-left: 0.25rem;
+       font-size: 0.66rem; font-weight: 700; font-family: var(--sans); font-style: normal; line-height: 1;
+       border: 1.5px solid var(--warning); color: var(--warning); background: var(--paper); border-radius: 2px; vertical-align: middle; cursor: pointer; }
+.evm-tested { border-color: var(--accent); background: var(--accent); color: var(--paper); border-radius: 50%; }
+.evm-inferred { border-style: dashed; border-radius: 50% 50% 50% 0; }
+.evm-v { margin-left: 0.15rem; font-size: 0.85rem; font-weight: 700; color: var(--par); cursor: pointer; vertical-align: middle; }
+.evpop { width: 16rem; } .evpop p { margin: 0.4rem 0 0; }
+dl.ev-defs dt { font-weight: 700; margin-top: 0.8rem; } dl.ev-defs dd { margin: 0.2rem 0 0 1.6rem; color: var(--muted); }
+table.glyphs td .evm, table.glyphs td .evm-v { position: absolute; margin: 0; }
+table.glyphs td .evm { top: 2px; right: 2px; min-width: 0.85rem; height: 0.85rem; font-size: 0.55rem; }
+table.glyphs td .evm-v { top: 1px; left: 3px; font-size: 0.7rem; }
 th.ev-col, td.ev-col { width: 1%; text-align: center; white-space: nowrap; }
-table.glyphs td.ev-manual, table.glyphs td.ev-inferred, table.cardgrid td.ev-manual, table.cardgrid td.ev-inferred { position: relative; }
-table.glyphs td.ev-manual::after, table.glyphs td.ev-inferred::after, table.cardgrid td.ev-manual::after, table.cardgrid td.ev-inferred::after {
+table.cardgrid td.ev-manual, table.cardgrid td.ev-inferred { position: relative; }
+table.cardgrid td.ev-manual::after, table.cardgrid td.ev-inferred::after {
   content: ""; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 7px 7px 0;
   border-color: transparent var(--warning) transparent transparent; opacity: 0.45; }
-table.glyphs td.ev-inferred::after, table.cardgrid td.ev-inferred::after { opacity: 1; border-width: 0 9px 9px 0; }
+table.cardgrid td.ev-inferred::after { opacity: 1; border-width: 0 9px 9px 0; }
 .swatch-g.corner-manual, .swatch-g.corner-inferred { position: relative; background: var(--paper); }
-.swatch-g.corner-manual::after, .swatch-g.corner-inferred::after { content: ""; position: absolute; top: 0; right: 0;
-  border-style: solid; border-width: 0 6px 6px 0; border-color: transparent var(--warning) transparent transparent; }
+.swatch-g.corner-manual::after, .swatch-g.corner-inferred::after { content: ""; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 6px 6px 0; border-color: transparent var(--warning) transparent transparent; }
 .swatch-g.corner-manual::after { opacity: 0.45; }
 
 /* theme and mode selectors in the top bar */
@@ -819,3 +823,15 @@ table.glyphs.fmt2 .token { height: 2.1rem; font-size: 0.55rem; }
 table.glyphs.fmt2 canvas { margin: 0.3rem auto 0.3rem; }
 dialog#characters { width: min(68rem, 97vw); }
 table.glyphs.fmt2 td { overflow: hidden; }
+.gpop .gp-std { display: flex; gap: 1.1rem; align-items: flex-start; }
+.gpop .gp-std > div { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+.gpop .gp-std-cv { display: flex; align-items: flex-start; }
+.gpop .gp-std canvas { image-rendering: pixelated; display: block; }
+.gpop .gp-std span { font-size: 0.75rem; color: var(--muted); }
+table.glyphs.fmt2 td.g-token .token { color: var(--par); font-weight: 700; }
+.swatch-g.tok-sw { background: var(--accent-light); color: var(--par); font-size: 0.4rem; font-weight: 700; line-height: 0.9rem; text-align: center; width: 1.6rem; overflow: hidden; }
+
+td .via-tok { position: absolute; left: 2px; bottom: 1px; font-size: .45rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.via-tok-sw { font-size: .6rem; font-weight: 700; color: var(--accent); border: 1px solid var(--accent-light); padding: 0 .2rem; }
+table.glyphs td.g-printable, table.glyphs td.g-unused { position: relative; }
+p.kb-desc { font-size: 0.8rem; color: var(--muted, #666); margin: 0 0 0.5rem; }

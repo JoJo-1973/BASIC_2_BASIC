@@ -7,6 +7,7 @@ class Bus:
         self.w = bytearray(65536)          # 1 = writable (RAM)
         self.io_read = {}                  # address -> fn(addr) -> value
         self.io_write = {}                 # address -> fn(addr, value)
+        self.watch_w = {}                  # address -> fn(addr, value) called after a write (debugger traps)
 
     def set_rom(self, start, data):
         self.mem[start:start + len(data)] = data
@@ -30,3 +31,7 @@ class Bus:
             f(a, v & 0xFF)
         elif self.w[a]:
             self.mem[a] = v & 0xFF
+        if self.watch_w:
+            g = self.watch_w.get(a)
+            if g:
+                g(a, v & 0xFF)

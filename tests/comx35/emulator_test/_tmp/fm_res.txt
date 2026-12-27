@@ -1,0 +1,37 @@
+C1928|AUTO 6,3 prints the first line number 6 and waits for the line text (the following numbers 9 and 12 were not typed)
+C1929|prints the A that was written at position 0,0
+C1930|AUTO MAAT / FIETS BEL / HUIS DEUR: A$ sorted and B$ moved with it
+C1931|prints one of the five names (JAN in this run)
+C1932|STRING / 4 / AAP / GEEN DATA MEER!
+C1933|prints the line number 10 and waits
+C1934|prints the line number 100 and waits
+C1935|shows line 20 (20 REM *** F&M BASIC V2.00 ***, the line the F&M program holds at start) in edit mode with the cursor on the 2
+C1936|LIST prints 10 PRINT "A" and 20 PRINT "B"; RUN prints A then B
+C1937|prints 20 REM *** F&M BASIC V2.00 *** (the program held at start), READY
+C1938|prints 10 REM and 20 REM *** F&M BASIC V2.00 ***, READY
+C1939|READY, back to the COMX BASIC prompt (:) in cyan
+C1940|ERR CODE 3 AT LINE 10 (DIM A$(3) is refused, no sort done)
+C1941|Emma opens the dialog "Select the WAV file to save" (cassette output) and waits
+C1942|no READY: waits for the tape signal
+C1943|READY, no message
+C1944|READY, no message
+C1945|READY, no message (the READY text turns cyan)
+C1946|READY, no message
+C1947|READY, no message
+C1948|READY, no message
+C1949|prints MODIFY ADDRESS: and waits
+C1950|SYNTAX ERROR, READY
+C1951|prints the character set three times (PTEST output on the screen), READY
+C1952|prints PARALLEL INTERFACE V1.00 and <DEVICE BUSY OR OFF>
+C1953|prints PARALLEL INTERFACE V1.00 and <DEVICE BUSY OR OFF>
+C1954|READY, no message
+C1955|prints PARALLEL INTERFACE V1.00 and <DEVICE BUSY OR OFF>
+C1956|prints START: and waits for input
+C1957|NO PRINTER CARD, READY
+C1958|NO PRINTER CARD, ERR CODE 42
+C1959|NO PRINTER CARD, ERR CODE 42
+C1960|NO PRINTER CARD, ERR CODE 42
+C1961|KOOP EEN F&M JOY-CARD! (buy an F&M joy card), READY
+C1962|ERR CODE 42
+C1963|ERR CODE 42
+C1964|ERR CODE 79

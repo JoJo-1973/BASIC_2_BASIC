@@ -1,0 +1,126 @@
+C1546|prints OVERWRITE FILE(Y/N) ? and waits for a key
+C1547|READY, no message
+C1548|READY, no message (no program in memory)
+C1549|READY, no message (the file BLOCK.ASM appears in the directory listing of C1556)
+C1550|READY, no message
+C1551|READY, no message
+C1552|READY, no error (the file TEST exists in the directory when the case runs after C1548)
+C1553|FILE NOT FOUND IN DIRECTORY, READY
+C1554|NO DATA TO SAVE, READY
+C1555|FILE NOT FOUND IN DIRECTORY, READY
+C1556|DIRECTORY : COMX, list of 18 entries or more (DIR entries B2B DEMO DISKS EDUCATIEF ... USB FW, 80COLUMN.1.0 BAK, 80COLUMN.1.1 BAK, BLOCK ASM) and the prompt <KEY=MORE Q=QUIT>
+C1557|READY, no message (GAMES exists in the directory)
+C1558|READY, no message
+C1559|READY, no message
+C1560|prints SUPER BOARD V1.2 BUILD 201, (c) 21/01/17 / HW DESIGN: ED KEEFE / SW DESIGN: MARCEL VAN TONGEREN, READY
+C1561|COULD NOT CREATE DIRECTORY (GAMES already exists), READY
+C1562|COULD NOT DELETE DIRECTORY, READY
+C1563|READY, no message
+C1564|READY, no message
+C1565|a clock 03:45:36 appears at the top right of the screen; READY
+C1566|READY, no message; the screen text changes appearance (dotted underline: double-character mode)
+C1567|READY, no message; the text switches to lower case (ready, usb char (1))
+C1568|0
+C1569|READY, no message; the cursor prompt returns to the :
+C1570|READY, no visible line drawn, no message
+C1571|the screen is cleared; only READY and the cursor are shown
+C1572|the screen colour changes to bright green; READY
+C1573|READY, no message
+C1574|READY, no message
+C1575|80 COLUMN CARD NOT FOUND, READY
+C1576|READY, no message
+C1577|READY, no message
+C1578|27/12/26 (the date of the host)
+C1579|INCORRECT DATE OR TIME FORMAT, READY
+C1580|INCORRECT DATE OR TIME FORMAT, READY
+C1581|INCORRECT DATE OR TIME FORMAT, READY
+C1582|03:59:52
+C1583|INCORRECT DATE OR TIME FORMAT, READY
+C1584|NVPOKE OR NVSTART ADDRESS OUT OF NVRAM RANGE, READY
+C1585|an A appears at the top left of the screen; READY, no message
+C1586|the screen fills with horizontal cyan lines (the glyph of character 0 is changed); READY
+C1587|READY, no message
+C1588|prints the help text: USB HELP, "COMMAND"<STR>, definitions ([] optional parameter, <> valid values), examples with USB PLOAD and USB CHAR, and how to ask for help on a command; READY
+C1589|0
+C1590|READY, no message
+C1591|prints the previous commands typed (CPOS(0,0):CLS and USB HISTORY); READY
+C1592|prints the system settings: BOOT MESSAGE ON, LOGO TUNE ON, SCREEN EDITOR ON, CHARACTER SET STANDARD, CLOCK DISPLAY OFF, DATE FORMAT DD/MM/YY, TIME FORMAT 24H, 80 COLUMN AUTO BOOT OFF, ONLINE ON, FLASH OFF, COLORS SCREEN 1 COLOR 16 CTONE 0, VOLUME 2, NVRAM SW AREA START F000, PRINTER TV OFF, PRINTER KEYBOARD ON, PRINTER CNTL NORMAL
+C1593|FF
+C1594|00000101
+C1595|0
+C1596|0
+C1597|0
+C1598|Emma opens the dialog "Select the WAV file to save" (cassette output) and waits
+C1599|no READY: waits for the tape signal
+C1600|Emma opens the dialog "Select the WAV file to save" (cassette output) and waits
+C1601|no READY: waits for the tape signal
+C1602|DOS V1.4 banner, FILE NOT FOUND IN DIRECTORY, READY (a text message, not an ERR CODE)
+C1603|DOS V1.4 banner, FILE NOT FOUND IN DIRECTORY, READY
+C1604|DOS V1.4 banner, INSERT FORMAT DISK THEN PRESS ANY KEY, waits
+C1605|DOS V1.4 banner, READY
+C1606|DOS V1.4 banner, INSERT FORMAT DISK THEN PRESS ANY KEY, waits
+C1607|DOS V1.4 banner, prompt INPUT DRIVE NO. OF SOURCE DISK : and waits
+C1608|the MONITOR! screen (WRITTEN BY MARCEL & FRANK VAN TONGEREN, (c) 1984 - 2013) with the menu 1 CHANGE, 2 HEXDUMP, 3 MOVE, 4 AUTO-STORE, 5 READ REGISTERS, 0 STOP
+C1609|the TENNIS game screen (GAME A1, SCORE 00000, HI-SCORE 00000, <+>/<-> SEL. GAME, <I>= INSTRUCTIONS)
+C1610|DOS V1.4 banner, READY
+C1611|READY, no message
+C1612|READY, no message
+C1613|-.842935E+09 (value read back, not 42: depends on the NVRAM state)
+C1614|garbage text (EL : ...): depends on the NVRAM state
+C1615|SOFTWARE ID NOT FOUND, READY
+C1616|NVPOKE OR NVSTART ADDRESS OUT OF NVRAM RANGE, READY
+C1617|prints CLEAR PROGRAM AREA NVRAM (Y/N)? and waits for a key
+C1618|READY, no message
+C1619|lists SW AREA USED @F000 - @F011, SW AREA FREE @F012 - @F3E7, and one program ID 002 HAPPIEHAP 2, 017 bytes; READY
+C1620|the screen is cleared; READY
+C1621|the F&M DISK MONITOR screen (1. CHANGE, 2. HEXDUMP, 3. BACK TO BASIC, > CHOICE: <) on a blue background
+C1622|READY, no message
+C1623|READY, no message
+C1624|no READY: the command line stays and the prompt becomes a pink cursor
+C1625|READY, no message
+C1626|READY, no message
+C1627|READY, no message
+C1628|READY, no message
+C1629|NO OR INCORRECT PRINTER CARD FOUND, READY
+C1630|READY, no message
+C1631|READY, no message
+C1632|a hexadecimal dump of $4400-$44FF (8 bytes per line with a character column), e.g. $4408: 00 00 00 00 FF FF 03 84, $4410: 0D
+C1633|READY, no visible change
+C1634|READY, no visible change
+C1635|READY, no visible change
+C1636|READY, no visible change
+C1637|the screen is cleared; only READY and the cursor are shown
+C1638|the screen is cleared; only READY and the cursor are shown
+C1639|DOS V1.4 banner, prompt DRIVE NO. SOURCE DISK : and waits
+C1640|INVALID RAM BANK, READY
+C1641|INVALID RAM BANK, READY
+C1642|READY, no message
+C1643|a SPACE INVADERS type game screen (SCORE 0, HI-SCORE 0, GUN 3)
+C1644|a WORM game screen (SCORE 00000, WALL: 26, HIGH:, CRASH !!)
+C1645|DOS V1.4 banner, FILE NOT FOUND IN DIRECTORY, READY
+C1646|DOS V1.4 banner, SIDE A, TRACK 10 (the copy does not return to READY on the screen)
+C1647|READY, no message
+C1648|DISK IMAGE: DOUBLE SIDED/SINGLE DENSITY, READY (DISK.IMG exists after C1646)
+C1649|READY, no message
+C1650|0
+C1651|1
+C1652|text in double width; READY
+C1653|text in double height; READY
+C1654|READY, no message
+C1655|READY, no message
+C1656|FILE NOT FOUND IN DIRECTORY AT LINE 10, READY
+C1657|prints an empty line (A$ is empty), READY
+C1658|READY, no message
+C1659|NO MORE DATA FOUND, READY
+C1660|the screen turns white (no text)
+C1661|READY, no message
+C1662|READY, no message
+C1663|black screen with the text "URL not found or not loadable" at the bottom
+C1664|the text colour changes to green; no READY shown
+C1665|the text colour changes to grey; READY
+C1666|an e-mail form: To:, Subject:, Message:, Send email
+C1667|prints IN JAPANESE, AIBO MEANS: COMPANION, LOVE, AND ADORATION. ALL OF THESE DESCRIBE OUR DOG AIBO. SHE WILL BE DEARLY MISSED.
+C1668|UNACCEPTABLE CHARACTER IN HEXADECIMAL NUMBER, READY
+C1669|NO SUCH LINE NUMBER FOUND, READY
+C1670|NO SUCH LINE NUMBER FOUND, READY
+C1671|READY, no message

@@ -171,14 +171,16 @@ def generate():
                                prompt=fw["prompt"], input_buffer_size=fw["input_buffer_size"],
                                overflow_effect=fw["overflow_effect"], description=fw["description"],
                                state_description=fw.get("state_description"), notes=fw["notes"])))
-    w(row("layer", dict(id=L_THERMAL, code="COMX35_THERMAL_layer", name="COMX-35 Thermal Printer Interface Card", kind="LAYER", author="COMX World Operations", year=None,
+    w(row("layer", dict(id=L_THERMAL, code="COMX35_THERMAL_layer", name="COMX-35 Thermal Printer Interface Card", kind="LAYER", author=None, year=None,
                         notes='Adds no keyword: the box statement CARD T runs the functions of the thermal printer card.')))
     # Superboard: screen editor keys and states
     for code, effect in SB_KEYS:
         w(row("firmware_input_key", dict(firmware_id=FW_SB, code=code, effect=effect)))
     for k, (code, name, descr, life, init) in enumerate(SB_STATES, start=1):
+        stated = init != "not stated"   # user decision 2026-12-27: initial_kind VALUE / NOT_INITIALIZED / NOT_STATED
         w(row("firmware_state", dict(id=D + 500 + k, firmware_id=FW_SB, code=code, name=name, description=descr, lifetime=life,
-                                     initial_value=init)))
+                                     initial_kind="VALUE" if stated else "NOT_STATED", initial_value=init if stated else None,
+                                     evidence="INFERRED")))
     # thermal card: one parameter kind (the select code) and the entry points
     pk = D + 900
     w(row("parameter_kind", dict(id=pk, firmware_id=FW_THERMAL, code="SELECT_CODE", name="Select code", nature="LITERAL",

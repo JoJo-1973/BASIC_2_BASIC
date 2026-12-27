@@ -2,7 +2,7 @@
 owner: chat "Organizzazione del database" (consolidated by "Documentazione" 2026-12-06)
 scope: tables that exist for every dialect or machine (table_kind, table_status), the chain character code -> screen code -> glyph, memory tables, device codes, and the views that attach tables, feature notes and errors to entries; action collections, SYS_MONITOR, no-errors, OS commands and container entries moved to docs/schema/action-rules-and-special-entries.md on 2026-12-17
 status: stable
-last_review: 2026-12-06
+last_review: 2026-12-27
 cap: 15 KB
 ---
 
@@ -49,8 +49,16 @@ Errors are named by code and found in each dialect through `v_dialect_error`. So
 
 The entry page has an "Errors" section: one line per error and cause, with the parameters and forms it comes from (forms named only if the error does not concern all of them), "automatic" for errors from rules or parameters, "to verify" if not verified; with no cause the error description is shown. ZX80 data are in `ERROR_RULES` and `ENTRY_ERRORS` of `data/zx80.py` (see `docs/systems/zx80.md` for what is verified).
 
+- **Evidence** (user decision 2026-12-27): `entry_error` and `error_rule` carry `evidence` (MANUAL / TESTED / INFERRED, never NULL once the owner has filled it; see the paragraph "Evidence" of `docs/rules/project-rules.md`) besides `verified`: it says where the fact "this condition raises this error" comes from (the manual, the ROM listing, a test). `verified` stays 0 until the user sets it.
+
 ## Device codes (kind DEVICE_CODES, 2026-12-14)
 
 Dialect scope, follows the layers (`operation` ADD / REPLACE / REMOVE). Table `device_code` (layer, `device` in plain words, `code` as the dialect writes it, Markdown `description`, source, page, evidence): the names or numbers with which the statements address the printer, the tape, the disks, the joystick, the screen (`#1`, `LPT:`, `CAS:`, drive 1). Each dialect chat enters its own rows; until a dialect has rows the site shows no link. The parameter that takes a device is a parameter kind (device number, device name); the code values are not repeated in the statements.
 
 A table kind with `is_optional = 1` (COLORS, MUSICAL_NOTES, DEVICE_CODES; user decision 2026-12-17) is not a gap when a dialect or machine has no rows: the generic check of the tables skips it and the site shows it only when it exists.
+
+## Sources: `page` and `location` (user decision 2026-12-27)
+
+- `page` is the page of the source where the fact is stated: a number, or a non-numeric form (`iv`, `A-3`, `22b`); never with a prefix (`p.`, `pp.`), never a list or a range with `;`, no `$`, no `(`, at most 20 characters.
+- `location` (next to `page` in the 16 tables that have a source: `entry_source`, `example`, `syntax_form`, `parameter`... see `schema.sql`) says where on the page or when there is no page: parts separated by `;`, each starting with a canonical abbreviation: `ch.` chapter, `sec.` section, `App.` appendix, `Tab.` table, `Fig.` figure, `Pt.` part, `Sh.` sheet, `Col.` column, `Fn.` footnote, `Ex.` example, `Ln.` line, or `@` an address of the listing. Example: page `52`, location `sec. 3; Tab. 2`.
+- The view `v_page_location_problem` lists the rows that break these rules (must end empty once the owners have converted their rows). `python tools/page_split.py "p. 52; sec. 3"` splits an old text into `page` and `location`; `--db basic2basic.db` lists the old values and those to convert by hand.

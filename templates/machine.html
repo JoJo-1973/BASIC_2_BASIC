@@ -18,7 +18,7 @@
   {% if m.cpu %}<dt>CPU</dt><dd>{{ m.cpu|mdi }}</dd>{% endif %}
   <dt>Video</dt><dd>{% if info.video %}{{ info.video }}{% else %}<span class="none">Not recorded</span>{% endif %}</dd>
   <dt>Sound</dt><dd>{% if info.sound %}{{ info.sound }}{% else %}<span class="none">Not recorded</span>{% endif %}</dd>
-  <dt>Peripherals</dt><dd>{% if info.peripherals %}<ul class="plain">{% for p in info.peripherals %}<li>{% if p.section %}<a href="#{{ p.section }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %} <small>({{ p.provided }})</small>{% if p.notes %} — {{ p.notes|mdi }}{% endif %}</li>{% endfor %}</ul>{% else %}<span class="none">None recorded</span>{% endif %}</dd>
+  <dt>Peripherals</dt><dd>{% if info.peripherals %}<ul class="plain">{% for p in info.peripherals %}<li>{% if p.section %}<a href="#{{ p.section }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %} <small>({{ p.provided }})</small>{{ ev_mark(p.evidence, p.verified) }}{% if p.notes %} — {{ p.notes|mdi }}{% endif %}</li>{% endfor %}</ul>{% else %}<span class="none">None recorded</span>{% endif %}</dd>
 </dl>
 {% if m.notes %}{{ m.notes|readable }}{% endif %}
 </div>
@@ -75,7 +75,7 @@
 {% if v and v.edit_keys %}
 <table class="small">
   <thead><tr><th>Key</th><th>Effect</th></tr></thead>
-  <tbody>{% for k in v.edit_keys %}<tr><td>{% if k.label.text %}{% for n in k.label.names %}{{ n|keycaps(k.label.title if loop.first else none) }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}<code>${{ '%02X'|format(k.code) }}</code>{% endif %}</td><td>{{ k.effect|mdi }}</td></tr>{% endfor %}</tbody>
+  <tbody>{% for k in v.edit_keys %}<tr><td>{% if k.label.text %}{% for n in k.label.names %}{{ n|keycaps(k.label.title if loop.first else none) }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}<code>${{ '%02X'|format(k.code) }}</code>{% endif %}</td><td>{{ k.effect|mdi }}{{ ev_mark(k.evidence, k.verified) }}</td></tr>{% endfor %}</tbody>
 </table>
 {% endif %}
 {% if v and v.error %}<p>{{ v.error|mdi }}</p>{% endif %}
@@ -96,7 +96,7 @@
 <h4>Special characters</h4>
 <table class="small">
   <thead><tr><th>Character</th><th>Role</th></tr></thead>
-  <tbody>{% for r in v.special %}<tr><td>{% for x in r.chars %}<code>{{ x }}</code>{% if not loop.last %} {% endif %}{% endfor %}</td><td>{{ r.role|mdi }}</td></tr>{% endfor %}</tbody>
+  <tbody>{% for r in v.special %}<tr><td>{% for x in r.chars %}<code>{{ x }}</code>{% if not loop.last %} {% endif %}{% endfor %}</td><td>{{ r.role|mdi }}{{ ev_mark(r.evidence, r.verified) }}</td></tr>{% endfor %}</tbody>
 </table>
 {% endif %}
 
@@ -114,7 +114,7 @@
 <h4>{{ g.name }}{% if g.name %} commands{% else %}Commands of the language{% endif %}</h4>
 <table class="small commands">
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th></tr></thead>
-  <tbody>{% for r in g.rows %}<tr><td>{{ r.name }} {{ ev_mark(r.evidence) }}</td><td><code>{{ r.syntax }}</code></td><td>{{ (r.description or '')|mdi }}</td></tr>{% endfor %}</tbody>
+  <tbody>{% for r in g.rows %}<tr><td>{{ r.name }} {{ ev_mark(r.evidence, r.verified) }}</td><td><code>{{ r.syntax }}</code></td><td>{{ (r.description or '')|mdi }}</td></tr>{% endfor %}</tbody>
 </table>
 {% endfor %}
 {% endif %}
@@ -123,7 +123,7 @@
   <thead><tr><th>Command</th><th>Syntax</th><th>Description</th>{% if sec.show_actions %}<th>Action</th>{% endif %}</tr></thead>
   <tbody>
   {% for c in sec.commands %}
-  <tr id="fwcmd-{{ c.id }}"><td class="cmd-name"{% if c.source %} title="{{ c.source.title }}{% if c.page %}, {{ c.page }}{% endif %}"{% endif %}>{% if c.entry %}<a href="{{ root }}{{ entry_url(c.entry) }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %} {{ ev_mark(c.evidence) }}</td>
+  <tr id="fwcmd-{{ c.id }}"><td class="cmd-name"{% if c.source %} title="{{ c.source.title }}{% if c.page %}, {{ c.page }}{% endif %}"{% endif %}>{% if c.entry %}<a href="{{ root }}{{ entry_url(c.entry) }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %} {{ ev_mark(c.evidence, c.verified) }}</td>
       <td>{% for sx in c.syntaxes %}<code>{{ sx }}</code>{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
       <td>{% if c.lead %}{{ c.lead|mdi }}{% endif %}</td>
       {% if sec.show_actions %}<td>{% for a, r in c.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code" title="{{ a.name }}">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>{% endif %}</tr>

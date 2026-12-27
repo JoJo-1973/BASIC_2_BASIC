@@ -22,9 +22,9 @@ cap: 15 KB
 ## Planes
 
 - A key gives a different code in each **plane** of the keyboard, for the software and the hardware encoding alike. "Plane" is the term chosen by the editor; "layer" is avoided because it is the database level.
-- The plane is the `modifier` of the row (NULL = unmodified), always written in the same way because the site makes one grid per distinct value: `SHIFT`, `CTRL`, `SHIFT + CTRL` (fixed order, ` + ` between modifiers).
+- The plane is the `modifier` of the row (NULL = unmodified), written as printed on the keys (CNTL on the COMX-35, CTRL elsewhere), parts joined by ` + ` in a fixed order, because the site makes one grid per distinct value. Each part must be the `key` of a modifier key (`is_modifier` = 1) of the same machine: view `v_key_modifier_problem` must be empty (D-0433).
 - Rows of the same key in different planes share `hw_*` and have different software codes.
-- A plane whose name contains "mode" (ZX80 `K mode`, `L mode`) is a **mode**: the system decides which applies, and the grid of a mode also shows the keys that have no plane.
+- A state that changes the plane (ZX80 `K mode`, `L mode`, shift locks...) is a **mode**: the system decides which applies, and the grid of a mode also shows the keys that have no plane. The modes of a machine are a closed list, table `key_plane_state(machine_id, code, text, notes)`; `key_code.plane_state` holds the CODE (upper case, digits, underscore); view `v_key_plane_state_problem` must be empty (D-0434).
 
 ## Matrix and drawing of the keyboard
 
@@ -33,6 +33,7 @@ cap: 15 KB
 - `is_keycap` = 1 marks the main plane: the legend printed on the keycap (letters, digits, some symbols). At most one plane per key and machine; none = the site uses the first plane. `plane_state` is the state of the machine that changes the plane besides the modifiers (Spectrum K, L, C, E, G modes).
 - The positions are a SCHEME, not a scale drawing, and their evidence is one row per keyboard in `key_position_evidence` (`machine_id`, `evidence` MATRIX, PHOTO or DIAGRAM, `source_id`, `page`). Without a scheme a key has no position: nothing is invented.
 - `v_dialect_key_code` partitions by key, `key_instance`, `modifier` and `plane_state`.
+- `machine.keyboard_description` (nullable TEXT): which keyboard the key rows describe (for example the ASCII keyboard of the Apple II for the Replica 1); the site shows it under the title of the keyboard panel, NULL = no line (D-0415).
 - Details of the columns and views: `docs/schema/character-model.md`.
 
 ## Standard names

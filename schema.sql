@@ -52,7 +52,12 @@ CREATE TABLE machine (
     video_graphics TEXT CHECK (video_graphics IN ('TEXT_ONLY','GRAPHICS')),
     video_provided TEXT CHECK (video_provided IN ('NATIVE','EXPANSION')),
     sound_kind     TEXT CHECK (sound_kind IN ('NONE','NATIVE','EXPANSION')),
+    -- Which keyboard the machine's key rows (key_code) describe, one short sentence for the reader, shown under the
+    -- title of the keyboard panel ('Apple II / II plus ASCII keyboard (the only one with a source; the PS/2 keyboard
+    -- is not documented)'). NULL = nothing to say. English, plain words.
+    keyboard_description TEXT,
     notes         TEXT,
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     CHECK (video_kind IS NOT NULL AND video_kind <> 'NONE' OR (video_graphics IS NULL AND video_provided IS NULL)),
     CHECK (video_kind IS NULL OR video_kind <> 'TELEPRINTER' OR video_graphics IS NULL OR video_graphics = 'TEXT_ONLY')
 ) STRICT;
@@ -68,6 +73,7 @@ CREATE TABLE machine_peripheral (
     -- The module that provides it, when there is one (a card, a unit, an external device). The module must be
     -- installed on the same machine (trigger below).
     hardware_module_id INTEGER REFERENCES hardware_module(id),
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     CHECK (kind <> 'OTHER' OR name IS NOT NULL)
 ) STRICT;
 CREATE UNIQUE INDEX ux_machine_peripheral ON machine_peripheral(machine_id, kind, provided, COALESCE(name, ''));
@@ -79,6 +85,7 @@ CREATE UNIQUE INDEX ux_machine_peripheral ON machine_peripheral(machine_id, kind
 -- A module with no layer and no firmware is still a module (hardware id and a note).
 CREATE TABLE hardware_module (
     id           INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     code         TEXT    NOT NULL UNIQUE,         -- 'COMX35_EXPANSION_BOX', 'CBM_1541'
     name         TEXT    NOT NULL,
     kind         TEXT    NOT NULL CHECK (kind IN ('EXPANSION_UNIT','CARD','CARTRIDGE','ROM_REPLACEMENT','EXTERNAL_DEVICE','ROM')),
@@ -89,6 +96,7 @@ CREATE TABLE hardware_module (
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id    INTEGER REFERENCES source(id),
     page         TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     notes        TEXT                             -- Markdown
 ) STRICT;
 
@@ -107,6 +115,7 @@ CREATE TABLE machine_hardware_module (
     slot                TEXT,
     connects_to_id      INTEGER REFERENCES hardware_module(id),
     notes               TEXT,                     -- differences of this machine (for a module shared by several machines)
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (machine_id, hardware_module_id),
     FOREIGN KEY (machine_id, connects_to_id) REFERENCES machine_hardware_module(machine_id, hardware_module_id),
     CHECK (connects_to_id IS NULL OR connects_to_id <> hardware_module_id),
@@ -130,7 +139,7 @@ CREATE TABLE dialect (
     code        TEXT    NOT NULL UNIQUE,          -- 'CBM_BASIC_2.0', 'SIMONS_BASIC'
     name        TEXT    NOT NULL,
     version     TEXT,
-    author      TEXT,
+    author      TEXT,                                 -- DEPRECATED (user decision 2026-12-27): the parties come from the genealogy node (v_dialect_party); the column goes when v_dialect_party_gap is empty
     year        INTEGER,
     description TEXT,                             -- 1-2 English sentences ending with a full stop: what, machine, year, what distinguishes it (header of the dialect page)
     notes       TEXT                              -- informative notes (shown as Notes), never work notes
@@ -143,6 +152,7 @@ CREATE TABLE machine_dialect (
                 CHECK (medium IN ('ROM','CARTRIDGE','DISK','TAPE','OTHER')),
     is_default  INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0,1)),
     notes       TEXT,
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (machine_id, dialect_id)
 ) STRICT;
 
@@ -151,7 +161,7 @@ CREATE TABLE layer (
     code        TEXT    NOT NULL UNIQUE,          -- 'BASIC_1.0_core', 'Simons_BASIC_layer'
     name        TEXT    NOT NULL,
     kind        TEXT    NOT NULL CHECK (kind IN ('CORE','LAYER')),
-    author      TEXT,
+    author      TEXT,                                 -- DEPRECATED (user decision 2026-12-27): use layer_party; the column goes when v_layer_party_gap is empty
     year        INTEGER,
     -- The module whose effect on the language this layer is (DOS of a drive, 80-column card...); NULL = not a
     -- module's. A module can have no layer (a printer that adds no statement) and a layer can have no module.
@@ -213,7 +223,25 @@ CREATE TABLE feature_kind (
     position     INTEGER NOT NULL,                -- order inside the section
     name         TEXT    NOT NULL,                -- the question, e.g. 'Multiple statements per line'
     answers      TEXT,                            -- typical answers, e.g. 'No / Yes'
-    description  TEXT
+    description  TEXT,
+    -- FREE = the value of a feature of this kind is free text or a number (TAB_ZONE_WIDTH, LINE_NUMBERS...);
+    -- LIST = the value is the code of a row of feature_value of this kind (the same concept is written once, the site
+    -- shows its text). The feature rows that break it are listed by v_feature_value_problem. User decision 2026-12-27.
+    -- MULTI = like LIST, but several mechanisms can hold together in one layer (TYPE_DECLARATION: initial letter and suffix):
+    -- one feature row per code. Rows that break it: v_feature_multi_problem. User decision 2026-12-27.
+    value_mode   TEXT    NOT NULL DEFAULT 'FREE' CHECK (value_mode IN ('FREE','LIST','MULTI'))
+) STRICT;
+
+-- Closed list of the values of a feature kind with value_mode LIST: code (stored in feature.value) and the short English
+-- text the site shows. A new value is added here (owner of the schema, on request of the system chats), never invented in
+-- a generator.
+CREATE TABLE feature_value (
+    id               INTEGER PRIMARY KEY,
+    feature_kind_id  INTEGER NOT NULL REFERENCES feature_kind(id) ON DELETE CASCADE,
+    code             TEXT    NOT NULL,                -- 'NONZERO', 'COMPARISON_ONLY'
+    text             TEXT    NOT NULL,                -- 'Any number: true when not 0'
+    notes            TEXT,
+    UNIQUE (feature_kind_id, code)
 ) STRICT;
 
 CREATE TABLE feature (
@@ -222,12 +250,13 @@ CREATE TABLE feature (
     feature_kind_id  INTEGER NOT NULL REFERENCES feature_kind(id),
     value            TEXT    NOT NULL,
     -- 0 = not verified (Claude was not sure of the answer), 1 = verified
+    evidence         TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the value is known (NULL = not assessed)
     verified         INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),
     operation        TEXT    NOT NULL DEFAULT 'ADD'
                      CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id     INTEGER REFERENCES feature(id),
     notes            TEXT,
-    UNIQUE (layer_id, feature_kind_id)
+    UNIQUE (layer_id, feature_kind_id, value)      -- one row per value; more than one row only for value_mode MULTI
 ) STRICT;
 
 -- ---------------------------------------------------------------------
@@ -314,6 +343,7 @@ CREATE TABLE data_type (
     -- The view v_data_type_variable_gap lists only what the declaration does not explain; v_data_type_variable_problem
     -- must be empty (a variable kind that the declaration excludes).
     variable_use   TEXT    NOT NULL DEFAULT 'SCALAR_AND_INDEXED' CHECK (variable_use IN ('SCALAR_AND_INDEXED','SCALAR_ONLY','NONE')),
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     UNIQUE (layer_id, code)
 ) STRICT;
 
@@ -345,6 +375,7 @@ CREATE TABLE variable_kind (
     -- (FNA); OTHER is NOT VALID (user, 2026-12-19): kept in the CHECK only until the owners have replaced it, list
     -- v_variable_kind_role_problem; OTHER = another specialized kind.
     role           TEXT    NOT NULL DEFAULT 'GENERAL' CHECK (role IN ('GENERAL','LOOP_CONTROL','FORMAL_PARAMETER','USER_FUNCTION','OTHER')),
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     UNIQUE (layer_id, code)
 ) STRICT;
 
@@ -438,6 +469,8 @@ CREATE TABLE memory_pointer (
 
 CREATE TABLE keyword (
     id            INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id      INTEGER NOT NULL REFERENCES layer(id),
     text          TEXT    NOT NULL COLLATE NOCASE,   -- 'PRINT', 'GO TO', 'TO'
     operation     TEXT    NOT NULL DEFAULT 'ADD'
@@ -456,6 +489,8 @@ CREATE TABLE keyword (
 -- tokens) cannot give the same hex value to two tokens (trigger below).
 CREATE TABLE token (
     id          INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     keyword_id  INTEGER NOT NULL REFERENCES keyword(id) ON DELETE CASCADE,
     machine_id  INTEGER REFERENCES machine(id),
     hex_value   TEXT    NOT NULL
@@ -481,6 +516,8 @@ END;
 --   ALTERNATIVE_SPELLING   a second complete spelling, accepted on input and shown in the canonical form
 CREATE TABLE abbreviation (
     id          INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     keyword_id  INTEGER NOT NULL REFERENCES keyword(id) ON DELETE CASCADE,
     machine_id  INTEGER REFERENCES machine(id),
     text        TEXT    NOT NULL,
@@ -495,6 +532,7 @@ CREATE TABLE abbreviation (
 -- layers (operation, redefines_id; view v_dialect_internal_token).
 CREATE TABLE internal_token (
     id            INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id      INTEGER NOT NULL REFERENCES layer(id),
     machine_id    INTEGER REFERENCES machine(id),
     hex_value     TEXT    NOT NULL
@@ -578,6 +616,8 @@ CREATE UNIQUE INDEX ux_table_status_machine ON table_status(table_kind_id, machi
 --             owners of dialects without a mechanism write NULL; a WARNING has NULL (nothing to trap).
 CREATE TABLE error (
     id            INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id      INTEGER REFERENCES layer(id),
     firmware_id   INTEGER REFERENCES firmware(id) ON DELETE CASCADE,
     code          TEXT    NOT NULL,               -- stable key: 'ILLEGAL_QUANTITY'
@@ -608,6 +648,7 @@ CREATE TABLE firmware_error_command (
     firmware_id          INTEGER NOT NULL,
     firmware_command_id  INTEGER NOT NULL,
     notes                TEXT,                    -- Markdown: when the command gives it (only what the error row does not say)
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (error_id, firmware_command_id),
     FOREIGN KEY (error_id, firmware_id) REFERENCES error(id, firmware_id) ON DELETE CASCADE,
     FOREIGN KEY (firmware_command_id, firmware_id) REFERENCES firmware_command(id, firmware_id) ON DELETE CASCADE
@@ -627,6 +668,8 @@ CREATE TABLE firmware_error_command (
 -- code); DISPLAY = selected by the user or by the video setting (40 / 80 columns of the C128 and of the COMX-35).
 CREATE TABLE character_mode (
     id            INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id      INTEGER REFERENCES layer(id),
     firmware_id   INTEGER REFERENCES firmware(id),
     code          TEXT    NOT NULL,                   -- 'NORMAL', 'QUOTE', 'INSERT', 'COLUMNS_40', 'COLUMNS_80'
@@ -640,6 +683,7 @@ CREATE UNIQUE INDEX ux_character_mode_fw    ON character_mode(firmware_id, code)
 
 CREATE TABLE character_code (
     id            INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     -- WHO gives the code its meaning (user decision 2026-12-20): the BASIC (a dialect: layer_id) or the system, i.e.
     -- Kernal, monitor, terminal hardware (a firmware: firmware_id). Exactly one of the two.
     layer_id      INTEGER REFERENCES layer(id),
@@ -696,15 +740,20 @@ CREATE UNIQUE INDEX ux_character_code_fw_mode ON character_code(firmware_id, cod
 -- BBC BASIC), and the keyword a key enters (ZX80 K mode).
 CREATE TABLE key_code (
     id            INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id      INTEGER NOT NULL REFERENCES layer(id),
     machine_id    INTEGER REFERENCES machine(id),     -- NULL = all machines
     key           TEXT    NOT NULL,                   -- key label: 'A', 'PgUp', 'NEWLINE'
-    -- Keyboard plane of the row; NULL = unmodified. Always written the same way (the site makes
-    -- one grid per distinct value): 'SHIFT', 'CTRL', 'SHIFT + CTRL' (modifiers in a fixed order,
-    -- ' + ' between them). 'Plane', not 'layer' (that is the database level).
+    -- Keyboard plane of the row; NULL = unmodified. The legends of the modifier keys as PRINTED on the keys (CNTL on the COMX-35,
+    -- CTRL elsewhere), joined by ' + ' (the site makes one grid per distinct value); each part is the `key` of a modifier key
+    -- of the same machine (v_key_modifier_problem). 'Plane', not 'layer' (that is the database level).
     modifier      TEXT,
     code          INTEGER,                            -- SOFTWARE code: the character code returned (ASCII, PETSCII...)
-    read_with     TEXT,                               -- how it is read: 'INKEY', 'INKEY$', ...
+    -- DEPRECATED (user decision 2026-12-27): how a BASIC program reads this key is now the table key_code_read (several ways per
+    -- key, from the closed list key_read_method of the machine). This text stays until the owners have migrated their rows
+    -- (v_key_read_gap); then the column is removed.
+    read_with     TEXT,
     keyword_id    INTEGER REFERENCES keyword(id),     -- keyword entered by the key
     -- HARDWARE encoding (NULL where unknown). Either a single value (C64: PEEK(197)),
     -- or the position in the key matrix (Apple-1: X/Y of the MM5740 encoder), not both.
@@ -733,7 +782,7 @@ CREATE TABLE key_code (
     -- 1 = key with no character code that is not a modifier either (RESET, BREAK, RESTORE, CAPS LOCK seen by the hardware).
     is_special    INTEGER NOT NULL DEFAULT 0 CHECK (is_special IN (0,1)),
     -- State of the machine that changes the plane besides the modifiers (ZX Spectrum K, L, C, E, G modes; SHIFT LOCK): NULL = none.
-    plane_state   TEXT,
+    plane_state   TEXT,                               -- code of a row of key_plane_state of the same machine (user decision 2026-12-27)
     -- Who applies the law key -> code: the key decoder hardware or a ROM routine (key scan); NULL = not known.
     decoded_by    TEXT    CHECK (decoded_by IN ('HARDWARE','ROM')),
     notes         TEXT,
@@ -747,6 +796,40 @@ CREATE TABLE key_code (
     CHECK (layout_width IS NULL OR layout_x IS NOT NULL)
 ) STRICT;
 
+-- Closed list of the states of a machine that change the plane of its keys besides the modifiers (ZX80 K and L modes, FX-700P
+-- function and shift-in modes, COMX keyword mode): code (stored in key_code.plane_state, upper case with underscores) and the
+-- text the site shows. One list per machine, written by the owner of the machine. v_key_plane_state_problem must be empty.
+CREATE TABLE key_plane_state (
+    id          INTEGER PRIMARY KEY,
+    machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    code        TEXT    NOT NULL CHECK (code GLOB '[A-Z]*' AND code NOT GLOB '*[^A-Z0-9_]*'),   -- 'K_MODE'
+    text        TEXT    NOT NULL,                                                                  -- 'K mode'
+    notes       TEXT,
+    UNIQUE (machine_id, code)
+) STRICT;
+
+-- The ways a BASIC program of a machine has to read a key (user decision 2026-12-27): one closed list per machine, written by
+-- its owner: code (upper case, digits, underscore) and the text the site shows ('INPUT', 'KEY', 'PEEK(-12272)'). Only what a
+-- BASIC program can use: the internals of the machine (ROM routine, address, port) go to the firmware and memory tables.
+CREATE TABLE key_read_method (
+    id          INTEGER PRIMARY KEY,
+    machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    code        TEXT    NOT NULL CHECK (code GLOB '[A-Z]*' AND code NOT GLOB '*[^A-Z0-9_]*'),   -- 'INPUT', 'KEY', 'PEEK_KBD'
+    text        TEXT    NOT NULL,                                                                  -- 'INPUT', 'KEY', 'PEEK(-12272)'
+    notes       TEXT,
+    evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the way is known (NULL = not assessed)
+    UNIQUE (machine_id, code)
+) STRICT;
+
+-- The ways to read one key: a key can have several (COMX-35: KEY and INPUT; Apple I: PEEK(-12272) and INPUT). The method must
+-- belong to the machine of the key (v_key_read_problem); a key with no machine (NULL = all machines) takes any method.
+CREATE TABLE key_code_read (
+    key_code_id  INTEGER NOT NULL REFERENCES key_code(id) ON DELETE CASCADE,
+    method_id    INTEGER NOT NULL REFERENCES key_read_method(id) ON DELETE CASCADE,
+    notes        TEXT,
+    PRIMARY KEY (key_code_id, method_id)
+) STRICT;
+
 -- Where the scheme of a keyboard (layout_x, layout_y, layout_width) comes from: one row per keyboard (machine). MATRIX = derived
 -- from the hardware key matrix, PHOTO / DIAGRAM = read on a photograph or a drawing of the keyboard (approximate, a scheme).
 CREATE TABLE key_position_evidence (
@@ -754,6 +837,7 @@ CREATE TABLE key_position_evidence (
     evidence    TEXT    NOT NULL CHECK (evidence IN ('MATRIX','PHOTO','DIAGRAM')),
     source_id   INTEGER REFERENCES source(id),
     page        TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     notes       TEXT
 ) STRICT;
 
@@ -810,6 +894,7 @@ CREATE TABLE musical_note (
     operation     TEXT    NOT NULL DEFAULT 'ADD'
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES musical_note(id),
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     CHECK (note NOT GLOB '?b*'),                      -- sharps only (C#): the flats (Db) are derived by the site
     CHECK ((frequency_pal_hz IS NULL) = (frequency_ntsc_hz IS NULL)),
     CHECK (frequency_hz IS NULL OR frequency_pal_hz IS NULL),
@@ -848,6 +933,8 @@ CREATE TABLE program_layout_field (
 -- MACHINE scope.
 CREATE TABLE color (
     id          INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
     code        INTEGER NOT NULL,
     name        TEXT    NOT NULL,
@@ -882,6 +969,7 @@ CREATE TABLE color_space (
     evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id   INTEGER REFERENCES source(id),
     page        TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     notes       TEXT,
     UNIQUE (machine_id, code)
 ) STRICT;
@@ -979,6 +1067,7 @@ CREATE TABLE glyph (
     pua_name    TEXT,                                   -- our own name for it (no official name exists)
     name        TEXT,
     notes       TEXT,
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     UNIQUE (charset_id, code),
     CHECK (source <> 'ROM' OR generator IS NULL),
     CHECK (no_unicode = 0 OR (unicode IS NULL AND unicode_name IS NULL)),
@@ -1046,6 +1135,8 @@ END;
 -- each one shows. Codes missing from the table are not used.
 CREATE TABLE screen_code (
     id          INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     -- Owner, exactly one: a machine, or a hardware module (the screen codes of the ASR-33 print head: v_machine_screen_code).
     machine_id  INTEGER REFERENCES machine(id) ON DELETE CASCADE,
     hardware_module_id INTEGER REFERENCES hardware_module(id) ON DELETE CASCADE,
@@ -1095,6 +1186,8 @@ FROM screen_code sc JOIN machine_hardware_module mm ON mm.hardware_module_id = s
 -- e.g. INK, PAPER, BRIGHT, FLASH on the ZX Spectrum.
 CREATE TABLE attribute (
     id           INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     machine_id   INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
     position     INTEGER NOT NULL DEFAULT 1,
     name         TEXT    NOT NULL,                      -- 'INK', 'FLASH'
@@ -1113,6 +1206,7 @@ CREATE TABLE attribute (
 -- Palettes belong to one machine, as colors do: two machines with the same video chip each have their own rows.
 CREATE TABLE palette (
     id          INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     machine_id  INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
     code        TEXT    NOT NULL,                 -- 'COLOR_0_OUTPUT'
     name        TEXT    NOT NULL,
@@ -1135,6 +1229,7 @@ CREATE TABLE palette (
     evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id   INTEGER REFERENCES source(id),
     page        TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     notes       TEXT,
     UNIQUE (machine_id, code),
     CHECK ((scope = 'DIALECT') = (layer_id IS NOT NULL)),
@@ -1179,6 +1274,7 @@ CREATE TABLE palette_entry (
     role        TEXT,                             -- 'background', 'foreground', ... when the index has a fixed role
     attribute_effect TEXT,                        -- what the attributes (BRIGHT, CTONE, ...) do to this index, in words
     notes       TEXT,
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (palette_id, idx)
 ) STRICT;
 
@@ -1204,6 +1300,7 @@ CREATE TABLE palette_selector (
     palette_id   INTEGER NOT NULL REFERENCES palette(id) ON DELETE CASCADE,
     color_index  INTEGER NOT NULL,
     notes        TEXT,
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (entry_id, value, palette_id),
     FOREIGN KEY (palette_id, color_index) REFERENCES palette_entry(palette_id, idx)
 ) STRICT;
@@ -1231,6 +1328,8 @@ CREATE TABLE operator_class (
 
 CREATE TABLE entry (
     id                INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id          INTEGER NOT NULL REFERENCES layer(id),
     name              TEXT    NOT NULL COLLATE NOCASE,  -- 'ON...GOTO', 'MID$'
     category_id       INTEGER NOT NULL REFERENCES category(id),
@@ -1268,6 +1367,7 @@ CREATE TABLE entry (
 -- what only changes the way of writing is a choice inside the tree.
 CREATE TABLE syntax_form (
     id                    INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     entry_id              INTEGER NOT NULL REFERENCES entry(id) ON DELETE CASCADE,
     position              INTEGER NOT NULL DEFAULT 1,
     title                 TEXT,                   -- 'Arc', 'Filled box'
@@ -1275,6 +1375,7 @@ CREATE TABLE syntax_form (
     original_syntax       TEXT,                   -- as written in the manual
     source_id             INTEGER REFERENCES source(id),
     page                  TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     -- returned value (functions, operators, system variables)
     -- 0 = the function produces an effect (output, cursor movement: TAB, SPC) and returns no value: the site writes
     -- "Returns: no value"; return_type_id and return_min/max must then be empty (view v_returns_value_problem).
@@ -1324,6 +1425,7 @@ CREATE TABLE control_structure_kind (
 
 CREATE TABLE control_structure (
     id             INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id       INTEGER NOT NULL REFERENCES layer(id),
     kind_id        INTEGER NOT NULL REFERENCES control_structure_kind(id),
     -- where the state is kept. MACHINE_STACK = the CPU stack shared with the interpreter; BASIC_STACK = a stack
@@ -1372,6 +1474,8 @@ CREATE TABLE control_structure_field (
 -- the entry that belongs to the structure (the block form of IF, the GOSUB form of ON).
 CREATE TABLE block_structure (
     id           INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id     INTEGER NOT NULL REFERENCES layer(id),
     code         TEXT    NOT NULL,                   -- 'FOR_NEXT', 'GOSUB_RETURN', 'IF_BLOCK', 'SELECT_CASE'
     name         TEXT    NOT NULL,                   -- 'FOR...NEXT loop'
@@ -1386,6 +1490,8 @@ CREATE TABLE block_structure (
 
 CREATE TABLE block_structure_part (
     id           INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     structure_id INTEGER NOT NULL REFERENCES block_structure(id) ON DELETE CASCADE,
     position     INTEGER NOT NULL CHECK (position >= 1),
     role         TEXT    NOT NULL CHECK (role IN ('OPEN','MIDDLE','CLOSE')),
@@ -1465,6 +1571,7 @@ CREATE TABLE parameter_kind (
     operation         TEXT    NOT NULL DEFAULT 'ADD'
                       CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id      INTEGER REFERENCES parameter_kind(id),
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     UNIQUE (layer_id, code),
     UNIQUE (firmware_id, code),
     CHECK ((layer_id IS NULL) <> (firmware_id IS NULL)),
@@ -1502,6 +1609,7 @@ CREATE TABLE parameter_kind_base_mark (
 
 CREATE TABLE parameter (
     id                 INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     form_id            INTEGER REFERENCES syntax_form(id) ON DELETE CASCADE,
     construct_id       INTEGER REFERENCES construct(id) ON DELETE CASCADE,
     firmware_command_id INTEGER REFERENCES firmware_command(id) ON DELETE CASCADE,   -- a command of a firmware (monitor)
@@ -1638,7 +1746,7 @@ CREATE TABLE action (
     -- Family of an operation done on different media: TAPE_PROG_SAVE, DISK_PROG_SAVE and LINK_PROG_SAVE have the family
     -- 'PROG_SAVE'. Two actions of the same family are the same operation on different devices: the views of the
     -- translator give an exact equivalence for the same action and a near one (v_equivalence_near) for the same family.
-    family      TEXT,
+    family      TEXT CHECK (family IS NULL OR (family GLOB '[A-Z]*' AND family NOT GLOB '*[^A-Z0-9_]*')),   -- upper case, digits, underscore (user decision 2026-12-27)
     -- Not NULL = the action is being replaced: the text says by which. The links of the generators move to the new
     -- codes; view v_deprecated_action_use lists what still points here. The row is deleted when nothing does.
     deprecated  TEXT
@@ -1674,6 +1782,7 @@ CREATE TABLE form_action (
     -- Only for the action SYS_MONITOR: the firmware (kind MONITOR) that the statement starts; the site links to its
     -- section of the machine page. NULL = not recorded (gap). See v_monitor_link_problem / v_monitor_link_gap.
     firmware_id INTEGER REFERENCES firmware(id),
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (form_id, action_id)
 ) STRICT;
 
@@ -1707,9 +1816,13 @@ CREATE TABLE example (
     expected_result  TEXT,                                 -- what appears on screen, or what happens
     -- 0 = to be verified (e.g. on an emulator); every example written by
     -- Claude starts at 0 and only the editor sets it to 1
+    -- how the expected_result is known: MANUAL (printed in a source), TESTED (run on the machine or an emulator),
+    -- INFERRED (deduced); NULL = not assessed
+    evidence         TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     verified         INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),
     source_id        INTEGER REFERENCES source(id),        -- where the example comes from, if any
-    page             TEXT
+    page             TEXT,
+    location TEXT    -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
 ) STRICT;
 
 -- Related entries (SEE_ALSO). The keywords that open and close a block are in block_structure / block_structure_part.
@@ -1725,6 +1838,7 @@ CREATE TABLE entry_source (
     entry_id   INTEGER NOT NULL REFERENCES entry(id) ON DELETE CASCADE,
     source_id  INTEGER NOT NULL REFERENCES source(id),
     page       TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     notes      TEXT,
     PRIMARY KEY (entry_id, source_id)
 ) STRICT;
@@ -1890,6 +2004,36 @@ CREATE TABLE lineage_node_party (
 ) STRICT;
 CREATE INDEX idx_lineage_node_party_party ON lineage_node_party(party_id);
 
+-- Producers and developers of a layer (user decision 2026-12-27: the free-text author of dialects and layers is replaced by
+-- the parties of the genealogy). Same roles and party table as lineage_node_party; the parties of a DIALECT are those of its
+-- genealogy node (v_dialect_party). A party that is missing is added to the party table by the chat Tassonomia.
+CREATE TABLE layer_party (
+    layer_id    INTEGER NOT NULL REFERENCES layer(id) ON DELETE CASCADE,
+    party_id    INTEGER NOT NULL REFERENCES party(id),
+    role        TEXT    NOT NULL CHECK (role IN ('PRODUCER','DEVELOPER')),
+    position    INTEGER NOT NULL DEFAULT 1 CHECK (position >= 1),
+    notes       TEXT,
+    PRIMARY KEY (layer_id, party_id, role)
+) STRICT;
+CREATE INDEX idx_layer_party_party ON layer_party(party_id);
+
+-- Producers and developers of a dialect, read from its node of the genealogy (lineage_node.dialect_id).
+CREATE VIEW v_dialect_party AS
+SELECT n.dialect_id, x.party_id, p.name AS party_name, p.kind AS party_kind, x.role, x.position
+FROM lineage_node n JOIN lineage_node_party x ON x.node_id = n.id JOIN party p ON p.id = x.party_id
+WHERE n.dialect_id IS NOT NULL;
+
+-- Work list of the migration: dialects whose node has no party at all, producer or developer (or no node; user/Tassonomia 2026-12-27: a producer alone is enough when no source names a developer), layers with an author text and no layer_party.
+CREATE VIEW v_dialect_party_gap AS
+SELECT d.id AS dialect_id, d.code, d.author AS old_author
+FROM dialect d
+WHERE NOT EXISTS (SELECT 1 FROM v_dialect_party v WHERE v.dialect_id = d.id);
+
+CREATE VIEW v_layer_party_gap AS
+SELECT l.id AS layer_id, l.code, l.author AS old_author
+FROM layer l
+WHERE l.author IS NOT NULL AND NOT EXISTS (SELECT 1 FROM layer_party lp WHERE lp.layer_id = l.id);
+
 -- Reserves of the tree: open doubts on the derivation of one or more nodes,
 -- numbered as in the tree. (open_question accepts only a layer or a machine.)
 CREATE TABLE lineage_reserve (
@@ -1919,6 +2063,7 @@ CREATE TABLE lineage_node_source (
     source_id  INTEGER NOT NULL REFERENCES source(id),
     fact       TEXT    NOT NULL CHECK (fact IN ('EXISTENCE','YEAR','AUTHOR','PRODUCER','OTHER')),
     page       TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     notes      TEXT,
     CHECK (fact <> 'OTHER' OR notes IS NOT NULL)      -- OTHER must say which fact
 ) STRICT;
@@ -1931,6 +2076,7 @@ CREATE TABLE lineage_edge_source (
     child_id   INTEGER NOT NULL,
     source_id  INTEGER NOT NULL REFERENCES source(id),
     page       TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     notes      TEXT,
     FOREIGN KEY (parent_id, child_id) REFERENCES lineage_edge(parent_id, child_id) ON DELETE CASCADE
 ) STRICT;
@@ -2068,6 +2214,7 @@ CREATE TABLE firmware (
     -- (firmware_state, firmware_command_state). NULL = none written; a firmware with state needs it (site rule M6/M12).
     state_description TEXT,
     notes       TEXT,                             -- Markdown
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     CHECK (machine_id IS NOT NULL OR hardware_module_id IS NOT NULL)
 ) STRICT;
 
@@ -2091,6 +2238,7 @@ CREATE TABLE firmware_ignored_code (
     first_code   INTEGER NOT NULL CHECK (first_code BETWEEN 0 AND 127),
     last_code    INTEGER NOT NULL CHECK (last_code BETWEEN 0 AND 127),
     notes        TEXT,
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (firmware_id, first_code),
     CHECK (last_code >= first_code)
 ) STRICT;
@@ -2102,6 +2250,7 @@ CREATE TABLE firmware_input_key (
     firmware_id  INTEGER NOT NULL REFERENCES firmware(id) ON DELETE CASCADE,
     code         INTEGER NOT NULL CHECK (code >= 0),
     effect       TEXT    NOT NULL,                -- Markdown
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (firmware_id, code)
 ) STRICT;
 
@@ -2116,7 +2265,12 @@ CREATE TABLE firmware_state (
     -- PERSISTENT = lives between lines and is not reset by an error; LINE = only within the line being
     -- typed (e.g. the monitor's mode, which starts from normal on every line); NULL = not known.
     lifetime       TEXT    CHECK (lifetime IN ('PERSISTENT','LINE')),
-    initial_value  TEXT,                          -- value at start (after reset); 'not initialized' is a valid text
+    -- How the value at start (after reset) is known (user decision 2026-12-27): VALUE = stated, written in initial_value;
+    -- NOT_INITIALIZED = the machine does not set it (random or left from before); NOT_STATED = no source says (da verificare).
+    -- initial_value only for VALUE. v_firmware_state_problem lists the rows that break it (kind NULL while not migrated).
+    initial_kind   TEXT    CHECK (initial_kind IN ('VALUE','NOT_INITIALIZED','NOT_STATED')),
+    initial_value  TEXT,                          -- the value, only when initial_kind = VALUE
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     UNIQUE (firmware_id, code)
 ) STRICT;
 
@@ -2128,6 +2282,7 @@ CREATE TABLE firmware_state (
 -- out (it can be more than one) are in firmware_command_action.
 CREATE TABLE firmware_command (
     id           INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     firmware_id  INTEGER NOT NULL REFERENCES firmware(id) ON DELETE CASCADE,
     position     INTEGER NOT NULL,
     name         TEXT    NOT NULL,                -- 'Examine', 'Store', 'Run', 'Write to tape'
@@ -2136,6 +2291,7 @@ CREATE TABLE firmware_command (
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id    INTEGER REFERENCES source(id),
     page         TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     -- The BASIC entry (statement) this command is the implementation of, when there is one (COMX-35: the 24 commands of the
     -- disk card for the 20 'DOS xxx' entries; the 112 'USB xxx' entries of the Superboard). Several commands can lead to
     -- the same entry; NULL = no entry (monitor commands). The site links the command to the entry.
@@ -2173,6 +2329,7 @@ CREATE TABLE firmware_access (
     evidence             TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id            INTEGER REFERENCES source(id),
     page                 TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     UNIQUE (firmware_id, syntax),
     FOREIGN KEY (firmware_command_id, firmware_id) REFERENCES firmware_command(id, firmware_id) ON DELETE CASCADE,
     CHECK (outcome <> 'RUNS' OR firmware_command_id IS NOT NULL),
@@ -2200,6 +2357,7 @@ CREATE TABLE firmware_command_action (
     action_id            INTEGER NOT NULL REFERENCES action(id),
     coverage             TEXT    NOT NULL DEFAULT 'FULL' CHECK (coverage IN ('FULL','PARTIAL')),
     notes                TEXT,
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (firmware_command_id, action_id)
 ) STRICT;
 CREATE INDEX idx_firmware_command_action_action ON firmware_command_action(action_id);
@@ -2211,6 +2369,7 @@ CREATE INDEX idx_firmware_command_entry ON firmware_command(entry_id) WHERE entr
 -- the order shown (unique per firmware). syntax is the text as typed; description is Markdown.
 CREATE TABLE firmware_language_command (
     id           INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     firmware_id  INTEGER NOT NULL REFERENCES firmware(id) ON DELETE CASCADE,
     group_name   TEXT,                            -- 'Text', 'Graphics'
     position     INTEGER NOT NULL,
@@ -2220,6 +2379,7 @@ CREATE TABLE firmware_language_command (
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id    INTEGER REFERENCES source(id),
     page         TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     UNIQUE (firmware_id, position)
 ) STRICT;
 
@@ -2241,6 +2401,7 @@ CREATE TABLE procedure (
     verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),
     source_id    INTEGER REFERENCES source(id),
     page         TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     CHECK (dialect_id IS NOT NULL OR machine_id IS NOT NULL)
 ) STRICT;
 
@@ -2254,6 +2415,7 @@ CREATE TABLE procedure_step (
     firmware_command_id  INTEGER REFERENCES firmware_command(id),  -- kind FIRMWARE
     entry_id             INTEGER REFERENCES entry(id),             -- kind BASIC
     expected_result      TEXT,
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (procedure_id, position)
 ) STRICT;
 
@@ -2273,6 +2435,7 @@ CREATE TABLE procedure_action (
     notes         TEXT,
     -- Only for the action SYS_MONITOR: the firmware (kind MONITOR) that the procedure starts (see form_action).
     firmware_id   INTEGER REFERENCES firmware(id),
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     PRIMARY KEY (procedure_id, action_id)
 ) STRICT;
 CREATE INDEX idx_procedure_action_action ON procedure_action(action_id);
@@ -2800,7 +2963,8 @@ CREATE TABLE entry_error (
     operation     TEXT    NOT NULL DEFAULT 'ADD' CHECK (operation IN ('ADD','REMOVE')),
     cause         TEXT,                           -- when it happens (Markdown)
     verified      INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),
-    position      INTEGER NOT NULL DEFAULT 1
+    position      INTEGER NOT NULL DEFAULT 1,
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED'))   -- how the fact is known (NULL = not assessed)
 ) STRICT;
 
 -- DIALECT scope: a rule applies in the dialects that contain its layer.
@@ -2812,6 +2976,7 @@ CREATE TABLE error_rule (
     error_code      TEXT    NOT NULL,
     cause           TEXT,
     verified        INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
     UNIQUE (layer_id, selector, selector_value, error_code)
 ) STRICT;
 
@@ -2820,34 +2985,34 @@ CREATE TABLE error_rule (
 CREATE VIEW v_entry_error AS
 WITH hits AS (
     SELECT ee.entry_id, ee.form_id, ee.parameter_id, ee.error_code AS code, 'MANUAL' AS rule,
-           NULL AS detail, ee.cause, ee.verified, NULL AS rule_layer_id, ee.position
+           NULL AS detail, ee.cause, ee.verified, NULL AS rule_layer_id, ee.position, ee.evidence
     FROM entry_error ee WHERE ee.operation = 'ADD'
     UNION ALL
     SELECT f.entry_id, f.id, p.id, p.error_code, 'PARAMETER', p.name, NULL,
-           CASE WHEN p.evidence = 'TESTED' THEN 1 ELSE 0 END, NULL, 100
+           CASE WHEN p.evidence = 'TESTED' THEN 1 ELSE 0 END, NULL, 100, p.evidence
     FROM parameter p JOIN syntax_form f ON f.id = p.form_id
     WHERE p.error_code IS NOT NULL
     UNION ALL
-    SELECT f.entry_id, f.id, p.id, r.error_code, 'PARAMETER_KIND', pk.code, r.cause, r.verified, r.layer_id, 200
+    SELECT f.entry_id, f.id, p.id, r.error_code, 'PARAMETER_KIND', pk.code, r.cause, r.verified, r.layer_id, 200, r.evidence
     FROM error_rule r
     JOIN parameter_kind pk ON r.selector = 'PARAMETER_KIND' AND pk.code = r.selector_value
     JOIN syntax_node n ON n.parameter_kind_id = pk.id
     JOIN parameter p ON p.id = n.parameter_id
     JOIN syntax_form f ON f.id = p.form_id
     UNION ALL
-    SELECT f.entry_id, f.id, NULL, r.error_code, 'ACTION', a.code, r.cause, r.verified, r.layer_id, 200
+    SELECT f.entry_id, f.id, NULL, r.error_code, 'ACTION', a.code, r.cause, r.verified, r.layer_id, 200, r.evidence
     FROM error_rule r
     JOIN action a ON r.selector = 'ACTION' AND a.code = r.selector_value
     JOIN form_action fa ON fa.action_id = a.id
     JOIN syntax_form f ON f.id = fa.form_id
     UNION ALL
-    SELECT f.entry_id, f.id, NULL, r.error_code, 'OPERATOR_CLASS', oc.code, r.cause, r.verified, r.layer_id, 200
+    SELECT f.entry_id, f.id, NULL, r.error_code, 'OPERATOR_CLASS', oc.code, r.cause, r.verified, r.layer_id, 200, r.evidence
     FROM error_rule r
     JOIN operator_class oc ON r.selector = 'OPERATOR_CLASS' AND oc.code = r.selector_value
     JOIN syntax_form f ON f.operator_class_id = oc.id
 )
 SELECT DISTINCT de.dialect_id, h.entry_id, h.form_id, h.parameter_id, x.error_id,
-       e.number, e.code, e.message, h.rule, h.detail, h.cause, h.verified, h.position
+       e.number, e.code, e.message, h.rule, h.detail, h.cause, h.verified, h.position, h.evidence
 FROM hits h
 JOIN v_dialect_entry de ON de.entry_id = h.entry_id
 JOIN v_dialect_error x  ON x.dialect_id = de.dialect_id AND x.code = h.code
@@ -2953,24 +3118,27 @@ WHERE xa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT')
 -- for ENTRY. notes comes from form_action, procedure_action or
 -- firmware_command_action. PARTIAL counts as covered for every kind. SYS_NO_EFFECT (a token with
 -- no effect) is not here: it is not a way of doing anything, so it never creates an equivalence.
+-- LAST column link_evidence (2026-12-27): the `evidence` of the row that links the action to the form, the procedure or the
+-- firmware command (form_action, procedure_action, firmware_command_action). `verified` and `evidence` stay as they were
+-- (the flag of the procedure, the evidence of the command).
 CREATE VIEW v_action_cover AS
 SELECT de.dialect_id, NULL AS machine_id, xa.action_id, 'ENTRY' AS kind, de.entry_id, fa.id AS form_id,
        NULL AS procedure_id, NULL AS firmware_command_id, xa.coverage, xa.notes,
-       NULL AS verified, NULL AS evidence
+       NULL AS verified, NULL AS evidence, xa.evidence AS link_evidence
 FROM v_dialect_entry de
 JOIN syntax_form fa ON fa.entry_id = de.entry_id
 JOIN form_action xa ON xa.form_id = fa.id
 WHERE xa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT')
 UNION ALL
 SELECT vp.dialect_id, vp.machine_id, pa.action_id, 'PROCEDURE', NULL, NULL, pa.procedure_id, NULL,
-       pa.coverage, pa.notes, p.verified, NULL
+       pa.coverage, pa.notes, p.verified, NULL, pa.evidence
 FROM v_dialect_procedure vp
 JOIN procedure p ON p.id = vp.procedure_id
 JOIN procedure_action pa ON pa.procedure_id = vp.procedure_id
 WHERE pa.action_id <> (SELECT id FROM action WHERE code = 'SYS_NO_EFFECT')
 UNION ALL
 SELECT md.dialect_id, fm.machine_id, fa.action_id, 'FIRMWARE', NULL, NULL, NULL, fc.id,
-       fa.coverage, fa.notes, NULL, fc.evidence
+       fa.coverage, fa.notes, NULL, fc.evidence, fa.evidence
 FROM firmware_command_action fa
 JOIN firmware_command fc ON fc.id = fa.firmware_command_id
 JOIN (SELECT id AS firmware_id, machine_id FROM firmware WHERE machine_id IS NOT NULL
@@ -3183,12 +3351,14 @@ SELECT v.id AS variable_kind_id, v.layer_id, v.code FROM variable_kind v WHERE v
 -- parameter that takes them is a parameter_kind (device number, device name).
 CREATE TABLE device_code (
     id           INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id     INTEGER NOT NULL REFERENCES layer(id),
     device       TEXT    NOT NULL,                 -- the device in plain words: 'Printer', 'Cassette tape', 'Disk drive 1'
     code         TEXT    NOT NULL,                 -- name or number as written: '4', 'LPT:', '#2'
     description  TEXT,                             -- Markdown: what the code selects, restrictions, statements that use it
     source_id    INTEGER REFERENCES source(id),
     page         TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     operation    TEXT    NOT NULL DEFAULT 'ADD' CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id INTEGER REFERENCES device_code(id),
@@ -3219,6 +3389,8 @@ CREATE TABLE editor_operation (
 -- A configuration of the editor of a dialect. It follows the layers (operation ADD / REPLACE / REMOVE).
 CREATE TABLE editor_config (
     id             INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id       INTEGER NOT NULL REFERENCES layer(id),
     code           TEXT    NOT NULL,              -- 'LINE_EDITOR', 'FM_SCREEN_EDITOR'
     name           TEXT    NOT NULL,              -- title of the pair of tables: 'Line editor'
@@ -3242,6 +3414,8 @@ CREATE TABLE editor_config (
 -- (USB SCREEN, USB LINE). from_config_id NULL = from any configuration. The command's own description is not repeated.
 CREATE TABLE editor_config_switch (
     id                  INTEGER PRIMARY KEY,
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     config_id           INTEGER NOT NULL REFERENCES editor_config(id) ON DELETE CASCADE,   -- the configuration selected
     from_config_id      INTEGER REFERENCES editor_config(id),
     entry_id            INTEGER REFERENCES entry(id),
@@ -3254,6 +3428,7 @@ CREATE TABLE editor_config_switch (
 -- A row of one of the two tables of a configuration. part: ENTRY = "Line entry", EDIT = "Line editing".
 CREATE TABLE editor_row (
     id                  INTEGER PRIMARY KEY,
+    verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     config_id           INTEGER NOT NULL REFERENCES editor_config(id) ON DELETE CASCADE,
     part                TEXT    NOT NULL CHECK (part IN ('ENTRY','EDIT')),
     operation_id        INTEGER NOT NULL REFERENCES editor_operation(id),
@@ -3269,6 +3444,7 @@ CREATE TABLE editor_row (
     evidence            TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id           INTEGER REFERENCES source(id),
     page                TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     CHECK (key_code_id IS NOT NULL OR entry_id IS NOT NULL OR firmware_command_id IS NOT NULL OR key_text IS NOT NULL OR code IS NOT NULL)
 ) STRICT;
 
@@ -3313,6 +3489,7 @@ CREATE TABLE function_call_precedence (
     evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     source_id     INTEGER REFERENCES source(id),
     page          TEXT,
+    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     notes         TEXT,
     operation     TEXT    NOT NULL DEFAULT 'ADD' CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES function_call_precedence(id),
@@ -3426,6 +3603,121 @@ CREATE TABLE firmware_rom_area (
     evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     UNIQUE (firmware_id, position)
 ) STRICT;
+
+-- Rule T (user decision 2026-12-26): a TESTED fact of an entry needs the review of ALL the properties of the entry, with a
+-- battery of cases that is mandatory. One row per entry and property records the review: CONFIRMED (the battery
+-- confirms what the data say), CORRECTED (the data were changed after the battery), NOT_COVERED (no case covers that
+-- property: the entry stays incomplete for that property). source_id = the log or suite of the battery.
+-- Valid for every dialect of every machine, present and future: the gap view needs no per-system code.
+CREATE TABLE entry_review (
+    id          INTEGER PRIMARY KEY,
+    entry_id    INTEGER NOT NULL REFERENCES entry(id) ON DELETE CASCADE,
+    property    TEXT    NOT NULL CHECK (property IN ('SYNTAX','LIMITS','PARAMETER_TYPES','VARIABLE_TYPES','RETURN_TYPE',
+                                                     'ERRORS','EFFECT','VERSION_DIFFERENCES')),
+    outcome     TEXT    NOT NULL CHECK (outcome IN ('CONFIRMED','CORRECTED','NOT_COVERED')),
+    reviewed_on TEXT    NOT NULL CHECK (reviewed_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    source_id   INTEGER REFERENCES source(id),
+    notes       TEXT,
+    UNIQUE (entry_id, property)
+) STRICT;
+
+-- Entries that have at least one TESTED fact (the entry, a form, a parameter, a limit or an example) and not all the 8
+-- properties reviewed (Rule T). Empty when the rule is satisfied. missing = how many of the 8 properties have no row.
+CREATE VIEW v_entry_review_gap AS
+WITH tested AS (
+    SELECT id AS entry_id FROM entry WHERE evidence = 'TESTED'
+    UNION SELECT entry_id FROM syntax_form WHERE evidence = 'TESTED'
+    UNION SELECT f.entry_id FROM parameter p JOIN syntax_form f ON f.id = p.form_id WHERE p.evidence = 'TESTED'
+    UNION SELECT f.entry_id FROM parameter_limit pl JOIN parameter p ON p.id = pl.parameter_id
+                              JOIN syntax_form f ON f.id = p.form_id WHERE pl.evidence = 'TESTED'
+    UNION SELECT entry_id FROM example WHERE evidence = 'TESTED'
+)
+SELECT e.id AS entry_id, e.layer_id, e.name,
+       8 - (SELECT COUNT(*) FROM entry_review r WHERE r.entry_id = e.id) AS missing,
+       (SELECT COUNT(*) FROM entry_review r WHERE r.entry_id = e.id AND r.outcome = 'NOT_COVERED') AS not_covered
+FROM entry e JOIN tested t ON t.entry_id = e.id
+WHERE (SELECT COUNT(*) FROM entry_review r WHERE r.entry_id = e.id) < 8;
+
+-- Features of a kind with value_mode LIST or MULTI whose value is not a code of that kind (REMOVE rows excepted). Must be empty.
+CREATE VIEW v_feature_value_problem AS
+SELECT f.id AS feature_id, f.layer_id, k.code AS kind, f.value
+FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id
+WHERE k.value_mode IN ('LIST','MULTI') AND f.operation <> 'REMOVE'
+  AND NOT EXISTS (SELECT 1 FROM feature_value v WHERE v.feature_kind_id = k.id AND v.code = f.value);
+
+-- One layer, one kind: a kind that is not MULTI has one feature row per layer; in a MULTI kind NONE and NOT_STATED cannot be
+-- given together with another code. Must be empty.
+CREATE VIEW v_feature_multi_problem AS
+SELECT f.layer_id, k.code AS kind, COUNT(*) AS n, group_concat(f.value, ', ') AS vals
+FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id
+WHERE f.operation <> 'REMOVE'
+GROUP BY f.layer_id, f.feature_kind_id
+HAVING (k.value_mode <> 'MULTI' AND COUNT(*) > 1)
+    OR (k.value_mode = 'MULTI' AND COUNT(*) > 1 AND SUM(f.value IN ('NONE','NOT_STATED')) > 0);
+
+-- key_code.modifier is written as the legends of the modifier keys, joined by ' + ' (user decision 2026-12-27: the text stays as
+-- printed on the key, CNTL on the COMX-35, CTRL elsewhere). Every part must be the `key` of a modifier key (is_modifier = 1)
+-- of the same machine. Must be empty.
+CREATE VIEW v_key_modifier_problem AS
+WITH RECURSIVE parts(key_code_id, machine_id, part, rest) AS (
+    SELECT id, machine_id, '', modifier || ' + ' FROM key_code WHERE modifier IS NOT NULL AND operation <> 'REMOVE'
+    UNION ALL
+    SELECT key_code_id, machine_id, substr(rest, 1, instr(rest, ' + ') - 1), substr(rest, instr(rest, ' + ') + 3)
+    FROM parts WHERE rest <> ''
+)
+SELECT p.key_code_id, p.machine_id, p.part AS modifier_part
+FROM parts p
+WHERE p.part <> ''
+  AND NOT EXISTS (SELECT 1 FROM key_code m WHERE m.machine_id IS p.machine_id AND m.is_modifier = 1 AND m.key = p.part);
+
+-- key_code rows whose plane_state is not a code of the list of their machine. Must be empty.
+CREATE VIEW v_key_plane_state_problem AS
+SELECT k.id AS key_code_id, k.machine_id, k.plane_state
+FROM key_code k
+WHERE k.plane_state IS NOT NULL AND k.operation <> 'REMOVE'
+  AND NOT EXISTS (SELECT 1 FROM key_plane_state p WHERE p.machine_id = k.machine_id AND p.code = k.plane_state);
+
+-- key_code_read rows whose method belongs to another machine than the key. Must be empty.
+CREATE VIEW v_key_read_problem AS
+SELECT r.key_code_id, k.machine_id AS key_machine_id, m.machine_id AS method_machine_id, m.code AS method
+FROM key_code_read r JOIN key_code k ON k.id = r.key_code_id JOIN key_read_method m ON m.id = r.method_id
+WHERE k.machine_id IS NOT NULL AND m.machine_id <> k.machine_id;
+
+-- Work list of the migration: key rows with a `read_with` text and no key_code_read row. Empty once the owners have migrated.
+CREATE VIEW v_key_read_gap AS
+SELECT k.id AS key_code_id, k.machine_id, k.key, k.read_with
+FROM key_code k
+WHERE k.read_with IS NOT NULL AND k.operation <> 'REMOVE'
+  AND NOT EXISTS (SELECT 1 FROM key_code_read r WHERE r.key_code_id = k.id);
+
+-- firmware_state rows whose initial_kind is missing or does not agree with initial_value. Must be empty.
+CREATE VIEW v_firmware_state_problem AS
+SELECT id AS firmware_state_id, firmware_id, initial_kind, initial_value
+FROM firmware_state
+WHERE initial_kind IS NULL
+   OR (initial_kind = 'VALUE') <> (initial_value IS NOT NULL);
+
+-- Rule of the place in a source (user decision 2026-12-27): `page` = the page number as printed, in any form (52, 52-53, A-3,
+-- 7.2, xii) but without the prefix "p." and without words; `location` = everything else, one or more parts separated by "; ",
+-- each part starting with a canonical abbreviation: ch. (chapter), sec. (section), App. (appendix), Tab. (table), Fig. (figure),
+-- Pt. (part), Sh. (sheet), Col. (column), Fn. (footnote), Ex. (example), Ln. (listing line), or @ (address in ROM or memory).
+-- Rows that break it; must be empty.
+CREATE VIEW v_page_location_problem AS
+WITH RECURSIVE src AS (SELECT 'color_space' AS tbl, rowid AS row_id, page, location FROM color_space UNION ALL SELECT 'device_code' AS tbl, rowid AS row_id, page, location FROM device_code UNION ALL SELECT 'editor_row' AS tbl, rowid AS row_id, page, location FROM editor_row UNION ALL SELECT 'entry_source' AS tbl, rowid AS row_id, page, location FROM entry_source UNION ALL SELECT 'example' AS tbl, rowid AS row_id, page, location FROM example UNION ALL SELECT 'firmware_access' AS tbl, rowid AS row_id, page, location FROM firmware_access UNION ALL SELECT 'firmware_command' AS tbl, rowid AS row_id, page, location FROM firmware_command UNION ALL SELECT 'firmware_language_command' AS tbl, rowid AS row_id, page, location FROM firmware_language_command UNION ALL SELECT 'function_call_precedence' AS tbl, rowid AS row_id, page, location FROM function_call_precedence UNION ALL SELECT 'hardware_module' AS tbl, rowid AS row_id, page, location FROM hardware_module UNION ALL SELECT 'key_position_evidence' AS tbl, rowid AS row_id, page, location FROM key_position_evidence UNION ALL SELECT 'lineage_edge_source' AS tbl, rowid AS row_id, page, location FROM lineage_edge_source UNION ALL SELECT 'lineage_node_source' AS tbl, rowid AS row_id, page, location FROM lineage_node_source UNION ALL SELECT 'palette' AS tbl, rowid AS row_id, page, location FROM palette UNION ALL SELECT 'procedure' AS tbl, rowid AS row_id, page, location FROM procedure UNION ALL SELECT 'syntax_form' AS tbl, rowid AS row_id, page, location FROM syntax_form),
+parts(tbl, row_id, part, rest) AS (
+    SELECT tbl, row_id, '', location || '; ' FROM src WHERE location IS NOT NULL
+    UNION ALL
+    SELECT tbl, row_id, substr(rest, 1, instr(rest, '; ') - 1), substr(rest, instr(rest, '; ') + 2) FROM parts WHERE rest <> ''
+)
+SELECT tbl, row_id, 'page' AS column_name, page AS value FROM src
+WHERE page IS NOT NULL AND (lower(page) GLOB 'p.*' OR lower(page) GLOB 'pp.*' OR lower(page) GLOB 'sec*' OR lower(page) GLOB 'ch.*'
+      OR lower(page) GLOB 'tab*' OR lower(page) GLOB 'fig*' OR lower(page) GLOB 'app*' OR page GLOB '*;*' OR page GLOB '*$*'
+      OR page GLOB '*(*' OR length(page) > 20)
+UNION ALL
+SELECT tbl, row_id, 'location', part FROM parts
+WHERE part <> '' AND part NOT GLOB 'ch. ?*' AND part NOT GLOB 'sec. ?*' AND part NOT GLOB 'App. ?*' AND part NOT GLOB 'Tab. ?*'
+  AND part NOT GLOB 'Fig. ?*' AND part NOT GLOB 'Pt. ?*' AND part NOT GLOB 'Sh. ?*' AND part NOT GLOB 'Col. ?*'
+  AND part NOT GLOB 'Fn. ?*' AND part NOT GLOB 'Ex. ?*' AND part NOT GLOB 'Ln. ?*' AND part NOT GLOB '@ ?*';
 
 -- Must be empty: errors and warnings whose links do not fit (D-0318, D-0321).
 --  ACCESS_ERROR_OTHER_FIRMWARE  firmware_access.error_id is not an error of the same firmware

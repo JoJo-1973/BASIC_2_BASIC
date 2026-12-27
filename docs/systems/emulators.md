@@ -32,7 +32,7 @@ Codes are assigned by "Documentazione" (request sent 2026-12-21); the text is th
 ## 3. Further files
 
 - Open questions, existing tools, reference traces and backends: [emulators-sources.md](emulators-sources.md).
-- Results of F1 and F2 (COMX-35 core, key loss, error hang, line buffer, `CPOS`, keyboard matrix and key conversion): [emulators-results.md](emulators-results.md).
+- Results of F1 and F2 (COMX-35 core, key loss, error hang, line buffer, `CPOS`, keyboard matrix and key conversion): [emulators-results.md](emulators-results.md); text API, configurations, debugger, printer card, V1.04 box: [emulators-comx35-api.md](emulators-comx35-api.md).
 - No database data, no id block, no generator; the acceptance traces are in `tests/comx35/paste/box/` and the suites stay in `tests/`.
 
 ## Phases

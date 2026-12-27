@@ -12,7 +12,7 @@ cap: 15 KB
 
 Three ways fix the type of a variable, in this order:
 
-1. the suffix of the name (`data_type.suffix`: `%`, `$`, `!`, `#`);
+1. the suffix of the name (`data_type.suffix`: `%`, `$`, `!`, `#`; feature code `BY_SUFFIX`);
 2. a declaration by initial letter (`DEFINT`, `DEFSNG`, `DEFDBL`, `DEFLNG`, `DEFSTR`: table `type_declaration`);
 3. the default of the dialect (feature `DEFAULT_NUMERIC_TYPE`).
 
@@ -23,7 +23,7 @@ Three ways fix the type of a variable, in this order:
 - The rows follow the entries and so the layers (view `v_dialect_type_declaration`); a dialect without declarations has no rows.
 - A variable kind whose type can be changed is found by joining `variable_kind.data_type_id` with the types that a declaration gives: there is no extra column in `variable_kind`.
 - Conversion functions (INUM, FVAL, CINT, CSNG...) are normal entries.
-- Features of the section "Variable types" (definitions in `data/base.sql`): `DEFAULT_NUMERIC_TYPE`, `TYPE_DECLARATION` (None / By initial letter (DEFxxx) / Other: consistent with the rows of `type_declaration`), `MIXED_NUMERIC_MODES` (Automatic conversion / Error / Not applicable).
+- Features of the section "Variable types" (definitions in `data/base.sql`): `DEFAULT_NUMERIC_TYPE`, `TYPE_DECLARATION` (a MULTI kind, one row per code: NONE, BY_INITIAL_LETTER (DEFxxx), BY_SUFFIX (last character of the name), BY_DECLARATION, NOT_STATED; consistent with the rows of `type_declaration`), `MIXED_NUMERIC_MODES` (closed list AUTOMATIC, ERROR, NOT_APPLICABLE (one numeric type only), NOT_STATED; about expressions mixing numeric types, not about parameters, which is `INTEGER_CONVERSION`; D-0443).
 
 ## Numeric constants with a base mark
 

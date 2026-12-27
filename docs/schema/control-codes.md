@@ -11,7 +11,7 @@ cap: 15 KB
 Three separate things:
 
 1. `character_code` says what the dialect does with each code (unchanged by this rule).
-2. The standard ASCII names (NUL ... US, DEL, with aliases such as XON, WRU, ALT MODE, RUBOUT) are one shared vocabulary, the table `ascii_control` (33 rows, `data/base.sql`), never copied into the dialects.
+2. The standard ASCII names (NUL ... US, DEL, with the ASCII aliases only; the legends printed on a teletype or a keyboard are names of the codes of the machine, in `character_code`) are one shared vocabulary, the table `ascii_control` (33 rows, `data/base.sql`), never copied into the dialects.
 3. The attribute `machine.char_encoding` (`ASCII` / `ASCII_BIT7` / `PROPRIETARY` / NULL = not entered) says whether the names apply.
 
 ## When the names apply
@@ -22,7 +22,7 @@ Three separate things:
 
 ## Keyboard and output differ
 
-- The keyboard can emit a code (CTRL + key) that the output device ignores or treats differently. The notes of each code say both. Apple-1: the codes the keyboard can give are the real ones, the others duplicates. ASR-33: CTRL gives all of 0-31, but in print only BEL, LF, CR, DC1-DC4 and WRU do something.
+- The keyboard can emit a code (CTRL + key) that the output device ignores or treats differently. The notes of each code say both. Apple-1: the codes the keyboard can give are the real ones, the others duplicates. ASR-33 (two modules: TELETYPE_ASR33, 1963, ALT MODE; TELETYPE_ASR33_ESC, 1974, ESC): CTRL gives all of 0-31 (check against `docs/systems/dartmouth-asr33-keyboard.md`), but in print only BEL, LF, CR, DC1-DC4 and WRU do something.
 - The key code table shows the standard name as a secondary label under the code only when the encoding is ASCII; the legend printed on the key (`RUBOUT`, `ALT MODE`, `RETURN`) stays in `key`.
 
 ## See also

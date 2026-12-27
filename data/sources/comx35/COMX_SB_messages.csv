@@ -1,0 +1,205 @@
+number_hex,address_hex,message
+01,C174,Syntax error in ASC or LEN function
+02,C198,Array out of range or not dimensioned
+03,C1BE,Dimension error
+04,C1CE,DEFINT has illegal ending
+05,C1E8,Parentheses missing in argument
+06,C208,Argument out of range
+07,C21E,Mixed mode calculation encountered
+08,C241,"Divide by zero error, or log of negative number"
+09,C271,Non-executable function encountered
+0A,C295,EXIT command must be used with FOR/NEXT or GOSUB/RETURN
+0B,C2CD,"FOR/NEXT stack overflow, or FOR/NEXT executed directly"
+0C,C304,Syntax error in FOR
+0D,C318,GOSUB stack overflow
+0E,C32D,Unacceptable character in hexadecimal number
+0F,C35A,Floating point number too large to be converted to integer or integer multiply overflow
+10,C3B2,Unacceptable operator in conditional statement
+11,C3E1,INPUT or FVAL cannot be directly executed
+12,C40B,Must have variable or string name in READ
+13,C435,Syntax error in READ or INPUT
+14,C453,Syntax error in LEN function
+15,C470,Syntax error in assignment statement
+16,C495,Missing quote
+17,C4A3,Syntax error in LIST
+18,C4B8,No such word found in library
+19,C4D6,Syntax error in MID$ function
+1A,C4F4,Unacceptable variable name found in NEXT statement
+1B,C527,Either a number or a letter is expected
+1C,C54F,Missing arithmetic parentheses
+1D,C56E,Wrong number of arguments in POKE statement
+1E,C59A,Unacceptable last character in PRINT statement
+1F,C5C9,Syntax error in DATA statement
+20,C5E8,No more data found
+21,C5FB,No such string found in INPUT statement
+22,C623,Missing equal sign in assignment statement
+23,C64E,Missing parentheses in string array
+24,C672,Too many arguments in USR or CALL
+25,C694,Syntax error in CHR$ function
+26,C6B2,Unacceptable character in binary number
+27,C6DA,Line buffer overflow
+28,C6EF,File not opened for input
+29,C709,File not opened for output
+2A,C724,Unacceptable line end or non-executable statement
+2B,C756,Stack overflow
+2C,C765,Too many digits in number
+2D,C77F,Unacceptable character in number fold
+2E,C7A5,No such line number found
+2F,C7BF,Unacceptable operation in if statement
+30,C7E6,Memory overflow
+31,C7F6,Wrong number of arguments in mod statement
+32,C821,Program too large for memory
+33,C83E,Argument out of range
+34,C854,Wrong number of arguments
+35,C86E,Wrong number of arguments
+36,C888,String variable not defined
+37,C8A4,Tape read error
+38,C8B4,Tape write error
+39,C8C5,File is not a basic program
+3A,C8E1,File is not basic data
+3B,C8F8,Reserved
+3C,C901,Reserved
+3D,C90A,Reserved
+3E,C913,Rom or rom card not present
+3F,C92F,Not enough memory for RENUMBER to operate
+40,C959,RENUMBER located line number error
+41,C97C,No such subscript variable defined
+42,C99F,String is over 127 characters
+43,C9BD,Number of arguments in COLOR must be 1
+44,C9E4,Number of arguments in screen must be 1
+45,CA0C,Number of arguments in CTONE must be 1
+46,CA33,Number of arguments in VOLUME must be 1
+47,CA5B,Number of arguments in NOISE must be 2
+48,CA82,Number of arguments in TONE or MUSIC must be 3
+49,CAB1,Number of arguments in TEXT must be 1
+4A,CAD7,Number of arguments in POINT must be 2
+4B,CAFE,Number of arguments in DUMP must be 2
+4C,CB24,Number of arguments in CHAR nust be 1
+4D,CB4A,Incorrect use of ALPHA
+4E,CB61,Line number missing
+4F,CB75,TOS not found
+50,CB83,Printer error
+51,CB91,Number of arguments in P-SCR must be 1
+52,CBB8,Not enough memory for P-SCR
+53,CBD4,Number of arguments in DEL must be 1 or 2
+54,CBFE,First argument in DEL must be lower than last
+55,CC2C,TOS command not recognized
+56,CC47,"Only one parameter (B, I, R, T) allowed"
+57,CC6F,Invalid parameter
+58,CC81,Program will not fit into 8K RAM bank
+59,CCA7,"Number of arguments in USB MOVE must be 3, 4, or 6"
+5A,CCDA,Syntax error in CARD statement
+5B,CCF9,"No rtc or nvram found, or nvram not initiated"
+5C,CD27,No valid data in RAM bank
+5D,CD41,Could not delete file
+5E,CD57,No data to save
+5F,CD67,No disk card
+60,CD74,Too many parameters
+61,CD88,Nvram write enable error
+62,CDA1,Specify date or time string
+63,CDBD,Incorrect date or time format
+64,CDDB,Text file record length is not fixed
+65,CE00,Record number exceeds file size
+66,CE20,Disk read error
+67,CE30,Read or write pointer exceeds file size
+68,CE58,Sector read or write error
+69,CE73,Seek error
+6A,CE7E,Diskette write protected
+6B,CE97,File locked
+6C,CEA3,Spare
+6D,CEA9,Spare
+6E,CEAF,Slash missing
+6F,CEBD,End of command found
+70,CED2,Work id. Number error
+71,CEE8,Record length missing
+72,CEFE,More than 8 arrays already exist
+73,CF1F,String or array variable error
+74,CF3E,Not integer or too large integer exist
+75,CF65,Not a fixed record length file type
+76,CF89,String exceeds record length
+77,CFA6,Spare
+78,CFAC,Address syntax error
+79,CFC1,Drive number argument or syntax wrong
+7A,CFE7,Not enough disk memory
+7B,CFFE,Parenthesis missing
+7C,D012,Input file name error
+7D,D028,Comma missing
+7E,D036,Command does not exist
+80,D06C,Quotation mark missing
+81,D083,File name already opened or exists in directory
+82,D0B3,File not found in directory
+83,D0CF,No such kind of protection
+84,D0EA,More than 5 files already opened
+85,D10B,File name not yet opened
+86,D124,More than 51 directory entries
+87,D143,File write protected
+88,D158,Disk or file non-copyable
+89,D172,No such handler command code
+8A,D18F,Incorrect I/O port specified
+8B,D1AC,Number of arguments in USB OUT must be 2
+8C,D1D5,Number of arguments in USB PPOKE or USB NVPOKE must be 2
+8D,D20E,NVPOKE or NVSTART address out of nvram range 
+8E,D23C,USB command not recognized
+8F,D257,Help for command not found
+90,D272,Command ROM not detected
+91,D28B,Unknown or incorrect file format
+92,D2AC,F&M basic not loaded
+93,D2C1,File name too long
+94,D2D4,No filename specified
+95,D2EA,Address range required
+96,D301,End address required
+97,D316,Invalid ram bank
+98,D327,Invalid directory
+99,D339,Could not create directory
+9A,D354,Specify start < end address
+9B,D370,Could not delete directory
+9C,D38B,Specify start address
+9D,D3A1,Incorrect line number
+9E,D3B7,Number of arguments in USB CPOS must be 2
+9F,D3E1,Specify start <= DEFUS address
+A0,D400,Program cannot be loaded in F&M BASIC
+A1,D426,Number of arguments in USB NVPUT must be 3
+A2,D451,"NVRAM full, data not stored"
+A3,D46D,Software ID not found
+A4,D483,Number of arguments in USB NVGET must be 2
+A5,D4AE,"Number of arguments in USB NVIGET, NVSGET, NVDEL and NVSTART must be 1"
+A6,D4F5,Requested NVRAM size to small to fit current data
+A7,D527,Software ID should be between 1 and 255
+A8,D54F,Label or date string too long
+A9,D56D,No label or date string specified
+AA,D58F,No or incorrect printer card found
+AB,D5B2,Printer not on
+AC,D5C1,Number of arguments in USB MEMDUMP and USB PMEMDUMP must be 2
+AD,D5FF,"Wrong disk format, image is single sided & single density"
+AE,D639,"Wrong disk format, image is single sided & double density"
+AF,D673,"Wrong disk format, image is double sided & single density"
+B0,D6AD,Incorrect EF flag specified
+B1,D6C9,80 column card not found
+B2,D6E2,RAM bank file not found
+B3,D6FA,USB transfer timeout
+B4,D70F,USB transfer error
+B5,D722,Two file names required
+B6,D73A,Card type not found
+B7,D74E,Network error
+B8,D75C,Online features disabled
+B9,D775,Server error
+BA,D782,URL not found or not loadable
+BB,D7A0,Number of arguments in USB PLOT must be 3 or 4
+BC,D7CF,Number of arguments in USB LINE or USB ELLIPSE must be 5
+BD,D808,Number of arguments in USB CIRCLE must be 4
+BE,D834,Number of arguments in USB CPEEK must be 1 or 2
+BF,D864,No REM statement found
+C0,D87B,Number of arguments in USB CPOKE must be 2 or 3
+D6,D8C0,Unknown
+D7,D8C8,Happiehap
+D8,D8D2,Happiehap 2
+D9,D8DE,Hit & run
+DA,D8E8,Space invaders
+DB,D8F7,Eat a worm
+DC,D902,Get your gadget
+DD,D912,GateMaster
+DE,D91D,COMX Dragon
+DF,D929,Cross fire
+E0,D934,Look before you
+E1,D944,Tennismania
+E2,D950,Music ball

@@ -1,0 +1,4 @@
+{"case": "C114", "status": "error-with-printer", "emu": ["ERR CODE 8", "B2B-END"], "emma": []}
+{"case": "C115", "status": "error-with-printer", "emu": ["ERR CODE 8", "B2B-END"], "emma": []}
+{"case": "C116", "status": "error-with-printer", "emu": ["ERR CODE 8"], "emma": []}
+{"case": "C117", "status": "screenonly", "emu": ["ERR CODE 8"], "emma": []}

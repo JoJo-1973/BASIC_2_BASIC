@@ -83,7 +83,7 @@
   {%- if x.returns.kind == "missing" %} not recorded <span class="tag warning">type missing</span>
   {%- elif x.returns.kind == "no_value" %} no value{% if x.returns.in_if %}; usable only in the condition of IF{% endif %}.
   {%- elif x.returns.kind == "truth" %}{% for g in x.returns.groups %}{% if not loop.first %}; {% endif %} Truth value: {% if g.true is none or g.false is none %}not recorded <span class="tag warning">values missing</span>{% else %}<code>{{ g.true }}</code> if true, <code>{{ g.false }}</code> otherwise{% endif %}{% if g.dialects %} <small>({{ g.dialects|join(", ") }})</small>{% endif %}{% endfor %}.
-  {%- else %} {{ x.returns.type.name }}{% if x.returns.range %}, {% if x.returns.range[:1] in "0123456789-" and " " not in x.returns.range %}<code>{{ x.returns.range }}</code>{% else %}{{ x.returns.range }}{% endif %}{% endif %}{% if x.f.evidence %} {{ ev_mark(x.f.evidence) }}{% endif %}
+  {%- else %} {{ x.returns.type.name }}{% if x.returns.range %}, {% if x.returns.range[:1] in "0123456789-" and " " not in x.returns.range %}<code>{{ x.returns.range }}</code>{% else %}{{ x.returns.range }}{% endif %}{% endif %}{% if x.f.evidence %} {{ ev_mark(x.f.evidence, x.f.verified) }}{% endif %}
   {%- endif %}</p>
   {% endif %}
 
@@ -93,12 +93,12 @@
     <tbody>
     {% for p in x.parameters %}
     <tr>
-      <td><code class="par">{{ p.p.name }}</code>{% if p.p.evidence %} {{ ev_mark(p.p.evidence) }}{% endif %}</td>
+      <td><code class="par">{{ p.p.name }}</code>{% if p.p.evidence %} {{ ev_mark(p.p.evidence, p.p.verified) }}{% endif %}</td>
       <td>{% if p.construct %}construct {{ p.construct.name }}{% else %}{% for k in p.kinds %}{{ k.name|lower }}{% if not loop.last %}<br><small>or</small> {% endif %}{% endfor %}{% endif %}
 </td>
-      <td>{% set has_values = p.limits or p.allowed or p.features or p.table %}{% if not has_values %}Whole range{% endif %}{% for l in p.limits %}<code>{{ l.text or '' }}</code>{{ ev_mark(l.evidence) }}{% if l.machine %} <small>{{ l.machine.name }}</small>{% endif %}{% if l.notes %} <small>{{ (l.notes)|mdi }}</small>{% endif %}<br>{% endfor %}
-          {% for val in p.allowed %}<code>{{ val.value }}</code>{{ ev_mark(val.evidence) }}{% if val.meaning %} = {{ val.meaning }}{% endif %}{% if val.machine %} <small>({{ val.machine.name }})</small>{% endif %}<br>{% endfor %}
-          {% for n in p.features %}<small>{{ n.name }}:</small> <code>{{ n.value }}</code>{% if many_dialects %} <small>({{ dialect_name(n.dialect) }})</small>{% endif %}{% if not n.verified %} <span class="tag warning">to verify</span>{% endif %}<br>{% endfor %}
+      <td>{% set has_values = p.limits or p.allowed or p.features or p.table %}{% if not has_values %}Whole range{% endif %}{% for l in p.limits %}<code>{{ l.text or '' }}</code>{{ ev_mark(l.evidence, l.verified) }}{% if l.machine %} <small>{{ l.machine.name }}</small>{% endif %}{% if l.notes %} <small>{{ (l.notes)|mdi }}</small>{% endif %}<br>{% endfor %}
+          {% for val in p.allowed %}<code>{{ val.value }}</code>{{ ev_mark(val.evidence, val.verified) }}{% if val.meaning %} = {{ val.meaning }}{% endif %}{% if val.machine %} <small>({{ val.machine.name }})</small>{% endif %}<br>{% endfor %}
+          {% for n in p.features %}<small>{{ n.name }}:</small> {% if n.listed %}{{ n.value }}{% else %}<code>{{ n.value }}</code>{% endif %}{% if many_dialects and not n.all_dialects %} <small>({% for dia in n.dialects %}{{ dialect_name(dia) }}{% if not loop.last %}, {% endif %}{% endfor %})</small>{% endif %}{% if not n.verified %} <span class="tag warning">to verify</span>{% endif %}<br>{% endfor %}
           {% if p.table %}table: {{ p.table.name|lower }}{% endif %}</td>
       <td>{% if p.p.description %}{{ (p.p.description)|mdi }}{% else %}<span class="tag warning">missing</span>{% endif %}</td>
     </tr>
@@ -200,7 +200,7 @@
   {% for x in g.rows %}
   <tr><td>{% if x.error.number is not none %}{{ x.error.number }}{% else %}—{% endif %}</td>
       <td><code>{{ x.error.message }}</code></td>
-      <td>{% for f in x.forms %}<span class="tag">{{ f }}</span> {% endfor %}{{ (x.cause)|mdi }}{% if not x.verified %} <span class="tag warning">to verify</span>{% endif %}</td></tr>
+      <td>{% for f in x.forms %}<span class="tag">{{ f }}</span> {% endfor %}{{ (x.cause)|mdi }}{% for ev in x.evidences %} {{ ev_mark(ev, x.verified) }}{% endfor %}{% if not x.verified %} <span class="tag warning">to verify</span>{% endif %}</td></tr>
   {% endfor %}
   </tbody>
 </table>{% endif %}
@@ -210,7 +210,7 @@
   <tbody>
   {% for x in g.warnings %}
   <tr><td><code>{{ x.error.message }}</code></td><td class="nowrap">{{ x.behaviour }}</td>
-      <td>{% for f in x.forms %}<span class="tag">{{ f }}</span> {% endfor %}{{ (x.cause)|mdi }}{% if not x.verified %} <span class="tag warning">to verify</span>{% endif %}</td></tr>
+      <td>{% for f in x.forms %}<span class="tag">{{ f }}</span> {% endfor %}{{ (x.cause)|mdi }}{% for ev in x.evidences %} {{ ev_mark(ev, x.verified) }}{% endfor %}{% if not x.verified %} <span class="tag warning">to verify</span>{% endif %}</td></tr>
   {% endfor %}
   </tbody>
 </table>{% endif %}

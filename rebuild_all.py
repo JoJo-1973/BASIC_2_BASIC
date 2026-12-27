@@ -4,12 +4,18 @@ Runs, in order:
     1. every data source in data/*.py   (each writes its own data/*.sql)
     2. build_database.py                 (rebuilds basic2basic.db from schema.sql and data/*.sql)
     3. build_site.py                     (rebuilds site/ from the database)
-    4. tools/docs_manuals.py             (regenerates data/sources/MANUALS.md, the local inventory of manuals and
+    4. tools/unicode/check_release.py    (read-only check of the Unicode code points of the glyphs against the
+                                          Unicode Character Database; the result is printed, a failure does not stop
+                                          the rebuild)
+    5. tools/charsets/build_charset.py --all (regenerates charsets/: fonts, documentation sheets and mapping files of
+                                          every character set; local output, not committed; a failure does not stop
+                                          the rebuild)
+    6. tools/docs_manuals.py             (regenerates data/sources/MANUALS.md, the local inventory of manuals and
                                           datasheets, from data/sources/ and the table source; reports whether it changed;
                                           never stops the rebuild)
-    5. tools/docs_check.py               (read-only check of the documentation; its output is
+    7. tools/docs_check.py               (read-only check of the documentation; its output is
                                           printed, a violation does not stop or fail the rebuild)
-    6. tests/site_rules.py site          (rules of the site; with the site only: the lines go to site_check.txt, a count
+    8. tests/site_rules.py site          (rules of the site; with the site only: the lines go to site_check.txt, a count
                                           per rule is printed, a violation does not stop the rebuild)
 
 Usage:
@@ -37,6 +43,25 @@ def run(label, script, *args):
         print(f"\nStopped: {script.relative_to(FOLDER)} failed (exit code {result.returncode}).", file=sys.stderr)
         sys.exit(result.returncode)
     print(f"    done in {time.time() - start:.1f} s", flush=True)
+
+
+def check_unicode():
+    """Check the Unicode code points of the glyphs (read-only); print the result; never stops the rebuild."""
+    print("\n=== Unicode check (tools/unicode/check_release.py)", flush=True)
+    result = subprocess.run([sys.executable, str(FOLDER / "tools" / "unicode" / "check_release.py")], cwd=FOLDER)
+    if result.returncode != 0:
+        print("    The Unicode check found problems (see above): report them to the chat Unicode.", flush=True)
+
+
+def build_charsets():
+    """Regenerate charsets/ (fonts, sheets and mapping files of every character set); never stops the rebuild."""
+    print("\n=== Character sets (tools/charsets/build_charset.py --all)", flush=True)
+    start = time.time()
+    result = subprocess.run([sys.executable, str(FOLDER / "tools" / "charsets" / "build_charset.py"), "--all"], cwd=FOLDER)
+    if result.returncode != 0:
+        print("    The character sets could not all be generated (see above): report it to the chat Unicode.", flush=True)
+    else:
+        print(f"    done in {time.time() - start:.1f} s", flush=True)
 
 
 def refresh_manuals():
@@ -103,6 +128,8 @@ def main():
     if not args.no_site:
         run("Site", FOLDER / "build_site.py")
 
+    check_unicode()
+    build_charsets()
     refresh_manuals()
     check_docs()
     if not args.no_site:

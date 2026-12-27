@@ -1,0 +1,51 @@
+# KEY value returned by COMX BASIC (V1.00) for each PC key combination, Emma 02, Italian PC keyboard, TESTED 2026-12-25 (hand sessions K01 = 40 columns, K02 = with the 80-column board: identical).
+# Emma set-up: Use_Exit_Key=0, Use_Ctrlv_Key=0 (ESC and CTRL+V reach the COMX). Format: key | modifiers | KEY value. 'none' = not registered by Emma / no KEY value.
+A | CNTL | 1
+B | CNTL | 2
+C | CNTL | 141
+D | CNTL | 4
+E | CNTL | 5
+F | CNTL | 6
+G | CNTL | 7
+H | CNTL | 8
+I | CNTL | 128
+J | CNTL | 131
+K | CNTL | 129
+L | CNTL | 12
+M | CNTL | 130
+N | CNTL | 14
+O | CNTL | 15
+P | CNTL | 16
+Q | CNTL | 17
+R | CNTL | 140
+S | CNTL | 135
+T | CNTL | 20
+U | CNTL | 21
+V | CNTL | 22
+W | CNTL | 23
+X | CNTL | 24
+Y | CNTL | 25
+Z | CNTL | 26
+CR (ENTER) | none | 132
+CR (ENTER) | SHIFT | 132
+DEL | none | 134
+DEL | SHIFT | 134
+cursor up | none | 136
+cursor up | SHIFT | 136
+cursor right | none | 137
+cursor right | SHIFT | 137
+cursor down | none | 138
+cursor down | SHIFT | 138
+cursor left | none | 139
+cursor left | SHIFT | 139
+letter a..z | SHIFT | 97..122
++ | SHIFT | 42
+- | SHIFT | 95
+SPACE | none | 32
++ | CNTL | 42
+- | CNTL | 32
+SPACE | CNTL | 32
+* / ? | CNTL | none (not registered)
+ESC | none | no KEY value, program stops with ERR CODE 0
+ESC | SHIFT | none (no effect)
+ESC | CNTL | taken by Windows

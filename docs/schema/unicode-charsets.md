@@ -23,7 +23,7 @@ Entry file: [unicode.md](unicode.md). Decided by the user on 2026-12-23; generat
 
 ## Names
 
-The folder and the prefix of every file are the slug of the set: lower case, hyphens, version as in the set name (`zx80-rom`, `casio-lcd`, `asr33-us`, `asr33-uk`, `apple1`, `comx35-40col-v1.00`, `comx35-40col-v1.01-v1.03`, `comx35-40col-v1.04`, `comx35-80col-v1.0`, `comx35-80col-v1.1`). Files: `<slug>.ttf`, `<slug>.bdf`, `<slug>.sheet.pdf` (the documentation sheet is a PDF only; its layout is still to be discussed), `<slug>.glyph.txt` (glyph position -> Unicode), `<slug>.screen.txt` (screen code -> Unicode), `<slug>.char-<space>.txt` (character code -> Unicode: `char-petscii`, `char-ascii`, ...). Tables are in the mapping format of [unicode.md](unicode.md).
+The folder and the prefix of every file are the slug of the set: lower case, hyphens, version as in the set name (`zx80-rom`, `casio-lcd`, `asr33-us`, `asr33-uk`, `apple1`, `comx35-40col-v1.00-pal`, `comx35-40col-v1.00-ntsc`, `comx35-40col-v1.01-v1.03-pal`, `comx35-40col-v1.01-v1.03-ntsc`, `comx35-40col-v1.04-pal`, `comx35-40col-v1.04-ntsc`, `comx35-80col-v1.0`, `comx35-80col-v1.1`). Files: `<slug>.ttf`, `<slug>.bdf`, `<slug>.sheet.pdf` (the documentation sheet is a PDF only; its layout is still to be discussed), `<slug>.glyph.txt` (glyph position -> Unicode), `<slug>.screen.txt` (screen code -> Unicode), `<slug>.char-<space>.txt` (character code -> Unicode: `char-petscii`, `char-ascii`, ...). Tables are in the mapping format of [unicode.md](unicode.md).
 
 ## Rules for the code mappings
 
@@ -34,6 +34,8 @@ The folder and the prefix of every file are the slug of the set: lower case, hyp
 
 ## Builder
 
+`python tools/charsets/build_charset.py <slug>` builds one set, `--all` every set (about 10 s); `rebuild_all.py` runs `--all` and `tools/unicode/check_release.py` after the database (a failure of either does not stop the rebuild; the output goes to `charsets/`, local, not committed).
+
 `python tools/charsets/build_charset.py <slug> [--db basic2basic.db] [--out charsets] [--date YYYY-MM-DD]` (owner: chat "Unicode"; modules `build_charset.py`, `fontfiles.py`, `sheet.py`). Read-only on the database; the bitmaps, code points, screen and character codes all come from the database, nothing from a table file. A set is one entry of `SETS` (charset code, machine, title, family name, space of character codes, notice, notes of the sheet). Output is deterministic (same database, same bytes). Needs `fontTools` and `reportlab`.
 
 - **Cell larger than the bitmap**: `cell=(w, h)` and `descent` in the entry of the set (the Casio LCD set: bitmap 5x7, cell 6x8, one empty row under the baseline); the baseline is the bottom of the bitmap, the advance is the cell width. A set that shares its glyphs with other charsets or machines lists them (`same_charsets`, `same_machines`) and the builder stops if they differ.
@@ -43,6 +45,8 @@ The folder and the prefix of every file are the slug of the set: lower case, hyp
 - **Mappings**: `.glyph.txt` (glyph code), `.screen.txt` (screen code; a hardware-interpreted code is a NONE line), `.char-<space>.txt` (character code; the printable codes that show a glyph, plus the controls the user maps to a Unicode control: the ZX80 NEWLINE, code 118, is U+000D CARRIAGE RETURN (user decision 2026-12-23); tokens, unused codes and the other controls have no line).
 - **Sets of a hardware module** (the ASR-33): the entry has `module_id` and `firmware_id` instead of `machine_id`; screen codes come from `screen_code.hardware_module_id`, character codes from `character_code.firmware_id`. The two ASR-33 sets are `asr33-us` (`ASR33`) and `asr33-uk` (`ASR33_UK`: the pound sign at code 36); the character space is `ascii1963`, codes 0-127, every control code 0-31 and 127 maps to the C0 control of the same number (user decision 2026-12-23: the terminal sends them all - CTRL, tape - and a machine, such as a future PDP, chooses which to accept; whether the terminal itself reacts to a code is in `character_code.kind`, not in the mapping). 0x60-0x7E have no line.
 - **Glyphs wider than 8 pixels**: `glyph.bitmap` has ceil(width/8) bytes per row (the ASR-33: 24 pixels, 3 bytes); `fontfiles.rows_from_hex` reads them and the TTF, the BDF and the sheet use rows of `width` bits. The old sets give the same bytes as before (checked file by file). In the list of the sheet the glyph is scaled to the row height (24-pixel glyphs: 0.75 pt per pixel).
+
+The option `glyph_only` of an entry skips `.screen.txt` and `.char-*.txt` for a set whose screen codes and character codes are not in the database yet (the COMX-35 80 columns); `rows=N` keeps the first N rows of the bitmap (the COMX-35 NTSC sets).
 
 ## Open
 

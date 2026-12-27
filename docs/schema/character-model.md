@@ -2,7 +2,7 @@
 owner: chat "Organizzazione del database"
 scope: model of the characters: glyph, screen code, character code, key code; roles, intrinsic attributes, who owns the law, Unicode release
 status: draft
-last_review: 2026-12-20
+last_review: 2026-12-27
 cap: 15 KB
 ---
 
@@ -23,6 +23,7 @@ physical key --(law of the plane)--> character code --(law of the system or of t
 - `glyph.source`: ROM; GENERATED when the video chip draws it from a rule (SAA5050 and MC6847 semigraphics; MC6845 is a CRT controller and draws nothing): the bitmap is rendered by the project and `generator` says the rule; RECONSTRUCTED when the original is not a bitmap held by the machine (a type cylinder, a print head) and the project draws it from a documented source (Dartmouth: the Teletype ASR-33 font), `generator` says the source.
 - `inverse_of`: the inverse is a SEPARATE tile of the ROM. An inverse made by the hardware is a flag of the screen code (`screen_code.inverse`), not a tile.
 - Unicode: `unicode`, `unicode_name`, `unicode_evidence` (MANUAL/TESTED/INFERRED; verified only by the user), `no_unicode`, PUA as before (`unicode.md`). The repertoire in force is the newest row of `unicode_release` (version, date, day of the last check): the chat "Unicode" keeps it up to date; the glyphs are checked against it at each release.
+- Bitmap evidence: `glyph.evidence` (MANUAL / TESTED / INFERRED) says where the BITMAP comes from, not the Unicode match (`unicode_evidence`). Rule approved 2026-12-27: source ROM = MANUAL only when there is a dump and its md5 is in the source of the charset; a glyph read or transcribed from an image (a datasheet, a web page) is INFERRED even when the document states the pattern (user decision 2026-12-27: Apple-1 and FX-700P); RECONSTRUCTED = INFERRED; TESTED only for a whole charset, after a pixel-by-pixel comparison of the cells of a screenshot (a BASIC program prints every code, on the emulator or the machine) with the stored bitmaps. The check proves code-to-glyph mapping, dot order and inversion, not the ROM dump itself.
 
 ## Screen code (machine)
 
@@ -43,7 +44,8 @@ The screen is a map of glyph indexes; the screen code is the index written in th
 
 ## Key code (machine and layer)
 
-- The law key -> character code, per plane. The plane depends on the modifiers (`modifier`) and on the state of the machine (`plane_state`: Spectrum K, L, C, E, G modes; SHIFT LOCK).
+- The law key -> character code, per plane. The plane depends on the modifiers (`modifier`) and on the state of the machine (`plane_state`: Spectrum K, L, C, E, G modes; SHIFT LOCK). User decisions 2026-12-27: `plane_state` is a code of the closed list `key_plane_state` of the machine (code in upper case, text, notes); `modifier` is written as the legends of the modifier keys printed on the keys, joined by ` + ` (CNTL on the COMX-35, CTRL elsewhere), and each part must be the `key` of a modifier key of the same machine. Views `v_key_plane_state_problem` and `v_key_modifier_problem` must be empty.
+- How a BASIC program reads the key (user decision 2026-12-27): `key_code_read` (key, method; several ways per key) from the closed list `key_read_method` of the machine (code, text, `evidence`), only ways a program can use (`INPUT`, `KEY`, `PEEK(-12272)`), never the internals of the machine. The old text `key_code.read_with` is deprecated; `v_key_read_gap` lists the rows to migrate, `v_key_read_problem` must be empty.
 - `is_modifier`: the key changes the plane. `is_special`: no code and not a modifier (RESET, BREAK, RESTORE).
 - `decoded_by`: HARDWARE (decoder) or ROM (scan routine). The law is read from the ROM, never deduced.
 - The sequence of keys to type a printable character is DERIVED (view `v_typing_sequence`: no stored sequences; the table `abbreviation` is being emptied of them). A character can have several sequences, or none.

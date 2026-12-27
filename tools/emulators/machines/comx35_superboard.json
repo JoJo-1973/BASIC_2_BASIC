@@ -1,0 +1,152 @@
+{
+  "name": "COMX-35 Superboard (USB firmware development ROMs), first approximation: no banks, no USB, no NVRAM (Emma 02 superboard.xml, as built by Test for B28-ex-sb)",
+  "derived_from": "Emma 02 data/Xml/Comx/superboard.xml (memory map read from tests/comx35/paste/box/B28-ex-sb/b2b_C1546.xml); third-party files read from external/",
+  "isa": "1802",
+  "clock_mhz": 2.813,
+  "rom_dir": "external/Emma_02/data/Comx",
+  "rom": [
+    {
+      "start": "0x0000",
+      "file": "Usb FW/sb.0000.bin"
+    },
+    {
+      "start": "0xE000",
+      "file": "Usb FW/sb.e000.bin"
+    },
+    {
+      "start": "0xF800",
+      "file": "Usb FW/sb.f800.bin"
+    }
+  ],
+  "ram": [
+    [
+      "0x4000",
+      "0xBFFF"
+    ],
+    [
+      "0xF000",
+      "0xF3F7"
+    ]
+  ],
+  "cmem_readback": {"pagemask": "0x3ff", "pcbmask": "0x7f"},
+  "port_in_const": {"2": 0, "4": 0},
+  "usb_stub": true,
+  "window": {
+    "start": "0xC000",
+    "end": "0xDFFF",
+    "latch_port": 1,
+    "slot_bits": {
+      "0x02": 0,
+      "0x04": 1,
+      "0x08": 2,
+      "0x10": 3
+    }
+  },
+  "slots": {
+    "0": {
+      "rom": "fdc.bin",
+      "fdc": true,
+      "disk0": "Disks/dos.1.4+f&m.disk.tools.img",
+      "fdc_stub": {
+        "out": 2,
+        "in": 2,
+        "status": 3
+      }
+    },
+    "1": {
+      "rom": "f&m.printer.1.2.bin",
+      "printer": {
+        "out": 2,
+        "in": 2
+      }
+    },
+    "2": {
+      "ram_banks": 4
+    },
+    "3": {
+      "banks": [
+        {
+          "rom": "Usb FW/sb.c000-0.bin"
+        },
+        {
+          "rom": "Usb FW/sb.c000-1.bin"
+        },
+        {
+          "rom": "Usb FW/sb.c000-2.bin"
+        },
+        {
+          "rom": "Usb FW/sb.c000-3.bin"
+        },
+        {
+          "rom": "Usb FW/sb.c000-4.bin"
+        },
+        {
+          "rom": "Usb FW/sb.c000-5.bin"
+        },
+        {
+          "rom": "Usb FW/sb.c000-6.bin"
+        },
+        {
+          "rom": "Usb FW/sb.c000-7.bin"
+        },
+        {
+          "ram_banks": 1
+        },
+        {
+          "ram_banks": 1
+        },
+        {
+          "ram_banks": 1
+        },
+        {
+          "ram_banks": 1
+        },
+        {
+          "ram_banks": 1
+        },
+        {
+          "ram_banks": 1
+        },
+        {
+          "ram_banks": 1
+        },
+        {
+          "ram_banks": 1
+        }
+      ]
+    }
+  },
+  "frame": {
+    "cpu_cycles": 5849,
+    "phase_cycles": 2,
+    "scrt_free": false,
+    "note": "INFERRED, fitted on trace3.log: interrupt every 5849 CPU machine cycles (the SCRT call and return routines cost their real cycles), phase 2 cycles; the CDP1870 DMA is not modelled, its effect is folded into the period"
+  },
+  "keyboard": {
+    "type": "1871",
+    "in": 3,
+    "ef_data": 3,
+    "ef_rpt": 2
+  },
+  "key_input": [
+    "0x0192",
+    "0x039A",
+    "0x04D4"
+  ],
+  "scrt": {
+    "call_reg": 4,
+    "call_addr": "0x2E14",
+    "return_reg": 5,
+    "return_addr": "0x31EB"
+  },
+  "video_ports": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "openbus": [],
+  "nvram_note": "F000-F3F7 is NVRAM in the Emma configuration (dump file nvramdump.bin); here blank RAM (zeros), as a first run of Emma without the dump",
+  "ef1_display": true
+}

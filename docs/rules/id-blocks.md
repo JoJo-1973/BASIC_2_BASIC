@@ -55,6 +55,10 @@ The generator of each sub-block is in `data/`; ids are explicit unless stated.
 - The COMX-35 files load in alphabetical order: comx35, 80col, dos, expbox, firmware, fm, printer, v104, zmodules, zzcards, zzusb (confirm the position of v104 with the COMX chat).
 - A source must exist before the rows that cite it: the firmware sheets of the printer cards are in `zzcards`, which loads after `printer`.
 
+## Generated ids (D-0431)
+
+A row of a table whose INSERT gives no id has an id that depends on the load order: in the full build the generated ids belong to other chats' rows. No generator refers to such a row by number from another statement or file (for example an UPDATE of examples by a generated id). Use explicit ids in your own block, or select by natural key (for example `entry_id`, `form_id`, `position`).
+
 ## See also
 
 - `docs/rules/data-generators.md` (how the data files are written and rebuilt).

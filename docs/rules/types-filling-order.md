@@ -19,4 +19,6 @@ Fill in this order; each step has a list (view) of the gaps:
 5. **Line numbers**: `parameter.is_line_number = 1`; gaps in `v_line_number_gap`; the range goes in `parameter_limit`.
 6. **Conversions**: a function is a conversion only with rows in `form_conversion` (form, from, to, mode).
 
+Every row written carries its source and its `evidence` (see `docs/rules/data-generators.md`).
+
 Before reporting, run `python tools/docs_check.py` and the check of the database views of the steps above (all gap lists reviewed with the user).

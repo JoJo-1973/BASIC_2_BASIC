@@ -6,8 +6,8 @@
 <title>USR · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798137159">
-<script src="../static/theme.js?v=1798137159"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798379561">
+<script src="../static/theme.js?v=1798379561"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -81,22 +81,28 @@
 
 <section class="form">
   <h2>Syntax</h2>
-  <pre class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></pre>
+  <pre class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">address</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">argument</span><span class="meta">]</span><span class="kw">)</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 122</span></a>, p. 122:
-    <code>USR (expr)</code>
+    <code>USR (expr [, expr])</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
 
-  <p class="returns"><strong>Returns:</strong> Floating point <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></p>
+  <p class="returns"><strong>Returns:</strong> Floating point <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span></p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">address</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">address</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Address of the machine-code routine.</td>
+    </tr>
+    <tr>
+      <td><code class="par">argument</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td>numeric expression</td>
+      <td>Whole range</td>
+      <td>Argument passed to the routine; an extra argument is accepted (TESTED on Emma).</td>
     </tr>
     </tbody>
   </table>
@@ -144,6 +150,9 @@
   <tr><td><span class="kw">(</span></td>
       <td class="tokens"><code>$D6</code></td>
       <td></td></tr>
+  <tr><td><span class="kw">,</span></td>
+      <td class="tokens"><code>$C2</code></td>
+      <td></td></tr>
   <tr><td><span class="kw">)</span></td>
       <td class="tokens"><code>$C4</code></td>
       <td></td></tr>
@@ -157,21 +166,25 @@
   <tbody>
   <tr><td>5</td>
       <td><code>ERR CODE 5</code></td>
-      <td><code>PRINT USR</code> with no argument (TESTED on the Emma 02). <span class="tag warning">to verify</span></td></tr>
+      <td><code>PRINT USR</code> with no argument (TESTED on the Emma 02). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td>5</td>
+      <td><code>ERR CODE 5</code></td>
+      <td>PARENTHESES missing in ARGUMENT <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>9</td>
       <td><code>ERR CODE 9</code></td>
-      <td><code>PRINT USR("A")</code> (TESTED on the Emma 02). <span class="tag warning">to verify</span></td></tr>
+      <td><code>PRINT USR("A")</code> (TESTED on the Emma 02). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>The text of the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a> for USR and CALL has not been read yet: the form is INFERRED from the ROM word table.</li></ol>
+<ol class="form-notes"><li>The text of the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a> for USR and CALL has not been read yet: the forms are taken from the battery run on Emma. Battery B30: as CALL. The parentheses are required (<code>PRINT USR</code> and <code>USR @C000</code> give error 5; <code>USR()</code> and <code>USR("A")</code> error 9); an extra argument is accepted (<code>USR(@C000,1)</code>). No range check: 0, -1, 65536, @FFFF and a variable all restart the machine; in a program the next line is not run.</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Call and use the result <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">PRINT</b> <b class="kw">USR</b>(@4400)</pre>
-<figcaption>Runs the machine-code routine at $4400 (INFERRED form).</figcaption>
+<pre class="dialogue"><code class="typed">PRINT USR(@4400)</code>
+<samp class="answer">no output and no READY after the command (the machine runs the code at $4400) Case C1438.</samp></pre><figcaption>Runs the machine-code routine at $4400 (INFERRED form).</figcaption>
 </figure>
 
 <h2>Related entries</h2>
@@ -184,7 +197,7 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 122</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>122</span></a></td>
       <td>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations<br><small>Manual</small></td>
       <td>p. 122</td></tr>
   </tbody>
@@ -225,9 +238,11 @@
 </nav>
 
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798137159"></script>
-<script src="../static/search.js?v=1798137159"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
+<script src="../static/evidence_defs.js?v=1798379561"></script>
+<script src="../static/evidence.js?v=1798379561"></script>
+<script src="../static/search_index.js?v=1798379561"></script>
+<script src="../static/search.js?v=1798379561"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

@@ -59,7 +59,7 @@ def generate():
             continue
         n += 1
         if label == "RT":
-            note = "Legend RT on the keycap (photograph). Read as RESET by the user; not checked in a source."
+            note = "The RT (RESET) key resets the computer to the power-on state: the screen is cleared, the start-up message appears and all user memory is erased. It works only while the space bar is held down, to prevent an accidental reset. [2] p. 7"
         elif kind == "M":
             note = "Modifier key (photograph). The key has no code of its own in the data."
         else:

@@ -41,6 +41,14 @@ cap: 15 KB
 
 - `COMX35_BASIC_V100_EXPBOX` = core (REQUIRED) + box layer (REQUIRED) + DOS, PRINTER, 80COL (OPTIONAL); `layer_relation` REQUIRES towards the box and `layer.hardware_module_id` towards the card. Cards are not dialects. Details: `docs/schema/hardware-modules.md`.
 
+## Every row has a source and an evidence
+
+Every row a generator writes carries its source (read, with `page` and `location`) and its `evidence` (MANUAL, TESTED or INFERRED, never NULL where the table has the column); no generator refers to a row by a generated id (`docs/rules/id-blocks.md`). Rules for a new dialect: `docs/rules/extraction-checklist.md`.
+
+## Rows that read the genealogy: `-- AFTER_LINEAGE`
+
+`party` is filled only by `data/lineage.sql`, which is loaded last. A data script whose statements read `party` (`layer_party`: `INSERT ... SELECT ... FROM party`) writes them at the END of the generated .sql, after one line `-- AFTER_LINEAGE`; `build_database.py` runs what follows that line after `data/lineage.sql`. At most one marker per file (the build stops otherwise); only rows that read `party` go after it. Check: `v_layer_party_gap` has no row of the layers of the dialect after the rebuild (D-0445).
+
 ## See also
 
 - `docs/rules/id-blocks.md`, `docs/rules/files.md`, `docs/schema/features-and-examples.md`, `docs/schema/operators-keywords-notation.md`.

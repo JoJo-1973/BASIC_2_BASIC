@@ -1,0 +1,37 @@
+{"example_id": "128", "code": "AUTO 6,3", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nAUTO 6,3.\n\nREADY\n6", "note": ""}
+{"example_id": "129", "code": "CPOS (0,0) : PRINT \"A\"\nCPOS (0,0)\nPRINT CHR$ (POINT (0,0))", "screen": "A\nREADYASIC V2.00\nPRINT CHR$ (POINT (0,0)).\nAPOS (0,0).\n\nREADY\n POS (0,0) : PRINT \"A\".", "note": ""}
+{"example_id": "130", "code": "10 A$(1)=\"FIETS\" : B$(1)=\"BEL\"\n20 A$(2)=\"HUIS\" : B$(2)=\"DEUR\"\n30 A$(3)=\"AUTO\" : B$(3)=\"MAAT\"\n40 ALPHA A$/B$\n50 FOR X=1 TO 3\n60 PRINT A$(X),B$(X)\n70 NEXT", "screen": "F&M BASIC V2.00\n\n\n\nREADY\n10 A$(1)=\"FIETS\" : B$(1)=\"BEL\".\n20 A$(2)=\"HUIS\" : B$(2)=\"DEUR\".\n30 A$(3)=\"AUTO\" : B$(3)=\"MAAT\".\n40 ALPHA A$/B$.\n50 FOR X=1 TO 3.\n60 PRINT A$(X),B$(X).\n70 NEXT.\nRUN.\nAUTO    MAAT\nFIETS   BEL\nHUIS    DEUR\n\nREADY", "note": ""}
+{"example_id": "131", "code": "10 X=INT(RND(5)+1)\n20 SET(X)\n30 READ A$\n40 PRINT A$\n50 DATA \"MARCEL\",\"FRANK\",\"JOOP\",\"PIET\",\"JAN\"", "screen": "F&M BASIC V2.00\n\n\n\nREADY\n10 X=INT(RND(5)+1).\n20 SET(X).\n30 READ A$.\n40 PRINT A$.\n50 DATA \"MARCEL\",\"FRANK\",\"JOOP\",\"PIET\",\"\nJAN\".\nRUN.\nJAN\n\nREADY", "note": ""}
+{"example_id": "132", "code": "10 X=TYP\n20 IF X=1 READ A : PRINT A\n30 IF X=2 READ A$ : PRINT A$\n40 IF X=3 PRINT \"GEEN DATA MEER!\" : END\n50 GOTO 10\n60 DATA \"STRING\",4,\"AAP\"", "screen": "F&M BASIC V2.00\n\n\n\nREADY\n10 X=TYP.\n20 IF X=1 READ A : PRINT A.\n30 IF X=2 READ A$ : PRINT A$.\n40 IF X=3 PRINT \"GEEN DATA MEER!\" : END.\n50 GOTO 10.\n60 DATA \"STRING\",4,\"AAP\".\nRUN.\nSTRING\n4\nAAP\nGEEN DATA MEER!\n\nREADY", "note": ""}
+{"example_id": "277", "code": "AUTO", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nAUTO\n\nREADY\n10", "note": ""}
+{"example_id": "278", "code": "AUTO 100", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nAUTO 100.\n\nREADY\n100", "note": ""}
+{"example_id": "279", "code": "EDIT 20", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nEDIT 20.\n\n 0 REM *** F&M BASIC V2.00 ***", "note": ""}
+{"example_id": "280", "code": "10 PRINT \"A\"\n20 PRINT \"B\"\nLIST", "screen": "F&M BASIC V2.00\n\n\n\nREADY\n10 PRINT \"A\".\n20 PRINT \"B\".\nLIST\n\n10 PRINT \"A\"\n20 PRINT \"B\"\n30 REM *** ~ COPYRIGHT F&M ***\n40 REM.\n50 POKE(@43F8,1): POKE(@42A8,0)\n60 CALL (@5000)\n\nREADY", "note": ""}
+{"example_id": "281", "code": "LIST 20", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nLIST 20.\n\n20 REM *** F&M BASIC V2.00 ***\n\nREADY", "note": ""}
+{"example_id": "282", "code": "LIST 10,20", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nLIST 10,20.\n\n10 REM\n20 REM *** F&M BASIC V2.00 ***\n\nREADY", "note": ""}
+{"example_id": "283", "code": "QUIT", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nQUIT\n\nREADY\n:.", "note": ""}
+{"example_id": "284", "code": "10 DIM A$(3)\n20 A$(1)=\"HUIS\":A$(2)=\"AUTO\":A$(3)=\"FIETS\"\n30 ALPHA A$\nRUN", "screen": "F&M BASIC V2.00\n\n\n\nREADY\n10 DIM A$(3).\n20 A$(1)=\"HUIS\":A$(2)=\"AUTO\":A$(3)=\"FIET\nS\".\n30 ALPHA A$.\nRUN.\n\nERR CODE 3\nAT LINE 10\nREADY", "note": ""}
+{"example_id": "285", "code": "BSAVE", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nBSAVE", "note": ""}
+{"example_id": "286", "code": "BLOAD", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nBLOAD", "note": ""}
+{"example_id": "287", "code": "DEL 100", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nDEL 100.\n\nREADY", "note": ""}
+{"example_id": "288", "code": "DEL 100,200", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nDEL 100,200.\n\nREADY", "note": ""}
+{"example_id": "289", "code": "TEXT (1)", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nTEXT (1).\n\nREADY\n.", "note": ""}
+{"example_id": "290", "code": "CHAR (1)", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nCHAR (1).\n\nREADY", "note": ""}
+{"example_id": "291", "code": "F-OFF", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nF-OFF\n\nREADY", "note": ""}
+{"example_id": "292", "code": "F-ON", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nF-ON\n\nREADY", "note": ""}
+{"example_id": "293", "code": "MON", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nMON\n\nMODIFY ADDRESS:", "note": ""}
+{"example_id": "294", "code": "CARD", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nCARD\n SYNTAX ERROR\nREADY", "note": ""}
+{"example_id": "295", "code": "PTEST", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nPTEST\n\n\n !\"#$%&'()*+,-./0123456789:;<=>?\n@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_\n`abcdefghijklmnopqrstuvwxyz{|}~.\n !\"#$%&'()*+,-./0123456789:;<=>?\n@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_\n`abcdefghijklmnopqrstuvwxyz{|}~.\n !\"#$%&'()*+,-./0123456789:;<=>?\n@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_\n`abcdefghijklmnopqrstuvwxyz{|}~.\n\n\nREADY", "note": ""}
+{"example_id": "296", "code": "P-ON", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nP-ON", "note": ""}
+{"example_id": "297", "code": "PT-ON", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nPT-ON\n\nREADY", "note": ""}
+{"example_id": "298", "code": "P-OFF", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nP-OFF\n\nREADY", "note": ""}
+{"example_id": "299", "code": "PLIST 10,50", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nPLIST 10,50.\n\n10 REM\n20 REM *** F&M BASIC V2.00 ***\n30 REM *** ~ COPYRIGHT F&M ***\n40 REM.\n50 POKE(@43F8,1): POKE(@42A8,0)\n\nREADY", "note": ""}
+{"example_id": "300", "code": "DUMP 17408,17663", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nDUMP 17408,17663.\n\nSTART:", "note": ""}
+{"example_id": "301", "code": "PC-ON", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nPC-ON\n NO PRINTER CARD\nREADY", "note": ""}
+{"example_id": "302", "code": "CLIST 10,50", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nCLIST 10,50.\n NO PRINTER CARD\nERR CODE 42\nREADY", "note": ""}
+{"example_id": "303", "code": "P-SCR (1)", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nP-SCR (1).\n NO PRINTER CARD\nERR CODE 42\nREADY", "note": ""}
+{"example_id": "304", "code": "CDUMP 17408,17663", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nCDUMP 17408,17663.\n NO PRINTER CARD\nERR CODE 42\nREADY", "note": ""}
+{"example_id": "305", "code": "J-ON", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nJ-ON\nKOOP EEN F&M JOY-CARD!\nREADY", "note": ""}
+{"example_id": "306", "code": "JOY1", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nJOY1\n\nERR CODE 42\nREADY", "note": ""}
+{"example_id": "307", "code": "JOY2", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nJOY2\n\nERR CODE 42\nREADY", "note": ""}
+{"example_id": "308", "code": "TOS PSAVE", "screen": "F&M BASIC V2.00\n\n\n\nREADY\nTOS PSAVE.\n\nERR CODE 79\nREADY", "note": ""}

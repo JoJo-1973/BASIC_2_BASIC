@@ -6,8 +6,8 @@
 <title>PRINT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798137159">
-<script src="../static/theme.js?v=1798137159"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798379561">
+<script src="../static/theme.js?v=1798379561"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -74,19 +74,19 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">item</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code class="par">item</code> <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>expression</td>
       <td>Whole range</td>
       <td>Value or text to print; repeatable.</td>
     </tr>
     <tr>
-      <td><code class="par">column</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code class="par">column</code> <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>integer expression</td>
       <td>Whole range</td>
       <td>Column to move to.</td>
     </tr>
     <tr>
-      <td><code class="par">count</code> <span class="evm evm-inferred" title="Inferred: neither stated by a source nor tested">I</span></td>
+      <td><code class="par">count</code> <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>integer expression</td>
       <td>Whole range</td>
       <td>Number of spaces to print.</td>
@@ -196,7 +196,7 @@
   <tbody>
   <tr><td><span class="kw">PRINT</span></td>
       <td class="tokens"><code>$95</code></td>
-      <td>None</td></tr>
+      <td><code>?</code></td></tr>
   <tr><td><span class="kw">TAB(</span></td>
       <td class="tokens"><code>$9B</code></td>
       <td>None</td></tr>
@@ -213,10 +213,10 @@
   <tbody>
   <tr><td>8</td>
       <td><code>FC</code></td>
-      <td>The value is outside the range of the routine (negative, 32768 or more, or more than 255 for a byte). <span class="tag warning">to verify</span></td></tr>
+      <td>The value is outside the range of the routine (negative, 32768 or more, or more than 255 for a byte). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>24</td>
       <td><code>TM</code></td>
-      <td>A string where a number is needed. <span class="tag warning">to verify</span></td></tr>
+      <td>A string where a number is needed. <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
@@ -265,9 +265,11 @@
 <a class="next" rel="next" href="../entries/READ-400058.html" title="Next entry (→)"><span>READ</span> ›</a></nav>
 
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798137159"></script>
-<script src="../static/search.js?v=1798137159"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
+<script src="../static/evidence_defs.js?v=1798379561"></script>
+<script src="../static/evidence.js?v=1798379561"></script>
+<script src="../static/search_index.js?v=1798379561"></script>
+<script src="../static/search.js?v=1798379561"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

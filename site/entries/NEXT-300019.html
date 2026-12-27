@@ -6,8 +6,8 @@
 <title>NEXT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798137159">
-<script src="../static/theme.js?v=1798137159"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798379561">
+<script src="../static/theme.js?v=1798379561"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -80,7 +80,7 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">var</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">var</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric variable name</td>
       <td>Whole range</td>
       <td>Loop control variable.</td>
@@ -134,10 +134,10 @@
   <tbody>
   <tr><td>—</td>
       <td><code>BAD NEXT</code></td>
-      <td>A NEXT with no corresponding FOR <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a> <span class="tag warning">to verify</span></td></tr>
+      <td>The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop (tested on the emulator). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
   <tr><td>—</td>
       <td><code>BAD NEXT</code></td>
-      <td>The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop (tested on the emulator).</td></tr>
+      <td>A NEXT with no corresponding FOR <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14.</span></a> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 <h2>Tables</h2>
@@ -168,7 +168,7 @@
       <td><code>Required</code></td>
       <td><span class="fam"><b>Apple I BASIC</b>: <a href="../dialects/APPLE1_BASIC_C.html#features">Apple I BASIC</a>, <a href="../dialects/APPLE1_BASIC_D.html#features">D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#features">D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#features">D (Nelson&#39;s Patch)</a></span></td></tr>
   <tr><td><a href="../dialects/APPLE1_BASIC_C.html#features">Value of the loop variable after the last iteration</a></td>
-      <td><code>The first value past the limit (limit + step: 4 after FOR I=1 TO 3)</code></td>
+      <td><code>The first value past the limit (limit + step)</code></td>
       <td><span class="fam"><b>Apple I BASIC</b>: <a href="../dialects/APPLE1_BASIC_C.html#features">Apple I BASIC</a>, <a href="../dialects/APPLE1_BASIC_D.html#features">D</a>, <a href="../dialects/APPLE1_BASIC_HUSTON.html#features">D (Huston Version)</a>, <a href="../dialects/APPLE1_BASIC_NELSON.html#features">D (Nelson&#39;s Patch)</a></span></td></tr>
   </tbody>
 </table>
@@ -215,9 +215,11 @@
 </nav>
 
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798137159"></script>
-<script src="../static/search.js?v=1798137159"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
+<script src="../static/evidence_defs.js?v=1798379561"></script>
+<script src="../static/evidence.js?v=1798379561"></script>
+<script src="../static/search_index.js?v=1798379561"></script>
+<script src="../static/search.js?v=1798379561"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

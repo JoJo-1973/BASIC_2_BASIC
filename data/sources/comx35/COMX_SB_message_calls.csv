@@ -1,0 +1,53 @@
+rom,call_address_hex,operand_hex,message
+sb.c000-0.bin,C457,9F,Specify start <= DEFUS address
+sb.c000-0.bin,C659,91,Unknown or incorrect file format
+sb.c000-0.bin,C6E8,09,Non-executable function encountered
+sb.c000-0.bin,C72C,36,String variable not defined
+sb.c000-0.bin,C78F,8E,USB command not recognized
+sb.c000-0.bin,C80E,7C,Input file name error
+sb.c000-0.bin,C816,93,File name too long
+sb.c000-0.bin,C827,94,No filename specified
+sb.c000-0.bin,C82B,95,Address range required
+sb.c000-0.bin,C887,60,Too many parameters
+sb.c000-0.bin,C88B,96,End address required
+sb.c000-0.bin,C8E9,97,Invalid ram bank
+sb.c000-0.bin,CA13,98,Invalid directory
+sb.c000-0.bin,CA2F,99,Could not create directory
+sb.c000-0.bin,CC41,9A,Specify start < end address
+sb.c000-0.bin,CC58,9B,Could not delete directory
+sb.c000-0.bin,CCA9,05,Parentheses missing in argument
+sb.c000-0.bin,CCAD,06,Argument out of range
+sb.c000-0.bin,CCB1,57,Invalid parameter
+sb.c000-0.bin,CCFD,06,Argument out of range
+sb.c000-0.bin,CD6A,5B,"No rtc or nvram found, or nvram not initiated"
+sb.c000-0.bin,CD6E,61,Nvram write enable error
+sb.c000-0.bin,CE55,36,String variable not defined
+sb.c000-0.bin,D01D,62,Specify date or time string
+sb.c000-0.bin,D0AC,63,Incorrect date or time format
+sb.c000-0.bin,D0F6,34,Wrong number of arguments
+sb.c000-0.bin,D126,81,File name already opened or exists in directory
+sb.c000-0.bin,D2CB,8A,Incorrect I/O port specified
+sb.c000-0.bin,D2DB,8B,Number of arguments in USB OUT must be 2
+sb.c000-0.bin,D34B,34,Wrong number of arguments
+sb.c000-0.bin,D3D0,05,Parentheses missing in argument
+sb.c000-0.bin,D3DF,A1,Number of arguments in USB NVPUT must be 3
+sb.c000-0.bin,D43F,16,Missing quote
+sb.c000-0.bin,D544,A4,Number of arguments in USB NVGET must be 2
+sb.c000-0.bin,D559,A4,Number of arguments in USB NVGET must be 2
+sb.c000-0.bin,D5B6,A5,"Number of arguments in USB NVIGET, NVSGET, NVDEL and NVSTART must be 1"
+sb.c000-0.bin,D63B,A5,"Number of arguments in USB NVIGET, NVSGET, NVDEL and NVSTART must be 1"
+sb.c000-0.bin,D654,8D,NVPOKE or NVSTART address out of nvram range 
+sb.c000-0.bin,D69E,A6,Requested NVRAM size to small to fit current data
+sb.c000-0.bin,D781,A3,Software ID not found
+sb.c000-0.bin,D7E1,58,Program will not fit into 8K RAM bank
+sb.c000-0.bin,D834,5C,No valid data in RAM bank
+sb.c000-0.bin,D884,59,"Number of arguments in USB MOVE must be 3, 4, or 6"
+sb.c000-0.bin,D96A,AD,"Wrong disk format, image is single sided & single density"
+sb.c000-0.bin,D971,AE,"Wrong disk format, image is single sided & double density"
+sb.c000-0.bin,D978,AF,"Wrong disk format, image is double sided & single density"
+sb.c000-0.bin,DAA1,79,Drive number argument or syntax wrong
+sb.c000-0.bin,DC53,A7,Software ID should be between 1 and 255
+sb.c000-0.bin,DC82,B5,Two file names required
+sb.c000-0.bin,DD17,56,"Only one parameter (B, I, R, T) allowed"
+sb.c000-0.bin,DD4D,82,File not found in directory
+sb.c000-0.bin,DE04,06,Argument out of range

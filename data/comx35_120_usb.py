@@ -70,7 +70,7 @@ def generate():
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
     # The dialect (name fixed with the taxonomy chat, 2026-12-06): the core BASIC plus the Superboard layer. The layer holds the
     # USB statements (firmware commands of COMX35_SUPERBOARD_FW); its keyword entries are not written yet.
-    w(row("layer", dict(id=L_SB, code="COMX35_SUPERBOARD_layer", name="COMX-35 Superboard V1.2", kind="LAYER", author="Ed Keefe, Marcel van Tongeren", year=2016,
+    w(row("layer", dict(id=L_SB, code="COMX35_SUPERBOARD_layer", name="COMX-35 Superboard V1.2", kind="LAYER", author=None, year=2016,
                         hardware_module_id=None,
                         notes='Adds the USB statements of the Superboard card and its patched BASIC ROM.')))
     w("UPDATE layer SET hardware_module_id = (SELECT id FROM hardware_module WHERE code = 'COMX35_SUPERBOARD') WHERE id = %d;" % L_SB)

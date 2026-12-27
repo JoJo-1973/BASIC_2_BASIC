@@ -77,8 +77,10 @@ def generate():
             word, typed = KEYWORD_WORDS[letter]
             extra = "" if typed == word else " It types `%s`." % typed
             key(L_80, letter, kw(word), code, "KEYWORD_MODE", "In keyword mode, types the word." + extra + " Decoded from the ROM (table of words at `$C4F0`): not in the manual.", False)
-    w("INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT %d, id, 'Yes', 0, %s FROM feature_kind WHERE code = 'MODAL_KEYBOARD';"
+    w("INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT %d, id, 'KEY_ENTERS_KEYWORD', 'INFERRED', 0, %s FROM feature_kind WHERE code = 'MODAL_KEYBOARD';"
       % (L_80, q("With the board on, CNTL + F switches a keyword mode: CNTL + a letter then types a whole word. Decoded from the ROM; not in the manual.")))
+    w("INSERT INTO key_plane_state (id, machine_id, code, text, notes) VALUES (599900, %d, 'KEYWORD_MODE', 'Keyword mode', %s);"
+      % (COMX35, q("The 80-column board is switched to the keyword mode with CNTL + F: CNTL + a letter then types a whole word.")))
     w("INSERT OR IGNORE INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, %d, 'COMPLETE', %s FROM table_kind WHERE code = 'KEYBOARD_CODES';"
       % (L_FM, q("The words are those at power-up; each is kept in a RAM table, one cell per letter, that POKE can change.")))
     w("COMMIT;")

@@ -24,7 +24,7 @@ Chats cannot talk to each other: they leave a message file in the inbox of the r
 
 ## Sources and evidence
 
-Evidence is MANUAL (a source states it), TESTED (checked on the machine or an emulator), INFERRED (deduced), or NULL (not assessed). What Claude writes starts unverified (verified = 0); only the user sets verified. Only facts checked against sources actually read count; where a source does not state a fact, leave it "da verificare" and do not guess. Gemini-generated material is not a source. data/sources/ as a whole is managed by the chat "GitHub/SQL" (what is kept and what is public: the repository is public); each system chat writes its own subfolder. The project language is English: database contents, identifiers, file names, scripts, the site and the documentation.
+Evidence is MANUAL (a source states it), TESTED (checked on the machine or an emulator), INFERRED (deduced), or NULL (not assessed). What Claude writes starts unverified (verified = 0); only the user sets verified. Only facts checked against sources actually read count; where a source does not state a fact, leave it "da verificare" and do not guess. Gemini-generated material is not a source. data/sources/ as a whole is managed by the chat "GitHub/SQL" (what is kept and what is public: the repository is public); each system chat writes its own subfolder. The project language is English: database contents, identifiers, file names, scripts, the site and the documentation. A fact becomes TESTED only after the review of all the properties of its entry (Rule T, docs/rules/rule-t.md; check: view v_entry_review_gap).
 
 ## Classification and taxonomy of BASIC dialects
 

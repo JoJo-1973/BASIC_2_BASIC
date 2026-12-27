@@ -1,0 +1,105 @@
+C1387|HI COMX-35
+C1388|ERR CODE 46
+C1389|READY, no output
+C1390|1
+C1391|no output, READY
+C1392|1 / 2 / 3, one per line
+C1393|1 / 2
+C1394|SUB
+C1395|BACK
+C1396|ERR CODE 54
+C1397|READY, no output
+C1398|READY, no output (after LET A$="X")
+C1399|READY, screen cleared
+C1400|CPOS(5,10) moves the cursor down (blank lines), PRINT "X" prints X; no error
+C1401|no line 10 in memory: screen shows " EDIT 10" in the edit line, no error and no READY
+C1402|prints @441A (hex marker shown as a block)
+C1403|prints @4411
+C1404|PRINT 12 after FORMAT 6 prints "    12" (right-aligned in 6 columns)
+C1405|no output (no program), READY
+C1406|READY, no output
+C1407|prints "0 COMP BR" then READY (no program in memory)
+C1408|1
+C1409|READY, no output
+C1410|READY, no output
+C1411|1
+C1412|0
+C1413|5
+C1414|3.14
+C1415|1
+C1416|READY, no output, no error (DATA in direct mode)
+C1417|5
+C1418|55
+C1419|prints the prompt ? and waits for input
+C1420|ERR CODE 27
+C1421|READY, no output, no error
+C1422|5
+C1423|-1
+C1424|0
+C1425|1
+C1426|.785399
+C1427|7.38906
+C1428|0
+C1429|4
+C1430|3
+C1431|4
+C1432|4
+C1433|1
+C1434|3.14159
+C1435|.59848 (value after start; not checked for repeatability)
+C1436|4 (value after start; not checked for repeatability)
+C1437|80
+C1438|no output and no READY after the command (the machine runs the code at $4400)
+C1439|65
+C1440|ABC
+C1441|6
+C1442|5
+C1443|ELL
+C1444|12
+C1445|X printed after 10 spaces (column 11)
+C1446|30934
+C1447|READY, no output, no error
+C1448|5
+C1449|ABCD
+C1450|5
+C1451|-3
+C1452|42
+C1453|3.5
+C1454|7.99999
+C1455|8
+C1456|14
+C1457|6
+C1458|255
+C1459|1
+C1460|1
+C1461|1
+C1462|1
+C1463|1
+C1464|1
+C1465|1
+C1466|1
+C1467|20
+C1468|ERR CODE 5
+C1469|READY, no output
+C1470|READY, no output
+C1471|Emma opens the dialog "Select the WAV file to save" (cassette output) and waits; no READY
+C1472|PLOAD typed, no READY: waits for the tape signal
+C1473|Emma opens the dialog "Select the WAV file to save" (cassette output) and waits; no READY
+C1474|DLOAD typed, no READY: waits for the tape signal
+C1475|READY, no output
+C1476|ERR CODE 62
+C1477|ERR CODE 62
+C1478|READY, no output
+C1479|READY, no output
+C1480|READY, no output
+C1481|READY, no output
+C1482|text colour changes to blue (READY, the prompt and the printed X); X printed; no error
+C1483|screen colour changes to bright green; no error
+C1484|text colour changes to grey; no error
+C1485|READY, no error; the glyph of character 65 (A) is redefined: every A on the screen changes shape
+C1515|LIST prints 10 PRINT "A" and 20 PRINT "B"; RUN prints A then B
+C1516|LIST 20 prints line 20 only; RUN prints A then B
+C1517|RUN 20 prints B; RUN prints A then B
+C1518|RUN + prints B (no trace output visible); RUN prints B
+C1519|prints NAME? and waits for input
+C1520|HELLO

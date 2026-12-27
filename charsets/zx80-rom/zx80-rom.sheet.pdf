@@ -1,5 +1,5 @@
 %PDF-1.3
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
 1 0 obj
 <<
 /F1 2 0 R /F2 3 0 R
@@ -72,7 +72,7 @@ endobj
 endobj
 10 0 obj
 <<
-/Author (BASIC 2 BASIC) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+/Author (BASIC 2 BASIC) /CreationDate (D:20000101000000+00'00') /Creator (ReportLab PDF Library - www.reportlab.com) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
   /Subject (Documentation sheet of the character set zx80-rom) /Title (Sinclair ZX80 ROM character set \(zx80-rom\)) /Trapped /False
 >>
 endobj
@@ -119,32 +119,32 @@ endobj
 xref
 0 17
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000526 00000 n 
-0000000731 00000 n 
-0000000936 00000 n 
-0000001141 00000 n 
-0000001346 00000 n 
-0000001415 00000 n 
-0000001755 00000 n 
-0000001839 00000 n 
-0000024801 00000 n 
-0000029957 00000 n 
-0000038059 00000 n 
-0000048494 00000 n 
+0000000073 00000 n 
+0000000114 00000 n 
+0000000221 00000 n 
+0000000333 00000 n 
+0000000538 00000 n 
+0000000743 00000 n 
+0000000948 00000 n 
+0000001153 00000 n 
+0000001358 00000 n 
+0000001427 00000 n 
+0000001802 00000 n 
+0000001886 00000 n 
+0000024848 00000 n 
+0000030004 00000 n 
+0000038106 00000 n 
+0000048541 00000 n 
 trailer
 <<
 /ID 
 [<5655bde9cab0257a48ecbaf55205430f><5655bde9cab0257a48ecbaf55205430f>]
-% ReportLab generated PDF document -- digest (opensource)
+% ReportLab generated PDF document -- digest (http://www.reportlab.com)
 
 /Info 10 0 R
 /Root 9 0 R
 /Size 17
 >>
 startxref
-50525
+50572
 %%EOF

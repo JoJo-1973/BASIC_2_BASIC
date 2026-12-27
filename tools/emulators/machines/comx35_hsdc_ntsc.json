@@ -1,0 +1,48 @@
+{
+ "name": "COMX-35 High Speed Direct Connect, NTSC, BASIC V1.04",
+ "derived_from": "Emma 02 data/Xml/Comx/ntsc_high_speed_direct_connect.xml (third-party files, read from external/)",
+ "isa": "1802",
+ "clock_mhz": 2.835,
+ "rom_dir": "external/Emma_02/data/Comx",
+ "rom": [
+  {
+   "start": "0x0000",
+   "file": "comix.1.04_hsdc.1.00_ntsc.bin"
+  }
+ ],
+ "ram": [
+  [
+   "0x4000",
+   "0xBFFF"
+  ]
+ ],
+ "frame": {
+  "cpu_cycles": 4723,
+  "phase_cycles": 2,
+  "scrt_free": false,
+  "note": "INFERRED, NOT FITTED: 2.835 MHz / 8 / 60 Hz = 5906 machine cycles per frame minus the 1183 cycles that the PAL fit attributes to the DMA; no NTSC trace exists"
+ },
+ "keyboard": {
+  "type": "1871",
+  "in": 3,
+  "ef_data": 3,
+  "ef_rpt": 2
+ },
+ "key_input": [
+  "0x01BC",
+  "0x039A"
+ ],
+ "scrt": {
+  "call_reg": 4,
+  "call_addr": "0x2E14",
+  "return_reg": 5,
+  "return_addr": "0x31EB"
+ },
+ "video_ports": [
+  3,
+  4,
+  5,
+  6,
+  7
+ ]
+}

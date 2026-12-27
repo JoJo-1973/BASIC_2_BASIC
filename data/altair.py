@@ -53,7 +53,7 @@ SOURCES = [
      "Micro-Soft (software); image and readme by the archive's curator (name not stated)",
      "deramp.com", 1975, "OTHER", None,
      "Memory dump of 4480 bytes loaded at 0000H, after 27 NUL bytes and the sync byte 6AH. The archive's curator patched "
-     "it: cold-start jump restored, console I/O for the 88-SIO rev 1 (the original expects rev 0), ESC after {{BYTES FREE}} "
+     "it: cold-start jump restored, console I/O for the 88-SIO rev 1 (the original expects rev 0), [[ESC]] after {{BYTES FREE}} "
      "replaced by NUL (readme). A second patched copy for the 88-2SIO differs in 24 bytes, all for the serial board. "
      "Local copies in data/sources/altair/ (amateur source). Year: that of the software; the dates of the image file and of the readme are not stated (the PDF metadata says 2018) (da verificare)."),
     (SRC_MAP, "Altair BASIC 1.0 - memory layout (BASIC_Ver_1-0_memory_map.md)", "BASIC 2 BASIC, chat \"Altair BASIC\"",
@@ -120,8 +120,17 @@ DIALECT = dict(id=ID + 1, code="ALTAIR_BASIC_1_0", name="Altair BASIC", version=
                      "string variables), own floating-point format (not MBF). Authors as in the taxonomy node Altair BASIC; "
                      "for 1.0 in particular they are not stated by the sources read.")
 LAYER = dict(id=ID + 1, code="ALTAIR_BASIC_1_0_core", name="Altair BASIC 1.0", kind="CORE",
-             author="Micro-Soft", year=1975,
+             year=1975,
              notes="The first BASIC of the Altair 8800: numbers only, ON...GOTO, one-dimensional arrays.")
+# Parties of the layers (table layer_party; party codes of the table party, kept by Tassonomia). The persons of the 1.0 are not
+# stated by the sources read, so the 1.0 layer has only the producer; the persons of the 2.0 are named in its copyright text [6].
+LAYER_PARTIES = {
+    ID + 1: [("O_MICROSOFT", "PRODUCER", 1, "Written as Micro-Soft at the time.")],
+    ID + 2: [("O_MICROSOFT", "PRODUCER", 1, "Written as Micro-Soft at the time."),
+             ("P_BILL_GATES", "DEVELOPER", 1, "Named in the copyright text of the 8K 2.0 [6]."),
+             ("P_PAUL_ALLEN", "DEVELOPER", 2, "Named in the copyright text of the 8K 2.0 [6]."),
+             ("P_MONTE_DAVIDOFF", "DEVELOPER", 3, "Named in the copyright text of the 8K 2.0 [6].")],
+}
 MEDIUM = ("TAPE", "Paper tape, a raw memory dump without checksum loader (readme [2]).")
 
 # ---------------------------------------------------------------------
@@ -250,56 +259,56 @@ PROGRAM_LAYOUT = [
 # Features (catalogue feature_kind in data/base.sql): code, value, verified, notes
 # ---------------------------------------------------------------------
 FEATURES = [
-    ("LINE_NUMBERS", "0-32759", False, "The parser of line numbers gives SN above 32759 (3275 * 10 + 9). Whether line 0 behaves "
+    ("LINE_NUMBERS", "0-32759", False, "BASIC 1.0. The parser of line numbers gives SN above 32759 (3275 * 10 + 9). Whether line 0 behaves "
                                        "like the others (CURLIN = 0 also means direct mode) is da verificare."),
-    ("DEFAULT_NUMERIC_TYPE", "Floating point", False, "FLOAT32 is the only numeric type and has no suffix."),
-    ("TYPE_DECLARATION", "None", False,
+    ("DEFAULT_NUMERIC_TYPE", "FLOATING_POINT", False, "FLOAT32 is the only numeric type and has no suffix."),
+    ("TYPE_DECLARATION", "NONE", False,
      "No DEFINT, DEFSNG, DEFDBL or DEFSTR in the keyword table, so type_declaration has no rows. The same in 8K 2.0, where "
      "the type is fixed by the name alone (a trailing `$` gives a string); DEF there only defines FN functions."),
-    ("MIXED_NUMERIC_MODES", "Not applicable", False,
+    ("MIXED_NUMERIC_MODES", "NOT_APPLICABLE", False,
      "One numeric type. In 8K 2.0 mixing a string and a number is a type mismatch (TM), which is not a numeric mode."),
-    ("MULTIPLE_STATEMENTS", "Yes", False, None),
-    ("STATEMENT_SEPARATOR", ":", False, "CHRGET (RST 2) treats `:` like the end of the line."),
-    ("LET", "Optional", False, "A statement that does not start with a token is an assignment."),
+    ("MULTIPLE_STATEMENTS", "YES", False, None),
+    ("STATEMENT_SEPARATOR", "COLON", False, "CHRGET (RST 2) treats `:` like the end of the line."),
+    ("LET", "OPTIONAL", False, "A statement that does not start with a token is an assignment."),
     ("TRUE_VALUE", "None", False, "Relational operators exist only in IF: a comparison has no value of its own."),
     ("FALSE_VALUE", "None", False, "Relational operators exist only in IF."),
-    ("RELATIONAL_COMPOUND", "Sequence of the single tokens", False,
+    ("RELATIONAL_COMPOUND", "SEQUENCE", False,
      "`<`, `=` and `>` are three separate tokens. The IF routine (ST_IF, 0611H) reads consecutive relational tokens and ORs "
      "their bit masks (01H, 02H, 04H, table at 004EH), so `<=`, `>=` and `<>` are sequences of two tokens. Same loop in 8K "
      "2.0 (FRMEVL, 09A9H). Read from the disassembly [1], not tested."),
-    ("RELATIONAL_REVERSED", "Yes", False,
+    ("RELATIONAL_REVERSED", "YES", False,
      "`=<`, `=>` and `><` give the same masks as the normal forms, because the order does not matter. Spaces between the "
      "characters are accepted: CHRGET (RST 2) skips blanks before each token is read. Also accepted: repeated characters "
      "(`<<` is `<`) and `<=>`, whose mask 7 makes the test always true. Same in 8K 2.0. Read from the disassembly [1], not "
      "tested."),
-    ("INTEGER_CONVERSION", "Rounding down (floor)", False,
+    ("INTEGER_CONVERSION", "FLOOR", False,
      "INT shifts the two's complement mantissa right: INT(-1.5) = -2. The same routine converts subscripts, TAB and the ON "
      "index."),
-    ("FOR_RUNS_ONCE", "Yes", False, "FOR does not test the limit: the body always runs once."),
-    ("FOR_VARIABLE_CHANGEABLE", "Yes", False, "The frame keeps the address of the variable; NEXT adds the step to its current value."),
-    ("MODAL_KEYBOARD", "No", False, None),
+    ("FOR_RUNS_ONCE", "YES", False, "FOR does not test the limit: the body always runs once."),
+    ("FOR_VARIABLE_CHANGEABLE", "YES", False, "The frame keeps the address of the variable; NEXT adds the step to its current value."),
+    ("MODAL_KEYBOARD", "TYPED_IN_FULL", False, None),
     ("TAB_ZONE_WIDTH", "14 columns", False, "Comma in PRINT; the terminal line is broken at column 70."),
-    ("VARIABLE_TAB_STOPS", "No", False, None),
+    ("VARIABLE_TAB_STOPS", "NO", False, None),
     ("ARRAY_BASE", "0", False, "DIM A(n) creates A(0) to A(n)."),
-    ("STRING_STORAGE", "None", False, "No string variables: strings exist only as literals in PRINT."),
+    ("STRING_STORAGE", "NONE", False, "No string variables: strings exist only as literals in PRINT."),
     ("STRING_TERMINATOR", "Not applicable", False, "No string variables."),
-    ("DIM_REQUIREMENT", "Only above a size", False, "An array of up to 11 elements (0 to 10) exists without DIM [1]."),
+    ("DIM_REQUIREMENT", "ABOVE_SIZE", False, "An array of up to 11 elements (0 to 10) exists without DIM [1]."),
     ("MAX_ARRAY_DIMENSIONS", "1", False, "One-dimensional arrays only [1]."),
-    ("STRINGS_AS_ARRAYS", "Not applicable", False, "No string variables."),
-    ("SHARED_NAME_SPACE", "No", False, "Arrays and simple variables with the same name are separate [1]."),
+    ("STRINGS_AS_ARRAYS", "NOT_APPLICABLE", False, "No string variables."),
+    ("SHARED_NAME_SPACE", "NO", False, "Arrays and simple variables with the same name are separate [1]."),
     ("LINE_MAX_CHARS", "69 characters", False, "The whole typed line is counted, line number included (input routine at 0386H [1]). The 70th character cancels the line and starts a new one."),
-    ("FOR_STEP", "Yes", False, "Also negative. STEP 0: the loop ends only when the variable equals the limit."),
-    ("NEXT_VARIABLE", "Optional", False, "NEXT without a variable closes the innermost loop."),
-    ("FOR_LIMIT_EVALUATED", "Once, at FOR", False, "Limit and step are stored as values in the frame."),
-    ("FOR_VALUE_AFTER_LOOP", "First value past the limit", False,
+    ("FOR_STEP", "YES", False, "Also negative. STEP 0: the loop ends only when the variable equals the limit."),
+    ("NEXT_VARIABLE", "OPTIONAL", False, "NEXT without a variable closes the innermost loop."),
+    ("FOR_LIMIT_EVALUATED", "ONCE_AT_FOR", False, "Limit and step are stored as values in the frame."),
+    ("FOR_VALUE_AFTER_LOOP", "FIRST_PAST_LIMIT", False,
      "The step is added and stored before the comparison: FOR I=1 TO 10 leaves I = 11."),
-    ("FOR_NESTING_CHECK", "Yes", False,
+    ("FOR_NESTING_CHECK", "TOP_FRAME_ONLY", False,
      "NEXT looks only at the frame on top of the stack: NF if it is not a FOR frame, FN if its variable is not the one "
      "named; inner loops are not closed."),
-    ("FOR_REENTRY", "Opens a nested loop", False,
+    ("FOR_REENTRY", "NESTED", False,
      "FOR does not look for an open loop on the same variable: it always pushes a new frame."),
-    ("GOSUB_NESTING", "Yes", False, "Only memory limits the depth."),
-    ("GOSUB_RECURSION", "Yes", False, "No check."),
+    ("GOSUB_NESTING", "YES", False, "Only memory limits the depth."),
+    ("GOSUB_RECURSION", "YES", False, "No check."),
 ]
 
 # ---------------------------------------------------------------------
@@ -796,7 +805,11 @@ def character_code_rows(layer_id, base_id):
 
 
 TTYKB = "[Teletype 33 Keyboard, 574-121-100TC] "
-KEY_READ = "INCHR (03F1H): the line editor of INPUT and of direct mode"
+# How a BASIC program reads a key (table key_read_method; user 2026-12-27): only INPUT, both versions. The routines (INCHR...) are in
+# the memory maps, not on the key rows.
+KEY_READ_METHOD = dict(id=ID + 3900, machine_id=ID + 1, code="INPUT", text="INPUT",
+                       notes="No INKEY$ or GET in either version; INP(port) could read the serial port but no source presents it as a "
+                             "way to read a key (da verificare).")
 KEY_BASIC = {0x0D: "BASIC: ends the input line.", 0x5F: "BASIC: deletes the last character typed.",
              0x40: "BASIC: cancels the line being typed."}
 
@@ -815,7 +828,8 @@ def tty_key_rows(layer_id, machine_id):
             extra = "BASIC: ignored by the line editor (code below 10H)."
         text = " ".join(x for x in (notes, extra) if x)
         rows.append(dict(id=ID + 3000 + len(rows), layer_id=layer_id, machine_id=machine_id, key=key, modifier=modifier,
-                         code=code, read_with=KEY_READ if code is not None else None, is_modifier=is_modifier,
+                         code=code, is_modifier=is_modifier,
+                         evidence="MANUAL",
                          is_special=1 if (code is None and not is_modifier) else 0,
                          decoded_by="HARDWARE" if code is not None else None,
                          notes=(TTYKB + text) if text else TTYKB.strip()))
@@ -878,7 +892,15 @@ def q(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
+# Tables whose rows carry `evidence` (user decision 2026-12-26): everything read from the disassemblies is INFERRED
+# (verified stays 0: only the user sets it); the key_code rows say MANUAL (the keyboard manual [5] states the law).
+EVIDENCE_TABLES = {"keyword", "token", "entry", "error", "editor_config", "block_structure_part", "abbreviation",
+                  "data_type", "variable_kind", "parameter_kind", "error_rule", "entry_error", "machine", "machine_hardware_module"}
+
+
 def row(table, values):
+    if table in EVIDENCE_TABLES and "evidence" not in values:
+        values = dict(values, evidence=EVIDENCE)
     return f"INSERT INTO {table} ({', '.join(values)}) VALUES ({', '.join(q(v) for v in values.values())});"
 
 
@@ -915,7 +937,7 @@ DIALECTS = [(DIALECT, [LAYER])]
 # Notes of the characteristics (A34, G15, A26): they do not repeat the value; the reference follows the full stop.
 L1C, L2C = "ALTAIR_BASIC_1_0_core", "ALTAIR_BASIC_2_0_8K_layer"
 FEAT_NOTES = {
-    (L1C, "LINE_NUMBERS"): "A larger number gives SN. Whether line 0 behaves like the others is da verificare. [1]",
+    (L1C, "LINE_NUMBERS"): "BASIC 1.0. A larger number gives SN. The parser accepts the minimum 0; whether line 0 behaves like the others is da verificare. [1]",
     (L1C, "DEFAULT_NUMERIC_TYPE"): None,
     (L1C, "TYPE_DECLARATION"): None,
     (L1C, "MIXED_NUMERIC_MODES"): None,
@@ -947,7 +969,7 @@ FEAT_NOTES = {
     (L1C, "FOR_REENTRY"): "FOR does not look for an open loop on the same variable. [1]",
     (L1C, "GOSUB_NESTING"): "Only memory limits the depth. [1]",
     (L1C, "GOSUB_RECURSION"): None,
-    (L2C, "LINE_NUMBERS"): "A larger number gives SN. [6]",
+    (L2C, "LINE_NUMBERS"): "8K 2.0. A larger number gives SN. The parser accepts the minimum 0 as in 1.0; whether line 0 behaves like the others is da verificare. [6]",
     (L2C, "TRUE_VALUE"): None,
     (L2C, "TRUTH_TEST"): "AND, OR and NOT work bit by bit on 16-bit integers. [6]",
     (L2C, "STRING_STORAGE"): "The length is from 0 to 255. The string space is set at cold start ({{STRING SPACE}}, 200 bytes by "
@@ -1153,6 +1175,9 @@ def fix_errors(errors, entries):
 
 
 
+LATE = []      # statements run after lineage.sql
+
+
 def generate():
     out = ["-- " + "=" * 69,
            "--  BASIC 2 BASIC - Altair BASIC (MITS / Micro-Soft, Intel 8080)",
@@ -1160,6 +1185,7 @@ def generate():
            "-- " + "=" * 69, "", "PRAGMA foreign_keys = ON;", "BEGIN;", ""]
     w = out.append
     w(row("machine", MACHINE))
+    w(row("key_read_method", dict(KEY_READ_METHOD, evidence=EVIDENCE)))
     for s in SOURCES:
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
     for m in MODULES:
@@ -1170,13 +1196,16 @@ def generate():
           notes=asr33.LAYOUT_EVIDENCE_NOTES)))
     for spec in LAYER_SPECS:
         w(row("layer", spec["layer"]))
+        for pcode, role, pos, pnote in LAYER_PARTIES[spec["layer"]["id"]]:
+            LATE.append(f"INSERT INTO layer_party (layer_id, party_id, role, position, notes) "
+                        f"SELECT {spec['layer']['id']}, id, {q(role)}, {pos}, {q(pnote)} FROM party WHERE code = {q(pcode)};")
     for k, (d, layers) in enumerate(DIALECTS):
         w(row("dialect", d))
         for pos, lay in enumerate(layers, start=1):
             w(row("dialect_layer", dict(dialect_id=d["id"], layer_id=lay["id"], position=pos)))
         med = MEDIUMS.get(d["code"], MEDIUM)
         w(row("machine_dialect", dict(machine_id=MACHINE["id"], dialect_id=d["id"], medium=med[0], is_default=1,
-                                      notes=med[1])))
+                                      notes=med[1], evidence="MANUAL")))
     w("")
 
     st = dict(type_id={}, vkind_id={}, pkind_id={}, error_id={}, keyword_id={}, entry_latest={}, cs_id={},
@@ -1185,6 +1214,13 @@ def generate():
                    bs=ID + 7000, bsp=ID + 7100)
     for spec in LAYER_SPECS:
         gen_layer(spec, st, counter, w)
+    w("COMMIT;")
+    # The table party is filled by data/lineage.sql, loaded last: the rows that read it go after this marker (build_database.py).
+    w("")
+    w("-- AFTER_LINEAGE")
+    w("PRAGMA foreign_keys = ON;")
+    w("BEGIN;")
+    out.extend(LATE)
     w("COMMIT;")
     return "\n".join(out) + "\n"
 
@@ -1200,6 +1236,8 @@ def gen_layer(spec, st, counter, w):
         w(row("character_code", cc))
     for kc in spec["key_codes"](lid):
         w(row("key_code", kc))
+        if kc["code"] is not None:
+            w(row("key_code_read", dict(key_code_id=kc["id"], method_id=KEY_READ_METHOD["id"])))
     w("")
     type_id, vkind_id, pkind_id = st["type_id"], st["vkind_id"], st["pkind_id"]
     for code, name, suffix, cls, mn, mx, prec, nbytes, notes in spec["data_types"]:
@@ -1249,8 +1287,8 @@ def gen_layer(spec, st, counter, w):
         st["areas"].add(area)
     for area, name in spec["pointer_removes"]:
         assert (area, name) in st["pointers"], name
-        w(f"INSERT INTO memory_pointer (layer_id, area, name, kind, operation, redefines_id) "
-          f"SELECT {lid}, area, name, kind, 'REMOVE', id FROM memory_pointer WHERE area = {q(area)} AND name = {q(name)} "
+        w(f"INSERT INTO memory_pointer (layer_id, area, name, kind, evidence, operation, redefines_id) "
+          f"SELECT {lid}, area, name, kind, {q(EVIDENCE)}, 'REMOVE', id FROM memory_pointer WHERE area = {q(area)} AND name = {q(name)} "
           f"AND layer_id >= {ID} AND layer_id < {lid} "
           f"ORDER BY id DESC LIMIT 1;")
         st["pointers"].discard((area, name))
@@ -1295,8 +1333,8 @@ def gen_layer(spec, st, counter, w):
     for code in spec["error_removes"]:
         counter["err"] += 1
         old = error_id.pop(code)
-        w(f"INSERT INTO error (id, layer_id, code, number, message, operation, redefines_id, trappable) SELECT {counter['err']}, "
-          f"{lid}, code, number, message, 'REMOVE', id, NULL FROM error WHERE id = {old};")
+        w(f"INSERT INTO error (id, layer_id, code, number, message, operation, redefines_id, trappable, evidence) SELECT {counter['err']}, "
+          f"{lid}, code, number, message, 'REMOVE', id, NULL, {q(EVIDENCE)} FROM error WHERE id = {old};")
     for code, number, message, descr in spec["errors"]:
         counter["err"] += 1
         op, old = opx(error_id.get(code))
@@ -1325,8 +1363,8 @@ def gen_layer(spec, st, counter, w):
     for code, value, verified, notes in spec["features"]:
         notes = FEAT_NOTES.get((spec["layer"]["code"], code), notes)
         old = code in st["features"]
-        w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id) "
-          f"SELECT {lid}, k.id, {q(value)}, {q(verified)}, {q(notes)}, {q('REPLACE' if old else 'ADD')}, "
+        w(f"INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes, operation, redefines_id) "
+          f"SELECT {lid}, k.id, {q(value)}, {q(EVIDENCE)}, {q(verified)}, {q(notes)}, {q('REPLACE' if old else 'ADD')}, "
           + (f"(SELECT f.id FROM feature f WHERE f.feature_kind_id = k.id AND f.layer_id >= {ID} AND f.layer_id < {lid} "
              f"ORDER BY f.id DESC LIMIT 1)" if old else "NULL")
           + f" FROM feature_kind k WHERE k.code = {q(code)};")
@@ -1346,6 +1384,10 @@ def gen_layer(spec, st, counter, w):
         w(row("keyword", dict(id=counter["kw"], layer_id=lid, text=text, notes=notes, operation=op, redefines_id=old)))
         w(row("token", dict(keyword_id=counter["kw"], machine_id=MACHINE["id"], hex_value=tok)))
         keyword_id[text] = counter["kw"]
+        if text == "PRINT" and spec["layer"]["id"] == ID + 2:
+            # CRUNCH (03E3H, 8K 2.0 [6]): outside REM and DATA a ? (3FH) is stored as the token 95H, that of PRINT.
+            w(row("abbreviation", dict(keyword_id=counter["kw"], machine_id=MACHINE["id"], text="?", kind="SYMBOL",
+                                       notes="Stored as the token of PRINT; LIST prints PRINT. Not in a REM or in DATA [6].")))
     w("")
 
     error_codes = set(error_id)
@@ -1432,14 +1474,14 @@ def gen_layer(spec, st, counter, w):
                 w(row("form_conversion", dict(form_id=fid, from_standard_type_id=cf, to_standard_type_id=ct, mode=cm,
                                               notes=cn, evidence=EVIDENCE)))
             for code, coverage, note in f["actions"]:
-                w(f"INSERT INTO form_action (form_id, action_id, coverage, notes) "
-                  f"SELECT {fid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
+                w(f"INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) "
+                  f"SELECT {fid}, id, {q(coverage)}, {q(note)}, {q(EVIDENCE)} FROM action WHERE code = {q(code)};")
         for k, x in enumerate(spec["examples"][e["name"]], start=1):
             xform = x["form"] or (1 if len(e["forms"]) == 1 else None)
             assert xform or not e["forms"], (e["name"], x["title"], "example of an entry with several forms needs form=")
             w(row("example", dict(entry_id=eid, form_id=form_ids[xform] if xform else None, position=k,
                                   title=x["title"], description=caption(x), code=x["code"],
-                                  expected_result=x["expected"], verified=0, source_id=None)))
+                                  expected_result=x["expected"], evidence=EVIDENCE, verified=0, source_id=None)))
         for k, x in enumerate(spec["entry_errors"].get(e["name"], []), start=1):
             assert x["code"] in error_codes, (e["name"], x["code"])
             targets = ([(x["form"], entry_par_ids[(x["form"], x["par"])])] if x["form"] and x["par"] else
@@ -1456,10 +1498,10 @@ def gen_layer(spec, st, counter, w):
         counter["bs"] += 1
         sid_ = counter["bs"]
         prev = st["struct_latest"].get(sdef["code"])
-        w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description, operation, redefines_id) VALUES "
+        w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description, operation, redefines_id, evidence) VALUES "
           f"({sid_}, {lid}, {q(sdef['code'])}, {q(sdef['name'])}, "
           f"(SELECT id FROM control_structure_kind WHERE code = {q(sdef['kind'])}), {q(sdef['description'])}, "
-          f"{q('REPLACE' if prev else 'ADD')}, {q(prev)});")
+          f"{q('REPLACE' if prev else 'ADD')}, {q(prev)}, {q(EVIDENCE)});")
         st["struct_latest"][sdef["code"]] = sid_
         for position, role, names, optional, repeatable in sdef["parts"]:
             for name in names:
@@ -1512,7 +1554,7 @@ DIALECT2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K", name="Altair BASIC", vers
                       "(Wikipedia: version 2.0, 4K and 8K, released on 1 July 1975). Prompt {{OK}}, strings, DEF FN, "
                       "multi-dimensional arrays; the 4K version of 2.0 is not entered (no tape).")
 LAYER2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K_layer", name="Altair BASIC 2.0 (8K)", kind="LAYER",
-              author="Micro-Soft", year=1975,
+              year=1975,
               notes="Adds strings, DEF FN, multi-dimensional arrays and ON...GOSUB; the tokens are renumbered.")
 MEDIUM2 = ("TAPE", "Paper tape in the MITS checksum format, loaded by the bootstrap and the checksum loader; the readme "
                    "also mentions the 88-ACR cassette interface [7].")
@@ -1634,23 +1676,23 @@ POINTER_REMOVES2 = [("PROGRAM", "LINPTR"), ("PROGRAM", "TXTPTR_SAVE"), ("OTHER",
 PROGRAM_LAYOUT2 = [(2, "Line number", 2, 2, "LITTLE", "0 to 65529.")]
 
 FEATURES2 = [
-    ("LINE_NUMBERS", "0-65529", False, "The line number parser gives SN when the number would pass 65529."),
+    ("LINE_NUMBERS", "0-65529", False, "8K 2.0. The line number parser gives SN when the number would pass 65529. The minimum 0 is accepted by the parser as in 1.0; whether line 0 behaves like the others is da verificare [6]."),
     ("TRUE_VALUE", "-1", False, "Relational operators work in any expression."),
     ("FALSE_VALUE", "0", False, None),
     ("TRUTH_TEST", "NONZERO", False, "IF tests the sign routine of the expression: any value other than 0 is true. AND, OR "
                                      "and NOT work bit by bit on 16-bit integers."),
-    ("STRING_STORAGE", "Dynamic", False,
+    ("STRING_STORAGE", "DYNAMIC", False,
      "Any length from 0 to 255 in the string space, whose size is set at cold start ({{STRING SPACE}}, 200 bytes by default); "
      "garbage collection when it is full."),
     ("STRING_TERMINATOR", "None", False, "A string variable holds a 4-byte descriptor with the length, so no character ends the string [6][8]."),
     ("MAX_ARRAY_DIMENSIONS", "255", False, "The number of dimensions is kept in one byte; no other limit seen in the code [6]."),
-    ("STRINGS_AS_ARRAYS", "No", False, "A string is a 4-byte descriptor, not an array of characters [6]."),
-    ("SHARED_NAME_SPACE", "No", False, "Arrays and simple variables with the same name are separate [6]. Whether a user function and a variable share a slot is da verificare."),
-    ("FORMAL_PARAMETER_SCOPE", "Local", False, "The formal parameter holds the value of the call only while the function is evaluated [6]."),
+    ("STRINGS_AS_ARRAYS", "NO", False, "A string is a 4-byte descriptor, not an array of characters [6]."),
+    ("SHARED_NAME_SPACE", "NO", False, "Arrays and simple variables with the same name are separate [6]. Whether a user function and a variable share a slot is da verificare."),
+    ("FORMAL_PARAMETER_SCOPE", "LOCAL", False, "The formal parameter holds the value of the call only while the function is evaluated [6]."),
     ("LINE_MAX_CHARS", "71 characters", False, "The whole typed line is counted, line number included (input routine at 048BH [6]). From the 72nd character on the bell rings and the character is not stored."),
-    ("FOR_NESTING_CHECK", "Yes", False,
+    ("FOR_NESTING_CHECK", "YES", False,
      "NEXT with a variable removes the inner loops until it finds the frame of that variable; NF if there is none."),
-    ("FOR_REENTRY", "Restarts the loop", False,
+    ("FOR_REENTRY", "RESTARTS", False,
      "FOR looks for an open loop on the same variable and removes it, with everything above it, before pushing the new "
      "frame (FNDFOR, 027BH)."),
     ("TAB_ZONE_WIDTH", "14 columns", False, "A comma past column 56 starts a new line; the terminal line is 72 columns."),

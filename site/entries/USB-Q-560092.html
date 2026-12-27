@@ -6,8 +6,8 @@
 <title>USB Q · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798137159">
-<script src="../static/theme.js?v=1798137159"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798379561">
+<script src="../static/theme.js?v=1798379561"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -61,7 +61,7 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">value</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">value</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>The new state of Q.</td>
@@ -122,7 +122,8 @@
   <h4>Set the Q line <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></small></p>
   <pre class="listing">USB Q (1)</pre>
-<figcaption>Set the Q line.</figcaption>
+<pre class="dialogue"><code class="typed">USB Q (1)</code>
+<samp class="answer">READY, no message Case C1649.</samp></pre><figcaption>Set the Q line.</figcaption>
 </figure>
 <h3 class="ex-form">Read the Q line</h3><figure class="example">
   <h4>Read the Q line <span class="tag warning">to verify</span></h4>
@@ -139,12 +140,12 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. 25</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>25</span></a></td>
       <td>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016)<br><small>Manual</small></td>
       <td>p. 25</td></tr>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-23">[23]<span class="ref-tip"><b>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin)</b><br>Ed Keefe, Marcel van Tongeren · Emma 02 project (data/Comx/Usb FW)<br>table $C335</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-23">[23]<span class="ref-tip"><b>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin)</b><br>Ed Keefe, Marcel van Tongeren · Emma 02 project (data/Comx/Usb FW)<br>Tab. $C335</span></a></td>
       <td>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren</td>
-      <td>table $C335</td></tr>
+      <td>Tab. $C335</td></tr>
   </tbody>
 </table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX BASIC V1.02 (Super Board V1.2, Build 200)">
@@ -152,9 +153,11 @@
 <a class="next" rel="next" href="../entries/USB-RLOAD-560084.html" title="Next entry (→)"><span>USB RLOAD</span> ›</a></nav>
 
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798137159"></script>
-<script src="../static/search.js?v=1798137159"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
+<script src="../static/evidence_defs.js?v=1798379561"></script>
+<script src="../static/evidence.js?v=1798379561"></script>
+<script src="../static/search_index.js?v=1798379561"></script>
+<script src="../static/search.js?v=1798379561"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

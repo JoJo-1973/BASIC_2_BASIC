@@ -3,6 +3,9 @@
 Usage:
     python build_database.py            -> schema + data/base.sql + all the other data/*.sql
                                            (data/lineage.sql last: it refers to the dialects)
+                                           A script can end with the line `-- AFTER_LINEAGE`: what follows it
+                                           is run after data/lineage.sql (rows that read the table `party`,
+                                           which only lineage.sql fills: layer_party)
     python build_database.py --empty    -> schema + data/base.sql
     python build_database.py --test     -> schema + data/base.sql + test_data.sql
     python build_database.py --file other.db
@@ -23,6 +26,7 @@ import sys
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(FOLDER, "data")
 LOAD_LAST = {"lineage.sql"}     # data that refers to the dialects of the other files
+AFTER_MARK = "-- AFTER_LINEAGE"  # a line of its own in a data script: the rest of the script runs after lineage.sql
 LOAD_FIRST = {"asr33.sql"}       # shared data that several dialects refer to (the Teletype ASR-33 terminal: module, firmware, codes)
 
 
@@ -64,10 +68,23 @@ def main():
     conn = sqlite3.connect(args.file)
     empty(conn)
     conn.execute("PRAGMA foreign_keys = ON")
+    deferred = []
     for path in scripts_to_load(args):
         with open(path, encoding="utf-8") as f:
-            conn.executescript(f.read())
+            text = f.read()
+        lines = text.split("\n")
+        marks = [i for i, line in enumerate(lines) if line.strip() == AFTER_MARK]
+        if len(marks) > 1:
+            print(f"{path}: more than one '{AFTER_MARK}' line", file=sys.stderr)
+            return 1
+        if marks:
+            text = "\n".join(lines[:marks[0]])
+            deferred.append((path, "\n".join(lines[marks[0] + 1:])))
+        conn.executescript(text)
         print(f"loaded {os.path.relpath(path, FOLDER)}")
+    for path, text in deferred:      # after the last script (lineage.sql): the table party is filled now
+        conn.executescript(text)
+        print(f"loaded (after lineage) {os.path.relpath(path, FOLDER)}")
 
     errors = conn.execute("PRAGMA foreign_key_check").fetchall()
     if errors:

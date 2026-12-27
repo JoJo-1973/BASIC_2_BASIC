@@ -9,268 +9,268 @@ BEGIN;
 INSERT INTO machine (id, code, name, manufacturer, char_encoding, video_kind, video_graphics, video_provided, sound_kind, year, cpu, notes) VALUES (1, 'ZX80', 'Sinclair ZX80', 'Science of Cambridge (Sinclair)', 'PROPRIETARY', 'TERMINAL_BW', 'TEXT_ONLY', 'NATIVE', 'NONE', 1980, 'Z80A (NEC µPD780C-1), 3.25 MHz', '1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.');
 INSERT INTO machine_peripheral (machine_id, kind, provided, notes) VALUES (1, 'CASSETTE', 'NATIVE', 'MIC and EAR sockets for a cassette recorder. [1]');
 INSERT INTO dialect (id, code, name, version, author, year, description, notes) VALUES (1, 'SINCLAIR_ZX80_4K', 'Sinclair ZX80 BASIC', '(4K)', 'John Grant (Nine Tiles)', 1980, 'The 4K integer BASIC of the Sinclair ZX80, 1980: numbers are 16-bit integers, strings have one-letter names and whole keywords are typed with one key.', 'Integer-only BASIC: numbers are 16-bit signed integers and there is no floating point.');
-INSERT INTO layer (id, code, name, kind, author, year) VALUES (1, 'ZX80_4K_core', 'Sinclair ZX80 BASIC (4K)', 'CORE', 'John Grant (Nine Tiles)', 1980);
+INSERT INTO layer (id, code, name, kind, year) VALUES (1, 'ZX80_4K_core', 'Sinclair ZX80 BASIC (4K)', 'CORE', 1980);
 INSERT INTO dialect_layer (dialect_id, layer_id, position) VALUES (1, 1, 1);
 INSERT INTO machine_dialect (machine_id, dialect_id, medium, is_default) VALUES (1, 1, 'ROM', 1);
 
 INSERT INTO charset (machine_id, id, code, name, width, height, is_default, description) VALUES (1, 1, 'ZX80_ROM', 'ROM character set', 8, 8, 1, '64 characters and their inverses; non-printable codes appear as ''?'' and tokens as their keyword.');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 0, '0000000000000000', NULL, ' ', 'SPACE', 'MANUAL', 0, NULL, NULL, 'space', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 1, '0014140000000000', NULL, '"', 'QUOTATION MARK', 'MANUAL', 0, NULL, NULL, 'quote', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 2, 'F0F0F0F0F0F0F0F0', NULL, '▌', 'LEFT HALF BLOCK', 'MANUAL', 0, NULL, NULL, 'graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 3, '00000000FFFFFFFF', NULL, '▄', 'LOWER HALF BLOCK', 'MANUAL', 0, NULL, NULL, 'graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 4, 'F0F0F0F000000000', NULL, '▘', 'QUADRANT UPPER LEFT', 'MANUAL', 0, NULL, NULL, 'graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 5, '0F0F0F0F00000000', NULL, '▝', 'QUADRANT UPPER RIGHT', 'MANUAL', 0, NULL, NULL, 'graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 6, '00000000F0F0F0F0', NULL, '▖', 'QUADRANT LOWER LEFT', 'MANUAL', 0, NULL, NULL, 'graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 7, '000000000F0F0F0F', NULL, '▗', 'QUADRANT LOWER RIGHT', 'MANUAL', 0, NULL, NULL, 'graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 8, '0F0F0F0FF0F0F0F0', NULL, '▞', 'QUADRANT UPPER RIGHT AND LOWER LEFT', 'MANUAL', 0, NULL, NULL, 'graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 9, 'AA55AA55AA55AA55', NULL, '▒', 'MEDIUM SHADE', 'MANUAL', 0, NULL, NULL, 'graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 10, '00000000AA55AA55', NULL, '🮏', 'LOWER HALF MEDIUM SHADE', 'MANUAL', 0, NULL, NULL, 'graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 11, 'AA55AA5500000000', NULL, '🮎', 'UPPER HALF MEDIUM SHADE', 'MANUAL', 0, NULL, NULL, 'graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 12, '001E217820207F00', NULL, '£', 'POUND SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 13, '00083E483E093E08', NULL, '$', 'DOLLAR SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 14, '0000000800000800', NULL, ':', 'COLON', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 15, '003E410608000800', NULL, '?', 'QUESTION MARK', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 16, '0004080808080400', NULL, '(', 'LEFT PARENTHESIS', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 17, '0010080808081000', NULL, ')', 'RIGHT PARENTHESIS', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 18, '000000003E000000', NULL, '-', 'HYPHEN-MINUS', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 19, '000008083E080800', NULL, '+', 'PLUS SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 20, '00002A1C081C2A00', NULL, '*', 'ASTERISK', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 21, '0000020408102000', NULL, '/', 'SOLIDUS', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 22, '0000003E003E0000', NULL, '=', 'EQUALS SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 23, '0000100804081000', NULL, '>', 'GREATER-THAN SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 24, '0000040810080400', NULL, '<', 'LESS-THAN SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 25, '0000080000080810', NULL, ';', 'SEMICOLON', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 26, '0000000000080810', NULL, ',', 'COMMA', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 27, '00000000000C0C00', NULL, '.', 'FULL STOP', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 28, '001C224141221C00', NULL, '0', 'DIGIT ZERO', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 29, '000C140404041E00', NULL, '1', 'DIGIT ONE', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 30, '003E41013E407F00', NULL, '2', 'DIGIT TWO', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 31, '003E410601413E00', NULL, '3', 'DIGIT THREE', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 32, '000C1424447F0400', NULL, '4', 'DIGIT FOUR', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 33, '007F407E01413E00', NULL, '5', 'DIGIT FIVE', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 34, '003E407E41413E00', NULL, '6', 'DIGIT SIX', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 35, '007F010204080800', NULL, '7', 'DIGIT SEVEN', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 36, '003E413E41413E00', NULL, '8', 'DIGIT EIGHT', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 37, '003E41413F013E00', NULL, '9', 'DIGIT NINE', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 38, '003E41417F414100', NULL, 'A', 'LATIN CAPITAL LETTER A', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 39, '007E417E41417E00', NULL, 'B', 'LATIN CAPITAL LETTER B', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 40, '001E214040211E00', NULL, 'C', 'LATIN CAPITAL LETTER C', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 41, '007C424141427C00', NULL, 'D', 'LATIN CAPITAL LETTER D', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 42, '007F407C40407F00', NULL, 'E', 'LATIN CAPITAL LETTER E', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 43, '007F407C40404000', NULL, 'F', 'LATIN CAPITAL LETTER F', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 44, '001E214047211E00', NULL, 'G', 'LATIN CAPITAL LETTER G', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 45, '0041417F41414100', NULL, 'H', 'LATIN CAPITAL LETTER H', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 46, '003E080808083E00', NULL, 'I', 'LATIN CAPITAL LETTER I', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 47, '0002020242221C00', NULL, 'J', 'LATIN CAPITAL LETTER J', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 48, '0042447844424100', NULL, 'K', 'LATIN CAPITAL LETTER K', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 49, '0040404040407F00', NULL, 'L', 'LATIN CAPITAL LETTER L', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 50, '0041635549414100', NULL, 'M', 'LATIN CAPITAL LETTER M', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 51, '0061514945434100', NULL, 'N', 'LATIN CAPITAL LETTER N', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 52, '003E414141413E00', NULL, 'O', 'LATIN CAPITAL LETTER O', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 53, '007E41417E404000', NULL, 'P', 'LATIN CAPITAL LETTER P', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 54, '003E414149453E00', NULL, 'Q', 'LATIN CAPITAL LETTER Q', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 55, '007E41417E444200', NULL, 'R', 'LATIN CAPITAL LETTER R', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 56, '003E403E01413E00', NULL, 'S', 'LATIN CAPITAL LETTER S', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 57, '007F080808080800', NULL, 'T', 'LATIN CAPITAL LETTER T', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 58, '0041414141413E00', NULL, 'U', 'LATIN CAPITAL LETTER U', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 59, '0041414122140800', NULL, 'V', 'LATIN CAPITAL LETTER V', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 60, '0041414149552200', NULL, 'W', 'LATIN CAPITAL LETTER W', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 61, '0021120C0C122100', NULL, 'X', 'LATIN CAPITAL LETTER X', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 62, '0041221C08080800', NULL, 'Y', 'LATIN CAPITAL LETTER Y', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 63, '007F020408107F00', NULL, 'Z', 'LATIN CAPITAL LETTER Z', 'MANUAL', 0, NULL, NULL, NULL, NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 128, 'FFFFFFFFFFFFFFFF', 0, '█', 'FULL BLOCK', 'MANUAL', 0, NULL, NULL, 'inverse space', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 129, 'FFEBEBFFFFFFFFFF', 1, NULL, NULL, 'INFERRED', 1, '󰀗', 'B2B INVERSE QUOTATION MARK', NULL, 'Video-inverse copy of 0x01 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0022');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 130, '0F0F0F0F0F0F0F0F', 2, '▐', 'RIGHT HALF BLOCK', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 131, 'FFFFFFFF00000000', 3, '▀', 'UPPER HALF BLOCK', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 132, '0F0F0F0FFFFFFFFF', 4, '▟', 'QUADRANT UPPER RIGHT AND LOWER LEFT AND LOWER RIGHT', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 133, 'F0F0F0F0FFFFFFFF', 5, '▙', 'QUADRANT UPPER LEFT AND LOWER LEFT AND LOWER RIGHT', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 134, 'FFFFFFFF0F0F0F0F', 6, '▜', 'QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER RIGHT', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 135, 'FFFFFFFFF0F0F0F0', 7, '▛', 'QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER LEFT', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 136, 'F0F0F0F00F0F0F0F', 8, '▚', 'QUADRANT UPPER LEFT AND LOWER RIGHT', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 137, '55AA55AA55AA55AA', 9, '🮐', 'INVERSE MEDIUM SHADE', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 138, 'FFFFFFFF55AA55AA', 10, '🮑', 'UPPER HALF BLOCK AND LOWER HALF INVERSE MEDIUM SHADE', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 139, '55AA55AAFFFFFFFF', 11, '🮒', 'UPPER HALF INVERSE MEDIUM SHADE AND LOWER HALF BLOCK', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL);
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 140, 'FFE1DE87DFDF80FF', 12, NULL, NULL, 'INFERRED', 1, '󰀘', 'B2B INVERSE POUND SIGN', NULL, 'Video-inverse copy of 0x0C (the exact complement of its bitmap): no character has this shape; the approximation table gives U+00A3');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 141, 'FFF7C1B7C1F6C1F7', 13, NULL, NULL, 'INFERRED', 1, '󰀙', 'B2B INVERSE DOLLAR SIGN', NULL, 'Video-inverse copy of 0x0D (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0024');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 142, 'FFFFFFF7FFFFF7FF', 14, NULL, NULL, 'INFERRED', 1, '󰀚', 'B2B INVERSE COLON', NULL, 'Video-inverse copy of 0x0E (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003A');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 143, 'FFC1BEF9F7FFF7FF', 15, NULL, NULL, 'INFERRED', 1, '󰀛', 'B2B INVERSE QUESTION MARK', NULL, 'Video-inverse copy of 0x0F (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003F');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 144, 'FFFBF7F7F7F7FBFF', 16, NULL, NULL, 'INFERRED', 1, '󰀜', 'B2B INVERSE LEFT PARENTHESIS', NULL, 'Video-inverse copy of 0x10 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0028');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 145, 'FFEFF7F7F7F7EFFF', 17, NULL, NULL, 'INFERRED', 1, '󰀝', 'B2B INVERSE RIGHT PARENTHESIS', NULL, 'Video-inverse copy of 0x11 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0029');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 146, 'FFFFFFFFC1FFFFFF', 18, NULL, NULL, 'INFERRED', 1, '󰀞', 'B2B INVERSE HYPHEN-MINUS', NULL, 'Video-inverse copy of 0x12 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002D');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 147, 'FFFFF7F7C1F7F7FF', 19, NULL, NULL, 'INFERRED', 1, '󰀟', 'B2B INVERSE PLUS SIGN', NULL, 'Video-inverse copy of 0x13 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002B');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 148, 'FFFFD5E3F7E3D5FF', 20, NULL, NULL, 'INFERRED', 1, '󰀠', 'B2B INVERSE ASTERISK', NULL, 'Video-inverse copy of 0x14 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002A');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 149, 'FFFFFDFBF7EFDFFF', 21, NULL, NULL, 'INFERRED', 1, '󰀡', 'B2B INVERSE SOLIDUS', NULL, 'Video-inverse copy of 0x15 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002F');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 150, 'FFFFFFC1FFC1FFFF', 22, NULL, NULL, 'INFERRED', 1, '󰀢', 'B2B INVERSE EQUALS SIGN', NULL, 'Video-inverse copy of 0x16 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003D');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 151, 'FFFFEFF7FBF7EFFF', 23, NULL, NULL, 'INFERRED', 1, '󰀣', 'B2B INVERSE GREATER-THAN SIGN', NULL, 'Video-inverse copy of 0x17 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003E');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 152, 'FFFFFBF7EFF7FBFF', 24, NULL, NULL, 'INFERRED', 1, '󰀤', 'B2B INVERSE LESS-THAN SIGN', NULL, 'Video-inverse copy of 0x18 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003C');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 153, 'FFFFF7FFFFF7F7EF', 25, NULL, NULL, 'INFERRED', 1, '󰀥', 'B2B INVERSE SEMICOLON', NULL, 'Video-inverse copy of 0x19 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003B');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 154, 'FFFFFFFFFFF7F7EF', 26, NULL, NULL, 'INFERRED', 1, '󰀦', 'B2B INVERSE COMMA', NULL, 'Video-inverse copy of 0x1A (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002C');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 155, 'FFFFFFFFFFF3F3FF', 27, NULL, NULL, 'INFERRED', 1, '󰀧', 'B2B INVERSE FULL STOP', NULL, 'Video-inverse copy of 0x1B (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002E');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 156, 'FFE3DDBEBEDDE3FF', 28, NULL, NULL, 'INFERRED', 1, '󰀨', 'B2B INVERSE DIGIT ZERO', NULL, 'Video-inverse copy of 0x1C (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0030');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 157, 'FFF3EBFBFBFBE1FF', 29, NULL, NULL, 'INFERRED', 1, '󰀩', 'B2B INVERSE DIGIT ONE', NULL, 'Video-inverse copy of 0x1D (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0031');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 158, 'FFC1BEFEC1BF80FF', 30, NULL, NULL, 'INFERRED', 1, '󰀪', 'B2B INVERSE DIGIT TWO', NULL, 'Video-inverse copy of 0x1E (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0032');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 159, 'FFC1BEF9FEBEC1FF', 31, NULL, NULL, 'INFERRED', 1, '󰀫', 'B2B INVERSE DIGIT THREE', NULL, 'Video-inverse copy of 0x1F (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0033');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 160, 'FFF3EBDBBB80FBFF', 32, NULL, NULL, 'INFERRED', 1, '󰀬', 'B2B INVERSE DIGIT FOUR', NULL, 'Video-inverse copy of 0x20 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0034');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 161, 'FF80BF81FEBEC1FF', 33, NULL, NULL, 'INFERRED', 1, '󰀭', 'B2B INVERSE DIGIT FIVE', NULL, 'Video-inverse copy of 0x21 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0035');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 162, 'FFC1BF81BEBEC1FF', 34, NULL, NULL, 'INFERRED', 1, '󰀮', 'B2B INVERSE DIGIT SIX', NULL, 'Video-inverse copy of 0x22 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0036');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 163, 'FF80FEFDFBF7F7FF', 35, NULL, NULL, 'INFERRED', 1, '󰀯', 'B2B INVERSE DIGIT SEVEN', NULL, 'Video-inverse copy of 0x23 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0037');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 164, 'FFC1BEC1BEBEC1FF', 36, NULL, NULL, 'INFERRED', 1, '󰀰', 'B2B INVERSE DIGIT EIGHT', NULL, 'Video-inverse copy of 0x24 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0038');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 165, 'FFC1BEBEC0FEC1FF', 37, NULL, NULL, 'INFERRED', 1, '󰀱', 'B2B INVERSE DIGIT NINE', NULL, 'Video-inverse copy of 0x25 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0039');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 166, 'FFC1BEBE80BEBEFF', 38, NULL, NULL, 'INFERRED', 1, '󰀲', 'B2B INVERSE LATIN CAPITAL LETTER A', NULL, 'Video-inverse copy of 0x26 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0041');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 167, 'FF81BE81BEBE81FF', 39, NULL, NULL, 'INFERRED', 1, '󰀳', 'B2B INVERSE LATIN CAPITAL LETTER B', NULL, 'Video-inverse copy of 0x27 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0042');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 168, 'FFE1DEBFBFDEE1FF', 40, NULL, NULL, 'INFERRED', 1, '󰀴', 'B2B INVERSE LATIN CAPITAL LETTER C', NULL, 'Video-inverse copy of 0x28 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0043');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 169, 'FF83BDBEBEBD83FF', 41, NULL, NULL, 'INFERRED', 1, '󰀵', 'B2B INVERSE LATIN CAPITAL LETTER D', NULL, 'Video-inverse copy of 0x29 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0044');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 170, 'FF80BF83BFBF80FF', 42, NULL, NULL, 'INFERRED', 1, '󰀶', 'B2B INVERSE LATIN CAPITAL LETTER E', NULL, 'Video-inverse copy of 0x2A (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0045');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 171, 'FF80BF83BFBFBFFF', 43, NULL, NULL, 'INFERRED', 1, '󰀷', 'B2B INVERSE LATIN CAPITAL LETTER F', NULL, 'Video-inverse copy of 0x2B (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0046');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 172, 'FFE1DEBFB8DEE1FF', 44, NULL, NULL, 'INFERRED', 1, '󰀸', 'B2B INVERSE LATIN CAPITAL LETTER G', NULL, 'Video-inverse copy of 0x2C (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0047');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 173, 'FFBEBE80BEBEBEFF', 45, NULL, NULL, 'INFERRED', 1, '󰀹', 'B2B INVERSE LATIN CAPITAL LETTER H', NULL, 'Video-inverse copy of 0x2D (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0048');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 174, 'FFC1F7F7F7F7C1FF', 46, NULL, NULL, 'INFERRED', 1, '󰀺', 'B2B INVERSE LATIN CAPITAL LETTER I', NULL, 'Video-inverse copy of 0x2E (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0049');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 175, 'FFFDFDFDBDDDE3FF', 47, NULL, NULL, 'INFERRED', 1, '󰀻', 'B2B INVERSE LATIN CAPITAL LETTER J', NULL, 'Video-inverse copy of 0x2F (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004A');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 176, 'FFBDBB87BBBDBEFF', 48, NULL, NULL, 'INFERRED', 1, '󰀼', 'B2B INVERSE LATIN CAPITAL LETTER K', NULL, 'Video-inverse copy of 0x30 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004B');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 177, 'FFBFBFBFBFBF80FF', 49, NULL, NULL, 'INFERRED', 1, '󰀽', 'B2B INVERSE LATIN CAPITAL LETTER L', NULL, 'Video-inverse copy of 0x31 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004C');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 178, 'FFBE9CAAB6BEBEFF', 50, NULL, NULL, 'INFERRED', 1, '󰀾', 'B2B INVERSE LATIN CAPITAL LETTER M', NULL, 'Video-inverse copy of 0x32 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004D');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 179, 'FF9EAEB6BABCBEFF', 51, NULL, NULL, 'INFERRED', 1, '󰀿', 'B2B INVERSE LATIN CAPITAL LETTER N', NULL, 'Video-inverse copy of 0x33 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004E');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 180, 'FFC1BEBEBEBEC1FF', 52, NULL, NULL, 'INFERRED', 1, '󰁀', 'B2B INVERSE LATIN CAPITAL LETTER O', NULL, 'Video-inverse copy of 0x34 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004F');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 181, 'FF81BEBE81BFBFFF', 53, NULL, NULL, 'INFERRED', 1, '󰁁', 'B2B INVERSE LATIN CAPITAL LETTER P', NULL, 'Video-inverse copy of 0x35 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0050');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 182, 'FFC1BEBEB6BAC1FF', 54, NULL, NULL, 'INFERRED', 1, '󰁂', 'B2B INVERSE LATIN CAPITAL LETTER Q', NULL, 'Video-inverse copy of 0x36 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0051');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 183, 'FF81BEBE81BBBDFF', 55, NULL, NULL, 'INFERRED', 1, '󰁃', 'B2B INVERSE LATIN CAPITAL LETTER R', NULL, 'Video-inverse copy of 0x37 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0052');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 184, 'FFC1BFC1FEBEC1FF', 56, NULL, NULL, 'INFERRED', 1, '󰁄', 'B2B INVERSE LATIN CAPITAL LETTER S', NULL, 'Video-inverse copy of 0x38 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0053');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 185, 'FF80F7F7F7F7F7FF', 57, NULL, NULL, 'INFERRED', 1, '󰁅', 'B2B INVERSE LATIN CAPITAL LETTER T', NULL, 'Video-inverse copy of 0x39 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0054');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 186, 'FFBEBEBEBEBEC1FF', 58, NULL, NULL, 'INFERRED', 1, '󰁆', 'B2B INVERSE LATIN CAPITAL LETTER U', NULL, 'Video-inverse copy of 0x3A (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0055');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 187, 'FFBEBEBEDDEBF7FF', 59, NULL, NULL, 'INFERRED', 1, '󰁇', 'B2B INVERSE LATIN CAPITAL LETTER V', NULL, 'Video-inverse copy of 0x3B (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0056');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 188, 'FFBEBEBEB6AADDFF', 60, NULL, NULL, 'INFERRED', 1, '󰁈', 'B2B INVERSE LATIN CAPITAL LETTER W', NULL, 'Video-inverse copy of 0x3C (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0057');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 189, 'FFDEEDF3F3EDDEFF', 61, NULL, NULL, 'INFERRED', 1, '󰁉', 'B2B INVERSE LATIN CAPITAL LETTER X', NULL, 'Video-inverse copy of 0x3D (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0058');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 190, 'FFBEDDE3F7F7F7FF', 62, NULL, NULL, 'INFERRED', 1, '󰁊', 'B2B INVERSE LATIN CAPITAL LETTER Y', NULL, 'Video-inverse copy of 0x3E (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0059');
-INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes) VALUES (1, 191, 'FF80FDFBF7EF80FF', 63, NULL, NULL, 'INFERRED', 1, '󰁋', 'B2B INVERSE LATIN CAPITAL LETTER Z', NULL, 'Video-inverse copy of 0x3F (the exact complement of its bitmap): no character has this shape; the approximation table gives U+005A');
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 0, 0);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 1, 1);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 2, 2);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 3, 3);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 4, 4);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 5, 5);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 6, 6);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 7, 7);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 8, 8);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 9, 9);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 10, 10);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 11, 11);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 12, 12);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 13, 13);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 14, 14);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 15, 15);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 16, 16);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 17, 17);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 18, 18);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 19, 19);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 20, 20);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 21, 21);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 22, 22);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 23, 23);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 24, 24);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 25, 25);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 26, 26);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 27, 27);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 28, 28);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 29, 29);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 30, 30);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 31, 31);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 32, 32);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 33, 33);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 34, 34);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 35, 35);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 36, 36);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 37, 37);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 38, 38);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 39, 39);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 40, 40);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 41, 41);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 42, 42);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 43, 43);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 44, 44);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 45, 45);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 46, 46);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 47, 47);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 48, 48);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 49, 49);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 50, 50);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 51, 51);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 52, 52);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 53, 53);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 54, 54);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 55, 55);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 56, 56);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 57, 57);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 58, 58);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 59, 59);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 60, 60);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 61, 61);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 62, 62);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 63, 63);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 128, 128);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 129, 129);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 130, 130);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 131, 131);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 132, 132);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 133, 133);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 134, 134);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 135, 135);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 136, 136);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 137, 137);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 138, 138);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 139, 139);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 140, 140);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 141, 141);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 142, 142);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 143, 143);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 144, 144);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 145, 145);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 146, 146);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 147, 147);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 148, 148);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 149, 149);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 150, 150);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 151, 151);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 152, 152);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 153, 153);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 154, 154);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 155, 155);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 156, 156);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 157, 157);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 158, 158);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 159, 159);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 160, 160);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 161, 161);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 162, 162);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 163, 163);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 164, 164);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 165, 165);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 166, 166);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 167, 167);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 168, 168);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 169, 169);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 170, 170);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 171, 171);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 172, 172);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 173, 173);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 174, 174);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 175, 175);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 176, 176);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 177, 177);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 178, 178);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 179, 179);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 180, 180);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 181, 181);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 182, 182);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 183, 183);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 184, 184);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 185, 185);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 186, 186);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 187, 187);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 188, 188);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 189, 189);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 190, 190);
-INSERT INTO screen_code (machine_id, code, glyph_code) VALUES (1, 191, 191);
-INSERT INTO screen_code (machine_id, code, glyph_code, name, hw_interpreted, hw_effect) VALUES (1, 118, NULL, 'NEWLINE', 1, 'NEWLINE: ends a line of the display file; the rest of the screen line stays blank.');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 0, '0000000000000000', NULL, ' ', 'SPACE', 'MANUAL', 0, NULL, NULL, 'space', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 1, '0014140000000000', NULL, '"', 'QUOTATION MARK', 'MANUAL', 0, NULL, NULL, 'quote', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 2, 'F0F0F0F0F0F0F0F0', NULL, '▌', 'LEFT HALF BLOCK', 'MANUAL', 0, NULL, NULL, 'graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 3, '00000000FFFFFFFF', NULL, '▄', 'LOWER HALF BLOCK', 'MANUAL', 0, NULL, NULL, 'graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 4, 'F0F0F0F000000000', NULL, '▘', 'QUADRANT UPPER LEFT', 'MANUAL', 0, NULL, NULL, 'graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 5, '0F0F0F0F00000000', NULL, '▝', 'QUADRANT UPPER RIGHT', 'MANUAL', 0, NULL, NULL, 'graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 6, '00000000F0F0F0F0', NULL, '▖', 'QUADRANT LOWER LEFT', 'MANUAL', 0, NULL, NULL, 'graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 7, '000000000F0F0F0F', NULL, '▗', 'QUADRANT LOWER RIGHT', 'MANUAL', 0, NULL, NULL, 'graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 8, '0F0F0F0FF0F0F0F0', NULL, '▞', 'QUADRANT UPPER RIGHT AND LOWER LEFT', 'MANUAL', 0, NULL, NULL, 'graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 9, 'AA55AA55AA55AA55', NULL, '▒', 'MEDIUM SHADE', 'MANUAL', 0, NULL, NULL, 'graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 10, '00000000AA55AA55', NULL, '🮏', 'LOWER HALF MEDIUM SHADE', 'MANUAL', 0, NULL, NULL, 'graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 11, 'AA55AA5500000000', NULL, '🮎', 'UPPER HALF MEDIUM SHADE', 'MANUAL', 0, NULL, NULL, 'graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 12, '001E217820207F00', NULL, '£', 'POUND SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 13, '00083E483E093E08', NULL, '$', 'DOLLAR SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 14, '0000000800000800', NULL, ':', 'COLON', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 15, '003E410608000800', NULL, '?', 'QUESTION MARK', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 16, '0004080808080400', NULL, '(', 'LEFT PARENTHESIS', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 17, '0010080808081000', NULL, ')', 'RIGHT PARENTHESIS', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 18, '000000003E000000', NULL, '-', 'HYPHEN-MINUS', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 19, '000008083E080800', NULL, '+', 'PLUS SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 20, '00002A1C081C2A00', NULL, '*', 'ASTERISK', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 21, '0000020408102000', NULL, '/', 'SOLIDUS', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 22, '0000003E003E0000', NULL, '=', 'EQUALS SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 23, '0000100804081000', NULL, '>', 'GREATER-THAN SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 24, '0000040810080400', NULL, '<', 'LESS-THAN SIGN', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 25, '0000080000080810', NULL, ';', 'SEMICOLON', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 26, '0000000000080810', NULL, ',', 'COMMA', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 27, '00000000000C0C00', NULL, '.', 'FULL STOP', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 28, '001C224141221C00', NULL, '0', 'DIGIT ZERO', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 29, '000C140404041E00', NULL, '1', 'DIGIT ONE', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 30, '003E41013E407F00', NULL, '2', 'DIGIT TWO', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 31, '003E410601413E00', NULL, '3', 'DIGIT THREE', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 32, '000C1424447F0400', NULL, '4', 'DIGIT FOUR', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 33, '007F407E01413E00', NULL, '5', 'DIGIT FIVE', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 34, '003E407E41413E00', NULL, '6', 'DIGIT SIX', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 35, '007F010204080800', NULL, '7', 'DIGIT SEVEN', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 36, '003E413E41413E00', NULL, '8', 'DIGIT EIGHT', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 37, '003E41413F013E00', NULL, '9', 'DIGIT NINE', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 38, '003E41417F414100', NULL, 'A', 'LATIN CAPITAL LETTER A', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 39, '007E417E41417E00', NULL, 'B', 'LATIN CAPITAL LETTER B', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 40, '001E214040211E00', NULL, 'C', 'LATIN CAPITAL LETTER C', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 41, '007C424141427C00', NULL, 'D', 'LATIN CAPITAL LETTER D', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 42, '007F407C40407F00', NULL, 'E', 'LATIN CAPITAL LETTER E', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 43, '007F407C40404000', NULL, 'F', 'LATIN CAPITAL LETTER F', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 44, '001E214047211E00', NULL, 'G', 'LATIN CAPITAL LETTER G', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 45, '0041417F41414100', NULL, 'H', 'LATIN CAPITAL LETTER H', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 46, '003E080808083E00', NULL, 'I', 'LATIN CAPITAL LETTER I', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 47, '0002020242221C00', NULL, 'J', 'LATIN CAPITAL LETTER J', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 48, '0042447844424100', NULL, 'K', 'LATIN CAPITAL LETTER K', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 49, '0040404040407F00', NULL, 'L', 'LATIN CAPITAL LETTER L', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 50, '0041635549414100', NULL, 'M', 'LATIN CAPITAL LETTER M', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 51, '0061514945434100', NULL, 'N', 'LATIN CAPITAL LETTER N', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 52, '003E414141413E00', NULL, 'O', 'LATIN CAPITAL LETTER O', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 53, '007E41417E404000', NULL, 'P', 'LATIN CAPITAL LETTER P', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 54, '003E414149453E00', NULL, 'Q', 'LATIN CAPITAL LETTER Q', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 55, '007E41417E444200', NULL, 'R', 'LATIN CAPITAL LETTER R', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 56, '003E403E01413E00', NULL, 'S', 'LATIN CAPITAL LETTER S', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 57, '007F080808080800', NULL, 'T', 'LATIN CAPITAL LETTER T', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 58, '0041414141413E00', NULL, 'U', 'LATIN CAPITAL LETTER U', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 59, '0041414122140800', NULL, 'V', 'LATIN CAPITAL LETTER V', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 60, '0041414149552200', NULL, 'W', 'LATIN CAPITAL LETTER W', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 61, '0021120C0C122100', NULL, 'X', 'LATIN CAPITAL LETTER X', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 62, '0041221C08080800', NULL, 'Y', 'LATIN CAPITAL LETTER Y', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 63, '007F020408107F00', NULL, 'Z', 'LATIN CAPITAL LETTER Z', 'MANUAL', 0, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 128, 'FFFFFFFFFFFFFFFF', 0, '█', 'FULL BLOCK', 'MANUAL', 0, NULL, NULL, 'inverse space', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 129, 'FFEBEBFFFFFFFFFF', 1, NULL, NULL, 'INFERRED', 1, '󰀗', 'B2B INVERSE QUOTATION MARK', NULL, 'Video-inverse copy of 0x01 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0022', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 130, '0F0F0F0F0F0F0F0F', 2, '▐', 'RIGHT HALF BLOCK', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 131, 'FFFFFFFF00000000', 3, '▀', 'UPPER HALF BLOCK', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 132, '0F0F0F0FFFFFFFFF', 4, '▟', 'QUADRANT UPPER RIGHT AND LOWER LEFT AND LOWER RIGHT', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 133, 'F0F0F0F0FFFFFFFF', 5, '▙', 'QUADRANT UPPER LEFT AND LOWER LEFT AND LOWER RIGHT', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 134, 'FFFFFFFF0F0F0F0F', 6, '▜', 'QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER RIGHT', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 135, 'FFFFFFFFF0F0F0F0', 7, '▛', 'QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER LEFT', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 136, 'F0F0F0F00F0F0F0F', 8, '▚', 'QUADRANT UPPER LEFT AND LOWER RIGHT', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 137, '55AA55AA55AA55AA', 9, '🮐', 'INVERSE MEDIUM SHADE', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 138, 'FFFFFFFF55AA55AA', 10, '🮑', 'UPPER HALF BLOCK AND LOWER HALF INVERSE MEDIUM SHADE', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 139, '55AA55AAFFFFFFFF', 11, '🮒', 'UPPER HALF INVERSE MEDIUM SHADE AND LOWER HALF BLOCK', 'MANUAL', 0, NULL, NULL, 'inverse graphic', NULL, 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 140, 'FFE1DE87DFDF80FF', 12, NULL, NULL, 'INFERRED', 1, '󰀘', 'B2B INVERSE POUND SIGN', NULL, 'Video-inverse copy of 0x0C (the exact complement of its bitmap): no character has this shape; the approximation table gives U+00A3', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 141, 'FFF7C1B7C1F6C1F7', 13, NULL, NULL, 'INFERRED', 1, '󰀙', 'B2B INVERSE DOLLAR SIGN', NULL, 'Video-inverse copy of 0x0D (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0024', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 142, 'FFFFFFF7FFFFF7FF', 14, NULL, NULL, 'INFERRED', 1, '󰀚', 'B2B INVERSE COLON', NULL, 'Video-inverse copy of 0x0E (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003A', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 143, 'FFC1BEF9F7FFF7FF', 15, NULL, NULL, 'INFERRED', 1, '󰀛', 'B2B INVERSE QUESTION MARK', NULL, 'Video-inverse copy of 0x0F (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003F', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 144, 'FFFBF7F7F7F7FBFF', 16, NULL, NULL, 'INFERRED', 1, '󰀜', 'B2B INVERSE LEFT PARENTHESIS', NULL, 'Video-inverse copy of 0x10 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0028', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 145, 'FFEFF7F7F7F7EFFF', 17, NULL, NULL, 'INFERRED', 1, '󰀝', 'B2B INVERSE RIGHT PARENTHESIS', NULL, 'Video-inverse copy of 0x11 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0029', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 146, 'FFFFFFFFC1FFFFFF', 18, NULL, NULL, 'INFERRED', 1, '󰀞', 'B2B INVERSE HYPHEN-MINUS', NULL, 'Video-inverse copy of 0x12 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002D', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 147, 'FFFFF7F7C1F7F7FF', 19, NULL, NULL, 'INFERRED', 1, '󰀟', 'B2B INVERSE PLUS SIGN', NULL, 'Video-inverse copy of 0x13 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002B', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 148, 'FFFFD5E3F7E3D5FF', 20, NULL, NULL, 'INFERRED', 1, '󰀠', 'B2B INVERSE ASTERISK', NULL, 'Video-inverse copy of 0x14 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002A', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 149, 'FFFFFDFBF7EFDFFF', 21, NULL, NULL, 'INFERRED', 1, '󰀡', 'B2B INVERSE SOLIDUS', NULL, 'Video-inverse copy of 0x15 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002F', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 150, 'FFFFFFC1FFC1FFFF', 22, NULL, NULL, 'INFERRED', 1, '󰀢', 'B2B INVERSE EQUALS SIGN', NULL, 'Video-inverse copy of 0x16 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003D', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 151, 'FFFFEFF7FBF7EFFF', 23, NULL, NULL, 'INFERRED', 1, '󰀣', 'B2B INVERSE GREATER-THAN SIGN', NULL, 'Video-inverse copy of 0x17 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003E', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 152, 'FFFFFBF7EFF7FBFF', 24, NULL, NULL, 'INFERRED', 1, '󰀤', 'B2B INVERSE LESS-THAN SIGN', NULL, 'Video-inverse copy of 0x18 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003C', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 153, 'FFFFF7FFFFF7F7EF', 25, NULL, NULL, 'INFERRED', 1, '󰀥', 'B2B INVERSE SEMICOLON', NULL, 'Video-inverse copy of 0x19 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+003B', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 154, 'FFFFFFFFFFF7F7EF', 26, NULL, NULL, 'INFERRED', 1, '󰀦', 'B2B INVERSE COMMA', NULL, 'Video-inverse copy of 0x1A (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002C', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 155, 'FFFFFFFFFFF3F3FF', 27, NULL, NULL, 'INFERRED', 1, '󰀧', 'B2B INVERSE FULL STOP', NULL, 'Video-inverse copy of 0x1B (the exact complement of its bitmap): no character has this shape; the approximation table gives U+002E', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 156, 'FFE3DDBEBEDDE3FF', 28, NULL, NULL, 'INFERRED', 1, '󰀨', 'B2B INVERSE DIGIT ZERO', NULL, 'Video-inverse copy of 0x1C (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0030', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 157, 'FFF3EBFBFBFBE1FF', 29, NULL, NULL, 'INFERRED', 1, '󰀩', 'B2B INVERSE DIGIT ONE', NULL, 'Video-inverse copy of 0x1D (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0031', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 158, 'FFC1BEFEC1BF80FF', 30, NULL, NULL, 'INFERRED', 1, '󰀪', 'B2B INVERSE DIGIT TWO', NULL, 'Video-inverse copy of 0x1E (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0032', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 159, 'FFC1BEF9FEBEC1FF', 31, NULL, NULL, 'INFERRED', 1, '󰀫', 'B2B INVERSE DIGIT THREE', NULL, 'Video-inverse copy of 0x1F (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0033', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 160, 'FFF3EBDBBB80FBFF', 32, NULL, NULL, 'INFERRED', 1, '󰀬', 'B2B INVERSE DIGIT FOUR', NULL, 'Video-inverse copy of 0x20 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0034', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 161, 'FF80BF81FEBEC1FF', 33, NULL, NULL, 'INFERRED', 1, '󰀭', 'B2B INVERSE DIGIT FIVE', NULL, 'Video-inverse copy of 0x21 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0035', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 162, 'FFC1BF81BEBEC1FF', 34, NULL, NULL, 'INFERRED', 1, '󰀮', 'B2B INVERSE DIGIT SIX', NULL, 'Video-inverse copy of 0x22 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0036', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 163, 'FF80FEFDFBF7F7FF', 35, NULL, NULL, 'INFERRED', 1, '󰀯', 'B2B INVERSE DIGIT SEVEN', NULL, 'Video-inverse copy of 0x23 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0037', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 164, 'FFC1BEC1BEBEC1FF', 36, NULL, NULL, 'INFERRED', 1, '󰀰', 'B2B INVERSE DIGIT EIGHT', NULL, 'Video-inverse copy of 0x24 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0038', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 165, 'FFC1BEBEC0FEC1FF', 37, NULL, NULL, 'INFERRED', 1, '󰀱', 'B2B INVERSE DIGIT NINE', NULL, 'Video-inverse copy of 0x25 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0039', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 166, 'FFC1BEBE80BEBEFF', 38, NULL, NULL, 'INFERRED', 1, '󰀲', 'B2B INVERSE LATIN CAPITAL LETTER A', NULL, 'Video-inverse copy of 0x26 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0041', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 167, 'FF81BE81BEBE81FF', 39, NULL, NULL, 'INFERRED', 1, '󰀳', 'B2B INVERSE LATIN CAPITAL LETTER B', NULL, 'Video-inverse copy of 0x27 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0042', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 168, 'FFE1DEBFBFDEE1FF', 40, NULL, NULL, 'INFERRED', 1, '󰀴', 'B2B INVERSE LATIN CAPITAL LETTER C', NULL, 'Video-inverse copy of 0x28 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0043', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 169, 'FF83BDBEBEBD83FF', 41, NULL, NULL, 'INFERRED', 1, '󰀵', 'B2B INVERSE LATIN CAPITAL LETTER D', NULL, 'Video-inverse copy of 0x29 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0044', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 170, 'FF80BF83BFBF80FF', 42, NULL, NULL, 'INFERRED', 1, '󰀶', 'B2B INVERSE LATIN CAPITAL LETTER E', NULL, 'Video-inverse copy of 0x2A (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0045', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 171, 'FF80BF83BFBFBFFF', 43, NULL, NULL, 'INFERRED', 1, '󰀷', 'B2B INVERSE LATIN CAPITAL LETTER F', NULL, 'Video-inverse copy of 0x2B (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0046', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 172, 'FFE1DEBFB8DEE1FF', 44, NULL, NULL, 'INFERRED', 1, '󰀸', 'B2B INVERSE LATIN CAPITAL LETTER G', NULL, 'Video-inverse copy of 0x2C (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0047', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 173, 'FFBEBE80BEBEBEFF', 45, NULL, NULL, 'INFERRED', 1, '󰀹', 'B2B INVERSE LATIN CAPITAL LETTER H', NULL, 'Video-inverse copy of 0x2D (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0048', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 174, 'FFC1F7F7F7F7C1FF', 46, NULL, NULL, 'INFERRED', 1, '󰀺', 'B2B INVERSE LATIN CAPITAL LETTER I', NULL, 'Video-inverse copy of 0x2E (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0049', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 175, 'FFFDFDFDBDDDE3FF', 47, NULL, NULL, 'INFERRED', 1, '󰀻', 'B2B INVERSE LATIN CAPITAL LETTER J', NULL, 'Video-inverse copy of 0x2F (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004A', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 176, 'FFBDBB87BBBDBEFF', 48, NULL, NULL, 'INFERRED', 1, '󰀼', 'B2B INVERSE LATIN CAPITAL LETTER K', NULL, 'Video-inverse copy of 0x30 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004B', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 177, 'FFBFBFBFBFBF80FF', 49, NULL, NULL, 'INFERRED', 1, '󰀽', 'B2B INVERSE LATIN CAPITAL LETTER L', NULL, 'Video-inverse copy of 0x31 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004C', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 178, 'FFBE9CAAB6BEBEFF', 50, NULL, NULL, 'INFERRED', 1, '󰀾', 'B2B INVERSE LATIN CAPITAL LETTER M', NULL, 'Video-inverse copy of 0x32 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004D', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 179, 'FF9EAEB6BABCBEFF', 51, NULL, NULL, 'INFERRED', 1, '󰀿', 'B2B INVERSE LATIN CAPITAL LETTER N', NULL, 'Video-inverse copy of 0x33 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004E', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 180, 'FFC1BEBEBEBEC1FF', 52, NULL, NULL, 'INFERRED', 1, '󰁀', 'B2B INVERSE LATIN CAPITAL LETTER O', NULL, 'Video-inverse copy of 0x34 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+004F', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 181, 'FF81BEBE81BFBFFF', 53, NULL, NULL, 'INFERRED', 1, '󰁁', 'B2B INVERSE LATIN CAPITAL LETTER P', NULL, 'Video-inverse copy of 0x35 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0050', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 182, 'FFC1BEBEB6BAC1FF', 54, NULL, NULL, 'INFERRED', 1, '󰁂', 'B2B INVERSE LATIN CAPITAL LETTER Q', NULL, 'Video-inverse copy of 0x36 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0051', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 183, 'FF81BEBE81BBBDFF', 55, NULL, NULL, 'INFERRED', 1, '󰁃', 'B2B INVERSE LATIN CAPITAL LETTER R', NULL, 'Video-inverse copy of 0x37 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0052', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 184, 'FFC1BFC1FEBEC1FF', 56, NULL, NULL, 'INFERRED', 1, '󰁄', 'B2B INVERSE LATIN CAPITAL LETTER S', NULL, 'Video-inverse copy of 0x38 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0053', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 185, 'FF80F7F7F7F7F7FF', 57, NULL, NULL, 'INFERRED', 1, '󰁅', 'B2B INVERSE LATIN CAPITAL LETTER T', NULL, 'Video-inverse copy of 0x39 (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0054', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 186, 'FFBEBEBEBEBEC1FF', 58, NULL, NULL, 'INFERRED', 1, '󰁆', 'B2B INVERSE LATIN CAPITAL LETTER U', NULL, 'Video-inverse copy of 0x3A (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0055', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 187, 'FFBEBEBEDDEBF7FF', 59, NULL, NULL, 'INFERRED', 1, '󰁇', 'B2B INVERSE LATIN CAPITAL LETTER V', NULL, 'Video-inverse copy of 0x3B (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0056', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 188, 'FFBEBEBEB6AADDFF', 60, NULL, NULL, 'INFERRED', 1, '󰁈', 'B2B INVERSE LATIN CAPITAL LETTER W', NULL, 'Video-inverse copy of 0x3C (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0057', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 189, 'FFDEEDF3F3EDDEFF', 61, NULL, NULL, 'INFERRED', 1, '󰁉', 'B2B INVERSE LATIN CAPITAL LETTER X', NULL, 'Video-inverse copy of 0x3D (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0058', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 190, 'FFBEDDE3F7F7F7FF', 62, NULL, NULL, 'INFERRED', 1, '󰁊', 'B2B INVERSE LATIN CAPITAL LETTER Y', NULL, 'Video-inverse copy of 0x3E (the exact complement of its bitmap): no character has this shape; the approximation table gives U+0059', 'MANUAL');
+INSERT INTO glyph (charset_id, code, bitmap, inverse_of, unicode, unicode_name, unicode_evidence, no_unicode, unicode_pua, pua_name, name, notes, evidence) VALUES (1, 191, 'FF80FDFBF7EF80FF', 63, NULL, NULL, 'INFERRED', 1, '󰁋', 'B2B INVERSE LATIN CAPITAL LETTER Z', NULL, 'Video-inverse copy of 0x3F (the exact complement of its bitmap): no character has this shape; the approximation table gives U+005A', 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 0, 0, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 1, 1, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 2, 2, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 3, 3, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 4, 4, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 5, 5, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 6, 6, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 7, 7, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 8, 8, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 9, 9, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 10, 10, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 11, 11, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 12, 12, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 13, 13, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 14, 14, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 15, 15, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 16, 16, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 17, 17, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 18, 18, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 19, 19, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 20, 20, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 21, 21, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 22, 22, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 23, 23, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 24, 24, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 25, 25, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 26, 26, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 27, 27, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 28, 28, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 29, 29, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 30, 30, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 31, 31, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 32, 32, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 33, 33, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 34, 34, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 35, 35, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 36, 36, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 37, 37, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 38, 38, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 39, 39, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 40, 40, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 41, 41, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 42, 42, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 43, 43, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 44, 44, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 45, 45, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 46, 46, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 47, 47, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 48, 48, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 49, 49, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 50, 50, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 51, 51, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 52, 52, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 53, 53, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 54, 54, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 55, 55, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 56, 56, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 57, 57, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 58, 58, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 59, 59, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 60, 60, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 61, 61, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 62, 62, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 63, 63, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 128, 128, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 129, 129, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 130, 130, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 131, 131, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 132, 132, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 133, 133, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 134, 134, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 135, 135, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 136, 136, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 137, 137, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 138, 138, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 139, 139, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 140, 140, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 141, 141, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 142, 142, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 143, 143, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 144, 144, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 145, 145, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 146, 146, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 147, 147, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 148, 148, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 149, 149, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 150, 150, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 151, 151, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 152, 152, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 153, 153, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 154, 154, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 155, 155, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 156, 156, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 157, 157, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 158, 158, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 159, 159, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 160, 160, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 161, 161, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 162, 162, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 163, 163, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 164, 164, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 165, 165, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 166, 166, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 167, 167, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 168, 168, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 169, 169, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 170, 170, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 171, 171, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 172, 172, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 173, 173, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 174, 174, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 175, 175, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 176, 176, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 177, 177, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 178, 178, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 179, 179, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 180, 180, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 181, 181, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 182, 182, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 183, 183, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 184, 184, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 185, 185, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 186, 186, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 187, 187, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 188, 188, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 189, 189, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 190, 190, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, evidence) VALUES (1, 191, 191, 'MANUAL');
+INSERT INTO screen_code (machine_id, code, glyph_code, name, hw_interpreted, hw_effect, evidence) VALUES (1, 118, NULL, 'NEWLINE', 1, 'NEWLINE: ends a line of the display file; the rest of the screen line stays blank.', 'MANUAL');
 
 INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'PROGRAM', 'PROGRAM_START', 'START', NULL, NULL, NULL, 16424, 'First byte of the first line.', 'The program follows the 40 ($28) system variables; the start is fixed.', 'INFERRED');
 INSERT INTO memory_pointer (layer_id, area, name, kind, address, size, byte_order, fixed_value, points_to, notes, evidence) VALUES (1, 'PROGRAM', 'VARS', 'END', 16392, 2, 'LITTLE', NULL, 'First byte after the last program line (= start of the variables).', 'No end marker in the program: the end is the start of the variables.', 'INFERRED');
@@ -303,8 +303,9 @@ INSERT INTO table_status (table_kind_id, machine_id, status, notes) SELECT id, 1
 
 
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (1, 'Sinclair ZX80 Operating Manual - A Course in BASIC Programming', 'Hugo Davenport', 'Science of Cambridge Ltd', 1980, 'MANUAL', NULL, 'Second edition');
-INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (2, 'An Assembly Listing of the ROM of the Sinclair ZX80', 'Geoff Wearmouth', NULL, 2002, 'WEB', NULL, 'Commented disassembly of the 4K ROM');
+INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (2, 'An Assembly Listing of the ROM of the Sinclair ZX80', 'Geoff Wearmouth', NULL, 2002, 'WEB', NULL, 'Commented disassembly of the 4K ROM; file Sinclair-ZX80.asm md5 50e1e1891c9ec7981ba7bcf4024d8f24; assembled it equals the ROM image [5]');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (3, 'ZX80 character set', 'Wikipedia', NULL, NULL, 'WEB', 'https://en.wikipedia.org/wiki/ZX80_character_set', NULL);
+INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (5, 'ZX80 ROM image (zx80.rom)', 'Sinclair (ROM of the machine)', 'EightyOne and ZEsarUX emulators (identical files)', NULL, 'OTHER', NULL, '4096 bytes, md5 e03bd725f98be45aac39c85f7fd41ce4; files tools/emulators/external/EightyOne/ROMs/zx80.rom and tools/emulators/external/ZEsarUX/zx80.rom (not published). The listing [2] assembled with tools/z80/asm_z80.py equals it byte by byte; the char-set table is at $0E00');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (4, 'ZX80 keyboard layout', 'Grant Searle', NULL, NULL, 'IMAGE', NULL, 'Drawing of the original keyboard legends: data/sources/zx80/zx80_keyboard.png');
 
 INSERT INTO data_type (id, layer_id, code, name, suffix, type_class_id, minimum, maximum, bytes, notes, standard_type_id, is_bcd, is_signed, signed_evidence, variable_use) VALUES (1, 1, 'INT16', 'Integer', NULL, 2, -32768, 32767, 2, 'The only numeric type.', 3, 0, 1, 'MANUAL', 'SCALAR_AND_INDEXED');
@@ -351,50 +352,51 @@ INSERT INTO control_structure_field (control_structure_id, position, name, offse
 INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) SELECT cs.id, 3, 'Line', 5, 2, 'LITTLE', 'Line after the FOR line, where NEXT goes back (PPC+1).', 'INFERRED' FROM control_structure cs JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = 1 AND sk.code = 'FOR';
 INSERT INTO control_structure (layer_id, kind_id, storage, location, frame_size, depth_limit, max_depth, overflow_error, underflow_error, variable_kind_id, description, evidence) SELECT 1, id, 'MACHINE_STACK', 'The Z80 stack, below the return address of the command routine.', 2, 'MEMORY', NULL, 'OUT_OF_MEMORY', 'RETURN_WITHOUT_GOSUB', NULL, 'GOSUB pushes the number of the next line (a line holds one statement) and goes to the line; it then checks that 6 bytes are free (TEST-ROOM), otherwise reports 4. RETURN pops the number: if its high byte is $3F (the marker pushed at start-up) it reports 7, otherwise it goes to that line. Only memory limits the depth. CLEAR and RUN do not empty the stack.', 'INFERRED' FROM control_structure_kind WHERE code = 'GOSUB';
 INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) SELECT cs.id, 1, 'Return line', 0, 2, 'LITTLE', 'Line number to go back to.', 'INFERRED' FROM control_structure cs JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = 1 AND sk.code = 'GOSUB';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '1-9999', 1, 'Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints {{1}} and ends with report {{0/-2}}; tested on the machine). A number above 9999 (e.g. `10000 PRINT 1`) is rejected by the syntax check (observed on an emulator running the ROM; INFERRED).' FROM feature_kind WHERE code = 'LINE_NUMBERS';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, NULL FROM feature_kind WHERE code = 'MULTIPLE_STATEMENTS';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'None', 1, NULL FROM feature_kind WHERE code = 'STATEMENT_SEPARATOR';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Mandatory', 1, 'Every statement starts with a keyword.' FROM feature_kind WHERE code = 'LET';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '-1', 1, NULL FROM feature_kind WHERE code = 'TRUE_VALUE';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '0', 1, NULL FROM feature_kind WHERE code = 'FALSE_VALUE';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'NONZERO', 1, 'AND, OR and NOT work bit by bit: NOT 1 = -2, which is true.' FROM feature_kind WHERE code = 'TRUTH_TEST';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Truncation towards zero', 1, NULL FROM feature_kind WHERE code = 'INTEGER_CONVERSION';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Yes', 1, NULL FROM feature_kind WHERE code = 'FOR_RUNS_ONCE';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Yes', 1, NULL FROM feature_kind WHERE code = 'FOR_VARIABLE_CHANGEABLE';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Yes', 1, 'With the K cursor a key enters the whole keyword; functions are typed letter by letter.' FROM feature_kind WHERE code = 'MODAL_KEYBOARD';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '8 columns', 1, NULL FROM feature_kind WHERE code = 'TAB_ZONE_WIDTH';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, NULL FROM feature_kind WHERE code = 'VARIABLE_TAB_STOPS';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '0', 1, NULL FROM feature_kind WHERE code = 'ARRAY_BASE';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Always', 0, NULL FROM feature_kind WHERE code = 'DIM_REQUIREMENT';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '1', 0, NULL FROM feature_kind WHERE code = 'MAX_ARRAY_DIMENSIONS';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 0, NULL FROM feature_kind WHERE code = 'STRINGS_AS_ARRAYS';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 0, 'An array can have the same name as a variable: they are different variables.' FROM feature_kind WHERE code = 'SHARED_NAME_SPACE';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Dynamic', 0, 'The empty string is allowed; there is no DIM for strings.' FROM feature_kind WHERE code = 'STRING_STORAGE';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Code 1', 0, 'The empty string is just the terminator. [2]' FROM feature_kind WHERE code = 'STRING_TERMINATOR';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, NULL FROM feature_kind WHERE code = 'FOR_STEP';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Required', 1, NULL FROM feature_kind WHERE code = 'NEXT_VARIABLE';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Once, at FOR', 1, 'The limit is stored in the loop variable when FOR runs.' FROM feature_kind WHERE code = 'FOR_LIMIT_EVALUATED';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Limit + 1', 1, NULL FROM feature_kind WHERE code = 'FOR_VALUE_AFTER_LOOP';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'No', 1, 'NEXT looks only at the variable it names; the nesting of loops is not checked.' FROM feature_kind WHERE code = 'FOR_NESTING_CHECK';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Restarts the loop', 1, 'A second FOR on the same letter rewrites the same variable (value, limit and line).' FROM feature_kind WHERE code = 'FOR_REENTRY';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Yes', 1, NULL FROM feature_kind WHERE code = 'GOSUB_NESTING';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Yes', 1, NULL FROM feature_kind WHERE code = 'GOSUB_RECURSION';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'None', 0, 'Only `=`, `>` and `<` exist. [2]' FROM feature_kind WHERE code = 'RELATIONAL_COMPOUND';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Not applicable', 0, NULL FROM feature_kind WHERE code = 'RELATIONAL_REVERSED';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, '16-bit integer', 0, NULL FROM feature_kind WHERE code = 'DEFAULT_NUMERIC_TYPE';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'None', 0, NULL FROM feature_kind WHERE code = 'TYPE_DECLARATION';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) SELECT 1, id, 'Not applicable', 0, NULL FROM feature_kind WHERE code = 'MIXED_NUMERIC_MODES';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, '1-9999', 'INFERRED', 1, 'Line 0 is not stored: what follows the number runs as a direct command (`0 PRINT 1` prints {{1}} and ends with report {{0/-2}}; tested on the machine). A number above 9999 (e.g. `10000 PRINT 1`) is rejected by the syntax check (observed on an emulator running the ROM; INFERRED).' FROM feature_kind WHERE code = 'LINE_NUMBERS';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NO', 'MANUAL', 1, NULL FROM feature_kind WHERE code = 'MULTIPLE_STATEMENTS';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NONE', 'MANUAL', 1, NULL FROM feature_kind WHERE code = 'STATEMENT_SEPARATOR';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'MANDATORY', 'MANUAL', 1, 'Every statement starts with a keyword.' FROM feature_kind WHERE code = 'LET';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, '-1', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'TRUE_VALUE';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, '0', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'FALSE_VALUE';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NONZERO', 'INFERRED', 1, 'AND, OR and NOT work bit by bit: NOT 1 = -2, which is true.' FROM feature_kind WHERE code = 'TRUTH_TEST';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NOT_STATED', 'INFERRED', 1, 'There are no floating-point values: no parameter ever receives one.' FROM feature_kind WHERE code = 'INTEGER_CONVERSION';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'YES', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'FOR_RUNS_ONCE';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'YES', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'FOR_VARIABLE_CHANGEABLE';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'KEY_ENTERS_KEYWORD', 'MANUAL', 1, 'With the K cursor a key enters the whole keyword; functions are typed letter by letter.' FROM feature_kind WHERE code = 'MODAL_KEYBOARD';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'TYPED_IN_FULL', 'MANUAL', 1, 'With the K cursor a key enters the whole keyword; functions are typed letter by letter.' FROM feature_kind WHERE code = 'MODAL_KEYBOARD';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, '8 columns', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'TAB_ZONE_WIDTH';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NO', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'VARIABLE_TAB_STOPS';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, '0', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'ARRAY_BASE';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'ALWAYS', 'INFERRED', 0, NULL FROM feature_kind WHERE code = 'DIM_REQUIREMENT';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, '1', 'INFERRED', 0, NULL FROM feature_kind WHERE code = 'MAX_ARRAY_DIMENSIONS';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NO', 'INFERRED', 0, NULL FROM feature_kind WHERE code = 'STRINGS_AS_ARRAYS';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NO', 'INFERRED', 0, 'An array can have the same name as a variable: they are different variables.' FROM feature_kind WHERE code = 'SHARED_NAME_SPACE';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'DYNAMIC', 'INFERRED', 0, 'The empty string is allowed; there is no DIM for strings.' FROM feature_kind WHERE code = 'STRING_STORAGE';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'Code 1', 'MANUAL', 0, 'The empty string is just the terminator. [2]' FROM feature_kind WHERE code = 'STRING_TERMINATOR';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NO', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'FOR_STEP';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'REQUIRED', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'NEXT_VARIABLE';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'ONCE_AT_FOR', 'INFERRED', 1, 'The limit is stored in the loop variable when FOR runs.' FROM feature_kind WHERE code = 'FOR_LIMIT_EVALUATED';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'FIRST_PAST_LIMIT', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'FOR_VALUE_AFTER_LOOP';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NO', 'INFERRED', 1, 'NEXT looks only at the variable it names; the nesting of loops is not checked.' FROM feature_kind WHERE code = 'FOR_NESTING_CHECK';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'RESTARTS', 'INFERRED', 1, 'A second FOR on the same letter rewrites the same variable (value, limit and line).' FROM feature_kind WHERE code = 'FOR_REENTRY';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'YES', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'GOSUB_NESTING';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'YES', 'INFERRED', 1, NULL FROM feature_kind WHERE code = 'GOSUB_RECURSION';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NONE', 'MANUAL', 0, 'Only `=`, `>` and `<` exist. [2]' FROM feature_kind WHERE code = 'RELATIONAL_COMPOUND';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NOT_APPLICABLE', 'INFERRED', 0, NULL FROM feature_kind WHERE code = 'RELATIONAL_REVERSED';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'INTEGER_16', 'MANUAL', 0, NULL FROM feature_kind WHERE code = 'DEFAULT_NUMERIC_TYPE';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NONE', 'MANUAL', 0, NULL FROM feature_kind WHERE code = 'TYPE_DECLARATION';
+INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) SELECT 1, id, 'NOT_APPLICABLE', 'MANUAL', 0, NULL FROM feature_kind WHERE code = 'MIXED_NUMERIC_MODES';
 
-INSERT INTO error (layer_id, code, number, message, description, trappable) VALUES (1, 'OK', 0, '0/m', 'No error: command executed, end of program, [[BREAK]] pressed, or GO TO a line beyond the end of the program.', NULL);
-INSERT INTO error (layer_id, code, number, message, description, trappable) VALUES (1, 'NEXT_WITHOUT_FOR', 1, '1/m', 'NEXT with a variable that is not the counter of an active FOR loop.', NULL);
-INSERT INTO error (layer_id, code, number, message, description, trappable) VALUES (1, 'VARIABLE_NOT_FOUND', 2, '2/m', 'Undefined variable (also an array that has not been dimensioned).', NULL);
-INSERT INTO error (layer_id, code, number, message, description, trappable) VALUES (1, 'SUBSCRIPT_OUT_OF_RANGE', 3, '3/m', 'Array subscript out of range, or error while computing the subscript.', NULL);
-INSERT INTO error (layer_id, code, number, message, description, trappable) VALUES (1, 'OUT_OF_MEMORY', 4, '4/m', 'Out of memory for a new variable, a longer string or the screen.', NULL);
-INSERT INTO error (layer_id, code, number, message, description, trappable) VALUES (1, 'SCREEN_FULL', 5, '5/m', 'No more room on the screen (PRINT).', NULL);
-INSERT INTO error (layer_id, code, number, message, description, trappable) VALUES (1, 'OVERFLOW', 6, '6/m', 'Result outside the range from -32768 to 32767.', NULL);
-INSERT INTO error (layer_id, code, number, message, description, trappable) VALUES (1, 'RETURN_WITHOUT_GOSUB', 7, '7/m', 'RETURN without a matching GO SUB.', NULL);
-INSERT INTO error (layer_id, code, number, message, description, trappable) VALUES (1, 'INPUT_AS_COMMAND', 8, '8/m', 'INPUT can only be used in a program.', NULL);
-INSERT INTO error (layer_id, code, number, message, description, trappable) VALUES (1, 'STOP', 9, '9/m', 'STOP statement executed; CONTINUE resumes from the next line.', NULL);
+INSERT INTO error (layer_id, code, number, message, description, trappable, evidence) VALUES (1, 'OK', 0, '0/m', 'No error: command executed, end of program, [[BREAK]] pressed, or GO TO a line beyond the end of the program.', NULL, 'MANUAL');
+INSERT INTO error (layer_id, code, number, message, description, trappable, evidence) VALUES (1, 'NEXT_WITHOUT_FOR', 1, '1/m', 'NEXT with a variable that is not the counter of an active FOR loop.', NULL, 'MANUAL');
+INSERT INTO error (layer_id, code, number, message, description, trappable, evidence) VALUES (1, 'VARIABLE_NOT_FOUND', 2, '2/m', 'Undefined variable (also an array that has not been dimensioned).', NULL, 'MANUAL');
+INSERT INTO error (layer_id, code, number, message, description, trappable, evidence) VALUES (1, 'SUBSCRIPT_OUT_OF_RANGE', 3, '3/m', 'Array subscript out of range, or error while computing the subscript.', NULL, 'MANUAL');
+INSERT INTO error (layer_id, code, number, message, description, trappable, evidence) VALUES (1, 'OUT_OF_MEMORY', 4, '4/m', 'Out of memory for a new variable, a longer string or the screen.', NULL, 'MANUAL');
+INSERT INTO error (layer_id, code, number, message, description, trappable, evidence) VALUES (1, 'SCREEN_FULL', 5, '5/m', 'No more room on the screen (PRINT).', NULL, 'MANUAL');
+INSERT INTO error (layer_id, code, number, message, description, trappable, evidence) VALUES (1, 'OVERFLOW', 6, '6/m', 'Result outside the range from -32768 to 32767.', NULL, 'MANUAL');
+INSERT INTO error (layer_id, code, number, message, description, trappable, evidence) VALUES (1, 'RETURN_WITHOUT_GOSUB', 7, '7/m', 'RETURN without a matching GO SUB.', NULL, 'MANUAL');
+INSERT INTO error (layer_id, code, number, message, description, trappable, evidence) VALUES (1, 'INPUT_AS_COMMAND', 8, '8/m', 'INPUT can only be used in a program.', NULL, 'MANUAL');
+INSERT INTO error (layer_id, code, number, message, description, trappable, evidence) VALUES (1, 'STOP', 9, '9/m', 'STOP statement executed; CONTINUE resumes from the next line.', NULL, 'MANUAL');
 INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'NUM_EXPR', 'VARIABLE_NOT_FOUND', 'A variable in the expression is not defined.', 1);
 INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'NUM_EXPR', 'SUBSCRIPT_OUT_OF_RANGE', 'An array element in the expression has a subscript out of range.', 1);
 INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'PARAMETER_KIND', 'NUM_EXPR', 'OVERFLOW', 'A calculation in the expression goes outside the range from -32768 to 32767.', 1);
@@ -412,458 +414,458 @@ INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, v
 INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'OPERATOR_CLASS', 'ARITHMETIC', 'OVERFLOW', 'The result is outside the range from -32768 to 32767.', 1);
 INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified) VALUES (1, 'OPERATOR_CLASS', 'UNARY_ARITHMETIC', 'OVERFLOW', 'The result is outside the range from -32768 to 32767.', 1);
 
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (1, 1, '"', 'String delimiter. A typed quote is stored in the program as $01 (checked on an emulator: 10 PRINT "ABC" is stored as $00 $0A $F4 $01 $26 $27 $28 $01 $76), although the token table of the manual lists $D4. $01 is not printable; the printable quote is code $D4.');
-INSERT INTO token (keyword_id, hex_value) VALUES (1, '01');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (2, 1, 'THEN', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (2, 'D5');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (3, 1, 'TO', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (3, 'D6');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (4, 1, ';', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (4, 'D7');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (5, 1, ',', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (5, 'D8');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (6, 1, ')', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (6, 'D9');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (7, 1, '(', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (7, 'DA');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (8, 1, 'NOT', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (8, 'DB');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (9, 1, '-', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (9, 'DC');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (10, 1, '+', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (10, 'DD');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (11, 1, '*', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (11, 'DE');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (12, 1, '/', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (12, 'DF');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (13, 1, 'AND', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (13, 'E0');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (14, 1, 'OR', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (14, 'E1');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (15, 1, '**', 'Multi-character operator reduced to a single code.');
-INSERT INTO token (keyword_id, hex_value) VALUES (15, 'E2');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (16, 1, '=', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (16, 'E3');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (17, 1, '>', 'Appendix II of the manual swaps > and <. [3]');
-INSERT INTO token (keyword_id, hex_value) VALUES (17, 'E4');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (18, 1, '<', 'Appendix II of the manual swaps > and <. [3]');
-INSERT INTO token (keyword_id, hex_value) VALUES (18, 'E5');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (19, 1, 'LIST', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (19, 'E6');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (20, 1, 'RETURN', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (20, 'E7');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (21, 1, 'CLS', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (21, 'E8');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (22, 1, 'DIM', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (22, 'E9');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (23, 1, 'SAVE', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (23, 'EA');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (24, 1, 'FOR', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (24, 'EB');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (25, 1, 'GO TO', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (25, 'EC');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (26, 1, 'POKE', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (26, 'ED');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (27, 1, 'INPUT', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (27, 'EE');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (28, 1, 'RANDOMISE', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (28, 'EF');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (29, 1, 'LET', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (29, 'F0');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (30, 1, 'NEXT', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (30, 'F3');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (31, 1, 'PRINT', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (31, 'F4');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (32, 1, 'NEW', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (32, 'F6');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (33, 1, 'RUN', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (33, 'F7');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (34, 1, 'STOP', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (34, 'F8');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (35, 1, 'CONTINUE', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (35, 'F9');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (36, 1, 'IF', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (36, 'FA');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (37, 1, 'GO SUB', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (37, 'FB');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (38, 1, 'LOAD', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (38, 'FC');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (39, 1, 'CLEAR', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (39, 'FD');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (40, 1, 'REM', NULL);
-INSERT INTO token (keyword_id, hex_value) VALUES (40, 'FE');
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (41, 1, 'ABS', NULL);
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (42, 1, 'CHR$', NULL);
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (43, 1, 'CODE', NULL);
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (44, 1, 'PEEK', NULL);
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (45, 1, 'RND', NULL);
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (46, 1, 'STR$', NULL);
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (47, 1, 'TL$', NULL);
-INSERT INTO keyword (id, layer_id, text, notes) VALUES (48, 1, 'USR', NULL);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 0, 'TESTED', 'PRINTABLE', 0);
-INSERT INTO character_code (layer_id, code, evidence, kind, name, action, notes) VALUES (1, 1, 'TESTED', 'CONTROL', 'Quote', 'Ends a string', 'PRINT CHR$(1) prints nothing. It is also the byte with which typed quotes are stored in the program. The printable quote is code $D4.');
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 2, 'TESTED', 'PRINTABLE', 2);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 3, 'TESTED', 'PRINTABLE', 3);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 4, 'TESTED', 'PRINTABLE', 4);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 5, 'TESTED', 'PRINTABLE', 5);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 6, 'TESTED', 'PRINTABLE', 6);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 7, 'TESTED', 'PRINTABLE', 7);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 8, 'TESTED', 'PRINTABLE', 8);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 9, 'TESTED', 'PRINTABLE', 9);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 10, 'TESTED', 'PRINTABLE', 10);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 11, 'TESTED', 'PRINTABLE', 11);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 12, 'TESTED', 'PRINTABLE', 12);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 13, 'TESTED', 'PRINTABLE', 13);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 14, 'TESTED', 'PRINTABLE', 14);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 15, 'TESTED', 'PRINTABLE', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 16, 'TESTED', 'PRINTABLE', 16);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 17, 'TESTED', 'PRINTABLE', 17);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 18, 'TESTED', 'PRINTABLE', 18);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 19, 'TESTED', 'PRINTABLE', 19);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 20, 'TESTED', 'PRINTABLE', 20);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 21, 'TESTED', 'PRINTABLE', 21);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 22, 'TESTED', 'PRINTABLE', 22);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 23, 'TESTED', 'PRINTABLE', 23);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 24, 'TESTED', 'PRINTABLE', 24);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 25, 'TESTED', 'PRINTABLE', 25);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 26, 'TESTED', 'PRINTABLE', 26);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 27, 'TESTED', 'PRINTABLE', 27);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 28, 'TESTED', 'PRINTABLE', 28);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 29, 'TESTED', 'PRINTABLE', 29);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 30, 'TESTED', 'PRINTABLE', 30);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 31, 'TESTED', 'PRINTABLE', 31);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 32, 'TESTED', 'PRINTABLE', 32);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 33, 'TESTED', 'PRINTABLE', 33);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 34, 'TESTED', 'PRINTABLE', 34);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 35, 'TESTED', 'PRINTABLE', 35);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 36, 'TESTED', 'PRINTABLE', 36);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 37, 'TESTED', 'PRINTABLE', 37);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 38, 'TESTED', 'PRINTABLE', 38);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 39, 'TESTED', 'PRINTABLE', 39);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 40, 'TESTED', 'PRINTABLE', 40);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 41, 'TESTED', 'PRINTABLE', 41);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 42, 'TESTED', 'PRINTABLE', 42);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 43, 'TESTED', 'PRINTABLE', 43);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 44, 'TESTED', 'PRINTABLE', 44);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 45, 'TESTED', 'PRINTABLE', 45);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 46, 'TESTED', 'PRINTABLE', 46);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 47, 'TESTED', 'PRINTABLE', 47);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 48, 'TESTED', 'PRINTABLE', 48);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 49, 'TESTED', 'PRINTABLE', 49);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 50, 'TESTED', 'PRINTABLE', 50);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 51, 'TESTED', 'PRINTABLE', 51);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 52, 'TESTED', 'PRINTABLE', 52);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 53, 'TESTED', 'PRINTABLE', 53);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 54, 'TESTED', 'PRINTABLE', 54);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 55, 'TESTED', 'PRINTABLE', 55);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 56, 'TESTED', 'PRINTABLE', 56);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 57, 'TESTED', 'PRINTABLE', 57);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 58, 'TESTED', 'PRINTABLE', 58);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 59, 'TESTED', 'PRINTABLE', 59);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 60, 'TESTED', 'PRINTABLE', 60);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 61, 'TESTED', 'PRINTABLE', 61);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 62, 'TESTED', 'PRINTABLE', 62);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 63, 'TESTED', 'PRINTABLE', 63);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 64, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 65, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 66, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 67, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 68, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 69, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 70, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 71, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 72, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 73, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 74, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 75, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 76, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 77, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 78, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 79, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 80, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 81, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 82, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 83, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 84, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 85, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 86, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 87, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 88, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 89, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 90, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 91, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 92, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 93, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 94, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 95, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 96, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 97, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 98, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 99, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 100, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 101, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 102, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 103, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 104, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 105, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 106, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 107, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 108, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 109, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 110, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 111, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 112, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 113, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 114, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 115, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 116, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 117, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, name, action, screen_code) VALUES (1, 118, 'TESTED', 'CONTROL', 'NEWLINE', 'Ends a program line', 118);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 119, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 120, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 121, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 122, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 123, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 124, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 125, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 126, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 127, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 128, 'TESTED', 'PRINTABLE', 128);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 129, 'TESTED', 'PRINTABLE', 129);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 130, 'TESTED', 'PRINTABLE', 130);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 131, 'TESTED', 'PRINTABLE', 131);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 132, 'TESTED', 'PRINTABLE', 132);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 133, 'TESTED', 'PRINTABLE', 133);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 134, 'TESTED', 'PRINTABLE', 134);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 135, 'TESTED', 'PRINTABLE', 135);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 136, 'TESTED', 'PRINTABLE', 136);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 137, 'TESTED', 'PRINTABLE', 137);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 138, 'TESTED', 'PRINTABLE', 138);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 139, 'TESTED', 'PRINTABLE', 139);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 140, 'TESTED', 'PRINTABLE', 140);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 141, 'TESTED', 'PRINTABLE', 141);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 142, 'TESTED', 'PRINTABLE', 142);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 143, 'TESTED', 'PRINTABLE', 143);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 144, 'TESTED', 'PRINTABLE', 144);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 145, 'TESTED', 'PRINTABLE', 145);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 146, 'TESTED', 'PRINTABLE', 146);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 147, 'TESTED', 'PRINTABLE', 147);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 148, 'TESTED', 'PRINTABLE', 148);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 149, 'TESTED', 'PRINTABLE', 149);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 150, 'TESTED', 'PRINTABLE', 150);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 151, 'TESTED', 'PRINTABLE', 151);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 152, 'TESTED', 'PRINTABLE', 152);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 153, 'TESTED', 'PRINTABLE', 153);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 154, 'TESTED', 'PRINTABLE', 154);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 155, 'TESTED', 'PRINTABLE', 155);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 156, 'TESTED', 'PRINTABLE', 156);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 157, 'TESTED', 'PRINTABLE', 157);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 158, 'TESTED', 'PRINTABLE', 158);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 159, 'TESTED', 'PRINTABLE', 159);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 160, 'TESTED', 'PRINTABLE', 160);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 161, 'TESTED', 'PRINTABLE', 161);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 162, 'TESTED', 'PRINTABLE', 162);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 163, 'TESTED', 'PRINTABLE', 163);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 164, 'TESTED', 'PRINTABLE', 164);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 165, 'TESTED', 'PRINTABLE', 165);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 166, 'TESTED', 'PRINTABLE', 166);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 167, 'TESTED', 'PRINTABLE', 167);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 168, 'TESTED', 'PRINTABLE', 168);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 169, 'TESTED', 'PRINTABLE', 169);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 170, 'TESTED', 'PRINTABLE', 170);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 171, 'TESTED', 'PRINTABLE', 171);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 172, 'TESTED', 'PRINTABLE', 172);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 173, 'TESTED', 'PRINTABLE', 173);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 174, 'TESTED', 'PRINTABLE', 174);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 175, 'TESTED', 'PRINTABLE', 175);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 176, 'TESTED', 'PRINTABLE', 176);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 177, 'TESTED', 'PRINTABLE', 177);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 178, 'TESTED', 'PRINTABLE', 178);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 179, 'TESTED', 'PRINTABLE', 179);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 180, 'TESTED', 'PRINTABLE', 180);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 181, 'TESTED', 'PRINTABLE', 181);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 182, 'TESTED', 'PRINTABLE', 182);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 183, 'TESTED', 'PRINTABLE', 183);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 184, 'TESTED', 'PRINTABLE', 184);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 185, 'TESTED', 'PRINTABLE', 185);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 186, 'TESTED', 'PRINTABLE', 186);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 187, 'TESTED', 'PRINTABLE', 187);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 188, 'TESTED', 'PRINTABLE', 188);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 189, 'TESTED', 'PRINTABLE', 189);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 190, 'TESTED', 'PRINTABLE', 190);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 191, 'TESTED', 'PRINTABLE', 191);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 192, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 193, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 194, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 195, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 196, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 197, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 198, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 199, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 200, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 201, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 202, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 203, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 204, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 205, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 206, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 207, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 208, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 209, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 210, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 211, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 212, 'TESTED', 'PRINTABLE', 1, 'Printable quote: cannot be typed from the keyboard, but can be put in string variables.');
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 213, 'TESTED', 'PRINTABLE', 1, 2);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 214, 'TESTED', 'PRINTABLE', 1, 3);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 215, 'TESTED', 'PRINTABLE', 1, 4);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 216, 'TESTED', 'PRINTABLE', 1, 5);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 217, 'TESTED', 'PRINTABLE', 1, 6);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 218, 'TESTED', 'PRINTABLE', 1, 7);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 219, 'TESTED', 'PRINTABLE', 1, 8);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 220, 'TESTED', 'PRINTABLE', 1, 9);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 221, 'TESTED', 'PRINTABLE', 1, 10);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 222, 'TESTED', 'PRINTABLE', 1, 11);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 223, 'TESTED', 'PRINTABLE', 1, 12);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 224, 'TESTED', 'PRINTABLE', 1, 13);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 225, 'TESTED', 'PRINTABLE', 1, 14);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 226, 'TESTED', 'PRINTABLE', 1, 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 227, 'TESTED', 'PRINTABLE', 1, 16);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 228, 'TESTED', 'PRINTABLE', 1, 17);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 229, 'TESTED', 'PRINTABLE', 1, 18);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 230, 'TESTED', 'PRINTABLE', 1, 19);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 231, 'TESTED', 'PRINTABLE', 1, 20);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 232, 'TESTED', 'PRINTABLE', 1, 21);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 233, 'TESTED', 'PRINTABLE', 1, 22);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 234, 'TESTED', 'PRINTABLE', 1, 23);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 235, 'TESTED', 'PRINTABLE', 1, 24);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 236, 'TESTED', 'PRINTABLE', 1, 25);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 237, 'TESTED', 'PRINTABLE', 1, 26);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 238, 'TESTED', 'PRINTABLE', 1, 27);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 239, 'TESTED', 'PRINTABLE', 1, 28);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 240, 'TESTED', 'PRINTABLE', 1, 29);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 241, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 242, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 243, 'TESTED', 'PRINTABLE', 1, 30);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 244, 'TESTED', 'PRINTABLE', 1, 31);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 245, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 246, 'TESTED', 'PRINTABLE', 1, 32);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 247, 'TESTED', 'PRINTABLE', 1, 33);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 248, 'TESTED', 'PRINTABLE', 1, 34);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 249, 'TESTED', 'PRINTABLE', 1, 35);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 250, 'TESTED', 'PRINTABLE', 1, 36);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 251, 'TESTED', 'PRINTABLE', 1, 37);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 252, 'TESTED', 'PRINTABLE', 1, 38);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 253, 'TESTED', 'PRINTABLE', 1, 39);
-INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 254, 'TESTED', 'PRINTABLE', 1, 40);
-INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 255, 'TESTED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (1, 1, '"', 'String delimiter. A typed quote is stored in the program as $01 (checked on an emulator: 10 PRINT "ABC" is stored as $00 $0A $F4 $01 $26 $27 $28 $01 $76), although the token table of the manual lists $D4. $01 is not printable; the printable quote is code $D4.', 'INFERRED');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (1, '01', 'INFERRED');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (2, 1, 'THEN', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (2, 'D5', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (3, 1, 'TO', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (3, 'D6', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (4, 1, ';', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (4, 'D7', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (5, 1, ',', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (5, 'D8', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (6, 1, ')', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (6, 'D9', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (7, 1, '(', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (7, 'DA', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (8, 1, 'NOT', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (8, 'DB', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (9, 1, '-', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (9, 'DC', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (10, 1, '+', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (10, 'DD', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (11, 1, '*', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (11, 'DE', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (12, 1, '/', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (12, 'DF', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (13, 1, 'AND', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (13, 'E0', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (14, 1, 'OR', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (14, 'E1', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (15, 1, '**', 'Multi-character operator reduced to a single code.', 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (15, 'E2', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (16, 1, '=', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (16, 'E3', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (17, 1, '>', 'Appendix II of the manual swaps > and <. [3]', 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (17, 'E4', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (18, 1, '<', 'Appendix II of the manual swaps > and <. [3]', 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (18, 'E5', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (19, 1, 'LIST', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (19, 'E6', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (20, 1, 'RETURN', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (20, 'E7', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (21, 1, 'CLS', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (21, 'E8', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (22, 1, 'DIM', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (22, 'E9', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (23, 1, 'SAVE', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (23, 'EA', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (24, 1, 'FOR', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (24, 'EB', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (25, 1, 'GO TO', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (25, 'EC', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (26, 1, 'POKE', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (26, 'ED', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (27, 1, 'INPUT', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (27, 'EE', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (28, 1, 'RANDOMISE', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (28, 'EF', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (29, 1, 'LET', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (29, 'F0', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (30, 1, 'NEXT', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (30, 'F3', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (31, 1, 'PRINT', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (31, 'F4', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (32, 1, 'NEW', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (32, 'F6', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (33, 1, 'RUN', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (33, 'F7', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (34, 1, 'STOP', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (34, 'F8', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (35, 1, 'CONTINUE', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (35, 'F9', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (36, 1, 'IF', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (36, 'FA', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (37, 1, 'GO SUB', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (37, 'FB', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (38, 1, 'LOAD', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (38, 'FC', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (39, 1, 'CLEAR', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (39, 'FD', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (40, 1, 'REM', NULL, 'MANUAL');
+INSERT INTO token (keyword_id, hex_value, evidence) VALUES (40, 'FE', 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (41, 1, 'ABS', NULL, 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (42, 1, 'CHR$', NULL, 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (43, 1, 'CODE', NULL, 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (44, 1, 'PEEK', NULL, 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (45, 1, 'RND', NULL, 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (46, 1, 'STR$', NULL, 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (47, 1, 'TL$', NULL, 'MANUAL');
+INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (48, 1, 'USR', NULL, 'MANUAL');
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 0, 'INFERRED', 'PRINTABLE', 0);
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action, notes) VALUES (1, 1, 'INFERRED', 'CONTROL', 'Quote', 'Ends a string', 'PRINT CHR$(1) prints nothing. It is also the byte with which typed quotes are stored in the program. The printable quote is code $D4.');
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 2, 'INFERRED', 'PRINTABLE', 2);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 3, 'INFERRED', 'PRINTABLE', 3);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 4, 'INFERRED', 'PRINTABLE', 4);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 5, 'INFERRED', 'PRINTABLE', 5);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 6, 'INFERRED', 'PRINTABLE', 6);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 7, 'INFERRED', 'PRINTABLE', 7);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 8, 'INFERRED', 'PRINTABLE', 8);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 9, 'INFERRED', 'PRINTABLE', 9);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 10, 'INFERRED', 'PRINTABLE', 10);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 11, 'INFERRED', 'PRINTABLE', 11);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 12, 'INFERRED', 'PRINTABLE', 12);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 13, 'INFERRED', 'PRINTABLE', 13);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 14, 'INFERRED', 'PRINTABLE', 14);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 15, 'INFERRED', 'PRINTABLE', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 16, 'INFERRED', 'PRINTABLE', 16);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 17, 'INFERRED', 'PRINTABLE', 17);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 18, 'INFERRED', 'PRINTABLE', 18);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 19, 'INFERRED', 'PRINTABLE', 19);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 20, 'INFERRED', 'PRINTABLE', 20);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 21, 'INFERRED', 'PRINTABLE', 21);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 22, 'INFERRED', 'PRINTABLE', 22);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 23, 'INFERRED', 'PRINTABLE', 23);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 24, 'INFERRED', 'PRINTABLE', 24);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 25, 'INFERRED', 'PRINTABLE', 25);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 26, 'INFERRED', 'PRINTABLE', 26);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 27, 'INFERRED', 'PRINTABLE', 27);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 28, 'INFERRED', 'PRINTABLE', 28);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 29, 'INFERRED', 'PRINTABLE', 29);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 30, 'INFERRED', 'PRINTABLE', 30);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 31, 'INFERRED', 'PRINTABLE', 31);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 32, 'INFERRED', 'PRINTABLE', 32);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 33, 'INFERRED', 'PRINTABLE', 33);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 34, 'INFERRED', 'PRINTABLE', 34);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 35, 'INFERRED', 'PRINTABLE', 35);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 36, 'INFERRED', 'PRINTABLE', 36);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 37, 'INFERRED', 'PRINTABLE', 37);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 38, 'INFERRED', 'PRINTABLE', 38);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 39, 'INFERRED', 'PRINTABLE', 39);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 40, 'INFERRED', 'PRINTABLE', 40);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 41, 'INFERRED', 'PRINTABLE', 41);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 42, 'INFERRED', 'PRINTABLE', 42);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 43, 'INFERRED', 'PRINTABLE', 43);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 44, 'INFERRED', 'PRINTABLE', 44);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 45, 'INFERRED', 'PRINTABLE', 45);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 46, 'INFERRED', 'PRINTABLE', 46);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 47, 'INFERRED', 'PRINTABLE', 47);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 48, 'INFERRED', 'PRINTABLE', 48);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 49, 'INFERRED', 'PRINTABLE', 49);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 50, 'INFERRED', 'PRINTABLE', 50);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 51, 'INFERRED', 'PRINTABLE', 51);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 52, 'INFERRED', 'PRINTABLE', 52);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 53, 'INFERRED', 'PRINTABLE', 53);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 54, 'INFERRED', 'PRINTABLE', 54);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 55, 'INFERRED', 'PRINTABLE', 55);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 56, 'INFERRED', 'PRINTABLE', 56);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 57, 'INFERRED', 'PRINTABLE', 57);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 58, 'INFERRED', 'PRINTABLE', 58);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 59, 'INFERRED', 'PRINTABLE', 59);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 60, 'INFERRED', 'PRINTABLE', 60);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 61, 'INFERRED', 'PRINTABLE', 61);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 62, 'INFERRED', 'PRINTABLE', 62);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 63, 'INFERRED', 'PRINTABLE', 63);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 64, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 65, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 66, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 67, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 68, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 69, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 70, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 71, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 72, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 73, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 74, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 75, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 76, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 77, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 78, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 79, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 80, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 81, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 82, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 83, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 84, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 85, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 86, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 87, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 88, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 89, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 90, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 91, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 92, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 93, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 94, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 95, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 96, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 97, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 98, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 99, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 100, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 101, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 102, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 103, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 104, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 105, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 106, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 107, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 108, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 109, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 110, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 111, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action) VALUES (1, 112, 'MANUAL', 'CONTROL', 'Cursor up', 'Line editor: chooses the preceding line');
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action) VALUES (1, 113, 'MANUAL', 'CONTROL', 'Cursor down', 'Line editor: chooses the next line');
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action) VALUES (1, 114, 'MANUAL', 'CONTROL', 'Cursor left', 'Line editor: moves the cursor left');
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action) VALUES (1, 115, 'MANUAL', 'CONTROL', 'Cursor right', 'Line editor: moves the cursor right');
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action) VALUES (1, 116, 'MANUAL', 'CONTROL', 'HOME', 'Line editor: chooses no line (line 0)');
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action) VALUES (1, 117, 'MANUAL', 'CONTROL', 'EDIT', 'Line editor: brings the chosen line back for editing');
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action, screen_code) VALUES (1, 118, 'INFERRED', 'CONTROL', 'NEWLINE', 'Ends a program line', 118);
+INSERT INTO character_code (layer_id, code, evidence, kind, name, action) VALUES (1, 119, 'MANUAL', 'CONTROL', 'RUBOUT', 'Line editor: deletes the symbol to the left of the cursor');
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 120, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 121, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 122, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 123, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 124, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 125, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 126, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 127, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 128, 'INFERRED', 'PRINTABLE', 128);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 129, 'INFERRED', 'PRINTABLE', 129);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 130, 'INFERRED', 'PRINTABLE', 130);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 131, 'INFERRED', 'PRINTABLE', 131);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 132, 'INFERRED', 'PRINTABLE', 132);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 133, 'INFERRED', 'PRINTABLE', 133);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 134, 'INFERRED', 'PRINTABLE', 134);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 135, 'INFERRED', 'PRINTABLE', 135);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 136, 'INFERRED', 'PRINTABLE', 136);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 137, 'INFERRED', 'PRINTABLE', 137);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 138, 'INFERRED', 'PRINTABLE', 138);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 139, 'INFERRED', 'PRINTABLE', 139);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 140, 'INFERRED', 'PRINTABLE', 140);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 141, 'INFERRED', 'PRINTABLE', 141);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 142, 'INFERRED', 'PRINTABLE', 142);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 143, 'INFERRED', 'PRINTABLE', 143);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 144, 'INFERRED', 'PRINTABLE', 144);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 145, 'INFERRED', 'PRINTABLE', 145);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 146, 'INFERRED', 'PRINTABLE', 146);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 147, 'INFERRED', 'PRINTABLE', 147);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 148, 'INFERRED', 'PRINTABLE', 148);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 149, 'INFERRED', 'PRINTABLE', 149);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 150, 'INFERRED', 'PRINTABLE', 150);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 151, 'INFERRED', 'PRINTABLE', 151);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 152, 'INFERRED', 'PRINTABLE', 152);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 153, 'INFERRED', 'PRINTABLE', 153);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 154, 'INFERRED', 'PRINTABLE', 154);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 155, 'INFERRED', 'PRINTABLE', 155);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 156, 'INFERRED', 'PRINTABLE', 156);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 157, 'INFERRED', 'PRINTABLE', 157);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 158, 'INFERRED', 'PRINTABLE', 158);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 159, 'INFERRED', 'PRINTABLE', 159);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 160, 'INFERRED', 'PRINTABLE', 160);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 161, 'INFERRED', 'PRINTABLE', 161);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 162, 'INFERRED', 'PRINTABLE', 162);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 163, 'INFERRED', 'PRINTABLE', 163);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 164, 'INFERRED', 'PRINTABLE', 164);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 165, 'INFERRED', 'PRINTABLE', 165);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 166, 'INFERRED', 'PRINTABLE', 166);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 167, 'INFERRED', 'PRINTABLE', 167);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 168, 'INFERRED', 'PRINTABLE', 168);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 169, 'INFERRED', 'PRINTABLE', 169);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 170, 'INFERRED', 'PRINTABLE', 170);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 171, 'INFERRED', 'PRINTABLE', 171);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 172, 'INFERRED', 'PRINTABLE', 172);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 173, 'INFERRED', 'PRINTABLE', 173);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 174, 'INFERRED', 'PRINTABLE', 174);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 175, 'INFERRED', 'PRINTABLE', 175);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 176, 'INFERRED', 'PRINTABLE', 176);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 177, 'INFERRED', 'PRINTABLE', 177);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 178, 'INFERRED', 'PRINTABLE', 178);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 179, 'INFERRED', 'PRINTABLE', 179);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 180, 'INFERRED', 'PRINTABLE', 180);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 181, 'INFERRED', 'PRINTABLE', 181);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 182, 'INFERRED', 'PRINTABLE', 182);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 183, 'INFERRED', 'PRINTABLE', 183);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 184, 'INFERRED', 'PRINTABLE', 184);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 185, 'INFERRED', 'PRINTABLE', 185);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 186, 'INFERRED', 'PRINTABLE', 186);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 187, 'INFERRED', 'PRINTABLE', 187);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 188, 'INFERRED', 'PRINTABLE', 188);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 189, 'INFERRED', 'PRINTABLE', 189);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 190, 'INFERRED', 'PRINTABLE', 190);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code) VALUES (1, 191, 'INFERRED', 'PRINTABLE', 191);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 192, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 193, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 194, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 195, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 196, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 197, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 198, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 199, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 200, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 201, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 202, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 203, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 204, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 205, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 206, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 207, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 208, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 209, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 210, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 211, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, screen_code, notes) VALUES (1, 212, 'INFERRED', 'PRINTABLE', 1, 'Printable quote: cannot be typed from the keyboard, but can be put in string variables.');
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 213, 'INFERRED', 'PRINTABLE', 1, 2);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 214, 'INFERRED', 'PRINTABLE', 1, 3);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 215, 'INFERRED', 'PRINTABLE', 1, 4);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 216, 'INFERRED', 'PRINTABLE', 1, 5);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 217, 'INFERRED', 'PRINTABLE', 1, 6);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 218, 'INFERRED', 'PRINTABLE', 1, 7);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 219, 'INFERRED', 'PRINTABLE', 1, 8);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 220, 'INFERRED', 'PRINTABLE', 1, 9);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 221, 'INFERRED', 'PRINTABLE', 1, 10);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 222, 'INFERRED', 'PRINTABLE', 1, 11);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 223, 'INFERRED', 'PRINTABLE', 1, 12);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 224, 'INFERRED', 'PRINTABLE', 1, 13);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 225, 'INFERRED', 'PRINTABLE', 1, 14);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 226, 'INFERRED', 'PRINTABLE', 1, 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 227, 'INFERRED', 'PRINTABLE', 1, 16);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 228, 'INFERRED', 'PRINTABLE', 1, 17);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 229, 'INFERRED', 'PRINTABLE', 1, 18);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 230, 'INFERRED', 'PRINTABLE', 1, 19);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 231, 'INFERRED', 'PRINTABLE', 1, 20);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 232, 'INFERRED', 'PRINTABLE', 1, 21);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 233, 'INFERRED', 'PRINTABLE', 1, 22);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 234, 'INFERRED', 'PRINTABLE', 1, 23);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 235, 'INFERRED', 'PRINTABLE', 1, 24);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 236, 'INFERRED', 'PRINTABLE', 1, 25);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 237, 'INFERRED', 'PRINTABLE', 1, 26);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 238, 'INFERRED', 'PRINTABLE', 1, 27);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 239, 'INFERRED', 'PRINTABLE', 1, 28);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 240, 'INFERRED', 'PRINTABLE', 1, 29);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 241, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 242, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 243, 'INFERRED', 'PRINTABLE', 1, 30);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 244, 'INFERRED', 'PRINTABLE', 1, 31);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 245, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 246, 'INFERRED', 'PRINTABLE', 1, 32);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 247, 'INFERRED', 'PRINTABLE', 1, 33);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 248, 'INFERRED', 'PRINTABLE', 1, 34);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 249, 'INFERRED', 'PRINTABLE', 1, 35);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 250, 'INFERRED', 'PRINTABLE', 1, 36);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 251, 'INFERRED', 'PRINTABLE', 1, 37);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 252, 'INFERRED', 'PRINTABLE', 1, 38);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 253, 'INFERRED', 'PRINTABLE', 1, 39);
+INSERT INTO character_code (layer_id, code, evidence, kind, is_token, keyword_id) VALUES (1, 254, 'INFERRED', 'PRINTABLE', 1, 40);
+INSERT INTO character_code (layer_id, code, evidence, kind, unused_behaviour, screen_code) VALUES (1, 255, 'INFERRED', 'UNUSED', 'DEFAULT_GLYPH', 15);
 INSERT INTO key_position_evidence (machine_id, evidence, source_id, notes) VALUES (1, 'DIAGRAM', 4, 'Drawing of the keyboard legends; positions read by eye from the picture, in quarter-unit steps (rows 2 and 3 are staggered by 0.25 and 0.5).');
-INSERT INTO key_code (layer_id, machine_id, operation, key, modifier, code, read_with, keyword_id, hw_x, hw_y, is_modifier, decoded_by, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'SHIFT', NULL, NULL, NULL, NULL, 0, 0, 1, 'ROM', 'Bit 0 of the first half-row (port $FEFE). The routine folds it into the result: it selects the second half of the key table [2].', 0, 3, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'Z', 'Keyboard routine of the ROM, then the editor', 1, 0, 0, 'ROM', NULL, 'L mode', 63, NULL, NULL, 1, 3, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'Z', 'Keyboard routine of the ROM, then the editor', 1, 0, 0, 'ROM', NULL, 'K mode', 255, NULL, NULL, 1, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'Z', 'Keyboard routine of the ROM, then the editor', 1, 0, 0, 'ROM', 'SHIFT', 14, NULL, NULL, 1, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'X', 'Keyboard routine of the ROM, then the editor', 2, 0, 0, 'ROM', NULL, 'L mode', 61, NULL, NULL, 2, 3, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'X', 'Keyboard routine of the ROM, then the editor', 2, 0, 0, 'ROM', NULL, 'K mode', 253, 39, NULL, 2, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'X', 'Keyboard routine of the ROM, then the editor', 2, 0, 0, 'ROM', 'SHIFT', 215, 4, NULL, 2, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'C', 'Keyboard routine of the ROM, then the editor', 3, 0, 0, 'ROM', NULL, 'L mode', 40, NULL, NULL, 3, 3, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'C', 'Keyboard routine of the ROM, then the editor', 3, 0, 0, 'ROM', NULL, 'K mode', 232, 21, NULL, 3, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'C', 'Keyboard routine of the ROM, then the editor', 3, 0, 0, 'ROM', 'SHIFT', 15, NULL, NULL, 3, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'V', 'Keyboard routine of the ROM, then the editor', 4, 0, 0, 'ROM', NULL, 'L mode', 59, NULL, NULL, 4, 3, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'V', 'Keyboard routine of the ROM, then the editor', 4, 0, 0, 'ROM', NULL, 'K mode', 251, 37, NULL, 4, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'V', 'Keyboard routine of the ROM, then the editor', 4, 0, 0, 'ROM', 'SHIFT', 223, 12, NULL, 4, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'A', 'Keyboard routine of the ROM, then the editor', 0, 1, 0, 'ROM', NULL, 'L mode', 38, NULL, NULL, 0.5, 2, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'A', 'Keyboard routine of the ROM, then the editor', 0, 1, 0, 'ROM', NULL, 'K mode', 230, 19, NULL, 0.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'A', 'Keyboard routine of the ROM, then the editor', 0, 1, 0, 'ROM', 'SHIFT', 9, NULL, 'Graphic character.', 0.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'S', 'Keyboard routine of the ROM, then the editor', 1, 1, 0, 'ROM', NULL, 'L mode', 56, NULL, NULL, 1.5, 2, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'S', 'Keyboard routine of the ROM, then the editor', 1, 1, 0, 'ROM', NULL, 'K mode', 248, 34, NULL, 1.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'S', 'Keyboard routine of the ROM, then the editor', 1, 1, 0, 'ROM', 'SHIFT', 8, NULL, 'Graphic character.', 1.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'D', 'Keyboard routine of the ROM, then the editor', 2, 1, 0, 'ROM', NULL, 'L mode', 41, NULL, NULL, 2.5, 2, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'D', 'Keyboard routine of the ROM, then the editor', 2, 1, 0, 'ROM', NULL, 'K mode', 233, 22, NULL, 2.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'D', 'Keyboard routine of the ROM, then the editor', 2, 1, 0, 'ROM', 'SHIFT', 6, NULL, 'Graphic character.', 2.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'F', 'Keyboard routine of the ROM, then the editor', 3, 1, 0, 'ROM', NULL, 'L mode', 43, NULL, NULL, 3.5, 2, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'F', 'Keyboard routine of the ROM, then the editor', 3, 1, 0, 'ROM', NULL, 'K mode', 235, 24, NULL, 3.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'F', 'Keyboard routine of the ROM, then the editor', 3, 1, 0, 'ROM', 'SHIFT', 7, NULL, 'Graphic character.', 3.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'G', 'Keyboard routine of the ROM, then the editor', 4, 1, 0, 'ROM', NULL, 'L mode', 44, NULL, NULL, 4.5, 2, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'G', 'Keyboard routine of the ROM, then the editor', 4, 1, 0, 'ROM', NULL, 'K mode', 236, 25, NULL, 4.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'G', 'Keyboard routine of the ROM, then the editor', 4, 1, 0, 'ROM', 'SHIFT', 11, NULL, 'Graphic character.', 4.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'Q', 'Keyboard routine of the ROM, then the editor', 0, 2, 0, 'ROM', NULL, 'L mode', 54, NULL, NULL, 0.25, 1, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'Q', 'Keyboard routine of the ROM, then the editor', 0, 2, 0, 'ROM', NULL, 'K mode', 246, 32, NULL, 0.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'Q', 'Keyboard routine of the ROM, then the editor', 0, 2, 0, 'ROM', 'SHIFT', 2, NULL, 'Graphic character.', 0.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'W', 'Keyboard routine of the ROM, then the editor', 1, 2, 0, 'ROM', NULL, 'L mode', 60, NULL, NULL, 1.25, 1, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'W', 'Keyboard routine of the ROM, then the editor', 1, 2, 0, 'ROM', NULL, 'K mode', 252, 38, NULL, 1.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'W', 'Keyboard routine of the ROM, then the editor', 1, 2, 0, 'ROM', 'SHIFT', 3, NULL, 'Graphic character.', 1.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'E', 'Keyboard routine of the ROM, then the editor', 2, 2, 0, 'ROM', NULL, 'L mode', 42, NULL, NULL, 2.25, 1, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'E', 'Keyboard routine of the ROM, then the editor', 2, 2, 0, 'ROM', NULL, 'K mode', 234, 23, NULL, 2.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'E', 'Keyboard routine of the ROM, then the editor', 2, 2, 0, 'ROM', 'SHIFT', 4, NULL, 'Graphic character.', 2.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'R', 'Keyboard routine of the ROM, then the editor', 3, 2, 0, 'ROM', NULL, 'L mode', 55, NULL, NULL, 3.25, 1, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'R', 'Keyboard routine of the ROM, then the editor', 3, 2, 0, 'ROM', NULL, 'K mode', 247, 33, NULL, 3.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'R', 'Keyboard routine of the ROM, then the editor', 3, 2, 0, 'ROM', 'SHIFT', 5, NULL, 'Graphic character.', 3.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'T', 'Keyboard routine of the ROM, then the editor', 4, 2, 0, 'ROM', NULL, 'L mode', 57, NULL, NULL, 4.25, 1, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'T', 'Keyboard routine of the ROM, then the editor', 4, 2, 0, 'ROM', NULL, 'K mode', 249, 35, NULL, 4.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'T', 'Keyboard routine of the ROM, then the editor', 4, 2, 0, 'ROM', 'SHIFT', 10, NULL, 'Graphic character.', 4.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '1', 'Keyboard routine of the ROM, then the editor', 0, 3, 0, 'ROM', NULL, 29, NULL, NULL, 0, 0, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '1', 'Keyboard routine of the ROM, then the editor', 0, 3, 0, 'ROM', 'SHIFT', 219, 8, NULL, 0, 0, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '2', 'Keyboard routine of the ROM, then the editor', 1, 3, 0, 'ROM', NULL, 30, NULL, NULL, 1, 0, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '2', 'Keyboard routine of the ROM, then the editor', 1, 3, 0, 'ROM', 'SHIFT', 224, 13, NULL, 1, 0, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '3', 'Keyboard routine of the ROM, then the editor', 2, 3, 0, 'ROM', NULL, 31, NULL, NULL, 2, 0, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '3', 'Keyboard routine of the ROM, then the editor', 2, 3, 0, 'ROM', 'SHIFT', 213, 2, NULL, 2, 0, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '4', 'Keyboard routine of the ROM, then the editor', 3, 3, 0, 'ROM', NULL, 32, NULL, NULL, 3, 0, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '4', 'Keyboard routine of the ROM, then the editor', 3, 3, 0, 'ROM', 'SHIFT', 214, 3, NULL, 3, 0, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '5', 'Keyboard routine of the ROM, then the editor', 4, 3, 0, 'ROM', NULL, 33, NULL, NULL, 4, 0, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '5', 'Keyboard routine of the ROM, then the editor', 4, 3, 0, 'ROM', 'SHIFT', 114, NULL, 'Editing key: cursor left.', 4, 0, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '0', 'Keyboard routine of the ROM, then the editor', 0, 4, 0, 'ROM', NULL, 28, NULL, NULL, 9, 0, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '0', 'Keyboard routine of the ROM, then the editor', 0, 4, 0, 'ROM', 'SHIFT', 119, NULL, 'Editing key: rubout.', 9, 0, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '9', 'Keyboard routine of the ROM, then the editor', 1, 4, 0, 'ROM', NULL, 37, NULL, NULL, 8, 0, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '9', 'Keyboard routine of the ROM, then the editor', 1, 4, 0, 'ROM', 'SHIFT', 116, NULL, 'Editing key: home.', 8, 0, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '8', 'Keyboard routine of the ROM, then the editor', 2, 4, 0, 'ROM', NULL, 36, NULL, NULL, 7, 0, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '8', 'Keyboard routine of the ROM, then the editor', 2, 4, 0, 'ROM', 'SHIFT', 115, NULL, 'Editing key: cursor right.', 7, 0, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '7', 'Keyboard routine of the ROM, then the editor', 3, 4, 0, 'ROM', NULL, 35, NULL, NULL, 6, 0, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '7', 'Keyboard routine of the ROM, then the editor', 3, 4, 0, 'ROM', 'SHIFT', 112, NULL, 'Editing key: cursor up.', 6, 0, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '6', 'Keyboard routine of the ROM, then the editor', 4, 4, 0, 'ROM', NULL, 34, NULL, NULL, 5, 0, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '6', 'Keyboard routine of the ROM, then the editor', 4, 4, 0, 'ROM', 'SHIFT', 113, NULL, 'Editing key: cursor down.', 5, 0, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'P', 'Keyboard routine of the ROM, then the editor', 0, 5, 0, 'ROM', NULL, 'L mode', 53, NULL, NULL, 9.25, 1, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'P', 'Keyboard routine of the ROM, then the editor', 0, 5, 0, 'ROM', NULL, 'K mode', 245, NULL, NULL, 9.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'P', 'Keyboard routine of the ROM, then the editor', 0, 5, 0, 'ROM', 'SHIFT', 222, 11, NULL, 9.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'O', 'Keyboard routine of the ROM, then the editor', 1, 5, 0, 'ROM', NULL, 'L mode', 52, NULL, NULL, 8.25, 1, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'O', 'Keyboard routine of the ROM, then the editor', 1, 5, 0, 'ROM', NULL, 'K mode', 244, 31, NULL, 8.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'O', 'Keyboard routine of the ROM, then the editor', 1, 5, 0, 'ROM', 'SHIFT', 217, 6, NULL, 8.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'I', 'Keyboard routine of the ROM, then the editor', 2, 5, 0, 'ROM', NULL, 'L mode', 46, NULL, NULL, 7.25, 1, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'I', 'Keyboard routine of the ROM, then the editor', 2, 5, 0, 'ROM', NULL, 'K mode', 238, 27, NULL, 7.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'I', 'Keyboard routine of the ROM, then the editor', 2, 5, 0, 'ROM', 'SHIFT', 218, 7, NULL, 7.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'U', 'Keyboard routine of the ROM, then the editor', 3, 5, 0, 'ROM', NULL, 'L mode', 58, NULL, NULL, 6.25, 1, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'U', 'Keyboard routine of the ROM, then the editor', 3, 5, 0, 'ROM', NULL, 'K mode', 250, 36, NULL, 6.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'U', 'Keyboard routine of the ROM, then the editor', 3, 5, 0, 'ROM', 'SHIFT', 13, NULL, NULL, 6.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'Y', 'Keyboard routine of the ROM, then the editor', 4, 5, 0, 'ROM', NULL, 'L mode', 62, NULL, NULL, 5.25, 1, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'Y', 'Keyboard routine of the ROM, then the editor', 4, 5, 0, 'ROM', NULL, 'K mode', 254, 40, NULL, 5.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'Y', 'Keyboard routine of the ROM, then the editor', 4, 5, 0, 'ROM', 'SHIFT', 1, 1, NULL, 5.25, 1, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'NEWLINE', 'Keyboard routine of the ROM, then the editor', 0, 6, 0, 'ROM', NULL, 118, NULL, 'NEWLINE: ends and enters the line.', 9.5, 2, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'NEWLINE', 'Keyboard routine of the ROM, then the editor', 0, 6, 0, 'ROM', 'SHIFT', 117, NULL, 'Editing key: edit.', 9.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'L', 'Keyboard routine of the ROM, then the editor', 1, 6, 0, 'ROM', NULL, 'L mode', 49, NULL, NULL, 8.5, 2, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'L', 'Keyboard routine of the ROM, then the editor', 1, 6, 0, 'ROM', NULL, 'K mode', 241, NULL, NULL, 8.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'L', 'Keyboard routine of the ROM, then the editor', 1, 6, 0, 'ROM', 'SHIFT', 227, 16, NULL, 8.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'K', 'Keyboard routine of the ROM, then the editor', 2, 6, 0, 'ROM', NULL, 'L mode', 48, NULL, NULL, 7.5, 2, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'K', 'Keyboard routine of the ROM, then the editor', 2, 6, 0, 'ROM', NULL, 'K mode', 240, 29, NULL, 7.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'K', 'Keyboard routine of the ROM, then the editor', 2, 6, 0, 'ROM', 'SHIFT', 221, 10, NULL, 7.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'J', 'Keyboard routine of the ROM, then the editor', 3, 6, 0, 'ROM', NULL, 'L mode', 47, NULL, NULL, 6.5, 2, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'J', 'Keyboard routine of the ROM, then the editor', 3, 6, 0, 'ROM', NULL, 'K mode', 239, 28, NULL, 6.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'J', 'Keyboard routine of the ROM, then the editor', 3, 6, 0, 'ROM', 'SHIFT', 220, 9, NULL, 6.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'H', 'Keyboard routine of the ROM, then the editor', 4, 6, 0, 'ROM', NULL, 'L mode', 45, NULL, NULL, 5.5, 2, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'H', 'Keyboard routine of the ROM, then the editor', 4, 6, 0, 'ROM', NULL, 'K mode', 237, 26, NULL, 5.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'H', 'Keyboard routine of the ROM, then the editor', 4, 6, 0, 'ROM', 'SHIFT', 226, 15, NULL, 5.5, 2, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'SPACE', 'Keyboard routine of the ROM, then the editor', 0, 7, 0, 'ROM', NULL, 0, NULL, 'Space.', 9, 3, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'SPACE', 'Keyboard routine of the ROM, then the editor', 0, 7, 0, 'ROM', 'SHIFT', 12, NULL, 'UK currency symbol (pound sign).', 9, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '.', 'Keyboard routine of the ROM, then the editor', 1, 7, 0, 'ROM', NULL, 27, NULL, NULL, 8, 3, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', '.', 'Keyboard routine of the ROM, then the editor', 1, 7, 0, 'ROM', 'SHIFT', 216, 5, NULL, 8, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'M', 'Keyboard routine of the ROM, then the editor', 2, 7, 0, 'ROM', NULL, 'L mode', 50, NULL, NULL, 7, 3, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'M', 'Keyboard routine of the ROM, then the editor', 2, 7, 0, 'ROM', NULL, 'K mode', 242, NULL, NULL, 7, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'M', 'Keyboard routine of the ROM, then the editor', 2, 7, 0, 'ROM', 'SHIFT', 228, 17, NULL, 7, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'N', 'Keyboard routine of the ROM, then the editor', 3, 7, 0, 'ROM', NULL, 'L mode', 51, NULL, NULL, 6, 3, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'N', 'Keyboard routine of the ROM, then the editor', 3, 7, 0, 'ROM', NULL, 'K mode', 243, 30, NULL, 6, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'N', 'Keyboard routine of the ROM, then the editor', 3, 7, 0, 'ROM', 'SHIFT', 229, 18, NULL, 6, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'B', 'Keyboard routine of the ROM, then the editor', 4, 7, 0, 'ROM', NULL, 'L mode', 39, NULL, NULL, 5, 3, 1);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'B', 'Keyboard routine of the ROM, then the editor', 4, 7, 0, 'ROM', NULL, 'K mode', 231, 20, NULL, 5, 3, 0);
-INSERT INTO key_code (layer_id, machine_id, operation, key, read_with, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'B', 'Keyboard routine of the ROM, then the editor', 4, 7, 0, 'ROM', 'SHIFT', 225, 14, NULL, 5, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, modifier, code, keyword_id, hw_x, hw_y, is_modifier, decoded_by, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'SHIFT', NULL, NULL, NULL, 0, 0, 1, 'ROM', 'Bit 0 of the first half-row (port $FEFE). The routine folds it into the result: it selects the second half of the key table [2].', 0, 3, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'Z', 1, 0, 0, 'ROM', NULL, 'L_MODE', 63, NULL, NULL, 1, 3, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'Z', 1, 0, 0, 'ROM', NULL, 'K_MODE', 255, NULL, NULL, 1, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'Z', 1, 0, 0, 'ROM', 'SHIFT', 14, NULL, NULL, 1, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'X', 2, 0, 0, 'ROM', NULL, 'L_MODE', 61, NULL, NULL, 2, 3, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'X', 2, 0, 0, 'ROM', NULL, 'K_MODE', 253, 39, NULL, 2, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'X', 2, 0, 0, 'ROM', 'SHIFT', 215, 4, NULL, 2, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'C', 3, 0, 0, 'ROM', NULL, 'L_MODE', 40, NULL, NULL, 3, 3, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'C', 3, 0, 0, 'ROM', NULL, 'K_MODE', 232, 21, NULL, 3, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'C', 3, 0, 0, 'ROM', 'SHIFT', 15, NULL, NULL, 3, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'V', 4, 0, 0, 'ROM', NULL, 'L_MODE', 59, NULL, NULL, 4, 3, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'V', 4, 0, 0, 'ROM', NULL, 'K_MODE', 251, 37, NULL, 4, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'V', 4, 0, 0, 'ROM', 'SHIFT', 223, 12, NULL, 4, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'A', 0, 1, 0, 'ROM', NULL, 'L_MODE', 38, NULL, NULL, 0.5, 2, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'A', 0, 1, 0, 'ROM', NULL, 'K_MODE', 230, 19, NULL, 0.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'A', 0, 1, 0, 'ROM', 'SHIFT', 9, NULL, 'Graphic character.', 0.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'S', 1, 1, 0, 'ROM', NULL, 'L_MODE', 56, NULL, NULL, 1.5, 2, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'S', 1, 1, 0, 'ROM', NULL, 'K_MODE', 248, 34, NULL, 1.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'S', 1, 1, 0, 'ROM', 'SHIFT', 8, NULL, 'Graphic character.', 1.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'D', 2, 1, 0, 'ROM', NULL, 'L_MODE', 41, NULL, NULL, 2.5, 2, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'D', 2, 1, 0, 'ROM', NULL, 'K_MODE', 233, 22, NULL, 2.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'D', 2, 1, 0, 'ROM', 'SHIFT', 6, NULL, 'Graphic character.', 2.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'F', 3, 1, 0, 'ROM', NULL, 'L_MODE', 43, NULL, NULL, 3.5, 2, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'F', 3, 1, 0, 'ROM', NULL, 'K_MODE', 235, 24, NULL, 3.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'F', 3, 1, 0, 'ROM', 'SHIFT', 7, NULL, 'Graphic character.', 3.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'G', 4, 1, 0, 'ROM', NULL, 'L_MODE', 44, NULL, NULL, 4.5, 2, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'G', 4, 1, 0, 'ROM', NULL, 'K_MODE', 236, 25, NULL, 4.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'G', 4, 1, 0, 'ROM', 'SHIFT', 11, NULL, 'Graphic character.', 4.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'Q', 0, 2, 0, 'ROM', NULL, 'L_MODE', 54, NULL, NULL, 0.25, 1, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'Q', 0, 2, 0, 'ROM', NULL, 'K_MODE', 246, 32, NULL, 0.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'Q', 0, 2, 0, 'ROM', 'SHIFT', 2, NULL, 'Graphic character.', 0.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'W', 1, 2, 0, 'ROM', NULL, 'L_MODE', 60, NULL, NULL, 1.25, 1, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'W', 1, 2, 0, 'ROM', NULL, 'K_MODE', 252, 38, NULL, 1.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'W', 1, 2, 0, 'ROM', 'SHIFT', 3, NULL, 'Graphic character.', 1.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'E', 2, 2, 0, 'ROM', NULL, 'L_MODE', 42, NULL, NULL, 2.25, 1, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'E', 2, 2, 0, 'ROM', NULL, 'K_MODE', 234, 23, NULL, 2.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'E', 2, 2, 0, 'ROM', 'SHIFT', 4, NULL, 'Graphic character.', 2.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'R', 3, 2, 0, 'ROM', NULL, 'L_MODE', 55, NULL, NULL, 3.25, 1, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'R', 3, 2, 0, 'ROM', NULL, 'K_MODE', 247, 33, NULL, 3.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'R', 3, 2, 0, 'ROM', 'SHIFT', 5, NULL, 'Graphic character.', 3.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'T', 4, 2, 0, 'ROM', NULL, 'L_MODE', 57, NULL, NULL, 4.25, 1, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'T', 4, 2, 0, 'ROM', NULL, 'K_MODE', 249, 35, NULL, 4.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'T', 4, 2, 0, 'ROM', 'SHIFT', 10, NULL, 'Graphic character.', 4.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '1', 0, 3, 0, 'ROM', NULL, 29, NULL, NULL, 0, 0, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '1', 0, 3, 0, 'ROM', 'SHIFT', 219, 8, NULL, 0, 0, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '2', 1, 3, 0, 'ROM', NULL, 30, NULL, NULL, 1, 0, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '2', 1, 3, 0, 'ROM', 'SHIFT', 224, 13, NULL, 1, 0, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '3', 2, 3, 0, 'ROM', NULL, 31, NULL, NULL, 2, 0, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '3', 2, 3, 0, 'ROM', 'SHIFT', 213, 2, NULL, 2, 0, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '4', 3, 3, 0, 'ROM', NULL, 32, NULL, NULL, 3, 0, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '4', 3, 3, 0, 'ROM', 'SHIFT', 214, 3, NULL, 3, 0, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '5', 4, 3, 0, 'ROM', NULL, 33, NULL, NULL, 4, 0, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '5', 4, 3, 0, 'ROM', 'SHIFT', 114, NULL, 'Editing key: cursor left.', 4, 0, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '0', 0, 4, 0, 'ROM', NULL, 28, NULL, NULL, 9, 0, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '0', 0, 4, 0, 'ROM', 'SHIFT', 119, NULL, 'Editing key: rubout.', 9, 0, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '9', 1, 4, 0, 'ROM', NULL, 37, NULL, NULL, 8, 0, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '9', 1, 4, 0, 'ROM', 'SHIFT', 116, NULL, 'Editing key: home.', 8, 0, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '8', 2, 4, 0, 'ROM', NULL, 36, NULL, NULL, 7, 0, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '8', 2, 4, 0, 'ROM', 'SHIFT', 115, NULL, 'Editing key: cursor right.', 7, 0, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '7', 3, 4, 0, 'ROM', NULL, 35, NULL, NULL, 6, 0, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '7', 3, 4, 0, 'ROM', 'SHIFT', 112, NULL, 'Editing key: cursor up.', 6, 0, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '6', 4, 4, 0, 'ROM', NULL, 34, NULL, NULL, 5, 0, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '6', 4, 4, 0, 'ROM', 'SHIFT', 113, NULL, 'Editing key: cursor down.', 5, 0, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'P', 0, 5, 0, 'ROM', NULL, 'L_MODE', 53, NULL, NULL, 9.25, 1, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'P', 0, 5, 0, 'ROM', NULL, 'K_MODE', 245, NULL, NULL, 9.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'P', 0, 5, 0, 'ROM', 'SHIFT', 222, 11, NULL, 9.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'O', 1, 5, 0, 'ROM', NULL, 'L_MODE', 52, NULL, NULL, 8.25, 1, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'O', 1, 5, 0, 'ROM', NULL, 'K_MODE', 244, 31, NULL, 8.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'O', 1, 5, 0, 'ROM', 'SHIFT', 217, 6, NULL, 8.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'I', 2, 5, 0, 'ROM', NULL, 'L_MODE', 46, NULL, NULL, 7.25, 1, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'I', 2, 5, 0, 'ROM', NULL, 'K_MODE', 238, 27, NULL, 7.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'I', 2, 5, 0, 'ROM', 'SHIFT', 218, 7, NULL, 7.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'U', 3, 5, 0, 'ROM', NULL, 'L_MODE', 58, NULL, NULL, 6.25, 1, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'U', 3, 5, 0, 'ROM', NULL, 'K_MODE', 250, 36, NULL, 6.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'U', 3, 5, 0, 'ROM', 'SHIFT', 13, NULL, NULL, 6.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'Y', 4, 5, 0, 'ROM', NULL, 'L_MODE', 62, NULL, NULL, 5.25, 1, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'Y', 4, 5, 0, 'ROM', NULL, 'K_MODE', 254, 40, NULL, 5.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'Y', 4, 5, 0, 'ROM', 'SHIFT', 1, 1, NULL, 5.25, 1, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'NEWLINE', 0, 6, 0, 'ROM', NULL, 118, NULL, 'NEWLINE: ends and enters the line.', 9.5, 2, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'NEWLINE', 0, 6, 0, 'ROM', 'SHIFT', 117, NULL, 'Editing key: edit.', 9.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'L', 1, 6, 0, 'ROM', NULL, 'L_MODE', 49, NULL, NULL, 8.5, 2, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'L', 1, 6, 0, 'ROM', NULL, 'K_MODE', 241, NULL, NULL, 8.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'L', 1, 6, 0, 'ROM', 'SHIFT', 227, 16, NULL, 8.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'K', 2, 6, 0, 'ROM', NULL, 'L_MODE', 48, NULL, NULL, 7.5, 2, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'K', 2, 6, 0, 'ROM', NULL, 'K_MODE', 240, 29, NULL, 7.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'K', 2, 6, 0, 'ROM', 'SHIFT', 221, 10, NULL, 7.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'J', 3, 6, 0, 'ROM', NULL, 'L_MODE', 47, NULL, NULL, 6.5, 2, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'J', 3, 6, 0, 'ROM', NULL, 'K_MODE', 239, 28, NULL, 6.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'J', 3, 6, 0, 'ROM', 'SHIFT', 220, 9, NULL, 6.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'H', 4, 6, 0, 'ROM', NULL, 'L_MODE', 45, NULL, NULL, 5.5, 2, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'H', 4, 6, 0, 'ROM', NULL, 'K_MODE', 237, 26, NULL, 5.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'H', 4, 6, 0, 'ROM', 'SHIFT', 226, 15, NULL, 5.5, 2, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'SPACE', 0, 7, 0, 'ROM', NULL, 0, NULL, 'Space.', 9, 3, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'SPACE', 0, 7, 0, 'ROM', 'SHIFT', 12, NULL, 'UK currency symbol (pound sign).', 9, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '.', 1, 7, 0, 'ROM', NULL, 27, NULL, NULL, 8, 3, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', '.', 1, 7, 0, 'ROM', 'SHIFT', 216, 5, NULL, 8, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'M', 2, 7, 0, 'ROM', NULL, 'L_MODE', 50, NULL, NULL, 7, 3, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'M', 2, 7, 0, 'ROM', NULL, 'K_MODE', 242, NULL, NULL, 7, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'M', 2, 7, 0, 'ROM', 'SHIFT', 228, 17, NULL, 7, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'N', 3, 7, 0, 'ROM', NULL, 'L_MODE', 51, NULL, NULL, 6, 3, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'N', 3, 7, 0, 'ROM', NULL, 'K_MODE', 243, 30, NULL, 6, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'N', 3, 7, 0, 'ROM', 'SHIFT', 229, 18, NULL, 6, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'B', 4, 7, 0, 'ROM', NULL, 'L_MODE', 39, NULL, NULL, 5, 3, 1);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, plane_state, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'B', 4, 7, 0, 'ROM', NULL, 'K_MODE', 231, 20, NULL, 5, 3, 0);
+INSERT INTO key_code (layer_id, machine_id, operation, evidence, key, hw_x, hw_y, is_modifier, decoded_by, modifier, code, keyword_id, notes, layout_x, layout_y, is_keycap) VALUES (1, 1, 'ADD', 'INFERRED', 'B', 4, 7, 0, 'ROM', 'SHIFT', 225, 14, NULL, 5, 3, 0);
 
-INSERT INTO editor_config (layer_id, position, code, name, editor_class, is_default, notes) VALUES (1, 1, 'LINE_EDITOR', 'Line editor', 'RECALL', 1, 'The same editor works in the input area for a command and for a program line.');
+INSERT INTO editor_config (layer_id, position, evidence, code, name, editor_class, is_default, notes) VALUES (1, 1, 'MANUAL', 'LINE_EDITOR', 'Line editor', 'RECALL', 1, 'The same editor works in the input area for a command and for a program line.');
 INSERT INTO editor_row (config_id, part, operation_id, position, key_code_id, key_text, notes, evidence, source_id, page) SELECT (SELECT id FROM editor_config WHERE layer_id = 1 AND code = 'LINE_EDITOR'), 'ENTRY', id, 1, (SELECT id FROM key_code WHERE layer_id = 1 AND key = '0' AND modifier = 'SHIFT'), NULL, 'RUBOUT.', 'MANUAL', 1, '104' FROM editor_operation WHERE code = 'DELETE_CHAR';
 INSERT INTO editor_row (config_id, part, operation_id, position, key_code_id, key_text, notes, evidence, source_id, page) SELECT (SELECT id FROM editor_config WHERE layer_id = 1 AND code = 'LINE_EDITOR'), 'ENTRY', id, 2, (SELECT id FROM key_code WHERE layer_id = 1 AND key = 'NEWLINE' AND modifier = 'SHIFT'), '[[SHIFT]] + [[NEWLINE]], [[NEWLINE]]', 'EDIT replaces the input line with a program line, or with an empty one if there is no program; NEWLINE then submits it.', 'MANUAL', 1, '105' FROM editor_operation WHERE code = 'CANCEL_LINE';
 INSERT INTO editor_row (config_id, part, operation_id, position, key_code_id, key_text, notes, evidence, source_id, page) SELECT (SELECT id FROM editor_config WHERE layer_id = 1 AND code = 'LINE_EDITOR'), 'ENTRY', id, 3, (SELECT id FROM key_code WHERE layer_id = 1 AND key = 'NEWLINE' AND modifier IS NULL), NULL, 'Ignored while the inverse S symbol (syntax error) is shown.', 'MANUAL', 1, '105' FROM editor_operation WHERE code = 'END_LINE';
@@ -880,9 +882,9 @@ INSERT INTO editor_row (config_id, part, operation_id, position, key_code_id, ke
 INSERT INTO editor_row (config_id, part, operation_id, position, key_code_id, key_text, notes, evidence, source_id, page) SELECT (SELECT id FROM editor_config WHERE layer_id = 1 AND code = 'LINE_EDITOR'), 'EDIT', id, 14, (SELECT id FROM key_code WHERE layer_id = 1 AND key = 'NEWLINE' AND modifier IS NULL), NULL, 'Ignored while the inverse S symbol is shown.', 'MANUAL', 1, '105' FROM editor_operation WHERE code = 'END_LINE';
 INSERT INTO editor_row (config_id, part, operation_id, position, key_code_id, key_text, notes, evidence, source_id, page) SELECT (SELECT id FROM editor_config WHERE layer_id = 1 AND code = 'LINE_EDITOR'), 'EDIT', id, 15, NULL, 'line number alone, [[NEWLINE]]', NULL, 'MANUAL', 1, '105' FROM editor_operation WHERE code = 'DELETE_LINE';
 -- LIST
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (1, 1, 'LIST', 1, 'Makes a line the current line and lists the program on the upper screen.', 'Can also be used in a program (tested on the machine). It is a system command: in a program it is executed and the run then stops, with no report. LIST n does not start the listing at line n: the automatic listing starts at the top line of the screen, unless the current line comes before it; if the current line does not appear on the screen, the top line moves down one line at a time until it does (inferred on our emulator for short programs).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (1, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (1, 1, 1, NULL, 'The current line is shown with an inverse > after its number in the listing; without an argument it is 0. If there is no such line, no line is marked. It is not the first line listed: it is not a range.', 'LIST n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (1, 1, 'LIST', 1, 'Makes a line the current line and lists the program on the upper screen.', 'Can also be used in a program (tested on the machine). It is a system command: in a program it is executed and the run then stops, with no report. LIST n does not start the listing at line n: the automatic listing starts at the top line of the screen, unless the current line comes before it; if the current line does not appear on the screen, the top line moves down one line at a time until it does (inferred on our emulator for short programs).', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (1, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (1, 1, 1, NULL, 'The current line is shown with an inverse > after its number in the listing; without an argument it is 0. If there is no such line, no line is marked. It is not the first line listed: it is not a range.', 'LIST n', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (1, 1, 'line', 'NONE', NULL, NULL, 'Line that becomes the current line.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1, 1, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2, 1, 1, 1, 'KEYWORD', 0, NULL, 19);
@@ -893,81 +895,81 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (1, 1, 1, 'SUBSCRIPT_OUT_OF_RANGE', 'REMOVE', 'An error while computing n is not reported.', 1, 2);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (1, 1, 1, 'OVERFLOW', 'REMOVE', 'An error while computing n is not reported.', 1, 3);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (1, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room to add a character to the display file (PRINT-A tests the room for every character).', 1, 4);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (1, 1, 1, 'Make a line current', 'LIST 20 makes line 20 the current line. The listing starts at the top of the program, not at line 20. With LIST 15 (no such line) the same listing appears with no line marked.', '10 PRINT 1
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (1, 1, 1, 'Make a line current', 'LIST 20 makes line 20 the current line. The listing starts at the top of the program, not at line 20. With LIST 15 (no such line) the same listing appears with no line marked.', '10 PRINT 1
 20 PRINT 2
 30 PRINT 3
-LIST 20', 'All three lines are listed; line 20 is marked with > after its number.', 1, NULL);
+LIST 20', 'All three lines are listed; line 20 is marked with > after its number.', 1, NULL, 'INFERRED');
 
 -- RUN
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (2, 1, 'RUN', 1, 'Runs the program: same as CLEAR followed by GO TO n.', 'Can also be used in a program (tested on the machine).', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (2, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (2, 2, 1, NULL, 'Without an argument it starts from line 1.', 'RUN n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (2, 1, 'RUN', 1, 'Runs the program: same as CLEAR followed by GO TO n.', 'Can also be used in a program (tested on the machine).', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (2, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (2, 2, 1, NULL, 'Without an argument it starts from line 1.', 'RUN n', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (2, 2, 'line', 'NONE', NULL, 'NEXT_LINE', 'Target line number.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (5, 2, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (6, 2, 5, 1, 'KEYWORD', 0, NULL, 33);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (7, 2, 5, 2, 'OPTIONAL', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (8, 2, 7, 1, 'PARAMETER', 0, NULL, 2, 13);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 2, id, 'FULL', 'Also clears the variables' FROM action WHERE code = 'PROG_RUN';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (2, 2, 1, 'Run the program', 'Clears the variables and runs the program from the first line.', 'RUN', NULL, 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (2, 2, 2, 'Run from a line', 'Clears the variables and runs the program from line 100.', 'RUN 100', NULL, 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (2, 2, 1, 'Run the program', 'Clears the variables and runs the program from the first line.', 'RUN', NULL, 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (2, 2, 2, 'Run from a line', 'Clears the variables and runs the program from line 100.', 'RUN 100', NULL, 1, NULL, 'INFERRED');
 
 -- NEW
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (3, 1, 'NEW', 1, 'Returns the computer to its power-on state: erases program and variables.', 'Can also be used in a program (tested on the machine): it erases everything, program and variables, and the program stops. NEW is no more than a reset: it clears all the memory, so the line kept for CONTINUE is 0 again.', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (3, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (3, 3, 1, NULL, NULL, 'NEW', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (3, 1, 'NEW', 1, 'Returns the computer to its power-on state: erases program and variables.', 'Can also be used in a program (tested on the machine): it erases everything, program and variables, and the program stops. NEW is no more than a reset: it clears all the memory, so the line kept for CONTINUE is 0 again.', 'BOTH', 1, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (3, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (3, 3, 1, NULL, NULL, 'NEW', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (9, 3, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (10, 3, 9, 1, 'KEYWORD', 0, NULL, 32);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 3, id, 'FULL', NULL FROM action WHERE code = 'PROG_NEW';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (3, 3, 1, 'Erase everything', 'Program and variables are erased, as at power-on.', 'NEW', 'An empty screen.', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (3, 3, 2, 'NEW in a program', 'Line 10 prints its text, then NEW erases program and variables and clears the screen, so line 30 never runs.', '10 PRINT "NOW YOU SEE ME..."
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (3, 3, 1, 'Erase everything', 'Program and variables are erased, as at power-on.', 'NEW', 'An empty screen.', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (3, 3, 2, 'NEW in a program', 'Line 10 prints its text, then NEW erases program and variables and clears the screen, so line 30 never runs.', '10 PRINT "NOW YOU SEE ME..."
 20 NEW
-30 PRINT "AND NOW YOU DONT"', 'A blank screen with only the cursor; no program is left.', 1, NULL);
+30 PRINT "AND NOW YOU DONT"', 'A blank screen with only the cursor; no program is left.', 1, NULL, 'INFERRED');
 
 -- CONTINUE
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (4, 1, 'CONTINUE', 1, 'Resumes execution from the line of the last {{n/m}} report; after STOP ({{9/m}}) from line m+1.', 'Can also be used in a program (tested on the machine). CONTINUE resumes from the line kept after the last report other than 0 (normal end of a program): the line where the error happened or, after STOP (report 9), the next line; a normal end (report 0) leaves it unchanged. Switching on and NEW clear all the memory, so before any interruption the kept line is 0 and CONTINUE acts like GO TO 0: the program starts again and loops until the screen is full (report {{5/20}} in the example). The kept line stays until the next interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, or a new RUN reaching CONTINUE, resumes from the same line (see the examples).
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (4, 1, 'CONTINUE', 1, 'Resumes execution from the line of the last {{n/m}} report; after STOP ({{9/m}}) from line m+1.', 'Can also be used in a program (tested on the machine). CONTINUE resumes from the line kept after the last report other than 0 (normal end of a program): the line where the error happened or, after STOP (report 9), the next line; a normal end (report 0) leaves it unchanged. Switching on and NEW clear all the memory, so before any interruption the kept line is 0 and CONTINUE acts like GO TO 0: the program starts again and loops until the screen is full (report {{5/20}} in the example). The kept line stays until the next interruption, and RUN and CLEAR do not reset it, so a later direct CONTINUE, or a new RUN reaching CONTINUE, resumes from the same line (see the examples).
 
-It is not a system command, but it can be used in a program.', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (4, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (4, 4, 1, NULL, NULL, 'CONTINUE', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+It is not a system command, but it can be used in a program.', 'BOTH', 1, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (4, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (4, 4, 1, NULL, NULL, 'CONTINUE', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (11, 4, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (12, 4, 11, 1, 'KEYWORD', 0, NULL, 35);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 4, id, 'FULL', NULL FROM action WHERE code = 'FLOW_CONTINUE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (4, 4, 1, 'CONTINUE in a program', 'Run it right after switching on (no earlier interruption): CONTINUE at line 30 acts like GO TO 0. Program written by the editor.', '10 PRINT "LINE1"
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (4, 4, 1, 'CONTINUE in a program', 'Run it right after switching on (no earlier interruption): CONTINUE at line 30 acts like GO TO 0. Program written by the editor.', '10 PRINT "LINE1"
 20 PRINT "LINE2"
 30 CONTINUE
-40 PRINT "LINE3"', 'LINE1 and LINE2 alternate until the screen is full: report 5/20.', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (4, 4, 2, 'CONTINUE after that run', 'Typed after the previous example: the system variable still holds the line of the last interruption.', 'CONTINUE', 'A screen full of LINE2.', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (4, 4, 3, 'RUN after that run', 'Same program, run again: the system variable is not reset, so CONTINUE at line 30 no longer goes back to the start.', 'RUN', 'LINE1 once, then LINE2 until the screen is full.', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (4, 4, 4, 'Resume after STOP', 'RUN stops at line 10 with report {{9/10}}; CONTINUE resumes from line 20.', '10 STOP
+40 PRINT "LINE3"', 'LINE1 and LINE2 alternate until the screen is full: report 5/20.', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (4, 4, 2, 'CONTINUE after that run', 'Typed after the previous example: the system variable still holds the line of the last interruption.', 'CONTINUE', 'A screen full of LINE2.', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (4, 4, 3, 'RUN after that run', 'Same program, run again: the system variable is not reset, so CONTINUE at line 30 no longer goes back to the start.', 'RUN', 'LINE1 once, then LINE2 until the screen is full.', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (4, 4, 4, 'Resume after STOP', 'RUN stops at line 10 with report {{9/10}}; CONTINUE resumes from line 20.', '10 STOP
 20 PRINT "AGAIN"
 RUN
 CONTINUE', '9/10
-AGAIN', 1, NULL);
+AGAIN', 1, NULL, 'INFERRED');
 
 -- SAVE
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (5, 1, 'SAVE', 1, 'Saves system variables, program and variables to tape, preceded by 5 seconds of silence.', 'Can also be used in a program (tested on the machine). It is a system command: in a program it is executed and the run then stops, with no report.', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (5, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (5, 5, 1, NULL, NULL, 'SAVE', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (5, 1, 'SAVE', 1, 'Saves system variables, program and variables to tape, preceded by 5 seconds of silence.', 'Can also be used in a program (tested on the machine). It is a system command: in a program it is executed and the run then stops, with no report.', 'BOTH', 1, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (5, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (5, 5, 1, NULL, NULL, 'SAVE', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (13, 5, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (14, 5, 13, 1, 'KEYWORD', 0, NULL, 23);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 5, id, 'FULL', 'No file name: it also saves the variables' FROM action WHERE code = 'TAPE_PROG_SAVE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (5, 5, 1, 'Save to tape', 'Start the tape recorder in record before pressing [[NEWLINE]]: system variables, program and variables are saved.', 'SAVE', NULL, 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (5, 5, 1, 'Save to tape', 'Start the tape recorder in record before pressing [[NEWLINE]]: system variables, program and variables are saved.', 'SAVE', NULL, 1, NULL, 'INFERRED');
 
 -- LOAD
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (6, 1, 'LOAD', 1, 'Loads from tape system variables, program and variables saved with SAVE.', '[[BREAK]] during the leader keeps the program in memory; [[BREAK]] after the data has started is the same as NEW.
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (6, 1, 'LOAD', 1, 'Loads from tape system variables, program and variables saved with SAVE.', '[[BREAK]] during the leader keeps the program in memory; [[BREAK]] after the data has started is the same as NEW.
 
-Can also be used in a program (tested on the machine). It is a system command: in a program it is executed and the run then stops, with no report.', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (6, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (6, 6, 1, NULL, NULL, 'LOAD', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+Can also be used in a program (tested on the machine). It is a system command: in a program it is executed and the run then stops, with no report.', 'BOTH', 1, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (6, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (6, 6, 1, NULL, NULL, 'LOAD', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (15, 6, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (16, 6, 15, 1, 'KEYWORD', 0, NULL, 38);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 6, id, 'FULL', 'No file name: it loads the first program found' FROM action WHERE code = 'TAPE_PROG_LOAD';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (6, 6, 1, 'Load from tape', 'Start the tape recorder in play: the first program found is loaded with its variables.', 'LOAD', NULL, 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (6, 6, 1, 'Load from tape', 'Start the tape recorder in play: the first program found is loaded with its variables.', 'LOAD', NULL, 1, NULL, 'INFERRED');
 
 -- LET
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (7, 1, 'LET', 1, 'Assigns a value to a variable.', 'An empty string is made only of the name byte and the terminator $01.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (7, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (7, 7, 1, NULL, 'The variable is numeric, string or an array element; the expression has the same type as the variable.', 'LET variable = expression', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (7, 1, 'LET', 1, 'Assigns a value to a variable.', 'An empty string is made only of the name byte and the terminator $01.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (7, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (7, 7, 1, NULL, 'The variable is numeric, string or an array element; the expression has the same type as the variable.', 'LET variable = expression', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (3, 7, 'variable', 'NONE', NULL, NULL, 'Variable that receives the value.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (4, 7, 'expression', 'NONE', NULL, NULL, 'Value assigned.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (17, 7, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -985,18 +987,18 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (29, 7, 26, 3, 'PARAMETER', 0, NULL, 4, 4);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 7, id, 'FULL', NULL FROM action WHERE code = 'VAR_LET';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (7, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for a new variable or for a longer string (BC-SPACES).', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (7, 7, 1, 'Numeric variable', 'A holds 5 and the program prints twice its value.', '10 LET A=5
-20 PRINT A*2', '10', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (7, 7, 2, 'String variable', 'N$ holds the text ZX80 and the program prints it.', '10 LET N$="ZX80"
-20 PRINT N$', 'ZX80', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (7, 7, 3, 'Array element', 'An element of an array dimensioned with DIM receives a value and is read back.', '10 DIM B(3)
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (7, 7, 1, 'Numeric variable', 'A holds 5 and the program prints twice its value.', '10 LET A=5
+20 PRINT A*2', '10', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (7, 7, 2, 'String variable', 'N$ holds the text ZX80 and the program prints it.', '10 LET N$="ZX80"
+20 PRINT N$', 'ZX80', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (7, 7, 3, 'Array element', 'An element of an array dimensioned with DIM receives a value and is read back.', '10 DIM B(3)
 20 LET B(2)=7
-30 PRINT B(2)', '7', 1, NULL);
+30 PRINT B(2)', '7', 1, NULL, 'INFERRED');
 
 -- PRINT
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (8, 1, 'PRINT', 1, 'Writes on the upper part of the screen.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (8, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (8, 8, 1, NULL, 'Strings appear without quotes, numbers as with STR$. '';'' joins the items; '','' moves to the next zone (columns 9, 17, 25). A trailing separator suppresses the new line.', 'PRINT <list>', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (8, 1, 'PRINT', 1, 'Writes on the upper part of the screen.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (8, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (8, 8, 1, NULL, 'Strings appear without quotes, numbers as with STR$. '';'' joins the items; '','' moves to the next zone (columns 9, 17, 25). A trailing separator suppresses the new line.', 'PRINT <list>', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (5, 8, 'item', 'NONE', NULL, NULL, 'Value or text to print.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (30, 8, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (31, 8, 30, 1, 'KEYWORD', 0, NULL, 31);
@@ -1016,13 +1018,13 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 8, id, 'FULL', NULL FROM action WHERE code = 'IO_PRINT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (8, NULL, NULL, 'SCREEN_FULL', 'ADD', 'No more room on the upper part of the screen.', 1, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (8, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room to add a character to the display file (PRINT-A tests the room for every character).', 1, 2);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (8, 8, 1, 'String and number together', 'Prints a string followed by the value of A, without spaces.', 'PRINT "A=";A', NULL, 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (8, 8, 2, 'Print zones', 'The comma moves to the next zone (columns 9, 17, 25).', 'PRINT 1,2,3,4', 'Four numbers in the four 8-column zones of the line.', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (8, 8, 1, 'String and number together', 'Prints a string followed by the value of A, without spaces.', 'PRINT "A=";A', NULL, 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (8, 8, 2, 'Print zones', 'The comma moves to the next zone (columns 9, 17, 25).', 'PRINT 1,2,3,4', 'Four numbers in the four 8-column zones of the line.', 1, NULL, 'INFERRED');
 
 -- INPUT
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (9, 1, 'INPUT', 1, 'Reads a value from the keyboard and assigns it to a variable.', 'Only inside a program: as a command it gives error 8. For a string the quotes appear, and they can be deleted.', 'PROGRAM', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (9, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (9, 9, 1, NULL, 'The variable is numeric, string or an array element; an expression can be typed as the value.', 'INPUT dest', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (9, 1, 'INPUT', 1, 'Reads a value from the keyboard and assigns it to a variable.', 'Only inside a program: as a command it gives error 8. For a string the quotes appear, and they can be deleted.', 'PROGRAM', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (9, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (9, 9, 1, NULL, 'The variable is numeric, string or an array element; an expression can be typed as the value.', 'INPUT dest', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (6, 9, 'variable', 'NONE', NULL, NULL, 'Variable that receives the typed value.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (45, 9, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (46, 9, 45, 1, 'KEYWORD', 0, NULL, 27);
@@ -1033,15 +1035,15 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 9, id, 'PARTIAL', 'One variable only, no prompt' FROM action WHERE code = 'IO_INPUT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (9, NULL, NULL, 'INPUT_AS_COMMAND', 'ADD', 'Used as a command, outside a program.', 1, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (9, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for the input line, or for a new variable or a longer string.', 1, 2);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (9, 9, 1, 'Read a number', 'Run the program, type `21` and press [[NEWLINE]].', '10 INPUT N
-20 PRINT N*2', '42', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (9, 9, 2, 'Read a string', 'Run the program, type `HELLO` and press [[NEWLINE]] (the quotes appear by themselves).', '10 INPUT A$
-20 PRINT A$', 'HELLO', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (9, 9, 1, 'Read a number', 'Run the program, type `21` and press [[NEWLINE]].', '10 INPUT N
+20 PRINT N*2', '42', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (9, 9, 2, 'Read a string', 'Run the program, type `HELLO` and press [[NEWLINE]] (the quotes appear by themselves).', '10 INPUT A$
+20 PRINT A$', 'HELLO', 1, NULL, 'INFERRED');
 
 -- IF...THEN
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (10, 1, 'IF...THEN', 1, 'Executes the statement after THEN if the condition is not zero.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (10, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (10, 10, 1, NULL, 'The condition is false if 0, true otherwise; comparisons give -1 or 0. The statement is any statement, with its keyword.', 'IF n THEN statement', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (10, 1, 'IF...THEN', 1, 'Executes the statement after THEN if the condition is not zero.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (10, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (10, 10, 1, NULL, 'The condition is false if 0, true otherwise; comparisons give -1 or 0. The statement is any statement, with its keyword.', 'IF n THEN statement', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (7, 10, 'condition', 'NONE', NULL, NULL, 'Expression tested.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (8, 10, 'statement', 'NONE', NULL, NULL, 'Statement run when the condition is true.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (51, 10, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1050,59 +1052,59 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (54, 10, 51, 3, 'KEYWORD', 0, NULL, 2);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (55, 10, 51, 4, 'PARAMETER', 0, NULL, 8, 11);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 10, id, 'FULL', 'No ELSE' FROM action WHERE code = 'FLOW_IF';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (10, 10, 1, 'Conditional jump', 'Jumps to line 60 if J is 152.', 'IF J = 152 THEN GO TO 60', NULL, 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (10, 10, 2, 'Comparing strings', 'Run the program, type `Y` and press [[NEWLINE]].', '10 INPUT A$
-20 IF A$="Y" THEN PRINT "YES"', 'YES', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (10, 10, 1, 'Conditional jump', 'Jumps to line 60 if J is 152.', 'IF J = 152 THEN GO TO 60', NULL, 1, 1, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (10, 10, 2, 'Comparing strings', 'Run the program, type `Y` and press [[NEWLINE]].', '10 INPUT A$
+20 IF A$="Y" THEN PRINT "YES"', 'YES', 1, NULL, 'INFERRED');
 
 -- GO TO
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (11, 1, 'GO TO', 1, 'Jumps to the given line.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (11, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (11, 11, 1, NULL, 'The line can be an expression. If there is no such line, the next line with a higher number is used; beyond the end of the program the execution stops with {{0/m}}.', 'GO TO n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (11, 1, 'GO TO', 1, 'Jumps to the given line.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (11, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (11, 11, 1, NULL, 'The line can be an expression. If there is no such line, the next line with a higher number is used; beyond the end of the program the execution stops with {{0/m}}.', 'GO TO n', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (9, 11, 'line', 'NONE', NULL, 'NEXT_LINE', 'Target line number.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (56, 11, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (57, 11, 56, 1, 'KEYWORD', 0, NULL, 25);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (58, 11, 56, 2, 'PARAMETER', 0, NULL, 9, 13);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 11, id, 'FULL', 'Accepts an expression' FROM action WHERE code = 'FLOW_GOTO';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (11, 11, 1, 'Endless loop', 'Report 5 means the screen is full.', '10 PRINT "LOOP"
-20 GO TO 10', 'LOOP on every line until the screen is full, then 5/10.', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (11, 11, 2, 'Missing line', 'Line 15 does not exist: execution goes on from the next line, 20.', '10 GO TO 15
-20 PRINT "HERE"', 'HERE', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (11, 11, 1, 'Endless loop', 'Report 5 means the screen is full.', '10 PRINT "LOOP"
+20 GO TO 10', 'LOOP on every line until the screen is full, then 5/10.', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (11, 11, 2, 'Missing line', 'Line 15 does not exist: execution goes on from the next line, 20.', '10 GO TO 15
+20 PRINT "HERE"', 'HERE', 1, NULL, 'INFERRED');
 
 -- GO SUB
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (12, 1, 'GO SUB', 1, 'Calls the subroutine that starts at the given line; RETURN goes back to the next line.', 'Subroutines can call themselves.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (12, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (12, 12, 1, NULL, 'The line can be an expression. If there is no such line, the next line with a higher number is used; beyond the end of the program the execution stops with {{0/m}}.', 'GO SUB n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (12, 1, 'GO SUB', 1, 'Calls the subroutine that starts at the given line; RETURN goes back to the next line.', 'Subroutines can call themselves.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (12, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (12, 12, 1, NULL, 'The line can be an expression. If there is no such line, the next line with a higher number is used; beyond the end of the program the execution stops with {{0/m}}.', 'GO SUB n', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (10, 12, 'line', 'NONE', NULL, 'NEXT_LINE', 'Target line number.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (59, 12, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (60, 12, 59, 1, 'KEYWORD', 0, NULL, 37);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (61, 12, 59, 2, 'PARAMETER', 0, NULL, 10, 13);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 12, id, 'FULL', 'Accepts an expression' FROM action WHERE code = 'FLOW_GOSUB';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (12, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'Fewer than 6 bytes free after the return address is stacked.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (12, 12, 1, 'Call a subroutine', 'The subroutine at line 100 prints its text; after RETURN, STOP at line 20 ends the run with {{9/20}}.', '10 GO SUB 100
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (12, 12, 1, 'Call a subroutine', 'The subroutine at line 100 prints its text; after RETURN, STOP at line 20 ends the run with {{9/20}}.', '10 GO SUB 100
 20 STOP
 100 PRINT "SUB"
 110 RETURN', 'SUB
-9/20', 1, NULL);
+9/20', 1, NULL, 'INFERRED');
 
 -- RETURN
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (13, 1, 'RETURN', 1, 'Goes back to the line after the last GO SUB executed.', 'Without a matching GO SUB: error 7.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (13, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (13, 13, 1, NULL, NULL, 'RETURN', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (13, 1, 'RETURN', 1, 'Goes back to the line after the last GO SUB executed.', 'Without a matching GO SUB: error 7.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (13, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (13, 13, 1, NULL, NULL, 'RETURN', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (62, 13, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (63, 13, 62, 1, 'KEYWORD', 0, NULL, 20);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 13, id, 'FULL', NULL FROM action WHERE code = 'FLOW_RETURN';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (13, NULL, NULL, 'RETURN_WITHOUT_GOSUB', 'ADD', 'No GO SUB to go back to.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (13, 13, 1, 'Return from a subroutine', 'RETURN goes back to the line after the GO SUB, so BACK is printed before STOP.', '10 GO SUB 100
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (13, 13, 1, 'Return from a subroutine', 'RETURN goes back to the line after the GO SUB, so BACK is printed before STOP.', '10 GO SUB 100
 20 PRINT "BACK"
 30 STOP
 100 RETURN', 'BACK
-9/30', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (13, 13, 2, 'RETURN without GO SUB', 'Report 7: RETURN without a matching GO SUB.', '10 RETURN', '7/10', 1, NULL);
+9/30', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (13, 13, 2, 'RETURN without GO SUB', 'Report 7: RETURN without a matching GO SUB.', '10 RETURN', '7/10', 1, NULL, 'INFERRED');
 
 -- FOR...TO
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (14, 1, 'FOR...TO', 1, 'Starts a loop: the counter goes from the start value to the end value in steps of 1.', 'At the end of the loop the counter is end+1. NEXT is matched dynamically. Since the line to return to is not kept on a stack, FOR loops that are not nested can be written without causing errors.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (14, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (14, 14, 1, NULL, 'The control variable is a single letter; there is no STEP, the counter goes up by 1.', 'FOR a = n TO n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (14, 1, 'FOR...TO', 1, 'Starts a loop: the counter goes from the start value to the end value in steps of 1.', 'At the end of the loop the counter is end+1. NEXT is matched dynamically. Since the line to return to is not kept on a stack, FOR loops that are not nested can be written without causing errors.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (14, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (14, 14, 1, NULL, 'The control variable is a single letter; there is no STEP, the counter goes up by 1.', 'FOR a = n TO n', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (11, 14, 'var', 'NONE', NULL, NULL, 'Loop control variable.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (12, 14, 'start', 'NONE', NULL, NULL, 'Initial value.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (13, 14, 'limit', 'NONE', NULL, NULL, 'Final value.', 'MANUAL');
@@ -1115,50 +1117,50 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (70, 14, 64, 6, 'PARAMETER', 0, NULL, 13, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 14, id, 'PARTIAL', 'Step fixed at 1: there is no STEP' FROM action WHERE code = 'FLOW_FOR';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (14, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for a new control variable (done by LET). The 4 bytes added to a variable that already exists are not tested.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (14, 14, 1, 'Expressions as limits', 'Start and end can be expressions.', 'FOR I = D*10 TO D*200', NULL, 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (14, 14, 2, 'Count from 1 to 3', 'The loop runs three times and prints the counter each time.', '10 FOR I=1 TO 3
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (14, 14, 1, 'Expressions as limits', 'Start and end can be expressions.', 'FOR I = D*10 TO D*200', NULL, 1, 1, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (14, 14, 2, 'Count from 1 to 3', 'The loop runs three times and prints the counter each time.', '10 FOR I=1 TO 3
 20 PRINT I
 30 NEXT I', '1
 2
-3', 1, NULL);
+3', 1, NULL, 'INFERRED');
 
 -- NEXT
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (15, 1, 'NEXT', 1, 'Increments the counter and goes back to the statement after FOR if it has not passed the end value.', 'Since the line to return to of a FOR loop is not kept on a stack, FOR loops that are not nested can be written without causing errors.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (15, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (15, 15, 1, NULL, NULL, 'NEXT a', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (15, 1, 'NEXT', 1, 'Increments the counter and goes back to the statement after FOR if it has not passed the end value.', 'Since the line to return to of a FOR loop is not kept on a stack, FOR loops that are not nested can be written without causing errors.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (15, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (15, 15, 1, NULL, NULL, 'NEXT a', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (14, 15, 'var', 'NONE', 'NEXT_WITHOUT_FOR', NULL, 'Loop control variable.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (71, 15, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (72, 15, 71, 1, 'KEYWORD', 0, NULL, 30);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (73, 15, 71, 2, 'PARAMETER', 0, NULL, 14, 9);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 15, id, 'FULL', NULL FROM action WHERE code = 'FLOW_NEXT';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (15, NULL, NULL, 'VARIABLE_NOT_FOUND', 'ADD', 'The variable does not exist (LV-FIND).', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (15, 15, 1, 'End of the loop', 'After the loop the counter is end+1.', '10 FOR I=1 TO 3
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (15, 15, 1, 'End of the loop', 'After the loop the counter is end+1.', '10 FOR I=1 TO 3
 20 PRINT I
 30 NEXT I
 40 PRINT I', '1
 2
 3
-4', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (15, 15, 2, 'NEXT without FOR', 'Report 1: I exists but is not the counter of an active FOR loop. If I did not exist at all the report would be 2 (variable not found).', '10 LET I=1
-20 NEXT I', '1/20', 1, NULL);
+4', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (15, 15, 2, 'NEXT without FOR', 'Report 1: I exists but is not the counter of an active FOR loop. If I did not exist at all the report would be 2 (variable not found).', '10 LET I=1
+20 NEXT I', '1/20', 1, NULL, 'INFERRED');
 
 -- STOP
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (16, 1, 'STOP', 1, 'Stops the program with code 9; CONTINUE resumes from the next line.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (16, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (16, 16, 1, NULL, NULL, 'STOP', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (16, 1, 'STOP', 1, 'Stops the program with code 9; CONTINUE resumes from the next line.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (16, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (16, 16, 1, NULL, NULL, 'STOP', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (74, 16, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (75, 16, 74, 1, 'KEYWORD', 0, NULL, 34);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 16, id, 'FULL', NULL FROM action WHERE code = 'FLOW_STOP';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (16, NULL, NULL, 'STOP', 'ADD', 'Always: it is the report STOP gives.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (16, 16, 1, 'Stop the program', 'CONTINUE would print {{B}}.', '10 PRINT "A"
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (16, 16, 1, 'Stop the program', 'CONTINUE would print {{B}}.', '10 PRINT "A"
 20 STOP
 30 PRINT "B"', 'A
-9/20', 1, NULL);
+9/20', 1, NULL, 'INFERRED');
 
 -- DIM
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (17, 1, 'DIM', 1, 'Creates an array with subscripts from 0 to n.', 'If the array already exists, the new space is reserved but the old array is still used.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (17, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (17, 17, 1, NULL, 'The array name is a single letter; the array has size + 1 elements.', 'DIM a(n)', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (17, 1, 'DIM', 1, 'Creates an array with subscripts from 0 to n.', 'If the array already exists, the new space is reserved but the old array is still used.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (17, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (17, 17, 1, NULL, 'The array name is a single letter; the array has size + 1 elements.', 'DIM a(n)', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (15, 17, 'array', 'NONE', NULL, NULL, 'Name of the array.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (16, 17, 'size', 'NONE', NULL, NULL, 'Highest subscript of the dimension.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (76, 17, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1170,38 +1172,38 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 17, id, 'PARTIAL', 'One dimension only, integers only' FROM action WHERE code = 'VAR_DIM';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (17, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room for the array.', 1, 1);
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (17, NULL, NULL, 'SUBSCRIPT_OUT_OF_RANGE', 'ADD', 'Size above 255 or negative (the high byte of the size must be 0).', 1, 2);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (17, 17, 1, 'Array with a variable size', 'Creates array A with elements from A(0) to A(B).', 'DIM A(B)', NULL, 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (17, 17, 2, 'Use an array', 'DIM A(5) gives the elements 0 to 5; the first and the last are set and added.', '10 DIM A(5)
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (17, 17, 1, 'Array with a variable size', 'Creates array A with elements from A(0) to A(B).', 'DIM A(B)', NULL, 1, 1, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (17, 17, 2, 'Use an array', 'DIM A(5) gives the elements 0 to 5; the first and the last are set and added.', '10 DIM A(5)
 20 LET A(0)=1
 30 LET A(5)=6
-40 PRINT A(0)+A(5)', '7', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (17, 17, 3, 'Negative size', 'Subscript out of range.', 'DIM A(-10)', '3/-2', 1, NULL);
+40 PRINT A(0)+A(5)', '7', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (17, 17, 3, 'Negative size', 'Subscript out of range.', 'DIM A(-10)', '3/-2', 1, NULL, 'INFERRED');
 
 -- CLEAR
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (18, 1, 'CLEAR', 1, 'Clears all variables.', NULL, 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (18, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (18, 18, 1, NULL, NULL, 'CLEAR', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (18, 1, 'CLEAR', 1, 'Clears all variables.', NULL, 'BOTH', 1, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (18, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (18, 18, 1, NULL, NULL, 'CLEAR', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (82, 18, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (83, 18, 82, 1, 'KEYWORD', 0, NULL, 39);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 18, id, 'FULL', NULL FROM action WHERE code = 'VAR_CLEAR';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (18, 18, 1, 'Variables are lost', 'After CLEAR, A no longer exists: report 2, variable not found.', '10 LET A=5
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (18, 18, 1, 'Variables are lost', 'After CLEAR, A no longer exists: report 2, variable not found.', '10 LET A=5
 20 CLEAR
-30 PRINT A', '2/30', 1, NULL);
+30 PRINT A', '2/30', 1, NULL, 'INFERRED');
 
 -- CLS
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (19, 1, 'CLS', 1, 'Clears the upper part of the screen.', NULL, 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (19, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (19, 19, 1, NULL, NULL, 'CLS', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (19, 1, 'CLS', 1, 'Clears the upper part of the screen.', NULL, 'BOTH', 1, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (19, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (19, 19, 1, NULL, NULL, 'CLS', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (84, 19, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (85, 19, 84, 1, 'KEYWORD', 0, NULL, 21);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 19, id, 'FULL', NULL FROM action WHERE code = 'SCREEN_CLS';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (19, 19, 1, 'Clear the screen', 'HELLO is printed and then cleared.', '10 PRINT "HELLO"
-20 CLS', 'An empty screen.', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (19, 19, 1, 'Clear the screen', 'HELLO is printed and then cleared.', '10 PRINT "HELLO"
+20 CLS', 'An empty screen.', 1, NULL, 'INFERRED');
 
 -- POKE
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (20, 1, 'POKE', 1, 'Writes a byte to memory.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (20, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (20, 20, 1, NULL, 'The value is taken modulo 256.', 'POKE n,n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (20, 1, 'POKE', 1, 'Writes a byte to memory.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (20, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (20, 20, 1, NULL, 'The value is taken modulo 256.', 'POKE n,n', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (17, 20, 'address', 'NONE', NULL, NULL, 'Memory address.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (18, 20, 'value', 'NONE', NULL, NULL, 'Byte to store.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (86, 20, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1210,25 +1212,25 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (89, 20, 86, 3, 'KEYWORD', 1, NULL, 5);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (90, 20, 86, 4, 'PARAMETER', 1, NULL, 18, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 20, id, 'FULL', NULL FROM action WHERE code = 'MEM_POKE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (20, 20, 1, 'Write and read back a byte', 'A must be the address of a free memory location: 17000 is free with a short program and a small screen, but it depends on the memory fitted and on the program.', '10 LET A=17000
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (20, 20, 1, 'Write and read back a byte', 'A must be the address of a free memory location: 17000 is free with a short program and a small screen, but it depends on the memory fitted and on the program.', '10 LET A=17000
 20 POKE A,123
-30 PRINT PEEK(A)', '123', 1, NULL);
+30 PRINT PEEK(A)', '123', 1, NULL, 'INFERRED');
 
 -- RANDOMISE
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (21, 1, 'RANDOMISE', 1, 'Seeds the random number generator.', 'Sets the seed n of the pseudo-random generator used by RND (the algorithm is in the notes of RND). A negative seed is read as an unsigned 16-bit number: RANDOMISE -5 is the same as a seed of 65531.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (21, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (21, 21, 1, NULL, 'Without an argument, or with 0, the video frame counter is used.', 'RANDOMISE n', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (21, 1, 'RANDOMISE', 1, 'Seeds the random number generator.', 'Sets the seed n of the pseudo-random generator used by RND (the algorithm is in the notes of RND). A negative seed is read as an unsigned 16-bit number: RANDOMISE -5 is the same as a seed of 65531.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (21, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (21, 21, 1, NULL, 'Without an argument, or with 0, the video frame counter is used.', 'RANDOMISE n', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (19, 21, 'seed', 'NONE', NULL, NULL, 'Value that starts the random sequence.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (91, 21, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (92, 21, 91, 1, 'KEYWORD', 0, NULL, 28);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (93, 21, 91, 2, 'OPTIONAL', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (94, 21, 93, 1, 'PARAMETER', 0, NULL, 19, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 21, id, 'FULL', NULL FROM action WHERE code = 'RND_SEED';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (21, 21, 1, 'Same numbers every time', 'The same seed gives the same sequence of random numbers at every run.', '10 RANDOMISE 1
-20 PRINT RND(100)', 'The same number every time the program is run.', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (21, 21, 2, 'Different numbers', 'Without an argument the seed comes from the video frame counter.', '10 RANDOMISE
-20 PRINT RND(100)', 'A different number at each run.', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (21, 21, 3, 'Negative seed', '-5 is used as the seed 65531.', '10 RANDOMISE -5
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (21, 21, 1, 'Same numbers every time', 'The same seed gives the same sequence of random numbers at every run.', '10 RANDOMISE 1
+20 PRINT RND(100)', 'The same number every time the program is run.', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (21, 21, 2, 'Different numbers', 'Without an argument the seed comes from the video frame counter.', '10 RANDOMISE
+20 PRINT RND(100)', 'A different number at each run.', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (21, 21, 3, 'Negative seed', '-5 is used as the seed 65531.', '10 RANDOMISE -5
 20 PRINT RND(100)
 30 GO TO 20', '100
 46
@@ -1238,28 +1240,28 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 36
 43
 71
-…', 1, NULL);
+…', 1, NULL, 'INFERRED');
 
 -- REM
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (22, 1, 'REM', 1, 'Comment: it has no effect.', '**Bug**: a REM with no text after it swallows the next line. The first character met after REM, here the end of the line, is skipped without being compared, and the search for the end of the comment goes on through the next program line, whose line number is skipped too (seen on the machine). The next line is therefore never executed (and not even syntax-checked as a line of its own). The search stops early only if the value 118 is met in that line number, i.e. when its low byte is 118 (lines 118, 374, 630...). With text after REM the bug does not appear (run on our emulator, not on a real machine).', 'BOTH', 1);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (22, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (22, 22, 1, NULL, NULL, 'REM any text', 1, 'Appendix II', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (22, 1, 'REM', 1, 'Comment: it has no effect.', '**Bug**: a REM with no text after it swallows the next line. The first character met after REM, here the end of the line, is skipped without being compared, and the search for the end of the comment goes on through the next program line, whose line number is skipped too (seen on the machine). The next line is therefore never executed (and not even syntax-checked as a line of its own). The search stops early only if the value 118 is met in that line number, i.e. when its low byte is 118 (lines 118, 374, 630...). With text after REM the bug does not appear (run on our emulator, not on a real machine).', 'BOTH', 1, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (22, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (22, 22, 1, NULL, NULL, 'REM any text', 1, 'App. II', NULL, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (20, 22, 'text', 'NONE', NULL, NULL, 'Comment ignored by the interpreter.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (95, 22, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (96, 22, 95, 1, 'KEYWORD', 0, NULL, 40);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (97, 22, 95, 2, 'OPTIONAL', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (98, 22, 97, 1, 'PARAMETER', 0, NULL, 20, 10);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 22, id, 'FULL', NULL FROM action WHERE code = 'PROG_REM';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (22, 22, 1, 'Comment', 'The line has no effect.', '10 REM GUESS THE NUMBER', NULL, 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (22, 22, 2, 'REM with no text', 'Only {{A}} is printed: the empty REM at line 20 swallows line 30 (ROM bug, see the notes). By the ROM, with `20 REM X` the program prints {{A}} and {{B}} (not tested). Program written by the editor.', '10 PRINT "A"
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (22, 22, 1, 'Comment', 'The line has no effect.', '10 REM GUESS THE NUMBER', NULL, 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (22, 22, 2, 'REM with no text', 'Only {{A}} is printed: the empty REM at line 20 swallows line 30 (ROM bug, see the notes). By the ROM, with `20 REM X` the program prints {{A}} and {{B}} (not tested). Program written by the editor.', '10 PRINT "A"
 20 REM
 30 PRINT "B"', 'A
-0/20', 1, NULL);
+0/20', 1, NULL, 'INFERRED');
 
 -- ABS
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (23, 1, 'ABS', 3, 'Absolute value.', '`ABS(-32768)` cannot be typed, because the syntax check rejects the number 32768, but an expression can reach that value: `ABS(-32767-1)` wrongly gives -32768, without any error (checked on an emulator). This is a bug of the ROM: the returned value stays 0 to 32767 for every other argument.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (23, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (23, 23, 1, NULL, NULL, 'ABS(n)', 1, 'Appendix II', 1, 0, 32767, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (23, 1, 'ABS', 3, 'Absolute value.', '`ABS(-32768)` cannot be typed, because the syntax check rejects the number 32768, but an expression can reach that value: `ABS(-32767-1)` wrongly gives -32768, without any error (checked on an emulator). This is a bug of the ROM: the returned value stays 0 to 32767 for every other argument.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (23, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (23, 23, 1, NULL, NULL, 'ABS(n)', 1, 'App. II', 1, 0, 32767, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (21, 23, 'expr', 'NONE', NULL, NULL, 'Numeric expression the function is applied to.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (99, 23, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (100, 23, 99, 1, 'KEYWORD', 0, NULL, 41);
@@ -1267,14 +1269,14 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (102, 23, 99, 3, 'PARAMETER', 1, NULL, 21, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (103, 23, 99, 4, 'KEYWORD', 1, NULL, 6);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 23, id, 'FULL', NULL FROM action WHERE code = 'MATH_ABS';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (23, 23, 1, 'Absolute value', 'The absolute value of -5 is 5.', 'PRINT ABS(-5)', '5', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (23, 23, 2, 'The value -32768', 'Wrong result, without any error.', 'PRINT ABS(-32767-1)', '-32768', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (23, 23, 1, 'Absolute value', 'The absolute value of -5 is 5.', 'PRINT ABS(-5)', '5', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (23, 23, 2, 'The value -32768', 'Wrong result, without any error.', 'PRINT ABS(-32767-1)', '-32768', 1, NULL, 'INFERRED');
 
 -- CHR$
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (24, 1, 'CHR$', 3, 'Character with the given code.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (24, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (24, 24, 1, NULL, 'The code is taken modulo 256: `CHR$(256+38)` is `CHR$(38)`. CHR$(1) gives the empty string; CHR$(212) gives the quote.', 'CHR$(n)', 1, 'Appendix II', 2, NULL, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (22, 24, 'code', 'NONE', NULL, NULL, 'Character code.', 'TESTED');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (24, 1, 'CHR$', 3, 'Character with the given code.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (24, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (24, 24, 1, NULL, 'The code is taken modulo 256: `CHR$(256+38)` is `CHR$(38)`. CHR$(1) gives the empty string; CHR$(212) gives the quote.', 'CHR$(n)', 1, 'App. II', 2, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (22, 24, 'code', 'NONE', NULL, NULL, 'Character code.', 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (104, 24, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (105, 24, 104, 1, 'KEYWORD', 0, NULL, 42);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (106, 24, 104, 2, 'KEYWORD', 1, NULL, 7);
@@ -1283,13 +1285,13 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_conversion (form_id, from_standard_type_id, to_standard_type_id, mode, notes, evidence) VALUES (24, 3, 9, 'CODE', 'The ZX80 character set, not ASCII; the code is taken modulo 256.', 'INFERRED');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 24, id, 'FULL', 'The ZX80''s own character set, not ASCII' FROM action WHERE code = 'STR_CHR';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (24, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room in the workspace for the result: the function returns the empty string and the report is given when the statement ends.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (24, 24, 1, 'Character from its code', 'In the ZX80 character set A has code 38.', 'PRINT CHR$(38)', 'A', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (24, 24, 2, 'Codes above 255', 'The code is taken modulo 256.', 'PRINT CHR$(256+38)', 'A', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (24, 24, 1, 'Character from its code', 'In the ZX80 character set A has code 38.', 'PRINT CHR$(38)', 'A', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (24, 24, 2, 'Codes above 255', 'The code is taken modulo 256.', 'PRINT CHR$(256+38)', 'A', 1, NULL, 'INFERRED');
 
 -- CODE
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (25, 1, 'CODE', 3, 'Code of the first character of a string.', '`CODE("")` gives 1, the code of the string terminator.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (25, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (25, 25, 1, NULL, NULL, 'CODE(s)', 1, 'Appendix II', 1, 0, 255, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (25, 1, 'CODE', 3, 'Code of the first character of a string.', '`CODE("")` gives 1, the code of the string terminator.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (25, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (25, 25, 1, NULL, NULL, 'CODE(s)', 1, 'App. II', 1, 0, 255, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (23, 25, 'string', 'NONE', NULL, NULL, 'String to examine.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (109, 25, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (110, 25, 109, 1, 'KEYWORD', 0, NULL, 43);
@@ -1298,14 +1300,14 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (113, 25, 109, 4, 'KEYWORD', 1, NULL, 6);
 INSERT INTO form_conversion (form_id, from_standard_type_id, to_standard_type_id, mode, notes, evidence) VALUES (25, 9, 3, 'CODE', 'Code of the first character in the ZX80 character set; the empty string gives 1.', 'INFERRED');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 25, id, 'FULL', 'The ZX80''s own character set, not ASCII' FROM action WHERE code = 'STR_CODE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (25, 25, 1, 'Code of a character', 'The letter A has code 38 in the ZX80 character set, which is not ASCII.', 'PRINT CODE("A")', '38', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (25, 25, 2, 'Only the first character counts', 'Z has code 63.', 'PRINT CODE("ZX80")', '63', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (25, 25, 3, 'Empty string', 'The code of the string terminator.', 'PRINT CODE("")', '1', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (25, 25, 1, 'Code of a character', 'The letter A has code 38 in the ZX80 character set, which is not ASCII.', 'PRINT CODE("A")', '38', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (25, 25, 2, 'Only the first character counts', 'Z has code 63.', 'PRINT CODE("ZX80")', '63', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (25, 25, 3, 'Empty string', 'The code of the string terminator.', 'PRINT CODE("")', '1', 1, NULL, 'INFERRED');
 
 -- PEEK
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (26, 1, 'PEEK', 3, 'Byte stored at the given address.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (26, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (26, 26, 1, NULL, NULL, 'PEEK(n)', 1, 'Appendix II', 1, 0, 255, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (26, 1, 'PEEK', 3, 'Byte stored at the given address.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (26, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (26, 26, 1, NULL, NULL, 'PEEK(n)', 1, 'App. II', 1, 0, 255, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (24, 26, 'address', 'NONE', NULL, NULL, 'Memory address read.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (114, 26, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (115, 26, 114, 1, 'KEYWORD', 0, NULL, 44);
@@ -1313,28 +1315,28 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (117, 26, 114, 3, 'PARAMETER', 1, NULL, 24, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (118, 26, 114, 4, 'KEYWORD', 1, NULL, 6);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 26, id, 'FULL', NULL FROM action WHERE code = 'MEM_PEEK';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (26, 26, 1, 'Read a byte', '16384 is the first address of the RAM, where the system variables are.', 'PRINT PEEK(16384)', 'A number from 0 to 255.', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (26, 26, 1, 'Read a byte', '16384 is the first address of the RAM, where the system variables are.', 'PRINT PEEK(16384)', 'A number from 0 to 255.', 1, NULL, 'INFERRED');
 
 -- RND
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (27, 1, 'RND', 3, 'Random integer.', 'Algorithm (checked on an emulator against the sequences of `RANDOMISE 5` with `RND(100)` and `RND(-10)`, and of `RANDOMISE -5`):
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (27, 1, 'RND', 3, 'Random integer.', 'Algorithm (checked on an emulator against the sequences of `RANDOMISE 5` with `RND(100)` and `RND(-10)`, and of `RANDOMISE -5`):
 
 1. Let n be the seed of the pseudo-random generator (a negative seed is read as an unsigned 16-bit number: -5 becomes 65531).
 2. If n = 0, let n = 65536.
 3. Let `m = (n*77) MOD 65537`.
 4. If m = 65536, let m = 0.
 5. `RND(x)` gives `u*m/65536 + 1` (integer division), where u is x read as an unsigned 16-bit number (`x AND 65535`: -10 becomes 65526); the result is read as a signed 16-bit integer.
-6. Let n = m and go back to step 2.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (27, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (27, 27, 1, NULL, 'With n>0 the result goes from 1 to n; with n<0 it goes from 1 to 32767 or from -32768 to n (see the algorithm in the notes); with n=0 it is 1.', 'RND(n)', 1, 'Appendix II', 1, NULL, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (25, 27, 'expr', 'NONE', NULL, NULL, 'Numeric expression the function is applied to.', 'TESTED');
+6. Let n = m and go back to step 2.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (27, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (27, 27, 1, NULL, 'With n>0 the result goes from 1 to n; with n<0 it goes from 1 to 32767 or from -32768 to n (see the algorithm in the notes); with n=0 it is 1.', 'RND(n)', 1, 'App. II', 1, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (25, 27, 'expr', 'NONE', NULL, NULL, 'Numeric expression the function is applied to.', 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (119, 27, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (120, 27, 119, 1, 'KEYWORD', 0, NULL, 45);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (121, 27, 119, 2, 'KEYWORD', 1, NULL, 7);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (122, 27, 119, 3, 'PARAMETER', 1, NULL, 25, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (123, 27, 119, 4, 'KEYWORD', 1, NULL, 6);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 27, id, 'FULL', 'Integer from 1 to n' FROM action WHERE code = 'RND_VALUE';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (27, 27, 1, 'Throw a die', 'RND(6) gives a whole number from 1 to 6, like a die.', 'PRINT RND(6)', 'A number from 1 to 6.', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (27, 27, 2, 'A known sequence', 'With the same seed the sequence is always the same; it follows the algorithm in the notes.', '10 RANDOMISE 5
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (27, 27, 1, 'Throw a die', 'RND(6) gives a whole number from 1 to 6, like a die.', 'PRINT RND(6)', 'A number from 1 to 6.', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (27, 27, 2, 'A known sequence', 'With the same seed the sequence is always the same; it follows the algorithm in the notes.', '10 RANDOMISE 5
 20 PRINT RND(100)
 30 GO TO 20', '1
 46
@@ -1359,8 +1361,8 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 92
 54
 52
-…', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (27, 27, 3, 'Negative argument', '-10 is used as 65526: the results go from 1 to 32767 or from -32768 to -10.', '10 RANDOMISE 5
+…', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (27, 27, 3, 'Negative argument', '-10 is used as 65526: the results go from 1 to 32767 or from -32768 to -10.', '10 RANDOMISE 5
 20 PRINT RND(-10)
 30 GO TO 20', '385
 29641
@@ -1385,12 +1387,12 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -5507
 -30205
 -31686
-…', 1, NULL);
+…', 1, NULL, 'INFERRED');
 
 -- STR$
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (28, 1, 'STR$', 3, 'Number converted to a decimal string (1 to 6 characters, including any minus sign).', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (28, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (28, 28, 1, NULL, NULL, 'STR$(n)', 1, 'Appendix II', 2, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (28, 1, 'STR$', 3, 'Number converted to a decimal string (1 to 6 characters, including any minus sign).', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (28, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (28, 28, 1, NULL, NULL, 'STR$(n)', 1, 'App. II', 2, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (26, 28, 'number', 'NONE', NULL, NULL, 'Number to convert.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (124, 28, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (125, 28, 124, 1, 'KEYWORD', 0, NULL, 46);
@@ -1400,13 +1402,13 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_conversion (form_id, from_standard_type_id, to_standard_type_id, mode, notes, evidence) VALUES (28, 3, 9, 'FORMAT', 'Decimal digits, with a minus sign for a negative number.', 'INFERRED');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 28, id, 'FULL', NULL FROM action WHERE code = 'STR_FROM_NUM';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (28, NULL, NULL, 'OUT_OF_MEMORY', 'ADD', 'No room in the workspace for the result: the function returns the empty string and the report is given when the statement ends.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (28, 28, 1, 'Number to string', 'Gives the string "1234".', 'STR$(1234)', NULL, 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (28, 28, 2, 'Negative number', 'The minus sign is part of the string.', 'PRINT STR$(-56)', '-56', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (28, 28, 1, 'Number to string', 'Gives the string "1234".', 'STR$(1234)', NULL, 1, 1, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (28, 28, 2, 'Negative number', 'The minus sign is part of the string.', 'PRINT STR$(-56)', '-56', 1, NULL, 'INFERRED');
 
 -- TL$
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (29, 1, 'TL$', 3, 'The string without its first character.', '`TL$("")` gives the empty string, without any error.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (29, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (29, 29, 1, NULL, NULL, 'TL$(s)', 1, 'Appendix II', 2, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (29, 1, 'TL$', 3, 'The string without its first character.', '`TL$("")` gives the empty string, without any error.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (29, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (29, 29, 1, NULL, NULL, 'TL$(s)', 1, 'App. II', 2, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (27, 29, 'string', 'NONE', NULL, NULL, 'String whose first character is removed.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (129, 29, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (130, 29, 129, 1, 'KEYWORD', 0, NULL, 47);
@@ -1414,13 +1416,13 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (132, 29, 129, 3, 'PARAMETER', 1, NULL, 27, 4);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (133, 29, 129, 4, 'KEYWORD', 1, NULL, 6);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 29, id, 'PARTIAL', 'Only removes the first character' FROM action WHERE code = 'STR_SUBSTRING';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (29, 29, 1, 'Remove the first character', 'TL$ returns the string without its first character.', 'PRINT TL$("ZX80")', 'X80', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (29, 29, 2, 'Empty string', 'The result is the empty string.', 'PRINT TL$("")', 'An empty line.', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (29, 29, 1, 'Remove the first character', 'TL$ returns the string without its first character.', 'PRINT TL$("ZX80")', 'X80', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (29, 29, 2, 'Empty string', 'The result is the empty string.', 'PRINT TL$("")', 'An empty line.', 1, NULL, 'INFERRED');
 
 -- USR
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (30, 1, 'USR', 3, 'Calls a machine code routine and returns its value.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (30, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (30, 30, 1, NULL, NULL, 'USR(n)', 1, 'Appendix II', 1, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (30, 1, 'USR', 3, 'Calls a machine code routine and returns its value.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (30, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (30, 30, 1, NULL, NULL, 'USR(n)', 1, 'App. II', 1, NULL, NULL, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (28, 30, 'address', 'NONE', NULL, NULL, 'Address of the machine-code routine.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (134, 30, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (135, 30, 134, 1, 'KEYWORD', 0, NULL, 48);
@@ -1428,16 +1430,16 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (137, 30, 134, 3, 'PARAMETER', 1, NULL, 28, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (138, 30, 134, 4, 'KEYWORD', 1, NULL, 6);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 30, id, 'FULL', 'Returns HL, or n if HL does not change' FROM action WHERE code = 'MEM_CALL';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (30, 30, 1, 'Call machine code', 'The four bytes are the routine LD HL,100 and RET, and USR returns the value left in HL, here 100.', '10 POKE 17000,33
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (30, 30, 1, 'Call machine code', 'The four bytes are the routine LD HL,100 and RET, and USR returns the value left in HL, here 100.', '10 POKE 17000,33
 20 POKE 17001,100
 30 POKE 17002,0
 40 POKE 17003,201
-50 PRINT USR(17000)', '100', 1, NULL);
+50 PRINT USR(17000)', '100', 1, NULL, 'INFERRED');
 
 -- **
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (31, 1, '**', 4, 'Raise to a power.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (31, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (31, 31, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 10, 'LEFT', 1, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (31, 1, '**', 4, 'Raise to a power.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (31, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (31, 31, 1, NULL, NULL, NULL, 1, 'App. II', 1, NULL, NULL, 10, 'LEFT', 1, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (29, 31, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (30, 31, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (139, 31, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1446,19 +1448,19 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (142, 31, 139, 3, 'PARAMETER', 0, NULL, 30, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 31, id, 'FULL', NULL FROM action WHERE code = 'OP_POWER';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (31, NULL, NULL, 'OVERFLOW', 'ADD', 'Negative exponent (even 1 ** -1), or a partial product outside the range.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (31, 31, 1, 'Power', 'Two to the power of ten.', 'PRINT 2**10', '1024', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (31, 31, 2, 'Overflow', '32768 is out of range: report 6, overflow.', '10 PRINT 2**15', '6/10', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (31, 31, 1, 'Power', 'Two to the power of ten.', 'PRINT 2**10', '1024', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (31, 31, 2, 'Overflow', '32768 is out of range: report 6, overflow.', '10 PRINT 2**15', '6/10', 1, NULL, 'INFERRED');
 
 -- -
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (32, 1, '-', 4, 'Change of sign and subtraction.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (32, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (32, 32, 1, 'Change of sign', NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 9, 'NONE', 9, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (32, 1, '-', 4, 'Change of sign and subtraction.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (32, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (32, 32, 1, 'Change of sign', NULL, NULL, 1, 'App. II', 1, NULL, NULL, 9, 'NONE', 9, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (31, 32, 'operand', 'NONE', NULL, NULL, 'Operand of a unary operator.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (143, 32, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (144, 32, 143, 1, 'KEYWORD', 0, NULL, 9);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (145, 32, 143, 2, 'PARAMETER', 1, NULL, 31, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 32, id, 'FULL', NULL FROM action WHERE code = 'OP_NEG';
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (33, 32, 2, 'Subtraction', NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 6, 'LEFT', 1, NULL);
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (33, 32, 2, 'Subtraction', NULL, NULL, 1, 'App. II', 1, NULL, NULL, 6, 'LEFT', 1, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (32, 33, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (33, 33, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (146, 33, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1466,13 +1468,13 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (148, 33, 146, 2, 'KEYWORD', 0, NULL, 9);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (149, 33, 146, 3, 'PARAMETER', 0, NULL, 33, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 33, id, 'FULL', NULL FROM action WHERE code = 'OP_SUB';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (32, 32, 1, 'Change of sign', 'The minus sign before a number changes its sign.', 'PRINT -5', '-5', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (32, 33, 2, 'Subtraction', 'Ten minus three.', 'PRINT 10-3', '7', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (32, 32, 1, 'Change of sign', 'The minus sign before a number changes its sign.', 'PRINT -5', '-5', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (32, 33, 2, 'Subtraction', 'Ten minus three.', 'PRINT 10-3', '7', 1, NULL, 'INFERRED');
 
 -- *
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (33, 1, '*', 4, 'Multiplication.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (33, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (34, 33, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 8, 'LEFT', 1, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (33, 1, '*', 4, 'Multiplication.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (33, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (34, 33, 1, NULL, NULL, NULL, 1, 'App. II', 1, NULL, NULL, 8, 'LEFT', 1, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (34, 34, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (35, 34, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (150, 34, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1480,12 +1482,12 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (152, 34, 150, 2, 'KEYWORD', 0, NULL, 11);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (153, 34, 150, 3, 'PARAMETER', 0, NULL, 35, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 34, id, 'FULL', NULL FROM action WHERE code = 'OP_MUL';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (33, 34, 1, 'Multiplication', 'Six times seven.', 'PRINT 6*7', '42', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (33, 34, 1, 'Multiplication', 'Six times seven.', 'PRINT 6*7', '42', 1, NULL, 'INFERRED');
 
 -- /
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (34, 1, '/', 4, 'Integer division, truncated towards zero.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (34, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (35, 34, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 7, 'LEFT', 1, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (34, 1, '/', 4, 'Integer division, truncated towards zero.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (34, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (35, 34, 1, NULL, NULL, NULL, 1, 'App. II', 1, NULL, NULL, 7, 'LEFT', 1, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (36, 35, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (37, 35, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (154, 35, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1494,14 +1496,14 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (157, 35, 154, 3, 'PARAMETER', 0, NULL, 37, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 35, id, 'PARTIAL', 'Integer division only' FROM action WHERE code = 'OP_DIV';
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position) VALUES (34, NULL, NULL, 'OVERFLOW', 'ADD', 'Division by zero.', 1, 1);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (34, 35, 1, 'Integer division', 'The result is truncated.', 'PRINT 7/2', '3', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (34, 35, 2, 'Truncated towards zero', 'The quotient -3.5 is cut towards zero, not rounded down.', 'PRINT -7/2', '-3', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (34, 35, 3, 'Division by zero', 'Overflow.', 'PRINT 1/0', '6/-2', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (34, 35, 1, 'Integer division', 'The result is truncated.', 'PRINT 7/2', '3', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (34, 35, 2, 'Truncated towards zero', 'The quotient -3.5 is cut towards zero, not rounded down.', 'PRINT -7/2', '-3', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (34, 35, 3, 'Division by zero', 'Overflow.', 'PRINT 1/0', '6/-2', 1, NULL, 'INFERRED');
 
 -- +
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (35, 1, '+', 4, 'Addition.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (35, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (36, 35, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 6, 'LEFT', 1, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (35, 1, '+', 4, 'Addition.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (35, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (36, 35, 1, NULL, NULL, NULL, 1, 'App. II', 1, NULL, NULL, 6, 'LEFT', 1, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (38, 36, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (39, 36, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (158, 36, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1509,12 +1511,12 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (160, 36, 158, 2, 'KEYWORD', 0, NULL, 10);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (161, 36, 158, 3, 'PARAMETER', 0, NULL, 39, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 36, id, 'FULL', NULL FROM action WHERE code = 'OP_ADD';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (35, 36, 1, 'Addition', 'Two plus three.', 'PRINT 2+3', '5', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (35, 36, 1, 'Addition', 'Two plus three.', 'PRINT 2+3', '5', 1, NULL, 'INFERRED');
 
 -- =
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (36, 1, '=', 4, 'Equal: -1 if true, 0 if false.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (36, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (37, 36, 1, 'Between numbers', NULL, NULL, 1, 'Appendix II', 1, -1, 0, 5, 'LEFT', 6, 'TESTED');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (36, 1, '=', 4, 'Equal: -1 if true, 0 if false.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (36, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (37, 36, 1, 'Between numbers', NULL, NULL, 1, 'App. II', 1, -1, 0, 5, 'LEFT', 6, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (40, 37, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (41, 37, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (162, 37, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1522,7 +1524,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (164, 37, 162, 2, 'KEYWORD', 0, NULL, 16);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (165, 37, 162, 3, 'PARAMETER', 0, NULL, 41, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 37, id, 'FULL', NULL FROM action WHERE code = 'OP_EQ';
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (38, 36, 2, 'Between strings', NULL, 's=s', 1, 'Appendix II', 1, -1, 0, 5, 'LEFT', 6, 'TESTED');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (38, 36, 2, 'Between strings', NULL, 's=s', 1, 'App. II', 1, -1, 0, 5, 'LEFT', 6, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (42, 38, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (43, 38, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (166, 38, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1530,14 +1532,14 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (168, 38, 166, 2, 'KEYWORD', 0, NULL, 16);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (169, 38, 166, 3, 'PARAMETER', 0, NULL, 43, 4);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 38, id, 'FULL', NULL FROM action WHERE code = 'OP_STR_EQ';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (36, 37, 1, 'Equal numbers', 'True gives -1.', 'PRINT 2=2', '-1', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (36, 38, 2, 'Equal strings', 'Two equal strings give -1, which stands for true.', '10 LET A$="YES"
-20 PRINT A$="YES"', '-1', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (36, 37, 1, 'Equal numbers', 'True gives -1.', 'PRINT 2=2', '-1', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (36, 38, 2, 'Equal strings', 'Two equal strings give -1, which stands for true.', '10 LET A$="YES"
+20 PRINT A$="YES"', '-1', 1, NULL, 'INFERRED');
 
 -- >
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (37, 1, '>', 4, 'Greater than: -1 if true, 0 if false.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (37, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (39, 37, 1, 'Between numbers', NULL, NULL, 1, 'Appendix II', 1, -1, 0, 5, 'LEFT', 6, 'TESTED');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (37, 1, '>', 4, 'Greater than: -1 if true, 0 if false.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (37, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (39, 37, 1, 'Between numbers', NULL, NULL, 1, 'App. II', 1, -1, 0, 5, 'LEFT', 6, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (44, 39, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (45, 39, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (170, 39, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1545,7 +1547,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (172, 39, 170, 2, 'KEYWORD', 0, NULL, 17);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (173, 39, 170, 3, 'PARAMETER', 0, NULL, 45, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 39, id, 'FULL', NULL FROM action WHERE code = 'OP_GT';
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (40, 37, 2, 'Between strings', NULL, 's>s', 1, 'Appendix II', 1, -1, 0, 5, 'LEFT', 6, 'TESTED');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (40, 37, 2, 'Between strings', NULL, 's>s', 1, 'App. II', 1, -1, 0, 5, 'LEFT', 6, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (46, 40, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (47, 40, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (174, 40, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1553,15 +1555,15 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (176, 40, 174, 2, 'KEYWORD', 0, NULL, 17);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (177, 40, 174, 3, 'PARAMETER', 0, NULL, 47, 4);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 40, id, 'FULL', NULL FROM action WHERE code = 'OP_STR_GT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (37, 39, 1, 'Greater than', 'True gives -1.', 'PRINT 3>2', '-1', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (37, 39, 2, 'Chained comparisons', '(3>2)>1 means -1>1, which is false.', 'PRINT 3>2>1', '0', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (37, 40, 3, 'Between strings', 'B comes after A in the character set, so the comparison is true.', '10 LET A$="B"
-20 PRINT A$>"A"', '-1', 0, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (37, 39, 1, 'Greater than', 'True gives -1.', 'PRINT 3>2', '-1', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (37, 39, 2, 'Chained comparisons', '(3>2)>1 means -1>1, which is false.', 'PRINT 3>2>1', '0', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (37, 40, 3, 'Between strings', 'B comes after A in the character set, so the comparison is true.', '10 LET A$="B"
+20 PRINT A$>"A"', '-1', 0, NULL, 'INFERRED');
 
 -- <
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (38, 1, '<', 4, 'Less than: -1 if true, 0 if false.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (38, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (41, 38, 1, 'Between numbers', NULL, NULL, 1, 'Appendix II', 1, -1, 0, 5, 'LEFT', 6, 'TESTED');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (38, 1, '<', 4, 'Less than: -1 if true, 0 if false.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (38, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (41, 38, 1, 'Between numbers', NULL, NULL, 1, 'App. II', 1, -1, 0, 5, 'LEFT', 6, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (48, 41, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (49, 41, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (178, 41, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1569,7 +1571,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (180, 41, 178, 2, 'KEYWORD', 0, NULL, 18);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (181, 41, 178, 3, 'PARAMETER', 0, NULL, 49, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 41, id, 'FULL', NULL FROM action WHERE code = 'OP_LT';
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (42, 38, 2, 'Between strings', NULL, 's<s', 1, 'Appendix II', 1, -1, 0, 5, 'LEFT', 6, 'TESTED');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (42, 38, 2, 'Between strings', NULL, 's<s', 1, 'App. II', 1, -1, 0, 5, 'LEFT', 6, 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (50, 42, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (51, 42, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (182, 42, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1577,31 +1579,31 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (184, 42, 182, 2, 'KEYWORD', 0, NULL, 18);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (185, 42, 182, 3, 'PARAMETER', 0, NULL, 51, 4);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 42, id, 'FULL', NULL FROM action WHERE code = 'OP_STR_LT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (38, 41, 1, 'Less than', 'False gives 0.', 'PRINT 3<2', '0', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (38, 42, 2, 'Between strings', 'A comes before B in the character set, so the comparison is true.', '10 LET A$="A"
-20 PRINT A$<"B"', '-1', 0, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (38, 41, 1, 'Less than', 'False gives 0.', 'PRINT 3<2', '0', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (38, 42, 2, 'Between strings', 'A comes before B in the character set, so the comparison is true.', '10 LET A$="A"
+20 PRINT A$<"B"', '-1', 0, NULL, 'INFERRED');
 
 -- NOT
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (39, 1, 'NOT', 4, 'Bitwise negation: NOT n is -n-1.', 'Each bit of the result:
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (39, 1, 'NOT', 4, 'Bitwise negation: NOT n is -n-1.', 'Each bit of the result:
 
 | a | `NOT a` |
 |---|---|
 | 0 | 1 |
 | 1 | 0 |
 
-With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (39, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (43, 39, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 4, 'NONE', 2, NULL);
+With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (39, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (43, 39, 1, NULL, NULL, NULL, 1, 'App. II', 1, NULL, NULL, 4, 'NONE', 2, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (52, 43, 'operand', 'NONE', NULL, NULL, 'Operand of a unary operator.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (186, 43, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (187, 43, 186, 1, 'KEYWORD', 0, NULL, 8);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (188, 43, 186, 2, 'PARAMETER', 0, NULL, 52, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 43, id, 'FULL', 'Bitwise' FROM action WHERE code = 'OP_NOT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (39, 43, 1, 'NOT of zero', 'Prints -1.', 'PRINT NOT 0', '-1', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (39, 43, 2, 'NOT of a number', 'Prints -6: NOT n is -n-1.', 'PRINT NOT 5', '-6', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (39, 43, 1, 'NOT of zero', 'Prints -1.', 'PRINT NOT 0', '-1', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (39, 43, 2, 'NOT of a number', 'Prints -6: NOT n is -n-1.', 'PRINT NOT 5', '-6', 1, NULL, 'INFERRED');
 
 -- AND
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (40, 1, 'AND', 4, 'Bitwise conjunction.', 'Each bit of the result:
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (40, 1, 'AND', 4, 'Bitwise conjunction.', 'Each bit of the result:
 
 | a | b | `a AND b` |
 |---|---|---|
@@ -1610,9 +1612,9 @@ INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mo
 | 1 | 0 | 0 |
 | 1 | 1 | 1 |
 
-With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (40, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (44, 40, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 3, 'LEFT', 2, NULL);
+With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (40, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (44, 40, 1, NULL, NULL, NULL, 1, 'App. II', 1, NULL, NULL, 3, 'LEFT', 2, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (53, 44, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (54, 44, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (189, 44, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1620,11 +1622,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (191, 44, 189, 2, 'KEYWORD', 0, NULL, 13);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (192, 44, 189, 3, 'PARAMETER', 0, NULL, 54, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 44, id, 'FULL', 'Bitwise' FROM action WHERE code = 'OP_AND';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (40, 44, 1, 'No bits in common', 'Prints 0: no bits in common.', 'PRINT 85 AND 170', '0', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (40, 44, 2, 'As a condition', '-1 AND -1 is -1: true.', 'PRINT (3>2) AND (2>1)', '-1', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (40, 44, 1, 'No bits in common', 'Prints 0: no bits in common.', 'PRINT 85 AND 170', '0', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (40, 44, 2, 'As a condition', '-1 AND -1 is -1: true.', 'PRINT (3>2) AND (2>1)', '-1', 1, NULL, 'INFERRED');
 
 -- OR
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (41, 1, 'OR', 4, 'Bitwise disjunction.', 'Each bit of the result:
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (41, 1, 'OR', 4, 'Bitwise disjunction.', 'Each bit of the result:
 
 | a | b | `a OR b` |
 |---|---|---|
@@ -1633,9 +1635,9 @@ INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mo
 | 1 | 0 | 1 |
 | 1 | 1 | 1 |
 
-With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.', 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (41, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (45, 41, 1, NULL, NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, 2, 'LEFT', 2, NULL);
+With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.', 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (41, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (45, 41, 1, NULL, NULL, NULL, 1, 'App. II', 1, NULL, NULL, 2, 'LEFT', 2, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (55, 45, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (56, 45, 'right', 'NONE', NULL, NULL, 'Right operand.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (193, 45, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -1643,35 +1645,37 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (195, 45, 193, 2, 'KEYWORD', 0, NULL, 14);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (196, 45, 193, 3, 'PARAMETER', 0, NULL, 56, 3);
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 45, id, 'FULL', 'Bitwise' FROM action WHERE code = 'OP_OR';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (41, 45, 1, 'All the bits', 'Prints 255.', 'PRINT 85 OR 170', '255', 1, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (41, 45, 1, 'All the bits', 'Prints 255.', 'PRINT 85 OR 170', '255', 1, NULL, 'INFERRED');
 
 -- ( )
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors) VALUES (42, 1, '( )', 4, 'Parentheses: the expression inside is evaluated before what surrounds it.', NULL, 'BOTH', 0);
-INSERT INTO entry_source (entry_id, source_id, page) VALUES (42, 1, 'Appendix II');
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (46, 42, 1, 'Numeric expression', NULL, NULL, 1, 'Appendix II', 1, NULL, NULL, NULL, 'NONE', 8, NULL);
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (42, 1, '( )', 4, 'Parentheses: the expression inside is evaluated before what surrounds it.', NULL, 'BOTH', 0, 'MANUAL');
+INSERT INTO entry_source (entry_id, source_id, location) VALUES (42, 1, 'App. II');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (46, 42, 1, 'Numeric expression', NULL, NULL, 1, 'App. II', 1, NULL, NULL, NULL, 'NONE', 8, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (57, 46, 'expression', 'NONE', NULL, NULL, 'Numeric expression to evaluate first.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (197, 46, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (198, 46, 197, 1, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (199, 46, 197, 2, 'PARAMETER', 1, NULL, 57, 3);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (200, 46, 197, 3, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 46, id, 'FULL', NULL FROM action WHERE code = 'OP_GROUP';
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, page, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (47, 42, 2, 'String expression', NULL, NULL, 1, 'Appendix II', 2, NULL, NULL, NULL, 'NONE', 8, NULL);
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, source_id, location, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (47, 42, 2, 'String expression', NULL, NULL, 1, 'App. II', 2, NULL, NULL, NULL, 'NONE', 8, 'MANUAL');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (58, 47, 'expression', 'NONE', NULL, NULL, 'String expression to evaluate first.', 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (201, 47, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (202, 47, 201, 1, 'LITERAL', 0, NULL, '(');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (203, 47, 201, 2, 'PARAMETER', 1, NULL, 58, 4);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (204, 47, 201, 3, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes) SELECT 47, id, 'FULL', NULL FROM action WHERE code = 'OP_GROUP';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (42, 46, 1, 'Change the order', 'Without parentheses, 2+3*4 gives 14.', 'PRINT (2+3)*4', '20', 1, NULL);
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id) VALUES (42, 47, 2, 'Parenthesised string', 'A string in parentheses is the same string.', 'PRINT ("AB")', 'AB', 0, NULL);
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (42, 46, 1, 'Change the order', 'Without parentheses, 2+3*4 gives 14.', 'PRINT (2+3)*4', '20', 1, NULL, 'INFERRED');
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, source_id, evidence) VALUES (42, 47, 2, 'Parenthesised string', 'A string in parentheses is the same string.', 'PRINT ("AB")', 'AB', 0, NULL, 'INFERRED');
 
 INSERT INTO open_question (layer_id, position, question) VALUES (1, 1, 'Compare the `original_syntax` headings with the printed manual: they come from an OCR transcription.');
 INSERT INTO block_structure (id, layer_id, code, name, kind_id, description, operation, redefines_id) VALUES (1, 1, 'FOR_NEXT', 'FOR...NEXT loop', (SELECT id FROM control_structure_kind WHERE code = 'FOR'), 'Counted loop with a control variable.', 'ADD', NULL);
-INSERT INTO block_structure_part (id, structure_id, position, role, entry_id, form_id, optional, repeatable) VALUES (1, 1, 1, 'OPEN', 14, NULL, 0, 0);
-INSERT INTO block_structure_part (id, structure_id, position, role, entry_id, form_id, optional, repeatable) VALUES (2, 1, 2, 'CLOSE', 15, NULL, 0, 0);
+UPDATE block_structure SET evidence = 'MANUAL' WHERE id = 1;
+INSERT INTO block_structure_part (id, structure_id, position, role, entry_id, form_id, optional, repeatable, evidence) VALUES (1, 1, 1, 'OPEN', 14, NULL, 0, 0, 'MANUAL');
+INSERT INTO block_structure_part (id, structure_id, position, role, entry_id, form_id, optional, repeatable, evidence) VALUES (2, 1, 2, 'CLOSE', 15, NULL, 0, 0, 'MANUAL');
 INSERT INTO block_structure (id, layer_id, code, name, kind_id, description, operation, redefines_id) VALUES (2, 1, 'GOSUB_RETURN', 'GO SUB...RETURN subroutine call', (SELECT id FROM control_structure_kind WHERE code = 'GOSUB'), 'Subroutine call: jumps to a routine and comes back after the call.', 'ADD', NULL);
-INSERT INTO block_structure_part (id, structure_id, position, role, entry_id, form_id, optional, repeatable) VALUES (3, 2, 1, 'OPEN', 12, NULL, 0, 0);
-INSERT INTO block_structure_part (id, structure_id, position, role, entry_id, form_id, optional, repeatable) VALUES (4, 2, 2, 'CLOSE', 13, NULL, 0, 0);
+UPDATE block_structure SET evidence = 'MANUAL' WHERE id = 2;
+INSERT INTO block_structure_part (id, structure_id, position, role, entry_id, form_id, optional, repeatable, evidence) VALUES (3, 2, 1, 'OPEN', 12, NULL, 0, 0, 'MANUAL');
+INSERT INTO block_structure_part (id, structure_id, position, role, entry_id, form_id, optional, repeatable, evidence) VALUES (4, 2, 2, 'CLOSE', 13, NULL, 0, 0, 'MANUAL');
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (16, 4, 'SEE_ALSO');
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (2, 18, 'SEE_ALSO');
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (24, 25, 'SEE_ALSO');
@@ -1770,4 +1774,23 @@ INSERT INTO procedure_step (procedure_id, position, kind, text, entry_id, expect
 INSERT INTO procedure_step (procedure_id, position, kind, text, entry_id, expected_result) VALUES (1, 4, 'BASIC', 'PRINT K', 8, 'Shows the value: with the key [[A]] held while the line runs (from a program), K = 38, the character code of A; with no key, -1.');
 INSERT INTO procedure_action (procedure_id, action_id, coverage, notes) SELECT 1, id, 'PARTIAL', 'Returns a number (-1 = no key), not a string; the screen is blank while a loop runs.' FROM action WHERE code = 'IO_KEY';
 
+INSERT INTO key_plane_state (machine_id, code, text) VALUES (1, 'K_MODE', 'K mode'), (1, 'L_MODE', 'L mode');
+UPDATE entry_error SET evidence = 'INFERRED' WHERE entry_id IN (SELECT id FROM entry WHERE layer_id = 1);
+UPDATE error_rule SET evidence = 'INFERRED' WHERE layer_id = 1;
+UPDATE parameter_kind SET evidence = 'MANUAL' WHERE layer_id = 1;
+UPDATE data_type SET evidence = 'MANUAL' WHERE layer_id = 1;
+UPDATE variable_kind SET evidence = 'MANUAL' WHERE layer_id = 1;
+UPDATE form_action SET evidence = 'INFERRED' WHERE form_id IN (SELECT f.id FROM syntax_form f JOIN entry e ON e.id = f.entry_id WHERE e.layer_id = 1);
+UPDATE procedure_action SET evidence = 'INFERRED' WHERE procedure_id IN (SELECT id FROM procedure WHERE dialect_id = 1);
+UPDATE procedure_step SET evidence = 'INFERRED' WHERE procedure_id IN (SELECT id FROM procedure WHERE dialect_id = 1);
+UPDATE machine SET evidence = 'MANUAL' WHERE id = 1;
+UPDATE machine_peripheral SET evidence = 'MANUAL' WHERE machine_id = 1;
+UPDATE machine_dialect SET evidence = 'MANUAL' WHERE machine_id = 1;
+INSERT INTO key_read_method (machine_id, code, text, notes, evidence) VALUES (1, 'INPUT', 'INPUT', 'The only statement that reads the keyboard: a typed line ended by NEWLINE; there is no INKEY$ or GET.', 'MANUAL');
+INSERT INTO key_code_read (key_code_id, method_id) SELECT k.id, m.id FROM key_code k, key_read_method m WHERE k.machine_id = 1 AND k.layer_id = 1 AND m.machine_id = 1 AND m.code = 'INPUT' AND k.is_modifier = 0 AND (k.plane_state IS NULL OR k.plane_state = 'L_MODE') AND k.code NOT IN (112, 113, 114, 115, 116, 117, 119);
 COMMIT;
+
+-- AFTER_LINEAGE
+INSERT INTO layer_party (layer_id, party_id, role, position) SELECT 1, id, 'DEVELOPER', 1 FROM party WHERE code = 'P_JOHN_GRANT';
+INSERT INTO layer_party (layer_id, party_id, role, position) SELECT 1, id, 'DEVELOPER', 2 FROM party WHERE code = 'O_NINE_TILES';
+INSERT INTO layer_party (layer_id, party_id, role, position) SELECT 1, id, 'PRODUCER', 1 FROM party WHERE code = 'O_SCIENCE_OF_CAMBRIDGE_LTD';

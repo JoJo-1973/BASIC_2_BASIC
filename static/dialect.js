@@ -204,6 +204,22 @@
     }
     (data.ctl || []).forEach(function (r) { pf(dl, r.m || "Action", r.a); });
     if (data.ac) pf(dl, "Action", data.ac);          // a printable code that also does something (Altair: @ cancels the line)
+    var tb0 = td.closest("table.glyphs"), std = null;
+    try { std = tb0 && tb0.dataset.std ? JSON.parse(tb0.dataset.std) : null; } catch (e) {}
+    if (std && cv) {                              // the glyph as each video standard shows it: the same top row, fewer rows when the standard has fewer (rule A45)
+      var sbox = document.createElement("div"), scale = cv.height / (+tb0.dataset.height || cv.height);
+      sbox.className = "gp-std";
+      std.forEach(function (s) {
+        var cell = document.createElement("div"), cc = document.createElement("canvas"), n = Math.min(s[1], +tb0.dataset.height || s[1]);
+        cc.width = cv.width; cc.height = Math.round(n * scale);
+        cc.style.width = cc.width * 2 + "px"; cc.style.height = cc.height * 2 + "px";
+        cc.getContext("2d").drawImage(cv, 0, 0, cv.width, cc.height, 0, 0, cv.width, cc.height);
+        var box = document.createElement("div"); box.className = "gp-std-cv"; box.style.height = cv.height * 2 + "px"; box.appendChild(cc);
+        var lb = document.createElement("span"); lb.textContent = s[0];
+        cell.appendChild(box); cell.appendChild(lb); sbox.appendChild(cell);
+      });
+      pf(dl, "On the screen", sbox);
+    }
     if (data.typed && data.typed.length) {
       var kb = document.createElement("div");          // one way of typing it per line
       data.typed.forEach(function (t) {
@@ -215,6 +231,20 @@
         kb.appendChild(line);
       });
       pf(dl, "Typed as", kb);
+    }
+    if (data.vt && data.vt.length) {             // A46: the symbol is typed as a token
+      var vb = document.createElement("div");
+      var nt = document.createElement("div"); nt.textContent = "Not typed as this code."; vb.appendChild(nt);
+      data.vt.forEach(function (t) {
+        var line = document.createElement("div");
+        t[0].split(" + ").forEach(function (part, j) {
+          if (j) line.appendChild(document.createTextNode(" + "));
+          var k = document.createElement("kbd"); k.textContent = part; line.appendChild(k);
+        });
+        line.appendChild(document.createTextNode(" gives token " + t[1]));
+        vb.appendChild(line);
+      });
+      pf(dl, "Typed as", vb);
     }
     if (data.alt && data.alt.length) {           // the glyph in each set of the machine (rule A43)
       var tb = td.closest("table.glyphs"), alt = document.createElement("span");

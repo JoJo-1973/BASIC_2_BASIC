@@ -1,0 +1,25 @@
+52235386 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+48432674 vis=False class=Auto-Suggest Dropdown title=[] rect=144,447,639,687
+30214958 vis=False class=Auto-Suggest Dropdown title=[] rect=0,0,100,240
+3870066 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+11013620 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+16520974 vis=False class=_SearchEditBoxFakeWindow title=[] rect=0,0,0,0
+21108592 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+11212942 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+9967656 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+15997306 vis=True class=#32770 title=[Select the WAV file to save] rect=8,31,672,541
+38800064 vis=True class=wxWindowNR title=[COMX-35 - VIS 1870, Software: C:\Users\stefa\AppData\Local\B2B_comx35_emma\emma\data\Comx\F&M Basic\\F&M Basic.comx] rect=0,0,496,494
+40829134 vis=True class=wxWindowNR title=[COMX-35 - MC6845, Software: C:\Users\stefa\AppData\Local\B2B_comx35_emma\emma\data\Comx\F&M Basic\\F&M Basic.comx] rect=520,0,1188,483
+15142164 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+13176098 vis=False class=ComboLBox title=[] rect=123,90,397,318
+45550960 vis=False class=ComboLBox title=[] rect=0,23,518,55
+29297802 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+22547878 vis=False class=ComboLBox title=[] rect=0,23,518,145
+30087504 vis=False class=WorkerW title=[] rect=0,0,136,39
+36636672 vis=False class=wxWindowNR title=[COMX-35] rect=30,710,166,749
+10881016 vis=False class=wxWindowNR title=[COMX-35, Software: C:\Users\stefa\AppData\Local\B2B_comx35_emma\emma\data\Comx\F&M Basic\\F&M Basic.comx] rect=104,104,504,354
+27199416 vis=False class=wxTimerHiddenWindow title=[] rect=0,0,136,39
+34145534 vis=False class=wxWindowNR title=[Emma 02] rect=30,217,430,467
+16842926 vis=False class=wxDisplayHiddenWindow title=[] rect=0,0,136,39
+38013350 vis=False class=MSCTFIME UI title=[MSCTFIME UI] rect=0,0,0,0
+37553006 vis=False class=IME title=[Default IME] rect=0,0,0,0

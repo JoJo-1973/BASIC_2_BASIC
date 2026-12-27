@@ -269,14 +269,14 @@ def generate():
         if fact == "OTHER" and not r["notes"]:
             raise ValueError(f"lineage_node_source {r['node_code']}: fact OTHER needs a note saying which fact")
         w(row("lineage_node_source", dict(node_id=node[r["node_code"]], source_id=source(r["source_code"], "lineage_node_source"),
-                                          fact=fact, page=r.get("page"), notes=r.get("notes"))))
+                                          fact=fact, page=r.get("page"), location=r.get("location"), notes=r.get("notes"))))
         n += 1
     counts["node sources"] = n
     n = 0
     for r in read_optional("lineage_edge_source.csv"):
         w(row("lineage_edge_source", dict(parent_id=node[r["parent_code"]], child_id=node[r["child_code"]],
                                           source_id=source(r["source_code"], "lineage_edge_source"),
-                                          page=r.get("page"), notes=r.get("notes"))))
+                                          page=r.get("page"), location=r.get("location"), notes=r.get("notes"))))
         n += 1
     counts["edge sources"] = n
     w("")

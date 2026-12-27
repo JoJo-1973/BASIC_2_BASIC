@@ -23,3 +23,8 @@ cap: 15 KB
 - Machine facts: `MACHINE` in `data/zx80.py` (video, sound) and one `machine_peripheral` row (cassette; its id is automatic, as for the COMX rows).
 - Unicode: inline `ZX80_UNICODE` and `UNICODE_NAMES` in `data/zx80.py` (no source file read); rules in `docs/schema/unicode.md`. Reading Bettencourt's table instead is a decision of the chats Unicode and GitHub/SQL.
 - Keyword abbreviations are not stored (2026-12-20): the `key_code` rows carry the keyword and say which key types it; all 40 former abbreviations were checked one by one against them. `trappable` stays 1 on every error: no statement traps errors.
+
+## Glyphs and key reading
+
+- The 64 glyphs and their inverses equal the char-set table at `$0E00` of the ROM image `zx80.rom` (4096 bytes, md5 e03bd725f98be45aac39c85f7fd41ce4; the files of the EightyOne and ZEsarUX emulators are identical; source 5). `python tools/z80/zx80_charset_check.py` compares them (0 differences); glyph evidence is MANUAL. The ROM listing [2], assembled with `tools/z80/asm_z80.py`, equals the image byte by byte.
+- A program reads the keyboard only with INPUT (`key_read_method` INPUT). Rows linked to it: the printable keys and NEWLINE (71 rows); not SHIFT, the editor keys and the K-mode keyword keys. `read_with` is no longer written.

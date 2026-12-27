@@ -6,8 +6,8 @@
 <title>DOS SAVE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798137159">
-<script src="../static/theme.js?v=1798137159"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798379561">
+<script src="../static/theme.js?v=1798379561"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -64,7 +64,7 @@
 <section class="form">
   <h2>SAVE a BASIC program</h2>
   <pre class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">filename</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 19-20; NL p. 7</span></a>, p. 19-20; NL p. 7:
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 19-20</span></a>, p. 19-20:
     <code>DOS SAVE,&lt;&#34;F.N.&#34;&gt; [/DR]</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
@@ -74,15 +74,15 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">filename</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">filename</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>file name</td>
       <td>Whole range</td>
       <td>Name of the file or program.</td>
     </tr>
     <tr>
-      <td><code class="par">drive</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">drive</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>drive number</td>
-      <td><code>1-2</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span> <small>Drive number.</small><br></td>
+      <td><code>1-2</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Drive number.</small><br></td>
       <td>1 or 2; default 1 (the drive that holds the system disk at boot).</td>
     </tr>
     </tbody>
@@ -102,27 +102,27 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">filename</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">filename</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>file name</td>
       <td>Whole range</td>
       <td>Name of the file or program.</td>
     </tr>
     <tr>
-      <td><code class="par">sadr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">sadr</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>hexadecimal address</td>
       <td>Whole range</td>
       <td>Starting address of the program or block (hexadecimal, <code>@hhhh</code>).</td>
     </tr>
     <tr>
-      <td><code class="par">eadr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">eadr</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>hexadecimal address</td>
       <td>Whole range</td>
       <td>Ending address of the program or block (hexadecimal, <code>@hhhh</code>).</td>
     </tr>
     <tr>
-      <td><code class="par">drive</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">drive</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>drive number</td>
-      <td><code>1-2</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span> <small>Drive number.</small><br></td>
+      <td><code>1-2</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Drive number.</small><br></td>
       <td>1 or 2; default 1 (the drive that holds the system disk at boot).</td>
     </tr>
     </tbody>
@@ -142,15 +142,15 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">filename</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">filename</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>file name</td>
       <td>Whole range</td>
       <td>Name of the file or program.</td>
     </tr>
     <tr>
-      <td><code class="par">drive</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">drive</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>drive number</td>
-      <td><code>1-2</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span> <small>Drive number.</small><br></td>
+      <td><code>1-2</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Drive number.</small><br></td>
       <td>1 or 2; default 1 (the drive that holds the system disk at boot).</td>
     </tr>
     </tbody>
@@ -160,7 +160,7 @@
 <section class="form">
   <h2>SAVE an assembler and BASIC program</h2>
   <pre class="syntax"><span class="kw">DOS</span> <span class="lit">SAVE</span><span class="lit">,</span> <span class="par">filename</span><span class="lit">,</span> <span class="par">sadr</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 20; NL p. 8</span></a>, p. 20; NL p. 8:
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 20</span></a>, p. 20:
     <code>DOS SAVE,&lt;&#34;F.N.&#34;&gt;,@SADR [/DR]</code>
 <span class="tag warning">differs from the rebuilt syntax</span></p>
 
@@ -170,21 +170,21 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">filename</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">filename</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>file name</td>
       <td>Whole range</td>
       <td>Name of the file or program.</td>
     </tr>
     <tr>
-      <td><code class="par">sadr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">sadr</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>hexadecimal address</td>
       <td>Whole range</td>
       <td>Starting address of the program or block (hexadecimal, <code>@hhhh</code>).</td>
     </tr>
     <tr>
-      <td><code class="par">drive</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">drive</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>drive number</td>
-      <td><code>1-2</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span> <small>Drive number.</small><br></td>
+      <td><code>1-2</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Drive number.</small><br></td>
       <td>1 or 2; default 1 (the drive that holds the system disk at boot).</td>
     </tr>
     </tbody>
@@ -204,27 +204,27 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">filename</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">filename</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>file name</td>
       <td>Whole range</td>
       <td>Name of the file or program.</td>
     </tr>
     <tr>
-      <td><code class="par">sadr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">sadr</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>hexadecimal address</td>
       <td>Whole range</td>
       <td>Starting address of the program or block (hexadecimal, <code>@hhhh</code>).</td>
     </tr>
     <tr>
-      <td><code class="par">eadr</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">eadr</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>hexadecimal address</td>
       <td>Whole range</td>
       <td>Ending address of the program or block (hexadecimal, <code>@hhhh</code>).</td>
     </tr>
     <tr>
-      <td><code class="par">drive</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">drive</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>drive number</td>
-      <td><code>1-2</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span> <small>Drive number.</small><br></td>
+      <td><code>1-2</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Drive number.</small><br></td>
       <td>1 or 2; default 1 (the drive that holds the system disk at boot).</td>
     </tr>
     </tbody>
@@ -515,37 +515,37 @@
   <tbody>
   <tr><td>62</td>
       <td><code>ERR CODE 62</code></td>
-      <td><span class="tag">SAVE a BASIC program</span> The DOS ROM card is not present. <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">SAVE a BASIC program</span> The DOS ROM card is not present. <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>106</td>
       <td><code>ERR CODE 106</code></td>
-      <td>Manual message: diskette write protected. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+      <td>Manual message: diskette write protected. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>120</td>
       <td><code>ERR CODE 120</code></td>
-      <td><span class="tag">SAVE an assembler program</span> <span class="tag">SAVE an assembler and BASIC program</span> <span class="tag">SAVE a binary file</span> Manual message: address syntax error. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">SAVE an assembler program</span> <span class="tag">SAVE an assembler and BASIC program</span> <span class="tag">SAVE a binary file</span> Manual message: address syntax error. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>121</td>
       <td><code>ERR CODE 121</code></td>
-      <td>The drive number is not 1 or 2, or the slash is followed by something else. <span class="tag warning">to verify</span></td></tr>
+      <td>The drive number is not 1 or 2, or the slash is followed by something else. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>122</td>
       <td><code>ERR CODE 122</code></td>
-      <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+      <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>125</td>
       <td><code>ERR CODE 125</code></td>
-      <td>A comma is missing after the sub-command or between the arguments. <span class="tag warning">to verify</span></td></tr>
+      <td>A comma is missing after the sub-command or between the arguments. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>126</td>
       <td><code>ERR CODE 126</code></td>
-      <td>The word after DOS is not one of the sub-commands. <span class="tag warning">to verify</span></td></tr>
+      <td>The word after DOS is not one of the sub-commands. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>127</td>
       <td><code>ERR CODE 127</code></td>
-      <td>Manual message: syntax error on 'save' command. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+      <td>Manual message: syntax error on 'save' command. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>128</td>
       <td><code>ERR CODE 128</code></td>
-      <td>A closing quotation mark of a file name is missing. <span class="tag warning">to verify</span></td></tr>
+      <td>A closing quotation mark of a file name is missing. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>129</td>
       <td><code>ERR CODE 129</code></td>
-      <td>Manual message: file name already opened or exists in directory. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+      <td>Manual message: file name already opened or exists in directory. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>134</td>
       <td><code>ERR CODE 134</code></td>
-      <td>Manual message: more than 51 directory entries. Which commands raise it is read from the meaning of the message (not tested). <span class="tag warning">to verify</span></td></tr>
+      <td>Manual message: more than 51 directory entries. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 <h2>Tables</h2>
@@ -560,7 +560,7 @@
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li><span class="tag">SAVE a BASIC program</span> Creates the file on the disk, or asks <code>OVERWRITE FILE(Y/N) ?</code> when it exists (ROM text). Dutch manual (p. 7): like PSAVE but with a name of at most 18 characters, spaces allowed; the file always takes a whole number of 1 KB blocks, at least one. Only for programs written entirely in BASIC.</li><li><span class="tag">SAVE an assembler and BASIC program</span> Type A&amp;B (<code>B&amp;A</code> in the Dutch manual's catalogue). The starting address of the assembler part must be lower than the start of the BASIC program (hexadecimal 4400); the Dutch manual suggests <code>@4400</code>, the first user address, for a program loaded from tape (p. 8). Such a program is loaded again with LOAD.</li></ol>
+<ol class="form-notes"><li><span class="tag">SAVE a BASIC program</span> Creates the file on the disk, or asks <code>OVERWRITE FILE(Y/N) ?</code> when it exists (ROM text). Dutch manual (p. 7): like PSAVE but with a name of at most 18 characters, spaces allowed; the file always takes a whole number of 1 KB blocks, at least one. Only for programs written entirely in BASIC. (NL p. 7)</li><li><span class="tag">SAVE an assembler and BASIC program</span> Type A&amp;B (<code>B&amp;A</code> in the Dutch manual's catalogue). The starting address of the assembler part must be lower than the start of the BASIC program (hexadecimal 4400); the Dutch manual suggests <code>@4400</code>, the first user address, for a program loaded from tape (p. 8). Such a program is loaded again with LOAD. (NL p. 8)</li></ol>
 <h2>Examples</h2>
 <h3 class="ex-form">SAVE a BASIC program</h3><figure class="example">
   <h4>Save a test program in drive 1 <span class="tag warning">to verify</span></h4>
@@ -569,45 +569,49 @@
 <b class="kw">DOS</b> SAVE,&quot;TEST&quot;/1
 <b class="kw">DOS</b> CAT</pre>
 <pre class="dialogue"><code class="typed">RUN</code>
-<samp class="answer">TEST appears in the catalogue as BAS, 1 block.</samp></pre><figcaption>Save a test program in drive 1. <small>Source: <a class="ref" href="../machines/COMX35.html#source-22">[22]<span class="ref-tip"><b>Gebruiksaanwijzing diskinterfacekaart voor de COMX-35 en de COMX PC-1</b><br>COMX (Dutch importer) · 1984<br>p. 7</span></a>, p. 7.</small></figcaption>
+<samp class="answer">TEST appears in the catalogue as BAS, 1 block.</samp></pre><figcaption>Save a test program in drive 1. <small>Source: <a class="ref" href="../machines/COMX35.html#source-22">[22]<span class="ref-tip"><b>Gebruiksaanwijzing diskinterfacekaart voor de COMX-35 en de COMX PC-1</b><br>COMX (Dutch importer) · 1984<br>7</span></a>, p. 7.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Save a BASIC program <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">DOS</b> SAVE,&quot;NEW PROGRAM&quot;</pre>
 <pre class="dialogue"><code class="typed">DOS SAVE,&quot;NEW PROGRAM&quot;</code>
-<samp class="answer">The program is stored under the name NEW PROGRAM.</samp></pre><figcaption>Save a BASIC program. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 20</span></a>, p. 20.</small></figcaption>
+<samp class="answer">The program is stored under the name NEW PROGRAM.</samp></pre><figcaption>Save a BASIC program. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>20</span></a>, p. 20.</small></figcaption>
 </figure>
 <h3 class="ex-form">SAVE an assembler program</h3><figure class="example">
   <h4>Save an assembler program <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">DOS</b> SAVE,&quot;GAME&quot;,@4400,@6000</pre>
-<figcaption>Save an assembler program. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 20</span></a>, p. 20.</small></figcaption>
+<pre class="dialogue"><code class="typed">DOS SAVE,&quot;GAME&quot;,@4400,@6000</code>
+<samp class="answer">On the Emma test disk (the result depends on the disk image): DOS V1.4 banner, READY, no error. Case C1492.</samp></pre><figcaption>Save an assembler program. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>20</span></a>, p. 20.</small></figcaption>
 </figure>
 <h3 class="ex-form">SAVE a Forth program</h3><figure class="example">
   <h4>Save a Forth program <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">DOS</b> SAVE,&quot;SCREEN 1&quot;,F</pre>
-<figcaption>Save a Forth program. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 20</span></a>, p. 20.</small></figcaption>
+<pre class="dialogue"><code class="typed">DOS SAVE,&quot;SCREEN 1&quot;,F</code>
+<samp class="answer">On the Emma test disk (the result depends on the disk image): DOS V1.4 banner, READY, no error. Case C1493.</samp></pre><figcaption>Save a Forth program. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>20</span></a>, p. 20.</small></figcaption>
 </figure>
 <h3 class="ex-form">SAVE an assembler and BASIC program</h3><figure class="example">
   <h4>Save a program with a machine-code part <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">DOS</b> SAVE,&quot;EET EEN WURM&quot;,@4400</pre>
 <pre class="dialogue"><code class="typed">DOS SAVE,&quot;EET EEN WURM&quot;,@4400</code>
-<samp class="answer">Listed as B&amp;A in the catalogue.</samp></pre><figcaption>Save a program with a machine-code part. <small>Source: <a class="ref" href="../machines/COMX35.html#source-22">[22]<span class="ref-tip"><b>Gebruiksaanwijzing diskinterfacekaart voor de COMX-35 en de COMX PC-1</b><br>COMX (Dutch importer) · 1984<br>p. 8</span></a>, p. 8.</small></figcaption>
+<samp class="answer">Listed as B&amp;A in the catalogue.</samp></pre><figcaption>Save a program with a machine-code part. <small>Source: <a class="ref" href="../machines/COMX35.html#source-22">[22]<span class="ref-tip"><b>Gebruiksaanwijzing diskinterfacekaart voor de COMX-35 en de COMX PC-1</b><br>COMX (Dutch importer) · 1984<br>8</span></a>, p. 8.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Save assembler and BASIC <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">DOS</b> SAVE,&quot;SOURCE&quot;,@5000</pre>
-<figcaption>Save assembler and BASIC. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 20</span></a>, p. 20.</small></figcaption>
+<pre class="dialogue"><code class="typed">DOS SAVE,&quot;SOURCE&quot;,@5000</code>
+<samp class="answer">On the Emma test disk (the result depends on the disk image): ERR CODE 122. Case C1494.</samp></pre><figcaption>Save assembler and BASIC. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>20</span></a>, p. 20.</small></figcaption>
 </figure>
 <h3 class="ex-form">SAVE a binary file</h3><figure class="example">
   <h4>Save a binary file <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">DOS</b> SAVE,&quot;FILE.OBJ&quot;,@5000,@9000,B</pre>
-<figcaption>Save a binary file. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 20</span></a>, p. 20.</small></figcaption>
+<pre class="dialogue"><code class="typed">DOS SAVE,&quot;FILE.OBJ&quot;,@5000,@9000,B</code>
+<samp class="answer">On the Emma test disk (the result depends on the disk image): DOS V1.4 banner, READY, no error. Case C1495.</samp></pre><figcaption>Save a binary file. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>20</span></a>, p. 20.</small></figcaption>
 </figure>
 
 <h2>Related entries</h2>
@@ -619,12 +623,12 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 19-20</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>19-20</span></a></td>
       <td>COMX 35 DOS Technical Manual, COMX World Operations<br><small>Manual</small></td>
       <td>p. 19-20</td></tr>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-20">[20]<span class="ref-tip"><b>COMX-35 DOS controller ROM fdc.bin</b><br>COMX World Operations · Emma 02 project (data/Comx)<br>$D200</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-20">[20]<span class="ref-tip"><b>COMX-35 DOS controller ROM fdc.bin</b><br>COMX World Operations · Emma 02 project (data/Comx)<br>@ $D200</span></a></td>
       <td>COMX-35 DOS controller ROM fdc.bin, COMX World Operations</td>
-      <td>p. $D200</td></tr>
+      <td>p. @ $D200</td></tr>
   </tbody>
 </table>
 <nav class="entry-nav entry-nav-bottom entry-nav-table" aria-label="Entries of the dialects">
@@ -645,9 +649,11 @@
 </nav>
 
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798137159"></script>
-<script src="../static/search.js?v=1798137159"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
+<script src="../static/evidence_defs.js?v=1798379561"></script>
+<script src="../static/evidence.js?v=1798379561"></script>
+<script src="../static/search_index.js?v=1798379561"></script>
+<script src="../static/search.js?v=1798379561"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

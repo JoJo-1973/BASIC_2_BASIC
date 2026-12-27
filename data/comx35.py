@@ -99,8 +99,12 @@ NO_ERRORS = {"REM"}
 NO_ERROR_NOTE = "The BASIC gives no error for this word (INFERRED, not run)."
 SOURCES = [
     (SRC_ROM, "COMX-35 ROM images", "COMX World Operations", "Emma 02 project (data/Comx)", None, "OTHER", None,
-     "comx35.bin (V1.00, md5 2abe3e8eca2bda786359e2e6cca432b2), comx35.1.1/1.2/1.3.bin, comx.1.04_hsdc.1.00_*.bin, "
-     "80column.1.0.bin and 80column.1.1.bin. Kept in the Emma_02 folder, not copied into this project. Year not stated."),
+     "comx35.bin (V1.00, md5 2abe3e8eca2bda786359e2e6cca432b2), comx35.1.1.bin (md5 f745a54377f31d264efc4f1ff4e2659f), "
+     "comx35.1.2.bin (md5 8e1a4fddcc0f4ec251a677ec05578b6c), comx35.1.3.bin (md5 07d70fdf88caac196ac53d392f02e7d0), "
+     "comx.1.04_hsdc.1.00_pal.bin (md5 125dde2b9cb99f490d3f65f3f95432bc), comx.1.04_hsdc.1.00_ntsc.bin (md5 26dc2114b4e8310eaa37fe906be9b3f2), "
+     "comix.1.04_hsdc.1.00_pal.bin (md5 363c2a9e5c90a5d155bbaf1baa0221f5), comix.1.04_hsdc.1.00_ntsc.bin (md5 6fb5dd326df651ce0c56f958803fc4e7), "
+     "80column.1.0.bin and 80column.1.1.bin (md5 in the source of the 80-column board). The 40-column glyph tables of these images "
+     "(ROM $0605) and the 80-column tables ($0800) were compared byte by byte with the stored bitmaps by tools/1802/charset_check.py: all 128 or 256 glyphs of every set match. Kept in the Emma_02 folder, not copied into this project. Year not stated."),
     (SRC_MAN2, "COMX 35 - Introduction to BASIC Programming (ver2)", "COMX World Operations", "COMX World Operations",
      None, "MANUAL", None, "Local copy data/sources/comx35/COMX 35 - Introduction to BASIC Programming (ver2).pdf; "
      "the pages cited are the printed ones (PDF page = printed page + 23). Year not stated."),
@@ -631,13 +635,13 @@ ENTRIES += [
     E("EOP", "STATEMENT", "Prints the hexadecimal address of the end of the program.",
       [F(S(K("EOP")), orig="EOP")], usage=None),
     E("FORMAT", "STATEMENT",
-      "Sets the field size of the numeric output (1 to 15); FORMAT 0 or no argument turns it off. A number too wide "
+      "Sets the field size of the numeric output (1 to 15); FORMAT 0 turns it off. The size is required: FORMAT alone gives error 9 (TESTED on Emma). A number too wide "
       "for the field prints asterisks (a negative number prints a minus sign and N-1 asterisks).",
-      [F(S(K("FORMAT"), O(P("size", "NUM_EXPR"))),
+      [F(S(K("FORMAT"), P("size", "NUM_EXPR")),
          par=dict(size=dict(descr="Field size, 1 to 15; 0 = off.", error="E06")),
-         actions=[("IO_FORMAT", "FULL", None)], orig="FORMAT [N]", ev="INFERRED")],
+         actions=[("IO_FORMAT", "FULL", None)], orig="FORMAT N", ev="TESTED")],
       notes="The word is in the ROM's word table but not in the keyword index of the manual [2]; the ROM raises error 6 for it.",
-      errors=[EE(6, "The size is out of range.", par="size")], usage=None),
+      errors=[EE(6, "The size is out of range.", par="size"), EE(9, "FORMAT typed without the size (TESTED on Emma).")], usage=None),
     E("LIST", "STATEMENT",
       "Lists the program: all of it, from a line, or between two lines. A line number that does not exist starts at "
       "the next existing line.",
@@ -817,9 +821,13 @@ ENTRIES += [
       notes="The list at the head of section 5.4.1 [2] prints RUN where it means RND.", usage=None),
     fent("PEEK", "Contents of the memory byte at the address, as a floating-point number.", "MEM_PEEK", ("FLOAT", 0, 255),
          par=dict(expr=dict(descr="Memory address.")), orig="PEEK (expr)"),
-    fent("USR", "Calls the machine-code routine at the address and returns its result.", "MEM_CALL", FLT,
-         par=dict(expr=dict(descr="Address of the routine.")), ev="INFERRED",
-         notes="The text of the manual [2] for USR and CALL has not been read yet: the form is INFERRED from the ROM word table."),
+    E("USR", "FUNCTION", "Calls the machine-code routine at the address and returns its result.",
+      [F(S(K("USR"), K("(", att=True), P("address", "NUM_EXPR"), O(S(K(","), P("argument", "NUM_EXPR"))), K(")", att=True)),
+         par=dict(address=dict(descr="Address of the routine, in parentheses: USR without them gives error 5 (TESTED on Emma).", error="E05"),
+                  argument=dict(descr="Argument passed to the routine; an extra argument is accepted (TESTED on Emma).")),
+         actions=[("MEM_CALL", "FULL", None)], ret=FLT, orig="USR (expr [, expr])", ev="TESTED")],
+      notes="The text of the manual [2] for USR and CALL has not been read yet: the forms are taken from the battery run on Emma.",
+      usage=None),
     fent("ASC", "Code of the first character of the string.", "STR_CODE", FLT, kind="STR_EXPR",
          notes="The result is floating point unless an integer function is used.", errors=[EE(1, "Syntax error in ASC.")],
          orig="ASC (sexpr)"),
@@ -869,6 +877,7 @@ ENTRIES += [
       notes="The text of the manual [2] for MEM has not been read yet.", usage=None),
     E("KEY", "FUNCTION", "ASCII code of the key being pressed, or 0 if none.",
       [F(S(K("KEY")), actions=[("IO_KEY", "FULL", None)], ret=INTR, orig="KEY")], usage=None,
+      notes="KEY takes no argument and is read only: it can stand wherever a value is accepted (K=KEY, PRINT KEY+1), but KEY=5 is a syntax error. TESTED in Emma.",
       examples=[X("Test a key", "IF KEY=65 THEN GOTO 100", None, "Branches while the A key is pressed.", manual=True)]),
 
     # ---- operators
@@ -929,11 +938,14 @@ for _n_, _d_, _a_, _a2_ in [("=", "True when the two values are equal.", "OP_EQ"
                 actions=[(_a_, "FULL", None)], title="Numbers", ret=("INT32", 0, 1), prec=2, op="RELATIONAL", assoc=None,
                 orig="expr %s expr" % _n_, ev="INFERRED")]
     if _a2_:
-        _forms.append(F(S(P("a", "STR_EXPR"), K(_n_), P("b", "STR_EXPR")), par=dict(a=dict(descr="Left string."), b=dict(descr="Right string.")),
+        _forms.append(F(S(P("a", "STR_VAR"), K(_n_), P("b", "STR_EXPR")),
+                        par=dict(a=dict(descr="Left string: a string variable. A string literal here gives error 9.", error="E09"),
+                                 b=dict(descr="Right string: a variable or a literal.")),
                         actions=[(_a2_, "FULL", None)], title="Strings", ret=("INT32", 0, 1), prec=2, op="RELATIONAL",
-                        assoc=None, orig="sexpr %s sexpr" % _n_))
+                        assoc=None, orig="svar %s sexpr" % _n_, ev="TESTED"))
     ENTRIES.append(E(_n_, "OPERATOR", _d_ + " Only used in IF; the result is a condition, not a number.", _forms,
-                     notes="Strings can be compared only with = and <>." if _a2_ else None, usage=None))
+                     notes="Strings can be compared only with = and <>." if _a2_ else "Not defined for strings: an ordering comparison of strings gives error 47 (TESTED on Emma).", usage=None,
+                     errors=[EE(9, "A string literal as the left operand of the comparison (TESTED on Emma).", par="a")] if _a2_ else ()))
 ENTRIES += [
     E("( )", "OPERATOR", "Groups part of an expression.",
       [F(S(K("("), P("a", "NUM_EXPR", att=True), K(")", att=True)), par=dict(a=dict(descr="The grouped expression.", error="E28")),
@@ -960,8 +972,11 @@ def paren(*params):
 
 ENTRIES += [
     E("CALL", "STATEMENT", "Calls the machine-code routine at the address (INFERRED).",
-      [F(S(K("CALL"), P("address", "NUM_EXPR")), par=dict(address=dict(descr="Address of the routine.")),
-         actions=[("MEM_CALL", "FULL", None)], orig="CALL expr", ev="INFERRED")],
+      [F(S(K("CALL"), K("(", att=True), P("address", "NUM_EXPR"),
+           O(S(K(","), P("argument1", "NUM_EXPR"), O(S(K(","), P("argument2", "NUM_EXPR"))))), K(")", att=True)),
+         par=dict(address=dict(descr="Address of the routine, in parentheses: CALL 49152 without them gives error 5 (TESTED on Emma).", error="E05"),
+                  argument1=dict(descr="First argument passed to the routine."), argument2=dict(descr="Second argument passed to the routine.")),
+         actions=[("MEM_CALL", "FULL", None)], orig="CALL (expr [, expr [, expr]])", ev="TESTED")],
       notes="The text of the manual [2] for CALL and USR has not been read yet: the form is inferred from the ROM word table.",
       usage=None),
     E("TIME", "STATEMENT", "Sets the alarm clock: the number of units (50 per second on PAL) after which TIMOUT fires.",
@@ -1029,7 +1044,7 @@ ENTRIES += [
       "Selects the colour of the characters printed afterwards, 1 to 12; the default is 12.",
       [F(S(K("COLOR"), *paren(P("colour", "NUM_EXPR", att=True))),
          par=dict(colour=dict(descr="Colour 1-12.", error="E67")), orig="COLOR (X)")],
-      errors=[EE(67, "The number of arguments must be 1.", par="colour")], notes="The colour numbers are in table 2.3.1 [2].", usage=None),
+      errors=[EE(67, "The number of arguments must be 1.", par="colour")], notes="The colour numbers are in table 2.3.1 [2]. Values outside 1 to 12 raise no error: the ROM takes the group (1-4, 5-8, 9 and above) and the two low bits of the offset in the group, so 0 acts as 4, 13 as 9, 14 as 10, 15 as 11, 16 as 12, 17 as 9 and -1 as 11 (TESTED on Emma, 7 values).", usage=None),
     E("SCREEN", "STATEMENT", "Selects the background colour of the screen, 1 to 8; the default is 1.",
       [F(S(K("SCREEN"), *paren(P("colour", "NUM_EXPR", att=True))),
          par=dict(colour=dict(descr="Background 1-8.", error="E68")), orig="SCREEN (X)")],
@@ -1318,6 +1333,26 @@ FEATURES += [
     ("GOSUB_RECURSION", "Yes", False, "INFERRED from the nesting rule: the return address goes on the stack, nothing prevents a subroutine from calling itself."),
 ]
 
+# Rule of the closed lists (user 2026-12-27): the value of a feature of a LIST kind is the CODE of the list; the wording stays in the notes.
+FEATURE_CODES = {
+    "MULTIPLE_STATEMENTS": ("YES", None), "STATEMENT_SEPARATOR": ("COLON", None), "LET": ("OPTIONAL", None),
+    "TRUTH_TEST": ("COMPARISON_ONLY", None),
+    "INTEGER_CONVERSION": ("NOT_STATED", "For a parameter that needs an integer: `FORMAT 3.5` acts as `FORMAT 3` (TESTED on Emma, battery B30): the value is not rounded; truncation and floor are not separated (a negative fraction such as `FORMAT -0.5` would tell: truncation gives FORMAT 0, floor gives error 6). The function INT (integer part) and INUM (rounds) do not decide this feature."),
+    "FOR_RUNS_ONCE": ("YES", None), "FOR_VARIABLE_CHANGEABLE": ("YES", None), "MODAL_KEYBOARD": ("TYPED_IN_FULL", None),
+    "VARIABLE_TAB_STOPS": ("YES", None), "STRING_STORAGE": ("DYNAMIC", "Dynamic records after the arrays."),
+    "FOR_STEP": ("YES", None), "NEXT_VARIABLE": ("OPTIONAL", None), "FOR_LIMIT_EVALUATED": ("ONCE_AT_FOR", None),
+    "FOR_VALUE_AFTER_LOOP": ("FIRST_PAST_LIMIT", None), "FOR_NESTING_CHECK": ("TOP_FRAME_ONLY", None),
+    "FOR_REENTRY": ("NESTED", "A new frame is pushed and the old one stays (not RESTARTS): to be confirmed by Organizzazione that this is the meaning of NESTED."),
+    "GOSUB_NESTING": ("YES", None), "GOSUB_RECURSION": ("YES", None),
+    "RELATIONAL_COMPOUND": ("ONE_TOKEN", None), "RELATIONAL_REVERSED": ("NO", None),
+    "DEFAULT_NUMERIC_TYPE": ("FLOATING_POINT", None),
+    "TYPE_DECLARATION": (["BY_INITIAL_LETTER", "BY_SUFFIX"], "BY_SUFFIX: string variables end in $ (TESTED on Emma: a number into a string variable gives error 54)."),
+    "MIXED_NUMERIC_MODES": ("ERROR", None), "DIM_REQUIREMENT": ("ALWAYS", None), "STRINGS_AS_ARRAYS": ("NO", None),
+    "SHARED_NAME_SPACE": ("NO", None),
+    "LINE_NUMBERS": ("da verificare-65534", "Minimum: da verificare (asked to Test: lines 0, 1, 65534, 65535, 65536)."),
+}
+FEATURE_EVIDENCE = {"INTEGER_CONVERSION": "TESTED", "TYPE_DECLARATION": "MANUAL", "LINE_NUMBERS": "INFERRED"}
+
 TYPE_DECLARATIONS += [
     ("DEFINT", "INT32", "ALL_OR_UP_TO_LETTER", "NEW", 1,
      "Without an argument all letters return to floating point (the statement must end the line); with a letter, A up "
@@ -1518,8 +1553,8 @@ CC_CONTROL = {   # code: (name in the manual or None, action, notes)
            "TESTED in Emma: the next character appears in column 0 of the same row."),
     0x85: ("Clear to end of screen", "Blanks from the cursor to the end of the screen.",
            "ROM routine `$0441-$0463` writes spaces up to the pointer in RB, then restores the cursor. TESTED in Emma (2026-12-04, COMX_clear_test.bas)."),
-    0x86: ("CNTL + C", "Moves the cursor one column to the left.",
-           "As output it moves the cursor one column to the left, like code 131. TESTED in Emma. The 80-column board treats it as a delete, see its layer."),
+    0x86: ("DEL", "Moves the cursor one column to the left.",
+           "The DEL key gives it (TESTED in Emma with KEY); manual A.2 gives 134 to CNTL + C and 141 to DEL, which is swapped on the ROMs tried. As output it moves the cursor one column to the left, like code 131. TESTED in Emma. The 80-column board treats it as a delete, see its layer."),
     0x0A: ("Line feed", "Moves the cursor down one row.",
            "Manual A.2 shows a graphic symbol for code 10, but the ROM treats it as a cursor move down, like code 130. The symbol is reachable only as a screen code. INFERRED from the ROM."),
     0x0D: ("Carriage return", "Moves the cursor to the start of the row.",
@@ -1528,7 +1563,7 @@ CC_CONTROL = {   # code: (name in the manual or None, action, notes)
 # Codes the 80-column board treats differently: the core rows are the 40-column ones (mode COLUMNS_40), the rows of the board are COLUMNS_80.
 CC_COLUMNS_40 = {2, 6, 8, 10, 12, 13, 17, 20, 0x84, 0x85, 0x86}
 CC_KEYBOARD_NAME = {0x87: "CNTL + S", 0x88: "Joystick up", 0x89: "Joystick right", 0x8A: "Joystick down", 0x8B: "Joystick left",
-                    0x8C: "CNTL + R", 0x8D: "DEL"}   # the key that gives the code (manual A.2, column "Read from keyboard")
+                    0x8C: "CNTL + R", 0x8D: "CNTL + C"}   # the key that gives the code (TESTED in Emma with KEY; manual A.2 gives 134 to CNTL + C and 141 to DEL)
 CC_KEYBOARD = {0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D}   # read from the keyboard (manual A.2): printed as glyphs by the ROM
 MODE_40_ID = ID + 4700
 
@@ -1844,7 +1879,49 @@ def q(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
+# Place in a source (user decision 2026-12-27): `page` = the number as printed, `location` = everything else (ch., sec., App., Tab., Fig.,
+# Pt., Sh., Col., Fn., Ex., Ln., @ address). The generators still write the old text in `page`; row() splits it with tools/page_split.py.
+LOC_TABLES = {"color_space", "device_code", "editor_row", "entry_source", "example", "firmware_access", "firmware_command",
+              "firmware_language_command", "function_call_precedence", "hardware_module", "key_position_evidence", "lineage_edge_source",
+              "lineage_node_source", "palette", "procedure", "syntax_form"}
+LOCATION_BY_HAND = {   # old text -> (page, location): decided from the text itself, nothing invented
+    "entry table at $C040-$C0FF": (None, "@ entry table $C040-$C0FF"),
+    "table of usb_super.bin": (None, "Tab. of usb_super.bin"),
+    "`$C010`": (None, "@ $C010"),
+    "Slot And Card Access (p. 46)": ("46", "sec. Slot And Card Access"),
+    "Appendix B, SB ROM Bank 0": (None, "App. B; sec. SB ROM Bank 0"),
+    "Tables 3 and 5; manual Table 2.3.1": (None, "Tab. 3 and 5; Tab. 2.3.1 (manual)"),
+}
+
+
+def _split_place(text):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("page_split", os.path.join(HERE, "..", "tools", "page_split.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    if text in LOCATION_BY_HAND:
+        return LOCATION_BY_HAND[text] + (None,)
+    page, loc, rest = mod.split_page(text)
+    extra, note = [], []
+    for part in rest:
+        if part.startswith("NL p.") or part.startswith("Emma screenshots"):
+            note.append(part)    # another source or a file: not a place, goes to the notes of the row
+        else:                    # an address or the name of a table of the ROM: "@ ..."
+            extra.append("@ " + part)
+    if extra:
+        loc = "; ".join(([loc] if loc else []) + extra)
+    return page, loc, "; ".join(note) or None
+
+
 def row(table, values):
+    if table in LOC_TABLES and values.get("page") is not None:
+        values = dict(values)
+        values["page"], values["location"], note = _split_place(values["page"])
+        if note:
+            col = "notes" if "notes" in values else "description" if "description" in values else None
+            if col is None:
+                raise ValueError("no notes or description column to hold %r" % note)
+            values[col] = ((values[col] + " ") if values[col] else "") + "(" + note + ")"
     return f"INSERT INTO {table} ({', '.join(values)}) VALUES ({', '.join(q(v) for v in values.values())});"
 
 
@@ -1874,8 +1951,13 @@ def generate():
         for mid, default, medium in machines:
             w(row("machine_dialect", dict(machine_id=mid, dialect_id=d["id"], medium=medium, is_default=default)))
     for code, value, verified, notes in FEATURES:
-        w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) "
-          f"SELECT {L_CORE}, id, {q(value)}, {1 if verified else 0}, {q(notes)} FROM feature_kind WHERE code = {q(code)};")
+        code_value, extra_note = FEATURE_CODES.get(code, (value, None))
+        values = code_value if isinstance(code_value, list) else [code_value]
+        for one in values:
+            ev = FEATURE_EVIDENCE.get(code) or ("TESTED" if "TESTED" in notes else "INFERRED" if "INFERRED" in notes else "MANUAL")
+            nt = notes + ((" " + extra_note) if extra_note else "")
+            w(f"INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) "
+              f"SELECT {L_CORE}, id, {q(one)}, {q(ev)}, {1 if verified else 0}, {q(nt)} FROM feature_kind WHERE code = {q(code)};")
     for code, name, suffix, cls, mn, mx, maxlen, prec, nbytes, notes in DATA_TYPES:
         w(row("data_type", dict(id=DATA_TYPE_ID[code], layer_id=L_CORE, code=code, name=name, suffix=suffix,
                                 type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, max_length=maxlen, precision=prec,
@@ -1908,7 +1990,7 @@ def generate():
     for cs in CHARSETS:
         w(row("charset", charset_row(cs)))
         for g in glyph_rows(cs):
-            w(row("glyph", g))
+            w(row("glyph", dict(g, evidence="MANUAL")))   # bitmap evidence (docs/schema/character-model.md): every table was read in a ROM dump whose md5 is in the source row (tools/1802/charset_check.py)
         if cs["color"]:
             w(row("charset_display", dict(charset_id=cs["id"], video_standard="PAL", rows_displayed=9, notes="The reset code tests the input line EF2 (`BN2` at `$0040`); the manual states two versions of the machine, PAL and NTSC, and PEEK (@41CA) tells which one it is: 9 here, with PEEK (@41C3) 128 (TESTED on the Emma 02). [2] p. 145", evidence="TESTED")))
             w(row("charset_display", dict(charset_id=cs["id"], video_standard="NTSC", rows_displayed=8, notes="Only the first 8 rows are displayed; the ninth row is not. PEEK (@41CA) gives 8 and PEEK (@41C3) 136 on an NTSC machine (TESTED on the Emma 02). [2] p. 145", evidence="TESTED")))
@@ -1961,28 +2043,39 @@ def generate():
           notes="From the CDP1869 datasheet (Table 1) and the ROM; frequencies are computed, not measured.")))
     for k, qtext in enumerate(OPEN_QUESTIONS, 1):
         w(row("open_question", dict(layer_id=L_CORE, machine_id=None, position=k, question=qtext, resolved=0, notes=None)))
+    KEY_IDS = iter(range(599100, 599600))   # explicit ids of the core key rows (the key files use 599601-599899)
     for key, code, mod, label in KEY_CODE_ROWS:
-        w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key=label, modifier=mod, code=code, read_with=None, keyword_id=None,
+        w(row("key_code", dict(id=next(KEY_IDS), layer_id=L_CORE, machine_id=COMX35, key=label, modifier=mod, code=code, read_with=None, keyword_id=None,
                                hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                                notes="Manual A.2 (graphic symbols, key pressed column).",
                                operation="ADD", redefines_id=None)))
-    w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key="I", modifier="CNTL", code=9, read_with=None, keyword_id=None,
+    w(row("key_code", dict(id=next(KEY_IDS), layer_id=L_CORE, machine_id=COMX35, key="I", modifier="CNTL", code=9, read_with=None, keyword_id=None,
                            hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                            notes="Name from the Superboard manual p. 52 ([[CNTL]] + [[I]] inserts a space in the screen editor); code 9 follows the CNTL rule (letter - 64) and is not in manual A.2: INFERRED.",
                            operation="ADD", redefines_id=None)))
-    w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key="SPACE", modifier=None, code=32, read_with=None, keyword_id=None,
+    w(row("key_code", dict(id=next(KEY_IDS), layer_id=L_CORE, machine_id=COMX35, key="SPACE", modifier=None, code=32, read_with=None, keyword_id=None,
                            hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                            notes="The space bar; its code is the ASCII 32 (INFERRED). The name SPACE is the one the manuals use (the SPACE bar in the memory modify of the box and in LIST).",
                            operation="ADD", redefines_id=None)))
-    w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key="0", modifier="SHIFT", code=64, read_with="KEY", keyword_id=None,
+    w(row("key_code", dict(id=next(KEY_IDS), layer_id=L_CORE, machine_id=COMX35, key="0", modifier="SHIFT", code=64, read_with=None, keyword_id=None,
                            hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                            notes="INFERRED from the keyboard drawing 7-001 of the Technical Manual [4] and the ROM input conversion table run on the internal emulator: the encoder gives the raw code 32 (hex 20) and the ROM converts it to the character 64, which KEY returns (IF KEY = 64). Not pressed on a machine.",
                            operation="ADD", redefines_id=None)))
-    for code, label, kmod in ((0x86, "C", "CNTL"), (0x87, "S", "CNTL"), (0x88, "Joystick up", None), (0x89, "Joystick right", None),
-                              (0x8A, "Joystick down", None), (0x8B, "Joystick left", None), (0x8C, "R", "CNTL"), (0x8D, "DEL", None)):
-        w(row("key_code", dict(layer_id=L_CORE, machine_id=COMX35, key=label, modifier=kmod, code=code, read_with=None, keyword_id=None,
+    KEY_EMU = {0x80: "TESTED in Emma: KEY returns 128 for CNTL + I. Not in the manual.",
+               0x81: "TESTED in Emma: KEY returns 129 for CNTL + K. Not in the manual.",
+               0x82: "TESTED in Emma: KEY returns 130 for CNTL + M. Not in the manual.",
+               0x83: "TESTED in Emma: KEY returns 131 for CNTL + J. Not in the manual.",
+               0x84: "TESTED in Emma: KEY returns 132 for the CR key; the line editor turns it into 13. Not in the manual.",
+               0x86: " TESTED in Emma: KEY returns 134 for the DEL key, not for CNTL + C as the manual says.",
+               0x88: " TESTED in Emma: the arrow keys give 136 (up), 137 (right), 138 (down) and 139 (left).",
+               0x8C: " TESTED in Emma: KEY returns 140 for CNTL + R; the line editor does not store it.",
+               0x8D: " TESTED in Emma: KEY returns 141 for CNTL + C, not for DEL as the manual says; the line editor does not store it."}
+    for code, label, kmod in ((0x80, "I", "CNTL"), (0x81, "K", "CNTL"), (0x82, "M", "CNTL"), (0x83, "J", "CNTL"), (0x84, "CR", None),
+                              (0x86, "DEL", None), (0x87, "S", "CNTL"), (0x88, "Joystick up", None), (0x89, "Joystick right", None),
+                              (0x8A, "Joystick down", None), (0x8B, "Joystick left", None), (0x8C, "R", "CNTL"), (0x8D, "C", "CNTL")):
+        w(row("key_code", dict(id=next(KEY_IDS), layer_id=L_CORE, machine_id=COMX35, key=label, modifier=kmod, code=code, read_with=None, keyword_id=None,
                                hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
-                               notes="Manual A.2, special characters 128-143, column 'Read from keyboard'.", operation="ADD", redefines_id=None)))
+                               notes=(KEY_EMU[code] if code < 0x85 else "Manual A.2, special characters 128-143, column 'Read from keyboard'." + (" TESTED in Emma: typed inside a string and read with KEY, CNTL + S gives 135." if code == 0x87 else KEY_EMU.get(code, "") if code != 0x89 and code != 0x8A and code != 0x8B else KEY_EMU[0x88])), operation="ADD", redefines_id=None)))
     for tk, status, scope, nt in (
             ("KEYBOARD_CODES", "PARTIAL", "layer", "Only the codes of manual A.2 for [[CNTL]] + a letter, [[SHIFT]] + a letter and the special keys; the key matrix is not read."),
             ("VARIABLE_LAYOUT", "PARTIAL", "layer", "Sizes of the values from the manual; array header, string storage and number formats not read."),

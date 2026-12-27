@@ -61,3 +61,12 @@ One configuration `LINE_EDITOR`, class NONE, default, in the 1.0 layer; the 2.0 
 - 40H and 5FH are PRINTABLE (the terminal prints them, screen code = the code) and the effect of BASIC is in `action`. The Altair keyboard is the later variant (ESC, no ALT MODE): the key row ALT MODE is removed; the ESC key stays. The names of the codes: the printed character for printable codes (no `name`), the ASCII abbreviation derived by the site for the control codes, except 03H and 0FH of the 2.0, which the manual names after the keys (`CTRL + C`, `CTRL + O`).
 - The machine is linked to the later ASR-33 module (290002, ESC), not to the original of 1963 (290001, ALT MODE).
 - The legends printed above the letters of the keyboard with ESC (X-ON on Q, X OFF on S, BELL on G; photograph wins over the diagram) are not key rows: the keys stay `CTRL + Q`, `CTRL + S`, `CTRL + G` and the legends are the names of the codes 17, 19 and 7 in the ASR-33 module (user, 2026-12-24). The key of code 127 is `RUB OUT`, as printed on the photograph.
+
+## Evidence and verified (2026-12-26)
+
+- `evidence` INFERRED on keyword, token, entry, error, editor_config, block_structure and its parts (read from the disassemblies); MANUAL on key_code (the Teletype keyboard manual [5] states the law). `verified` stays 0: only the user sets it.
+- Abbreviation `?` for PRINT in the 2.0 (kind SYMBOL, INFERRED): CRUNCH at 03E3H turns a `?` outside REM and DATA into the token 95H [6]. The 1.0 listing has no such comparison (no `CPI 3FH` in its crunch routine): no abbreviation in 1.0, INFERRED from the absence.
+- Feature values (2026-12-27): `feature.value` holds the code of the closed list of the kind (YES, NO, NONE, FLOOR, TOP_FRAME_ONLY...), the detail goes to the notes; every row has evidence INFERRED (read from the listings). LINE_NUMBERS is `min-max` per version (1.0: 0-32759, 8K 2.0: 0-65529), the notes name the version and keep "da verificare" for the behaviour of line 0.
+- Layer parties: `layer_party` replaces the layer author text (1.0: producer Microsoft only, the persons are not stated by the sources read; 8K 2.0: producer Microsoft, developers Gates, Allen, Davidoff from the copyright text [6]). The dialect parties belong to the taxonomy.
+- Evidence INFERRED on data_type, variable_kind, parameter_kind, error_rule, entry_error, form_action, machine, machine_hardware_module; MANUAL on machine_dialect (the readme states the tape medium).
+

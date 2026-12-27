@@ -2,7 +2,7 @@
 owner: chat "Organizzazione del database" (consolidated by "Documentazione" 2026-12-06)
 scope: syntax forms and actions (the translator), formulaic parameter names pointer, the syntax tree and its node kinds; types, parameters and returned value are in parameter-types-and-returns.md; columns are in schema.sql
 status: stable
-last_review: 2026-12-06
+last_review: 2026-12-27
 cap: 15 KB
 ---
 
@@ -19,6 +19,8 @@ cap: 15 KB
 - **Comparisons of numbers and of strings are different actions** (decision, 2026-11-22): `OP_EQ`, `OP_NE`, `OP_GT`, `OP_LT`, `OP_GE`, `OP_LE` compare numbers; `OP_STR_EQ`, `OP_STR_NE`, `OP_STR_GT`, `OP_STR_LT`, `OP_STR_GE`, `OP_STR_LE` compare strings (group Comparisons). A relation between strings has no false equivalent in a dialect whose relations take only numbers (Dartmouth editions 1-3 and Card BASIC). ZX80 and FX-700P relational operators have a form *Between numbers* and a form *Between strings*, one action each; Dartmouth's 4th edition REPLACEs the six operators with both forms ([4] p. 65: alphabetical order, trailing blanks ignored).
 - **Substrings** (decision, 2026-11-27): extracting a substring is `STR_SUBSTRING` in every dialect (FX-700P MID, Apple I `A$(m,n)`, later Spectrum and Atari); `STR_ASSIGN_FROM` is the Apple I assignment `A$(m) = ...` (characters from m replaced).
 - **Parentheses** have the action `OP_GROUP` ("Evaluate first (parentheses)", group Mathematics), so the `( )` entries of every dialect have an action.
+
+- **Evidence** (user decision 2026-12-27): `form_action` carries `evidence` (MANUAL / TESTED / INFERRED, never NULL once the owner has filled it; see the paragraph "Evidence" of `docs/rules/project-rules.md`): how it is known that the form performs the action (`coverage`), from a manual or from a test.
 
 ## Formulaic parameter names
 

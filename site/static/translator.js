@@ -42,11 +42,9 @@
 
   // a procedure (P) or a firmware command (F) that carries out the action
   function mark(ev) {
-    var m = {INFERRED: ["evm-inferred", "I", "Inferred: neither stated by a source nor tested"],
-             MANUAL: ["evm-manual", "M", "Stated by a source, not tested"],
-             TESTED: ["evm-tested", "\u2713", "Tested on the machine or an emulator"]}[ev];
+    var m = {INFERRED: ["evm-inferred", "I"], MANUAL: ["evm-manual", "M"], TESTED: ["evm-tested", "T"]}[ev];
     if (!m) return null;
-    var s = el("span", "evm " + m[0], m[1]); s.title = m[2];
+    var s = el("span", "evm " + m[0], m[1]); s.setAttribute("data-ev", m[1]); s.tabIndex = 0; s.setAttribute("role", "button");
     return s;
   }
   function coverBox(y) {

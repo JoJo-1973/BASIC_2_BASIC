@@ -620,6 +620,14 @@ def check_character_panel():
             continue
         text = path.read_text(encoding="utf-8")
         rel = "dialects/" + path.name
+        if "data-cut=" in text or re.search(r"display only the first \d+ rows are shown", text):
+            fail("A45", rel, "rows dimmed or a note about the rows of NTSC: the grid shows the PAL glyph, the popup the standards")
+        for m in re.finditer(r"data-std='([^']*)'", text):
+            try:
+                if not all(len(x) == 2 for x in json.loads(m.group(1))):
+                    raise ValueError
+            except ValueError:
+                fail("A45", rel, "data-std is not a list of [standard, rows]")
         if "data-palette-for" in text or "data-limit-rows" in text:
             fail("A39", rel, "palette menu or NTSC check box (replaced by the default palette and the dimmed rows)")
         if re.search(r"<td class=\"g-[^>]*? data-pop='[^']*'\s*<", text):

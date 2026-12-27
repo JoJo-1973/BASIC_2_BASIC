@@ -269,18 +269,19 @@ def generate():
     out.append(row("firmware", dict(
         id=FIRMWARE, machine_id=None, hardware_module_id=MODULE, code="TELETYPE_ASR33_CODES",
         name="Teletype ASR-33 terminal", kind="OTHER",
-        notes="The law of the 128 character codes: what the printer, the carriage and the tape do with each code.")))
+        notes="The law of the 128 character codes: what the printer, the carriage and the tape do with each code.",
+        evidence="MANUAL")))
     for r in character_code_rows():
         out.append(row("character_code", r))
     out.append(row("charset", dict(id=CHARSET_US, hardware_module_id=MODULE, **CHARSET)))
     for gr in glyph_rows(CHARSET_US):
-        out.append(row("glyph", gr))
+        out.append(row("glyph", dict(gr, evidence="INFERRED")))   # RECONSTRUCTED from a TrueType font = INFERRED (docs/schema/character-model.md)
     out.append(row("charset", dict(id=CHARSET_UK_ID, hardware_module_id=MODULE, base_charset_id=CHARSET_US, **CHARSET_UK)))
     out.append(row("glyph", dict(charset_id=CHARSET_UK_ID, code=36, bitmap=ASR33_GLYPHS[POUND], unicode="\u00a3",
                                  unicode_name="POUND SIGN", name="Pound sign", source="RECONSTRUCTED", generator=GLYPH_GENERATOR,
-                                 unicode_evidence="INFERRED")))
+                                 unicode_evidence="INFERRED", evidence="INFERRED")))
     for code in range(32, 96):
-        out.append(row("screen_code", dict(hardware_module_id=MODULE, code=code, glyph_code=code,
+        out.append(row("screen_code", dict(hardware_module_id=MODULE, code=code, glyph_code=code, evidence="INFERRED",
                                           **({"name": "SPACE"} if code == 32 else {}))))
     # The later version of the terminal (user decision 2026-12-24): its own module, firmware, codes and screen codes; its
     # sets inherit the glyphs of the original ones (base_charset_id), so nothing is drawn twice.
@@ -293,7 +294,8 @@ def generate():
     out.append(row("firmware", dict(
         id=FIRMWARE_ESC, machine_id=None, hardware_module_id=MODULE_ESC, code="TELETYPE_ASR33_ESC_CODES",
         name="Teletype ASR-33 terminal (keyboard of 1974)", kind="OTHER",
-        notes="The law of the 128 character codes of the later version: as the original, with ESC at code 27.")))
+        notes="The law of the 128 character codes of the later version: as the original, with ESC at code 27.",
+        evidence="MANUAL")))
     for r in character_code_rows("ESC"):
         out.append(row("character_code", r))
     out.append(row("charset", dict(id=CHARSET_US_ESC, hardware_module_id=MODULE_ESC, base_charset_id=CHARSET_US,
@@ -307,7 +309,7 @@ def generate():
                                     country=None, selection="The type cylinder is changed by hand.", width=GLYPH_SIZE,
                                     height=GLYPH_SIZE, description="The glyphs are those of ASR33_UK.")))
     for code in range(32, 96):
-        out.append(row("screen_code", dict(hardware_module_id=MODULE_ESC, code=code, glyph_code=code,
+        out.append(row("screen_code", dict(hardware_module_id=MODULE_ESC, code=code, glyph_code=code, evidence="INFERRED",
                                           **({"name": "SPACE"} if code == 32 else {}))))
     out.append("COMMIT;")
     return "\n".join(out) + "\n"

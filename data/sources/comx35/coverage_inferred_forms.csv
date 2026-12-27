@@ -1,0 +1,22 @@
+form_id,entry,layer,evidence,entry_id,emma_result,evidence_to_set
+502018,FORMAT,COMX35_V100_core,INFERRED,501018,"FORMAT alone: ERR CODE 9; FORMAT 3: 1/3 and 22/7 print ***; FORMAT 0: .333334 as the default (C1710-C1712, C1726 on the Superboard core).",TESTED
+502058,USR,COMX35_V100_core,INFERRED,501051,"PRINT USR(@C000) restarts the machine (the COMX start logo, C1713).",TESTED
+502064,STR$,COMX35_V100_core,INFERRED,501057,PRINT STR$(12) = 12; STR$(-3.5) = -3.5; A$=STR$(7) works; PRINT LEN(STR$(100)) gives ERR CODE 1 (C1706).,TESTED
+502066,MEM,COMX35_V100_core,INFERRED,501059,"PRINT MEM = 30934 at start (bare, box, Superboard); 30529 after DIM A(100) (C1707-C1709, C1726).",TESTED
+502080,=,COMX35_V100_core,INFERRED,501070,"In PRINT: first operand printed, then ERR CODE 30 (C1704, C1705). In IF with numbers: the right branch (C1727-C1732). IF with string variables: the right branch (C1767, C1768); IF A$=""A"" works (C1773); a string literal on the left of the operator gives ERR CODE 9 (IF ""A""=A$, C1773; IF ""A""=""A"", C1733-C1738).",TESTED
+502082,<>,COMX35_V100_core,INFERRED,501071,"In PRINT: first operand printed, then ERR CODE 30 (C1704, C1705). In IF with numbers: the right branch (C1727-C1732). IF with string variables: the right branch (C1767, C1768); IF A$=""A"" works (C1773); a string literal on the left of the operator gives ERR CODE 9 (IF ""A""=A$, C1773; IF ""A""=""A"", C1733-C1738).",TESTED
+502084,>,COMX35_V100_core,INFERRED,501072,"In PRINT: first operand printed, then ERR CODE 30 (C1704, C1705). In IF with numbers: the right branch (C1727-C1732). IF with string variables: ERR CODE 47 AT LINE 20 (C1769-C1772): the ordering comparisons are not accepted on strings.",TESTED
+502085,<,COMX35_V100_core,INFERRED,501073,"In PRINT: first operand printed, then ERR CODE 30 (C1704, C1705). In IF with numbers: the right branch (C1727-C1732). IF with string variables: ERR CODE 47 AT LINE 20 (C1769-C1772): the ordering comparisons are not accepted on strings.",TESTED
+502086,>=,COMX35_V100_core,INFERRED,501074,"In PRINT: first operand printed, then ERR CODE 30 (C1704, C1705). In IF with numbers: the right branch (C1727-C1732). IF with string variables: ERR CODE 47 AT LINE 20 (C1769-C1772): the ordering comparisons are not accepted on strings.",TESTED
+502087,<=,COMX35_V100_core,INFERRED,501075,"In PRINT: first operand printed, then ERR CODE 30 (C1704, C1705). In IF with numbers: the right branch (C1727-C1732). IF with string variables: ERR CODE 47 AT LINE 20 (C1769-C1772): the ordering comparisons are not accepted on strings.",TESTED
+502089,CALL,COMX35_V100_core,INFERRED,501077,"CALL (@C000) and CALL (@C000,1,2) restart the machine (banner again, C1714, C1715); CALL 49152 gives ERR CODE 5 (C1716).",TESTED
+502096,TOUT,COMX35_V100_core,INFERRED,501084,"TOUT alone on the bare machine: no error, READY (C1717).",TESTED
+502097,DOS,COMX35_V100_core,INFERRED,501085,"DOS statements run on the box machine: DOS V1.4 banner on first use, then the statement (examples C1486-C1511, C1525, C1526: see coverage_examples.csv).",TESTED
+502098,POUT,COMX35_V100_core,INFERRED,501086,POUT without a printer card (bare): ERR CODE 62 (C1718); on the box machine: ERR CODE 21 (C1719).,TESTED
+512000,BAUD,COMX35_V104_layer,INFERRED,511000,"No serial signal: BAUD waits, READY does not return (C1723, C1514). With a signal: not tested.",TESTED (no signal only)
+512001,PSAVE,COMX35_V104_layer,INFERRED,511001,"PSAVE writes the stream at once, READY returns, no error; first byte 0E; PSAVE ""X"" gives ERR CODE 9 (C1359-C1364, C1521).",TESTED
+512002,PLOAD,COMX35_V104_layer,INFERRED,511002,"No serial signal: PLOAD waits (C1724, C1522). PLOAD of a PSAVE file: ERR CODE 57 (C1091, C1534).",TESTED (no signal and PSAVE file)
+512003,DSAVE,COMX35_V104_layer,INFERRED,511003,"DSAVE writes the stream, READY returns, no error; first byte 09 (C1361, C1363, C1523).",TESTED
+512004,DLOAD,COMX35_V104_layer,INFERRED,511004,"No serial signal: DLOAD waits (C1725, C1524); DLOAD of a DSAVE file: pointers unchanged (C1536, C1537).",TESTED (no signal and DSAVE file)
+562075,USB CLS,COMX35_SUPERBOARD_layer,INFERRED,560065,USB CLS clears the whole screen (C1375 family).,TESTED
+592023,CARD,COMX35_FM_V200_layer,INFERRED,591017,"Box firmware: CARD S4 prints nothing and READY does not return (C1720); CARD P1: READY, no message (C1721); CARD alone: SYNTAX ERROR (C1722).",TESTED

@@ -1,0 +1,105 @@
+{"example_id": "1", "code": "PR \"HI COMX-35\"", "emu_result": "<0A>HI COMX-35<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "2", "code": "GOTO 100*(A-B)", "emu_result": "<0A><0D><0A>ERR CODE 46<0D><0A>READY<0D><0A>:"}
+{"example_id": "3", "code": "DEFINT D", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "4", "code": "10 PRINT 1\n20 END\n30 PRINT 2", "emu_result": "<0A>:<0A>:<0A>:<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "5", "code": "10 GOSUB 100\n20 END\n100 EXIT 20", "emu_result": "<0A>:<0A>:<0A>:<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "6", "code": "10 FOR I=1 TO 3\n20 PRINT I\n30 NEXT I", "emu_result": "<0A>:<0A>:<0A>:<0A>1<0D><0A>2<0D><0A>3<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "7", "code": "10 FOR I=1 TO 2\n20 PRINT I\n30 NEXT I", "emu_result": "<0A>:<0A>:<0A>:<0A>1<0D><0A>2<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "8", "code": "10 GOSUB 100\n20 END\n100 PRINT \"SUB\"\n110 RETURN", "emu_result": "<0A>:<0A>:<0A>:<0A>:<0A>SUB<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "9", "code": "10 GOSUB 100\n20 PRINT \"BACK\"\n30 END\n100 RETURN", "emu_result": "<0A>:<0A>:<0A>:<0A>:<0A>BACK<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "10", "code": "IF A$ = \"LIST\" LET B=3 : GOTO 100", "emu_result": "<0A><0D><0A>ERR CODE 54<0D><0A>READY<0D><0A>:"}
+{"example_id": "11", "code": "WAIT(100)", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "12", "code": "LET A$=\"X\"\nCLD", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "13", "code": "CLS", "emu_result": "<0A><85><0D><0A>READY<0D><0A>:"}
+{"example_id": "14", "code": "CPOS(5,10)\nPRINT \"X\"", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>X<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "15", "code": "EDIT 10", "emu_result": "<0A><0D><0A> EDIT 10<0D><0A>"}
+{"example_id": "16", "code": "EOD", "emu_result": "<0A>@441A <0D><0A>READY<0D><0A>:"}
+{"example_id": "17", "code": "EOP", "emu_result": "<0A>@4411 <0D><0A>READY<0D><0A>:"}
+{"example_id": "18", "code": "FORMAT 6\nPRINT 12", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>    12<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "19", "code": "LIST 10,30", "emu_result": "<0A><0D><0A><0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "20", "code": "NEW", "emu_result": "<0A><85><0D><0A>READY<0D><0A>:"}
+{"example_id": "21", "code": "RENUMBER", "emu_result": "<0A>0 COMP BR<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "22", "code": "10 PRINT 1\nRUN", "emu_result": "<0A>:<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "23", "code": "TRACE 1", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "24", "code": "DEFUS @4800", "emu_result": "<0A><85><0D><0A>READY<0D><0A>:"}
+{"example_id": "25", "code": "DEG\nPRINT SIN(90)", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "26", "code": "RAD\nPRINT SIN(0)", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>0<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "27", "code": "10 DIM A(10)\n20 LET A(1)=5\n30 PRINT A(1)", "emu_result": "<0A>:<0A>:<0A>:<0A>5<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "28", "code": "FIXED 2\nPRINT 3.14159", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>3.14<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "29", "code": "10 REM THE NEXT LINE PRINTS 1\n20 PRINT 1", "emu_result": "<0A>:<0A>:<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "30", "code": "DATA 2*A, A$(1), \"HELLO\", B", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "31", "code": "10 READ A\n20 PRINT A\n30 DATA 5", "emu_result": "<0A>:<0A>:<0A>:<0A>5<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "32", "code": "10 READ A\n20 RESTORE\n30 READ B\n40 PRINT A;B\n50 DATA 5", "emu_result": "<0A>:<0A>:<0A>:<0A>:<0A>:<0A>55<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "33", "code": "10 INPUT A\n20 PRINT A", "emu_result": "<0A>:<0A>:"}
+{"example_id": "34", "code": "LET B=#F8: C=@1F3", "emu_result": "<0A><0D><0A>ERR CODE 27<0D><0A>READY<0D><0A>:"}
+{"example_id": "35", "code": "POKE (@1F23, #FF)", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "36", "code": "PRINT ABS(-5)", "emu_result": "<0A>5<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "37", "code": "PRINT SGN(-5)", "emu_result": "<0A>-1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "38", "code": "PRINT SIN(0)", "emu_result": "<0A>0<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "39", "code": "PRINT COS(0)", "emu_result": "<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "40", "code": "PRINT ATN(1)", "emu_result": "<0A>.785399<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "41", "code": "PRINT EXP(6/3)", "emu_result": "<0A>7.38906<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "42", "code": "PRINT LOG(1)", "emu_result": "<0A>0<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "43", "code": "PRINT SQR(16)", "emu_result": "<0A>4<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "44", "code": "PRINT INT(3.7)", "emu_result": "<0A>3<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "45", "code": "PRINT INUM(3.7)", "emu_result": "<0A>4<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "46", "code": "PRINT FNUM(3.7)", "emu_result": "<0A>4<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "47", "code": "PRINT MOD(7,3)", "emu_result": "<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "48", "code": "PRINT PI", "emu_result": "<0A>3.14159<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "49", "code": "PRINT RND", "emu_result": "<0A>.59848<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "50", "code": "PRINT RND(6)", "emu_result": "<0A>4<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "51", "code": "PRINT PEEK(@4200)", "emu_result": "<0A>80<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "52", "code": "PRINT USR(@4400)", "emu_result": "<0A>"}
+{"example_id": "53", "code": "LET A$=\"A\"\nPRINT ASC(A$)", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>65<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "54", "code": "PRINT CHR$(#41,#42,#43)", "emu_result": "<0A>ABC<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "55", "code": "10 LET A$=\"2*3\"\n20 PRINT FVAL(A$)", "emu_result": "<0A>:<0A>:<0A>6<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "56", "code": "LET A$=\"HELLO\"\nPRINT LEN(A$)", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>5<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "57", "code": "LET A$=\"HELLO\"\nPRINT MID$(A$,2,3)", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>ELL<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "58", "code": "PRINT STR$(12)", "emu_result": "<0A>12<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "59", "code": "PRINT TAB(10);\"X\"", "emu_result": "<0A>          X<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "60", "code": "PRINT MEM", "emu_result": "<0A>30934<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "61", "code": "IF KEY=65 THEN GOTO 100", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "62", "code": "PRINT 2+3", "emu_result": "<0A>5<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "63", "code": "LET A$=\"AB\"+\"CD\"\nPRINT A$", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>ABCD<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "64", "code": "PRINT 7-2", "emu_result": "<0A>5<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "65", "code": "PRINT -4+1", "emu_result": "<0A>-3<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "66", "code": "PRINT 6*7", "emu_result": "<0A>42<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "67", "code": "PRINT 7/2", "emu_result": "<0A>3.5<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "68", "code": "PRINT 2^3", "emu_result": "<0A>7.99999<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "69", "code": "PRINT 12 AND 10", "emu_result": "<0A>8<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "70", "code": "PRINT 12 OR 10", "emu_result": "<0A>14<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "71", "code": "PRINT 12 XOR 10", "emu_result": "<0A>6<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "72", "code": "PRINT NOT(0)", "emu_result": "<0A>255<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "73", "code": "IF 3=3 THEN PRINT 1", "emu_result": "<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "74", "code": "LET A$=\"X\"\nIF A$=\"X\" THEN PRINT 1", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "75", "code": "IF 3<>4 THEN PRINT 1", "emu_result": "<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "76", "code": "LET A$=\"X\"\nIF A$<>\"Y\" THEN PRINT 1", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "77", "code": "IF 4>3 THEN PRINT 1", "emu_result": "<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "78", "code": "IF 3<4 THEN PRINT 1", "emu_result": "<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "79", "code": "IF 4>=4 THEN PRINT 1", "emu_result": "<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "80", "code": "IF 4<=4 THEN PRINT 1", "emu_result": "<0A>1<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "81", "code": "PRINT (2+3)*4", "emu_result": "<0A>20<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "82", "code": "CALL @4400", "emu_result": "<0A><0D><0A>ERR CODE 5<0D><0A>READY<0D><0A>:"}
+{"example_id": "83", "code": "TIME(500)", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "84", "code": "TIMOUT(1000)", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "85", "code": "PSAVE", "emu_result": "<0A>"}
+{"example_id": "86", "code": "PLOAD", "emu_result": "<0A>"}
+{"example_id": "87", "code": "DSAVE", "emu_result": "<0A>"}
+{"example_id": "88", "code": "DLOAD", "emu_result": "<0A>"}
+{"example_id": "89", "code": "TOUT", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "90", "code": "DOS", "emu_result": "<0A><0D><0A>ERR CODE 62<0D><0A>READY<0D><0A>:"}
+{"example_id": "91", "code": "POUT", "emu_result": "<0A><0D><0A>ERR CODE 62<0D><0A>READY<0D><0A>:"}
+{"example_id": "92", "code": "VOLUME(10)", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "93", "code": "MUSIC(1,4,10)", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "94", "code": "TONE(64,4,10)", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "95", "code": "NOISE(4,10)", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "96", "code": "COLOR(3)\nPRINT \"X\"", "emu_result": "<0A><0D><0A>READY<0D><0A>:<0A>X<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "97", "code": "SCREEN(2)", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "98", "code": "CTONE(1)", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "99", "code": "SHAPE(65,\"FF818181818181FF81\")", "emu_result": "<0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "134", "code": "10 PRINT \"A\"\n20 PRINT \"B\"\nLIST", "emu_result": "<0A>:<0A>:<0A><0D><0A>10 PRINT \"A\"<0D><0A>20 PRINT \"B\"<0D><0A><0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "135", "code": "10 PRINT \"A\"\n20 PRINT \"B\"\nLIST 20", "emu_result": "<0A>:<0A>:<0A><0D><0A>20 PRINT \"B\"<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "136", "code": "10 PRINT \"A\"\n20 PRINT \"B\"\nRUN 20", "emu_result": "<0A>:<0A>:<0A>B<0D><0A><0D><0A>READY<0D><0A>:<0A>A<0D><0A>B<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "137", "code": "10 GOTO 30\n20 PRINT \"A\"\n30 PRINT \"B\"\nRUN +", "emu_result": "<0A>:<0A>:<0A>:<0A>B<0D><0A><0D><0A>READY<0D><0A>:<0A>B<0D><0A><0D><0A>READY<0D><0A>:"}
+{"example_id": "138", "code": "10 INPUT \"NAME\" A$\n20 PRINT A$\nRUN", "emu_result": "<0A>:<0A>:<0A>NAME?"}
+{"example_id": "139", "code": "10 LET A$=\"HELLO\"\n20 PRINT A$\nRUN", "emu_result": "<0A>:<0A>:<0A>HELLO<0D><0A><0D><0A>READY<0D><0A>:"}

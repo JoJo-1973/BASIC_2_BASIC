@@ -96,7 +96,8 @@ DIALECT = dict(id=2, code="CASIO_FX700P", name="Casio FX-700P BASIC", version=No
                      "BASIC runs on the Casio PB-100 (less memory, no [[F]] key for the functions) and on its "
                      "rebrandings TRS-80 PC-4 and Olympia OP-544. Memory addresses in the tables are those "
                      "of the FX-700P.")
-LAYER = dict(id=2, code="FX700P_core", name="Casio FX-700P BASIC", kind="CORE", author="Casio", year=None)
+LAYER = dict(id=2, code="FX700P_core", name="Casio FX-700P BASIC", kind="CORE", year=None)
+LAYER_PARTIES = [("O_CASIO", "DEVELOPER")]      # table layer_party; the party codes are those of the table party (Tassonomia)
 
 SRC_MANUAL = ID + 1
 SOURCES = [
@@ -196,7 +197,7 @@ DATA_TYPES = [
 # Features: answers to the catalogue in data/base.sql (feature_kind).
 # code, value, verified, notes. Nothing is verified on the real machine.
 FEATURES = [
-    ("LINE_NUMBERS", "1-9999", False, "A line with the same number as an existing one replaces it."),
+    ("LINE_NUMBERS", "1-9999", False, "A line with the same number as an existing one replaces it. A line number from 1 through 9999 uses 2 steps. [12] p. 22"),
     ("MULTIPLE_STATEMENTS", "Yes", False, "VAC and EXP cannot be used in a multistatement."),
     ("STATEMENT_SEPARATOR", ":", False, None),
     ("LET", "Absent", False, None),
@@ -242,6 +243,23 @@ FEATURES = [
     ("TYPE_DECLARATION", "None", False, None),
     ("MIXED_NUMERIC_MODES", "Not applicable", False, None),
 ]
+# feature -> (code of the closed list or None when the kind is free text, evidence). MODAL_KEYBOARD is MULTI: one row per way.
+FEATURE_CODES = {
+    "MULTIPLE_STATEMENTS": ("YES", "MANUAL"), "STATEMENT_SEPARATOR": ("COLON", "MANUAL"), "LET": ("ABSENT", "MANUAL"),
+    "TRUTH_TEST": ("COMPARISON_ONLY", "MANUAL"), "INTEGER_CONVERSION": ("TRUNCATE", "MANUAL"),
+    "VARIABLE_TAB_STOPS": ("YES", "MANUAL"), "FOR_RUNS_ONCE": ("YES", "INFERRED"),
+    "FOR_VARIABLE_CHANGEABLE": ("YES", "INFERRED"), "DIM_REQUIREMENT": ("NEVER", "MANUAL"),
+    "STRINGS_AS_ARRAYS": ("NO", "INFERRED"), "SHARED_NAME_SPACE": ("YES", "MANUAL"), "STRING_STORAGE": ("FIXED", "MANUAL"),
+    "FOR_STEP": ("YES", "MANUAL"), "NEXT_VARIABLE": ("REQUIRED", "MANUAL"), "FOR_LIMIT_EVALUATED": ("ONCE_AT_FOR", "MANUAL"),
+    "GOSUB_NESTING": ("YES", "MANUAL"), "GOSUB_RECURSION": ("YES", "INFERRED"), "RELATIONAL_COMPOUND": ("ONE_TOKEN", "MANUAL"),
+    "RELATIONAL_REVERSED": ("NOT_APPLICABLE", "INFERRED"), "DEFAULT_NUMERIC_TYPE": ("FLOATING_POINT", "MANUAL"),
+    "TYPE_DECLARATION": ("NONE", "MANUAL"), "MIXED_NUMERIC_MODES": ("NOT_APPLICABLE", "INFERRED"),
+    "MODAL_KEYBOARD": (("KEY_ENTERS_KEYWORD", "TYPED_IN_FULL"), "MANUAL"),
+    # free text kinds
+    "TRUE_VALUE": (None, "INFERRED"), "FALSE_VALUE": (None, "INFERRED"), "TAB_ZONE_WIDTH": (None, "MANUAL"),
+    "ARRAY_BASE": (None, "MANUAL"), "MAX_ARRAY_DIMENSIONS": (None, "INFERRED"), "STRING_TERMINATOR": (None, "MANUAL"),
+    "LINE_MAX_CHARS": (None, "MANUAL"), "LINE_NUMBERS": (None, "MANUAL"),
+}
 
 # Loops and subroutines in memory (source [7], the FX-700P data formats; words are 4-bit, sizes in nibbles).
 # kind, storage, location, frame size, depth limit, max depth, overflow error, underflow error, variable kind,
@@ -566,7 +584,7 @@ def fx700p_glyphs(charset_id):
     for code in range(128):
         g = dict(charset_id=charset_id, code=code, bitmap=FX700P_GLYPHS[code],
                  name=FX700P_NAMES.get(code), **ut.glyph_unicode(FX700P_UNICODE_TABLE, code))
-        if g.get("unicode"):
+        if g.get("unicode") or g.get("unicode_pua"):
             g["unicode_evidence"] = "INFERRED"
         yield g
 
@@ -574,7 +592,7 @@ def fx700p_glyphs(charset_id):
 def fx700p_screen_codes(machine_id):
     """Assumed: the display shows, for each code 0-127, the glyph with the same number."""
     for code in range(128):
-        yield dict(machine_id=machine_id, code=code, glyph_code=code)
+        yield dict(machine_id=machine_id, code=code, glyph_code=code, evidence="INFERRED")
 
 
 def fx700p_character_codes(keyword_id):
@@ -1334,34 +1352,34 @@ def generate():
     w = out.append
     layer_id = LAYER["id"]
 
-    w(row("machine", MACHINE))
+    w(row("machine", dict(MACHINE, evidence="MANUAL")))
     for m in OTHER_MACHINES:
-        w(row("machine", m))
+        w(row("machine", dict(m, evidence="MANUAL")))
     # Peripherals of the FX-700P: the options named in the machine notes (the model of the printer is not in the sources).
-    w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="CASSETTE", provided="EXPANSION",
+    w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="CASSETTE", provided="EXPANSION", evidence="MANUAL",
                                      notes="FA-3 cassette interface (option), selected by the CE2 line of the expansion port; a tape command "
                                            "that gets no answer gives ERR 9 (source [4]).")))
-    w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="PRINTER", provided="EXPANSION",
+    w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="PRINTER", provided="EXPANSION", evidence="MANUAL",
                                      notes="Mini printer (option); MODE 7 switches printing on. The data to print pass through the RAM "
                                            "locations $0132-$0133 (source [4]).")))
     for m in OTHER_MACHINES:       # same options (statement of the user); no model names: they may differ
-        w(row("machine_peripheral", dict(machine_id=m["id"], kind="CASSETTE", provided="EXPANSION",
+        w(row("machine_peripheral", dict(machine_id=m["id"], kind="CASSETTE", provided="EXPANSION", evidence="MANUAL",
                                          notes=CASSETTE_NOTES[m["code"]])))
-        w(row("machine_peripheral", dict(machine_id=m["id"], kind="PRINTER", provided="EXPANSION",
+        w(row("machine_peripheral", dict(machine_id=m["id"], kind="PRINTER", provided="EXPANSION", evidence="MANUAL",
                                          notes="Mini printer (option), as on the FX-700P; the manual names no model (sources [12], [13]).")))
     w(row("dialect", DIALECT))
     w(row("layer", LAYER))
     w(row("dialect_layer", dict(dialect_id=DIALECT["id"], layer_id=layer_id, position=1)))
     machines = [MACHINE] + OTHER_MACHINES
     for m in machines:
-        w(row("machine_dialect", dict(machine_id=m["id"], dialect_id=DIALECT["id"], medium="ROM", is_default=1)))
+        w(row("machine_dialect", dict(machine_id=m["id"], dialect_id=DIALECT["id"], medium="ROM", is_default=1, evidence="MANUAL")))
     w("")
     # each machine has its own copy of the character set (same glyphs)
     for k, m in enumerate(machines):
         charset = dict(CHARSET, id=CHARSET["id"] + k, code=CHARSET["code"] + ("" if k == 0 else f"_{m['code']}"))
         w(row("charset", dict(machine_id=m["id"], **charset)))
         for g in fx700p_glyphs(charset["id"]):
-            w(row("glyph", g))
+            w(row("glyph", dict(g, evidence="INFERRED")))   # bitmap evidence: read from the image of the glyphs [6], not from a ROM dump (user, 2026-12-27)
         for sc in fx700p_screen_codes(m["id"]):
             w(row("screen_code", sc))
     w("")
@@ -1389,7 +1407,7 @@ def generate():
     for tid, code, name, suffix, cls, mn, mx, nbytes, notes in DATA_TYPES:
         type_id[code] = tid
         w(row("data_type", dict(id=tid, layer_id=layer_id, code=code, name=name, suffix=suffix,
-                                type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, bytes=nbytes, notes=notes,
+                                type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, bytes=nbytes, notes=notes, evidence="MANUAL",
                                 **TYPE_FORMAL.get(code, {}))))
     w("")
     variable_kind_id = {}
@@ -1398,7 +1416,7 @@ def generate():
         w(row("variable_kind", dict(id=vid, layer_id=layer_id, code=code, name=name, data_type_id=type_id[dtype],
                                     dimensions=dims, name_rule=rule, name_pattern=pattern, max_name_length=max_length,
                                     significant_chars=significant, examples=examples, notes=notes,
-                                    role="GENERAL")))
+                                    role="GENERAL", evidence="MANUAL")))
     for code, fields in VARIABLE_LAYOUTS.items():
         for k, (name, offset, size, descr) in enumerate(fields, start=1):
             w(row("variable_layout_field", dict(variable_kind_id=variable_kind_id[code], position=k, name=name,
@@ -1410,7 +1428,7 @@ def generate():
         parameter_kind_id[code] = pid
         w(row("parameter_kind", dict(id=pid, layer_id=layer_id, code=code, name=name, nature=nature,
                                      type_class_id=TYPE_CLASS[cls] if cls else None,
-                                     variable_kind_id=variable_kind_id[vkind] if vkind else None, notes=notes,
+                                     variable_kind_id=variable_kind_id[vkind] if vkind else None, notes=notes, evidence="MANUAL",
                                      **({"is_line_number": 1, "minimum": 1, "maximum": 9999} if code.startswith("LINE_") else {}),
                                      **({"condition_value": "BOOLEAN"} if nature == "CONDITION" else {}))))
     w("")
@@ -1423,33 +1441,47 @@ def generate():
             w(f"INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, byte_order, description, evidence) "
               f"SELECT cs.id, {k}, {q(fname)}, {off}, {size}, {q(order)}, {q(fdescr)}, 'INFERRED' FROM control_structure cs "
               f"JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = {layer_id} AND sk.code = {q(kcode)};")
+    assert {f[0] for f in FEATURES} == set(FEATURE_CODES), {f[0] for f in FEATURES} ^ set(FEATURE_CODES)
     for code, value, verified, notes in FEATURES:
-        w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) "
-          f"SELECT {layer_id}, id, {q(value)}, {1 if verified else 0}, {q(notes)} FROM feature_kind WHERE code = {q(code)};")
+        fcode, fev = FEATURE_CODES[code]
+        for v in ((fcode,) if isinstance(fcode, str) else fcode if fcode else (value,)):
+            w(f"INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) "
+              f"SELECT {layer_id}, id, {q(v)}, {q(fev)}, {1 if verified else 0}, {q(notes)} FROM feature_kind WHERE code = {q(code)};")
     w("")
     error_codes = {x[0] for x in ERRORS}
     for code, number, descr in ERRORS:
-        w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"ERR{number}", description=descr, trappable=None)))
+        w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"ERR{number}", description=descr, trappable=None, evidence="MANUAL")))
     w(row("function_call_precedence", dict(layer_id=layer_id, kind="INTRINSIC", precedence=6, evidence="MANUAL",
                                            source_id=SRC_MANUAL, page="10",
                                            notes="Functions are calculated first, before the power.")))
     for selector, value, code, cause, verified in ERROR_RULES:
         assert code in error_codes, code
         w(row("error_rule", dict(layer_id=layer_id, selector=selector, selector_value=value, error_code=code,
-                                 cause=cause, verified=verified)))
+                                 cause=cause, verified=verified, evidence="MANUAL")))
     w("")
     keyword_id = {}
     assert all(set(ks) <= {k[0] for k in KEYWORDS} for ks in KEYSETS.values()), KEYSETS
     assert set(TOKENS) <= {k[0] for k in KEYWORDS}, set(TOKENS) - {k[0] for k in KEYWORDS}
     for i, (text, notes) in enumerate(KEYWORDS, start=1):
         keyword_id[text] = ID + i
-        w(row("keyword", dict(id=ID + i, layer_id=layer_id, text=text, notes=notes)))
+        w(row("keyword", dict(id=ID + i, layer_id=layer_id, text=text, notes=notes, evidence="MANUAL")))
         # the key sequences are in key_code; a keyword without one has no row (user, 2026-12-21)
         if text in TOKENS:
-            w(row("token", dict(keyword_id=ID + i, hex_value=TOKENS[text],
+            w(row("token", dict(keyword_id=ID + i, hex_value=TOKENS[text], evidence="MANUAL",
                                 notes="Character code, not a token." if text in CHARACTER_TOKENS else None)))
     for cc in fx700p_character_codes(keyword_id):
         w(row("character_code", cc))
+    # how a BASIC program reads a key (table key_read_method): the statement INPUT and the function KEY, on the three machines.
+    # Which keys each way reads is not stated, so there are no key_code_read rows.
+    for k, mid in enumerate([2, ID + 2, ID + 3]):
+        w(row("key_read_method", dict(id=ID + 9100 + 2 * k + 1, machine_id=mid, code="KEY", text="KEY", evidence="MANUAL",
+                                      notes="Function: the character of the key pressed, without waiting. [1] p. 52")))
+        w(row("key_read_method", dict(id=ID + 9100 + 2 * k + 2, machine_id=mid, code="INPUT", text="INPUT", evidence="MANUAL",
+                                      notes="Statement: waits for the value typed, ended with [[EXE]]. [1] p. 51")))
+    for k, (mid, pcode, ptext) in enumerate([(2, "SHIFT_IN_MODE", "Shift-in mode"), (2, "FUNCTION_MODE", "Function mode"),
+                                             (ID + 2, "SHIFT_IN_MODE", "Shift-in mode"), (ID + 3, "SHIFT_IN_MODE", "Shift-in mode")], start=1):
+        w(row("key_plane_state", dict(id=ID + 9000 + k, machine_id=mid, code=pcode, text=ptext,
+                                      notes="Reached by pressing the key [[S]] (or [[F]]) before the key; the state ends with that key.")))
     # keys that type the keywords, from the photos of the keyboards: one row for all the machines when they agree,
     # else one row per machine
     NOTE_OF = {MACHINE["id"]: "[1] pp. 5-7 [16]", OTHER_MACHINES[0]["id"]: "[17]", OTHER_MACHINES[1]["id"]: "[18]"}
@@ -1461,25 +1493,24 @@ def generate():
                 combos.setdefault(v, []).append(m["id"])
         for v, ids in combos.items():
             mod, key = v.split(" + ")
-            state = "Shift-in mode" if mod == "S" else "Function mode"
-            groups = [(None, "Keyboard photos. [16] [17] [18]")] if len(ids) == len(machines) else \
-                     [(mid, NOTE_OF[mid]) for mid in ids]
+            state = "SHIFT_IN_MODE" if mod == "S" else "FUNCTION_MODE"
+            groups = [(mid, NOTE_OF[mid]) for mid in ids]      # one row per machine: the plane states are per machine
             if key == "E":
                 groups = [(g, "The exponent key (E in a box), not the letter E. " + n) for g, n in groups]
             for mid, note in groups:
                 w(row("key_code", dict(layer_id=layer_id, machine_id=mid, key=key, plane_state=state,
                                        key_instance="EXPONENT" if key == "E" else None,
-                                       keyword_id=keyword_id[text], notes=note)))
+                                       keyword_id=keyword_id[text], evidence="MANUAL", notes=note)))
     # the keys pressed BEFORE the key to modify (manual: "and then"): they set the plane_state of the next key
-    w(row("key_code", dict(layer_id=layer_id, machine_id=None, key="S", is_modifier=1, is_keycap=1, key_instance="MODIFIER", layout_x=8, layout_y=1.5,
+    w(row("key_code", dict(layer_id=layer_id, machine_id=None, key="S", is_modifier=1, is_keycap=1, key_instance="MODIFIER", evidence="MANUAL", layout_x=8, layout_y=1.5,
                            notes="Pressed before the key, not together. On the PB-100 and PC-4 the legend SHIFT is printed "
                                  "where the FX-700P has the [[F]] key; it is only informative. [1] pp. 5-7 [16] [17] [18]")))
-    w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], key="F", is_modifier=1, is_keycap=1, key_instance="MODIFIER", layout_x=9, layout_y=1.5,
+    w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], key="F", is_modifier=1, is_keycap=1, key_instance="MODIFIER", evidence="MANUAL", layout_x=9, layout_y=1.5,
                            notes="Pressed before the key, not together. [1] pp. 5-7 [16]")))
     # the caps of the other keys (S and F are above), with the scheme of the keyboard
     for mid, key, x, y, width in _layout():
         expo = key == "E" and x == 9
-        w(row("key_code", dict(layer_id=layer_id, machine_id=mid, key=key, is_keycap=1, layout_x=x, layout_y=y,
+        w(row("key_code", dict(layer_id=layer_id, machine_id=mid, key=key, is_keycap=1, evidence="MANUAL", layout_x=x, layout_y=y,
                                layout_width=width, key_instance="EXPONENT" if expo else None,
                                notes="The exponent key (E in a box), not the letter E." if expo else None)))
     for m, src in zip(machines, (ID + 16, ID + 17, ID + 18)):
@@ -1531,7 +1562,7 @@ def generate():
                             description=e["descr"],
                             notes=(((e["notes"] + "\n\n") if e["notes"] else "") + NO_ERRORS_NOTE)
                             if e["name"] in NO_ERRORS else e["notes"],
-                            usage_mode=usage_mode(e), no_errors=1 if e["name"] in NO_ERRORS else 0)))
+                            usage_mode=usage_mode(e), no_errors=1 if e["name"] in NO_ERRORS else 0, evidence="MANUAL")))
         w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL, page=e["page"])))
         entry_par_ids = {}
         for k, f in enumerate(e["forms"], start=1):
@@ -1547,7 +1578,7 @@ def generate():
                 return_max_inclusive=ret[4] if ret and len(ret) > 4 else 1,
                 precedence=f["prec"], associativity=f["assoc"],
                 operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None,
-                evidence=f["ev"] or ("MANUAL" if ret and (ret[1] is not None or ret[2] is not None) else None),
+                evidence=f["ev"] or "MANUAL",
                 **({"returns_value": 0} if not f["rv"] else {}))))
             if (e["name"], k) in CONVERSIONS:
                 cf, ct, cm, cn, cev = CONVERSIONS[(e["name"], k)]
@@ -1556,7 +1587,7 @@ def generate():
             par_ids = {}
             for name in parameter_names(f["tree"], []):
                 d = f["par"].get(name, {})
-                pev = d.get("ev", "MANUAL" if d else None)
+                pev = d.get("ev") or "MANUAL"
                 counter["par"] += 1
                 par_ids[name] = counter["par"]
                 assert d.get("error") is None or d["error"] in error_codes, d.get("error")
@@ -1576,8 +1607,8 @@ def generate():
             node(f["tree"], fid, None, 1, par_ids)
             entry_par_ids.update({(k, name): pid for name, pid in par_ids.items()})
             for code, coverage, note in f["actions"]:
-                w(f"INSERT INTO form_action (form_id, action_id, coverage, notes) "
-                  f"SELECT {fid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
+                w(f"INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) "
+                  f"SELECT {fid}, id, {q(coverage)}, {q(note)}, 'INFERRED' FROM action WHERE code = {q(code)};")
         form_ids = {k: counter["form"] - len(e["forms"]) + k for k in range(1, len(e["forms"]) + 1)}
         # errors and examples of "=" go to the right entry: the assignment is a STATEMENT, the comparison an OPERATOR
         is_first = entry_id[e["name"]] == eid
@@ -1592,13 +1623,15 @@ def generate():
             for fk, pid in targets:
                 w(row("entry_error", dict(entry_id=eid, form_id=form_ids[fk] if fk else None, parameter_id=pid,
                                           error_code=x["code"], operation="REMOVE" if x["remove"] else "ADD",
-                                          cause=x["cause"], verified=x["verified"], position=k)))
+                                          cause=x["cause"], verified=x["verified"], position=k,
+                                          evidence="INFERRED" if "inferred" in x["cause"].lower() else "MANUAL")))
         for k, x in enumerate(examples, start=1):
             xf = x["form"] or (1 if len(e["forms"]) == 1 else None)
             assert xf, (e["name"], x["title"])
             w(row("example", dict(entry_id=eid, form_id=form_ids[xf],
                                   position=k, title=x["title"], description=x["description"],
                                   code=x["code"], expected_result=x["expected"], verified=1 if x["verified"] else 0,
+                                  evidence="MANUAL" if x["manual"] else "INFERRED",
                                   source_id=SRC_MANUAL if x["manual"] else None,
                                   page=x["page"] if x["manual"] else None)))
         w("")
@@ -1607,15 +1640,15 @@ def generate():
         w(row("reference", dict(entry_id=entry_id[a], related_entry_id=entry_id[b], kind=kind)))
     part_id = ID
     for k, (code, name, kind, bdescr, parts) in enumerate(BLOCK_STRUCTURES, start=1):
-        w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description) VALUES ({ID + k}, {layer_id}, {q(code)}, {q(name)}, "
-          f"(SELECT id FROM control_structure_kind WHERE code = {q(kind)}), {q(bdescr)});")
+        w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description, evidence) VALUES ({ID + k}, {layer_id}, {q(code)}, {q(name)}, "
+          f"(SELECT id FROM control_structure_kind WHERE code = {q(kind)}), {q(bdescr)}, 'MANUAL');")
         for pos, (entry, role) in enumerate(parts, start=1):
             part_id += 1
             w(row("block_structure_part", dict(id=part_id, structure_id=ID + k, position=pos, role=role,
-                                               entry_id=entry_id[entry])))
+                                               entry_id=entry_id[entry], evidence="MANUAL")))
     ec = EDITOR_CONFIG
     w(row("editor_config", dict(id=ec["id"], layer_id=layer_id, code=ec["code"], name=ec["name"],
-                                editor_class=ec["editor_class"], is_default=ec["is_default"], position=1, notes=ec["notes"])))
+                                editor_class=ec["editor_class"], is_default=ec["is_default"], position=1, evidence="INFERRED", notes=ec["notes"])))
     for k, (part, oper, ent, key, notes, evid, page) in enumerate(EDITOR_ROWS, start=1):
         w(f"INSERT INTO editor_row (id, config_id, part, operation_id, position, entry_id, key_text, notes, evidence, source_id, page) "
           f"VALUES ({ec['id'] * 1 + k}, {ec['id']}, {q(part)}, (SELECT id FROM editor_operation WHERE code = {q(oper)}), {k}, "
@@ -1625,6 +1658,10 @@ def generate():
         w(row("open_question", dict(layer_id=layer_id, position=k, question=text)))
     w("")
     w("COMMIT;")
+    w("-- AFTER_LINEAGE")
+    for pcode, role in LAYER_PARTIES:
+        w(f"INSERT INTO layer_party (layer_id, party_id, role, position, notes) "
+          f"SELECT {LAYER['id']}, id, {q(role)}, 1, NULL FROM party WHERE code = {q(pcode)};")
     return "\n".join(out) + "\n"
 
 

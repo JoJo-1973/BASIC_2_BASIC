@@ -1,0 +1,106 @@
+# KEY value for each raw code, internal emulator (INFERRED), 40 columns, box without board; 0x60-0x7F and 0x8C-0x8F not run; 0x88-0x8B give no value
+00 -> :10 K=KEY:IF K=0 THEN GOTO 10 | :20 PRINT K | :RUN
+01 -> 1 | READY | :.
+02 -> 2 | READY | :.
+03 -> 141 | READY | :.
+04 -> 4 | READY | :.
+05 -> 5 | READY | :.
+06 -> 6 | READY | :.
+07 -> 7 | READY | :.
+08 -> 8 | READY | :.
+09 -> 128 | READY | :.
+0A -> 131 | READY | :.
+0B -> 129 | READY | :.
+0C -> 12 | READY | :.
+0D -> 130 | READY | :.
+0E -> 14 | READY | :.
+0F -> 15 | READY | :.
+10 -> 16 | READY | :.
+11 -> 17 | READY | :.
+12 -> 140 | READY | :.
+13 -> 135 | READY | :.
+14 -> 20 | READY | :.
+15 -> 21 | READY | :.
+16 -> 22 | READY | :.
+17 -> 23 | READY | :.
+18 -> 24 | READY | :.
+19 -> 25 | READY | :.
+1A -> 26 | READY | :.
+1B -> 43 | READY | :.
+1C -> 45 | READY | :.
+1D -> 42 | READY | :.
+1E -> 47 | READY | :.
+1F -> 32 | READY | :.
+20 -> 64 | READY | :.
+21 -> 33 | READY | :.
+22 -> 34 | READY | :.
+23 -> 35 | READY | :.
+24 -> 36 | READY | :.
+25 -> 37 | READY | :.
+26 -> 38 | READY | :.
+27 -> 39 | READY | :.
+28 -> 91 | READY | :.
+29 -> 93 | READY | :.
+2A -> 58 | READY | :.
+2B -> 59 | READY | :.
+2C -> 60 | READY | :.
+2D -> 61 | READY | :.
+2E -> 62 | READY | :.
+2F -> 92 | READY | :.
+30 -> 48 | READY | :.
+31 -> 49 | READY | :.
+32 -> 50 | READY | :.
+33 -> 51 | READY | :.
+34 -> 52 | READY | :.
+35 -> 53 | READY | :.
+36 -> 54 | READY | :.
+37 -> 55 | READY | :.
+38 -> 56 | READY | :.
+39 -> 57 | READY | :.
+3A -> 46 | READY | :.
+3B -> 44 | READY | :.
+3C -> 40 | READY | :.
+3D -> 94 | READY | :.
+3E -> 41 | READY | :.
+3F -> 95 | READY | :.
+40 -> 63 | READY | :.
+41 -> 97 | READY | :.
+42 -> 98 | READY | :.
+43 -> 99 | READY | :.
+44 -> 100 | READY | :.
+45 -> 101 | READY | :.
+46 -> 102 | READY | :.
+47 -> 103 | READY | :.
+48 -> 104 | READY | :.
+49 -> 105 | READY | :.
+4A -> 106 | READY | :.
+4B -> 107 | READY | :.
+4C -> 108 | READY | :.
+4D -> 109 | READY | :.
+4E -> 110 | READY | :.
+4F -> 111 | READY | :.
+50 -> 112 | READY | :.
+51 -> 113 | READY | :.
+52 -> 114 | READY | :.
+53 -> 115 | READY | :.
+54 -> 116 | READY | :.
+55 -> 117 | READY | :.
+56 -> 118 | READY | :.
+57 -> 119 | READY | :.
+58 -> 120 | READY | :.
+59 -> 121 | READY | :.
+5A -> 122 | READY | :.
+5B -> 43 | READY | :.
+5C -> 45 | READY | :.
+5D -> 42 | READY | :.
+5E -> 47 | READY | :.
+5F -> 32 | READY | :.
+80 -> 132
+81 -> error AT LINE 10 (value not read)
+82 -> 136
+83 -> 137
+84 -> 139
+85 -> 138
+86 -> 134
+87 -> 10
+88-8B -> no value

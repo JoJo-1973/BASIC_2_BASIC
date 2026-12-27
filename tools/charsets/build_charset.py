@@ -39,7 +39,7 @@ COMX_NOTES = [("What is in the set", "128 glyphs of the character generator of t
                                      "the graphic symbols, so the baseline of the fonts is above the last two rows. The screen codes 128-255 show the glyph of the code 0-127 (the machine has no inverse glyphs in 40 columns). "
                                      "The codes 0x1B-0x1F are blank and have no character; some graphic symbols have private-use code points. The three ROM revisions have three sets: V1.01-V1.03 differ from V1.00 "
                                      "by the stray pixel in the exclamation mark, V1.04 by the order of the rows of the number sign and by the position of the ampersand. "
-                                     "The character-code file lists the codes of the core BASIC (the 80-column board layer treats a few codes as controls). Of the control codes only 128 (vertical tab), 130 (line feed), 132 (carriage return) and 134 (delete) map to the C0 controls of the same function; the cursor codes and 133 (clear to end of screen) have no equivalent and no line.")]
+                                     "The character-code file lists the codes of the core BASIC (the 80-column board layer treats a few codes as controls). Of the control codes only 10 and 130 (line feed), 13 and 132 (carriage return), 128 (vertical tab) and 134 (delete) map to the C0 controls of the same function; the cursor codes and 133 (clear to end of screen) have no equivalent and no line.")]
 
 # One entry per set. char_spaces: the spaces of character codes with a mapping file (name -> description).
 SETS = {
@@ -76,15 +76,15 @@ SETS = {
                                                        "The keyboard always sends bit 7 set, a consequence of the hardware, so by meaning the codes 0x80-0x9F (CTRL and a key) are the controls 0x00-0x1F: they map to U+0000-U+001F (0x84 is CTRL-D, 0x8D new line, 0x9B ESC), and so do the codes 0x00-0x1F themselves (software can write them to the display). The code 0xDF is the underscore key: the display shows an underscore, and the monitor and BASIC use it as backspace; the mapping follows the glyph (U+005F), what a program does with the code is in the data of the character code. "
                                                        "The chip also exists as CM4800 with katakana: not entered.")]),
     "comx35-40col-v1.00": dict(charset_code="COMX35_40COL_V100", machine_id=500001, layer_id=500001, machine="COMX-35 (40 columns)", title="COMX-35 40-column character set, ROM V1.00",
-                       family="B2B COMX35 40 V1.00", char_space="comx35", crop=(2, 6), cell=(6, 9), below=2, controls={128: 0x0B, 130: 0x0A, 132: 0x0D, 134: 0x7F},
+                       family="B2B COMX35 40 V1.00", char_space="comx35", crop=(2, 6), cell=(6, 9), below=2, controls={10: 0x0A, 13: 0x0D, 128: 0x0B, 130: 0x0A, 132: 0x0D, 134: 0x7F},
                        char_space_note="the codes of the COMX-35 (CHR$ and the program text) in the core BASIC, 0-255",
                        notice=NOTICE % "COMX-35 (character set of the ROM V1.00)", full_notice=FULL_NOTICE % "COMX-35 (ROM V1.00)", sheet_notes=COMX_NOTES),
     "comx35-40col-v1.01-v1.03": dict(charset_code="COMX35_40COL_V101_V103", machine_id=500001, layer_id=500001, machine="COMX-35 (40 columns)", title="COMX-35 40-column character set, ROM V1.01-V1.03",
-                       family="B2B COMX35 40 V1.01-V1.03", char_space="comx35", crop=(2, 6), cell=(6, 9), below=2, controls={128: 0x0B, 130: 0x0A, 132: 0x0D, 134: 0x7F},
+                       family="B2B COMX35 40 V1.01-V1.03", char_space="comx35", crop=(2, 6), cell=(6, 9), below=2, controls={10: 0x0A, 13: 0x0D, 128: 0x0B, 130: 0x0A, 132: 0x0D, 134: 0x7F},
                        char_space_note="the codes of the COMX-35 (CHR$ and the program text) in the core BASIC, 0-255",
                        notice=NOTICE % "COMX-35 (character set of the ROM V1.01-V1.03)", full_notice=FULL_NOTICE % "COMX-35 (ROM V1.01-V1.03)", sheet_notes=COMX_NOTES),
     "comx35-40col-v1.04": dict(charset_code="COMX35_40COL_V104", machine_id=500001, layer_id=500001, machine="COMX-35 (40 columns)", title="COMX-35 40-column character set, ROM V1.04",
-                       family="B2B COMX35 40 V1.04", char_space="comx35", crop=(2, 6), cell=(6, 9), below=2, controls={128: 0x0B, 130: 0x0A, 132: 0x0D, 134: 0x7F},
+                       family="B2B COMX35 40 V1.04", char_space="comx35", crop=(2, 6), cell=(6, 9), below=2, controls={10: 0x0A, 13: 0x0D, 128: 0x0B, 130: 0x0A, 132: 0x0D, 134: 0x7F},
                        char_space_note="the codes of the COMX-35 (CHR$ and the program text) in the core BASIC, 0-255",
                        notice=NOTICE % "COMX-35 (character set of the ROM V1.04)", full_notice=FULL_NOTICE % "COMX-35 (ROM V1.04)", sheet_notes=COMX_NOTES),
     "asr33-us": dict(charset_code="ASR33", module_id=290001, firmware_id=290001, machine="Teletype ASR-33 terminal (US print head)",
@@ -98,6 +98,31 @@ SETS = {
                      controls={c: c for c in list(range(32)) + [127]},
                      notice=ASR_NOTICE, full_notice=ASR_FULL, sheet_notes=ASR_NOTES),
 }
+
+NTSC_MAP_NOTES = ["NTSC: the PAL machine displays the 9 rows of each glyph, the NTSC machine only the first 8 (a limit of the video hardware, TESTED on the Emma 02).",
+                  "The code points are those of the PAL glyphs, so that the mappings of the two standards are equal (user decision 2026-12-25). Where the ninth row had pixels the NTSC shape",
+                  "is cut and the name no longer describes it exactly (a line marked '[NTSC: the shape is cut]'); 0x08 (U+23BD, scan line 9) has no pixel left and is blank on NTSC."]
+
+# The COMX-35 40 columns: the database holds the full PAL glyph of 9 rows; the NTSC machine displays the first 8 rows only (charset_display).
+for _slug in [k for k in SETS if k.startswith("comx35-40col-v")]:
+    _pal = SETS.pop(_slug)
+    SETS[_slug + "-pal"] = dict(_pal, title=_pal["title"] + ", PAL", machine="COMX-35 PAL (40 columns)", family=_pal["family"] + " PAL")
+    SETS[_slug + "-ntsc"] = dict(_pal, title=_pal["title"] + ", NTSC", machine="COMX-35 NTSC (40 columns)", family=_pal["family"] + " NTSC", map_notes=NTSC_MAP_NOTES, rows=8, cell=(6, 8), below=1,
+                                 sheet_notes=[("What is in the set", COMX_NOTES[0][1].replace("drawn in 6 x 9 dots", "drawn in 6 x 9 dots, of which the NTSC machine displays the first 8 rows (6 x 8 here)").replace(
+                                     "the last two) are used", "the last two; the NTSC machine shows only the first) are used"))] + [("NTSC", "The ninth row of the PAL glyph is not displayed on the NTSC machine (PEEK (@41CA) gives 8; TESTED on the Emma 02). "
+                                     "The glyphs that use the ninth row (the block and corner graphics) are cut; the code points are those of the PAL glyphs, whose names (for instance a ninth of a block) describe the PAL shape.")])
+
+
+COMX80_NOTES = [("What is in the set", "256 glyphs of 8 x 8 pixels of the ROM of the 80-column board (80column.1.0.bin, $0800-$0FFF), monochrome. The board stores the printed code in its RAM and the code is the "
+                                       "glyph code: the glyph of the code n + 128 is the glyph of the code n in video-inverse (TESTED on the Emma 02, block B26-screen: bit 7 of the stored code is the inverse). "
+                                       "The inverse glyphs of this table are therefore glyphs of the set, reached by a code, and carry the private-use code point 'B2B INVERSE <name>' of the character they invert, "
+                                       "the same in every set. The codes 128-134 are output control codes of the board when printed (cursor, delete), but the table has their glyphs. "
+                                       "The screen code is the glyph code (the board RAM holds the printed code). Of the control codes of the board only 10 (line feed), 13 (carriage return) and 134 (delete) map to a Unicode control; the others (inverse and case toggles, clear screen, cursor movement, back to 40 columns, self test) have no equivalent and no line. "
+                                       "The versions 1.0 and 1.1 of the board ROM differ in a few glyphs.")]
+for _v, _code, _t in (("v1.0", "COMX35_80COL_V10", "v1.0"), ("v1.1", "COMX35_80COL_V11", "v1.1")):
+    SETS["comx35-80col-" + _v] = dict(charset_code=_code, machine_id=500001, machine="COMX-35 with the 80-column board", title="COMX-35 80-column board character set, %s" % _t,
+                                      family="B2B COMX35 80 " + _v.upper(), char_space="comx35", char_space_note="the codes of the COMX-35 with the 80-column board on (printed codes), 0-255", layer_id=560001, screen_mode_id=567500, controls={10: 0x0A, 13: 0x0D, 134: 0x7F},
+                                      notice=NOTICE % "COMX-35 (80-column board)", full_notice=FULL_NOTICE % "COMX-35 (80-column board)", sheet_notes=COMX80_NOTES)
 
 
 def load(db, cfg):
@@ -116,7 +141,8 @@ def load(db, cfg):
             "SELECT code, kind, screen_code, is_token, name, action FROM character_code WHERE firmware_id = ? ORDER BY code", (cfg["firmware_id"],))}
     else:
         screen = {r["code"]: dict(r) for r in c.execute(
-            "SELECT code, glyph_code, hw_interpreted, hw_effect FROM screen_code WHERE machine_id = ? AND mode_id IS NULL ORDER BY code", (cfg["machine_id"],))}
+            "SELECT code, glyph_code, hw_interpreted, hw_effect FROM screen_code WHERE machine_id = ? AND %s ORDER BY code" % (
+                "mode_id = %d" % cfg["screen_mode_id"] if "screen_mode_id" in cfg else "mode_id IS NULL"), (cfg["machine_id"],))}
         chars = {r["code"]: dict(r) for r in c.execute(
             """SELECT cc.code, cc.kind, cc.screen_code, cc.is_token, cc.name, cc.action FROM character_code cc
                WHERE cc.id IN (SELECT character_code_id FROM v_machine_character_code WHERE machine_id = ?%s) ORDER BY cc.code""" % (
@@ -139,6 +165,12 @@ def load(db, cfg):
         for g in glyphs.values():
             g["bitmap"] = "".join("%0*X" % (2 * bpr, ((r >> (full - skip - count)) & ((1 << count) - 1)) << (bpr * 8 - count)) for r in fontfiles.rows_from_hex(g["bitmap"], full))
         cs = dict(cs, width=count)
+    if "rows" in cfg:    # only the first rows of the bitmap are displayed (COMX NTSC: 8 of the 9 rows)
+        n, bpr = cfg["rows"], (cs["width"] + 7) // 8
+        for g in glyphs.values():
+            g["cut"] = any(int(g["bitmap"][i:i + 2], 16) for i in range(2 * bpr * n, len(g["bitmap"]), 2))    # a row that is not displayed had pixels
+            g["bitmap"] = g["bitmap"][:2 * bpr * n]
+        cs = dict(cs, height=n)
     rel = c.execute("SELECT version FROM unicode_release ORDER BY version DESC LIMIT 1").fetchone()
     return dict(charset=dict(cs), glyphs=glyphs, screen=screen, chars=chars, unicode_version=rel["version"] if rel else ut.ucd_version())
 
@@ -156,7 +188,7 @@ def rows_of(g, width):
     return fontfiles.rows_from_hex(g["bitmap"], width)
 
 
-def header(title, what, data, slug, code_what, extra=()):
+def header(title, what, data, slug, code_what, extra=(), notes=()):
     lines = ["# Name: " + title + " - " + what, "# Unicode version: " + data["unicode_version"], "# Table version: 1.0", "# Table format: Format A",
              "# Date: " + DATE, "#", "# Format: Three tab-separated columns",
              "#     Column #1 is the %s (hex)" % code_what, "#     Column #2 is the Unicode (in hex as 0xXXXX, 0xFXXXX for the private-use code points of the project)",
@@ -164,11 +196,13 @@ def header(title, what, data, slug, code_what, extra=()):
              "# The entries are in code order. A line '# NONE 0xNN reason' is a code with no character of the table;",
              "# when it is followed by a mapping line, that is a private-use code point of the project (U+F0000-U+FFFFD).",
              "#", "# General notes: generated by tools/charsets/build_charset.py from the database of the project (set %s); do not edit." % slug]
-    return lines + ["#     " + x for x in extra] + ["#"]
+    return lines + ["#     " + x for x in extra] + ["#     " + x for x in notes] + ["#"]
 
 
 def mapping_line(code, g):
     cp, name, private = cp_of(g)
+    if g.get("cut") and cp is not None:
+        name += " [NTSC: the shape is cut, see the notes]"
     if cp is None:
         return ["# NONE 0x%02X no Unicode character and no private-use code point" % code]
     if private:
@@ -205,35 +239,37 @@ def build(slug, db, out):
                             cell=cfg.get("cell"), descent=cfg.get("descent", 0), below=cfg.get("below", 0))
     fontfiles.build_bdf(prefix + ".bdf", cfg["family"], font, width, height, cfg["notice"], cfg["full_notice"], cell=cfg.get("cell"), descent=cfg.get("descent", 0), below=cfg.get("below", 0))
     # --- mappings
-    lines = header(cfg["title"], "glyph mapping", data, slug, "code of the glyph in the set")
+    notes = cfg.get("map_notes", ())
+    lines = header(cfg["title"], "glyph mapping", data, slug, "code of the glyph in the set", notes=notes)
     for code in sorted(glyphs):
         lines += mapping_line(code, glyphs[code])
     write_text(prefix + ".glyph.txt", lines)
-    lines = header(cfg["title"], "screen code mapping", data, slug, "screen code (the code written in the screen memory)",
-                   ["A screen code that the video hardware interprets has no glyph and no line (a NONE line says what it does)."])
-    for code in sorted(data["screen"]):
-        s = data["screen"][code]
-        if s["glyph_code"] is None:
-            lines.append("# NONE 0x%02X hardware-interpreted: %s" % (code, s["hw_effect"] or "no glyph"))
-        else:
-            lines += mapping_line(code, glyphs[s["glyph_code"]])
-    write_text(prefix + ".screen.txt", lines)
-    lines = header(cfg["title"], "character code mapping (%s)" % cfg["char_space"], data, slug, "character code of the space '%s': %s" % (cfg["char_space"], cfg["char_space_note"]),
-                   ["Only the printable codes that show a glyph have a line, and the controls that have a Unicode control equivalent: the other controls, keyword tokens and unused codes have none (the site shows no Unicode for them).",
-                    "The reverse direction is derived: for a character with several codes the lowest code is the canonical one."])
     skipped = {}
-    for code in sorted(data["chars"]):
-        ch = data["chars"][code]
-        if code in cfg.get("controls", {}):
-            cp = cfg["controls"][code]
-            lines.append("0x%02X\t0x%04X\t# %s" % (code, cp, ut.name(cp)))
-            continue
-        if ch["kind"] != "PRINTABLE" or ch["is_token"] or ch["screen_code"] is None:
-            skipped[ch["kind"] + (" token" if ch["is_token"] else "")] = skipped.get(ch["kind"] + (" token" if ch["is_token"] else ""), 0) + 1
-            continue
-        s = data["screen"][ch["screen_code"]]
-        lines += mapping_line(code, glyphs[s["glyph_code"]])
-    write_text(prefix + ".char-%s.txt" % cfg["char_space"], lines)
+    if not cfg.get("glyph_only"):
+        lines = header(cfg["title"], "screen code mapping", data, slug, "screen code (the code written in the screen memory)",
+                       ["A screen code that the video hardware interprets has no glyph and no line (a NONE line says what it does)."], notes=notes)
+        for code in sorted(data["screen"]):
+            s = data["screen"][code]
+            if s["glyph_code"] is None:
+                lines.append("# NONE 0x%02X hardware-interpreted: %s" % (code, s["hw_effect"] or "no glyph"))
+            else:
+                lines += mapping_line(code, glyphs[s["glyph_code"]])
+        write_text(prefix + ".screen.txt", lines)
+        lines = header(cfg["title"], "character code mapping (%s)" % cfg["char_space"], data, slug, "character code of the space '%s': %s" % (cfg["char_space"], cfg["char_space_note"]),
+                       ["Only the printable codes that show a glyph have a line, and the controls that have a Unicode control equivalent: the other controls, keyword tokens and unused codes have none (the site shows no Unicode for them).",
+                        "The reverse direction is derived: for a character with several codes the lowest code is the canonical one."], notes=notes)
+        for code in sorted(data["chars"]):
+            ch = data["chars"][code]
+            if code in cfg.get("controls", {}):
+                cp = cfg["controls"][code]
+                lines.append("0x%02X\t0x%04X\t# %s" % (code, cp, ut.name(cp)))
+                continue
+            if ch["kind"] != "PRINTABLE" or ch["is_token"] or ch["screen_code"] is None:
+                skipped[ch["kind"] + (" token" if ch["is_token"] else "")] = skipped.get(ch["kind"] + (" token" if ch["is_token"] else ""), 0) + 1
+                continue
+            s = data["screen"][ch["screen_code"]]
+            lines += mapping_line(code, glyphs[s["glyph_code"]])
+        write_text(prefix + ".char-%s.txt" % cfg["char_space"], lines)
     # --- sheet
     sheet.build(prefix + ".sheet.pdf", slug, cfg, data, DATE)
     return dict(font_glyphs=n, glyphs=len(glyphs), skipped=skipped, folder=folder)
@@ -241,10 +277,15 @@ def build(slug, db, out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("slug", choices=sorted(SETS))
+    ap.add_argument("slug", nargs="?", choices=sorted(SETS), help="the set to build (see SETS)")
+    ap.add_argument("--all", action="store_true", help="build every set")
     ap.add_argument("--db", default=os.path.join(ROOT, "basic2basic.db"))
     ap.add_argument("--out", default=os.path.join(ROOT, "charsets"))
     ap.add_argument("--date", default=DATE)
     a = ap.parse_args()
     DATE = a.date
-    print(build(a.slug, a.db, a.out))
+    if a.all == bool(a.slug):
+        ap.error("give a slug or --all")
+    for name in sorted(SETS) if a.all else [a.slug]:
+        result = build(name, a.db, a.out)
+        print(name if a.all else "%s %s" % (name, result))

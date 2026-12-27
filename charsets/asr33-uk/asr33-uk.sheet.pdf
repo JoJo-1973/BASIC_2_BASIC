@@ -1,5 +1,5 @@
 %PDF-1.3
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
 1 0 obj
 <<
 /F1 2 0 R /F2 3 0 R
@@ -72,7 +72,7 @@ endobj
 endobj
 10 0 obj
 <<
-/Author (BASIC 2 BASIC) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+/Author (BASIC 2 BASIC) /CreationDate (D:20000101000000+00'00') /Creator (ReportLab PDF Library - www.reportlab.com) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
   /Subject (Documentation sheet of the character set asr33-uk) /Title (Teletype ASR-33 character set \(UK print head\) \(asr33-uk\)) /Trapped /False
 >>
 endobj
@@ -119,32 +119,32 @@ endobj
 xref
 0 17
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000526 00000 n 
-0000000731 00000 n 
-0000000936 00000 n 
-0000001141 00000 n 
-0000001346 00000 n 
-0000001415 00000 n 
-0000001771 00000 n 
-0000001855 00000 n 
-0000040640 00000 n 
-0000050694 00000 n 
-0000063411 00000 n 
-0000070073 00000 n 
+0000000073 00000 n 
+0000000114 00000 n 
+0000000221 00000 n 
+0000000333 00000 n 
+0000000538 00000 n 
+0000000743 00000 n 
+0000000948 00000 n 
+0000001153 00000 n 
+0000001358 00000 n 
+0000001427 00000 n 
+0000001818 00000 n 
+0000001902 00000 n 
+0000040687 00000 n 
+0000050741 00000 n 
+0000063458 00000 n 
+0000070120 00000 n 
 trailer
 <<
 /ID 
 [<3d5d879fa8a2a48220602817a70a807c><3d5d879fa8a2a48220602817a70a807c>]
-% ReportLab generated PDF document -- digest (opensource)
+% ReportLab generated PDF document -- digest (http://www.reportlab.com)
 
 /Info 10 0 R
 /Root 9 0 R
 /Size 17
 >>
 startxref
-72167
+72214
 %%EOF

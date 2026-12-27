@@ -35,7 +35,7 @@ SOURCES = [
      "does not return to `READY` (still waiting after 10 s). No serial signal was sent."),
 ]
 LAYER = dict(id=L_V104, code="COMX35_V104_layer", name="COMX BASIC V1.04 (High Speed Direct Connect)", kind="LAYER",
-             author="COMX World Operations", year=None,
+             author=None, year=None,
              notes='Replaces TOUT with BAUD and sends the cassette data on the serial line.')
 DIALECT = dict(id=DIALECT_V104, code="COMX35_BASIC_V104", name="COMX BASIC", version="V1.04 (High Speed Direct Connect)",
                author="COMX World Operations", year=None,
@@ -53,7 +53,8 @@ OPEN_QUESTIONS = [
     "`PSAVE`, `PLOAD`, `DSAVE`, `DLOAD`: the transfer format (the transmit routines send a type byte, `01` for a program and `05` for data, then the length and the bytes); the receive handlers read blocks with a type byte too. Not decoded in full; whether the cassette still works.",
     "`EDIT` (token `$B2`): the handler at `$10D7` is changed (42 bytes); what changed is not understood.",
     "The other zones of the 950 differing bytes (about `$40-$56`, `$7B-$8C`, `$741`, `$75B`, `$101C`, `$124F`, `$152E`, `$1541`, `$1564`, `$17B7`, `$17C4`, `$1AD7`, `$2AEE`, `$2D7B`, `$34E6`, `$3D0B`): banner, hooks and the timing routines are read only in part.",
-    "PAL against NTSC and comix against comx: 18 and 2 bytes differ; which ones is not listed here.",
+    ("PAL against NTSC and comix against comx: 18 and 2 bytes differ; which ones?", 1,
+     "PAL against NTSC (the same in comx and comix): `$003E` (`$00` / `$80`), `$005A` (`$80` / `$88`), `$0061` (`$09` / `$08`, the lines per character), `$008C` (`$C4` / `$7B`) and the banner `$101C-$1029` (`PAL BASIC V1` / `NTSC BASIC V1`, shifted by one letter). comix against comx (PAL and NTSC alike): `$14E7` (`$02` / `$03`) and `$14EB` (`$04` / `$05`); what these two values are is not known. Read by comparing the four images."),
 ]
 SIMPLE = {  # word -> (action, descr, notes)
     "PSAVE": ("LINK_PROG_SAVE", "Sends the program on the serial line (Q output).", "It sends a block of type 01, then the program (INFERRED from the code)."),

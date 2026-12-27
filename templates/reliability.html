@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_evidence.html" import ev_mark %}
+{% block title %}How to read the reliability of the data{% endblock %}
+{% block content %}
+<h1>How to read the reliability of the data</h1>
+<p class="subtitle">The small marks next to a datum say where the fact comes from. They are not a scale of quality: a tested fact is not better than a stated one, it is checked in another way. A datum with no mark has not been assessed.</p>
+<dl class="ev-defs">
+{% for k, title, text in evidence_text %}<dt>{% if k == 'V' %}<span class="evm-v">&#10003;</span>{% else %}<span class="evm evm-{{ {'M': 'manual', 'T': 'tested', 'I': 'inferred'}[k] }}">{{ k }}</span>{% endif %} {{ title }}</dt><dd>{{ text }}</dd>
+{% endfor %}
+</dl>
+<p class="note">A click on a mark opens its definition and a link to this page. In the grids of the character, screen and keyboard codes the mark of a tested code is left out: tested is the usual case there, and only manual (M), inferred (I) and verified (&#10003;) are drawn.</p>
+{% endblock %}

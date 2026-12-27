@@ -21,7 +21,7 @@ The bits of the colour index are documented once, in `charset.color_bits`, not r
 
 ## Palettes
 
-- `palette` (machine scope, one row per statement that selects it, `entry_id`, and per context OUTPUT / KEYBOARD_ECHO) and `palette_entry` (index -> `color`, with a role) say what an index means.
+- `palette` (machine scope, one row per statement that selects it, `entry_id`, and per context OUTPUT / KEYBOARD_ECHO) and `palette_entry` (index -> `color`, with a role) say what an index means. `color`, `palette_entry` and `palette_selector` carry `evidence` (D-0440).
 - `palette.scope`: MACHINE (fixed by the firmware or the hardware, shown on the machine page) or DIALECT (set by a statement of a layer, `layer_id` required, shown on the dialects that have the layer).
 - `palette.base_palette_id` + `attribute_id` (both or neither): a variant of another palette with an attribute switched on (BRIGHT, CTONE, luminance); the site shows it as extra columns of the base palette. The base is not itself a variant; palette and attribute belong to the same machine (triggers).
 - `palette.background_color_id` (optional): the palette is for that background colour (COMX-35 CTONE: one palette per background and context). It is not a variant (`base_palette_id` and `attribute_id` stay NULL); the colour belongs to the same machine (triggers `tr_palette_background_ins/upd`). In the database: COMX-35 only, 16 of its 23 palettes.

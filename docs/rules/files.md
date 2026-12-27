@@ -16,7 +16,7 @@ The list of the `.md` files is `docs/INDEX.md`. How files are shared and edited:
 |---|---|
 | `schema.sql` | Tables, constraints, triggers and views (the facts of the schema are in its comments) |
 | `test_data.sql` | Test data to exercise the schema (Commodore, Spectrum, GW-BASIC); loaded only with `--test` |
-| `build_database.py` | Rebuilds `basic2basic.db`: schema + `data/base.sql` + all the other `data/*.sql`, `data/lineage.sql` last because it refers to the dialects (`--empty`: schema and base only; `--test`: test data). Empties the file instead of deleting it; the sqlite3 program is not needed. Disconnect the database in Letos before running it |
+| `build_database.py` | Rebuilds `basic2basic.db`: schema + `data/base.sql` + all the other `data/*.sql`, `data/lineage.sql` last because it refers to the dialects (the part of a data script after the line `-- AFTER_LINEAGE` runs after it: see `docs/rules/data-generators.md`) (`--empty`: schema and base only; `--test`: test data). Empties the file instead of deleting it; the sqlite3 program is not needed. Disconnect the database in Letos before running it |
 | `render_syntax.py` | Rebuilds the syntax of the entries from their syntax trees (also used as a module by the site generator) |
 | `basic2basic.db` | Database built from the schema, the base data and the dialects in `data/` |
 | `build_site.py` | Builds the static site in `site/` (templates in `templates/`, CSS and JS in `static/`) |

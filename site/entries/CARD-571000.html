@@ -6,8 +6,8 @@
 <title>CARD · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798137159">
-<script src="../static/theme.js?v=1798137159"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798379561">
+<script src="../static/theme.js?v=1798379561"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -76,7 +76,7 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">slot</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">slot</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>slot number</td>
       <td>Whole range</td>
       <td>Digit written right after the letter (see the parameter kind).</td>
@@ -98,7 +98,7 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">function</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">function</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>thermal printer function</td>
       <td>Whole range</td>
       <td>Digit written right after the letter (see the parameter kind).</td>
@@ -120,7 +120,7 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">function</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">function</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>standard printer function</td>
       <td>Whole range</td>
       <td>Digit written right after the letter (see the parameter kind).</td>
@@ -142,9 +142,9 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">bank</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">bank</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>ram card bank</td>
-      <td><code>8-14</code><span class="evm evm-manual" title="Stated by a source, not tested">M</span> <small><code>A</code> selects all the banks where the command allows it.</small><br></td>
+      <td><code>8-14</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small><code>A</code> selects all the banks where the command allows it.</small><br></td>
       <td>Digit written right after the letter (see the parameter kind).</td>
     </tr>
     </tbody>
@@ -454,19 +454,19 @@
   <tbody>
   <tr><td>—</td>
       <td><code>EMPTY SLOT</code></td>
-      <td><span class="tag">Select a slot</span> <code>CARD Sn</code> with no card in slot n; a high-pitched sound follows (routine ECHO). In the manual's test with all cards out it is the expected answer. <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Select a slot</span> <code>CARD Sn</code> with no card in slot n; a high-pitched sound follows (routine ECHO). In the manual's test with all cards out it is the expected answer. <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>—</td>
       <td><code>NO PRINTER CARD</code></td>
-      <td><span class="tag">Run a function of the standard printer card</span> <code>CARD Pm</code> and no standard printer card (text at <code>$EA51</code>). <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Run a function of the standard printer card</span> <code>CARD Pm</code> and no standard printer card (text at <code>$EA51</code>). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>—</td>
       <td><code>NO RAM CARD</code></td>
-      <td><span class="tag">Select a bank of the RAM card</span> <code>CARD Bm</code> and no RAM card (text at <code>$EAD8</code>). <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Select a bank of the RAM card</span> <code>CARD Bm</code> and no RAM card (text at <code>$EAD8</code>). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>—</td>
       <td><code>NO THERMAL PRINTER CARD</code></td>
-      <td><span class="tag">Run a function of the thermal printer card</span> <code>CARD Tm</code> and no thermal printer card (text at <code>$E986</code>). <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Run a function of the thermal printer card</span> <code>CARD Tm</code> and no thermal printer card (text at <code>$E986</code>). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>—</td>
       <td><code>SYNTAX</code></td>
-      <td><span class="tag">Select a slot</span> The letter after <code>CARD</code> is not one of S, T, P, B, M, V, Q (the handler jumps to <code>$EC9D</code>; the text is at <code>$EC9E</code>). <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Select a slot</span> The letter after <code>CARD</code> is not one of S, T, P, B, M, V, Q (the handler jumps to <code>$EC9D</code>; the text is at <code>$EC9E</code>). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
@@ -478,31 +478,35 @@
   <p class="works-in"><small>Works in: <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a></small></p>
   <pre class="listing"><b class="kw">CARD</b> S1</pre>
 <pre class="dialogue"><code class="typed">CARD S1</code>
-<samp class="answer">The card in slot 1 is the current card; its self test can then be run. With all cards out, the answer is EMPTY SLOT and a high-pitched sound.</samp></pre><figcaption>Select slot 1 and test the card. <small>Source: <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>COMX Expansion Box Manual</b><br>COMX World Operations · COMX World Operations<br>p. 2</span></a>, p. 2.</small></figcaption>
+<samp class="answer">The card in slot 1 is the current card; its self test can then be run. With all cards out, the answer is EMPTY SLOT and a high-pitched sound.</samp></pre><figcaption>Select slot 1 and test the card. <small>Source: <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>COMX Expansion Box Manual</b><br>COMX World Operations · COMX World Operations<br>2</span></a>, p. 2.</small></figcaption>
 </figure>
 <h3 class="ex-form">Run a function of the thermal printer card</h3><figure class="example">
   <h4>Print a test on the thermal printer <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a></small></p>
   <pre class="listing"><b class="kw">CARD</b> T1</pre>
-<figcaption>Print a test on the thermal printer.</figcaption>
+<pre class="dialogue"><code class="typed">CARD T1</code>
+<samp class="answer">NO THERMAL PRINTER CARD (no such card in the box configuration). Case C1527.</samp></pre><figcaption>Print a test on the thermal printer.</figcaption>
 </figure>
 <h3 class="ex-form">Run a function of the standard printer card</h3><figure class="example">
   <h4>Print a test on the standard printer <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a></small></p>
   <pre class="listing"><b class="kw">CARD</b> P1</pre>
-<figcaption>Print a test on the standard printer.</figcaption>
+<pre class="dialogue"><code class="typed">CARD P1</code>
+<samp class="answer">No message, no error, READY. Case C1528.</samp></pre><figcaption>Print a test on the standard printer.</figcaption>
 </figure>
 <h3 class="ex-form">Select a bank of the RAM card</h3><figure class="example">
   <h4>Select RAM bank 2 <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a></small></p>
   <pre class="listing"><b class="kw">CARD</b> B2</pre>
-<figcaption>Select RAM bank 2.</figcaption>
+<pre class="dialogue"><code class="typed">CARD B2</code>
+<samp class="answer">No message, no error, READY. Case C1529.</samp></pre><figcaption>Select RAM bank 2.</figcaption>
 </figure>
 <h3 class="ex-form">Quit the 80-column display</h3><figure class="example">
   <h4>Quit the 80-column display <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a></small></p>
   <pre class="listing"><b class="kw">CARD</b> Q</pre>
-<figcaption>Quit the 80-column display.</figcaption>
+<pre class="dialogue"><code class="typed">CARD Q</code>
+<samp class="answer">No message, no error, READY. Case C1530.</samp></pre><figcaption>Quit the 80-column display.</figcaption>
 </figure>
 <h3 class="ex-form">Move a block of memory</h3><figure class="example">
   <h4>Move 256 bytes from $4400 to $5000 <span class="tag warning">to verify</span></h4>
@@ -521,13 +525,14 @@
 <code class="typed">POKE 48969,1</code>
 <code class="typed">POKE 48970,0</code>
 <code class="typed">CARD M</code>
-<samp class="answer">The 256 bytes at $4400 are copied to $5000. High byte first at $BF45-$BF4A.</samp></pre><figcaption>Move 256 bytes from $4400 to $5000. <small>Source: <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>COMX Expansion Box Manual</b><br>COMX World Operations · COMX World Operations<br>p. 5</span></a>, p. 5.</small></figcaption>
+<samp class="answer">The 256 bytes at $4400 are copied to $5000. High byte first at $BF45-$BF4A.</samp></pre><figcaption>Move 256 bytes from $4400 to $5000. <small>Source: <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>COMX Expansion Box Manual</b><br>COMX World Operations · COMX World Operations<br>5</span></a>, p. 5.</small></figcaption>
 </figure>
 <h3 class="ex-form">Compare two blocks of memory</h3><figure class="example">
   <h4>Compare two blocks of memory <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a></small></p>
   <pre class="listing"><b class="kw">CARD</b> V</pre>
-<figcaption>Compare two blocks of memory.</figcaption>
+<pre class="dialogue"><code class="typed">CARD V</code>
+<samp class="answer">MEMORY NOT MATCH, READY. Case C1531.</samp></pre><figcaption>Compare two blocks of memory.</figcaption>
 </figure>
 
 
@@ -538,9 +543,9 @@
   <tr><td><a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>COMX Expansion Box Manual</b><br>COMX World Operations · COMX World Operations<br>ch. 2.2, ch. 4</span></a></td>
       <td>COMX Expansion Box Manual, COMX World Operations<br><small>Manual</small></td>
       <td>ch. 2.2, ch. 4</td></tr>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-27">[27]<span class="ref-tip"><b>COMX-35 expansion box firmware expansion.bin</b><br>COMX World Operations · Emma 02 project (data/Comx)<br>$E817</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-27">[27]<span class="ref-tip"><b>COMX-35 expansion box firmware expansion.bin</b><br>COMX World Operations · Emma 02 project (data/Comx)<br>@ $E817</span></a></td>
       <td>COMX-35 expansion box firmware expansion.bin, COMX World Operations</td>
-      <td>p. $E817</td></tr>
+      <td>p. @ $E817</td></tr>
   </tbody>
 </table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX BASIC V1.00 (Expansion Box)">
@@ -548,9 +553,11 @@
 <a class="next" rel="next" href="../entries/CLD-501012.html" title="Next entry (→)"><span>CLD</span> ›</a></nav>
 
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798137159"></script>
-<script src="../static/search.js?v=1798137159"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
+<script src="../static/evidence_defs.js?v=1798379561"></script>
+<script src="../static/evidence.js?v=1798379561"></script>
+<script src="../static/search_index.js?v=1798379561"></script>
+<script src="../static/search.js?v=1798379561"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

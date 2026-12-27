@@ -1,0 +1,157 @@
+case_id,entry,property,input,base,result,error
+C1774,+,SYNTAX,PRINT 1+2 / PRINT -1+2 / PRINT 1+-2 / PRINT 1+2+3,bare_pal,3 / 1 / ERR CODE 9 / 6,9
+C1775,+,SYNTAX,PRINT 1+,bare_pal,ERR CODE 9,9
+C1776,+,SYNTAX,PRINT +1 / PRINT +,bare_pal,1 / ERR CODE 9,9
+C1777,+,SYNTAX,PRINT 1++1 / PRINT 1+ +1,bare_pal,ERR CODE 9 / ERR CODE 9,9
+C1778,+,PARAMETER_TYPES,"PRINT ""A""+""B"" / PRINT """"+""X""",bare_pal,AB / X,
+C1779,+,PARAMETER_TYPES,"PRINT 1+""A""",bare_pal,ERR CODE 9,9
+C1780,+,PARAMETER_TYPES,"PRINT ""A""+1",bare_pal,ERR CODE 54,54
+C1781,+,VARIABLE_TYPES,"A$=""AB"" / B$=""CD"" / PRINT A$+B$ / C$=A$+B$:PRINT C$ / PRINT A$+""!""",bare_pal,ABCD / ABCD / AB!,
+C1782,+,VARIABLE_TYPES,A=1.5:B=2 / PRINT A+B / I%=3 / PRINT I%+A,bare_pal,3.5 / ERR CODE 27 on I%=3 / ERR CODE 27 on PRINT I%+A,27
+C1783,+,LIMITS,PRINT 32766+1 / PRINT 32767+1 / PRINT 32768+1 / PRINT 65535+1 / PRINT 65536+1,bare_pal,32767 / 32768 / 32769 / 65536 / 65537,
+C1784,+,LIMITS,PRINT 999999+1 / PRINT 9999999+1 / PRINT 99999999+1 / PRINT 1E10+1 / PRINT 1E38+1E38,bare_pal,.1E+07 / .1E+08 / .1E+09 / .1E+11 / ERR CODE 15,15
+C1785,+,LIMITS,PRINT .1+.2 / PRINT .000001+.000001 / PRINT 1E-10+1E-10 / PRINT -32768+-1 / PRINT -1E38+-1E38,bare_pal,.3 / .2E-05 / .2E-09 / ERR CODE 9 / ERR CODE 9,9
+C1786,+,LIMITS,"A$=""XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"" / B$=A$+A$ / PRINT LEN(B$) / C$=B$+B$ / PRINT LEN(C$)",bare_pal,120 / ERR CODE 54 / ERR CODE 54,54
+C1787,+,EFFECT,"NEW / 10 A=1:B=2 / 20 PRINT A+B / 30 A$=""X"" / 40 PRINT A$+A$ / RUN",bare_pal,3 / XX,
+C1788,+,ERRORS,"NEW / 10 PRINT 1+""A"" / 20 PRINT 2 / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1789,=,PARAMETER_TYPES,"NEW / 10 IF 1=""A"" THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1790,=,PARAMETER_TYPES,"NEW / 10 IF ""A""=1 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1791,=,SYNTAX,"NEW / 10 IF 1= THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1792,=,SYNTAX,"NEW / 10 IF 1=2=3 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,END,
+C1793,=,LIMITS,"NEW / 10 IF 1=1 THEN PRINT ""A"" / 20 IF .1+.2=.3 THEN PRINT ""B"" / 30 IF 32767=32768 THEN PRINT ""C"" / 40 IF -1=1 THEN PRINT ""D"" / 50 PRINT ""END"" / RUN",bare_pal,A / B / END,
+C1794,=,EFFECT,"NEW / 10 A=2 / 20 IF A+1=2*A THEN PRINT ""T"" / 30 IF A*A=A+A THEN PRINT ""U"" / 40 PRINT ""END"" / RUN",bare_pal,U / END,
+C1795,=,EFFECT,"IF 1=2 THEN PRINT ""T"" / IF 2=1 THEN PRINT ""U"" / PRINT ""END""",bare_pal,END,
+C1796,=,VARIABLE_TYPES,"NEW / 10 I%=5:A$=""A"":B$=""B"" / 20 IF I%=5 THEN PRINT ""I"" / 30 IF A$=B$ THEN PRINT ""S"" / 40 PRINT ""END"" / RUN",bare_pal,"ERR CODE 54 AT LINE 30 (cause: the line 10 I%=5 stops the rest of the line, so A$ and B$ are undefined; see C1970-C1977)",54
+C1797,<>,PARAMETER_TYPES,"NEW / 10 IF 1<>""A"" THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1798,<>,PARAMETER_TYPES,"NEW / 10 IF ""A""<>1 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1799,<>,SYNTAX,"NEW / 10 IF 1<> THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1800,<>,SYNTAX,"NEW / 10 IF 1<>2<>3 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 42 AT LINE 10,42
+C1801,<>,LIMITS,"NEW / 10 IF 1<>1 THEN PRINT ""A"" / 20 IF .1+.2<>.3 THEN PRINT ""B"" / 30 IF 32767<>32768 THEN PRINT ""C"" / 40 IF -1<>1 THEN PRINT ""D"" / 50 PRINT ""END"" / RUN",bare_pal,C / D / END,
+C1802,<>,EFFECT,"NEW / 10 A=2 / 20 IF A+1<>2*A THEN PRINT ""T"" / 30 IF A*A<>A+A THEN PRINT ""U"" / 40 PRINT ""END"" / RUN",bare_pal,T / END,
+C1803,<>,EFFECT,"IF 1<>2 THEN PRINT ""T"" / IF 2<>1 THEN PRINT ""U"" / PRINT ""END""",bare_pal,T / U / END,
+C1804,<>,VARIABLE_TYPES,"NEW / 10 I%=5:A$=""A"":B$=""B"" / 20 IF I%<>5 THEN PRINT ""I"" / 30 IF A$<>B$ THEN PRINT ""S"" / 40 PRINT ""END"" / RUN",bare_pal,"ERR CODE 54 AT LINE 30 (cause: the line 10 I%=5 stops the rest of the line, so A$ and B$ are undefined; see C1970-C1977)",54
+C1805,>,PARAMETER_TYPES,"NEW / 10 IF 1>""A"" THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1806,>,PARAMETER_TYPES,"NEW / 10 IF ""A"">1 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1807,>,SYNTAX,"NEW / 10 IF 1> THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1808,>,SYNTAX,"NEW / 10 IF 1>2>3 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,END,
+C1809,>,LIMITS,"NEW / 10 IF 1>1 THEN PRINT ""A"" / 20 IF .1+.2>.3 THEN PRINT ""B"" / 30 IF 32767>32768 THEN PRINT ""C"" / 40 IF -1>1 THEN PRINT ""D"" / 50 PRINT ""END"" / RUN",bare_pal,END,
+C1810,>,EFFECT,"NEW / 10 A=2 / 20 IF A+1>2*A THEN PRINT ""T"" / 30 IF A*A>A+A THEN PRINT ""U"" / 40 PRINT ""END"" / RUN",bare_pal,END,
+C1811,>,EFFECT,"IF 1>2 THEN PRINT ""T"" / IF 2>1 THEN PRINT ""U"" / PRINT ""END""",bare_pal,U / END,
+C1812,>,VARIABLE_TYPES,"NEW / 10 I%=5:A$=""A"":B$=""B"" / 20 IF I%>5 THEN PRINT ""I"" / 30 IF A$>B$ THEN PRINT ""S"" / 40 PRINT ""END"" / RUN",bare_pal,"ERR CODE 54 AT LINE 30 (cause: the line 10 I%=5 stops the rest of the line, so A$ and B$ are undefined; see C1970-C1977)",54
+C1813,<,PARAMETER_TYPES,"NEW / 10 IF 1<""A"" THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1814,<,PARAMETER_TYPES,"NEW / 10 IF ""A""<1 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1815,<,SYNTAX,"NEW / 10 IF 1< THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1816,<,SYNTAX,"NEW / 10 IF 1<2<3 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 42 AT LINE 10,42
+C1817,<,LIMITS,"NEW / 10 IF 1<1 THEN PRINT ""A"" / 20 IF .1+.2<.3 THEN PRINT ""B"" / 30 IF 32767<32768 THEN PRINT ""C"" / 40 IF -1<1 THEN PRINT ""D"" / 50 PRINT ""END"" / RUN",bare_pal,C / D / END,
+C1818,<,EFFECT,"NEW / 10 A=2 / 20 IF A+1<2*A THEN PRINT ""T"" / 30 IF A*A<A+A THEN PRINT ""U"" / 40 PRINT ""END"" / RUN",bare_pal,T / END,
+C1819,<,EFFECT,"IF 1<2 THEN PRINT ""T"" / IF 2<1 THEN PRINT ""U"" / PRINT ""END""",bare_pal,T / END,
+C1820,<,VARIABLE_TYPES,"NEW / 10 I%=5:A$=""A"":B$=""B"" / 20 IF I%<5 THEN PRINT ""I"" / 30 IF A$<B$ THEN PRINT ""S"" / 40 PRINT ""END"" / RUN",bare_pal,"ERR CODE 54 AT LINE 30 (cause: the line 10 I%=5 stops the rest of the line, so A$ and B$ are undefined; see C1970-C1977)",54
+C1821,>=,PARAMETER_TYPES,"NEW / 10 IF 1>=""A"" THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1822,>=,PARAMETER_TYPES,"NEW / 10 IF ""A"">=1 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1823,>=,SYNTAX,"NEW / 10 IF 1>= THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1824,>=,SYNTAX,"NEW / 10 IF 1>=2>=3 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,END,
+C1825,>=,LIMITS,"NEW / 10 IF 1>=1 THEN PRINT ""A"" / 20 IF .1+.2>=.3 THEN PRINT ""B"" / 30 IF 32767>=32768 THEN PRINT ""C"" / 40 IF -1>=1 THEN PRINT ""D"" / 50 PRINT ""END"" / RUN",bare_pal,A / B / END,
+C1826,>=,EFFECT,"NEW / 10 A=2 / 20 IF A+1>=2*A THEN PRINT ""T"" / 30 IF A*A>=A+A THEN PRINT ""U"" / 40 PRINT ""END"" / RUN",bare_pal,U / END,
+C1827,>=,EFFECT,"IF 1>=2 THEN PRINT ""T"" / IF 2>=1 THEN PRINT ""U"" / PRINT ""END""",bare_pal,U / END,
+C1828,>=,VARIABLE_TYPES,"NEW / 10 I%=5:A$=""A"":B$=""B"" / 20 IF I%>=5 THEN PRINT ""I"" / 30 IF A$>=B$ THEN PRINT ""S"" / 40 PRINT ""END"" / RUN",bare_pal,"ERR CODE 54 AT LINE 30 (cause: the line 10 I%=5 stops the rest of the line, so A$ and B$ are undefined; see C1970-C1977)",54
+C1829,<=,PARAMETER_TYPES,"NEW / 10 IF 1<=""A"" THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1830,<=,PARAMETER_TYPES,"NEW / 10 IF ""A""<=1 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1831,<=,SYNTAX,"NEW / 10 IF 1<= THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 9 AT LINE 10,9
+C1832,<=,SYNTAX,"NEW / 10 IF 1<=2<=3 THEN PRINT ""T"" / 20 PRINT ""END"" / RUN",bare_pal,ERR CODE 42 AT LINE 10,42
+C1833,<=,LIMITS,"NEW / 10 IF 1<=1 THEN PRINT ""A"" / 20 IF .1+.2<=.3 THEN PRINT ""B"" / 30 IF 32767<=32768 THEN PRINT ""C"" / 40 IF -1<=1 THEN PRINT ""D"" / 50 PRINT ""END"" / RUN",bare_pal,A / B / C / D / END,
+C1834,<=,EFFECT,"NEW / 10 A=2 / 20 IF A+1<=2*A THEN PRINT ""T"" / 30 IF A*A<=A+A THEN PRINT ""U"" / 40 PRINT ""END"" / RUN",bare_pal,T / U / END,
+C1835,<=,EFFECT,"IF 1<=2 THEN PRINT ""T"" / IF 2<=1 THEN PRINT ""U"" / PRINT ""END""",bare_pal,T / END,
+C1836,<=,VARIABLE_TYPES,"NEW / 10 I%=5:A$=""A"":B$=""B"" / 20 IF I%<=5 THEN PRINT ""I"" / 30 IF A$<=B$ THEN PRINT ""S"" / 40 PRINT ""END"" / RUN",bare_pal,"ERR CODE 54 AT LINE 30 (cause: the line 10 I%=5 stops the rest of the line, so A$ and B$ are undefined; see C1970-C1977)",54
+C1837,CALL,SYNTAX,CALL / PRINT 1,bare_pal,ERR CODE 5; PRINT 1 then prints 1,5
+C1838,CALL,SYNTAX,CALL () / PRINT 1,bare_pal,ERR CODE 9; PRINT 1 then prints 1,9
+C1839,CALL,SYNTAX,CALL @C000 / PRINT 1,bare_pal,ERR CODE 5; PRINT 1 then prints 1,5
+C1840,CALL,SYNTAX,CALL (@C000 / PRINT 1,bare_pal,ERR CODE 5; PRINT 1 then prints 1,5
+C1841,CALL,LIMITS,CALL (0) / PRINT 1,bare_pal,"machine restarts (COMX BASIC V1.03 banner); the typed P of PRINT is lost, RINT 1 gives ERR CODE 21",21
+C1842,CALL,LIMITS,CALL (-1) / PRINT 1,bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1843,CALL,LIMITS,CALL (65536) / PRINT 1,bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1844,CALL,LIMITS,CALL (@FFFF) / PRINT 1,bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1845,CALL,PARAMETER_TYPES,"CALL (""A"") / PRINT 1",bare_pal,ERR CODE 9; PRINT 1 then prints 1,9
+C1846,CALL,PARAMETER_TYPES,A=49152 / CALL (A) / PRINT 1,bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1847,CALL,PARAMETER_TYPES,CALL (49152.5) / PRINT 1,bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1848,CALL,SYNTAX,"CALL (@C000,1,2,3,4,5) / PRINT 1",bare_pal,ERR CODE 36; PRINT 1 then prints 1,36
+C1849,CALL,SYNTAX,CALL (@C000 1 2) / PRINT 1,bare_pal,ERR CODE 5; PRINT 1 then prints 1,5
+C1850,CALL,EFFECT,NEW / 10 PRINT 1 / 20 CALL (@C000) / 30 PRINT 2 / RUN,bare_pal,machine restarts (COMX logo screen); neither 1 nor 2 visible,
+C1851,DOS,SYNTAX,DOS / PRINT 1,bare_pal,ERR CODE 62; PRINT 1 then prints 1,62
+C1852,DOS,SYNTAX,DOS FOO / PRINT 1,bare_pal,ERR CODE 62; PRINT 1 then prints 1,62
+C1853,DOS,SYNTAX,DOS CAT / PRINT 1,bare_pal,ERR CODE 62; PRINT 1 then prints 1,62
+C1854,DOS,SYNTAX,DOS / PRINT 1,box,banner COMX DOS V1.4 COPYRIGHT BY COMX - 1984 then ERR CODE 126; PRINT 1 then prints 1,126
+C1855,DOS,SYNTAX,DOS FOO / PRINT 1,box,banner COMX DOS V1.4 then ERR CODE 126; PRINT 1 then prints 1,126
+C1856,DOS,SYNTAX,"DOS,CAT / PRINT 1",box,banner COMX DOS V1.4 then ERR CODE 126; PRINT 1 then prints 1,126
+C1857,DOS,PARAMETER_TYPES,DOS 1 / PRINT 1,box,banner COMX DOS V1.4 then ERR CODE 126; PRINT 1 then prints 1,126
+C1858,DOS,EFFECT,NEW / 10 DOS CAT / 20 PRINT 1 / RUN,box,"catalogue of the disk shown (DOS 4, FREE BLOCK 076, 16 files); no 1 and no READY visible after it",
+C1859,DOS,EFFECT,NEW / 10 DOS FOO / 20 PRINT 1 / RUN,box,banner COMX DOS V1.4 then ERR CODE 126 AT LINE 10,126
+C1860,FORMAT,LIMITS,FORMAT 0 / PRINT 1/3 / FORMAT 1 / PRINT 1/3 / FORMAT 2 / PRINT 1/3 / FORMAT 3 / PRINT 1/3,bare_pal,FORMAT 1: * ; FORMAT 2: ** ; FORMAT 3: *** (FORMAT 0 line scrolled off),
+C1861,FORMAT,LIMITS,FORMAT 4 / PRINT 1/3 / FORMAT 5 / PRINT 1/3 / FORMAT 6 / PRINT 1/3 / FORMAT 7 / PRINT 1/3,bare_pal,FORMAT 5: ***** ; FORMAT 6: ****** ; FORMAT 7: .333334 (FORMAT 4 line scrolled off),
+C1862,FORMAT,LIMITS,FORMAT 8 / PRINT 1/3 / FORMAT 9 / PRINT 1/3 / FORMAT 10 / PRINT 1/3 / FORMAT 11 / PRINT 1/3,bare_pal,"FORMAT 9, 10, 11: .333334 right-aligned in the field, one more leading space per step (FORMAT 8 line scrolled off)",
+C1863,FORMAT,LIMITS,FORMAT 12 / PRINT 1/3 / FORMAT 15 / PRINT 1/3 / FORMAT 16 / PRINT 1/3 / FORMAT 255 / PRINT 1/3,bare_pal,"FORMAT 15: .333334 right-aligned in 15 columns ; FORMAT 16: ERR CODE 6, format stays 15 ; FORMAT 255: ERR CODE 6, format stays 15 (FORMAT 12 line scrolled off)",6
+C1864,FORMAT,LIMITS,FORMAT 256 / PRINT 1/3 / FORMAT 257 / PRINT 1/3 / FORMAT -1 / PRINT 1/3,bare_pal,FORMAT 256: ERR CODE 6 ; FORMAT 257: ERR CODE 6 ; FORMAT -1: ERR CODE 6 ; PRINT 1/3 after each prints .333334 (first line scrolled off),6
+C1865,FORMAT,PARAMETER_TYPES,"FORMAT ""3"" / PRINT 1/3 / FORMAT 3.5 / PRINT 1/3",bare_pal,"FORMAT ""3"": ERR CODE 9, PRINT 1/3 prints .333334 ; FORMAT 3.5: accepted, PRINT 1/3 prints ****",9
+C1866,FORMAT,PARAMETER_TYPES,A=4 / FORMAT A / PRINT 1/3 / FORMAT A-1 / PRINT 1/3,bare_pal,FORMAT A (A=4): **** ; FORMAT A-1: ***,
+C1867,FORMAT,SYNTAX,"FORMAT (3) / PRINT 1/3 / FORMAT 3,4 / PRINT 1/3",bare_pal,"FORMAT (3): accepted, *** ; FORMAT 3,4: ERR CODE 42, format stays 3 (***)",42
+C1868,FORMAT,SYNTAX,FORMAT / PRINT 1/3,bare_pal,ERR CODE 9; PRINT 1/3 prints .333334,9
+C1869,FORMAT,EFFECT,"FORMAT 3 / PRINT 12345 / PRINT 123456789 / PRINT 1E10 / PRINT ""ABCDEF"" / PRINT .5 / PRINT -2",bare_pal,"with FORMAT 3: 12345 ***, 123456789 ***, 1E10 ***, ""ABCDEF"" ABCDEF (string not cut), .5 printed as "" .5"", -2 printed as "" -2"" (right-aligned in 3 columns) (first PRINT line scrolled off, *** shown)",
+C1870,FORMAT,EFFECT,NEW / 10 FORMAT 4 / 20 PRINT 22/7 / 30 FORMAT 0 / 40 PRINT 22/7 / RUN,bare_pal,FORMAT 4: **** ; FORMAT 0: 3.14286,
+C1871,FORMAT,EFFECT,FORMAT 3 / NEW / PRINT 1/3,bare_pal,FORMAT 3 then NEW then PRINT 1/3 prints .333334 (NEW restores the default format),
+C1872,MEM,SYNTAX,MEM / PRINT 1,bare_pal,ERR CODE 42; PRINT 1 then prints 1,42
+C1873,MEM,SYNTAX,PRINT MEM() / PRINT MEM(1) / PRINT 1,bare_pal,PRINT MEM() prints 30934 then ERR CODE 30 ; PRINT MEM(1) prints 30934 then ERR CODE 30,30
+C1874,MEM,SYNTAX,MEM=1 / PRINT 1,bare_pal,ERR CODE 42; PRINT 1 then prints 1,42
+C1875,MEM,RETURN_TYPE,PRINT MEM+1 / PRINT MEM*2 / A=MEM:PRINT A / PRINT MEM-MEM,bare_pal,30935 / 61868 / 30934 / 0,
+C1876,MEM,RETURN_TYPE,A$=MEM / PRINT 1 / PRINT STR$(MEM),bare_pal,A$=MEM: ERR CODE 54 ; PRINT 1 prints 1 ; PRINT STR$(MEM) prints 30909 (25 bytes less than the start value 30934),54
+C1877,MEM,EFFECT,PRINT MEM / DIM A(10) / PRINT MEM / DIM B(100) / PRINT MEM / DIM C$(10) / PRINT MEM,bare_pal,"after DIM A(10): 30889 ; after DIM B(100): 30484 ; DIM C$(10): ERR CODE 3, MEM stays 30484 (first MEM line scrolled off)",3
+C1878,MEM,EFFECT,PRINT MEM / 10 PRINT 1 / PRINT MEM / NEW / PRINT MEM,bare_pal,30934 / with line 10 PRINT 1 stored: 30924 / after NEW: 30934,
+C1879,MEM,LIMITS,DIM A(30000) / PRINT MEM / DIM B(5000) / PRINT MEM,bare_pal,"DIM A(30000): ERR CODE 3, MEM 30934 ; DIM B(5000): ERR CODE 3, MEM 30934",3
+C1880,MEM,EFFECT,"PRINT MEM / A$=""XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"" / PRINT MEM / B$=A$ / PRINT MEM",bare_pal,MEM 30934 ; after A$ of 50 characters: 30880 ; after B$=A$: 30826,
+C1881,MEM,EFFECT,NEW / 10 PRINT MEM / 20 DIM A(10) / 30 PRINT MEM / RUN,bare_pal,30908 / 30863 (MEM inside a program; 45 bytes less after DIM A(10)),
+C1882,MEM,EFFECT,PRINT MEM,box,30934,
+C1883,POUT,SYNTAX,POUT / PRINT 1,bare_pal,ERR CODE 62; PRINT 1 then prints 1,62
+C1884,POUT,SYNTAX,POUT 1 / PRINT 1,bare_pal,ERR CODE 62; PRINT 1 then prints 1,62
+C1885,POUT,PARAMETER_TYPES,"POUT ""A"" / PRINT 1",bare_pal,ERR CODE 62; PRINT 1 then prints 1,62
+C1886,POUT,SYNTAX,POUT / PRINT 1,box,ERR CODE 21; PRINT 1 then prints 1,21
+C1887,POUT,SYNTAX,POUT 1 / PRINT 1,box,ERR CODE 21; PRINT 1 then prints 1,21
+C1888,POUT,PARAMETER_TYPES,"POUT ""A"" / PRINT 1",box,ERR CODE 21; PRINT 1 then prints 1,21
+C1889,POUT,EFFECT,NEW / 10 POUT / 20 PRINT 1 / RUN,bare_pal,ERR CODE 62 AT LINE 10,62
+C1890,POUT,EFFECT,NEW / 10 POUT / 20 PRINT 1 / RUN,box,ERR CODE 21 AT LINE 10,21
+C1891,STR$,SYNTAX,PRINT STR$ / PRINT STR$() / PRINT 1,bare_pal,PRINT STR$: ERR CODE 5 ; PRINT STR$(): ERR CODE 9 ; PRINT 1 then prints 1,"5,9"
+C1892,STR$,SYNTAX,PRINT STR$ 5 / PRINT 1,bare_pal,ERR CODE 5; PRINT 1 then prints 1,5
+C1893,STR$,SYNTAX,"PRINT STR$(1,2) / PRINT 1",bare_pal,ERR CODE 5; PRINT 1 then prints 1,5
+C1894,STR$,PARAMETER_TYPES,"PRINT STR$(""A"") / PRINT 1",bare_pal,ERR CODE 9; PRINT 1 then prints 1,9
+C1895,STR$,PARAMETER_TYPES,"A=7:I%=8:A$=""9"" / PRINT STR$(A) / PRINT STR$(I%) / PRINT STR$(A$)",bare_pal,"line A=7:I%=8:A$=""9"" gives ERR CODE 27 ; PRINT STR$(A) prints 0 (A=7 was not executed) ; PRINT STR$(I%): ERR CODE 27 ; PRINT STR$(A$): ERR CODE 54","27,54"
+C1896,STR$,LIMITS,PRINT STR$(32767) / PRINT STR$(32768) / PRINT STR$(65535) / PRINT STR$(65536) / PRINT STR$(-32768) / PRINT STR$(-32769),bare_pal,32767 / 32768 / 65535 / 65536 / -32768 / -32769 (all printed in full),
+C1897,STR$,LIMITS,PRINT STR$(1E10) / PRINT STR$(1E38) / PRINT STR$(1E-10) / PRINT STR$(.5) / PRINT STR$(0) / PRINT STR$(-.5),bare_pal,.1E+11 / .1E+39 / .1E-09 / .5 / 0 / -.5,
+C1898,STR$,RETURN_TYPE,A$=STR$(123) / PRINT A$+A$ / B$=STR$(5)+STR$(6) / PRINT B$ / PRINT LEN(A$),bare_pal,123123 / PRINT B$ of STR$(5)+STR$(6) prints 5 (only the first part) / LEN(A$)=3,
+C1899,STR$,RETURN_TYPE,A$=STR$(-12) / L=LEN(A$) / PRINT L,bare_pal,3 (no leading space for a negative number),
+C1900,STR$,EFFECT,NEW / 10 A$=STR$(12) / 20 PRINT A$ / 30 PRINT STR$(3)+STR$(4) / RUN,bare_pal,12 / 3 (PRINT STR$(3)+STR$(4) prints only 3),
+C1901,TOUT,SYNTAX,TOUT / PRINT 1,bare_pal,"no output, no error; PRINT 1 then prints 1",
+C1902,TOUT,SYNTAX,TOUT 1 / PRINT 1,bare_pal,ERR CODE 42; PRINT 1 then prints 1,42
+C1903,TOUT,SYNTAX,TOUT (1) / PRINT 1,bare_pal,ERR CODE 42; PRINT 1 then prints 1,42
+C1904,TOUT,PARAMETER_TYPES,"TOUT ""A"" / PRINT 1",bare_pal,ERR CODE 42; PRINT 1 then prints 1,42
+C1905,TOUT,SYNTAX,"TOUT 1,2 / PRINT 1",bare_pal,ERR CODE 42; PRINT 1 then prints 1,42
+C1906,TOUT,EFFECT,NEW / 10 TOUT / 20 PRINT 1 / RUN,bare_pal,"after typing line 10 TOUT the screen shows no further input (lines 20 and RUN not echoed, no READY)",
+C1907,USR,SYNTAX,PRINT USR / PRINT USR() / PRINT 1,bare_pal,PRINT USR: ERR CODE 5 ; PRINT USR(): ERR CODE 9 ; PRINT 1 then prints 1,"5,9"
+C1908,USR,SYNTAX,PRINT USR @C000 / PRINT 1,bare_pal,ERR CODE 5; PRINT 1 then prints 1,5
+C1909,USR,SYNTAX,"PRINT USR(@C000,1) / PRINT 1",bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1910,USR,PARAMETER_TYPES,"PRINT USR(""A"") / PRINT 1",bare_pal,ERR CODE 9; PRINT 1 then prints 1,9
+C1911,USR,LIMITS,PRINT USR(0) / PRINT 1,bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1912,USR,LIMITS,PRINT USR(-1) / PRINT 1,bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1913,USR,LIMITS,PRINT USR(65536) / PRINT 1,bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1914,USR,LIMITS,PRINT USR(@FFFF) / PRINT 1,bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1915,USR,PARAMETER_TYPES,A=49152 / PRINT USR(A) / PRINT 1,bare_pal,machine restarts (banner); RINT 1 gives ERR CODE 21,21
+C1916,USR,EFFECT,NEW / 10 PRINT 1 / 20 A=USR(@C000) / 30 PRINT 2 / RUN,bare_pal,machine restarts (COMX logo screen); neither 1 nor 2 visible,
+C1965,FORMAT,LIMITS,FORMAT 0 / PRINT 1/3,bare_pal,rerun: .333334 from column 0,
+C1966,FORMAT,LIMITS,FORMAT 4 / PRINT 1/3,bare_pal,rerun: ****,
+C1967,FORMAT,LIMITS,FORMAT 8 / PRINT 1/3,bare_pal,rerun: .333334 with one leading space (right-aligned in 8 columns),
+C1968,FORMAT,LIMITS,FORMAT 12 / PRINT 1/3,bare_pal,rerun: .333334 with five leading spaces (right-aligned in 12 columns),
+C1969,FORMAT,EFFECT,FORMAT 3 / PRINT 12345,bare_pal,rerun: ***,
+C1970,=,VARIABLE_TYPES,"A$=""A"":B$=""B"" / IF A$=B$ THEN PRINT ""S"" / PRINT ""END""",bare_pal,rerun: END,
+C1971,<>,VARIABLE_TYPES,"A$=""A"":B$=""B"" / IF A$<>B$ THEN PRINT ""S"" / PRINT ""END""",bare_pal,rerun: S / END,
+C1972,>,VARIABLE_TYPES,"A$=""A"":B$=""B"" / IF A$>B$ THEN PRINT ""S""",bare_pal,rerun: ERR CODE 47 AT LINE 20,47
+C1973,<,VARIABLE_TYPES,"A$=""A"":B$=""B"" / IF A$<B$ THEN PRINT ""S""",bare_pal,rerun: ERR CODE 47 AT LINE 20,47
+C1974,>=,VARIABLE_TYPES,"A$=""A"":B$=""B"" / IF A$>=B$ THEN PRINT ""S""",bare_pal,rerun: ERR CODE 47 AT LINE 20,47
+C1975,<=,VARIABLE_TYPES,"A$=""A"":B$=""B"" / IF A$<=B$ THEN PRINT ""S""",bare_pal,rerun: ERR CODE 47 AT LINE 20,47
+C1976,=,VARIABLE_TYPES,"10 I%=5 / 20 IF I%=5 THEN PRINT ""I"" / 30 PRINT ""END""",bare_pal,"rerun: END (no I, no error: the assignment I%=5 inside a program does not set I%)",
+C1977,=,VARIABLE_TYPES,I%=3 / PRINT I%,bare_pal,rerun: ERR CODE 27 / ERR CODE 27,27

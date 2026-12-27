@@ -743,7 +743,12 @@ class SiteData:
     def __init__(self, conn):
         conn.row_factory = sqlite3.Row
         self.conn = conn
-        q = lambda sql, *a: [dict(r) for r in conn.execute(sql, a)]
+        def q(sql, *a):
+            rows = [dict(r) for r in conn.execute(sql, a)]
+            for r in rows:
+                if r.get("location"):          # page and location of a source are two columns (user decision 2026-12-27): one text for the pages
+                    r["page"] = place_text(r.get("page"), r["location"])
+            return rows
         by_id = lambda rows: {r["id"]: r for r in rows}
         self.q = q
 
@@ -960,7 +965,8 @@ class SiteData:
         item = {"kind": r["kind"], "dialect": self.dialects[r["dialect_id"]], "coverage": r["coverage"],
                 "notes": r["notes"], "machine": self.machines.get(r["machine_id"]),
                 "entry": None, "form": None, "procedure": None, "steps": [], "command": None,
-                "firmware": None, "evidence": r["evidence"], "verified": r["verified"]}
+                "firmware": None, "evidence": r["evidence"], "verified": r["verified"],
+                "link_evidence": r.get("link_evidence")}          # evidence of the link to the action (form_action, procedure_action, firmware_command_action)
         if r["kind"] == "ENTRY":
             item["entry"] = self.entries[r["entry_id"]]
             item["form"] = self.forms[r["form_id"]]
@@ -980,6 +986,43 @@ class SiteData:
                       if e["layer_id"] in position and e["name"].upper() == name.upper()
                       and e["category_id"] == category_id]
         return max(candidates, key=lambda e: position[e["layer_id"]], default=None)
+
+    def feature_text(self, kind_id, value):
+        """Closed lists of the features (user decision 2026-12-27, A49): for a kind with value_mode LIST the value is the code of
+        feature_value and the site shows its text; a FREE kind, or a value that is not a code (data not migrated yet), is shown as it is."""
+        if not hasattr(self, "_feature_texts"):
+            try:
+                self._feature_texts = {(r["feature_kind_id"], r["code"]): r["text"] for r in self.q("SELECT feature_kind_id, code, text FROM feature_value")}
+            except sqlite3.OperationalError:          # database before the closed lists
+                self._feature_texts = {}
+        return self._feature_texts.get((kind_id, value), value)
+
+    def parties(self, view_sql, key):
+        """Producers and developers of a dialect (view v_dialect_party) or a layer (table layer_party): {"PRODUCER": [{"name", "url"}], "DEVELOPER": [...]},
+        or None when it has none (the old text of the author is the fallback; user decision 2026-12-27)."""
+        if not hasattr(self, "_party_codes"):
+            try:
+                self._party_codes = {r["id"]: r["code"] for r in self.q("SELECT id, code FROM party")}
+            except sqlite3.OperationalError:
+                self._party_codes = {}
+        try:
+            rows = self.q(view_sql, key)
+        except sqlite3.OperationalError:          # database before the parties of the layers
+            return None
+        out = {"PRODUCER": [], "DEVELOPER": []}
+        for r in rows:
+            out[r["role"]].append({"name": r["party_name"],
+                                   "url": "lineage/party-%s.html" % slug(self._party_codes[r["party_id"]]) if r["party_id"] in self._party_codes else None})
+        return out if out["PRODUCER"] or out["DEVELOPER"] else None
+
+    def feature_evidence(self):
+        """{feature id: evidence} (column new on 2026-12-27; empty before)."""
+        if not hasattr(self, "_feature_ev"):
+            try:
+                self._feature_ev = {r["id"]: r["evidence"] for r in self.q("SELECT id, evidence FROM feature WHERE evidence IS NOT NULL")}
+            except sqlite3.OperationalError:
+                self._feature_ev = {}
+        return self._feature_ev
 
     def active(self, view, column, dialect_id):
         return [r[column] for r in self.q(f"SELECT {column} FROM {view} WHERE dialect_id = ?",
@@ -1028,6 +1071,18 @@ class SiteData:
             if r["rows_displayed"] < r["height"] and (r["charset_id"] not in out or r["rows_displayed"] < out[r["charset_id"]][0]):
                 out[r["charset_id"]] = (r["rows_displayed"], r["video_standard"])
         return out
+
+    def charset_standards(self):
+        """{charset id: [[video standard, rows shown], ...]} for the sets that the video standards show with a different number
+        of rows (COMX-35: PAL 9, NTSC 8); the longest first. The popup of a glyph draws it for each standard (rule A45)."""
+        try:
+            rows = self.q("SELECT charset_id, video_standard, rows_displayed FROM charset_display ORDER BY charset_id, rows_displayed DESC, video_standard")
+        except sqlite3.OperationalError:
+            return {}
+        by = defaultdict(list)
+        for r in rows:
+            by[r["charset_id"]].append([r["video_standard"], r["rows_displayed"]])
+        return {k: v for k, v in by.items() if len({x[1] for x in v}) > 1}
 
     def charset_colors(self):
         """Colour of the character sets drawn in colour: only color_mode row_bits or glyph with a default palette.
@@ -1347,7 +1402,8 @@ def entry_context(d, e):
                            for r in d.q("SELECT x.dialect_id, e.* FROM v_dialect_error x JOIN error e ON e.id = x.error_id "
                                         "WHERE e.code = ? ORDER BY x.dialect_id", p["error_code"])
                            if r["dialect_id"] in d.entry_dialects[e["id"]]] if p["error_code"] else [],
-                "features": [n for n in feature_notes if n["target"] == "ALLOWED" and n["parameter_id"] == p["id"]],
+                "features": group_features(d, [n for n in feature_notes if n["target"] == "ALLOWED" and n["parameter_id"] == p["id"]],
+                                           d.entry_dialects[e["id"]]),
             })
         rtype = d.data_types.get(f["return_type_id"])
         actions = []
@@ -1657,7 +1713,7 @@ def notes_context(d, e, forms, feature_rows):
         notes.append({"text": cond["description"].rstrip(".") + ".", "form": None})      # rule A21: the explanation of the class
     rows = {}
     for n in feature_rows:
-        rows.setdefault((n["name"], n["value"], bool(n["verified"])), []).append(n)
+        rows.setdefault((n["name"], d.feature_text(n["feature_kind_id"], n["value"]), bool(n["verified"])), []).append(n)
     features = []
     for (name, value, verified), items in rows.items():
         fams = {}
@@ -1742,7 +1798,7 @@ def entry_errors(d, e):
         cause = r["cause"] or err["description"]
         g = groups.setdefault((r["dialect_id"], r["error_id"], cause), {
             "dialect": d.dialects[r["dialect_id"]], "error": err, "cause": cause,
-            "parameters": [], "forms": set(), "verified": True, "rules": set()})
+            "parameters": [], "forms": set(), "verified": True, "rules": set(), "evidences": []})
         if r["parameter_id"]:
             name = d.q("SELECT name FROM parameter WHERE id = ?", r["parameter_id"])[0]["name"]
             if name not in g["parameters"]:
@@ -1750,6 +1806,9 @@ def entry_errors(d, e):
         g["forms"].add(r["form_id"])
         g["verified"] = g["verified"] and bool(r["verified"])
         g["rules"].add(r["rule"])
+        ev = r.get("evidence")          # no scale between the values (D-0423): one mark for each distinct evidence of the group
+        if ev and ev not in g["evidences"]:
+            g["evidences"].append(ev)
     result = []
     for g in groups.values():
         forms = g.pop("forms")
@@ -1912,6 +1971,11 @@ def special_screen_rows(d, mid, attr_maps, printed_by, primary):
 
 
 # machines whose character grid uses the new cell format (user rule of 2026-12-24, tried on the Apple I first)
+# One source text for the reliability marks (rule A48): the popup (static/evidence_defs.js) and the page reliability.html.
+EVIDENCE_TEXT = [("M", "Manual", "A source states it (manual, listing, datasheet); not tested."),
+                 ("T", "Tested", "Checked on the machine or an emulator (the two are not told apart)."),
+                 ("I", "Inferred", "Deduced (for example proposed by Claude, from a listing or by analogy): neither stated by a source nor tested."),
+                 ("V", "Verified", "The editor has checked this row. Only the editor sets it: what Claude writes starts unverified.")]
 FMT2_MACHINES = None          # None = every machine (being tried: the rule is not frozen)
 
 
@@ -1939,6 +2003,27 @@ def control_code_rows(d, did, machines, typed_by_code):
         by_code[r["code"]].append({"name": r["name"], "mode": mode_name.get(r["mode_id"]), "action": r["action"], "typed": typed,
                                    "source": r["_src"][1], "evidence": r["evidence"], "notes": r["notes"], "_m": r["mode_id"] or 0})
     out = [{"code": c, "rows": sorted(v, key=lambda x: (x["_m"], x["source"]))} for c, v in sorted(by_code.items())]
+    return out
+
+
+FEATURE_LABEL = {"TRUTH_TEST": "Condition", "LINE_NUMBERS": "Line numbers"}     # short label of a feature in the cell of the allowed values
+
+
+def group_features(d, rows, entry_dialects):
+    """Features of a parameter (the "Allowed values" cell of the entry page; rule A49): the dialects that have the same feature with
+    the same value are one line. The dialects are named only when they are not all the dialects of the entry. "to verify" once for a
+    line when some row of it is not verified."""
+    groups = {}
+    for n in rows:
+        text = d.feature_text(n["feature_kind_id"], n["value"])
+        g = groups.setdefault((n["feature_kind_id"], text), {"name": FEATURE_LABEL.get(n.get("code"), n["name"]), "value": text, "listed": text != n["value"],
+                                                                   "dialects": [], "verified": True})
+        if n["dialect_id"] not in {x["id"] for x in g["dialects"]}:
+            g["dialects"].append(n["dialect"])
+        g["verified"] = g["verified"] and bool(n["verified"])
+    out = list(groups.values())
+    for g in out:
+        g["all_dialects"] = {x["id"] for x in g["dialects"]} >= set(entry_dialects)
     return out
 
 
@@ -2195,7 +2280,8 @@ def procedure_steps(d, p, dia, machine):
             where = firmware_where(d, cmd, dia, machine)
         elif s["entry_id"] and s["entry_id"] in d.entries:
             where = {"entry": d.entries[s["entry_id"]]}
-        out.append({"n": s["position"], "kind": s["kind"], "text": s["text"], "where": where, "result": s["expected_result"]})
+        out.append({"n": s["position"], "kind": s["kind"], "text": s["text"], "where": where, "result": s["expected_result"],
+                    "evidence": s.get("evidence"), "verified": s.get("verified")})
     return out
 
 
@@ -2266,6 +2352,26 @@ def procedure_tables(d, p, dia, machine):
     return out
 
 
+def initial_text(state):
+    """Initial value of a state of the firmware (user decision 2026-12-27): initial_kind VALUE shows the text, NOT_STATED is a gap to verify,
+    NOT_INITIALIZED says the machine does not set it; a row without a kind (data not migrated yet) shows its text as it is."""
+    kind = state.get("initial_kind")
+    if kind == "NOT_STATED":
+        return "to verify"
+    if kind == "NOT_INITIALIZED":
+        return "not initialized by the machine"
+    return state.get("initial_value") or ""
+
+
+def place_text(page, location):
+    """Where in a source (rule A50): the page as "p. 52" (the column holds the number only; a text that starts with a letter is kept), then
+    the location after a dot ("p. 52 · sec. 3"); a location alone has no page."""
+    pg = str(page).strip() if page not in (None, "") else ""
+    if pg and not re.match(r"[A-Za-z]{1,4}\. ", pg):          # a text that starts with an abbreviation ("p. 52", "sec. 3") is kept; A-3, xii, 7.2 are pages
+        pg = "p. " + pg
+    return " \u00b7 ".join(x for x in (pg, location) if x)
+
+
 def feature_value_is_literal(value):
     """Rule A34: the value of a characteristic is in code font only when it is a literal: one character, or a code with a prefix ($3A, &H3A, 0x3A); any other value is plain text."""
     v = (value or "").strip()
@@ -2304,7 +2410,9 @@ def layer_rows(d, dia):
         parts = [f"{verb} {c[op]}" for op, verb in (("ADD", "adds"), ("REPLACE", "replaces"), ("REMOVE", "removes")) if c.get(op)]
         note = (layer.get("notes") or "").strip()
         out.append({"position": s["position"], "layer": layer, "presence": s.get("presence") or "REQUIRED", "module": module,
-                    "module_link": link, "entries": ", ".join(parts), "note": note if len(note) <= LAYER_NOTE_MAX else None,
+                    "module_link": link, "parties": d.parties("SELECT x.party_id, p.name AS party_name, x.role FROM layer_party x JOIN party p ON p.id = x.party_id "
+                                                                    "WHERE x.layer_id = ? ORDER BY x.role DESC, x.position", layer["id"]),
+                    "entries": ", ".join(parts), "note": note if len(note) <= LAYER_NOTE_MAX else None,
                     "note_too_long": len(note) > LAYER_NOTE_MAX})
     return out
 
@@ -2409,7 +2517,15 @@ def dialect_context(d, dia):
                  "ORDER BY section_position, position", did):
         if not features or features[-1]["section"] != r["section"]:
             features.append({"section": r["section"], "items": []})
-        features[-1]["items"].append(dict(r, layer=d.layers.get(r["layer_id"]), value_code=feature_value_is_literal(r["value"])))
+        text = d.feature_text(r["feature_kind_id"], r["value"])
+        prev = features[-1]["items"][-1] if features[-1]["items"] else None
+        if prev and prev["feature_kind_id"] == r["feature_kind_id"] and r["feature_id"] is not None:     # kind MULTI: one row per code, one line here
+            prev["value"] += "; " + text
+            prev["value_code"] = False
+            prev["verified"] = prev["verified"] and r["verified"]
+            continue
+        features[-1]["items"].append(dict(r, value=text, layer=d.layers.get(r["layer_id"]), value_code=text == r["value"] and feature_value_is_literal(r["value"]),
+                                          evidence=d.feature_evidence().get(r["feature_id"])))
     for sec in features:
         sec["total"] = len(sec["items"])
         sec["entered"] = sum(1 for f in sec["items"] if f["feature_id"] is not None)
@@ -2496,6 +2612,15 @@ def dialect_context(d, dia):
                          "WHERE x.dialect_id = ? ORDER BY p.position", did)
     key_codes = d.q("SELECT k.*, kw.text AS keyword_text FROM v_dialect_key_code x JOIN key_code k ON k.id = x.key_code_id "
                     "LEFT JOIN keyword kw ON kw.id = k.keyword_id WHERE x.dialect_id = ? ORDER BY k.id", did)
+    # the ways a program reads a key (key_code_read -> key_read_method.text); read_with stays as a fallback until the data are migrated
+    try:
+        ways = defaultdict(list)
+        for r in d.q("SELECT c.key_code_id, m.text FROM key_code_read c JOIN key_read_method m ON m.id = c.method_id ORDER BY c.id"):
+            if r["text"] and r["text"] not in ways[r["key_code_id"]]:
+                ways[r["key_code_id"]].append(r["text"])
+        key_codes = [dict(k, read_with=", ".join(ways[k["id"]])) if ways.get(k["id"]) else k for k in key_codes]
+    except sqlite3.OperationalError:          # database before key_code_read
+        pass
     musical_notes = d.q("SELECT n.* FROM v_dialect_musical_note x JOIN musical_note n ON n.id = x.musical_note_id "
                         "WHERE x.dialect_id = ? ORDER BY n.octave, n.id", did)
     parameter_kinds = [{"p": d.parameter_kinds[p],
@@ -2521,6 +2646,7 @@ def dialect_context(d, dia):
     # character sets of the machines that host the dialect, with the effective glyphs
     cs_attr, cs_legend = d.charset_colors()
     cs_cut = d.charset_cuts()
+    cs_std = d.charset_standards()
     cs_size = {}          # pixels of a cell when it is not width x height (row_bits: only the dot bits are pixels)
     for sid, lg in cs_legend.items():
         if lg["mode"] == "row_bits":
@@ -2532,9 +2658,9 @@ def dialect_context(d, dia):
         # the character codes of the dialect and those of the firmware of its machines (Apple-1, ASR-33, Altair: the
         # printable codes belong to the firmware), each with the glyph of the sets of the machine
         rows = d.q("SELECT mc.machine_id, ? AS dialect_id, s.id AS charset_id, s.code AS charset_code, s.language, "
-                   "c.code, c.mode, c.evidence AS row_evidence, c.kind, c.screen_code, c.action, c.name AS code_name, c.notes AS code_notes, sc.glyph_code, sc.inverse, "
+                   "c.code, c.mode, c.evidence AS row_evidence, c.kind, c.is_token, c.screen_code, c.action, c.name AS code_name, c.verified, c.notes AS code_notes, sc.glyph_code, sc.inverse, "
                    "g.bitmap, g.unicode, g.unicode_name, g.name, g.inverse_of, g.color_id, g.source_charset_id, g.no_unicode, g.unicode_pua, g.pua_name, "
-                   "CASE WHEN c.kind = 'TOKEN' THEN (SELECT t.text FROM v_machine_token t WHERE t.machine_id = mc.machine_id "
+                   "CASE WHEN c.kind = 'TOKEN' OR c.is_token = 1 THEN (SELECT t.text FROM v_machine_token t WHERE t.machine_id = mc.machine_id "
                    "AND t.dialect_id = ? AND t.hex_value = printf('%02X', c.code)) END AS token_text "
                    "FROM v_machine_character_code mc JOIN character_code c ON c.id = mc.character_code_id "
                    "JOIN machine_dialect md ON md.machine_id = mc.machine_id AND md.dialect_id = ? "
@@ -2570,6 +2696,13 @@ def dialect_context(d, dia):
     if key_codes and "layout_x" in key_codes[0]:
         # the keyboard is drawn from the scheme (layout_x, layout_y, layout_width: units of one key); the matrix
         # (hw_x, hw_y, hw_code) is data of the hardware and goes in the popup of the key (rule A42)
+        try:          # the states that change the plane are a closed list per machine (user decision 2026-12-27): the site shows the text of the code
+            plane_texts = {(r["machine_id"], r["code"]): r["text"] for r in d.q("SELECT machine_id, code, text FROM key_plane_state")}
+        except sqlite3.OperationalError:          # database before the list
+            plane_texts = {}
+        for k in key_codes:
+            if k.get("plane_state"):
+                k["plane_state"] = plane_texts.get((k["machine_id"], k["plane_state"]), k["plane_state"])
         def plane_of(k):          # a plane = the mode of the keyboard (plane_state) plus the modifier held
             return (k.get("plane_state") or None, k.get("modifier") or None)
         def plane_name(p):
@@ -2675,13 +2808,15 @@ def dialect_context(d, dia):
             return k["key"]
         return f"{mod} + {k['key']}" if mod.upper().replace("+", " ").split()[0] in ("SHIFT", "CTRL", "CNTL", "CONTROL", "ALT") \
             else f"{k['key']} ({mod})"
-    typed_by_code, typed_by_keyword = defaultdict(list), defaultdict(list)
+    typed_by_code, typed_by_keyword, via_token = defaultdict(list), defaultdict(list), defaultdict(list)
     for k in key_codes:
         label = key_label(k)
         if k["code"] is not None:
             typed_by_code[(k["machine_id"], k["code"])].append(label)
         if k.get("keyword_text"):
             typed_by_keyword[(k["machine_id"], k["keyword_text"])].append(label)
+            if k["code"] is not None and len(k["keyword_text"]) == 1:      # a symbol typed as a token (A46)
+                via_token[(k["machine_id"], k["keyword_text"])].append([label, "$%02X" % k["code"]])
     attr_maps = code_attribute_maps(d)
     char_attrs = {}
     for cc in d.layered("character_code", ("code", "mode_id"), did):
@@ -2701,12 +2836,17 @@ def dialect_context(d, dia):
         if (r["charset_id"], r["code"], r.get("mode")) in seen_rows:     # a set shared by several machines: one cell
             continue
         seen_rows.add((r["charset_id"], r["code"], r.get("mode")))
+        if r.get("is_token"):          # a keyword token is PRINTABLE + is_token = 1 (kind TOKEN is the old value)
+            r["kind"] = "TOKEN"
         r["attrs"] = char_attrs.get(r["code"], [])
         r["evidence"] = code_evidence.get((r["code"], r.get("mode"))) or r.get("row_evidence")
         found = typed_by_code[(None, r["code"])] + typed_by_code[(r["machine_id"], r["code"])]
         if r.get("token_text"):
             found += typed_by_keyword[(None, r["token_text"])] + typed_by_keyword[(r["machine_id"], r["token_text"])]
         r["typed"] = list(dict.fromkeys(found))
+        r["via_token"] = []          # A46: not typed as this code, but its symbol is typed as a token (ZX80: SHIFT + I gives $DA, "(")
+        if not r["typed"] and r["kind"] == "PRINTABLE" and r.get("unicode") and len(r["unicode"]) == 1:
+            r["via_token"] = via_token[(None, r["unicode"])] + via_token[(r["machine_id"], r["unicode"])]
         r["ascii"] = d.ascii_name(r["machine_id"], r["code"])
         r["color_rgb"] = d.color_rgb(r.get("color_id")) if cs_legend.get(r["charset_id"], {}).get("mode") == "glyph" else None
         r["color_name"] = d.color_name(r.get("color_id")) if r["color_rgb"] else None
@@ -2902,12 +3042,13 @@ def dialect_context(d, dia):
         if dated:
             year_shown = {"year": dated[0][0], "from_machine": dated[0][1]}
     keys_as_abbr = keyword_columns(d, keywords, machines, key_codes)
-    return {"year_shown": year_shown, "dia": dia, "stack": stack, "charsets": charsets, "machines": machines, "by_category": by_category,
+    return {"dia_parties": d.parties("SELECT party_id, party_name, role FROM v_dialect_party WHERE dialect_id = ? ORDER BY position", did),
+            "year_shown": year_shown, "dia": dia, "stack": stack, "charsets": charsets, "machines": machines, "by_category": by_category,
             "tables": tables, "machine_colours": machine_colours, "kind_na": kind_na, "editing": editing, "layer_rows": layer_rows(d, dia), "program_layout": program_layout, "memory_areas": memory_areas,
             "pointers": pointers, "control_structures": control_structures,
             "procedures": procedures, "base_constants": base_constants, "token_grids": token_grids, "screen_grids": screen_grids, "key_grids": key_grids, "key_list": key_list,
             "with_examples": with_examples, "examples_to_verify": examples_to_verify,
-            "key_codes": key_codes, "card_codes": card_codes, "card_grids": card_grids, "cs_attr": cs_attr, "cs_legend": cs_legend, "control_codes": control_codes, "cs_cut": cs_cut, "char_groups": char_groups, "set_alts": set_alts, "fmt2_machines": FMT2_MACHINES, "control_by_code": {g["code"]: list({(r["mode"] or "", r["action"] or ""): {"m": r["mode"] or "", "a": r["action"] or ""} for r in g["rows"]}.values()) for g in control_codes},
+            "key_codes": key_codes, "card_codes": card_codes, "card_grids": card_grids, "cs_attr": cs_attr, "cs_legend": cs_legend, "control_codes": control_codes, "cs_cut": cs_cut, "cs_std": cs_std, "char_groups": char_groups, "set_alts": set_alts, "fmt2_machines": FMT2_MACHINES, "control_by_code": {g["code"]: list({(r["mode"] or "", r["action"] or ""): {"m": r["mode"] or "", "a": r["action"] or ""} for r in g["rows"]}.values()) for g in control_codes},
             "colour_note": {sid: ("Colour: index in the row bits" if lg["mode"] == "row_bits" else "") for sid, lg in cs_legend.items()}, "compare": compare, "no_effect": no_effect, "musical_notes": musical_notes,
             "n_entries": len(entries), "keywords": keywords, "keys_as_abbr": keys_as_abbr, "keywords_no_token": sum(1 for k in keywords if not any(k["tokens"])), "types": types, "errors": errors,
             "features": features, "features_missing": features_missing, "features_total": sum(x["total"] for x in features),
@@ -3307,7 +3448,7 @@ def firmware_view(d, f, mid, commands, line, kinds, ignored, keys, states):
         ui_intro.append(f["overflow_effect"])
     elif f.get("input_buffer_size"):
         ui_intro.append("A line holds up to %s characters." % f["input_buffer_size"])
-    key_rows = [{"label": k["label"], "code": k["code"], "effect": k["effect"]} for k in keys]
+    key_rows = [{"label": k["label"], "code": k["code"], "effect": k["effect"], "evidence": k.get("evidence"), "verified": k.get("verified")} for k in keys]
     # General syntax
     intro = (line["c"]["description"] if line and line["c"]["description"] else None) or PARSE_MODES.get(f.get("parse_mode"))
     values = []
@@ -3339,7 +3480,7 @@ def firmware_view(d, f, mid, commands, line, kinds, ignored, keys, states):
             chars = [code_label(d, mid, x)["text"] or "$%02X" % x for x in range(a, b + 1)]
         else:
             chars = ["%s – %s" % (lo["hex"], hi["hex"])]
-        special.append({"chars": chars, "role": role})
+        special.append({"chars": chars, "role": role, "evidence": r.get("evidence"), "verified": r.get("verified")})
     # What the firmware remembers: a paragraph that says what it is for (firmware.state_description) and a table of what is
     # kept between commands (not what lives within one line), with the commands that set and use it. Without the paragraph
     # neither is shown (a marker comment tells the checks).
@@ -3360,7 +3501,7 @@ def firmware_view(d, f, mid, commands, line, kinds, ignored, keys, states):
             evs.append(cell["evidence"])
         known = [e for e in evs if e]
         state_rows.append({"name": s["name"], "kept": (s["description"] or "").strip(), "set_by": ", ".join(sets),
-                           "used_by": ", ".join(uses), "initial": s["initial_value"] or "",
+                           "used_by": ", ".join(uses), "initial": initial_text(s),
                            "evidence": min(known, key=lambda e: weakest[e]) if known else None})
     state_text = (f.get("state_description") or "").strip() or None
     state_missing = f["code"] if state_rows and not state_text else None
@@ -3393,11 +3534,13 @@ def firmware_context(d, f, m):
         kinds.append({"k": k, "marks": [mark_text(d, k, x) for x in d.kind_marks[k["id"]]],
                       "type_class": d.type_classes.get(k["type_class_id"])})
     ignored = [{"first": code_label(d, mid, r["first_code"]), "last": code_label(d, mid, r["last_code"]),
-                "single": r["first_code"] == r["last_code"], "notes": r["notes"]} for r in d.fw_ignored[f["id"]]]
+                "single": r["first_code"] == r["last_code"], "notes": r["notes"],
+                "evidence": r.get("evidence"), "verified": r.get("verified")} for r in d.fw_ignored[f["id"]]]
     keys = []
     for r in d.fw_keys[f["id"]]:
         lab = key_label_of(d, mid, r["code"])
-        keys.append({"code": r["code"], "label": lab, "effect": strip_key_name(r["effect"], lab["names"])})
+        keys.append({"code": r["code"], "label": lab, "effect": strip_key_name(r["effect"], lab["names"]),
+                     "evidence": r.get("evidence"), "verified": r.get("verified")})
     states = d.fw_states[f["id"]]
     matrix = []
     if states:
@@ -3877,7 +4020,8 @@ def machine_basic_info(d, m, section_ids):
         for p in d.q("SELECT * FROM machine_peripheral WHERE machine_id = ? ORDER BY id", m["id"]):
             peripherals.append({"name": p["name"] or PERIPHERAL_TEXT.get(p["kind"], p["kind"].title()),
                                 "provided": PROVIDED_TEXT[p["provided"]].split(" on ")[0] if p["provided"] == "NATIVE" else "on an expansion card",
-                                "notes": p["notes"], "section": section_ids.get(p["hardware_module_id"])})
+                                "notes": p["notes"], "section": section_ids.get(p["hardware_module_id"]),
+                                "evidence": p.get("evidence"), "verified": p.get("verified")})
     except sqlite3.OperationalError:          # database without peripherals
         pass
     return {"video": video, "sound": sound[0].upper() + sound[1:] if sound else None, "peripherals": peripherals}
@@ -4301,10 +4445,12 @@ def main():
             if p["nodes"]:
                 write_page(p["url"], "lineage_party.html", L=L, p=p)
     write_page("translator.html", "translator.html")
+    write_page("reliability.html", "reliability.html", evidence_text=EVIDENCE_TEXT)
 
     js = lambda name, var, obj: (output / "static" / name).write_text(
         f"window.{var} = " + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8")
+    js("evidence_defs.js", "EVIDENCE", {k: [t, x] for k, t, x in EVIDENCE_TEXT})
     js("search_index.js", "SEARCH_INDEX", search_index(d))
     js("translator_data.js", "TRANSLATOR_DATA", translator_data(d))
 

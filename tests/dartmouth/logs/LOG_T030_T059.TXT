@@ -1,0 +1,1104 @@
+OLD T030
+RUN
+
+
+T030    18:53   DEC 25, 2026
+
+
+TOO  MANY  LOOPS     IN 530
+NOT MATCHED WITH FOR IN 540
+  
+  
+TIME   1 SECS.
+
+OLD T031
+RUN
+
+
+T031    18:53   DEC 25, 2026
+
+
+FOR WITHOUT NEXT    
+  
+  
+TIME   0 SECS.
+
+OLD T032
+RUN
+
+
+T032    18:53   DEC 25, 2026
+
+
+NOT MATCHED WITH FOR IN 20 
+FOR WITHOUT NEXT    
+  
+  
+TIME   0 SECS.
+
+OLD T033
+RUN
+
+
+T033    18:53   DEC 25, 2026
+
+
+ILLEGAL  VARIABLE    IN 20 
+FOR WITHOUT NEXT    
+  
+  
+TIME   0 SECS.
+
+OLD T034
+RUN
+
+
+T034    18:53   DEC 25, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T035
+RUN
+
+
+T035    18:53   DEC 25, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T036
+RUN
+
+
+T036    18:53   DEC 25, 2026
+
+
+UNDEFINED NUMBER  99
+  
+  
+TIME   0 SECS.
+
+OLD T037
+RUN
+
+
+T037    18:53   DEC 25, 2026
+
+
+NO DATA             
+  
+  
+TIME   0 SECS.
+
+OLD T038
+RUN
+
+
+T038    18:53   DEC 25, 2026
+
+
+ILLEGAL  VARIABLE    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T039
+RUN
+
+
+T039    18:53   DEC 25, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   1 SECS.
+
+OLD T040
+RUN
+
+
+T040    18:54   DEC 25, 2026
+
+
+RETURN BEFORE GOSUB IN  10     
+  
+  
+TIME   0 SECS.
+
+OLD T041
+RUN
+
+
+T041    18:54   DEC 25, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+OLD T042
+RUN
+
+
+T042    18:54   DEC 25, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T043
+RUN
+
+
+T043    18:54   DEC 25, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T044
+RUN
+
+
+T044    18:54   DEC 25, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T045
+RUN
+
+
+T045    18:54   DEC 25, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T046
+RUN
+
+
+T046    18:54   DEC 25, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T047
+RUN
+
+
+T047    18:54   DEC 25, 2026
+
+  
+  
+TIME   2 SECS.
+
+OLD T048
+RUN
+
+
+T048    18:54   DEC 25, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLOD T049
+
+WHAT?
+RUN
+
+
+T048    18:54   DEC 25, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T049
+RUN
+
+
+T049    18:54   DEC 25, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T050
+RUN
+
+
+T050    18:54   DEC 25, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T051
+RUN
+
+
+T051    18:54   DEC 25, 2026
+
+  
+  
+TIME   0 SECS.
+
+OLD T052
+RUN
+
+
+T052    18:54   DEC 25, 2026
+
+
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+ILLEGAL  NUMBER      IN 
+0 
+  
+  
+TIME   0 SECS.
+
+OLD T053
+RUN
+
+
+T053    18:55   DEC 25, 2026
+
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+  
+  
+TIME   1 SECS.
+
+OLD T054
+RUN
+
+
+T054    18:55   DEC 25, 2026
+
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+  
+  
+TIME   1 SECS.
+
+OLD T055
+RUN
+
+
+T055    18:55   DEC 25, 2026
+
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+  
+  
+TIME   1 SECS.
+
+OLD T056
+RUN
+
+
+T056    18:56   DEC 25, 2026
+
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+X  
+  
+  
+TIME   2 SECS.
+
+OLD T057
+RUN
+
+
+T057    18:56   DEC 25, 2026
+
+ 12  
+  
+  
+TIME   0 SECS.
+
+OLD T058
+RUN
+
+
+T058    18:56   DEC 25, 2026
+
+
+OUT OF DATA IN  30     
+  
+  
+TIME   0 SECS.
+
+OLD T059
+RUN
+
+
+T059    18:56   DEC 25, 2026
+
+
+GOSUBS NESTED TOO DEEPLY IN  120    
+  
+  
+TIME   0 SECS.
+

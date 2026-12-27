@@ -2,7 +2,7 @@
 owner: chat "Organizzazione del database" for the tables, chat "Tassonomia" for the data and the CSV files (consolidated by "Documentazione" 2026-12-06)
 scope: lineage tables, views, loader data/lineage.py, link to the dialects, sources of the lineage facts, site pages; the taxonomy itself is in taxonomy/
 status: stable
-last_review: 2026-12-06
+last_review: 2026-12-27
 cap: 15 KB
 ---
 
@@ -42,8 +42,8 @@ The column `dialect_code` of `lineage_node.csv` (column 11) gives `dialect.code`
 
 ## Site
 
-`build_site.py` writes `lineage/`, only if the lineage tables have data ("Lineage" link in the top bar and in the search index): an "Ancestors and descendants" block on the page of each linked dialect (`v_dialect_lineage`), one page per family with the tree (each node under its first parent of the same family, the other parents as "also from"; kind of descent, relations, producers/developers, reserve tags), one page per producer or developer (`v_lineage_by_party`); `lineage/index.html` (families, groups, reserves), `lineage/parties.html`, `lineage/party-<code>.html`. The status of a node is a mark of its own next to the node, distinct from the evidence marks I/M/check: nothing for VERIFIED, `?` for UNVERIFIED, `!` for DOUBT, explained in the tooltip and legend.
+`build_site.py` writes `lineage/`, only if the lineage tables have data ("Lineage" link in the top bar and in the search index): an "Ancestors and descendants" block on the page of each linked dialect (`v_dialect_lineage`), one page per family with the tree (each node under its first parent of the same family, the other parents as "also from"; kind of descent, relations, producers/developers, reserve tags), one page per producer or developer (`v_lineage_by_party`); `lineage/index.html` (families, groups, reserves), `lineage/parties.html`, `lineage/party-<code>.html`. The status of a node is a mark of its own next to the node, distinct from the evidence marks (the letters M, T, I and the check mark of `verified`): nothing for VERIFIED, `?` for UNVERIFIED, `!` for DOUBT, explained in the tooltip and legend.
 
 ## Open
 
-- Not done: replacing `machine.manufacturer` / `dialect.author` with `party`; the check of VERSION edges against the layer stacks (C11.5). Both are for the user to schedule with Tassonomia.
+- Authors (user decision 2026-12-27): `dialect.author` and `layer.author` are DEPRECATED; the authors of a dialect come from the genealogy: Tassonomia completes the producers and developers of the nodes (`lineage_node_party`), the owners write `layer_party` (layer, party, role PRODUCER / DEVELOPER, position) and the site reads `v_dialect_party`; `v_dialect_party_gap` (dialect with no party at all: a producer alone is enough when no source names a developer) and `v_layer_party_gap` list what is missing. Not done: replacing `machine.manufacturer` with `party`; the check of VERSION edges against the layer stacks (C11.5). Both are for the user to schedule with Tassonomia.

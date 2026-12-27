@@ -31,7 +31,7 @@ SOURCES = [
                     "`PARALLEL INTERFACE  V1.00`. Parallel interface only: the serial routines and the defaults at $C7FC-$C7FF of the "
                     "manual are not in it ($C7FC-$C7FF are $FF)."),
 ]
-LAYER = dict(id=L_PR, code="COMX35_PRINTER_layer", name="COMX-35 printer interface card", kind="LAYER", author="COMX World Operations",
+LAYER = dict(id=L_PR, code="COMX35_PRINTER_layer", name="COMX-35 printer interface card", kind="LAYER", author=None,
              year=None,
              notes='Adds no keyword: its functions are CALL (@C040,n) or, in the box, CARD Pm.')
 MESSAGES = []  # the messages and errors of the card are rows of the firmware (comx35_200_fwerrors.py)
@@ -56,8 +56,10 @@ OPEN_QUESTIONS = [
     "The memory copy example `CALL (@C10C, 12FF, 52FF)` is printed with three numbers: which is the source, which the target and what is the first number? The manual's text is not clear.",
     "`rs232.bin` (text `SERIAL INTERFACE  V1.00`) has what the manual describes for the serial card: the settings program `$C0B0` with the prompts of the manual and the defaults `02 16 08 05` at `$C7FC-$C7FF`. "
     "The manual's `V2.00` cannot be tied to the banner `V1.00` of the driver: the images are the serial driver, `printer.bin` is the older parallel one.",
-    "The manual lists the baud rates 110, 200, 600, 1200 but the code table 110, 300, 600, 1200: the prompt of `rs232.bin` says `C)300` (`$C56A`), so 200 is a misprint for 300.",
-    "Manual 3.d says a zero byte (ASCII 0) is sent first and 37 ms are awaited for the acknowledge; the ROM routine was not read to check the time.",
+    ("The manual lists the baud rates 110, 200, 600, 1200 but the code table 110, 300, 600, 1200: which is right?", 1,
+     "The prompt of `rs232.bin` says `C)300` (`$C56A`), so 200 is a misprint for 300."),
+    ("Manual 3.d says a zero byte (ASCII 0) is sent first and 37 ms are awaited for the acknowledge: does the ROM do it?", 1,
+     "`printer.bin` (parallel, V1.00) does: the check at `$C186` writes a zero byte to port 2 (`OUT 2`), calls the delay at `$C42E` (a count of `$0700` steps of `DEC`, `GHI`, `BNZ`, about 31 ms at 2.8 MHz, not exactly the 37 ms of the manual) and then reads port 2 (`INP 2`): the card is ready when the low four bits are `0110`; any other value prints the message DEVICE BUSY OR OFF. Before that the ROM calls the long delay at `$C431` (about 1.1 s) and tests bit 1 of the status. Sending a character waits for the same value `0110` and then writes the byte to port 2 (`$C379`). The meaning of the individual status bits is not known. INFERRED from the code; not run."),
     "F&M turbo tape: does F&M BASIC call the entries `PSAVE+`, `PLOAD+`, `DSAVE+` and `DLOAD+` of the F&M printer card ROM? F&M BASIC has the words `TOS PSAVE`, `TOS PLOAD`, `TOS DSAVE`, `TOS DLOAD` and `TOS NEW` "
     "(numbers 64-72, strings in the ROM) and the first routine checks for a plus sign after the word, but the handler of `TOS` was not traced and the F&M manual (4 scanned Dutch pages) was not readable by OCR. "
     "Until it is known the four entries stay machine routines of the card.",

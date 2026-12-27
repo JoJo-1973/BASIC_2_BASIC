@@ -183,15 +183,17 @@ Emma 02 has no headless mode. The suite drives it as an external process with wh
 - The engine for the bulk tests of a machine is chosen machine by machine with the evaluation card of five criteria (automation, state access, fidelity on the behaviour under study, availability and licence, reference status), kept in the dossier of the machine.
 - The suite backends that import the internal emulators by path: `tools/testsuite/backends/apple1.py` (`tools/6502`: `emu6502`, `apple1`, `apple1_images`, `runsuite`) and `tools/testsuite/backends/zx80.py` (`tools/z80`: `emu_z80`, `zx80_keys`, `zx80_runner`, `zx80_tokenize`). The COMX and Dartmouth backends do not import an emulator module.
 
-## Emma debugger sessions (COMX-35; written 21/12/2026, NOT run)
+## Emma debugger sessions (COMX-35)
 Source for the controls: the Emma help pages `DebuggerMain`, `DebuggerTrace`, `FaqDebug1` (inside `emma_02.htb`; MANUAL). What the controls do on the COMX is not tested. Files: `tests/comx35/debugger/` (`DBG_START.ps1`, `Dnn.key.txt`, `b2b_Dnn.xml`, `b2b_Dnn_hand.xml`; generator `tools/testsuite/gen_comx35_debug_sessions.py`). Results are TESTED on Emma, `verified` 0.
 
 **Rules of every session**
-- Start with `.\DBG_START.ps1 -Id Dnn -Emma "<Emma folder>" -Hand` (from `tests/comx35/debugger/`). `-Hand` leaves out the key file: Emma cannot be paused before the first fed key, so the user types the keys listed in the session. Without `-Hand` the keys are fed at once (use it only for a session that needs no traps set before the keys).
+- Start with `.\DBG_START.ps1 -Id Dnn -Emma "<Emma folder>" -Hand -Gui` (from `tests/comx35/debugger/`). `-Gui` is required for the debugger: without it the script starts Emma with `-c=comx`, which has no main window and no Debugger tab. With `-Gui` the main window opens: in the Computer tab choose COMX-35, then pick `b2b_Dnn_hand.xml` in the drop-down next to the XML button, and start with F12. Debug mode is F6; Debug, Back and Break are set by hand at every start. `-Hand` leaves out the key file: Emma cannot be paused before the first fed key, so the user types the keys listed in the session. Without `-Hand` the keys are fed at once (use it only for a session that needs no traps set before the keys).
 - Debugger tab, sub-tab 1802. Debug mode and Trace stay OFF until the step says so: debug slows Emma and the idle loops (`C10C`/`C10D` with the board, `039A` in 40 columns, `01BC` after reset) fill the log with thousands of identical lines.
 - Before each step: Clear the trace window. Back and Break are the only settings Emma keeps between runs: set them as the step says. The SCRT checkbox is on (the XML defines call R4 `2E14`, return R5 `31EB`): CALL and RETURN show as one line.
 - After each step: Log button, save as `tests/comx35/debugger/<Id>-<step>.log`; a screen photo of the stop (F5 dump or a desktop shot) as `<Id>-<step>.png`.
 - A pause or a stop shows in the title of the emulated window. Traps are set with the fields of the Breakpoints and Traps area; Delete removes the selected one, the checkbox before it deactivates it.
+
+**K01 / K02 - KEY by hand (25/12/2026, request of comx35: which key gives 134, 141, 132, 140; no debugger).** Start `.\DBG_START.ps1 -Id K01 -Emma "<Emma folder>"` WITHOUT `-Hand` (the key file types `NEW`, the program `10 K=KEY:IF K=0 THEN GOTO 10`, `20 PRINT K`, `30 GOTO 10` and `RUN`; K02 does the same with the 80-column board, `CARD S4` first). When the program runs (the cursor stays after RUN), press ONE key at a time in the COMX window and wait for its number: CNTL+C, CNTL+R, CNTL+I, CNTL+K, CNTL+J, CNTL+M, CNTL+S, CR (ENTER), DEL, ESC, each of the four arrows, then CNTL+A, CNTL+B and the other CNTL+letters, CNTL+`+ - * /`, CNTL+SPACE, CNTL+`?`, and the same with SHIFT. The window prints the value of KEY under each press: write down, or photograph, which key printed which number (a number for a key that the line editor treats specially, such as CNTL+C, appears as well). Close Emma at the end. Debug mode stays OFF.
 
 **D01 - error with the board on: does the CPU stop at `C24A` (IDL)?** (open question of Emulatori, F2 point 3)
 1. Start `D01 -Hand`. Wait for the reset screen, do not touch the debugger yet.
@@ -205,7 +207,7 @@ Source for the controls: the Emma help pages `DebuggerMain`, `DebuggerTrace`, `F
 **D02 - POKE into the board RAM: where does the CPU go?** (C1240-C1243: after the POKE the board shows only the echo)
 1. Start `D02 -Hand`, `CARD S4` + ENTER (as D01 steps 1-2).
 2. Set Back ON, Break ON; Instr. Trap `IDL`; Memory Trap `W` on `D320` (= `D000` + 800 decimal), no value; Breakpoint none.
-3. Type 32 spaces, then `POKE @D000+800,65` + ENTER.
+3. Type 32 spaces, then `POKE(@D320,65)` + ENTER (the form with parentheses is the valid one; the earlier `POKE @...` was a syntax error).
 4. Emma pauses at the first stop (the Memory Trap if the CPU writes `D320`, otherwise the IDL). Back shows the 256 instructions before it: Log as `D02-a`; note which trap fired (the trap line is in the log).
 5. If the Memory Trap fired: delete it, Clear, Trace ON, Run: Log as `D02-b` the path up to the IDL or the next trap; if it does not stop, Pause after one minute and note the PC.
 6. Close Emma.
@@ -220,6 +222,13 @@ Source for the controls: the Emma help pages `DebuggerMain`, `DebuggerTrace`, `F
 **D04 - the same error in 40 columns (control for D01)**
 1. Start `D04 -Hand`. Breakpoint `108B`, Instr. Trap `IDL`, Back ON, Break ON.
 2. Type `GOTO 999` + ENTER. At `108B`: Log `D04-a`, delete the breakpoint, Clear, Trace ON, set Breakpoint `039A` (40-column wait loop), Run. Emma pauses when the CPU is back at the wait loop: Log `D04-b`. In 40 columns the CPU is expected to reach `039A` and print `READY`; the difference with D01-b is the point.
+
+**D05 - the ports during `DOS` on the box, 40 columns (request of Emulatori 2026-12-26-1100)** Emma prints `COMX DOS V1.4`, `COPYRIGHT BY COMX - 1984`, `ERR CODE 126` (C1300, no disk); the internal emulator does not. Wanted: every `OUT`/`INP` (ports 1, 2, EF1/EF4) from the ENTER to `ERR CODE 126` with the status bytes returned.
+1. Start `D05 -Hand -Gui`. Debug mode (F6), Back ON, Break ON, Trace OFF. Do not set the board on: no `CARD S4`.
+2. In the COMX window type `DOS` but do NOT press ENTER. Set the Memory Trap `R 41A3` (key consumed).
+3. Press ENTER. Emma pauses when the ENTER is read (the log shows `04E5: STR RE M(41A3)=80`). Clear the trace window, press Trace, press Run. Keep the trap `R 41A3`; do NOT set a breakpoint at `039A`: the wait loop is passed hundreds of times and the CPU stops at once.
+4. Emma pauses at the next read of `41A3`, in the wait loop after `ERR CODE 126` and READY (TESTED 26/12/2026: the log of 52,716 lines ends there). Log as `D05-a` (every `INP`/`OUT` line holds the byte). If Emma does not pause within two minutes, press Pause, Log as `D05-a` and note the PC. Photo of the screen at the stop as `D05-a.png`.
+5. Close Emma.
 
 **What to skip (do not trace these)**
 - Idle loops: `01BC` (reset screen), `039A` (40 columns), `C10C` (board), `5344` (F&M BASIC). Reach them with a breakpoint, never with Trace ON.

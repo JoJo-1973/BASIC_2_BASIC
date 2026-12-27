@@ -20,3 +20,7 @@ cap: 15 KB
 - The syntax-error observations (`10 A=1`, `PRINT 1:PRINT 2`, `STEP`) are the same on the reference emulator (it refuses the keystroke because of the K/L cursor mode).
 - Test framework: `docs/rules/test-suites.md`.
 
+
+## Evidence of the internal emulator
+
+Everything run on `tools/z80/emu_z80.py` is INFERRED (rule D-0327..D-0331): the 77 verified examples, the 105 `key_code` rows, the quote token `$01`, the character codes tested and the ev marks of CHR$, RND and the string comparison. Keys are not injected: `zx80_keys.py` sets the bits of the keyboard matrix read by the ROM routine for the port (`IN $FE` half-rows), one key and plane at a time. TESTED needs an accepted emulator of the framework (ZEsarUX planned) or the machine.

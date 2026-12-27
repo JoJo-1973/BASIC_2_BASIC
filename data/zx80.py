@@ -55,16 +55,18 @@ DIALECT = dict(id=1, code="SINCLAIR_ZX80_4K", name="Sinclair ZX80 BASIC", versio
                author="John Grant (Nine Tiles)", year=1980,
                description="The 4K integer BASIC of the Sinclair ZX80, 1980: numbers are 16-bit integers, strings have one-letter names and whole keywords are typed with one key.",
                notes="Integer-only BASIC: numbers are 16-bit signed integers and there is no floating point.")
-LAYER = dict(id=1, code="ZX80_4K_core", name="Sinclair ZX80 BASIC (4K)", kind="CORE",
-             author="John Grant (Nine Tiles)", year=1980)
+LAYER = dict(id=1, code="ZX80_4K_core", name="Sinclair ZX80 BASIC (4K)", kind="CORE", year=1980)
 
 SOURCES = [
     (1, "Sinclair ZX80 Operating Manual - A Course in BASIC Programming", "Hugo Davenport",
      "Science of Cambridge Ltd", 1980, "MANUAL", None, "Second edition"),
     (2, "An Assembly Listing of the ROM of the Sinclair ZX80", "Geoff Wearmouth",
-     None, 2002, "WEB", None, "Commented disassembly of the 4K ROM"),
+     None, 2002, "WEB", None,
+     "Commented disassembly of the 4K ROM; file Sinclair-ZX80.asm md5 50e1e1891c9ec7981ba7bcf4024d8f24; assembled it equals the ROM image [5]"),
     (3, "ZX80 character set", "Wikipedia", None, None, "WEB",
      "https://en.wikipedia.org/wiki/ZX80_character_set", None),
+    (5, "ZX80 ROM image (zx80.rom)", "Sinclair (ROM of the machine)", "EightyOne and ZEsarUX emulators (identical files)", None, "OTHER", None,
+     "4096 bytes, md5 e03bd725f98be45aac39c85f7fd41ce4; files tools/emulators/external/EightyOne/ROMs/zx80.rom and tools/emulators/external/ZEsarUX/zx80.rom (not published). The listing [2] assembled with tools/z80/asm_z80.py equals it byte by byte; the char-set table is at $0E00"),
     (4, "ZX80 keyboard layout", "Grant Searle", None, None, "IMAGE", None,
      "Drawing of the original keyboard legends: data/sources/zx80/zx80_keyboard.png"),
 ]
@@ -118,7 +120,6 @@ KEY_MATRIX = [
 ]
 
 
-KEY_READ = "Keyboard routine of the ROM, then the editor"
 
 # Drawing of the keyboard (source 4, zx80_keyboard.png): four rows; units of one key, steps of half a unit. The picture
 # staggers the second row by a quarter key and the third by a half key (read by eye, quarter-unit steps).
@@ -149,16 +150,16 @@ def zx80_key_rows(keyword_id):
     A key with the same code in K and L has one row without plane. hw_x/hw_y: the matrix as the ROM reads it (see KEY_MATRIX)."""
     by_token = {tok: text for text, tok, _ in KEYWORDS if tok}
     kid = lambda code: keyword_id[by_token["%02X" % code]] if "%02X" % code in by_token else None
-    rows = [dict(key="SHIFT", modifier=None, code=None, read_with=None, keyword_id=None, hw_x=0, hw_y=0, is_modifier=1, decoded_by="ROM",
+    rows = [dict(key="SHIFT", modifier=None, code=None, keyword_id=None, hw_x=0, hw_y=0, is_modifier=1, decoded_by="ROM",
                  notes="Bit 0 of the first half-row (port $FEFE). The routine folds it into the result: it selects the second half of the "
                        "key table [2].")]
     for x, y, legend, plain, shifted, what in KEY_MATRIX:
-        base = dict(key=legend, read_with=KEY_READ, hw_x=x, hw_y=y, is_modifier=0, decoded_by="ROM")
+        base = dict(key=legend, hw_x=x, hw_y=y, is_modifier=0, decoded_by="ROM")
         if 0x26 <= plain <= 0x3F:        # letter key
             k_code = plain + 0xC0
             k_word = kid(k_code)
-            rows.append(dict(base, modifier=None, plane_state="L mode", code=plain, keyword_id=None, notes=None))
-            rows.append(dict(base, modifier=None, plane_state="K mode", code=k_code, keyword_id=k_word,
+            rows.append(dict(base, modifier=None, plane_state="L_MODE", code=plain, keyword_id=None, notes=None))
+            rows.append(dict(base, modifier=None, plane_state="K_MODE", code=k_code, keyword_id=k_word,
                              notes=None))
         else:
             note = {0x76: "NEWLINE: ends and enters the line.", 0x00: "Space."}.get(plain)
@@ -167,7 +168,7 @@ def zx80_key_rows(keyword_id):
                          notes=shift_note(shifted, what)))
     for r in rows:
         r["layout_x"], r["layout_y"] = LAYOUT[r["key"]]
-        r["is_keycap"] = 1 if r["modifier"] is None and r.get("plane_state") in (None, "L mode") else 0
+        r["is_keycap"] = 1 if r["modifier"] is None and r.get("plane_state") in (None, "L_MODE") else 0
     return rows
 
 
@@ -178,6 +179,24 @@ DATA_TYPES = [
     (2, "STRING", "String", "$", "STRING", None, None, None,
      "Any length, including empty, limited only by memory. The character with code 1 acts as terminator."),
 ]
+
+# Closed lists of the feature values (data/base.sql, feature_value): the CODE is written in feature.value.
+FEATURE_CODE = {
+    ("MULTIPLE_STATEMENTS", "No"): ["NO"], ("STATEMENT_SEPARATOR", "None"): ["NONE"], ("LET", "Mandatory"): ["MANDATORY"],
+    ("INTEGER_CONVERSION", "Truncation towards zero"): ["NOT_STATED"],
+    ("FOR_RUNS_ONCE", "Yes"): ["YES"], ("FOR_VARIABLE_CHANGEABLE", "Yes"): ["YES"],
+    ("MODAL_KEYBOARD", "Yes"): ["KEY_ENTERS_KEYWORD", "TYPED_IN_FULL"], ("VARIABLE_TAB_STOPS", "No"): ["NO"],
+    ("DIM_REQUIREMENT", "Always"): ["ALWAYS"], ("STRINGS_AS_ARRAYS", "No"): ["NO"], ("SHARED_NAME_SPACE", "No"): ["NO"],
+    ("STRING_STORAGE", "Dynamic"): ["DYNAMIC"], ("FOR_STEP", "No"): ["NO"], ("NEXT_VARIABLE", "Required"): ["REQUIRED"],
+    ("FOR_LIMIT_EVALUATED", "Once, at FOR"): ["ONCE_AT_FOR"], ("FOR_VALUE_AFTER_LOOP", "Limit + 1"): ["FIRST_PAST_LIMIT"],
+    ("FOR_NESTING_CHECK", "No"): ["NO"], ("FOR_REENTRY", "Restarts the loop"): ["RESTARTS"],
+    ("GOSUB_NESTING", "Yes"): ["YES"], ("GOSUB_RECURSION", "Yes"): ["YES"], ("RELATIONAL_COMPOUND", "None"): ["NONE"],
+    ("RELATIONAL_REVERSED", "Not applicable"): ["NOT_APPLICABLE"], ("DEFAULT_NUMERIC_TYPE", "16-bit integer"): ["INTEGER_16"],
+    ("TYPE_DECLARATION", "None"): ["NONE"], ("MIXED_NUMERIC_MODES", "Not applicable"): ["NOT_APPLICABLE"],
+}
+# Features a source states (manual or ROM listing [2]); the others are deduced from the listing or an emulator run (INFERRED).
+FEATURE_MANUAL = {"MODAL_KEYBOARD", "LET", "STATEMENT_SEPARATOR", "MULTIPLE_STATEMENTS", "DEFAULT_NUMERIC_TYPE", "TYPE_DECLARATION",
+                  "RELATIONAL_COMPOUND", "STRING_TERMINATOR", "MIXED_NUMERIC_MODES"}
 
 # Features: answers to the catalogue in data/base.sql (feature_kind).
 # code, value, verified, notes. verified=False when the answer is not certain.
@@ -192,7 +211,7 @@ FEATURES = [
     ("TRUE_VALUE", "-1", True, None),
     ("FALSE_VALUE", "0", True, None),
     ("TRUTH_TEST", "NONZERO", True, "AND, OR and NOT work bit by bit: NOT 1 = -2, which is true."),
-    ("INTEGER_CONVERSION", "Truncation towards zero", True, None),
+    ("INTEGER_CONVERSION", "Truncation towards zero", True, "There are no floating-point values: no parameter ever receives one."),
     ("FOR_RUNS_ONCE", "Yes", True, None),
     ("FOR_VARIABLE_CHANGEABLE", "Yes", True, None),
     ("MODAL_KEYBOARD", "Yes", True,
@@ -357,7 +376,7 @@ KEYWORDS = [
 
 
 # ---------------------------------------------------------------------
-# Machine character set (source: image data/sources/zx80/zx80_charset.png)
+# Machine character set (source: the ROM image [5], table at $0E00, label L0E00 in the listing [2]; image data/sources/zx80/zx80_charset.png)
 # 8x8 bitmaps: 8 bytes in hexadecimal, one row per byte, bit 7 = leftmost pixel.
 # The first 64 glyphs are codes 0-63, the other 64 are codes 128-191 (inverse).
 # ---------------------------------------------------------------------
@@ -398,8 +417,16 @@ ZX80_NAMES.update({128 + i: "inverse graphic" for i in range(2, 12)})
 # other letters agree with the key_code rows).
 KEY_OF_UNUSED_TOKEN = {255: " (entered in K mode by the key [[Z]])", 241: " (entered in K mode by the key [[L]])",
                        242: " (entered in K mode by the key [[M]])", 245: " (entered in K mode by the key [[P]])"}
+# Codes $70-$77 are produced by SHIFT and a key and acted on by the line editor (manual pp. 103-105, ROM listing [2]); $76 is NEWLINE.
+EDITOR_CODES = {0x70: ("Cursor up", "Line editor: chooses the preceding line"),
+                0x71: ("Cursor down", "Line editor: chooses the next line"),
+                0x72: ("Cursor left", "Line editor: moves the cursor left"),
+                0x73: ("Cursor right", "Line editor: moves the cursor right"),
+                0x74: ("HOME", "Line editor: chooses no line (line 0)"),
+                0x75: ("EDIT", "Line editor: brings the chosen line back for editing"),
+                0x77: ("RUBOUT", "Line editor: deletes the symbol to the left of the cursor")}
 TOKEN_KEYWORD = {tok: i for i, (_text, tok, _n) in enumerate(KEYWORDS, start=1) if tok}   # token code -> keyword id
-PRINTED_AS_QUESTION_MARK = set(range(64, 128)) | set(range(192, 212)) | {241, 242, 245, 255}
+PRINTED_AS_QUESTION_MARK = set(range(64, 128)) - set(EDITOR_CODES) - {0x76} | set(range(192, 212)) | {241, 242, 245, 255}
 
 
 GLYPH_CODES = list(range(64)) + list(range(128, 192))     # glyph number = screen code
@@ -429,7 +456,7 @@ def zx80_character_codes():
     """Rows of the character_code table for the 256 codes."""
     for code in range(256):
         # tested on an emulator: 1, 212 and 118; the others come from the manual and the character set image
-        r = dict(layer_id=LAYER["id"], code=code, evidence="TESTED")
+        r = dict(layer_id=LAYER["id"], code=code, evidence="INFERRED")
         if code == 0x01:
             # glyph 1 is the quote, but code 1 does not print it: it ends the strings
             r.update(kind="CONTROL", name="Quote", action="Ends a string",
@@ -442,6 +469,9 @@ def zx80_character_codes():
             r.update(kind="PRINTABLE", screen_code=code)
         elif code == 0x76:
             r.update(kind="CONTROL", name="NEWLINE", action="Ends a program line", screen_code=0x76)
+        elif code in EDITOR_CODES:
+            name, action = EDITOR_CODES[code]
+            r.update(kind="CONTROL", name=name, action=action, evidence="MANUAL")
         elif code in PRINTED_AS_QUESTION_MARK:
             r.update(kind="UNUSED", unused_behaviour="DEFAULT_GLYPH", screen_code=15)
         else:
@@ -791,7 +821,7 @@ ENTRIES = [
             "can reach that value: `ABS(-32767-1)` wrongly gives -32768, without any error (checked on an emulator). "
             "This is a bug of the ROM: the returned value stays 0 to 32767 for every other argument."),
     E("CHR$", "FUNCTION", "Character with the given code.", [
-        F(function("CHR$", "code"), {"code": dict(descr="Character code.", ev="TESTED")},
+        F(function("CHR$", "code"), {"code": dict(descr="Character code.", ev="INFERRED")},
           [("STR_CHR", "FULL", "The ZX80's own character set, not ASCII")], orig="CHR$(n)", ret=("STRING", None, None),
           descr="The code is taken modulo 256: `CHR$(256+38)` is `CHR$(38)`. CHR$(1) gives the empty string; CHR$(212) gives the quote.")]),
     E("CODE", "FUNCTION", "Code of the first character of a string.", [
@@ -802,7 +832,7 @@ ENTRIES = [
         F(function("PEEK", "address"), {"address": dict(descr="Memory address read.")},
           [("MEM_PEEK", "FULL", None)], orig="PEEK(n)", ret=("INT16", 0, 255))]),
     E("RND", "FUNCTION", "Random integer.", [
-        F(function("RND", "expr"), {"expr": dict(descr="Numeric expression the function is applied to.", ev="TESTED")},
+        F(function("RND", "expr"), {"expr": dict(descr="Numeric expression the function is applied to.", ev="INFERRED")},
           [("RND_VALUE", "FULL", "Integer from 1 to n")], orig="RND(n)", ret=("INT16", None, None),
           descr="With n>0 the result goes from 1 to n; with n<0 it goes from 1 to 32767 or from -32768 to n "
                 "(see the algorithm in the notes); with n=0 it is 1.")],
@@ -847,9 +877,9 @@ for _op, _action, _name in (("=", "OP_EQ", "Equal"), (">", "OP_GT", "Greater tha
     _str_action = _action.replace("OP_", "OP_STR_")
     ENTRIES.append(E(_op, "OPERATOR", f"{_name}: -1 if true, 0 if false.", [
         F(binary(_op), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")}, [(_action, "FULL", None)], orig=None, assoc=LEFT, prec=5, op="RELATIONAL",
-          title="Between numbers", ret=("INT16", -1, 0), ev="TESTED"),
+          title="Between numbers", ret=("INT16", -1, 0), ev="INFERRED"),
         F(S(P("left", "STR_EXPR"), K(_op), P("right", "STR_EXPR")), {"left": dict(descr="Left operand."), "right": dict(descr="Right operand.")},
-          [(_str_action, "FULL", None)], orig=f"s{_op}s", assoc=LEFT, prec=5, op="RELATIONAL", title="Between strings", ret=("INT16", -1, 0), ev="TESTED")]))
+          [(_str_action, "FULL", None)], orig=f"s{_op}s", assoc=LEFT, prec=5, op="RELATIONAL", title="Between strings", ret=("INT16", -1, 0), ev="INFERRED")]))
 
 BITWISE_NOTE = ("With truth values (comparisons give -1 if true, 0 if false) it also behaves as a conditional "
                 "operator: this is a side effect of working bit by bit on signed 16-bit integers, the only numeric type.")
@@ -1219,9 +1249,9 @@ def generate():
     w("")
     w(row("charset", dict(machine_id=MACHINE["id"], **CHARSET)))
     for g in zx80_glyphs():
-        w(row("glyph", g))
+        w(row("glyph", dict(g, evidence="MANUAL")))   # bitmap evidence: the 64 glyphs and their inverses equal the char-set table of the ROM image [5] at $0E00 (tools/z80/zx80_charset_check.py)
     for sc in zx80_screen_codes():
-        w(row("screen_code", sc))
+        w(row("screen_code", dict(sc, evidence="MANUAL")))
     w("")
     for area, name, kind, addr, size, order, fixed, points, notes in MEMORY_POINTERS:
         w(row("memory_pointer", dict(layer_id=layer_id, area=area, name=name, kind=kind, address=addr, size=size,
@@ -1289,11 +1319,13 @@ def generate():
               f"SELECT cs.id, {k}, {q(fname)}, {off}, {size}, {q(order)}, {q(fdescr)}, 'INFERRED' FROM control_structure cs "
               f"JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = {layer_id} AND sk.code = {q(kcode)};")
     for code, value, verified, notes in FEATURES:
-        w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes) "
-          f"SELECT {layer_id}, id, {q(value)}, {1 if verified else 0}, {q(notes)} FROM feature_kind WHERE code = {q(code)};")
+        for fvalue in FEATURE_CODE.get((code, value), [value]):
+            w(f"INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) "
+              f"SELECT {layer_id}, id, {q(fvalue)}, {q('MANUAL' if code in FEATURE_MANUAL else 'INFERRED')}, {1 if verified else 0}, {q(notes)} "
+              f"FROM feature_kind WHERE code = {q(code)};")
     w("")
     for code, number, descr in ERRORS:
-        w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"{number}/m", description=descr, trappable=None)))
+        w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"{number}/m", description=descr, trappable=None, evidence="MANUAL")))
     error_codes = {x[0] for x in ERRORS}
     for selector, value, code, cause, verified in ERROR_RULES:
         assert code in error_codes, code
@@ -1303,17 +1335,17 @@ def generate():
     keyword_id = {}
     for i, (text, tok, notes) in enumerate(KEYWORDS, start=1):
         keyword_id[text] = i
-        w(row("keyword", dict(id=i, layer_id=layer_id, text=text, notes=notes)))
+        w(row("keyword", dict(id=i, layer_id=layer_id, text=text, notes=notes, evidence="INFERRED" if tok == "01" else "MANUAL")))
         if tok:
-            w(row("token", dict(keyword_id=i, hex_value=tok)))
+            w(row("token", dict(keyword_id=i, hex_value=tok, evidence="INFERRED" if tok == "01" else "MANUAL")))
     for cc in zx80_character_codes():
         w(row("character_code", cc))
     w(row("key_position_evidence", dict(machine_id=MACHINE["id"], evidence="DIAGRAM", source_id=4,
                                         notes="Drawing of the keyboard legends; positions read by eye from the picture, in quarter-unit steps (rows 2 and 3 are staggered by 0.25 and 0.5).")))
     for kr in zx80_key_rows(keyword_id):
-        w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], operation="ADD", **kr)))
+        w(row("key_code", dict(layer_id=layer_id, machine_id=MACHINE["id"], operation="ADD", evidence="INFERRED", **kr)))
     w("")
-    w(row("editor_config", dict(layer_id=layer_id, position=1, **EDITOR_CONFIG)))
+    w(row("editor_config", dict(layer_id=layer_id, position=1, evidence="MANUAL", **EDITOR_CONFIG)))
     cfg = f"(SELECT id FROM editor_config WHERE layer_id = {layer_id} AND code = {q(EDITOR_CONFIG['code'])})"
     for k, (part, op, key, plane, ktext, ev, page, enote) in enumerate(EDITOR_ROWS, start=1):
         kid_sql = "NULL"
@@ -1360,8 +1392,8 @@ def generate():
         w(f"-- {e['name']}")
         w(row("entry", dict(id=eid, layer_id=layer_id, name=e["name"], category_id=category_id(e["cat"]),
                             description=e["descr"], notes=e["notes"], usage_mode=usage_mode(e, USAGE_MODE.get(e["name"])),
-                            no_errors=1 if e["name"] in NO_ERRORS else 0)))
-        w(row("entry_source", dict(entry_id=eid, source_id=1, page="Appendix II")))
+                            no_errors=1 if e["name"] in NO_ERRORS else 0, evidence="MANUAL")))
+        w(row("entry_source", dict(entry_id=eid, source_id=1, location="App. II")))
         entry_par_ids = {}                    # (form position, parameter name) -> parameter id
         for k, f in enumerate(e["forms"], start=1):
             counter["form"] += 1
@@ -1369,12 +1401,12 @@ def generate():
             ret = f["ret"]
             w(row("syntax_form", dict(
                 id=fid, entry_id=eid, position=k, title=f["title"], description=f["descr"],
-                original_syntax=f["orig"], source_id=1, page="Appendix II",
+                original_syntax=f["orig"], source_id=1, location="App. II",
                 return_type_id=type_id[ret[0]] if ret else None,
                 return_min=ret[1] if ret else None, return_max=ret[2] if ret else None,
                 precedence=f["prec"], associativity=f["assoc"],
                 operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None,
-                evidence=f["ev"] or ("MANUAL" if ret and (ret[1] is not None or ret[2] is not None) else None))))
+                evidence=f["ev"] or "MANUAL")))
             par_ids = {}
             for name in parameter_names(f["tree"], []):
                 d = f["par"].get(name, {})
@@ -1417,7 +1449,8 @@ def generate():
             w(row("example", dict(entry_id=eid, form_id=form_ids[x["form"]],
                                   position=k, title=x["title"], description=x["description"],
                                   code=x["code"], expected_result=x["expected"], verified=1 if x["verified"] else 0,
-                                  source_id=1 if x["manual"] else None)))
+                                  source_id=1 if x["manual"] else None,
+                                  evidence="INFERRED" if x["verified"] else ("MANUAL" if x["manual"] else "INFERRED"))))
         w("")
 
     for k, text in enumerate(OPEN_QUESTIONS, start=1):
@@ -1427,11 +1460,12 @@ def generate():
         w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description, operation, redefines_id) VALUES "
           f"({k}, {layer_id}, {q(sdef['code'])}, {q(sdef['name'])}, "
           f"(SELECT id FROM control_structure_kind WHERE code = {q(sdef['kind'])}), {q(sdef['description'])}, 'ADD', NULL);")
+        w(f"UPDATE block_structure SET evidence = 'MANUAL' WHERE id = {k};")
         for position, role, names, optional, repeatable in sdef["parts"]:
             for name in names:
                 part_id += 1
                 w(row("block_structure_part", dict(id=part_id, structure_id=k, position=position, role=role,
-                                                   entry_id=entry_id[name], form_id=None, optional=optional, repeatable=repeatable)))
+                                                   entry_id=entry_id[name], form_id=None, optional=optional, repeatable=repeatable, evidence="MANUAL")))
     for a, b, kind in REFERENCES:
         w(row("reference", dict(entry_id=entry_id[a], related_entry_id=entry_id[b], kind=kind)))
     for k, pr in enumerate(PROCEDURES, start=1):
@@ -1444,7 +1478,31 @@ def generate():
             w(f"INSERT INTO procedure_action (procedure_id, action_id, coverage, notes) "
               f"SELECT {k}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
     w("")
+    w("INSERT INTO key_plane_state (machine_id, code, text) VALUES (%d, 'K_MODE', 'K mode'), (%d, 'L_MODE', 'L mode');" % (MACHINE["id"], MACHINE["id"]))
+    # evidence of the rows that state facts of the machine and of its BASIC (message of organizzazione, 2026-12-27)
+    for table, join, ev in [
+            ("entry_error", "entry_id IN (SELECT id FROM entry WHERE layer_id = %d)" % layer_id, "INFERRED"),
+            ("error_rule", "layer_id = %d" % layer_id, "INFERRED"),
+            ("parameter_kind", "layer_id = %d" % layer_id, "MANUAL"),
+            ("data_type", "layer_id = %d" % layer_id, "MANUAL"),
+            ("variable_kind", "layer_id = %d" % layer_id, "MANUAL"),
+            ("form_action", "form_id IN (SELECT f.id FROM syntax_form f JOIN entry e ON e.id = f.entry_id WHERE e.layer_id = %d)" % layer_id, "INFERRED"),
+            ("procedure_action", "procedure_id IN (SELECT id FROM procedure WHERE dialect_id = %d)" % DIALECT["id"], "INFERRED"),
+            ("procedure_step", "procedure_id IN (SELECT id FROM procedure WHERE dialect_id = %d)" % DIALECT["id"], "INFERRED"),
+            ("machine", "id = %d" % MACHINE["id"], "MANUAL"),
+            ("machine_peripheral", "machine_id = %d" % MACHINE["id"], "MANUAL"),
+            ("machine_dialect", "machine_id = %d" % MACHINE["id"], "MANUAL")]:
+        w(f"UPDATE {table} SET evidence = {q(ev)} WHERE {join};")
+    w("INSERT INTO key_read_method (machine_id, code, text, notes, evidence) VALUES (%d, 'INPUT', 'INPUT', 'The only statement that reads the keyboard: a typed line ended by NEWLINE; there is no INKEY$ or GET.', 'MANUAL');" % MACHINE["id"])
+    w("INSERT INTO key_code_read (key_code_id, method_id) SELECT k.id, m.id FROM key_code k, key_read_method m "
+      "WHERE k.machine_id = %d AND k.layer_id = %d AND m.machine_id = %d AND m.code = 'INPUT' AND k.is_modifier = 0 "
+      "AND (k.plane_state IS NULL OR k.plane_state = 'L_MODE') AND k.code NOT IN (112, 113, 114, 115, 116, 117, 119);" % (MACHINE["id"], layer_id, MACHINE["id"]))
     w("COMMIT;")
+    # parties of the layer: the table party is filled by data/lineage.sql, loaded last
+    w("")
+    w("-- AFTER_LINEAGE")
+    for code, role, pos in [("P_JOHN_GRANT", "DEVELOPER", 1), ("O_NINE_TILES", "DEVELOPER", 2), ("O_SCIENCE_OF_CAMBRIDGE_LTD", "PRODUCER", 1)]:
+        w(f"INSERT INTO layer_party (layer_id, party_id, role, position) SELECT {layer_id}, id, {q(role)}, {pos} FROM party WHERE code = {q(code)};")
     return "\n".join(out) + "\n"
 
 

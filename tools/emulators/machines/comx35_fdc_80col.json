@@ -45,10 +45,14 @@
   },
   "slots": {
     "0": {
-      "rom": "fdc.bin"
+      "rom": "fdc.bin",
+      "fdc": true,
+      "disk0": "Disks/dos.1.4+f&m.disk.tools.img",
+      "fdc_stub": {"out": 2, "in": 2, "status": 3}
     },
     "1": {
-      "rom": "f&m.printer.1.2.bin"
+      "rom": "f&m.printer.1.2.bin",
+      "printer": {"out": 2, "in": 2}
     },
     "2": {
       "ram_banks": 4

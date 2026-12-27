@@ -1,0 +1,9 @@
+38275776 vis=True class=wxWindowNR title=[COMX-35 - VIS 1870, Software: C:\Users\stefa\AppData\Local\B2B_comx35_emma\emma\data\Comx\F&M Basic\\F&M Basic.comx] rect=0,0,496,494
+18024456 vis=True class=wxWindowNR title=[COMX-35 - MC6845, Software: C:\Users\stefa\AppData\Local\B2B_comx35_emma\emma\data\Comx\F&M Basic\\F&M Basic.comx] rect=520,0,1188,483
+10356728 vis=False class=wxWindowNR title=[COMX-35] rect=30,710,166,749
+26675128 vis=False class=wxWindowNR title=[COMX-35, Software: C:\Users\stefa\AppData\Local\B2B_comx35_emma\emma\data\Comx\F&M Basic\\F&M Basic.comx] rect=104,104,504,354
+33621246 vis=False class=wxTimerHiddenWindow title=[] rect=0,0,136,39
+37028718 vis=False class=wxWindowNR title=[Emma 02] rect=30,217,430,467
+16318638 vis=False class=wxDisplayHiddenWindow title=[] rect=0,0,136,39
+37489062 vis=False class=MSCTFIME UI title=[MSCTFIME UI] rect=0,0,0,0
+40304846 vis=False class=IME title=[Default IME] rect=0,0,0,0

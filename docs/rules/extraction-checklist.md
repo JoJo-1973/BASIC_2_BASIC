@@ -2,12 +2,24 @@
 owner: chat "Organizzazione del database" (consolidated by "Documentazione" 2026-12-06)
 scope: what to extract when a ROM dump, memory dump or disassembly is known: 14 items with the tables they fill
 status: stable
-last_review: 2026-12-06
+last_review: 2026-12-27
 cap: 15 KB
 ---
 # Checklist: what to extract when a dump or disassembly is known
 
-Applies to every dialect with a ROM dump, a memory dump or a disassembly (and, as far as the manuals say, to the others). Same order as the tables (items 1-9 describe the dialect, item 10 links errors to the statements, item 11 the examples, item 12 the Unicode of the glyphs, item 13 the modules, item 14 the facts of the machine); where a source does not state a fact it stays "da verificare" (never guessed; Gemini is not a source). Evidence: MANUAL / TESTED (emulator or machine) / INFERRED (listing). Each item also needs a `table_status` row where the table is a "table that always exists".
+## General rules (user decision 2026-12-27)
+
+**Adding a dialect.**
+1. Every row written has a source actually read (`entry_source` with `page` and `location` where the table has them) and, in every table that has an `evidence` column, a value: MANUAL (a source states the fact), TESTED (checked on the machine or an emulator) or INFERRED (deduced). Never NULL: NULL means "not assessed" and is removed by the owner. Where no source states a fact, the fact stays "da verificare" and is not guessed.
+2. Only the tables that apply to the dialect are filled; the others stay empty (a time-sharing dialect has no palette, firmware or musical notes). Tables without an `evidence` column (structure such as `syntax_node` and `syntax_form`, `table_status`, `layer_party`, features, genealogy by Tassonomia) are still part of the job.
+3. Ids: no generator refers by number to a row whose id is generated (D-0431). `verified` stays 0; only the user sets 1.
+
+**Coverage and reliability (two different things).**
+1. Coverage is completeness: which tables and which entries are filled (`table_status`, `form_action.coverage`, the 14 items below, `v_*_gap` views).
+2. Reliability is raised separately: every INFERRED is brought to MANUAL (a source) or TESTED (a test by the chats Test and Emulatori). Rule T (D-0428/D-0429): a fact is TESTED only after the review of all properties of its entry (`entry_review`, view `v_entry_review_gap`); in the tables without a review a row is TESTED only if the test covered that very row. Without a machine or a working emulator MANUAL is the right level and is not forced.
+3. **Static facts of a dump (user decision 2026-12-27).** A fact written literally in the bytes of a dump, or in a disassembly of it, is MANUAL: token values, keyword strings, error texts, table contents, addresses, character codes, bitmaps. Conditions: the dump is the original (any change documented) and its md5 is in the source; a re-runnable script in `tools/<cpu>/` extracts the table and compares it with the database; the `entry_source` row gives the addresses in `location`. Behaviour (effects, limits, error conditions, state dependence) and anything that needs the code to be interpreted stays INFERRED until a manual states it or a test shows it (TESTED). Tests are reserved for what static analysis cannot settle with certainty: no test is designed for a static fact. A disagreement between dump and manual is a contradiction reported to the user.
+
+Applies to every dialect with a ROM dump, a memory dump or a disassembly (and, as far as the manuals say, to the others). Same order as the tables (items 1-9 describe the dialect, item 10 links errors to the statements, item 11 the examples, item 12 the Unicode of the glyphs, item 13 the modules, item 14 the facts of the machine); where a source does not state a fact it stays "da verificare" (never guessed; Gemini is not a source). Evidence: see the general rules below. Each item also needs a `table_status` row where the table is a "table that always exists".
 
 | # | Information | Where it goes | Notes |
 |---|---|---|---|

@@ -1,0 +1,22 @@
+{"case": "C092", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C093", "status": "same", "emu": ["80", "B2B-END"], "emma": ["80", "B2B-END"]}
+{"case": "C094", "status": "same", "emu": [], "emma": []}
+{"case": "C095", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C096", "status": "error-with-printer", "emu": ["ERR CODE 5", "B2B-END"], "emma": []}
+{"case": "C097", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C098", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C099", "status": "same", "emu": [], "emma": []}
+{"case": "C100", "status": "same", "emu": [], "emma": []}
+{"case": "C101", "status": "same", "emu": [], "emma": []}
+{"case": "C102", "status": "same", "emu": [], "emma": []}
+{"case": "C103", "status": "DIFF-TOUT", "emu": ["B2B-END"], "emma": ["PRINT \"B2B-END\""]}
+{"case": "C104", "status": "same", "emu": [], "emma": []}
+{"case": "C105", "status": "before-printer", "emu": ["ERR CODE 21", "B2B-END"], "emma": ["B2B-END"]}
+{"case": "C106", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C107", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C108", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C109", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C110", "status": "same", "emu": ["X", "B2B-END"], "emma": ["X", "B2B-END"]}
+{"case": "C111", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C112", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C113", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}

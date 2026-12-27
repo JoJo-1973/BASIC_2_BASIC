@@ -9,9 +9,13 @@ OUT = os.path.join(ROOT, "tests", "comx35", "debugger")
 SP = " " * 32          # leading spaces absorb the keys lost right after a CR on the board (tests C1231-C1236)
 SESSIONS = {
     "D01": ["CARD S4", SP + "GOTO 999"],
-    "D02": ["CARD S4", SP + "POKE @D000+800,65"],
+    "D02": ["CARD S4", SP + "POKE(@D320,65)"],
     "D03": ["CARD S4", SP + "0"],
     "D04": ["GOTO 999"],
+    "D05": ["DOS"],   # 26/12/2026: the ports during DOS on the box (request of Emulatori 2026-12-26-1100): from the key to ERR CODE 126
+    # K01/K02 (25/12/2026): not debugger sessions; the key file types a KEY loop, then the user presses keys by hand (no -Hand). K01 core 40 columns, K02 with the 80-column board.
+    "K01": ["NEW", "10 K=KEY:IF K=0 THEN GOTO 10", "20 PRINT K", "30 GOTO 10", "RUN"],
+    "K02": ["CARD S4"] + [SP + l for l in ["NEW", "10 K=KEY:IF K=0 THEN GOTO 10", "20 PRINT K", "30 GOTO 10", "RUN"]],
 }
 xml = open(SRC, encoding="utf-8").read()
 os.makedirs(OUT, exist_ok=True)

@@ -1,0 +1,15 @@
+{"case": "C201", "status": "error-with-printer", "emu": ["ERR CODE 8", "B2B-END"], "emma": []}
+{"case": "C202", "status": "error-with-printer", "emu": ["ERR CODE 46", "B2B-END"], "emma": []}
+{"case": "C203", "status": "error-with-printer", "emu": ["ERR CODE 8", "B2B-END"], "emma": []}
+{"case": "C204", "status": "screenonly", "emu": ["?", "JOHN"], "emma": []}
+{"case": "C205", "status": "screenonly", "emu": ["?", "\"JOHN\""], "emma": []}
+{"case": "C206", "status": "screenonly", "emu": ["NAME?", "ERR CODE 21", "AT LINE 10"], "emma": []}
+{"case": "C207", "status": "echo", "emu": ["?", "JOHN", "B2B-END"], "emma": ["?JOHN", "JOHN", "B2B-END"]}
+{"case": "C208", "status": "screenonly", "emu": ["248"], "emma": []}
+{"case": "C209", "status": "screenonly", "emu": ["ERR CODE 27", "0"], "emma": []}
+{"case": "C210", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C211", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C239", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C240", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C241", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C242", "status": "screenonly", "emu": [], "emma": []}

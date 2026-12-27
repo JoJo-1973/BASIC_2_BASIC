@@ -150,9 +150,10 @@ def _notes(c, cfg, data, slug, date, page):
     for gl in g.values():
         ev[gl["unicode_evidence"] or "none"] = ev.get(gl["unicode_evidence"] or "none", 0) + 1
     paras = [
-        ("Files", "All files of this set are in charsets/%s/ and share the prefix %s: .ttf (outline font, every pixel an exact square), .bdf (bitmap font), .sheet.pdf (this sheet), "
-                  ".glyph.txt (glyph code -> character), .screen.txt (screen code -> character), .char-%s.txt (character code -> character; %s). The mapping files are in the format of "
-                  "the mapping tables of the Unicode Consortium (Format A) with a comment line '# NONE' for a code that has no character." % (slug, slug, cfg["char_space"], cfg["char_space_note"])),
+        ("Files", ("All files of this set are in charsets/%s/ and share the prefix %s: .ttf (outline font, every pixel an exact square), .bdf (bitmap font), .sheet.pdf (this sheet), " % (slug, slug))
+                  + (".glyph.txt (glyph code -> character; the screen codes and the character codes of this set are not in the database yet, so they have no file). " if cfg.get("glyph_only") else
+                     ".glyph.txt (glyph code -> character), .screen.txt (screen code -> character), .char-%s.txt (character code -> character; %s). " % (cfg["char_space"], cfg["char_space_note"]))
+                  + "The mapping files are in the format of the mapping tables of the Unicode Consortium (Format A) with a comment line '# NONE' for a code that has no character."),
         ("Using the fonts", "The em of the TrueType font is the height of the cell: it renders without blur at a whole multiple of %d pixels (%d, %d, %d ...). The BDF font has one pixel per bit "
                             "and the size %d. Both are indexed by Unicode." % (ch, ch, ch * 2, ch * 3, ch)),
         ("Private-use code points", "A glyph whose shape is no Unicode character has a code point of the project in plane 15 (U+F0000-U+FFFFD, registry data/sources/unicode/pua-b2b.txt). "

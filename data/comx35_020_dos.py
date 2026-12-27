@@ -44,7 +44,7 @@ SOURCES = [
                      "error list (p. 21), the CAT description (p. 6-7) and the SAVE text (p. 7)."),
 ]
 
-LAYER = dict(id=L_DOS, code="COMX35_DOS_layer", name="COMX-35 DOS 1.3", kind="LAYER", author="COMX World Operations",
+LAYER = dict(id=L_DOS, code="COMX35_DOS_layer", name="COMX-35 DOS 1.3", kind="LAYER", author=None,
              year=1984,
              notes='Adds the sub-commands of the statement DOS for the disk controller card.')
 # --- actions: the 12 DOS actions live in data/base.sql (group 9 'Tape and disk', ids 230-241) -----

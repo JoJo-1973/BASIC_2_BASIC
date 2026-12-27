@@ -1,0 +1,214 @@
+C1978|catalogue of drive 1: DISK NAME DOS 4, FREE BLOCK 076, DBL SIDES, 16 lines shown (BOOT..STARTUP)
+C1979|same catalogue as without argument (FREE BLOCK 076)
+C1980|catalogue of drive 2: DISK NAME F&M-H SW, FREE BLOCK 000, 13 files
+C1981|ERR CODE 121
+C1982|ERR CODE 121
+C1983|ERR CODE 121
+C1984|ERR CODE 121
+C1985|ERR CODE 111
+C1986|ERR CODE 121
+C1987|ERR CODE 121
+C1988|catalogue shown, screen full (the line after the statement is not visible)
+C1989|ERR CODE 128
+C1990|no output, no error (READY)
+C1991|no error; catalogue FREE BLOCK 075 (first 16 lines)
+C1992|ERR CODE 128
+C1993|catalogue FREE BLOCK 076 (no file added; the error line, if any, is overwritten by the catalogue)
+C1994|ERR CODE 128
+C1995|no error visible; catalogue FREE BLOCK 075 (file added)
+C1996|no error visible; catalogue FREE BLOCK 075 (file added)
+C1997|no error visible; catalogue FREE BLOCK 075 (file added)
+C1998|no error visible; catalogue FREE BLOCK 075 (file added)
+C1999|prompt OVERWRITE FILE(Y/N) ? ; the typed D of DOS CAT answers it, the rest OS CAT gives ERR CODE 21
+C2000|prompt OVERWRITE FILE(Y/N) ? (BOOT); typed D answers it, OS CAT gives ERR CODE 21
+C2001|DOS CAT /2 catalogue: F&M-H SW, FREE BLOCK 000, 13 files (T1 not in the list; the error of SAVE /2 is overwritten)
+C2002|ERR CODE 121
+C2003|ERR CODE 120
+C2004|no error visible; catalogue FREE BLOCK 075
+C2005|ERR CODE 122
+C2006|no output, no error (READY)
+C2007|catalogue FREE BLOCK 075 (error line, if any, overwritten)
+C2008|ERR CODE 120
+C2009|no output, no error (READY)
+C2010|ERR CODE 120
+C2011|no error; catalogue FREE BLOCK 075
+C2012|file saved; the program continued and printed AFTER
+C2013|ERR CODE 128
+C2014|ERR CODE 130
+C2015|DOS banner shown, then no READY and no LIST output within the wait (LIST 10,20 not executed)
+C2016|ERR CODE 128
+C2017|ERR CODE 128 (string variable as name); LIST 10,20 lists nothing
+C2018|ERR CODE 128
+C2019|ERR CODE 130
+C2020|no error, no output (READY)
+C2021|ERR CODE 121
+C2022|ERR CODE 110
+C2023|DOS banner shown, then no READY and no LIST output within the wait
+C2024|no error, no output (READY) (HELP is a machine code file)
+C2025|DOS banner shown, then no READY, AFTER not printed
+C2026|ERR CODE 128
+C2027|ERR CODE 130
+C2028|DOS banner shown, then no READY (nothing else on the screen)
+C2029|ERR CODE 128
+C2030|ERR CODE 128
+C2031|ERR CODE 128
+C2032|ERR CODE 130
+C2033|ERR CODE 110
+C2034|no error, no output (READY)
+C2035|ERR CODE 42 AT LINE 10 (DOS RUN inside a program), AFTER not printed
+C2036|ERR CODE 128
+C2037|ERR CODE 130
+C2038|banner, then the prompt INPUT ERROR CODE : (the HELP utility starts and waits for input)
+C2039|DOS banner shown, then no READY (nothing else on the screen)
+C2040|ERR CODE 128
+C2041|ERR CODE 128
+C2042|ERR CODE 128
+C2043|ERR CODE 130
+C2044|ERR CODE 110
+C2045|banner, then the prompt INPUT ERROR CODE : (URUN of HELP in a program), AFTER not printed
+C2046|ERR CODE 128
+C2047|ERR CODE 130
+C2048|catalogue FREE BLOCK 076 (the file saved before was deleted; T1 not listed in the 16 lines shown)
+C2049|catalogue FREE BLOCK 076; BOOT still listed (error line, if any, overwritten)
+C2050|catalogue FREE BLOCK 076; DEMO still listed in line 03 (error line, if any, overwritten)
+C2051|ERR CODE 128
+C2052|catalogue FREE BLOCK 076; DEMO still listed (string variable name; error line, if any, overwritten)
+C2053|ERR CODE 128
+C2054|no error, no output (READY)
+C2055|ERR CODE 110
+C2056|ERR CODE 107 (DOS DEL inside a program), AFTER not printed
+C2057|ERR CODE 128
+C2058|ERR CODE 130 (old name DEMO only; DEMO exists on drive 1)
+C2059|ERR CODE 130
+C2060|catalogue FREE BLOCK 075 (the saved file renamed; its name is beyond the 16 lines shown)
+C2061|ERR CODE 130 (new name BOOT exists; DEMO exists)
+C2062|catalogue FREE BLOCK 076; BOOT still listed, no BOOT2 in the 16 lines (error line overwritten)
+C2063|ERR CODE 128
+C2064|catalogue FREE BLOCK 076; DEMO still listed, no DEMO2 in the 16 lines (string variables; error line overwritten)
+C2065|ERR CODE 130
+C2066|catalogue FREE BLOCK 076; DEMO still listed (error line overwritten)
+C2067|ERR CODE 130
+C2068|ERR CODE 130
+C2069|ERR CODE 130 (REN inside a program), AFTER not printed
+C2070|no error, no output (READY)
+C2071|ERR CODE 42
+C2072|catalogue FREE BLOCK 076
+C2073|DOS NEW: READY; then DOS CLOSE,*1 gives ERR CODE 133 (the file number is not open after DOS NEW)
+C2074|DOS NEW: READY; LIST still shows 10 PRINT "HI" (the BASIC program is kept)
+C2075|no error; the program continued and printed AFTER
+C2076|ERR CODE 112
+C2077|ERR CODE 112
+C2078|ERR CODE 125
+C2079|no error visible; catalogue FREE BLOCK 075 (file created)
+C2080|no error, no output (READY)
+C2081|ERR CODE 112
+C2082|ERR CODE 112
+C2083|ERR CODE 112
+C2084|ERR CODE 112
+C2085|ERR CODE 116
+C2086|ERR CODE 116 (file number as a variable, N=1)
+C2087|ERR CODE 128
+C2088|ERR CODE 128
+C2089|ERR CODE 128
+C2090|no error, no output (READY)
+C2091|ERR CODE 129
+C2092|first CREATE,*1 gives no error; second CREATE,*1,"T2" gives ERR CODE 129
+C2093|both CREATE (*1 and *2) give no error (READY)
+C2094|no error, no output (READY)
+C2095|no error, no output (READY)
+C2096|no error, no output (READY)
+C2097|no error, no output (READY)
+C2098|no error, no output (READY)
+C2099|ERR CODE 123
+C2100|ERR CODE 122
+C2101|ERR CODE 122
+C2102|ERR CODE 110
+C2103|DOS banner shown, then no READY and no AFTER (program with CREATE, CLOSE, PRINT)
+C2104|ERR CODE 112
+C2105|ERR CODE 125
+C2106|DOS banner shown, then no READY, no error
+C2107|INCOMPLETE: the setup (CREATE, CLOSE) was still running when the case ended; the case must be rerun with a longer wait
+C2108|INCOMPLETE: the case ended while the last command line was being typed; must be rerun with a longer wait
+C2109|ERR CODE 129 (OPEN,*2 of a file created and closed earlier; the setup completed)
+C2110|no error, no output (READY)
+C2111|no error, no output (READY)
+C2112|ERR CODE 112
+C2113|ERR CODE 112
+C2114|ERR CODE 116
+C2115|ERR CODE 128
+C2116|ERR CODE 128
+C2117|ERR CODE 128
+C2118|no error, no output (READY)
+C2119|ERR CODE 110
+C2120|no error; the program continued and printed AFTER
+C2121|ERR CODE 133
+C2122|ERR CODE 133
+C2123|no error (READY)
+C2124|no error (READY)
+C2125|ERR CODE 133
+C2126|no error on DOS CLOSE and no error on the following DOS CLOSE,*1 (two files open: the bare CLOSE did not close file 1)
+C2127|ERR CODE 133
+C2128|ERR CODE 133
+C2129|ERR CODE 112
+C2130|ERR CODE 116
+C2131|ERR CODE 116
+C2132|ERR CODE 133
+C2133|ERR CODE 133
+C2134|ERR CODE 133 (CLOSE of a file not open inside a program), AFTER not printed
+C2135|ERR CODE 133
+C2136|ERR CODE 133; PRINT P gives 0
+C2137|no error; PRINT P gives 0
+C2138|no error; PRINT P gives 0
+C2139|no error; PRINT P gives 0
+C2140|ERR CODE 116
+C2141|ERR CODE 21
+C2142|ERR CODE 110; PRINT B(1) gives 0
+C2143|ERR CODE 125
+C2144|ERR CODE 110
+C2145|ERR CODE 112
+C2146|no error; the program printed 0 (P)
+C2147|ERR CODE 133
+C2148|ERR CODE 133; PRINT P gives 0
+C2149|no error; PRINT P gives 0
+C2150|no error; PRINT P gives 12
+C2151|no error; PRINT P gives 0
+C2152|ERR CODE 116
+C2153|ERR CODE 21
+C2154|ERR CODE 110; PRINT B(1) gives 0
+C2155|ERR CODE 125
+C2156|ERR CODE 110
+C2157|ERR CODE 112
+C2158|no error; the program printed 0 (P)
+C2159|ERR CODE 112
+C2160|ERR CODE 125
+C2161|ERR CODE 130
+C2162|no error; GETWR then gives P=12 (write pointer at the end of the three elements written before)
+C2163|no error; elements read back X(1)=1 X(3)=3 X(4)=9 X(6)=7 (printed 1397): the new elements follow the old ones
+C2164|ERR CODE 129
+C2165|ERR CODE 129
+C2166|no error (READY)
+C2167|ERR CODE 112
+C2168|ERR CODE 116
+C2169|ERR CODE 128
+C2170|ERR CODE 128
+C2171|ERR CODE 128
+C2172|no error, no output (READY)
+C2173|ERR CODE 110
+C2174|no error; the program continued and printed AFTER
+C2175|ERR CODE 133
+C2176|ERR CODE 133
+C2177|ERR CODE 133
+C2178|no error; written B(3),C(3), read back with RDALT into X(3),X(3): PRINT X(1);X(2);X(3) gives 456 (the values of C)
+C2179|no error; A$(3) and B(3) written, read back with RDALT into Y$(3),X(3): Y$(1)=X Y$(3)=Z X(1)=1 X(3)=3 (printed XZ13)
+C2180|no error; GETWR gives P=12 after one array of three elements
+C2181|no error; GETWR gives P=24 after B(3),C(2)
+C2182|ERR CODE 2
+C2183|ERR CODE 2
+C2184|ERR CODE 2
+C2185|ERR CODE 115
+C2186|ERR CODE 123
+C2187|ERR CODE 2
+C2188|ERR CODE 112
+C2189|no output, no error (READY)
+C2190|ERR CODE 115
+C2191|no error; the program continued and printed AFTER

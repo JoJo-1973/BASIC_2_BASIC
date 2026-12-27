@@ -6,8 +6,8 @@
 <title>IF...THEN · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798137159">
-<script src="../static/theme.js?v=1798137159"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798379561">
+<script src="../static/theme.js?v=1798379561"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -82,7 +82,7 @@
 <section class="form">
   <h2>Condition</h2>
   <pre class="syntax"><span class="kw">IF</span> <span class="par">condition</span> <span class="meta">[</span><span class="kw">THEN</span><span class="meta">]</span> <span class="par">statement</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 102, 103</span></a>, p. 102, 103:
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 102,103</span></a>, p. 102,103:
     <code>IF condition [THEN] statement</code>
 </p>
 
@@ -92,13 +92,13 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">condition</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">condition</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>condition</td>
-      <td><small>How a value used as a condition is read:</small> <code>Only comparisons</code> <small>(COMX BASIC V1.00)</small> <span class="tag warning">to verify</span><br><small>How a value used as a condition is read:</small> <code>Only comparisons</code> <small>(COMX BASIC V1.04 (High Speed Direct Connect))</small> <span class="tag warning">to verify</span><br><small>How a value used as a condition is read:</small> <code>Only comparisons</code> <small>(COMX BASIC V1.02 (Super Board V1.2, Build 200))</small> <span class="tag warning">to verify</span><br><small>How a value used as a condition is read:</small> <code>Only comparisons</code> <small>(COMX BASIC V1.00 (Expansion Box))</small> <span class="tag warning">to verify</span><br><small>How a value used as a condition is read:</small> <code>Only comparisons</code> <small>(F&amp;M BASIC V2.00)</small> <span class="tag warning">to verify</span><br></td>
+      <td><small>Condition:</small> Only a comparison (A=B, A&lt;B ...) <span class="tag warning">to verify</span><br></td>
       <td>A relation between two numbers, or between two strings with = or &lt;&gt;.</td>
     </tr>
     <tr>
-      <td><code class="par">statement</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">statement</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>statement</td>
       <td>Whole range</td>
       <td>Statement run when the condition is true.</td>
@@ -163,16 +163,16 @@
   <tbody>
   <tr><td>16</td>
       <td><code>ERR CODE 16</code></td>
-      <td>A relational operator other than = or &lt;&gt; is used with strings, or the operator is not acceptable. <span class="tag warning">to verify</span></td></tr>
+      <td>A relational operator other than = or &lt;&gt; is used with strings, or the operator is not acceptable. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>16</td>
       <td><code>ERR CODE 16</code></td>
-      <td>UNACCEPTABLE OPERATOR in CONDITIONAL statement <span class="tag warning">to verify</span></td></tr>
+      <td>UNACCEPTABLE OPERATOR in CONDITIONAL statement <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>47</td>
       <td><code>ERR CODE 47</code></td>
-      <td>Unacceptable operation in the IF statement. Not raised by <code>IF 1=1 REM</code> (TESTED on the Emma 02). <span class="tag warning">to verify</span></td></tr>
+      <td>Unacceptable operation in the IF statement. Not raised by <code>IF 1=1 REM</code> (TESTED on the Emma 02). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>54</td>
       <td><code>ERR CODE 54</code></td>
-      <td>A string variable of the condition has not been set (TESTED on the Emma 02: <code>IF A$ = "LIST" LET B=3 : GOTO 100</code> with A$ not set). <span class="tag warning">to verify</span></td></tr>
+      <td>A string variable of the condition has not been set (TESTED on the Emma 02: <code>IF A$ = "LIST" LET B=3 : GOTO 100</code> with A$ not set). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
@@ -183,7 +183,8 @@
   <h4>Several statements after the condition <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">IF</b> A$ = &quot;LIST&quot; <b class="kw">LET</b> B=3 : <b class="kw">GOTO</b> 100</pre>
-<figcaption>Both statements after the condition run only when A$ is LIST. <small>Source: <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></figcaption>
+<pre class="dialogue"><code class="typed">IF A$ = &quot;LIST&quot; LET B=3 : GOTO 100</code>
+<samp class="answer">ERR CODE 54 Case C1396.</samp></pre><figcaption>Both statements after the condition run only when A$ is LIST. <small>Source: <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></figcaption>
 </figure>
 
 
@@ -191,9 +192,9 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 102, 103</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>102,103</span></a></td>
       <td>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations<br><small>Manual</small></td>
-      <td>p. 102, 103</td></tr>
+      <td>p. 102,103</td></tr>
   </tbody>
 </table>
 <nav class="entry-nav entry-nav-bottom entry-nav-table" aria-label="Entries of the dialects">
@@ -232,9 +233,11 @@
 </nav>
 
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798137159"></script>
-<script src="../static/search.js?v=1798137159"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
+<script src="../static/evidence_defs.js?v=1798379561"></script>
+<script src="../static/evidence.js?v=1798379561"></script>
+<script src="../static/search_index.js?v=1798379561"></script>
+<script src="../static/search.js?v=1798379561"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

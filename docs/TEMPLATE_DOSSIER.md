@@ -17,6 +17,7 @@ Rules for writing (valid for all files):
   2026-12-05" headings in reference files.
 - Facts of the schema stay in the comments of `schema.sql`: link to the table, do not copy it.
 - Mark evidence where it matters: VERIFIED (read in a source) / INFERRED / TO VERIFY.
+- A row is TESTED only after the review of Rule T (`docs/rules/rule-t.md`); the dossier lists the entries not yet reviewed under it.
 - A contradiction found is not resolved silently: put it under "Open questions" and tell the user.
 - Shared-file protocol applies (md5 check, `.new` + `os.replace`, never force).
 

@@ -1,0 +1,24 @@
+1971092 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+8064156 vis=False class=Auto-Suggest Dropdown title=[] rect=144,447,639,687
+6819220 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+32249570 vis=False class=Auto-Suggest Dropdown title=[] rect=0,0,100,240
+28837888 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+78515242 vis=False class=_SearchEditBoxFakeWindow title=[] rect=0,0,0,0
+13244622 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+11207486 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+40175138 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+12978504 vis=True class=#32770 title=[Select the WAV file to save] rect=8,31,672,541
+38803228 vis=True class=wxWindowNR title=[COMX-35 - VIS 1870] rect=0,0,504,479
+3345820 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+9240772 vis=False class=ComboLBox title=[] rect=123,90,397,318
+5639590 vis=False class=ComboLBox title=[] rect=0,23,518,55
+5835960 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+11604878 vis=False class=ComboLBox title=[] rect=0,23,518,145
+18615476 vis=False class=WorkerW title=[] rect=0,0,136,39
+32839366 vis=False class=wxWindowNR title=[COMX-35] rect=30,710,166,749
+45028268 vis=False class=wxWindowNR title=[COMX-35] rect=104,104,504,354
+16387204 vis=False class=wxTimerHiddenWindow title=[] rect=0,0,136,39
+31722864 vis=False class=wxWindowNR title=[Emma 02] rect=30,217,430,467
+22154546 vis=False class=wxDisplayHiddenWindow title=[] rect=0,0,136,39
+38079728 vis=False class=MSCTFIME UI title=[MSCTFIME UI] rect=0,0,0,0
+30870872 vis=False class=IME title=[Default IME] rect=0,0,0,0

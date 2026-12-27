@@ -2,7 +2,7 @@
 owner: chat "Organizzazione del database" (consolidated by "Documentazione" 2026-12-06)
 scope: how loops and subroutines are stored in memory (CONTROL_STRUCTURES), the SUBROUTINES/FOR features, the block structures written on several lines (tables `block_structure` and `block_structure_part`), and the SYS_NO_EFFECT action with its site display
 status: stable
-last_review: 2026-12-13
+last_review: 2026-12-27
 cap: 15 KB
 ---
 
@@ -11,7 +11,7 @@ cap: 15 KB
 ## Structures in memory (table CONTROL_STRUCTURES; name until 2026-12-14: "Loops and subroutines in memory")
 
 - `control_structure_kind` (vocabulary in `data/base.sql`: FOR, GOSUB, WHILE, DO, REPEAT, USER_FUNCTION, PROCEDURE, ON_ERROR, BLOCK, CASE), `control_structure` (one row per kind a dialect has: storage, location, frame size, depth limit, overflow/underflow error, optional variable kind) and `control_structure_field` (fields of one frame). Table kind `CONTROL_STRUCTURES` (id 12): every dialect needs a `table_status` row for it.
-- Yes/no behaviours are features: FOR_STEP, NEXT_VARIABLE, FOR_LIMIT_EVALUATED, FOR_VALUE_AFTER_LOOP, FOR_NESTING_CHECK, FOR_REENTRY; section SUBROUTINES: GOSUB_NESTING, GOSUB_RECURSION. The FOR/NEXT/GOSUB/RETURN/DEF FN entries show the table (rule in `action_table_kind`).
+- Behaviours are features whose value is a code of a closed list (`feature_value`, user decision 2026-12-27; the codes are in `data/base.sql`): FOR_STEP, NEXT_VARIABLE, FOR_LIMIT_EVALUATED, FOR_VALUE_AFTER_LOOP, FOR_NESTING_CHECK, FOR_REENTRY; section SUBROUTINES: GOSUB_NESTING, GOSUB_RECURSION. The FOR/NEXT/GOSUB/RETURN/DEF FN entries show the table (rule in `action_table_kind`).
 - Checklist for a new dialect: fill CONTROL_STRUCTURES (or state in `table_status` why not) and the features above.
 - Data: every dialect of the database has rows (ZX80: FOR in the variables area, GOSUB on the machine stack; Altair: FOR and GOSUB on the 8080 stack; FX-700P: tables of fixed size, no stack pointer, sizes in nibbles; Dartmouth: `docs/systems/dartmouth.md`; Apple I, COMX-35: their dossiers).
 

@@ -40,7 +40,7 @@ SOURCES = [
                     "bytes changed ($1227-$122A `POUT` -> `CARD`, $1558-$155B handlers of `DOS` and `CARD` -> $E817); offsets "
                     "$800-$FFF = firmware at $E800-$EFFF (the manual says it is $5A6 bytes long)."),
 ]
-LAYER = dict(id=L_EXP, code="COMX35_EXPBOX_layer", name="COMX-35 expansion box", kind="LAYER", author="COMX World Operations",
+LAYER = dict(id=L_EXP, code="COMX35_EXPBOX_layer", name="COMX-35 expansion box", kind="LAYER", author=None,
              year=None,
              notes='The box EPROM changes POUT into CARD and points DOS and CARD to one routine.')
 PK = {}
@@ -108,7 +108,8 @@ POINTERS = [  # name, address, size, notes
 ]
 OPEN_QUESTIONS = [
     "Does the box ROM change anything else of the BASIC at `$1600-$17FF`? The comparison with the core ROM shows only the 8 changed bytes, so the lower half is a plain copy; the manual says the range overwrites the BASIC ROM only while a program runs in it.",
-    "BANK: the manual says `$EA5D`, the dispatch of `$E817` jumps to `$EA6D`. Which one is the entry of the handler?",
+    ("BANK: the manual says `$EA5D`, the dispatch of `$E817` jumps to `$EA6D`. Which one is the entry of the handler?", 1,
+     "`$EA5D` holds the text `R CARD` and a zero byte, not code; the code starts at `$EA6D`, so the entry is `$EA6D` and the manual's address is a misprint or points to a message (INFERRED from the ROM bytes)."),
     "The slot pin-out and hardware description (manual 3.2, p. 8-11) were OCR'd but not entered (the OCR of the pin table is scrambled): to be read on the page images if the hardware is wanted.",
     "How do the keys [[CNTL]] + [[Q]] and [[CNTL]] + [[T]] of the 80-column card reach the output routine while CARD hooks are installed (the box's own INPUT and OUTPUT at `$EC3E` and `$EC6D`)?",
     ("CARD P: the manual says m is 1 to 11, but the table has P0-P6, P8 and P10. Are P7, P9 and P11 used?", 1,

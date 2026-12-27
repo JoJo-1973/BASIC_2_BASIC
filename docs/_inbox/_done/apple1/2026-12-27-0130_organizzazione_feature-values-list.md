@@ -1,0 +1,25 @@
+---
+from: organizzazione
+to: apple1
+date: 2026-12-27
+type: info
+re: closed list of feature values: TRUTH_TEST pilot
+status: done
+---
+
+## What
+
+schema.sql and data/base.sql (scratch build clean; rebuild needed): user decision 2026-12-27, the values of the features become closed lists. New: `feature_kind.value_mode` (FREE default / LIST), table `feature_value(feature_kind_id, code, text)`, view `v_feature_value_problem` (features of a LIST kind whose value is not a code of the kind; must be empty). Pilot: TRUTH_TEST is LIST with NONZERO ("Any number: true when not 0") and COMPARISON_ONLY ("Only a comparison (A=B, A<B ...)"). In `feature.value` write the CODE. Other kinds stay FREE until each list is agreed with the user, one by one.
+Your TRUTH_TEST value (NONZERO) is already a code: nothing to change.
+
+## Decisions to log
+
+None (logged by documentazione).
+
+## Not verified
+
+Whether the three wordings mean the same.
+
+## Contradictions
+
+None.

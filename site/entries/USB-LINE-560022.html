@@ -6,8 +6,8 @@
 <title>USB LINE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798137159">
-<script src="../static/theme.js?v=1798137159"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798379561">
+<script src="../static/theme.js?v=1798379561"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -51,7 +51,7 @@
 <section class="form">
   <h2>Use the COMX line editor</h2>
   <pre class="syntax"><span class="lit">USB</span> <span class="lit">LINE</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. 16; p. 40</span></a>, p. 16; p. 40:
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. 16, 40</span></a>, p. 16, 40:
     <code>USB LINE</code>
 </p>
 
@@ -62,7 +62,7 @@
 <section class="form">
   <h2>Draw a line</h2>
   <pre class="syntax"><span class="lit">USB</span> <span class="lit">LINE</span> <span class="lit">(</span><span class="par">x</span><span class="lit">,</span> <span class="par">y</span><span class="lit">,</span> <span class="par">color</span><span class="lit">,</span> <span class="par">x2</span><span class="lit">,</span> <span class="par">y2</span><span class="lit">)</span></pre>
-  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. 16; p. 40</span></a>, p. 16; p. 40:
+  <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. 16, 40</span></a>, p. 16, 40:
     <code>USB LINE (x, y, color, x2, y2)</code>
 </p>
 
@@ -72,31 +72,31 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">x</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">x</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Horizontal position of the start.</td>
     </tr>
     <tr>
-      <td><code class="par">y</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">y</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Vertical position of the start.</td>
     </tr>
     <tr>
-      <td><code class="par">color</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">color</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Colour number, 1 (black) to 8 (white), as in the screen colours of the COMX.</td>
     </tr>
     <tr>
-      <td><code class="par">x2</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">x2</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Horizontal position of the end.</td>
     </tr>
     <tr>
-      <td><code class="par">y2</code> <span class="evm evm-manual" title="Stated by a source, not tested">M</span></td>
+      <td><code class="par">y2</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Vertical position of the end.</td>
@@ -153,13 +153,15 @@
   <h4>Use the COMX line editor <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></small></p>
   <pre class="listing">USB LINE</pre>
-<figcaption>Use the COMX line editor.</figcaption>
+<pre class="dialogue"><code class="typed">USB LINE</code>
+<samp class="answer">READY, no message; the cursor prompt returns to the : Case C1569.</samp></pre><figcaption>Use the COMX line editor.</figcaption>
 </figure>
 <h3 class="ex-form">Draw a line</h3><figure class="example">
   <h4>Draw a line <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a></small></p>
   <pre class="listing">USB LINE (0,0,1,50,30)</pre>
-<figcaption>Draw a line.</figcaption>
+<pre class="dialogue"><code class="typed">USB LINE (0,0,1,50,30)</code>
+<samp class="answer">READY, no visible line drawn, no message Case C1570.</samp></pre><figcaption>Draw a line.</figcaption>
 </figure>
 
 <h2>Related entries</h2>
@@ -173,12 +175,12 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>p. 16; p. 40</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-11">[11]<span class="ref-tip"><b>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91)</b><br>Ed Keefe, Marcel van Tongeren · self-published · 2016<br>16, 40</span></a></td>
       <td>COMX-35 Superboard V1.2 manual (FW build 200, PC software build 91), Ed Keefe, Marcel van Tongeren (2016)<br><small>Manual</small></td>
-      <td>p. 16; p. 40</td></tr>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-23">[23]<span class="ref-tip"><b>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin)</b><br>Ed Keefe, Marcel van Tongeren · Emma 02 project (data/Comx/Usb FW)<br>table $C0BE</span></a></td>
+      <td>p. 16, 40</td></tr>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-23">[23]<span class="ref-tip"><b>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin)</b><br>Ed Keefe, Marcel van Tongeren · Emma 02 project (data/Comx/Usb FW)<br>Tab. $C0BE</span></a></td>
       <td>Superboard V1.2 firmware, bank 0 of the card ROM (sb.c000-0.bin), Ed Keefe, Marcel van Tongeren</td>
-      <td>table $C0BE</td></tr>
+      <td>Tab. $C0BE</td></tr>
   </tbody>
 </table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of COMX BASIC V1.02 (Super Board V1.2, Build 200)">
@@ -186,9 +188,11 @@
 <a class="next" rel="next" href="../entries/USB-LOGOTUNE-560024.html" title="Next entry (→)"><span>USB LOGOTUNE</span> ›</a></nav>
 
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798137159"></script>
-<script src="../static/search.js?v=1798137159"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
+<script src="../static/evidence_defs.js?v=1798379561"></script>
+<script src="../static/evidence.js?v=1798379561"></script>
+<script src="../static/search_index.js?v=1798379561"></script>
+<script src="../static/search.js?v=1798379561"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

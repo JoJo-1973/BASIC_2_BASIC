@@ -6,8 +6,8 @@
 <title>Diagnostics · Sinclair ZX80 BASIC (4K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798137159">
-<script src="../static/theme.js?v=1798137159"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798379561">
+<script src="../static/theme.js?v=1798379561"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -51,7 +51,7 @@
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">38</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">129</td></tr>
+      <td class="num">393</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
       <td class="num">14</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
@@ -59,7 +59,7 @@
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">9</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">198</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">462</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>1</small></h2>
@@ -192,22 +192,22 @@
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>129</small></h2>
+<h2 id="evidence">Evidence <small>393</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
   <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
   <tbody>
   <tr><td><a href="#ev-parameter">Parameters</a></td>
-<td class="num">56</td><td class="num"></td><td class="num"></td><td class="num">2</td>      <td class="num">58</td></tr>
+<td class="num">56</td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">58</td></tr>
   <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
 <td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">0</td></tr>
   <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
 <td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">0</td></tr>
   <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
-<td class="num">3</td><td class="num"></td><td class="num">38</td><td class="num">6</td>      <td class="num">47</td></tr>
+<td class="num">41</td><td class="num hot">6</td><td class="num"></td><td class="num"></td>      <td class="num">47</td></tr>
   <tr><td><a href="#ev-character_code">Character codes</a></td>
-<td class="num"></td><td class="num"></td><td class="num"></td><td class="num">256</td>      <td class="num">256</td></tr>
+<td class="num">7</td><td class="num hot">249</td><td class="num"></td><td class="num"></td>      <td class="num">256</td></tr>
   <tr><td><a href="#ev-variable_layout_field">Variables in memory</a></td>
 <td class="num">16</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">16</td></tr>
   <tr><td><a href="#ev-program_layout_field">Program in memory</a></td>
@@ -220,9 +220,11 @@
 <td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
   </tbody>
 </table>
-<h3 id="ev-parameter">Parameters <small>56 not tested</small></h3>
+<h3 id="ev-parameter">Parameters <small>58 not tested</small></h3>
 
 <ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/CHRS-24.html">CHR$ · code</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RND-27.html">RND · expr</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-17.html">DIM · array</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-17.html">DIM · size</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-14.html">FOR...TO · var</a></li>
@@ -284,53 +286,63 @@
 <p class="nothing">Nothing left</p>
 <h3 id="ev-allowed_value">Allowed values <small>0 not tested</small></h3>
 <p class="nothing">Nothing left</p>
-<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>41 not tested</small></h3>
+<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>47 not tested</small></h3>
 
 <ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lt-38.html">&lt; (Between numbers) → [-1, 0]</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lt-38.html">&lt; (Between strings) → [-1, 0]</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-36.html">= (Between numbers) → [-1, 0]</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-36.html">= (Between strings) → [-1, 0]</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/gt-37.html">&gt; (Between numbers) → [-1, 0]</a></li>
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/gt-37.html">&gt; (Between strings) → [-1, 0]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CLEAR-18.html">CLEAR</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CLS-19.html">CLS</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CONTINUE-4.html">CONTINUE</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-17.html">DIM</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-14.html">FOR...TO</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GO-SUB-12.html">GO SUB</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GO-TO-11.html">GO TO</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-10.html">IF...THEN</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-9.html">INPUT</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-7.html">LET</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-1.html">LIST</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-6.html">LOAD</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEW-3.html">NEW</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-15.html">NEXT</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-20.html">POKE</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-8.html">PRINT</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RANDOMISE-21.html">RANDOMISE</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/REM-22.html">REM</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RETURN-13.html">RETURN</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-2.html">RUN</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SAVE-5.html">SAVE</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/STOP-16.html">STOP</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-23.html">ABS → [0, 32767]</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CHRS-24.html">CHR$</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CODE-25.html">CODE → [0, 255]</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-26.html">PEEK → [0, 255]</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CLEAR-18.html">CLEAR</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CLS-19.html">CLS</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CONTINUE-4.html">CONTINUE</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/DIM-17.html">DIM</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/FOR-TO-14.html">FOR...TO</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/GO-SUB-12.html">GO SUB</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/GO-TO-11.html">GO TO</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/IF-THEN-10.html">IF...THEN</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/INPUT-9.html">INPUT</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LET-7.html">LET</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LIST-1.html">LIST</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/LOAD-6.html">LOAD</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/NEW-3.html">NEW</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/NEXT-15.html">NEXT</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/POKE-20.html">POKE</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/PRINT-8.html">PRINT</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RANDOMISE-21.html">RANDOMISE</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/REM-22.html">REM</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RETURN-13.html">RETURN</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RUN-2.html">RUN</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/SAVE-5.html">SAVE</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/STOP-16.html">STOP</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/CHRS-24.html">CHR$</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/RND-27.html">RND</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/STRS-28.html">STR$</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/TLS-29.html">TL$</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/USR-30.html">USR</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lparen-rparen-42.html">( ) (Numeric expression)</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/lparen-rparen-42.html">( ) (String expression)</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/star-33.html">*</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/star-star-31.html">**</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/plus-35.html">+</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-32.html">- (Change of sign)</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/minus-32.html">- (Subtraction)</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/slash-34.html">/</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/AND-40.html">AND</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/NOT-39.html">NOT</a></li>
-  <li class="ev-row-null"><span class="ev ev-null">NULL</span> <a href="../entries/OR-41.html">OR</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-27.html">RND</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/STRS-28.html">STR$</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TLS-29.html">TL$</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/USR-30.html">USR</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-42.html">( ) (Numeric expression)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-42.html">( ) (String expression)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-33.html">*</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-star-31.html">**</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-35.html">+</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-32.html">- (Change of sign)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-32.html">- (Subtraction)</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-34.html">/</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-40.html">AND</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOT-39.html">NOT</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-41.html">OR</a></li>
 </ul>
-<h3 id="ev-character_code">Character codes <small>0 not tested</small></h3>
-<p class="nothing">Nothing left</p>
+<h3 id="ev-character_code">Character codes <small>256 not tested</small></h3>
+
+<ul class="diag-ev-list">
+  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#characters">0-111, 118, 120-255</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/SINCLAIR_ZX80_4K.html#characters">112-117, 119</a></li>
+</ul>
 <h3 id="ev-variable_layout_field">Variables in memory <small>16 not tested</small></h3>
 
 <ul class="diag-ev-list">
@@ -395,7 +407,7 @@
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Arrays</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">DIM requirement of arrays</a></td><td><code>Always</code></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Maximum array dimensions</a></td><td><code>1</code></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>Dynamic</code> <small>The empty string is allowed; there is no DIM for strings.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">String terminator character</a></td><td><code>Code 1</code> <small>The empty string is just the terminator. <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a></small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Strings as arrays of characters</a></td><td><code>No</code></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>None</code> <small>Only <code>=</code>, <code>&gt;</code> and <code>&lt;</code> exist. <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a></small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>Not applicable</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Type of a simple numeric variable at start</a></td><td><code>16-bit integer</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Declaring the type of the variables</a></td><td><code>None</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Operations between different numeric types</a></td><td><code>Not applicable</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Scalars, arrays and user functions share the name space</a></td><td><code>No</code> <small>An array can have the same name as a variable: they are different variables.</small></td></tr></tbody>
+  <tbody><tr><td><small>Arrays</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">DIM requirement of arrays</a></td><td><code>ALWAYS</code></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Maximum array dimensions</a></td><td><code>1</code></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>DYNAMIC</code> <small>The empty string is allowed; there is no DIM for strings.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">String terminator character</a></td><td><code>Code 1</code> <small>The empty string is just the terminator. <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a></small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Strings as arrays of characters</a></td><td><code>NO</code></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>NONE</code> <small>Only <code>=</code>, <code>&gt;</code> and <code>&lt;</code> exist. <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a></small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>NOT_APPLICABLE</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Type of a simple numeric variable at start</a></td><td><code>INTEGER_16</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Declaring the type of the variables</a></td><td><code>NONE</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Operations between different numeric types</a></td><td><code>NOT_APPLICABLE</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Scalars, arrays and user functions share the name space</a></td><td><code>NO</code> <small>An array can have the same name as a variable: they are different variables.</small></td></tr></tbody>
 </table>
 
 <h2 id="tables">Tables <small>2</small></h2>
@@ -469,8 +481,10 @@
   </tbody>
 </table>
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
-<script src="../static/search_index.js?v=1798137159"></script>
-<script src="../static/search.js?v=1798137159"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
+<script src="../static/evidence_defs.js?v=1798379561"></script>
+<script src="../static/evidence.js?v=1798379561"></script>
+<script src="../static/search_index.js?v=1798379561"></script>
+<script src="../static/search.js?v=1798379561"></script>
 </body>
 </html>

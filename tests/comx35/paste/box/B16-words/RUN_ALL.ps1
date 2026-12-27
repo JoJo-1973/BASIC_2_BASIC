@@ -3,11 +3,12 @@
 # Works on a private copy of the Emma folder, kept OUTSIDE the repository (default %LOCALAPPDATA%\B2B_comx35_emma, one copy shared by every block; the original is not touched), starts Emma once per case and stops only that process.
 param([Parameter(Mandatory=$true)][string]$Emma, [string]$Work = "$env:LOCALAPPDATA\B2B_comx35_emma", [int]$TimeoutS = 30, [int]$WaitS = 0, [switch]$Screenshots, [string[]]$Only)   # -TimeoutS: seconds to wait for the printer file of a case; -WaitS (> 0): replaces the wait of every case that has one (screen cases, see $wait)
 $titles = @{}   # window title(s), separated by |, that receive F5 (default MC6845)
+$loads = @{}   # cases that load a .comx file at start: "flag|path under data\\Comx" (-s loads, -r loads and runs)
 $wait = @{"C359"=15; "C360"=15; "C361"=15; "C362"=15; "C363"=15; "C364"=15; "C365"=15; "C366"=15; "C367"=15; "C368"=15; "C369"=15; "C370"=15; "C371"=15; "C372"=15; "C373"=15; "C374"=15; "C375"=15; "C376"=15; "C377"=15; "C378"=15; "C379"=15; "C380"=15; "C381"=15; "C382"=15; "C383"=15; "C384"=15; "C385"=15; "C386"=15; "C387"=15; "C388"=15; "C389"=15; "C390"=15; "C391"=15; "C392"=15; "C393"=15; "C394"=15; "C395"=15; "C396"=15; "C397"=15; "C398"=15; "C399"=15; "C400"=15; "C401"=15}   # cases with no printer file: wait this many seconds, the screenshot is the only result
 if ($Screenshots -or $wait.Count -gt 0) {   # F5 reaches Emma only this way (probe 6): keybd_event with the MC6845 window in front; the dump is the VIS 1870 screen
   $src2 = @"
 using System; using System.Text; using System.Runtime.InteropServices;
-public class B2BShot2 {
+public class B2BShot3 {
   public delegate bool EnumProc(IntPtr h, IntPtr l);
   [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc p, IntPtr l);
   [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
@@ -18,6 +19,18 @@ public class B2BShot2 {
   [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
   [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
   public struct RECT { public int L, T, R, B; }
+  [DllImport("user32.dll")] static extern bool MoveWindow(IntPtr h, int x, int y, int w, int ht, bool repaint);
+  // the windows of the emulation side by side in the top left corner of the desktop, none over another: VIS 1870 at 0,0 (about 500 wide), MC6845 at 520,0 (about 670 wide), a terminal at 1200,0
+  public static int Place(uint pid) {
+    int n = 0;
+    EnumWindows((h, l) => { uint p; GetWindowThreadProcessId(h, out p);
+      if (p == pid && IsWindowVisible(h)) { var s = new StringBuilder(256); GetWindowText(h, s, 256); string t = s.ToString(); RECT r; GetWindowRect(h, out r); int w = r.R - r.L, ht = r.B - r.T; if (w < 150 || ht < 100) return true;
+        if (t.Contains("VIS 1870")) { MoveWindow(h, 0, 0, w, ht, true); n++; }
+        else if (t.Contains("MC6845")) { MoveWindow(h, 520, 0, w, ht, true); n++; }
+        else if (t.Contains("VT") || t.Contains("erminal")) { MoveWindow(h, 1200, 0, w, ht, true); n++; } }
+      return true; }, IntPtr.Zero);
+    return n;
+  }
   // every top-level window of the process (visible or not): title, class, rectangle (the title bar may differ from the name the user sees)
   public static string List(uint pid) {
     var sb = new StringBuilder();
@@ -52,7 +65,7 @@ public class B2BShot2 {
   }
 }
 "@
-  if (-not ([System.Management.Automation.PSTypeName]'B2BShot2').Type) { Add-Type $src2 }
+  if (-not ([System.Management.Automation.PSTypeName]'B2BShot3').Type) { Add-Type $src2 }
 }
 $names = @("C359","C360","C361","C362","C363","C364","C365","C366","C367","C368","C369","C370","C371","C372","C373","C374","C375","C376","C377","C378","C379","C380","C381","C382","C383","C384","C385","C386","C387","C388","C389","C390","C391","C392","C393","C394","C395","C396","C397","C398","C399","C400","C401")
 function Read-All([string]$dir) {   # printout.txt, printout.1.txt, ...: Emma opens a new file after a reset of the emulation
@@ -82,8 +95,14 @@ foreach ($n in $names) {
   Get-ChildItem $dir -Filter "printout*.txt" -ErrorAction SilentlyContinue | Remove-Item
   Get-ChildItem $dir -Filter "shot*.png" -ErrorAction SilentlyContinue | Remove-Item
   Copy-Item (Join-Path $PSScriptRoot "$n.key.txt") $dir -Force
+  Remove-Item (Join-Path $dir "serial.bin") -ErrorAction SilentlyContinue   # PSAVE/DSAVE write it: an old file makes Emma ask "serial.bin already exists. Replace it?" and the answer would decide the result
+  Remove-Item (Join-Path $dir "shot.png"), (Join-Path $dir "tape.wav") -ErrorAction SilentlyContinue   # the same overwrite prompt for the screen dump and the tape file; an old shot.png would also be copied as the result of a case whose F5 failed
+  robocopy (Join-Path $Emma "data\Comx") (Join-Path $app "data\Comx") /MIR /XD b2b /XF vt100.bin /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null   # the USB directory (files and folders written by USB PSAVE, MKDIR, DISKTOIMG...) and the NVRAM file go back to the original state before every case; the run folders (b2b) and vt100.bin stay
+  Copy-Item (Join-Path $Emma "data\Comx\Disks\*.img") (Join-Path $app "data\Comx\Disks") -Force   # every case starts from the original disk images (the writes of the earlier cases stay in the private copy otherwise)
   Copy-Item (Join-Path $PSScriptRoot "b2b_$n.xml") (Join-Path $app "data\Xml\Comx") -Force
-  $p = Start-Process (Join-Path $app "Emma 02.exe") -ArgumentList "-p","-c=comx","-x=b2b_$n.xml" -WorkingDirectory $app -PassThru
+  $al = @("-p","-c=comx","-x=b2b_$n.xml"); if ($loads.ContainsKey($n)) { $lf = $loads[$n] -split "\|"; $al += $lf[0]; $al += ('"' + (Join-Path $app ("data\Comx\" + $lf[1])) + '"') }
+  $p = Start-Process (Join-Path $app "Emma 02.exe") -ArgumentList $al -WorkingDirectory $app -PassThru
+  for ($i = 0; $i -lt 20; $i++) { Start-Sleep -Milliseconds 500; if ([B2BShot3]::Place([uint32]$p.Id) -ge 1) { break } }   # windows at the top left as soon as they exist
   $out = Join-Path $dir "printout.txt"; $t0 = Get-Date; $done = $false
   while (-not $wait.ContainsKey($n) -and ((Get-Date) - $t0).TotalSeconds -lt $TimeoutS) {
     Start-Sleep -Milliseconds 500
@@ -93,10 +112,11 @@ foreach ($n in $names) {
   if ($wait.ContainsKey($n)) { Start-Sleep -Seconds $(if ($WaitS -gt 0) { $WaitS } else { $wait[$n] }); $done = $true }
   if ($Screenshots -or $wait.ContainsKey($n)) {   # also after a timeout: the screen is then the only evidence
     Start-Sleep -Seconds 1
-    $sent = $false; foreach ($tt in ($(if ($titles.ContainsKey($n)) { $titles[$n] } else { "MC6845" }) -split "\|")) { if ([B2BShot2]::F5([uint32]$p.Id, $tt)) { $sent = $true; Start-Sleep -Seconds 2 } }
+    [void][B2BShot3]::Place([uint32]$p.Id); Start-Sleep -Milliseconds 700
+    $sent = $false; foreach ($tt in ($(if ($titles.ContainsKey($n)) { $titles[$n] } else { "MC6845" }) -split "\|")) { if ([B2BShot3]::F5([uint32]$p.Id, $tt)) { $sent = $true; Start-Sleep -Seconds 2 } }
     # the dump of F5 is always the VIS 1870 screen: the window MC6845 (80 columns) is photographed from the desktop instead (results\<id>.mc6845.png), and every window of Emma is listed (results\<id>.windows.txt)
-    [IO.File]::WriteAllText((Join-Path $PSScriptRoot "results\$n.windows.txt"), [B2BShot2]::List([uint32]$p.Id))
-    $rc = [B2BShot2]::Front([uint32]$p.Id, "MC6845")
+    [IO.File]::WriteAllText((Join-Path $PSScriptRoot "results\$n.windows.txt"), [B2BShot3]::List([uint32]$p.Id))
+    $rc = [B2BShot3]::Front([uint32]$p.Id, "MC6845")
     if ($rc) {
       Add-Type -AssemblyName System.Drawing
       $q = $rc -split ","; $w = [int]$q[2] - [int]$q[0]; $h = [int]$q[3] - [int]$q[1]

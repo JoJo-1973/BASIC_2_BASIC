@@ -206,13 +206,13 @@ def generate():
             descr = extra + (STRING_RULE if num != 87 else "") + " [30102] " + page
         w(row("error", dict(id=sb_ids[num], layer_id=None, firmware_id=FW_SB, code="SB_E%d" % num, number=num, message=msg_text, operation="ADD",
                             redefines_id=None, description=descr, severity="ERROR", behaviour=None, escalates_to_error_id=None,
-                            trappable=0 if num == 87 else 1)))
+                            trappable=0 if num == 87 else None)))
         for cid in cmds:
             w(row("firmware_error_command", dict(error_id=sb_ids[num], firmware_id=FW_SB, firmware_command_id=cid, notes=None)))
     nm = E0 + 200
     w(row("error", dict(id=nm, layer_id=None, firmware_id=FW_SB, code="SB_NO_MORE_DATA", number=None, message="No more data found", operation="ADD",
                         redefines_id=None, description="Returned by USB URLGET when the page has no more screens. The PC program answers with the code F4h. [30102] sec. USB URLGET"
-                        + STRING_RULE, severity="ERROR", behaviour=None, escalates_to_error_id=None, trappable=1)))
+                        + STRING_RULE, severity="ERROR", behaviour=None, escalates_to_error_id=None, trappable=None)))
     w(row("firmware_error_command", dict(error_id=nm, firmware_id=FW_SB, firmware_command_id=551101, notes=None)))
     # USB card V1.0 (540005): the ROM holds the text; when it is printed was not traced
     for k, (code, msg, descr, cmds) in enumerate(USB10, start=1):

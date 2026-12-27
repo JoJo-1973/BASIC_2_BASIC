@@ -38,7 +38,7 @@ SOURCES = [
      "OTHER", None, "Tape files of three small programs written with F&M BASIC. They show how the new words are stored in a program: "
                     "`CALL (@6265)` for ALPHA, `CALL (@5E01)` for SET and `USR (@5E8D)` for TYP (the handler address of the word table)."),
 ]
-LAYER = dict(id=L_FM, code="COMX35_FM_V200_layer", name="F&M BASIC V2.00", kind="LAYER", author="F&M",
+LAYER = dict(id=L_FM, code="COMX35_FM_V200_layer", name="F&M BASIC V2.00", kind="LAYER", author=None,
              year=None,
              notes='F&M BASIC V2.00: 29 new words, a screen editor with joystick and CNTL function keys.')
 DIALECT = dict(id=DIALECT_FM, code="COMX35_FM_BASIC_V200", name="F&M BASIC", version="V2.00", author="F&M", year=None,

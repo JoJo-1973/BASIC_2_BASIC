@@ -1,0 +1,147 @@
+OLD T100
+RUN
+
+
+T100    22:06   DEC 26, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T101
+RUN
+
+
+T101    22:07   DEC 26, 2026
+
+ 2   
+  
+  
+TIME   0 SECS.
+
+OLD T102
+RUN
+
+
+T102    22:07   DEC 26, 2026
+
+ 3   
+  
+  
+TIME   0 SECS.
+
+OLD T103
+RUN
+
+
+T103    22:07   DEC 26, 2026
+
+ 4   
+  
+  
+TIME   0 SECS.
+
+OLD T104
+RUN
+
+
+T104    22:07   DEC 26, 2026
+
+ 5   
+  
+  
+TIME   0 SECS.
+
+OLD T105
+RUN
+
+
+T105    22:07   DEC 26, 2026
+
+ 6   
+  
+  
+TIME   0 SECS.
+
+OLD T106
+RUN
+
+
+T106    22:07   DEC 26, 2026
+
+ 7   
+  
+  
+TIME   0 SECS.
+
+OLD T107
+RUN
+
+
+T107    22:07   DEC 26, 2026
+
+ 8   
+  
+  
+TIME   0 SECS.
+
+OLD T108
+RUN
+
+
+T108    22:07   DEC 26, 2026
+
+ 9   
+  
+  
+TIME   0 SECS.
+
+OLD T109
+RUN
+
+
+T109    22:07   DEC 26, 2026
+
+ 10  
+  
+  
+TIME   0 SECS.
+
+OLD T110
+RUN
+
+
+T110    22:07   DEC 26, 2026
+
+ 11  
+  
+  
+TIME   0 SECS.
+
+OLD T111
+RUN
+
+
+T111    22:07   DEC 26, 2026
+
+ 12  
+  
+  
+TIME   0 SECS.
+
+OLD T112
+
+PROGRAM NOT SAVED--T112
+TUN
+
+WHAT?
+OLD T112
+
+PROGRAM NOT SAVED--T112
+
+
+WHAT?
+OLD T112
+
+PROGRAM NOT SAVED--T112

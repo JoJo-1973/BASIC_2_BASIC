@@ -10,7 +10,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from comx35 import q  # noqa: E402
+from comx35 import q, _split_place  # noqa: E402
 
 SRC_INTRO, SRC_SB, SRC_FM = 500002, 530102, 590002
 L_CORE, L_SB, L_FM = 500001, 550002, 590001
@@ -117,9 +117,12 @@ def generate():
             entid = "(SELECT id FROM entry WHERE name = %s AND layer_id = %d)" % (q(perf[1]), perf[2])
         elif perf and perf[0] == "fwc":
             fwid = "(SELECT id FROM firmware_command WHERE syntax = %s AND firmware_id = 530002)" % q(perf[1])
-        w("INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, entry_id, firmware_command_id, key_text, notes, evidence, source_id, page) "
-          "VALUES (%d, %d, %s, (SELECT id FROM editor_operation WHERE code = %s), %d, %s, %s, %s, %s, %s, %s, %d, %s);"
-          % (599100 + n, cfg, q(part), q(op), pos[(cfg, part)], keyid, entid, fwid, q(text) if text else "NULL", q(notes.strip()) if notes else "NULL", q(ev), src, q(page)))
+        pg, loc, pnote = _split_place(page) if page else (None, None, None)
+        if pnote:
+            notes = ((notes.strip() + " ") if notes else "") + "(" + pnote + ")"
+        w("INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, entry_id, firmware_command_id, key_text, notes, evidence, source_id, page, location) "
+          "VALUES (%d, %d, %s, (SELECT id FROM editor_operation WHERE code = %s), %d, %s, %s, %s, %s, %s, %s, %d, %s, %s);"
+          % (599100 + n, cfg, q(part), q(op), pos[(cfg, part)], keyid, entid, fwid, q(text) if text else "NULL", q(notes.strip()) if notes else "NULL", q(ev), src, q(pg), q(loc)))
     w("COMMIT;")
     return "\n".join(out) + "\n"
 

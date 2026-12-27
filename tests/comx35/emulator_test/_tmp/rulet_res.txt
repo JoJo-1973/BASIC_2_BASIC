@@ -1,0 +1,143 @@
+C1774|3 / 1 / ERR CODE 9 / 6
+C1775|ERR CODE 9
+C1776|1 / ERR CODE 9
+C1777|ERR CODE 9 / ERR CODE 9
+C1778|AB / X
+C1779|ERR CODE 9
+C1780|ERR CODE 54
+C1781|ABCD / ABCD / AB!
+C1782|3.5 / ERR CODE 27 on I%=3 / ERR CODE 27 on PRINT I%+A
+C1783|32767 / 32768 / 32769 / 65536 / 65537
+C1784|.1E+07 / .1E+08 / .1E+09 / .1E+11 / ERR CODE 15
+C1785|.3 / .2E-05 / .2E-09 / ERR CODE 9 / ERR CODE 9
+C1786|120 / ERR CODE 54 / ERR CODE 54
+C1787|3 / XX
+C1788|ERR CODE 9 AT LINE 10
+C1789|ERR CODE 9 AT LINE 10
+C1790|ERR CODE 9 AT LINE 10
+C1791|ERR CODE 9 AT LINE 10
+C1792|END
+C1793|A / B / END
+C1794|U / END
+C1795|END
+C1796|ERR CODE 54 AT LINE 30
+C1797|ERR CODE 9 AT LINE 10
+C1798|ERR CODE 9 AT LINE 10
+C1799|ERR CODE 9 AT LINE 10
+C1800|ERR CODE 42 AT LINE 10
+C1801|C / D / END
+C1802|T / END
+C1803|T / U / END
+C1804|ERR CODE 54 AT LINE 30
+C1805|ERR CODE 9 AT LINE 10
+C1806|ERR CODE 9 AT LINE 10
+C1807|ERR CODE 9 AT LINE 10
+C1808|END
+C1809|END
+C1810|END
+C1811|U / END
+C1812|ERR CODE 54 AT LINE 30
+C1813|ERR CODE 9 AT LINE 10
+C1814|ERR CODE 9 AT LINE 10
+C1815|ERR CODE 9 AT LINE 10
+C1816|ERR CODE 42 AT LINE 10
+C1817|C / D / END
+C1818|T / END
+C1819|T / END
+C1820|ERR CODE 54 AT LINE 30
+C1821|ERR CODE 9 AT LINE 10
+C1822|ERR CODE 9 AT LINE 10
+C1823|ERR CODE 9 AT LINE 10
+C1824|END
+C1825|A / B / END
+C1826|U / END
+C1827|U / END
+C1828|ERR CODE 54 AT LINE 30
+C1829|ERR CODE 9 AT LINE 10
+C1830|ERR CODE 9 AT LINE 10
+C1831|ERR CODE 9 AT LINE 10
+C1832|ERR CODE 42 AT LINE 10
+C1833|A / B / C / D / END
+C1834|T / U / END
+C1835|T / END
+C1836|ERR CODE 54 AT LINE 30
+C1837|ERR CODE 5; PRINT 1 then prints 1
+C1838|ERR CODE 9; PRINT 1 then prints 1
+C1839|ERR CODE 5; PRINT 1 then prints 1
+C1840|ERR CODE 5; PRINT 1 then prints 1
+C1841|machine restarts (COMX BASIC V1.03 banner); the typed P of PRINT is lost, RINT 1 gives ERR CODE 21
+C1842|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1843|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1844|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1845|ERR CODE 9; PRINT 1 then prints 1
+C1846|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1847|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1848|ERR CODE 36; PRINT 1 then prints 1
+C1849|ERR CODE 5; PRINT 1 then prints 1
+C1850|machine restarts (COMX logo screen); neither 1 nor 2 visible
+C1851|ERR CODE 62; PRINT 1 then prints 1
+C1852|ERR CODE 62; PRINT 1 then prints 1
+C1853|ERR CODE 62; PRINT 1 then prints 1
+C1854|banner COMX DOS V1.4 COPYRIGHT BY COMX - 1984 then ERR CODE 126; PRINT 1 then prints 1
+C1855|banner COMX DOS V1.4 then ERR CODE 126; PRINT 1 then prints 1
+C1856|banner COMX DOS V1.4 then ERR CODE 126; PRINT 1 then prints 1
+C1857|banner COMX DOS V1.4 then ERR CODE 126; PRINT 1 then prints 1
+C1858|catalogue of the disk shown (DOS 4, FREE BLOCK 076, 16 files); no 1 and no READY visible after it
+C1859|banner COMX DOS V1.4 then ERR CODE 126 AT LINE 10
+C1860|FORMAT 1: * ; FORMAT 2: ** ; FORMAT 3: *** (FORMAT 0 line scrolled off)
+C1861|FORMAT 5: ***** ; FORMAT 6: ****** ; FORMAT 7: .333334 (FORMAT 4 line scrolled off)
+C1862|FORMAT 9, 10, 11: .333334 right-aligned in the field, one more leading space per step (FORMAT 8 line scrolled off)
+C1863|FORMAT 15: .333334 right-aligned in 15 columns ; FORMAT 16: ERR CODE 6, format stays 15 ; FORMAT 255: ERR CODE 6, format stays 15 (FORMAT 12 line scrolled off)
+C1864|FORMAT 256: ERR CODE 6 ; FORMAT 257: ERR CODE 6 ; FORMAT -1: ERR CODE 6 ; PRINT 1/3 after each prints .333334 (first line scrolled off)
+C1865|FORMAT "3": ERR CODE 9, PRINT 1/3 prints .333334 ; FORMAT 3.5: accepted, PRINT 1/3 prints ****
+C1866|FORMAT A (A=4): **** ; FORMAT A-1: ***
+C1867|FORMAT (3): accepted, *** ; FORMAT 3,4: ERR CODE 42, format stays 3 (***)
+C1868|ERR CODE 9; PRINT 1/3 prints .333334
+C1869|with FORMAT 3: 12345 ***, 123456789 ***, 1E10 ***, "ABCDEF" ABCDEF (string not cut), .5 printed as " .5", -2 printed as " -2" (right-aligned in 3 columns) (first PRINT line scrolled off, *** shown)
+C1870|FORMAT 4: **** ; FORMAT 0: 3.14286
+C1871|FORMAT 3 then NEW then PRINT 1/3 prints .333334 (NEW restores the default format)
+C1872|ERR CODE 42; PRINT 1 then prints 1
+C1873|PRINT MEM() prints 30934 then ERR CODE 30 ; PRINT MEM(1) prints 30934 then ERR CODE 30
+C1874|ERR CODE 42; PRINT 1 then prints 1
+C1875|30935 / 61868 / 30934 / 0
+C1876|A$=MEM: ERR CODE 54 ; PRINT 1 prints 1 ; PRINT STR$(MEM) prints 30909 (25 bytes less than the start value 30934)
+C1877|after DIM A(10): 30889 ; after DIM B(100): 30484 ; DIM C$(10): ERR CODE 3, MEM stays 30484 (first MEM line scrolled off)
+C1878|30934 / with line 10 PRINT 1 stored: 30924 / after NEW: 30934
+C1879|DIM A(30000): ERR CODE 3, MEM 30934 ; DIM B(5000): ERR CODE 3, MEM 30934
+C1880|MEM 30934 ; after A$ of 50 characters: 30880 ; after B$=A$: 30826
+C1881|30908 / 30863 (MEM inside a program; 45 bytes less after DIM A(10))
+C1882|30934
+C1883|ERR CODE 62; PRINT 1 then prints 1
+C1884|ERR CODE 62; PRINT 1 then prints 1
+C1885|ERR CODE 62; PRINT 1 then prints 1
+C1886|ERR CODE 21; PRINT 1 then prints 1
+C1887|ERR CODE 21; PRINT 1 then prints 1
+C1888|ERR CODE 21; PRINT 1 then prints 1
+C1889|ERR CODE 62 AT LINE 10
+C1890|ERR CODE 21 AT LINE 10
+C1891|PRINT STR$: ERR CODE 5 ; PRINT STR$(): ERR CODE 9 ; PRINT 1 then prints 1
+C1892|ERR CODE 5; PRINT 1 then prints 1
+C1893|ERR CODE 5; PRINT 1 then prints 1
+C1894|ERR CODE 9; PRINT 1 then prints 1
+C1895|line A=7:I%=8:A$="9" gives ERR CODE 27 ; PRINT STR$(A) prints 0 (A=7 was not executed) ; PRINT STR$(I%): ERR CODE 27 ; PRINT STR$(A$): ERR CODE 54
+C1896|32767 / 32768 / 65535 / 65536 / -32768 / -32769 (all printed in full)
+C1897|.1E+11 / .1E+39 / .1E-09 / .5 / 0 / -.5
+C1898|123123 / PRINT B$ of STR$(5)+STR$(6) prints 5 (only the first part) / LEN(A$)=3
+C1899|3 (no leading space for a negative number)
+C1900|12 / 3 (PRINT STR$(3)+STR$(4) prints only 3)
+C1901|no output, no error; PRINT 1 then prints 1
+C1902|ERR CODE 42; PRINT 1 then prints 1
+C1903|ERR CODE 42; PRINT 1 then prints 1
+C1904|ERR CODE 42; PRINT 1 then prints 1
+C1905|ERR CODE 42; PRINT 1 then prints 1
+C1906|after typing line 10 TOUT the screen shows no further input (lines 20 and RUN not echoed, no READY)
+C1907|PRINT USR: ERR CODE 5 ; PRINT USR(): ERR CODE 9 ; PRINT 1 then prints 1
+C1908|ERR CODE 5; PRINT 1 then prints 1
+C1909|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1910|ERR CODE 9; PRINT 1 then prints 1
+C1911|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1912|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1913|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1914|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1915|machine restarts (banner); RINT 1 gives ERR CODE 21
+C1916|machine restarts (COMX logo screen); neither 1 nor 2 visible

@@ -32,7 +32,7 @@ SOURCES = [
      "4 KB each: v1.0 md5 9d45f1d95e832d8ce45a9dcb8cc65199, v1.1 md5 267988762dd6f041c3d1affe1b57fb7b. Identical code; "
      "33 bytes differ (the version digit at offset $0F and the character generator)."),
 ]
-LAYER = dict(id=L80, code="COMX35_80COL_layer", name="COMX-35 80-column board", kind="LAYER", author="COMX World Operations",
+LAYER = dict(id=L80, code="COMX35_80COL_layer", name="COMX-35 80-column board", kind="LAYER", author=None,
              year=1984,
              notes='The 80-column video card: an 80 x 24 text display, with no new BASIC statement.')
 POINTERS = [  # name, kind, (address, size) or fixed value, points_to, evidence
@@ -56,15 +56,20 @@ POINTERS = [  # name, kind, (address, size) or fixed value, points_to, evidence
 ]
 CTRL = "$%02X (%d)"
 # control codes whose meaning changes with the board: (code, kind, action, name, notes)
+TESTED_CODES = {2, 8, 17, 20, 129, 131, 134}  # Emma, B26-screen C1282-C1293
 CHARCODES = [
-    (2, "CONTROL", "Toggles the inverse mask.", "Inverse toggle", "In the 40-column BASIC this code prints graphic symbol 2."),
+    (2, "CONTROL", "Toggles the inverse mask.", "Inverse toggle", "While the mask is on, the codes written get bit 7 set: ABC is stored as 193-195. In the 40-column BASIC this code prints graphic symbol 2. TESTED in Emma."),
     (6, "CONTROL", "Toggles the keyword mode.", "Keyword mode toggle", "In keyword mode [[CNTL]] + [[A]] to [[Z]] type words. Not in the manual."),
     (8, "CONTROL", "Clears the screen and moves the cursor to the top left.", "Clear screen", None),
     (10, "CONTROL", "Moves the cursor down one row, scrolling at the bottom.", "Line feed", None),
     (12, "CONTROL", "Toggles the case mask (shift lock).", "Shift lock toggle", None),
     (13, "CONTROL", "Moves the cursor to column 0 of the same row.", "Carriage return", None),
-    (17, "CONTROL", "Restores the 40-column hooks.", "40 columns", None),
-    (20, "CONTROL", "Runs the built-in test.", "Self test", "The loop ends on [[CNTL]] + [[Q]]."),
+    (17, "CONTROL", "Restores the 40-column hooks.", "40 columns", "The manual gives [[CNTL]] + [[Q]] for the change from 80 to 40 columns. TESTED in Emma: PRINT CHR$(17) sends the output back to the 40-column screen, and a new CARD S4 switches the board on again. [60002] p. 4"),
+    (20, "CONTROL", "Runs the built-in test.", "Self test", "The manual gives [[CNTL]] + [[T]] for the built-in self test. TESTED in Emma: PRINT CHR$(20) starts it and the screen is filled glyph after glyph. The loop ends on [[CNTL]] + [[Q]] (INFERRED from the ROM). [60002] p. 4"),
+    (128, "CONTROL", "Moves the cursor up one row.", "Vertical tab", "As in the core layer. The direction was read from where the next characters landed in Emma."),
+    (129, "CONTROL", "Moves the cursor one column to the right.", "Cursor left", "As in the core layer: the manual calls it cursor left. The cursor does not erase."),
+    (130, "CONTROL", "Moves the cursor down one row.", "Line feed", "As in the core layer. The direction was read from where the next characters landed in Emma."),
+    (131, "CONTROL", "Moves the cursor one column to the left.", "Cursor right", "As in the core layer: the manual calls it cursor right."),
     (132, "UNUSED", None, None, "Not handled by the output routine of the board: written to the screen as a glyph."),
     (133, "UNUSED", None, None, "Not handled by the output routine of the board: written to the screen as a glyph."),
     (134, "CONTROL", "Moves one column left and writes a space.", "Delete", None),
@@ -104,16 +109,27 @@ def generate():
                                          variable_kind_id=None, notes=None, evidence=ev, operation="ADD", redefines_id=None)))
     w(row("character_mode", dict(id=MODE_80_ID, layer_id=L80, firmware_id=None, code="COLUMNS_80", name="80 columns", kind="DISPLAY",
                                  description="The display of the 80-column board; the codes listed here differ from the 40-column ones of the core layer.")))
+    listed = {x[0] for x in CHARCODES}
+    for code in range(256):
+        if code not in listed:
+            w(row("character_code", dict(id=D + 7000 + code, layer_id=L80, code=code, mode=None, mode_id=MODE_80_ID, kind="PRINTABLE",
+                                         screen_code=code, unused_behaviour=None, action=None, name=None, notes=None,
+                                         evidence="INFERRED", operation="ADD", redefines_id=None)))
+    for code in range(256):
+        w(row("screen_code", dict(id=D + 7600 + code, machine_id=c.COMX35, hardware_module_id=None, code=code, mode_id=MODE_80_ID,
+                                  glyph_code=code, inverse=0, hw_interpreted=0, hw_effect=None, name=None, selects_charset_id=None,
+                                  primary_character_code=None,
+                                  notes="Board RAM code. Codes 128-255 draw the inverse of the glyph of the code minus 128." if code == 128 else None)))
     for code, kind, action, name, notes in CHARCODES:
         w(row("character_code", dict(id=D + 7000 + code, layer_id=L80, code=code, mode=None, mode_id=MODE_80_ID, kind=kind, screen_code=None,
                                      unused_behaviour="OTHER" if kind == "UNUSED" else None,
-                                     action=action, name=name, notes=notes, evidence="INFERRED", operation="ADD",
+                                     action=action, name=name, notes=notes, evidence="TESTED" if code in TESTED_CODES else "INFERRED", operation="ADD",
                                      redefines_id=None)))
     for k, (text, res, nt) in enumerate(OPEN_QUESTIONS, start=1):
         w(row("open_question", dict(layer_id=L80, machine_id=None, position=k, question=text, resolved=res, notes=nt)))
     ts = [("ERRORS", "NOT_APPLICABLE", "The manual lists no message of the board."),
           ("KEYBOARD_CODES", "COMPLETE", "The keys of the board ([[CNTL]] + a letter), with the keyword mode, are rows of the layer."),
-          ("CHARACTER_CODES", "COMPLETE", "Only the codes whose behaviour differs from the core layer are listed, in mode COLUMNS_80; all others print the glyph of the same code.")]
+          ("CHARACTER_CODES", "COMPLETE", "All 256 codes in mode COLUMNS_80. The output routine of the board writes every code that is not a control code to the board RAM, XOR the inverse mask, and the code drawn is the code stored (INFERRED from the ROM, TESTED on a few codes).")]
     for code, status, note in ts:
         w("INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, %d, %s, %s FROM table_kind WHERE code = %s;"
           % (L80, q(status), q(note), q(code)))

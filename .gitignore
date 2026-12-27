@@ -7,6 +7,9 @@ __pycache__/
 *.db-wal
 *.db-shm
 
+# Private slash commands of the chats (local only, never in the repository)
+.claude/
+
 # Site previews (local only)
 _preview/
 

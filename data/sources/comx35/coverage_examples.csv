@@ -1,0 +1,452 @@
+example_id,entry,layer,title,code,expected_result,source_id,emma_result,evidence_to_set
+1,PRINT,COMX35_V100_core,Print a string,"PR ""HI COMX-35""",HI COMX-35,500002,HI COMX-35 Case C1387.,TESTED
+2,GOTO,COMX35_V100_core,Computed branch,GOTO 100*(A-B),,500002,ERR CODE 46 Case C1388.,TESTED
+3,DEFINT,COMX35_V100_core,Four integer variables,DEFINT D,,500002,"READY, no output Case C1389.",TESTED
+4,END,COMX35_V100_core,Stop the program,"10 PRINT 1
+20 END
+30 PRINT 2",1,,1 Case C1390.,TESTED
+5,EXIT,COMX35_V100_core,Leave a subroutine,"10 GOSUB 100
+20 END
+100 EXIT 20",,,"no output, READY Case C1391.",TESTED
+6,FOR...TO...STEP,COMX35_V100_core,Count to three,"10 FOR I=1 TO 3
+20 PRINT I
+30 NEXT I","Prints 1, 2 and 3, one per line (spacing of the numbers not checked)",,"1 / 2 / 3, one per line Case C1392.",TESTED
+7,NEXT,COMX35_V100_core,Close a loop,"10 FOR I=1 TO 2
+20 PRINT I
+30 NEXT I","1
+2",,1 / 2 Case C1393.,TESTED
+8,GOSUB,COMX35_V100_core,Call a subroutine,"10 GOSUB 100
+20 END
+100 PRINT ""SUB""
+110 RETURN",SUB,,SUB Case C1394.,TESTED
+9,RETURN,COMX35_V100_core,Come back,"10 GOSUB 100
+20 PRINT ""BACK""
+30 END
+100 RETURN",BACK,,BACK Case C1395.,TESTED
+10,IF...THEN,COMX35_V100_core,Several statements after the condition,"IF A$ = ""LIST"" LET B=3 : GOTO 100",,500002,ERR CODE 54 Case C1396.,TESTED
+11,WAIT,COMX35_V100_core,Short pause,WAIT(100),,,"READY, no output Case C1397.",TESTED
+12,CLD,COMX35_V100_core,Clear strings and arrays,"LET A$=""X""
+CLD",,,"READY, no output (after LET A$=""X"") Case C1398.",TESTED
+13,CLS,COMX35_V100_core,Clear the screen,CLS,,,"READY, screen cleared Case C1399.",TESTED
+14,CPOS,COMX35_V100_core,Place the cursor,"CPOS(5,10)
+PRINT ""X""",,,"CPOS(5,10) moves the cursor down (blank lines), PRINT ""X"" prints X; no error Case C1400.",TESTED
+15,EDIT,COMX35_V100_core,Edit a line,EDIT 10,,,"no line 10 in memory: screen shows "" EDIT 10"" in the edit line, no error and no READY Case C1401.",TESTED
+16,EOD,COMX35_V100_core,End of data,EOD,,,prints @441A (hex marker shown as a block) Case C1402.,TESTED
+17,EOP,COMX35_V100_core,End of program,EOP,,,prints @4411 Case C1403.,TESTED
+18,FORMAT,COMX35_V100_core,Field of six,"FORMAT 6
+PRINT 12",,,"PRINT 12 after FORMAT 6 prints ""    12"" (right-aligned in 6 columns) Case C1404.",TESTED
+19,LIST,COMX35_V100_core,List a range,"LIST 10,30",,,"no output (no program), READY Case C1405.",TESTED
+20,NEW,COMX35_V100_core,Erase the program,NEW,,,"READY, no output Case C1406.",TESTED
+21,RENUMBER,COMX35_V100_core,Renumber by ten,RENUMBER,,,"prints ""0 COMP BR"" then READY (no program in memory) Case C1407.",TESTED
+22,RUN,COMX35_V100_core,Run the program,"10 PRINT 1
+RUN",1,,1 Case C1408.,TESTED
+23,TRACE,COMX35_V100_core,Trace on,TRACE 1,,,"READY, no output Case C1409.",TESTED
+24,DEFUS,COMX35_V100_core,Move the user space,DEFUS @4800,,,"READY, no output Case C1410.",TESTED
+25,DEG,COMX35_V100_core,Degrees,"DEG
+PRINT SIN(90)",1,,1 Case C1411.,TESTED
+26,RAD,COMX35_V100_core,Radians,"RAD
+PRINT SIN(0)",0,,0 Case C1412.,TESTED
+27,DIM,COMX35_V100_core,Array of ten elements,"10 DIM A(10)
+20 LET A(1)=5
+30 PRINT A(1)",5,,5 Case C1413.,TESTED
+28,FIXED,COMX35_V100_core,Two decimals,"FIXED 2
+PRINT 3.14159",3.14,,3.14 Case C1414.,TESTED
+29,REM,COMX35_V100_core,Comment,"10 REM THE NEXT LINE PRINTS 1
+20 PRINT 1",1,,1 Case C1415.,TESTED
+30,DATA,COMX35_V100_core,Mixed items,"DATA 2*A, A$(1), ""HELLO"", B",,500002,"READY, no output, no error (DATA in direct mode) Case C1416.",TESTED
+31,READ,COMX35_V100_core,Read data,"10 READ A
+20 PRINT A
+30 DATA 5",5,,5 Case C1417.,TESTED
+32,RESTORE,COMX35_V100_core,Read again,"10 READ A
+20 RESTORE
+30 READ B
+40 PRINT A;B
+50 DATA 5",55,,55 Case C1418.,TESTED
+33,INPUT,COMX35_V100_core,Read a number,"10 INPUT A
+20 PRINT A",,,prints the prompt ? and waits for input Case C1419.,TESTED
+34,LET,COMX35_V100_core,Hexadecimal and decimal values,LET B=#F8: C=@1F3,,500002,ERR CODE 27 Case C1420.,TESTED
+35,POKE,COMX35_V100_core,With hexadecimal values,"POKE (@1F23, #FF)",,500002,"READY, no output, no error Case C1421.",TESTED
+36,ABS,COMX35_V100_core,Absolute value,PRINT ABS(-5),5,,5 Case C1422.,TESTED
+37,SGN,COMX35_V100_core,Sign,PRINT SGN(-5),-1,,-1 Case C1423.,TESTED
+38,SIN,COMX35_V100_core,Sine in radians,PRINT SIN(0),0,,0 Case C1424.,TESTED
+39,COS,COMX35_V100_core,Cosine in radians,PRINT COS(0),1,,1 Case C1425.,TESTED
+40,ATN,COMX35_V100_core,Arctangent,PRINT ATN(1),.785399,,.785399 Case C1426.,TESTED
+41,EXP,COMX35_V100_core,e squared,PRINT EXP(6/3),7.38906,500002,7.38906 Case C1427.,TESTED
+42,LOG,COMX35_V100_core,Natural logarithm,PRINT LOG(1),0,,0 Case C1428.,TESTED
+43,SQR,COMX35_V100_core,Square root,PRINT SQR(16),4,,4 Case C1429.,TESTED
+44,INT,COMX35_V100_core,Integer part,PRINT INT(3.7),3,,3 Case C1430.,TESTED
+45,INUM,COMX35_V100_core,Rounding to integer,PRINT INUM(3.7),4,,4 Case C1431.,TESTED
+46,FNUM,COMX35_V100_core,Rounding to floating point,PRINT FNUM(3.7),4,,4 Case C1432.,TESTED
+47,MOD,COMX35_V100_core,Remainder,"PRINT MOD(7,3)",1,,1 Case C1433.,TESTED
+48,PI,COMX35_V100_core,The constant,PRINT PI,3.14159,,3.14159 Case C1434.,TESTED
+49,RND,COMX35_V100_core,Random fraction,PRINT RND,,,.59848 (value after start; not checked for repeatability) Case C1435.,TESTED
+50,RND,COMX35_V100_core,Random integer,PRINT RND(6),,,4 (value after start; not checked for repeatability) Case C1436.,TESTED
+51,PEEK,COMX35_V100_core,Read a byte,PRINT PEEK(@4200),80,,80 Case C1437.,TESTED
+52,USR,COMX35_V100_core,Call and use the result,PRINT USR(@4400),,,no output and no READY after the command (the machine runs the code at $4400) Case C1438.,TESTED
+53,ASC,COMX35_V100_core,Code of a character,"LET A$=""A""
+PRINT ASC(A$)",65,,65 Case C1439.,TESTED
+54,CHR$,COMX35_V100_core,Three characters,"PRINT CHR$(#41,#42,#43)",ABC,500002,ABC Case C1440.,TESTED
+55,FVAL,COMX35_V100_core,Evaluate a string,"10 LET A$=""2*3""
+20 PRINT FVAL(A$)",6,,6 Case C1441.,TESTED
+56,LEN,COMX35_V100_core,Length of a string,"LET A$=""HELLO""
+PRINT LEN(A$)",5,,5 Case C1442.,TESTED
+57,MID$,COMX35_V100_core,Part of a string,"LET A$=""HELLO""
+PRINT MID$(A$,2,3)",ELL,,ELL Case C1443.,TESTED
+58,STR$,COMX35_V100_core,Number to string,PRINT STR$(12),,,12 Case C1444.,TESTED
+59,TAB,COMX35_V100_core,Move the cursor,"PRINT TAB(10);""X""",,,X printed after 10 spaces (column 11) Case C1445.,TESTED
+60,MEM,COMX35_V100_core,Free memory,PRINT MEM,,,30934 Case C1446.,TESTED
+61,KEY,COMX35_V100_core,Test a key,IF KEY=65 THEN GOTO 100,,500002,"READY, no output, no error Case C1447.",TESTED
+62,+,COMX35_V100_core,Sum of numbers,PRINT 2+3,5,,5 Case C1448.,TESTED
+63,+,COMX35_V100_core,Joining strings,"LET A$=""AB""+""CD""
+PRINT A$",ABCD,,ABCD Case C1449.,TESTED
+64,-,COMX35_V100_core,Subtraction,PRINT 7-2,5,,5 Case C1450.,TESTED
+65,-,COMX35_V100_core,Unary minus,PRINT -4+1,-3,,-3 Case C1451.,TESTED
+66,*,COMX35_V100_core,Product,PRINT 6*7,42,,42 Case C1452.,TESTED
+67,/,COMX35_V100_core,Quotient,PRINT 7/2,3.5,,3.5 Case C1453.,TESTED
+68,^,COMX35_V100_core,Power,PRINT 2^3,7.99999,,7.99999 Case C1454.,TESTED
+69,AND,COMX35_V100_core,Logical AND,PRINT 12 AND 10,8,,8 Case C1455.,TESTED
+70,OR,COMX35_V100_core,Logical OR,PRINT 12 OR 10,14,,14 Case C1456.,TESTED
+71,XOR,COMX35_V100_core,Logical XOR,PRINT 12 XOR 10,6,,6 Case C1457.,TESTED
+72,NOT,COMX35_V100_core,Logical NOT,PRINT NOT(0),255,,255 Case C1458.,TESTED
+73,=,COMX35_V100_core,Numbers,IF 3=3 THEN PRINT 1,1,,1 Case C1459.,TESTED
+74,=,COMX35_V100_core,Strings,"LET A$=""X""
+IF A$=""X"" THEN PRINT 1",1,,1 Case C1460.,TESTED
+75,<>,COMX35_V100_core,Numbers,IF 3<>4 THEN PRINT 1,1,,1 Case C1461.,TESTED
+76,<>,COMX35_V100_core,Strings,"LET A$=""X""
+IF A$<>""Y"" THEN PRINT 1",1,,1 Case C1462.,TESTED
+77,>,COMX35_V100_core,Greater than,IF 4>3 THEN PRINT 1,1,,1 Case C1463.,TESTED
+78,<,COMX35_V100_core,Less than,IF 3<4 THEN PRINT 1,1,,1 Case C1464.,TESTED
+79,>=,COMX35_V100_core,Greater or equal,IF 4>=4 THEN PRINT 1,1,,1 Case C1465.,TESTED
+80,<=,COMX35_V100_core,Less or equal,IF 4<=4 THEN PRINT 1,1,,1 Case C1466.,TESTED
+81,( ),COMX35_V100_core,Parentheses change the order,PRINT (2+3)*4,20,,20 Case C1467.,TESTED
+82,CALL,COMX35_V100_core,Call machine code,CALL @4400,,,ERR CODE 5 Case C1468.,TESTED
+83,TIME,COMX35_V100_core,Set the alarm,TIME(500),,,"READY, no output Case C1469.",TESTED
+84,TIMOUT,COMX35_V100_core,Set the alarm subroutine,TIMOUT(1000),,500002,"READY, no output Case C1470.",TESTED
+85,PSAVE,COMX35_V100_core,Save the program,PSAVE,,,"Emma opens the dialog ""Select the WAV file to save"" (cassette output) and waits; no READY Case C1471.",TESTED
+86,PLOAD,COMX35_V100_core,Load a program,PLOAD,,,"PLOAD typed, no READY: waits for the tape signal Case C1472.",TESTED
+87,DSAVE,COMX35_V100_core,Save the data,DSAVE,,,"Emma opens the dialog ""Select the WAV file to save"" (cassette output) and waits; no READY Case C1473.",TESTED
+88,DLOAD,COMX35_V100_core,Load the data,DLOAD,,,"DLOAD typed, no READY: waits for the tape signal Case C1474.",TESTED
+89,TOUT,COMX35_V100_core,Direct command,TOUT,,,"READY, no output Case C1475.",TESTED
+90,DOS,COMX35_V100_core,Without the card,DOS,,,ERR CODE 62 Case C1476.,TESTED
+91,POUT,COMX35_V100_core,Without the card,POUT,,,ERR CODE 62 Case C1477.,TESTED
+92,VOLUME,COMX35_V100_core,Volume 10,VOLUME(10),,,"READY, no output Case C1478.",TESTED
+93,MUSIC,COMX35_V100_core,Play a note,"MUSIC(1,4,10)",,,"READY, no output Case C1479.",TESTED
+94,TONE,COMX35_V100_core,Continuous tone,"TONE(64,4,10)",,,"READY, no output Case C1480.",TESTED
+95,NOISE,COMX35_V100_core,Noise,"NOISE(4,10)",,,"READY, no output Case C1481.",TESTED
+96,COLOR,COMX35_V100_core,Select a colour,"COLOR(3)
+PRINT ""X""",,,"text colour changes to blue (READY, the prompt and the printed X); X printed; no error Case C1482.",TESTED
+97,SCREEN,COMX35_V100_core,Select the background,SCREEN(2),,,screen colour changes to bright green; no error Case C1483.,TESTED
+98,CTONE,COMX35_V100_core,Colour-tone mode,CTONE(1),,,text colour changes to grey; no error Case C1484.,TESTED
+99,SHAPE,COMX35_V100_core,Redefine a character,"SHAPE(65,""FF818181818181FF81"")",,,"READY, no error; the glyph of character 65 (A) is redefined: every A on the screen changes shape Case C1485.",TESTED
+100,DOS CAT,COMX35_DOS_layer,Catalogue of drive 2,DOS CAT /2,The catalogue of the disk in the second drive.,550004,"COPYRIGHT BY COMX - 1984, DISK NAME : F&M-H SW 29-08-07, FREE BLOCK 000, DBL SIDES, 13 files (BOOT, MONITOR, F&M BASIC ... WILLEKEURIGE 3HOEK). Case C1486.",TESTED
+101,DOS SAVE,COMX35_DOS_layer,Save a test program in drive 1,"10 PRINT""DIT IS EEN TEST""
+DOS SAVE,""TEST""/1
+DOS CAT","TEST appears in the catalogue as BAS, 1 block.",550004,"differs: the catalogue (DISK NAME : DOS 4, FREE BLOCK 075, 16 files) has no TEST entry. Case C1487.",differs
+102,DOS SAVE,COMX35_DOS_layer,Save a program with a machine-code part,"DOS SAVE,""EET EEN WURM"",@4400",Listed as B&A in the catalogue.,550004,"DOS V1.4 banner, READY, no error (catalogue not read afterwards). Case C1488.",TESTED
+103,DOS REN,COMX35_DOS_layer,Rename a game,"DOS REN,""SPEL"",""EET EEN WURM""",,550004,ERR CODE 130 (no file SPEL on the disk of the run). Case C1489.,TESTED
+104,DOS CAT,COMX35_DOS_layer,Catalogue of the master disk,DOS CAT,"DISK NAME : MASTER, free blocks, then the list of the files.",500006,"differs: DISK NAME : DOS 4 29-08-07, FREE BLOCK 074, DBL SIDES, 16 files (BOOT INIT DEMO LOCK UNLOCK COPY HELP MERGE DISKCOPY FILECOPY F&M COPYDUB F&M LOCK F&M UNLOCK F&M DISKMONITOR F&M INIT STARTUP): the name MASTER depends on the disk. Case C1490.",differs
+105,DOS SAVE,COMX35_DOS_layer,Save a BASIC program,"DOS SAVE,""NEW PROGRAM""",The program is stored under the name NEW PROGRAM.,500006,"DOS V1.4 banner, READY, no error. Case C1491.",TESTED
+106,DOS SAVE,COMX35_DOS_layer,Save an assembler program,"DOS SAVE,""GAME"",@4400,@6000",,500006,"DOS V1.4 banner, READY, no error. Case C1492.",TESTED
+107,DOS SAVE,COMX35_DOS_layer,Save a Forth program,"DOS SAVE,""SCREEN 1"",F",,500006,"DOS V1.4 banner, READY, no error. Case C1493.",TESTED
+108,DOS SAVE,COMX35_DOS_layer,Save assembler and BASIC,"DOS SAVE,""SOURCE"",@5000",,500006,ERR CODE 122. Case C1494.,TESTED
+109,DOS SAVE,COMX35_DOS_layer,Save a binary file,"DOS SAVE,""FILE.OBJ"",@5000,@9000,B",,500006,"DOS V1.4 banner, READY, no error. Case C1495.",TESTED
+110,DOS LOAD,COMX35_DOS_layer,Load a program,"DOS LOAD,""DEMO""",,500006,"DOS V1.4 banner, READY, no error. Case C1496.",TESTED
+111,DOS RUN,COMX35_DOS_layer,Run a program,"DOS RUN,""COMX""",,500006,ERR CODE 130. Case C1497.,TESTED
+112,DOS URUN,COMX35_DOS_layer,Start the format utility,"DOS URUN,""INIT""",INSERT FORMAT DISK THEN PRESS ANY KEY,500006,INSERT FORMAT DISK THEN PRESS ANY KEY (as expected). Case C1498.,TESTED
+113,DOS DEL,COMX35_DOS_layer,Delete a file,"DOS DEL,""COPY""",,500006,ERR CODE 107. Case C1499.,TESTED
+114,DOS REN,COMX35_DOS_layer,Rename a file,"DOS REN,""DEMO"",""DEMONSTRATION""",,500006,ERR CODE 130. Case C1500.,TESTED
+115,DOS NEW,COMX35_DOS_layer,Reinitialise,DOS NEW,,500006,"DOS V1.4 banner, READY, no error. Case C1501.",TESTED
+116,DOS CREATE,COMX35_DOS_layer,Two text files,"DOS CREATE,*1,""COMX""
+DOS CREATE,*2,""COMX 35"",/R(3)/2",A sequential file on drive 1 and a random-access file with records of 3 bytes on drive 2.,500006,"The first CREATE gives no error; the second (DOS CREATE,*2,""COMX 35"",/R(3)/2) gives ERR CODE 122. Case C1502.",TESTED
+117,DOS OPEN,COMX35_DOS_layer,Open the two files,"DOS OPEN,*1,""COMX""
+DOS OPEN,*2,""COMX 35""/2",,500006,The first OPEN gives no error; the second gives ERR CODE 130. Case C1503.,TESTED
+118,DOS CLOSE,COMX35_DOS_layer,Close the two files,"DOS CLOSE,*1
+DOS CLOSE,*2",,500006,"ERR CODE 133 for DOS CLOSE,*1 and for DOS CLOSE,*2 (files not open). Case C1504.",TESTED
+119,DOS WRITE,COMX35_DOS_layer,"Write five names, ages and jobs","10 REM ** DEMO PROGRAM **
+15 DIM B(5)
+20 FOR I=1 TO 5
+30 INPUT ""NAME "";A$(I)
+40 INPUT ""AGE "";B(I)
+50 INPUT ""JOB "";C$(I)
+60 NEXT I
+70 DOS CREATE,*1,""DEMO""
+80 DOS WRITE,*1,A$(5),B(5),C$(5)
+90 DOS CLOSE,*1","The file DEMO holds the five names, then the five ages, then the five jobs.",500006,,
+120,DOS WRALT,COMX35_DOS_layer,Write alternately,"DOS WRALT,*1,A$(5),B(5),C$(5)","Name 1, age 1, job 1, name 2, ...",500006,ERR CODE 133 (file not open). Case C1506.,TESTED
+121,DOS READ,COMX35_DOS_layer,Read ten names,"10 REM DEMO PROGRAM
+20 DOS OPEN,*1,""DEMO""
+30 DOS READ,*1,Y$(10)
+40 DOS CLOSE,*1
+50 FOR H=1 TO 10
+60 PRINT Y$(H)
+70 NEXT H
+80 END",The ten names in the file.,500006,,
+122,DOS RDALT,COMX35_DOS_layer,Read alternately,"10 DOS OPEN,*1,""DEMO""
+20 DOS RDALT,*1,A$(5),B(5),C$(5)
+30 DOS CLOSE,*1",,500006,,
+123,DOS APPF,COMX35_DOS_layer,Append five names,"DOS APPF,*1,""DEMO""
+DOS WRITE,*1,Y$(5)
+DOS CLOSE,*1",,500006,"DOS APPF,*1,""DEMO"": no error; DOS WRITE,*1,Y$(5): ERR CODE 135; DOS CLOSE,*1: no error. Case C1509.",TESTED
+124,DOS PUTRD,COMX35_DOS_layer,Read only the sixth record,"30 P=54
+40 DOS PUTRD,*1,P
+50 DOS READ,*1,T$(1)",EDWARD (with the names of the example),500006,,
+125,DOS PUTWR,COMX35_DOS_layer,Update the third record,"30 P=2*9
+40 DOS PUTWR,P
+50 S$(1)=""CONNORS""
+60 DOS WRITE,*1,S$(1)",THOMAS becomes CONNORS in the file with records of 9 bytes.,500006,,
+126,CARD,COMX35_EXPBOX_layer,Select slot 1 and test the card,CARD S1,"The card in slot 1 is the current card; its self test can then be run. With all cards out, the answer is EMPTY SLOT and a high-pitched sound.",570002,"BOX firmware V1.00: no message, no error, READY. Case C1512.",TESTED: no output on the screen
+127,CARD,COMX35_EXPBOX_layer,Move 256 bytes from $4400 to $5000,"POKE 48965,68
+POKE 48966,0
+POKE 48967,80
+POKE 48968,0
+POKE 48969,1
+POKE 48970,0
+CARD M",The 256 bytes at $4400 are copied to $5000. High byte first at $BF45-$BF4A.,570002,"differs: every POKE 48965..48970 gives ERR CODE 5 (address not accepted as written), then CARD M prints O.K. Case C1513.",differs
+128,AUTO,COMX35_FM_V200_layer,Numbering from 6 in steps of 3,"AUTO 6,3","The computer shows the line numbers 6, 9, 12 and so on.",590002,"AUTO 6,3 prints the first line number 6 and waits for the line text (the following numbers 9 and 12 were not typed) On F&M BASIC V2.00 loaded with -s. Case C1928.",TESTED
+129,POINT,COMX35_FM_V200_layer,Read the screen,"CPOS (0,0) : PRINT ""A""
+CPOS (0,0)
+PRINT CHR$ (POINT (0,0))","The A that is at 0,0.",590002,"prints the A that was written at position 0,0 On F&M BASIC V2.00 loaded with -s. Case C1929.",TESTED
+130,ALPHA,COMX35_FM_V200_layer,Sort words with their partners,"10 A$(1)=""FIETS"" : B$(1)=""BEL""
+20 A$(2)=""HUIS"" : B$(2)=""DEUR""
+30 A$(3)=""AUTO"" : B$(3)=""MAAT""
+40 ALPHA A$/B$
+50 FOR X=1 TO 3
+60 PRINT A$(X),B$(X)
+70 NEXT","A$ comes out in alphabetical order (AUTO, FIETS, HUIS) and each word of B$ stays with its partner (the BEL belongs to the FIETS).",590002,AUTO MAAT / FIETS BEL / HUIS DEUR: A$ sorted and B$ moved with it On F&M BASIC V2.00 loaded with -s. Case C1930.,TESTED
+131,SET,COMX35_FM_V200_layer,Pick a random name,"10 X=INT(RND(5)+1)
+20 SET(X)
+30 READ A$
+40 PRINT A$
+50 DATA ""MARCEL"",""FRANK"",""JOOP"",""PIET"",""JAN""",One of the five names is printed.,590002,prints one of the five names (JAN in this run) On F&M BASIC V2.00 loaded with -s. Case C1931.,TESTED
+132,TYP,COMX35_FM_V200_layer,Read all the data,"10 X=TYP
+20 IF X=1 READ A : PRINT A
+30 IF X=2 READ A$ : PRINT A$
+40 IF X=3 PRINT ""GEEN DATA MEER!"" : END
+50 GOTO 10
+60 DATA ""STRING"",4,""AAP""","Prints STRING, 4, AAP and then GEEN DATA MEER!.",590002,STRING / 4 / AAP / GEEN DATA MEER! On F&M BASIC V2.00 loaded with -s. Case C1932.,TESTED
+133,BAUD,COMX35_V104_layer,Wait for the speed signal,BAUD,No signal on the line: the statement waits and `READY` does not return (TESTED on the Emma 02).,510102,"Waits: only the command is echoed, READY does not return (no serial signal). Case C1514.",TESTED
+134,LIST,COMX35_V100_core,List the whole program,"10 PRINT ""A""
+20 PRINT ""B""
+LIST",The two program lines.,,"LIST prints 10 PRINT ""A"" and 20 PRINT ""B""; RUN prints A then B Case C1515.",TESTED
+135,LIST,COMX35_V100_core,List from line 20,"10 PRINT ""A""
+20 PRINT ""B""
+LIST 20",Line 20 only.,,LIST 20 prints line 20 only; RUN prints A then B Case C1516.,TESTED
+136,RUN,COMX35_V100_core,Run from line 20,"10 PRINT ""A""
+20 PRINT ""B""
+RUN 20",B,,RUN 20 prints B; RUN prints A then B Case C1517.,TESTED
+137,TRACE,COMX35_V100_core,Run with converted branches,"10 GOTO 30
+20 PRINT ""A""
+30 PRINT ""B""
+RUN +",B,,RUN + prints B (no trace output visible); RUN prints B Case C1518.,TESTED
+138,LET,COMX35_V100_core,Input a string,"10 INPUT ""NAME"" A$
+20 PRINT A$
+RUN",The name typed is printed back.,,prints NAME? and waits for input Case C1519.,TESTED
+139,POKE,COMX35_V100_core,Assign a string,"10 LET A$=""HELLO""
+20 PRINT A$
+RUN",HELLO,,HELLO Case C1520.,TESTED
+140,PSAVE,COMX35_V104_layer,Save a program through the serial line,PSAVE,,,"READY returns at once, no error (the serial stream is written: C1362). Case C1521.",TESTED
+141,PLOAD,COMX35_V104_layer,Load a program through the serial line,PLOAD,,,Waits: no READY (no serial signal). Case C1522.,TESTED
+142,DSAVE,COMX35_V104_layer,Save the data through the serial line,DSAVE,,,"READY returns at once, no error. Case C1523.",TESTED
+143,DLOAD,COMX35_V104_layer,Load the data through the serial line,DLOAD,,,Waits: no READY (no serial signal). Case C1524.,TESTED
+144,DOS GETRD,COMX35_DOS_layer,Read the read pointer of a file,"DOS GETRD,*1,P",,,ERR CODE 133 (file not open). Case C1525.,TESTED
+145,DOS GETWR,COMX35_DOS_layer,Read the write pointer of a file,"DOS GETWR,*1,P",,,ERR CODE 133 (file not open). Case C1526.,TESTED
+146,USB NVSAVE,COMX35_SUPERBOARD_layer,Save the non-volatile memory,USB NVSAVE,,,prints OVERWRITE FILE(Y/N) ? and waits for a key Case C1546.,TESTED
+147,USB SYSSAVE,COMX35_SUPERBOARD_layer,Save the system settings,USB SYSSAVE,,,"READY, no message Case C1547.",TESTED
+148,USB PSAVE,COMX35_SUPERBOARD_layer,Save the program to a file,"USB PSAVE,""TEST""",,,"READY, no message (no program in memory) Case C1548.",TESTED
+149,USB PSAVE,COMX35_SUPERBOARD_layer,Save a block of memory to a file,"USB PSAVE,""BLOCK"",@4400,@44FF",,,"READY, no message (file written in the USB directory; the directory is restored before each case) Case C1549.",TESTED
+150,USB NVLOAD,COMX35_SUPERBOARD_layer,Load the non-volatile memory,USB NVLOAD,,,"READY, no message Case C1550.",TESTED
+151,USB SYSLOAD,COMX35_SUPERBOARD_layer,Load the system settings,USB SYSLOAD,,,"READY, no message Case C1551.",TESTED
+152,USB PLOAD,COMX35_SUPERBOARD_layer,Load a program from a file,"USB PLOAD,""TEST""",,,"FILE NOT FOUND IN DIRECTORY, READY (no TEST file on a clean directory) Case C1552.",TESTED
+153,USB PLOAD,COMX35_SUPERBOARD_layer,Load a binary file at an address,"USB PLOAD,""BLOCK"",@4400,B",,,"FILE NOT FOUND IN DIRECTORY, READY Case C1553.",TESTED
+154,USB DSAVE,COMX35_SUPERBOARD_layer,Save the data to a file,"USB DSAVE,""DATA""",,,"NO DATA TO SAVE, READY Case C1554.",TESTED
+155,USB DLOAD,COMX35_SUPERBOARD_layer,Load the data from a file,"USB DLOAD,""DATA""",,,"FILE NOT FOUND IN DIRECTORY, READY Case C1555.",TESTED
+156,USB CAT,COMX35_SUPERBOARD_layer,Show the catalogue,USB CAT,,,"DIRECTORY : COMX, list of 18 entries or more (DIR entries B2B DEMO DISKS EDUCATIEF ... USB FW, 80COLUMN.1.0 BAK, 80COLUMN.1.1 BAK, COMX.1.04_HSDC.1... BAK) and the prompt <KEY=MORE Q=QUIT> Case C1556.",TESTED
+157,USB CD,COMX35_SUPERBOARD_layer,Change to a directory,"USB CD,""GAMES""",,,"READY, no message (GAMES exists in the directory) Case C1557.",TESTED
+158,USB RTCFT,COMX35_SUPERBOARD_layer,Set the real-time clock option,USB RTCFT (1),,,"READY, no message Case C1558.",TESTED
+159,USB RTCPC,COMX35_SUPERBOARD_layer,Show the real-time clock settings,USB RTCPC,,,"READY, no message Case C1559.",TESTED
+160,USB VER,COMX35_SUPERBOARD_layer,Show the firmware version,USB VER,,,"prints SUPER BOARD V1.2 BUILD 201, (c) 21/01/17 / HW DESIGN: ED KEEFE / SW DESIGN: MARCEL VAN TONGEREN, READY Case C1560.",TESTED
+161,USB MKDIR,COMX35_SUPERBOARD_layer,Create a directory,"USB MKDIR,""GAMES""",,,"COULD NOT CREATE DIRECTORY (GAMES already exists), READY Case C1561.",TESTED
+162,USB RMDIR,COMX35_SUPERBOARD_layer,Remove a directory,"USB RMDIR,""GAMES""",,,"COULD NOT DELETE DIRECTORY, READY Case C1562.",TESTED
+163,USB DEL,COMX35_SUPERBOARD_layer,Delete a file,"USB DEL,""TEST""",,,"READY, no message Case C1563.",TESTED
+164,USB OLD,COMX35_SUPERBOARD_layer,Recover the program after NEW,USB OLD,,,"READY, no message Case C1564.",TESTED
+165,USB CLOCK,COMX35_SUPERBOARD_layer,Switch the clock display on,USB CLOCK (1),,,a clock 03:45:36 appears at the top right of the screen; READY Case C1565.,TESTED
+166,USB DCHAR,COMX35_SUPERBOARD_layer,Choose the character set,USB DCHAR (1),,,"READY, no message; the screen text changes appearance (dotted underline: double-character mode) Case C1566.",TESTED
+167,USB CHAR,COMX35_SUPERBOARD_layer,Select the character display,USB CHAR (1),,,"READY, no message; the text switches to lower case (ready, usb char (1)) Case C1567.",TESTED
+168,USB JOY,COMX35_SUPERBOARD_layer,Read joystick 1,"10 A=USB JOY(1)
+20 PRINT A
+RUN",A number that depends on the joystick.,,0 Case C1568.,TESTED
+169,USB LINE,COMX35_SUPERBOARD_layer,Use the COMX line editor,USB LINE,,,"READY, no message; the cursor prompt returns to the : Case C1569.",TESTED
+170,USB LINE,COMX35_SUPERBOARD_layer,Draw a line,"USB LINE (0,0,1,50,30)",,,"READY, no visible line drawn, no message Case C1570.",TESTED
+171,USB SCREEN,COMX35_SUPERBOARD_layer,Use the F&M screen editor,USB SCREEN,,,the screen is cleared; only READY and the cursor are shown Case C1571.,TESTED
+172,USB SCREEN,COMX35_SUPERBOARD_layer,Set the start-up background colour,USB SCREEN (2),,,the screen colour changes to bright green; READY Case C1572.,TESTED
+173,USB LOGOTUNE,COMX35_SUPERBOARD_layer,Switch the start-up tune off,USB LOGOTUNE (0),,,"READY, no message Case C1573.",TESTED
+174,USB GO,COMX35_SUPERBOARD_layer,Go back to 40 columns,USB GO40,,,"READY, no message Case C1574.",TESTED
+175,USB GO,COMX35_SUPERBOARD_layer,Switch to the 80-column card,USB GO80,,,"80 COLUMN CARD NOT FOUND, READY Case C1575.",TESTED
+176,USB BOOTMSG,COMX35_SUPERBOARD_layer,Switch the start-up message off,USB BOOTMSG (0),,,"READY, no message Case C1576.",TESTED
+177,USB SYSDEF,COMX35_SUPERBOARD_layer,Restore the system defaults,USB SYSDEF,,,"READY, no message Case C1577.",TESTED
+178,USB DATE,COMX35_SUPERBOARD_layer,Read the date,"10 A$=USB DATE
+20 PRINT A$
+RUN",The current date of the clock.,,27/12/26 (the date of the host) Case C1578.,TESTED
+179,USB DATE,COMX35_SUPERBOARD_layer,Set the date,"USB DATE,""2026-12-13""",,,"INCORRECT DATE OR TIME FORMAT, READY Case C1579.",TESTED
+180,USB TIMEPM,COMX35_SUPERBOARD_layer,Set the time in the afternoon,"USB TIMEPM,""03:30""",,,"INCORRECT DATE OR TIME FORMAT, READY Case C1580.",TESTED
+181,USB TIMEAM,COMX35_SUPERBOARD_layer,Set the time in the morning,"USB TIMEAM,""09:15""",,,"INCORRECT DATE OR TIME FORMAT, READY Case C1581.",TESTED
+182,USB TIME,COMX35_SUPERBOARD_layer,Read the time,"10 A$=USB TIME
+20 PRINT A$
+RUN",The current time of the clock.,,03:59:52 Case C1582.,TESTED
+183,USB TIME,COMX35_SUPERBOARD_layer,Set the time,"USB TIME,""15:30""",,,"INCORRECT DATE OR TIME FORMAT, READY Case C1583.",TESTED
+184,USB NVPOKE,COMX35_SUPERBOARD_layer,Poke a byte into the non-volatile memory,"USB NVPOKE (100,65)",,,"NVPOKE OR NVSTART ADDRESS OUT OF NVRAM RANGE, READY Case C1584.",TESTED
+185,USB PPOKE,COMX35_SUPERBOARD_layer,Poke a byte into the program memory,"USB PPOKE (17408,65)",,,"an A appears at the top left of the screen; READY, no message Case C1585.",TESTED
+186,USB CPOKE,COMX35_SUPERBOARD_layer,Poke a character byte by address,"USB CPOKE (0,255)",,,the screen fills with horizontal cyan lines (the glyph of character 0 is changed); READY Case C1586.,TESTED
+187,USB CPOKE,COMX35_SUPERBOARD_layer,Poke a character byte by character and line,"USB CPOKE (65,3,255)",,,"READY, no message Case C1587.",TESTED
+188,USB HELP,COMX35_SUPERBOARD_layer,Show the help,USB HELP,,,"prints the help text: USB HELP, ""COMMAND""<STR>, definitions ([] optional parameter, <> valid values), examples with USB PLOAD and USB CHAR, and how to ask for help on a command; READY Case C1588.",TESTED
+189,USB INP,COMX35_SUPERBOARD_layer,Read an input port,"10 A=USB INP(3)
+20 PRINT A
+RUN",The byte read from the port.,,0 Case C1589.,TESTED
+190,USB OUT,COMX35_SUPERBOARD_layer,Write to an output port,"USB OUT (5,1)",,,"READY, no message Case C1590.",TESTED
+191,USB HISTORY,COMX35_SUPERBOARD_layer,Show the command history,USB HISTORY,,,"prints the previous commands typed (CPOS(0,0):CLS and USB HISTORY); READY Case C1591.",TESTED
+192,USB SYSDISP,COMX35_SUPERBOARD_layer,Show the system display,USB SYSDISP,,,"prints the system settings: BOOT MESSAGE ON, LOGO TUNE ON, SCREEN EDITOR ON, CHARACTER SET STANDARD, CLOCK DISPLAY OFF, DATE FORMAT DD/MM/YY, TIME FORMAT 24H, 80 COLUMN AUTO BOOT OFF, ONLINE ON, FLASH OFF, COLORS SCREEN 1 COLOR 16 CTONE 0, VOLUME 2, NVRAM SW AREA START F000, PRINTER TV OFF, PRINTER KEYBOARD ON, PRINTER CNTL NORMAL Case C1592.",TESTED
+193,USB HEX,COMX35_SUPERBOARD_layer,Convert a number to hexadecimal,"10 A$=USB HEX(255)
+20 PRINT A$
+RUN",The hexadecimal text of 255.,,FF Case C1593.,TESTED
+194,USB BIN,COMX35_SUPERBOARD_layer,Convert a number to binary,"10 A$=USB BIN(5)
+20 PRINT A$
+RUN",The binary text of 5.,,00000101 Case C1594.,TESTED
+195,USB POS,COMX35_SUPERBOARD_layer,Get the screen position of a row and column,"10 A=USB POS(2,5)
+20 PRINT A
+RUN",The screen position as a number.,,0 Case C1595.,TESTED
+196,USB CPEEK,COMX35_SUPERBOARD_layer,Read a character byte by address,"10 A=USB CPEEK(0)
+20 PRINT A
+RUN",The byte read.,,0 Case C1596.,TESTED
+197,USB CPEEK,COMX35_SUPERBOARD_layer,Read a character byte by character and line,"10 A=USB CPEEK(65,3)
+20 PRINT A
+RUN",The byte read.,,0 Case C1597.,TESTED
+198,USB TSAVE,COMX35_SUPERBOARD_layer,Save the program to tape,USB TSAVE,,,"Emma opens the dialog ""Select the WAV file to save"" (cassette output) and waits Case C1598.",TESTED
+199,USB TLOAD,COMX35_SUPERBOARD_layer,Load the program from tape,USB TLOAD,,,no READY: waits for the tape signal Case C1599.,TESTED
+200,USB TDSAVE,COMX35_SUPERBOARD_layer,Save the data to tape,USB TDSAVE,,,"Emma opens the dialog ""Select the WAV file to save"" (cassette output) and waits Case C1600.",TESTED
+201,USB TDLOAD,COMX35_SUPERBOARD_layer,Load the data from tape,USB TDLOAD,,,no READY: waits for the tape signal Case C1601.,TESTED
+202,DOS LOCK,COMX35_SUPERBOARD_layer,Lock a file,"DOS LOCK,""TEST""",,,"DOS V1.4 banner, FILE NOT FOUND IN DIRECTORY, READY (a text message, not an ERR CODE) Case C1602.",TESTED
+203,DOS UNLOCK,COMX35_SUPERBOARD_layer,Unlock a file,"DOS UNLOCK,""TEST""",,,"DOS V1.4 banner, FILE NOT FOUND IN DIRECTORY, READY Case C1603.",TESTED
+204,DOS INIT,COMX35_SUPERBOARD_layer,Initialise a disk,DOS INIT,,,"DOS V1.4 banner, INSERT FORMAT DISK THEN PRESS ANY KEY, waits Case C1604.",TESTED
+205,DOS BOOT,COMX35_SUPERBOARD_layer,Boot from the disk,DOS BOOT,,,"DOS V1.4 banner, READY Case C1605.",TESTED
+206,DOS STARTUP,COMX35_SUPERBOARD_layer,Set the start-up program of the disk,DOS STARTUP,,,"DOS V1.4 banner, INSERT FORMAT DISK THEN PRESS ANY KEY, waits Case C1606.",TESTED
+207,DOS FILECOPY,COMX35_SUPERBOARD_layer,Copy a file,DOS FILECOPY,,,"DOS V1.4 banner, prompt INPUT DRIVE NO. OF SOURCE DISK : and waits Case C1607.",TESTED
+208,USB MON,COMX35_SUPERBOARD_layer,Enter the machine-code monitor,USB MON,,,"the MONITOR! screen (WRITTEN BY MARCEL & FRANK VAN TONGEREN, (c) 1984 - 2013) with the menu 1 CHANGE, 2 HEXDUMP, 3 MOVE, 4 AUTO-STORE, 5 READ REGISTERS, 0 STOP Case C1608.",TESTED
+209,USB TENNIS,COMX35_SUPERBOARD_layer,Play the tennis game,USB TENNIS,,,"the TENNIS game screen (GAME A1, SCORE 00000, HI-SCORE 00000, <+>/<-> SEL. GAME, <I>= INSTRUCTIONS) Case C1609.",TESTED
+210,DOS LABEL,COMX35_SUPERBOARD_layer,Name a disk,"DOS LABEL,""MYDISK""",,,"DOS V1.4 banner, READY Case C1610.",TESTED
+211,USB NVPUT,COMX35_SUPERBOARD_layer,Store a block of memory in the non-volatile memory,"USB NVPUT (1,@4400,16)",,,"READY, no message Case C1611.",TESTED
+212,USB NVPUT,COMX35_SUPERBOARD_layer,Store an integer and a string,"USB NVPUT (2,42,""HELLO"")",,,"READY, no message Case C1612.",TESTED
+213,USB NVIGET,COMX35_SUPERBOARD_layer,Get an integer from the non-volatile memory,"10 A=USB NVIGET(2)
+20 PRINT A
+RUN",The integer stored under number 2.,,-.842935E+09 (the value read from NVRAM entry 2 on the clean state: an entry HAPPIEHAP 2 of 17 bytes already exists; not 42) Case C1613.,TESTED
+214,USB NVSGET,COMX35_SUPERBOARD_layer,Get a string from the non-volatile memory,"10 A$=USB NVSGET(2)
+20 PRINT A$
+RUN",The string stored under number 2.,,garbage text (EL : ...) read from NVRAM entry 2 on the clean state (entry HAPPIEHAP 2) Case C1614.,TESTED
+215,USB NVGET,COMX35_SUPERBOARD_layer,Get a block into memory,"USB NVGET (1,@4400)",,,"SOFTWARE ID NOT FOUND, READY Case C1615.",TESTED
+216,USB NVSTART,COMX35_SUPERBOARD_layer,Set where the non-volatile storage starts,USB NVSTART (0),,,"NVPOKE OR NVSTART ADDRESS OUT OF NVRAM RANGE, READY Case C1616.",TESTED
+217,USB NVCLR,COMX35_SUPERBOARD_layer,Clear the non-volatile storage,USB NVCLR,,,prints CLEAR PROGRAM AREA NVRAM (Y/N)? and waits for a key Case C1617.,TESTED
+218,USB NVDEL,COMX35_SUPERBOARD_layer,Delete one stored item,USB NVDEL (2),,,"READY, no message Case C1618.",TESTED
+219,USB NVLIST,COMX35_SUPERBOARD_layer,List the stored items,USB NVLIST,,,"lists SW AREA USED @F000 - @F011, SW AREA FREE @F012 - @F3E7, and one program ID 002 HAPPIEHAP 2, 017 bytes; READY (the original NVRAM content) Case C1619.",TESTED
+220,USB CLS,COMX35_SUPERBOARD_layer,Clear the screen,USB CLS,,,the screen is cleared; READY Case C1620.,TESTED
+221,USB DMON,COMX35_SUPERBOARD_layer,Enter the disk monitor,USB DMON,,,"the F&M DISK MONITOR screen (1. CHANGE, 2. HEXDUMP, 3. BACK TO BASIC, > CHOICE: <) on a blue background Case C1621.",TESTED
+222,USB POFF,COMX35_SUPERBOARD_layer,Switch the printer off,USB POFF,,,"READY, no message Case C1622.",TESTED
+223,USB PTV,COMX35_SUPERBOARD_layer,Send the printer output to the TV too,USB PTV (1),,,"READY, no message Case C1623.",TESTED
+224,USB PON,COMX35_SUPERBOARD_layer,Switch the printer on,USB PON,,,no READY: the command line stays and the prompt becomes a pink cursor Case C1624.,TESTED
+225,USB PKB,COMX35_SUPERBOARD_layer,Choose the keyboard of the printer,USB PKB (1),,,"READY, no message Case C1625.",TESTED
+226,USB PMEMDUMP,COMX35_SUPERBOARD_layer,Dump a block of memory to the printer,"USB PMEMDUMP (@4400,@44FF)",,,"READY, no message Case C1626.",TESTED
+227,USB PTEST,COMX35_SUPERBOARD_layer,Test the printer,USB PTEST,,,"READY, no message Case C1627.",TESTED
+228,USB PCNTL,COMX35_SUPERBOARD_layer,Send a control code to the printer,USB PCNTL (12),,,"READY, no message Case C1628.",TESTED
+229,USB PSET,COMX35_SUPERBOARD_layer,Set up the printer,USB PSET,,,"NO OR INCORRECT PRINTER CARD FOUND, READY Case C1629.",TESTED
+230,USB PLIST,COMX35_SUPERBOARD_layer,List the program on the printer,USB PLIST,,,"READY, no message Case C1630.",TESTED
+231,USB PPR,COMX35_SUPERBOARD_layer,Print the screen,USB PPR,,,"READY, no message Case C1631.",TESTED
+232,USB MEMDUMP,COMX35_SUPERBOARD_layer,Dump a block of memory to the screen,"USB MEMDUMP (@4400,@44FF)",,,"a hexadecimal dump of $4400-$44FF (8 bytes per line with a character column), e.g. $4408: 00 00 00 00 FF FF 03 84, $4410: 0D Case C1632.",TESTED
+233,USB PLOT,COMX35_SUPERBOARD_layer,Plot a pixel,"USB PLOT (10,10,1)",,,"READY, no visible change Case C1633.",TESTED
+234,USB PLOT,COMX35_SUPERBOARD_layer,Plot a character,"USB PLOT (10,10,1,65)",,,"READY, no visible change Case C1634.",TESTED
+235,USB CIRCLE,COMX35_SUPERBOARD_layer,Draw a circle,"USB CIRCLE (40,30,1,20)",,,"READY, no visible change Case C1635.",TESTED
+236,USB ELLIPSE,COMX35_SUPERBOARD_layer,Draw an ellipse,"USB ELLIPSE (40,30,1,30,15)",,,"READY, no visible change Case C1636.",TESTED
+237,USB GRAPH,COMX35_SUPERBOARD_layer,Back to the text screen,USB GRAPH,,,the screen is cleared; only READY and the cursor are shown Case C1637.,TESTED
+238,USB GRAPH,COMX35_SUPERBOARD_layer,Choose graphic screen 1,USB GRAPH (1),,,the screen is cleared; only READY and the cursor are shown Case C1638.,TESTED
+239,DOS DISKCOPY,COMX35_SUPERBOARD_layer,Copy a whole disk,DOS DISKCOPY,,,"DOS V1.4 banner, prompt DRIVE NO. SOURCE DISK : and waits Case C1639.",TESTED
+240,USB RSAVE,COMX35_SUPERBOARD_layer,Save a RAM bank,USB RSAVE (1),,,"INVALID RAM BANK, READY Case C1640.",TESTED
+241,USB RLOAD,COMX35_SUPERBOARD_layer,Load a RAM bank,USB RLOAD (1),,,"INVALID RAM BANK, READY Case C1641.",TESTED
+242,USB MOVE,COMX35_SUPERBOARD_layer,Move a block of memory,"USB MOVE (@4400,@44FF,@5000)",,,"READY, no message Case C1642.",TESTED
+243,USB SPACE,COMX35_SUPERBOARD_layer,Show the free space,USB SPACE,,,"a SPACE INVADERS type game screen (SCORE 0, HI-SCORE 0, GUN 3) Case C1643.",TESTED
+244,USB WORM,COMX35_SUPERBOARD_layer,Play the worm game,USB WORM,,,"a WORM game screen (SCORE 00000, WALL: 26, HIGH:, CRASH !!) Case C1644.",TESTED
+245,USB IMGTODISK,COMX35_SUPERBOARD_layer,Write an image file to a disk,"USB IMGTODISK,""DISK.IMG""",,,"DOS V1.4 banner, FILE NOT FOUND IN DIRECTORY, READY Case C1645.",TESTED
+246,USB DISKTOIMG,COMX35_SUPERBOARD_layer,Read a disk into an image file,"USB DISKTOIMG,""DISK.IMG""",,,"DOS V1.4 banner, SIDE A, TRACK 11 (the copy keeps running; the track shown depends on the time of the screenshot) Case C1646.",TESTED (progress text depends on timing)
+247,USB TV,COMX35_SUPERBOARD_layer,Switch the TV output on,USB TV (1),,,"READY, no message Case C1647.",TESTED
+248,USB IMGTEST,COMX35_SUPERBOARD_layer,Test an image file,"USB IMGTEST,""DISK.IMG""",,,"FILE NOT FOUND IN DIRECTORY, READY (no DISK.IMG on a clean directory) Case C1648.",TESTED
+249,USB Q,COMX35_SUPERBOARD_layer,Set the Q line,USB Q (1),,,"READY, no message Case C1649.",TESTED
+250,USB Q,COMX35_SUPERBOARD_layer,Read the Q line,"10 A=USB Q
+20 PRINT A
+RUN",0 or 1.,,0 Case C1650.,TESTED
+251,USB EF,COMX35_SUPERBOARD_layer,Read an external flag,"10 A=USB EF(1)
+20 PRINT A
+RUN",0 or 1.,,1 Case C1651.,TESTED
+252,USB DWIDTH,COMX35_SUPERBOARD_layer,Double the width of the characters,USB DWIDTH (1),,,text in double width; READY Case C1652.,TESTED
+253,USB DHEIGHT,COMX35_SUPERBOARD_layer,Double the height of the characters,USB DHEIGHT (1),,,text in double height; READY Case C1653.,TESTED
+254,USB BSAVE,COMX35_SUPERBOARD_layer,Save a block to a file,"USB BSAVE,""BLOCK""",,,"READY, no message Case C1654.",TESTED
+255,USB BLOAD,COMX35_SUPERBOARD_layer,Load a block from a file,"USB BLOAD,""BLOCK""",,,"READY, no message Case C1655.",TESTED
+256,USB COMP,COMX35_SUPERBOARD_layer,Compare two files,"10 A=USB COMP(""A.BAS"",""B.BAS"")
+20 PRINT A
+RUN",A number that says whether the files differ.,,"FILE NOT FOUND IN DIRECTORY AT LINE 10, READY Case C1656.",TESTED
+257,USB HSWEB,COMX35_SUPERBOARD_layer,Get the home page of the web service,"10 A$=USB HSWEB
+20 PRINT A$
+RUN",The address text.,,"prints an empty line (A$ is empty), READY Case C1657.",TESTED
+258,USB ONLINE,COMX35_SUPERBOARD_layer,Connect to the network,USB ONLINE (1),,,"READY, no message Case C1658.",TESTED
+259,USB URLGET,COMX35_SUPERBOARD_layer,Get the current address,"10 A$=USB URLGET(1)
+20 PRINT A$
+RUN",The address text.,,"NO MORE DATA FOUND, READY Case C1659.",TESTED
+260,USB URLDISP,COMX35_SUPERBOARD_layer,Display the current address,USB URLDISP,,,the screen turns white (no text) Case C1660.,TESTED
+261,USB URL,COMX35_SUPERBOARD_layer,Set the address from a string,"USB URL,""HTTP://EXAMPLE.COM""",,,"READY, no message Case C1661.",TESTED
+262,USB URL,COMX35_SUPERBOARD_layer,Set the address from a link on the screen,USB URL (1),,,"READY, no message Case C1662.",TESTED
+263,USB BROWSER,COMX35_SUPERBOARD_layer,Open the browser,USB BROWSER,,,"black screen with the text ""URL not found or not loadable"" at the bottom Case C1663.",TESTED
+264,USB COLOR,COMX35_SUPERBOARD_layer,Choose the colour mode,USB COLOR (1),,,the text colour changes to green; no READY shown Case C1664.,TESTED
+265,USB CTONE,COMX35_SUPERBOARD_layer,Switch the colour tone on,USB CTONE (1),,,the text colour changes to grey; READY Case C1665.,TESTED
+266,USB EMAIL,COMX35_SUPERBOARD_layer,Open the e-mail,USB EMAIL,,,"an e-mail form: To:, Subject:, Message:, Send email Case C1666.",TESTED
+267,USB AIBO,COMX35_SUPERBOARD_layer,Show the tribute text,USB AIBO,,,"prints IN JAPANESE, AIBO MEANS: COMPANION, LOVE, AND ADORATION. ALL OF THESE DESCRIBE OUR DOG AIBO. SHE WILL BE DEARLY MISSED. Case C1667.",TESTED
+268,USB SHAPE,COMX35_SUPERBOARD_layer,Define the shape of a character,"USB SHAPE (65,""0000111100001111"")",,,"UNACCEPTABLE CHARACTER IN HEXADECIMAL NUMBER, READY Case C1668.",TESTED
+269,USB LIGHTRM,COMX35_SUPERBOARD_layer,Highlight a program line,USB LIGHTRM 10,,,"NO SUCH LINE NUMBER FOUND, READY Case C1669.",TESTED
+270,USB HIDERM,COMX35_SUPERBOARD_layer,Hide a program line,USB HIDERM 10,,,"NO SUCH LINE NUMBER FOUND, READY Case C1670.",TESTED
+271,USB FLASH,COMX35_SUPERBOARD_layer,Make the cursor flash,USB FLASH (1),,,"READY, no message Case C1671.",TESTED
+272,CARD,COMX35_EXPBOX_layer,Print a test on the thermal printer,CARD T1,,,NO THERMAL PRINTER CARD (no such card in the box configuration). Case C1527.,TESTED
+273,CARD,COMX35_EXPBOX_layer,Print a test on the standard printer,CARD P1,,,"No message, no error, READY. Case C1528.",TESTED
+274,CARD,COMX35_EXPBOX_layer,Select RAM bank 2,CARD B2,,,"No message, no error, READY. Case C1529.",TESTED
+275,CARD,COMX35_EXPBOX_layer,Quit the 80-column display,CARD Q,,,"No message, no error, READY. Case C1530.",TESTED
+276,CARD,COMX35_EXPBOX_layer,Compare two blocks of memory,CARD V,,,"MEMORY NOT MATCH, READY. Case C1531.",TESTED
+277,AUTO,COMX35_FM_V200_layer,Number lines from 10 in steps of 10,AUTO,,,prints the line number 10 and waits On F&M BASIC V2.00 loaded with -s. Case C1933.,TESTED
+278,AUTO,COMX35_FM_V200_layer,Number lines from line 100,AUTO 100,,,prints the line number 100 and waits On F&M BASIC V2.00 loaded with -s. Case C1934.,TESTED
+279,EDIT,COMX35_FM_V200_layer,Edit line 20,EDIT 20,,,"shows line 20 (20 REM *** F&M BASIC V2.00 ***, the line the F&M program holds at start) in edit mode with the cursor on the 2 On F&M BASIC V2.00 loaded with -s. Case C1935.",TESTED
+280,LIST,COMX35_FM_V200_layer,List the whole program,"10 PRINT ""A""
+20 PRINT ""B""
+LIST",The two program lines.,,"LIST prints 10 PRINT ""A"" and 20 PRINT ""B""; RUN prints A then B On F&M BASIC V2.00 loaded with -s. Case C1936.",TESTED
+281,LIST,COMX35_FM_V200_layer,List from line 20,LIST 20,,,"prints 20 REM *** F&M BASIC V2.00 *** (the program held at start), READY On F&M BASIC V2.00 loaded with -s. Case C1937.",TESTED
+282,LIST,COMX35_FM_V200_layer,List lines 10 to 20,"LIST 10,20",,,"prints 10 REM and 20 REM *** F&M BASIC V2.00 ***, READY On F&M BASIC V2.00 loaded with -s. Case C1938.",TESTED
+283,QUIT,COMX35_FM_V200_layer,Leave BASIC,QUIT,,,"READY, back to the COMX BASIC prompt (:) in cyan On F&M BASIC V2.00 loaded with -s. Case C1939.",TESTED
+284,ALPHA,COMX35_FM_V200_layer,Sort an array of words,"10 DIM A$(3)
+20 A$(1)=""HUIS"":A$(2)=""AUTO"":A$(3)=""FIETS""
+30 ALPHA A$
+RUN",A$ comes out in alphabetical order.,,"differs: ERR CODE 3 AT LINE 10 (DIM A$(3) refused on F&M V2.00 loaded in Emma), no sorting done. Case C1940.",differs
+285,BSAVE,COMX35_FM_V200_layer,Save a block of memory,BSAVE,,,"Emma opens the dialog ""Select the WAV file to save"" (cassette output) and waits On F&M BASIC V2.00 loaded with -s. Case C1941.",TESTED
+286,BLOAD,COMX35_FM_V200_layer,Load a block of memory,BLOAD,,,no READY: waits for the tape signal On F&M BASIC V2.00 loaded with -s. Case C1942.,TESTED
+287,DEL,COMX35_FM_V200_layer,Delete from line 100 to the end,DEL 100,,,"READY, no message On F&M BASIC V2.00 loaded with -s. Case C1943.",TESTED
+288,DEL,COMX35_FM_V200_layer,Delete lines 100 to 200,"DEL 100,200",,,"READY, no message On F&M BASIC V2.00 loaded with -s. Case C1944.",TESTED
+289,TEXT,COMX35_FM_V200_layer,Switch to the text screen,TEXT (1),,,"READY, no message (the READY text turns cyan) On F&M BASIC V2.00 loaded with -s. Case C1945.",TESTED
+290,CHAR,COMX35_FM_V200_layer,Choose the character set,CHAR (1),,,"READY, no message On F&M BASIC V2.00 loaded with -s. Case C1946.",TESTED
+291,F-OFF,COMX35_FM_V200_layer,Switch the function keys off,F-OFF,,,"READY, no message On F&M BASIC V2.00 loaded with -s. Case C1947.",TESTED
+292,F-ON,COMX35_FM_V200_layer,Switch the function keys on,F-ON,,,"READY, no message On F&M BASIC V2.00 loaded with -s. Case C1948.",TESTED
+293,MON,COMX35_FM_V200_layer,Enter the monitor,MON,,,prints MODIFY ADDRESS: and waits On F&M BASIC V2.00 loaded with -s. Case C1949.,TESTED
+294,CARD,COMX35_FM_V200_layer,Select a card,CARD,,,"SYNTAX ERROR, READY On F&M BASIC V2.00 loaded with -s. Case C1950.",TESTED
+295,PTEST,COMX35_FM_V200_layer,Test the printer,PTEST,,,"prints the character set three times (PTEST output on the screen), READY On F&M BASIC V2.00 loaded with -s. Case C1951.",TESTED
+296,P-ON,COMX35_FM_V200_layer,Switch the printer on,P-ON,,,prints PARALLEL INTERFACE V1.00 and <DEVICE BUSY OR OFF> On F&M BASIC V2.00 loaded with -s. Case C1952.,TESTED
+297,PT-ON,COMX35_FM_V200_layer,Switch the printer and the TV on,PT-ON,,,prints PARALLEL INTERFACE V1.00 and <DEVICE BUSY OR OFF> On F&M BASIC V2.00 loaded with -s. Case C1953.,TESTED
+298,P-OFF,COMX35_FM_V200_layer,Switch the printer off,P-OFF,,,"READY, no message On F&M BASIC V2.00 loaded with -s. Case C1954.",TESTED
+299,PLIST,COMX35_FM_V200_layer,List lines 10 to 50 on the printer,"PLIST 10,50",,,prints PARALLEL INTERFACE V1.00 and <DEVICE BUSY OR OFF> On F&M BASIC V2.00 loaded with -s. Case C1955.,TESTED
+300,DUMP,COMX35_FM_V200_layer,Dump a block of memory to the printer,"DUMP 17408,17663",,,prints START: and waits for input On F&M BASIC V2.00 loaded with -s. Case C1956.,TESTED
+301,PC-ON,COMX35_FM_V200_layer,Switch the compressed printing on,PC-ON,,,"NO PRINTER CARD, READY On F&M BASIC V2.00 loaded with -s. Case C1957.",TESTED
+302,CLIST,COMX35_FM_V200_layer,List lines 10 to 50 compressed,"CLIST 10,50",,,"NO PRINTER CARD, ERR CODE 42 On F&M BASIC V2.00 loaded with -s. Case C1958.",TESTED
+303,P-SCR,COMX35_FM_V200_layer,Print the screen,P-SCR (1),,,"NO PRINTER CARD, ERR CODE 42 On F&M BASIC V2.00 loaded with -s. Case C1959.",TESTED
+304,CDUMP,COMX35_FM_V200_layer,Dump a block of memory to the thermal printer,"CDUMP 17408,17663",,,"NO PRINTER CARD, ERR CODE 42 On F&M BASIC V2.00 loaded with -s. Case C1960.",TESTED
+305,J-ON,COMX35_FM_V200_layer,Switch the joysticks on,J-ON,,,"KOOP EEN F&M JOY-CARD! (buy an F&M joy card), READY On F&M BASIC V2.00 loaded with -s. Case C1961.",TESTED
+306,JOY1,COMX35_FM_V200_layer,Use joystick 1,JOY1,,,ERR CODE 42 On F&M BASIC V2.00 loaded with -s. Case C1962.,TESTED
+307,JOY2,COMX35_FM_V200_layer,Use joystick 2,JOY2,,,ERR CODE 42 On F&M BASIC V2.00 loaded with -s. Case C1963.,TESTED
+308,TOS,COMX35_FM_V200_layer,Save a program with the tape system,TOS PSAVE,,,ERR CODE 79 On F&M BASIC V2.00 loaded with -s. Case C1964.,TESTED

@@ -25,6 +25,7 @@ fixes it. Every explicit id is ID + n (zx80: 1..; fx700p: 100000 + n; dartmouth:
 import unicodedata
 import copy
 import os
+import re
 
 ID = 300000                       # offset of every explicit id of this dialect
 
@@ -52,7 +53,7 @@ def usage_mode(e):
 # Sources
 # ---------------------------------------------------------------------
 (SRC_MANUAL, SRC_OPMAN, SRC_DISASM, SRC_SANDER, SRC_HOWELL, SRC_HUSTON, SRC_FORUM, SRC_ANALYSIS,
- SRC_WILLEGAL, SRC_MM5740, SRC_CHARSET, SRC_2513, SRC_PAGETABLE, SRC_WOZ, SRC_ACI, SRC_REPLICA_WIKI, SRC_BRIEL, SRC_EDITOR, SRC_REPLICA_KBD, SRC_REVB_PHOTO, SRC_BUILD_GUIDE, SRC_REVB_GERBER, SRC_MM5740_DS) = (ID + k for k in range(1, 24))
+ SRC_WILLEGAL, SRC_MM5740, SRC_CHARSET, SRC_2513, SRC_PAGETABLE, SRC_WOZ, SRC_ACI, SRC_REPLICA_WIKI, SRC_BRIEL, SRC_EDITOR, SRC_REPLICA_KBD, SRC_REVB_PHOTO, SRC_BUILD_GUIDE, SRC_REVB_GERBER, SRC_MM5740_DS, SRC_REPLICA_REVC, SRC_REPLICA_SE, SRC_APPLE2_REF, SRC_APPLE2_PHOTO) = (ID + k for k in range(1, 28))
 SOURCES = [
     (SRC_MANUAL, "Preliminary Apple BASIC Users Manual", "Apple Computer Company", "Apple Computer Company", 1976,
      "MANUAL", None,
@@ -154,6 +155,28 @@ SOURCES = [
      "(11.75 x 5.5 in), DRILL.TXT, dc-revb-v6e.osm. Design of the reproduction, not a scan of an original board. Read in this project by rebuilding the nets "
      "from the copper: the MM5740 pin map, the 47 key switches of the matrix (all agree with [9]), the five keys outside it with their connector pins, and the contact "
      "between the X2 trace and the pin-14 trace of BL2 (TESTED on the files, not on a board). Third-party file: not to be published."),
+    (SRC_REPLICA_REVC, "Replica I Setup and Users Manual, Revision C", "Briel Computers", "Briel Computers", 2005, "MANUAL",
+     "https://www.applefritter.com/files/revcmanual.pdf",
+     "Local copy data/sources/apple1/revcmanual.pdf (22 pages, January 2005), saved by the editor. Read: the Replica 1 takes a PS/2 keyboard or the ASCII keyboard of an Apple II / "
+     "II plus, never both; chapter 6 gives NO table of the codes: only the standard keys of the PS/2 keyboard are programmed (no function or arrow keys), the numeric keypad "
+     "works from Rev C, END clears the screen and HOME puts the cursor at the top, the Replica 1 has only the underscore for a backspace, and a reset button was added "
+     "to the board because a PS/2 keyboard has no RESET. Third-party file: not to be published."),
+    (SRC_REPLICA_SE, "Replica 1 SE Setup and Users Manual", "Briel Computers", "Briel Computers", 2006, "MANUAL",
+     "https://mirror.informatik.hs-fulda.de/apple2/mirrors.apple2.org.za/Apple%20II%20Documentation%20Project/Computers/Apple-1/Replica%201/Manuals/Replica%201%20SE%20-%20Setup%20and%20Users%20Manual.pdf",
+     "Local copy data/sources/apple1/Replica 1 SE - Setup and Users Manual.pdf (26 pages, July 2006), saved by the editor (the address is that of the copy found; not fetched by Claude). "
+     "Read: PS/2 keyboard (controller on an ATmega8) or a 7-bit parallel ASCII keyboard; the jumper JP4 disables the PS/2 controller when the ASCII keyboard is used; "
+     "appendix A is the pin out of the ASCII keyboard port, with no table of codes. Third-party file: not to be published."),
+    (SRC_APPLE2_REF, "Apple II Reference Manual", "Apple Computer Inc. (written by Christopher Espinosa)", "Apple Computer Inc.", 1979, "MANUAL",
+     "https://archive.org/details/Apple_II_Reference_Manual_1979_Apple",
+     "Local copies data/sources/apple2/Apple_II_Reference_Manual_1979_Apple.pdf (image scan, 120 ppi) and Apple_II_Reference_Manual_1979_Apple_text.pdf (with a text layer, "
+     "garbled), saved by the editor. Table 2, Keys and Their Associated ASCII Codes (page 7, page 18 of the PDF), was read by eye on the first scan: 47 keys with four planes "
+     "(alone, CTRL, SHIFT, both), plus CTRL, two SHIFT, REPT and RESET without a code. In the table the glyphs of the two arrow rows look reversed with respect to the text, which "
+     "calls the key of $88 the backspace key and that of $95 the retype key. Third-party file: not to be published."),
+    (SRC_APPLE2_PHOTO, "Photograph of the keyboard of an Apple II", None, None, None, "OTHER", None,
+     "Local copy data/sources/apple2/Apple-II-keyboard.webp (768 x 307), saved by the editor; author, year and address not stated. Read by eye: 52 keys in five rows "
+     "(digits and RESET; ESC, Q-P, REPT, RETURN; CTRL, A-L, the semicolon key, the two arrow keys; two SHIFT, Z-M, three punctuation keys; the space bar), plus the POWER lamp at the "
+     "bottom left, which is not a key. Used for the scheme of the keys (key_position_evidence). The caps show: ! \" # $ % & ' ( ) on the digits, * and = above the colon and "
+     "the minus, @ above P, + above the semicolon, BELL above G, ^ above N, < > ? above the three punctuation keys; no cap shows a bracket above M. Third-party file: not to be published."),
     (SRC_REPLICA_KBD, "replica-datanetics: a modern replica of the Datanetics ASCII keyboard", "schlae (GitHub user)", "GitHub", None, "WEB",
      "https://github.com/schlae/replica-datanetics",
      "README of the replica, based on the replica of M. Willegal, read through a summary (the tree of the repository could not be fetched). "
@@ -181,6 +204,8 @@ MACHINES = [
     dict(id=REPLICA1, code="REPLICA1", name="Replica 1", manufacturer="Briel Computers", year=2003,
          char_encoding="ASCII_BIT7",
          cpu="MOS Technology 6502",
+         keyboard_description="Apple II / II plus ASCII keyboard (the only one with a source, the Apple II Reference Manual [26]); "
+                              "the PS/2 keyboard the machine also accepts is not documented in the sources read.",
          notes="A clone of the Apple-1. The BASIC image of Nelson's patch with the display port at $D012 instead of "
                "$D0F2 (2 bytes) is the one of the files named Briel and Pom1 (the POM1 emulator) [3]. The ROM holds the "
                "Woz monitor, the same firmware as the Apple-1's (statement of the editor [17]), and Apple I BASIC; it does not hold the cassette interface firmware (ACI) and the machine has no cassette "
@@ -192,14 +217,18 @@ MACHINE_PERIPHERALS = [
     (APPLE1, "CASSETTE", "EXPANSION", "Apple Cassette Interface (ACI): BASIC is loaded from tape with it [1]."),
 ]
 L_C, L_D, L_H, L_N = ID + 1, ID + 2, ID + 3, ID + 4
+# Parties of the layers (table layer_party, party codes of the table party kept by Tassonomia; replaces the free-text layer.author).
+# The Huston layer has no author in the sources read. The party rows are written by data/lineage.sql, loaded last: the INSERT ... SELECT
+# are at the end of the generated file after the marker -- AFTER_LINEAGE (build_database.py runs what follows it after lineage.sql).
+LAYER_PARTIES = {L_C: [("P_STEVE_WOZNIAK", "DEVELOPER")], L_D: [("P_STEVE_WOZNIAK", "DEVELOPER")], L_N: [("P_LARRY_NELSON", "DEVELOPER")]}
 LAYERS = [
-    dict(id=L_C, code="APPLE1_C_core", name="Apple I BASIC C", kind="CORE", author="Steve Wozniak", year=1976,
+    dict(id=L_C, code="APPLE1_C_core", name="Apple I BASIC C", kind="CORE", year=1976,
          notes="Revision C, the earliest known copy: INP, OUT and SIGN in place of PEEK, POKE and SGN; numeric INPUT fails."),
-    dict(id=L_D, code="APPLE1_D_layer", name="Apple I BASIC D", kind="LAYER", author="Steve Wozniak", year=1976,
+    dict(id=L_D, code="APPLE1_D_layer", name="Apple I BASIC D", kind="LAYER", year=1976,
          notes="Revision D, the version of the October 1976 manual: PEEK, POKE, SGN and numeric INPUT with RETYPE LINE."),
-    dict(id=L_H, code="APPLE1_HUSTON_layer", name="Apple I BASIC D (Huston Version)", kind="LAYER", author=None, year=1977,
+    dict(id=L_H, code="APPLE1_HUSTON_layer", name="Apple I BASIC D (Huston Version)", kind="LAYER", year=1977,
          notes="Version D plus 69 bytes (late 1977): the operator ^ works."),
-    dict(id=L_N, code="APPLE1_NELSON_layer", name="Apple I BASIC D (Nelson's Patch)", kind="LAYER", author="Larry Nelson",
+    dict(id=L_N, code="APPLE1_NELSON_layer", name="Apple I BASIC D (Nelson's Patch)", kind="LAYER",
          year=1980,
          notes="Version D plus 68 bytes (about 1980): HIMEM= and LOMEM= keep the program."),
 ]
@@ -471,6 +500,19 @@ PARAMETER_KINDS_C = [
     ("FREE_TEXT", "Free text", "FREE_TEXT", None, None, "The text of a REM, kept literally, spaces included."),
 ]
 
+# Closed lists of the values of the features (user decisions 2026-12-27): the CODE goes in feature.value.
+FEATURE_CODES = {
+    ("MULTIPLE_STATEMENTS", "Yes"): "YES", ("STATEMENT_SEPARATOR", ":"): "COLON", ("LET", "Optional"): "OPTIONAL",
+    ("MODAL_KEYBOARD", "No"): "TYPED_IN_FULL", ("VARIABLE_TAB_STOPS", "No"): "NO", ("STRING_STORAGE", "Declared"): "DECLARED",
+    ("NEXT_VARIABLE", "Required"): "REQUIRED", ("FOR_LIMIT_EVALUATED", "Once, at FOR"): "ONCE_AT_FOR",
+    ("FOR_VALUE_AFTER_LOOP", "The first value past the limit (limit + step: 4 after FOR I=1 TO 3)"): "FIRST_PAST_LIMIT",
+    ("FOR_STEP", "Yes"): "YES", ("FOR_NESTING_CHECK", "Yes"): "YES", ("FOR_REENTRY", "Opens a nested loop"): "NESTED",
+    ("GOSUB_NESTING", "Yes"): "YES", ("GOSUB_RECURSION", "Yes"): "YES", ("RELATIONAL_COMPOUND", "One token each"): "ONE_TOKEN",
+    ("RELATIONAL_REVERSED", "No"): "NO", ("DEFAULT_NUMERIC_TYPE", "16-bit integer"): "INTEGER_16", ("TYPE_DECLARATION", "None"): "NONE",
+    ("MIXED_NUMERIC_MODES", "Not applicable"): "NOT_APPLICABLE", ("DIM_REQUIREMENT", "Only above a size"): "ABOVE_SIZE",
+    ("SHARED_NAME_SPACE", "Yes"): "YES",
+}
+
 FEATURES_C = [
     # code, value, verified, notes
     ("MULTIPLE_STATEMENTS", "Yes", False, "[1] p. 13."),
@@ -479,8 +521,14 @@ FEATURES_C = [
     ("TRUE_VALUE", "1", False, "AND, OR and NOT give 0 or 1 (INFERRED [8]). [1] p. 5."),
     ("FALSE_VALUE", "0", False, "[1] p. 5."),
     ("TRUTH_TEST", "NONZERO", False, "The statement after THEN is executed if the value is one; zero stops it. [1] p. 12."),
-    ("INTEGER_CONVERSION", "Truncation", False,
-     "The direction for negative results was not tested. [1] p. 4."),
+    # INTEGER_CONVERSION is what happens to a floating-point value given where a command asks for an integer: the only numeric type of
+    # this BASIC is the 16-bit integer, so no source states it (the division of integers is not that case).
+    ("INTEGER_CONVERSION", "NOT_STATED", False,
+     "The only numeric type is the 16-bit integer [1] p. 4: no source states what happens to a value that is not an integer. "
+     "The result of an integer division is not that case; its direction for negative results was not tested. To verify."),
+    ("LINE_NUMBERS", "0-32767", False,
+     "Emulator (INFERRED [8]): 0, 1 and 32767 are accepted as line numbers and 32768 gives >32767 ERR, in C, D, Huston and Nelson. "
+     "No source states the range; not tested on a real machine."),
     ("MODAL_KEYBOARD", "No", False, "A plain ASCII keyboard: keywords are typed letter by letter."),
     ("TAB_ZONE_WIDTH", "8 columns", False, "Five zones; the comma moves to the next one. [1] p. 11."),
     ("VARIABLE_TAB_STOPS", "No", False, "TAB n prints n spaces (modulo 256); it does not set tab stops."),
@@ -1304,7 +1352,7 @@ EXAMPLES_C = {
     "CALL": [X("Machine code", "CALL 64", None, "Calls the machine-code routine at address 64. [1] p. 13.", manual=True, page="13")],
     "LIST": [X("The whole program", "10 PRINT 1\n20 PRINT 2\nLIST", "   10 PRINT 1\n   20 PRINT 2", "Lists every line of the program.", form=1),
              X("A range", "LIST 10,50", None, "Lists the lines 10 to 50.", form=2)],
-    "RUN": [X("From the first line", "10 PRINT 1\nRUN", "1", "Clears the variables and starts at the lowest line.", form=1),
+    "RUN": [X("From the first line", "10 PRINT 1\n20 END\nRUN", "1", "Clears the variables and starts at the lowest line.", form=1),
             X("From a line", "RUN 100", None, "Clears the variables and starts at line 100.", form=2)],
     "DEL": [X("A range", "DEL 10,20", None, "Erases lines 10 to 20.")],
     "AUTO": [X("Numbering by fives", "AUTO 100,5", None, "Lines 100, 105, 110 ... until [[CTRL]] + [[D]].")],
@@ -1437,8 +1485,8 @@ TABLES_C = [
                                  "the tokens, the name bytes in the variables, the string terminator, the numeric constants, "
                                  "the keywords of the syntax table and the end of the error messages (project doc, section 5)."),
     ("KEYBOARD_CODES", "PARTIAL", "The Apple-1 has no standard keyboard: the codes entered are those of the Datanetics Rev B "
-                                  "keyboard, the de facto standard ([9], [10]); other keyboards (the Replica 1 takes a PS/2 keyboard "
-                                  "through an adapter) can give other codes. The keys are read through the port `KBD` ($D010), "
+                                  "keyboard, the de facto standard ([9], [10]); other keyboards (the Replica 1 takes a PS/2 keyboard, whose codes no source states [24][25], "
+                                  "or the ASCII keyboard of the Apple II, entered for the Replica 1 [26]) can give other codes. The keys are read through the port `KBD` ($D010), "
                                   "which gives the 7-bit ASCII code with bit 7 set (INFERRED [2][8]): the codes entered include "
                                   "that bit. No BASIC function reads a key: the interpreter reads the port itself."),
     ("ERRORS", "COMPLETE", "The 17 messages of the ROM, printed as `*** text ERR` (STOPPED AT n and RETYPE LINE are not errors). "
@@ -1772,6 +1820,84 @@ def apple1_screen_codes(machine_id):
         elif g is not None:
             yield dict(machine_id=machine_id, code=code, glyph_code=g,
                        notes=None)
+
+
+# Keyboard of the Apple II / II plus on the ASCII port of the Replica 1 [24][25]: Table 2 of the Apple II Reference Manual [26] (page 7), read on the images.
+# (key, code alone, with CTRL, with SHIFT, with both). The hardware side (matrix, positions) is not stated: no hw_* and no layout.
+def _apple2_keys():
+    keys = [("SPACE", 0xA0, 0xA0, 0xA0, 0xA0)]
+    for d in range(10):
+        shifted = 0xA0 + d if d else 0xB0
+        keys.append((str(d), 0xB0 + d, 0xB0 + d, shifted, shifted))
+    for ch, plain, shifted in ((":", 0xBA, 0xAA), (";", 0xBB, 0xAB), (",", 0xAC, 0xBC), ("-", 0xAD, 0xBD), (".", 0xAE, 0xBE), ("/", 0xAF, 0xBF)):
+        keys.append((ch, plain, plain, shifted, shifted))
+    for i, ch in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ"):
+        alone, ctrl = 0xC1 + i, 0x81 + i
+        shift, both = alone, ctrl
+        if ch == "M":
+            shift, both = 0xDD, 0x9D
+        elif ch == "N":
+            shift, both = 0xDE, 0x9E
+        elif ch == "P":
+            shift, both = 0xC0, 0x80
+        keys.append((ch, alone, ctrl, shift, both))
+    for name, code in (("RETURN", 0x8D), ("BACKSPACE", 0x88), ("RETYPE", 0x95), ("ESC", 0x9B)):
+        keys.append((name, code, code, code, code))
+    return keys
+
+
+APPLE2_NOTE = ("Keyboard of the Apple II / II plus on the ASCII keyboard port of the Replica 1 [24][25]; codes of Table 2 of the Apple II Reference Manual [26] (p. 7).")
+
+
+APPLE2_PHOTO_NOTES = {"G": "BELL is printed above the G on the cap [27].", "N": "The cap shows a circumflex above the N [27].",
+                      "P": "The cap shows an at sign above the P [27].", "M": "The cap shows no bracket above the M [27], although SHIFT gives $DD (]) in Table 2.",
+                      "0": "The cap shows a slashed zero [27].", "BACKSPACE": "On the photograph [27] the left arrow key (the position given here is inferred from the function).",
+                      "RETYPE": "On the photograph [27] the right arrow key (the position is inferred from the function)."}
+
+
+def replica1_key_rows():
+    """(key, modifier, code, notes, instance, is_modifier, is_special) of the Apple II keyboard. A key whose four planes agree has one row."""
+    rows = []
+    for key, a, c, sh, b in _apple2_keys():
+        vals = [a, sh, c, b]                       # order of KEY_STATES: none, SHIFT, CTRL, both
+        states = [(None, vals[0])] if len(set(vals)) == 1 else list(zip(KEY_STATES, vals))
+        for k, (mod, v) in enumerate(states):
+            note = f"ASCII ${v & 0x7F:02X} {ascii_name(v & 0x7F)}."
+            if k == 0:
+                note = APPLE2_NOTE + " " + note
+            if key in APPLE2_PHOTO_NOTES and k == 0:
+                note += " " + APPLE2_PHOTO_NOTES[key]
+            if key in ("BACKSPACE", "RETYPE") and k == 0:
+                note += (" The name is that of the manual's text (the backspace key, the retype key); the caps carry arrows, and the arrow glyphs of the two rows of Table 2 look "
+                         "reversed with respect to the text: to check on a photograph of the keyboard.")
+            rows.append((key, mod, v | 0x80, note, None, 0, 0))
+    rows.append(("CTRL", None, None, APPLE2_NOTE + " Gives no code alone: it changes the codes of the other keys [26].", None, 1, 0))
+    rows.append(("SHIFT", None, None, APPLE2_NOTE + " Gives no code alone; two keys [26].", "LEFT", 1, 0))
+    rows.append(("SHIFT", None, None, APPLE2_NOTE + " Gives no code alone; two keys [26].", "RIGHT", 1, 0))
+    rows.append(("REPT", None, None, APPLE2_NOTE + " Alone it gives again the last code; held with a character key it repeats it about ten times a second [26].", None, 0, 1))
+    rows.append(("RESET", None, None, APPLE2_NOTE + " Gives no ASCII code: on the Apple II it is wired to the microprocessor [26]; on the Replica 1 a reset button is on the board [24] "
+                 "(whether this key is connected to it is not stated).", None, 0, 1))
+    return rows
+
+
+REPLICA1_KEY_ROWS = replica1_key_rows()
+
+# Scheme of the Apple II keyboard (key_code.layout_*), read on the photograph [27]: pitch of one key, quarter steps like the Apple-1; the rows are staggered by 0.5 (digits),
+# 0 (ESC), 0.25 (CTRL) and 0.25 (SHIFT row, letters at 1.75). The sizes of the caps are measured on the photograph (RETURN and the two SHIFT 1.5, the space bar 8). The POWER lamp is not a key.
+APPLE2_LAYOUT = {}
+for _k, _n in enumerate("1234567890:-"):
+    APPLE2_LAYOUT[_n] = (0.5 + _k, 0)
+APPLE2_LAYOUT["RESET"] = (12.5, 0)
+for _k, _n in enumerate(["ESC", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "REPT"]):
+    APPLE2_LAYOUT[_n] = (_k, 1)
+APPLE2_LAYOUT["RETURN"] = (12, 1, 1.5)
+for _k, _n in enumerate(["CTRL", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "BACKSPACE", "RETYPE"]):
+    APPLE2_LAYOUT[_n] = (0.25 + _k, 2)
+for _k, _n in enumerate("ZXCVBNM,./"):
+    APPLE2_LAYOUT[_n] = (1.75 + _k, 3)
+APPLE2_LAYOUT["SPACE"] = (2.75, 4, 8)
+APPLE2_SHIFT_LAYOUT = {"LEFT": (0.25, 3, 1.5), "RIGHT": (11.75, 3, 1.5)}
+
 
 
 def keyboard_codes():
@@ -2115,7 +2241,36 @@ def q(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
+def split_place(where):
+    """Place in a source -> columns page (number as printed) and location (everything else, canonical abbreviation: sec., ch., ...)."""
+    if not where:
+        return dict(page=None)
+    if where.lower().startswith("section "):
+        return dict(page=None, location="sec. " + where[8:])
+    return dict(page=where)
+
+
+def _pk_evidence(v):
+    text = " ".join(str(x) for x in v.values() if isinstance(x, str))
+    return "INFERRED" if ("INFERRED" in text or "emulator" in text or "tests" in text or "[1]" not in text) else "MANUAL"
+
+
+# Evidence of the rows of the tables that carry the column and are written without it (rule of 2026-12-26/27): where the fact comes from.
+# MANUAL = a source states it; INFERRED = read only in a listing, deduced, or written by the editor from conventions (never TESTED here).
+EVIDENCE_RULES = {
+    "machine": lambda v: "MANUAL", "machine_peripheral": lambda v: "MANUAL", "machine_hardware_module": lambda v: "MANUAL",
+    "machine_dialect": lambda v: "MANUAL" if (v["machine_id"] == APPLE1 and v["dialect_id"] == ID + 2) else "INFERRED",
+    "data_type": lambda v: "MANUAL", "variable_kind": lambda v: "MANUAL", "parameter_kind": _pk_evidence,
+    "firmware": lambda v: "MANUAL", "firmware_ignored_code": lambda v: "INFERRED", "firmware_input_key": lambda v: "INFERRED",
+    "firmware_state": lambda v: "INFERRED", "procedure_step": lambda v: "INFERRED", "error_rule": lambda v: "INFERRED",
+    "entry_error": lambda v: "MANUAL" if "[1]" in (v.get("cause") or "") else "INFERRED",
+}
+
+
 def row(table, values):
+    rule = EVIDENCE_RULES.get(table)
+    if rule and "evidence" not in values:
+        values = dict(values, evidence=rule(values))
     columns = ", ".join(values)
     return f"INSERT INTO {table} ({columns}) VALUES ({', '.join(q(v) for v in values.values())});"
 
@@ -2137,6 +2292,7 @@ def generate():
         w(row("machine_peripheral", dict(machine_id=mid, kind=kind, provided=provided, notes=notes)))
     for lay in LAYERS:
         w(row("layer", lay))
+
     for d, stack, machines in DIALECTS:
         w(row("dialect", d))
         for pos, lid in enumerate(stack, start=1):
@@ -2146,9 +2302,9 @@ def generate():
     for mid in (APPLE1, REPLICA1):
         w(row("charset", dict(machine_id=mid, **apple1_charset(mid))))
         for g in apple1_glyphs(mid):
-            w(row("glyph", g))
+            w(row("glyph", dict(g, evidence="INFERRED")))   # bitmap evidence (docs/schema/character-model.md): MANUAL only for a ROM dump whose md5 is in the source of the charset; an image or no md5 = INFERRED (the 2513 datasheet is an image)
         for sc in apple1_screen_codes(mid):
-            w(row("screen_code", sc))
+            w(row("screen_code", dict(sc, evidence="MANUAL")))
     for s in SOURCES:
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
     w("")
@@ -2264,9 +2420,11 @@ def generate():
             pkind_id[code] = counter["pk"]
         for code, value, verified, notes in ld["features"]:
             old = feature_id.get(code)
-            w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id) "
+            value = FEATURE_CODES.get((code, value), value)
+            fev = "MANUAL" if (notes and re.search(r"\[1\] pp?\.", notes) and "INFERRED" not in notes) else "INFERRED"
+            w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) "
               f"SELECT {lid}, id, {q(value)}, {1 if verified else 0}, {q(notes)}, {q('REPLACE' if old else 'ADD')}, "
-              f"{old or 'NULL'} FROM feature_kind WHERE code = {q(code)};")
+              f"{old or 'NULL'}, {q(fev)} FROM feature_kind WHERE code = {q(code)};")
             feature_id[code] = (f"(SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id "
                                 f"WHERE f.layer_id = {lid} AND k.code = {q(code)})")
         for code, message, descr, op in ld["errors"]:
@@ -2276,7 +2434,7 @@ def generate():
             w(row("error", dict(id=counter["err"], layer_id=lid, code=code, message=message, trappable=None,
                                 severity="WARNING" if code == "RETYPE_LINE" else "ERROR",
                                 behaviour="REPEATS" if code == "RETYPE_LINE" else None,
-                                operation="REPLACE" if old else "ADD", redefines_id=old, description=descr)))
+                                operation="REPLACE" if old else "ADD", redefines_id=old, description=descr, evidence="INFERRED")))
             error_id[code], error_msg[code] = counter["err"], message
         for selector, value, code, cause, verified in ld["error_rules"]:
             assert code in error_id, code
@@ -2288,7 +2446,7 @@ def generate():
             old = keyword_id.get(text)
             assert (op in ("REPLACE", "REMOVE")) == bool(old), (text, op)
             w(row("keyword", dict(id=counter["kw"], layer_id=lid, text=text, operation=op or "ADD", redefines_id=old,
-                                  notes=kw["notes"])))
+                                  notes=kw["notes"], evidence="INFERRED")))
             if op == "REMOVE":
                 del keyword_id[text], token_map[text]
                 continue
@@ -2297,7 +2455,7 @@ def generate():
             for h, c, n in kw["tokens"]:
                 counter["tok"] += 1
                 w(row("token", dict(id=counter["tok"], keyword_id=counter["kw"], machine_id=None, hex_value=h.upper(),
-                                    context=c, notes=n)))
+                                    context=c, notes=n, evidence="INFERRED")))
                 token_map[text].append((c, counter["tok"]))
         w("")
 
@@ -2319,8 +2477,8 @@ def generate():
                 assert prev, key
                 w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=category_id(e["cat"]),
                                     operation="REMOVE", redefines_id=prev["id"], description=e["diff"], difference_notes=e["diff"],
-                                    usage_mode="BOTH")))
-                w(row("entry_source", dict(entry_id=eid, source_id=e.get("source") or src, page=e.get("where"))))
+                                    usage_mode="BOTH", evidence="INFERRED")))
+                w(row("entry_source", dict(entry_id=eid, source_id=e.get("source") or src, **split_place(e.get("where")))))
                 del entry_latest[key]
                 continue
             assert (prev is None) == (e["diff"] is None), (key, "REPLACE needs diff, ADD must not have it")
@@ -2328,14 +2486,17 @@ def generate():
             w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=category_id(e["cat"]),
                                 operation="REPLACE" if prev else "ADD", redefines_id=prev["id"] if prev else None,
                                 description=e["descr"], difference_notes=e["diff"], notes=e["notes"],
-                                usage_mode=usage_mode(e), implemented=e.get("implemented", 1))))
-            w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL if e["page"] else (e.get("source") or src), page=e["page"] or e.get("where"))))
+                                usage_mode=usage_mode(e), implemented=e.get("implemented", 1),
+                                evidence="MANUAL" if e["page"] else "INFERRED")))
+            w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL if e["page"] else (e.get("source") or src),
+                                      **({"page": e["page"]} if e["page"] else split_place(e.get("where"))))))
             entry_par_ids, form_ids = {}, {}
             for k, f in enumerate(e["forms"], start=1):
                 counter["form"] += 1
                 fid = counter["form"]
                 form_ids[k] = fid
                 ret = f["ret"]
+                fev = f["ev"] or ("MANUAL" if (f["orig"] or (ret and (ret[1] is not None or ret[2] is not None))) else "INFERRED")
                 w(row("syntax_form", dict(
                     id=fid, entry_id=eid, position=k, title=f["title"], description=f["descr"], original_syntax=f["orig"],
                     source_id=(SRC_MANUAL if f["orig"] else src), page=f["page"] or e["page"],
@@ -2343,7 +2504,7 @@ def generate():
                     return_min=ret[1] if ret else None, return_max=ret[2] if ret else None,
                     precedence=f["prec"], associativity=f["assoc"],
                     operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None,
-                    evidence=f["ev"] or ("MANUAL" if ret and (ret[1] is not None or ret[2] is not None) else None))))
+                    evidence=fev)))
                 par_ids = {}
                 for name in parameter_names(f["tree"], []):
                     d = f["par"].get(name, {})
@@ -2363,8 +2524,8 @@ def generate():
                 node(f["tree"], fid, None, 1, par_ids)
                 entry_par_ids.update({(k, name): pid for name, pid in par_ids.items()})
                 for code, coverage, note in f["actions"]:
-                    w(f"INSERT INTO form_action (form_id, action_id, coverage, notes) "
-                      f"SELECT {fid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
+                    w(f"INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) "
+                      f"SELECT {fid}, id, {q(coverage)}, {q(note)}, {q(fev)} FROM action WHERE code = {q(code)};")
                 # A note that differs per layer when a form is inherited unchanged: f["action_notes"] = [(layer_id, action, note)]
                 for note_layer, code, note in f.get("action_notes", []):
                     w(f"INSERT INTO form_action_note (form_id, action_id, layer_id, notes) "
@@ -2391,7 +2552,8 @@ def generate():
                 w(row("example", dict(entry_id=eid, form_id=form_ids.get(x["form"]) if x["form"] else (form_ids[1] if len(e["forms"]) == 1 else None), position=k,
                                       title=x["title"], description=x["description"], code=x["code"],
                                       expected_result=x["expected"], verified=1 if x["verified"] else 0,
-                                      source_id=SRC_MANUAL if x["manual"] else None, page=x["page"] if x["manual"] else None)))
+                                      source_id=SRC_MANUAL if x["manual"] else None, page=x["page"] if x["manual"] else None,
+                                      evidence="MANUAL" if x["manual"] else "INFERRED")))
             entry_latest[key] = dict(id=eid, errors=errors, examples=examples)
             w("")
 
@@ -2403,10 +2565,10 @@ def generate():
             sid = ID + k
             ida = layer_entry_ids.get(oname) or next(v["id"] for (n, c), v in entry_latest.items() if n == oname)
             idb = layer_entry_ids.get(cname) or next(v["id"] for (n, c), v in entry_latest.items() if n == cname)
-            w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description) SELECT {sid}, {lid}, {q(scode)}, "
-              f"{q(sname)}, id, {q(STRUCTURE_DESCRIPTIONS[scode])} FROM control_structure_kind WHERE code = {q(kcode)};")
-            w(row("block_structure_part", dict(id=ID + 2 * k - 1, structure_id=sid, position=1, role="OPEN", entry_id=ida)))
-            w(row("block_structure_part", dict(id=ID + 2 * k, structure_id=sid, position=2, role="CLOSE", entry_id=idb)))
+            w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, description, evidence) SELECT {sid}, {lid}, {q(scode)}, "
+              f"{q(sname)}, id, {q(STRUCTURE_DESCRIPTIONS[scode])}, 'INFERRED' FROM control_structure_kind WHERE code = {q(kcode)};")
+            w(row("block_structure_part", dict(id=ID + 2 * k - 1, structure_id=sid, position=1, role="OPEN", entry_id=ida, evidence="INFERRED")))
+            w(row("block_structure_part", dict(id=ID + 2 * k, structure_id=sid, position=2, role="CLOSE", entry_id=idb, evidence="INFERRED")))
         for k, text in enumerate(ld["open_questions"], start=1):
             w(row("open_question", dict(layer_id=lid, position=k, question=text)))
         if ld.get("core"):
@@ -2423,19 +2585,32 @@ def generate():
                                        layout_x=(SHIFT_LAYOUT[shift_instance[kk]] if kk in shift_instance else LAYOUT.get(key, (None, None)))[0],
                                        layout_y=(SHIFT_LAYOUT[shift_instance[kk]] if kk in shift_instance else LAYOUT.get(key, (None, None)))[1],
                                        layout_width=None if kk in shift_instance else (LAYOUT[key][2] if len(LAYOUT.get(key, ())) > 2 else None),
+                                       evidence="INFERRED" if "(to fit)" in key else "MANUAL",
                                        key_instance=shift_instance.get(kk), is_modifier=ismod, is_special=1 if (code is None and not ismod) else 0, decoded_by="HARDWARE",
-                                       read_with=KEY_READ if code is not None else None, notes=note, operation="ADD")))
+                                       notes=note, operation="ADD")))
             w(row("key_position_evidence", dict(machine_id=APPLE1, evidence="DIAGRAM", source_id=SRC_REVB_GERBER,
                                                 notes="Positions of the switches from the pads of the copper drawing of the Rev B reproduction [22] (pitch 0.75 in, quarter steps); "
                                                       "order and legends from a photograph of an original Rev B [20], and the replica of [19] has the same grid. The sizes of the caps are not "
                                                       "measured (width 1, except the space bar). The five keys outside the matrix are blank on the original: RESET and CLEAR SCREEN "
                                                       "are drawn where the replica has them (any other assignment would do); BL1-BL3 have a row each.")))
+            for kk, (key, mod, code, note, inst, ismod, isspec) in enumerate(REPLICA1_KEY_ROWS, start=1):
+                w(row("key_code", dict(id=ID * 10 + 710000 + kk, layer_id=lid, machine_id=REPLICA1, key=key, modifier=mod, code=code,
+                                       is_keycap=1 if (mod is None and code is not None) else 0, key_instance=inst, is_modifier=ismod,
+                                       evidence="MANUAL",
+                                       is_special=isspec, decoded_by="HARDWARE", layout_x=(APPLE2_SHIFT_LAYOUT[inst] if inst else APPLE2_LAYOUT.get(key, (None, None)))[0],
+                                       layout_y=(APPLE2_SHIFT_LAYOUT[inst] if inst else APPLE2_LAYOUT.get(key, (None, None)))[1],
+                                       layout_width=(APPLE2_SHIFT_LAYOUT[inst][2] if inst else (APPLE2_LAYOUT[key][2] if len(APPLE2_LAYOUT.get(key, ())) > 2 else None)),
+                                       notes=note, operation="ADD")))
+            w(row("key_position_evidence", dict(machine_id=REPLICA1, evidence="PHOTO", source_id=SRC_APPLE2_PHOTO,
+                                                notes="Positions read on a photograph of an Apple II keyboard [27] (pitch of one key, quarter steps); the sizes of the caps are measured on the "
+                                                      "photograph (RETURN and the two SHIFT 1.5, the space bar 8, the others 1). The POWER lamp is not a key. The positions of BACKSPACE and RETYPE "
+                                                      "(left and right arrow) follow the function, not the glyphs of Table 2 of [26].")))
             # Editing tables (docs/schema/editing.md): no editor, the line is retyped whole.
             cid = ID * 10 + 800000 + 1
             w(row("editor_config", dict(id=cid, layer_id=lid, code="LINE_ENTRY", name="Line entry", editor_class="NONE",
                                         edit_entry_id=None, is_default=1, position=1,
                                         notes="No editor: a line is corrected while it is typed and changed afterwards by typing it again.",
-                                        operation="ADD")))
+                                        operation="ADD", evidence="INFERRED")))
             def key_id(code):
                 return ID * 10 + 700000 + next(i for i, r in enumerate(KEY_ROWS, start=1) if r[2] == code)
             def erow(rid, part, op, evidence, source, page=None, key=None, entry=None, text=None, notes=None):
@@ -2481,15 +2656,16 @@ def generate():
     for k, (fwid, code, name, descr, life, init) in enumerate(FW_STATES, start=1):
         fw_state[(fwid, code)] = ID + k
         w(row("firmware_state", dict(id=ID + k, firmware_id=fwid, code=code, name=name, description=descr,
-                                     lifetime=life, initial_value=init)))
+                                     lifetime=life, initial_kind="NOT_INITIALIZED" if init == "not initialized" else "VALUE",
+                                     initial_value=None if init == "not initialized" else init)))
     command_id = {}
     for k, (fw, pos, name, syntax, action, coverage, descr, ev, src, page) in enumerate(FIRMWARE_COMMANDS, start=1):
         command_id[(fw, pos)] = ID + k
         w(row("firmware_command", dict(id=ID + k, firmware_id=fw, position=pos, name=name, syntax=syntax,
                                        description=descr, evidence=ev, source_id=src, page=page)))
         if action:
-            w(f"INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) "
-              f"SELECT {ID + k}, id, {q(coverage)}, NULL FROM action WHERE code = {q(action)};")
+            w(f"INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes, evidence) "
+              f"SELECT {ID + k}, id, {q(coverage)}, NULL, 'INFERRED' FROM action WHERE code = {q(action)};")
     for cmd, scode, access, effect in FW_COMMAND_STATES:
         w(row("firmware_command_state", dict(firmware_command_id=command_id[cmd], state_id=fw_state[(cmd[0], scode)],
                                              access=access, effect=effect, evidence="INFERRED", source_id=SRC_WOZ)))
@@ -2532,10 +2708,30 @@ def generate():
                                          entry_id=first_entry_id[entry] if entry else None, expected_result=expected)))
         for code, coverage, note in p["actions"]:
             fw_id = ID + 1 if code == "SYS_MONITOR" else None   # firmware of kind MONITOR: WozMon (same ROM on both machines)
-            w(f"INSERT INTO procedure_action (procedure_id, action_id, coverage, notes, firmware_id) "
-              f"SELECT {pid}, id, {q(coverage)}, {q(note)}, {fw_id if fw_id else 'NULL'} FROM action WHERE code = {q(code)};")
+            w(f"INSERT INTO procedure_action (procedure_id, action_id, coverage, notes, firmware_id, evidence) "
+              f"SELECT {pid}, id, {q(coverage)}, {q(note)}, {fw_id if fw_id else 'NULL'}, 'INFERRED' FROM action WHERE code = {q(code)};")
+    # How a BASIC program reads a key (key_read_method, key_code_read; read_with is deprecated and no longer written): the routine and the
+    # addresses are in the firmware and memory descriptions. The Replica 1 has the same PIA ports.
+    READ_METHODS = [("PEEK_KBD", "PEEK(-12272)", "INFERRED",
+                     "Test PEEK(-12271) > 127 first (a key is waiting), then PEEK(-12272) gives the code with bit 7 set and consumes the key: procedure "
+                     "APPLE1_READ_KEY. Tried on our emulator only."),
+                    ("INPUT", "INPUT", "MANUAL", "The line typed and ended with RETURN, read by the line editor of the BASIC. [1] p. 11.")]
+    for mid, base in ((APPLE1, 730000), (REPLICA1, 735000)):
+        for n, (mcode, mtext, mev, mnote) in enumerate(READ_METHODS, start=1):
+            w(row("key_read_method", dict(id=ID * 10 + base + n, machine_id=mid, code=mcode, text=mtext, notes=mnote, evidence=mev)))
+    for mid, base, krows in ((APPLE1, 700000, KEY_ROWS), (REPLICA1, 710000, REPLICA1_KEY_ROWS)):
+        for kk, krow in enumerate(krows, start=1):
+            if krow[2] is None:
+                continue
+            for n in (1, 2):
+                w(f"INSERT INTO key_code_read (key_code_id, method_id) VALUES ({ID * 10 + base + kk}, {ID * 10 + (730000 if mid == APPLE1 else 735000) + n});")
     w("")
     w("COMMIT;")
+    w("-- AFTER_LINEAGE")      # the table party is filled by data/lineage.sql, loaded last (build_database.py)
+    for lid_, parties in LAYER_PARTIES.items():
+        for pcode, role in parties:
+            w(f"INSERT INTO layer_party (layer_id, party_id, role, position, notes) "
+              f"SELECT {lid_}, id, {q(role)}, 1, NULL FROM party WHERE code = {q(pcode)};")
     return "\n".join(out) + "\n"
 
 

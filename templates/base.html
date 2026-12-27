@@ -38,7 +38,9 @@
 <main class="{% block mainclass %}{% endblock %}">
 {% block content %}{% endblock %}
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database</footer>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="{{ root }}reliability.html">How to read the reliability of the data</a></footer>
+<script src="{{ root }}static/evidence_defs.js?v={{ asset_version }}"></script>
+<script src="{{ root }}static/evidence.js?v={{ asset_version }}"></script>
 <script src="{{ root }}static/search_index.js?v={{ asset_version }}"></script>
 <script src="{{ root }}static/search.js?v={{ asset_version }}"></script>
 {% block script %}{% endblock %}

@@ -482,10 +482,10 @@ INSERT INTO feature_kind (id, code, section_id, position, name, answers, descrip
  (5,'TRUE_VALUE',2,1,'Value produced by a true comparison','-1 / 1 / TRUE',NULL),
  (6,'FALSE_VALUE',2,2,'Value produced by a false comparison','0 / FALSE',NULL),
  (7,'TRUTH_TEST',2,3,'How a value used as a condition is read','NONZERO / ...','NONZERO: a number is true if it is not 0. Some dialects also read the empty string as false.'),
- (8,'INTEGER_CONVERSION',3,1,'Conversion of non-integer values to integers','e.g. Truncation towards zero','The algorithm used when a statement or an operator needs an integer and gets a non-integer value; implementations usually use the same one everywhere.'),
+ (8,'INTEGER_CONVERSION',3,1,'Conversion of non-integer values to integers','Truncate / Floor / Round','What happens to a floating-point value given where an integer is required (the parameter of a statement or an operator that takes an integer). It says nothing about the functions of the dialect that convert numbers, such as INT, FIX, CINT or ROUND; implementations usually use the same rule everywhere.'),
  (9,'FOR_RUNS_ONCE',4,1,'The body of a FOR loop is always executed at least once','Yes / No',NULL),
  (10,'FOR_VARIABLE_CHANGEABLE',4,2,'The loop variable can be changed inside the loop','Yes / No',NULL),
- (11,'MODAL_KEYBOARD',5,1,'Modal keyboard for entering keywords','Yes / No / Both','Yes: a key enters a whole keyword, depending on the current mode (e.g. the K cursor); Both: keywords can also be typed letter by letter.'),
+ (11,'MODAL_KEYBOARD',5,1,'Modal keyboard for entering keywords','Key enters the keyword / Typed in full (both can hold)','How a keyword is entered: a single key enters the whole keyword, depending on the current mode (e.g. the K cursor); or the keyword is typed letter by letter. Both ways can be available together: one row per way.'),
  (12,'TAB_ZONE_WIDTH',6,1,'Width of the fixed tabulation zones','e.g. 8 columns, 10 columns','The separator that moves to the next zone is described in the PRINT entry.'),
  (13,'VARIABLE_TAB_STOPS',6,2,'Variable tab stops','No / Yes','Tab stops that can be set and changed (e.g. with control codes), alongside the fixed zones.'),
  (14,'ARRAY_BASE',7,1,'Lowest array subscript','0 / 1 / Configurable','The subscript of the first element of an array. Configurable: a statement chooses it (e.g. OPTION BASE 0 or 1).'),
@@ -552,6 +552,93 @@ SELECT c.id, a.id, m.p FROM (
     UNION ALL SELECT 'GRAPHIC_PRIMITIVES','PLOT_CIRCLE',5 UNION ALL SELECT 'GRAPHIC_PRIMITIVES','PLOT_ELLIPSE',6
     UNION ALL SELECT 'GRAPHIC_PRIMITIVES','PLOT_ARC',7
 ) m JOIN action_collection c ON c.code = m.c JOIN action a ON a.code = m.a;
+
+-- Closed lists of feature values (feature_kind.value_mode = 'LIST'). Pilot: TRUTH_TEST (user decision 2026-12-27). The other
+-- kinds stay FREE until the owners have agreed the list of each one with the user.
+UPDATE feature_kind SET value_mode = 'LIST' WHERE code = 'TRUTH_TEST';
+INSERT INTO feature_value (feature_kind_id, code, text)
+SELECT k.id, v.code, v.text FROM feature_kind k JOIN (
+          SELECT 'NONZERO' AS code, 'Any number: true when not 0' AS text
+    UNION ALL SELECT 'COMPARISON_ONLY', 'Only a comparison (A=B, A<B ...)'
+) v WHERE k.code = 'TRUTH_TEST';
+
+-- Group A (yes/no kinds, user decision 2026-12-27): the same four values for every kind of the group.
+UPDATE feature_kind SET value_mode = 'LIST' WHERE code IN ('MULTIPLE_STATEMENTS','FOR_RUNS_ONCE','FOR_VARIABLE_CHANGEABLE',
+    'VARIABLE_TAB_STOPS','FOR_STEP','GOSUB_NESTING','GOSUB_RECURSION','RELATIONAL_REVERSED','STRINGS_AS_ARRAYS','SHARED_NAME_SPACE');
+INSERT INTO feature_value (feature_kind_id, code, text)
+SELECT k.id, v.code, v.text FROM feature_kind k JOIN (
+          SELECT 'YES' AS code, 'Yes' AS text
+    UNION ALL SELECT 'NO', 'No'
+    UNION ALL SELECT 'NOT_STATED', 'Not stated (to verify)'
+    UNION ALL SELECT 'NOT_APPLICABLE', 'Not applicable'
+) v WHERE k.code IN ('MULTIPLE_STATEMENTS','FOR_RUNS_ONCE','FOR_VARIABLE_CHANGEABLE','VARIABLE_TAB_STOPS','FOR_STEP',
+    'GOSUB_NESTING','GOSUB_RECURSION','RELATIONAL_REVERSED','STRINGS_AS_ARRAYS','SHARED_NAME_SPACE');
+
+-- Group C (choices; user decision 2026-12-27): one closed list per kind, plus NOT_STATED. TRUE_VALUE, FALSE_VALUE and
+-- STRING_TERMINATOR stay FREE (a number or a keyword). Group B (numbers) stays FREE.
+UPDATE feature_kind SET value_mode = 'LIST' WHERE code IN ('LET', 'STATEMENT_SEPARATOR', 'INTEGER_CONVERSION', 'NEXT_VARIABLE', 'FOR_LIMIT_EVALUATED', 'FOR_VALUE_AFTER_LOOP', 'FOR_NESTING_CHECK', 'FOR_REENTRY', 'DIM_REQUIREMENT', 'STRING_STORAGE', 'RELATIONAL_COMPOUND', 'DEFAULT_NUMERIC_TYPE', 'MIXED_NUMERIC_MODES', 'FORMAL_PARAMETER_SCOPE');
+-- TYPE_DECLARATION, MODAL_KEYBOARD: several mechanisms can hold together (one feature row per code; NONE and NOT_STATED alone).
+UPDATE feature_kind SET value_mode = 'MULTI' WHERE code IN ('TYPE_DECLARATION', 'MODAL_KEYBOARD');
+INSERT INTO feature_value (feature_kind_id, code, text)
+SELECT k.id, v.code, v.text FROM feature_kind k JOIN (
+          SELECT 'LET' AS kind, 'MANDATORY' AS code, 'Mandatory' AS text
+    UNION ALL SELECT 'LET' AS kind, 'OPTIONAL' AS code, 'Optional' AS text
+    UNION ALL SELECT 'LET' AS kind, 'ABSENT' AS code, 'Absent' AS text
+    UNION ALL SELECT 'LET' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'STATEMENT_SEPARATOR' AS kind, 'NONE' AS code, 'None' AS text
+    UNION ALL SELECT 'STATEMENT_SEPARATOR' AS kind, 'COLON' AS code, 'Colon (:)' AS text
+    UNION ALL SELECT 'STATEMENT_SEPARATOR' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'INTEGER_CONVERSION' AS kind, 'TRUNCATE' AS code, 'Truncation: the decimal part is cut off (towards zero)' AS text
+    UNION ALL SELECT 'INTEGER_CONVERSION' AS kind, 'FLOOR' AS code, 'Rounding down: the largest integer not above the value' AS text
+    UNION ALL SELECT 'INTEGER_CONVERSION' AS kind, 'ROUND' AS code, 'Rounding to the nearest integer' AS text
+    UNION ALL SELECT 'INTEGER_CONVERSION' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'NEXT_VARIABLE' AS kind, 'REQUIRED' AS code, 'Required' AS text
+    UNION ALL SELECT 'NEXT_VARIABLE' AS kind, 'OPTIONAL' AS code, 'Optional' AS text
+    UNION ALL SELECT 'NEXT_VARIABLE' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'FOR_LIMIT_EVALUATED' AS kind, 'ONCE_AT_FOR' AS code, 'Once, when the loop starts' AS text
+    UNION ALL SELECT 'FOR_LIMIT_EVALUATED' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'FOR_VALUE_AFTER_LOOP' AS kind, 'FIRST_PAST_LIMIT' AS code, 'The first value past the limit (limit + step)' AS text
+    UNION ALL SELECT 'FOR_VALUE_AFTER_LOOP' AS kind, 'LAST_PASSAGE' AS code, 'The value of the last passage' AS text
+    UNION ALL SELECT 'FOR_VALUE_AFTER_LOOP' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'FOR_NESTING_CHECK' AS kind, 'YES' AS code, 'Yes' AS text
+    UNION ALL SELECT 'FOR_NESTING_CHECK' AS kind, 'NO' AS code, 'No' AS text
+    UNION ALL SELECT 'FOR_NESTING_CHECK' AS kind, 'TOP_FRAME_ONLY' AS code, 'Yes: NEXT checks only the top frame' AS text
+    UNION ALL SELECT 'FOR_NESTING_CHECK' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'FOR_REENTRY' AS kind, 'NESTED' AS code, 'Opens a nested loop' AS text
+    UNION ALL SELECT 'FOR_REENTRY' AS kind, 'RESTARTS' AS code, 'Restarts the loop' AS text
+    UNION ALL SELECT 'FOR_REENTRY' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'MODAL_KEYBOARD' AS kind, 'KEY_ENTERS_KEYWORD' AS code, 'A single key enters the whole keyword' AS text
+    UNION ALL SELECT 'MODAL_KEYBOARD' AS kind, 'TYPED_IN_FULL' AS code, 'The keyword is typed letter by letter' AS text
+    UNION ALL SELECT 'MODAL_KEYBOARD' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'DIM_REQUIREMENT' AS kind, 'ALWAYS' AS code, 'Always' AS text
+    UNION ALL SELECT 'DIM_REQUIREMENT' AS kind, 'NEVER' AS code, 'Never' AS text
+    UNION ALL SELECT 'DIM_REQUIREMENT' AS kind, 'ABOVE_SIZE' AS code, 'Only above a size' AS text
+    UNION ALL SELECT 'DIM_REQUIREMENT' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'STRING_STORAGE' AS kind, 'DYNAMIC' AS code, 'Dynamic' AS text
+    UNION ALL SELECT 'STRING_STORAGE' AS kind, 'FIXED' AS code, 'Fixed' AS text
+    UNION ALL SELECT 'STRING_STORAGE' AS kind, 'DECLARED' AS code, 'Declared' AS text
+    UNION ALL SELECT 'STRING_STORAGE' AS kind, 'NONE' AS code, 'None (no strings)' AS text
+    UNION ALL SELECT 'STRING_STORAGE' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'RELATIONAL_COMPOUND' AS kind, 'ONE_TOKEN' AS code, 'One token each' AS text
+    UNION ALL SELECT 'RELATIONAL_COMPOUND' AS kind, 'SEQUENCE' AS code, 'Sequence of the single tokens' AS text
+    UNION ALL SELECT 'RELATIONAL_COMPOUND' AS kind, 'NONE' AS code, 'None' AS text
+    UNION ALL SELECT 'RELATIONAL_COMPOUND' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'DEFAULT_NUMERIC_TYPE' AS kind, 'INTEGER_16' AS code, '16-bit integer' AS text
+    UNION ALL SELECT 'DEFAULT_NUMERIC_TYPE' AS kind, 'FLOATING_POINT' AS code, 'Floating point' AS text
+    UNION ALL SELECT 'DEFAULT_NUMERIC_TYPE' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'TYPE_DECLARATION' AS kind, 'NONE' AS code, 'None' AS text
+    UNION ALL SELECT 'TYPE_DECLARATION' AS kind, 'BY_INITIAL_LETTER' AS code, 'By initial letter (DEFxxx)' AS text
+    UNION ALL SELECT 'TYPE_DECLARATION' AS kind, 'BY_SUFFIX' AS code, 'By suffix character of the name ($ string, % integer ...)' AS text
+    UNION ALL SELECT 'TYPE_DECLARATION' AS kind, 'BY_DECLARATION' AS code, 'Explicit declaration of each variable (e.g. DIM A AS INTEGER)' AS text
+    UNION ALL SELECT 'TYPE_DECLARATION' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'MIXED_NUMERIC_MODES' AS kind, 'AUTOMATIC' AS code, 'Automatic conversion' AS text
+    UNION ALL SELECT 'MIXED_NUMERIC_MODES' AS kind, 'ERROR' AS code, 'Error' AS text
+    UNION ALL SELECT 'MIXED_NUMERIC_MODES' AS kind, 'NOT_APPLICABLE' AS code, 'Not applicable' AS text
+    UNION ALL SELECT 'MIXED_NUMERIC_MODES' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+    UNION ALL SELECT 'FORMAL_PARAMETER_SCOPE' AS kind, 'LOCAL' AS code, 'Local' AS text
+    UNION ALL SELECT 'FORMAL_PARAMETER_SCOPE' AS kind, 'GLOBAL' AS code, 'Global' AS text
+    UNION ALL SELECT 'FORMAL_PARAMETER_SCOPE' AS kind, 'NOT_STATED' AS code, 'Not stated (to verify)' AS text
+) v ON v.kind = k.code;
 
 -- Notes derived from the dialect features (view v_entry_feature_note).
 INSERT INTO feature_note_rule (feature_kind_id, selector, selector_value, target)

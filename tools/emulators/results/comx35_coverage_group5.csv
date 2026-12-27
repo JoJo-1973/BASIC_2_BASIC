@@ -1,0 +1,244 @@
+example_id,code,expected_result,emu_screen,agree
+128,"AUTO 6,3","The computer shows the line numbers 6, 9, 12 and so on.","READY
+AUTO 6,3.
+
+READY
+6",
+129,"CPOS (0,0) : PRINT ""A""
+CPOS (0,0)
+PRINT CHR$ (POINT (0,0))","The A that is at 0,0.","A
+READYASIC V2.00
+PRINT CHR$ (POINT (0,0)).
+APOS (0,0).
+
+READY
+ POS (0,0) : PRINT ""A"".",
+130,"10 A$(1)=""FIETS"" : B$(1)=""BEL""
+20 A$(2)=""HUIS"" : B$(2)=""DEUR""
+30 A$(3)=""AUTO"" : B$(3)=""MAAT""
+40 ALPHA A$/B$
+50 FOR X=1 TO 3
+60 PRINT A$(X),B$(X)
+70 NEXT","A$ comes out in alphabetical order (AUTO, FIETS, HUIS) and each word of B$ stays with its partner (the BEL belongs to the FIETS).","READY
+10 A$(1)=""FIETS"" : B$(1)=""BEL"".
+20 A$(2)=""HUIS"" : B$(2)=""DEUR"".
+30 A$(3)=""AUTO"" : B$(3)=""MAAT"".
+40 ALPHA A$/B$.
+50 FOR X=1 TO 3.
+60 PRINT A$(X),B$(X).
+70 NEXT.
+RUN.
+AUTO    MAAT
+FIETS   BEL
+HUIS    DEUR
+
+READY",
+131,"10 X=INT(RND(5)+1)
+20 SET(X)
+30 READ A$
+40 PRINT A$
+50 DATA ""MARCEL"",""FRANK"",""JOOP"",""PIET"",""JAN""",One of the five names is printed.,"READY
+10 X=INT(RND(5)+1).
+20 SET(X).
+30 READ A$.
+40 PRINT A$.
+50 DATA ""MARCEL"",""FRANK"",""JOOP"",""PIET"",""
+JAN"".
+RUN.
+JAN
+
+READY",
+132,"10 X=TYP
+20 IF X=1 READ A : PRINT A
+30 IF X=2 READ A$ : PRINT A$
+40 IF X=3 PRINT ""GEEN DATA MEER!"" : END
+50 GOTO 10
+60 DATA ""STRING"",4,""AAP""","Prints STRING, 4, AAP and then GEEN DATA MEER!.","READY
+10 X=TYP.
+20 IF X=1 READ A : PRINT A.
+30 IF X=2 READ A$ : PRINT A$.
+40 IF X=3 PRINT ""GEEN DATA MEER!"" : END.
+50 GOTO 10.
+60 DATA ""STRING"",4,""AAP"".
+RUN.
+STRING
+4
+AAP
+GEEN DATA MEER!
+
+READY",
+277,AUTO,,"READY
+AUTO
+
+READY
+10",
+278,AUTO 100,,"READY
+AUTO 100.
+
+READY
+100",
+279,EDIT 20,,"READY
+EDIT 20.
+
+ 0 REM *** F&M BASIC V2.00 ***",
+280,"10 PRINT ""A""
+20 PRINT ""B""
+LIST",The two program lines.,"READY
+10 PRINT ""A"".
+20 PRINT ""B"".
+LIST
+
+10 PRINT ""A""
+20 PRINT ""B""
+30 REM *** ~ COPYRIGHT F&M ***
+40 REM.
+50 POKE(@43F8,1): POKE(@42A8,0)
+60 CALL (@5000)
+
+READY",
+281,LIST 20,,"READY
+LIST 20.
+
+20 REM *** F&M BASIC V2.00 ***
+
+READY",
+282,"LIST 10,20",,"READY
+LIST 10,20.
+
+10 REM
+20 REM *** F&M BASIC V2.00 ***
+
+READY",
+283,QUIT,,"READY
+QUIT
+
+READY
+:.",
+284,"10 DIM A$(3)
+20 A$(1)=""HUIS"":A$(2)=""AUTO"":A$(3)=""FIETS""
+30 ALPHA A$
+RUN",A$ comes out in alphabetical order.,"READY
+10 DIM A$(3).
+20 A$(1)=""HUIS"":A$(2)=""AUTO"":A$(3)=""FIET
+S"".
+30 ALPHA A$.
+RUN.
+
+ERR CODE 3
+AT LINE 10
+READY",
+285,BSAVE,,"READY
+BSAVE",
+286,BLOAD,,"READY
+BLOAD",
+287,DEL 100,,"READY
+DEL 100.
+
+READY",
+288,"DEL 100,200",,"READY
+DEL 100,200.
+
+READY",
+289,TEXT (1),,"READY
+TEXT (1).
+
+READY
+.",
+290,CHAR (1),,"READY
+CHAR (1).
+
+READY",
+291,F-OFF,,"READY
+F-OFF
+
+READY",
+292,F-ON,,"READY
+F-ON
+
+READY",
+293,MON,,"READY
+MON
+
+MODIFY ADDRESS:",
+294,CARD,,"READY
+CARD
+ SYNTAX ERROR
+READY",
+295,PTEST,,"READY
+PTEST
+
+
+ !""#$%&'()*+,-./0123456789:;<=>?
+@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_
+`abcdefghijklmnopqrstuvwxyz{|}~.
+ !""#$%&'()*+,-./0123456789:;<=>?
+@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_
+`abcdefghijklmnopqrstuvwxyz{|}~.
+ !""#$%&'()*+,-./0123456789:;<=>?
+@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_
+`abcdefghijklmnopqrstuvwxyz{|}~.
+
+
+READY",
+296,P-ON,,"READY
+P-ON",
+297,PT-ON,,"READY
+PT-ON
+
+READY",
+298,P-OFF,,"READY
+P-OFF
+
+READY",
+299,"PLIST 10,50",,"READY
+PLIST 10,50.
+
+10 REM
+20 REM *** F&M BASIC V2.00 ***
+30 REM *** ~ COPYRIGHT F&M ***
+40 REM.
+50 POKE(@43F8,1): POKE(@42A8,0)
+
+READY",
+300,"DUMP 17408,17663",,"READY
+DUMP 17408,17663.
+
+START:",
+301,PC-ON,,"READY
+PC-ON
+ NO PRINTER CARD
+READY",
+302,"CLIST 10,50",,"READY
+CLIST 10,50.
+ NO PRINTER CARD
+ERR CODE 42
+READY",
+303,P-SCR (1),,"READY
+P-SCR (1).
+ NO PRINTER CARD
+ERR CODE 42
+READY",
+304,"CDUMP 17408,17663",,"READY
+CDUMP 17408,17663.
+ NO PRINTER CARD
+ERR CODE 42
+READY",
+305,J-ON,,"READY
+J-ON
+KOOP EEN F&M JOY-CARD!
+READY",
+306,JOY1,,"READY
+JOY1
+
+ERR CODE 42
+READY",
+307,JOY2,,"READY
+JOY2
+
+ERR CODE 42
+READY",
+308,TOS PSAVE,,"READY
+TOS PSAVE.
+
+ERR CODE 79
+READY",

@@ -1,0 +1,19 @@
+{"case": "C051", "status": "same", "emu": ["1", "B2B-END"], "emma": ["1", "B2B-END"]}
+{"case": "C052", "status": "same", "emu": ["B2B-END"], "emma": ["B2B-END"]}
+{"case": "C053", "status": "same", "emu": ["1", "2", "3", "B2B-END"], "emma": ["1", "2", "3", "B2B-END"]}
+{"case": "C054", "status": "same", "emu": ["1", "2", "B2B-END"], "emma": ["1", "2", "B2B-END"]}
+{"case": "C055", "status": "same", "emu": ["SUB", "B2B-END"], "emma": ["SUB", "B2B-END"]}
+{"case": "C056", "status": "same", "emu": ["BACK", "B2B-END"], "emma": ["BACK", "B2B-END"]}
+{"case": "C057", "status": "same", "emu": ["1", "B2B-END"], "emma": ["1", "B2B-END"]}
+{"case": "C058", "status": "same", "emu": ["5", "B2B-END"], "emma": ["5", "B2B-END"]}
+{"case": "C059", "status": "same", "emu": ["1", "B2B-END"], "emma": ["1", "B2B-END"]}
+{"case": "C060", "status": "same", "emu": ["5", "B2B-END"], "emma": ["5", "B2B-END"]}
+{"case": "C061", "status": "same", "emu": ["55", "B2B-END"], "emma": ["55", "B2B-END"]}
+{"case": "C062", "status": "diff", "emu": ["?", "7", "B2B-END"], "emma": ["?7", "7", "B2B-END"]}
+{"case": "C063", "status": "same", "emu": ["YES", "B2B-END"], "emma": ["YES", "B2B-END"]}
+{"case": "C064", "status": "same", "emu": ["10 PRINT \"A\"", "20 PRINT \"B\"", "B2B-END"], "emma": ["10 PRINT \"A\"", "20 PRINT \"B\"", "B2B-END"]}
+{"case": "C065", "status": "same", "emu": ["20 PRINT \"B\"", "B2B-END"], "emma": ["20 PRINT \"B\"", "B2B-END"]}
+{"case": "C066", "status": "same", "emu": ["B", "B2B-END"], "emma": ["B", "B2B-END"]}
+{"case": "C067", "status": "same", "emu": ["B", "B2B-END"], "emma": ["B", "B2B-END"]}
+{"case": "C068", "status": "diff", "emu": ["NAME?", "JOHN", "B2B-END"], "emma": ["NAME?JOHN"]}
+{"case": "C069", "status": "same", "emu": ["HELLO", "B2B-END"], "emma": ["HELLO", "B2B-END"]}

@@ -57,3 +57,6 @@ Not entered (kept here):
 - Characters 0-255 in 40 columns: every code prints something; 129-133 move the cursor; the shapes are not decoded.
 - Page memory `$F800` and character RAM `$F400`: PEEK gives only 255 or 32; `POKE @F800+...` gives error 5 in 40 columns, as `POKE @D000+800,65`.
 - 80-column board (box, `CARD S4`): video RAM at `$D000`, plain readable memory, 80 cells per row, one ASCII code per cell (the R of READY at `$D050`); every error with the board on stops the board (POKE, `PRINT 1/0`, `GOTO 999`: only the echo, no message, no READY; INFERRED cause: the error message goes through the output hook); keys sent by Emma right after a CR are lost (hand typing is fine); `CPOS` on the board and POKE to its RAM are not decoded; `CALL (@C011)` cases are not evidence.
+- `COLOR` values 0, 13, 14, 15, 16, 17 and -1 raise no error and act as 4, 9, 10, 11, 12, 9 and 11 (C1322, C1335, C1336, C1353, C1370-C1372).
+- 80-column board: CNTL+T and CNTL+Q typed on the keyboard (key file and by hand) do not start the diagnostic; `CHR$(20)` and `CHR$(17)` from BASIC do (C1297, C1298, C1354-C1356).
+- Superboard V1.2 on Emma starts directly in BASIC; `USB VER` prints build 201 (the manual says 200).

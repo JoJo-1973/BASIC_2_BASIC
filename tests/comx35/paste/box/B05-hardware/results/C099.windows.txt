@@ -1,0 +1,9 @@
+5244474 vis=True class=wxWindowNR title=[COMX-35 - MC6845] rect=666,670,1334,1153
+2755706 vis=True class=wxWindowNR title=[COMX-35 - VIS 1870] rect=666,181,1162,675
+7276472 vis=False class=wxWindowNR title=[COMX-35] rect=30,674,166,713
+4066122 vis=False class=wxWindowNR title=[COMX-35] rect=26,26,426,276
+4918530 vis=False class=wxTimerHiddenWindow title=[] rect=0,0,136,39
+6491456 vis=False class=wxWindowNR title=[Emma 02] rect=30,181,430,431
+15403642 vis=False class=wxDisplayHiddenWindow title=[] rect=0,0,136,39
+9502926 vis=False class=MSCTFIME UI title=[MSCTFIME UI] rect=0,0,0,0
+5636298 vis=False class=IME title=[Default IME] rect=0,0,0,0

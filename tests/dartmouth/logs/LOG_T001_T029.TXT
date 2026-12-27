@@ -1,0 +1,390 @@
+OLD T001
+RUN
+
+
+T001    18:48   DEC 25, 2026
+
+
+ILLEGAL  NUMBER      IN L  
+ILLEGAL  NUMBER      IN P  
+ILLEGAL  NUMBER      IN E  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+  
+  
+TIME   0 SECS.
+
+OLD T002
+RUN
+
+
+T002    18:48   DEC 25, 2026
+
+SUM OF 100 FIFTH POWERS.  
+ 1.71708 E 11 
+  
+  
+TIME   0 SECS.
+
+OLD T003
+RUN
+
+
+T003    18:48   DEC 25, 2026
+
+ 8.84167 E 10 
+  
+  
+TIME   0 SECS.
+
+OLD T004
+RUN
+
+
+T004    18:48   DEC 25, 2026
+
+X              EXP[X]  
+ 0              1   
+ 1              2.71828
+ 2              7.38906
+ 3              20.0855
+ 4              54.5982
+ 5              148.413
+ 6              403.429
+ 7              1096.63
+ 8              2980.96
+ 9              8103.08
+ 10             22026.5
+ 11             59874.1
+ 12             162755.
+ 13             442413.
+ 14             1.20260 E 6  
+ 15             3.26902 E 6  
+ 16             8.88611 E 6  
+ 17             2.41550 E 7  
+ 18             6.56600 E 7  
+ 19             1.78482 E 8  
+ 20             4.85165 E 8  
+  
+  
+TIME   0 SECS.
+
+OLD T005
+RUN
+
+
+T005    18:48   DEC 25, 2026
+
+ 1.57           1.     
+  
+  
+TIME   2 SECS.
+
+OLD T006
+RUN
+
+
+T006    18:49   DEC 25, 2026
+
+ 1.23           2.14377
+-.2345          .276595
+ 12.3           1999.86
+ 1.00000 E-17  -1.00000 E-17 
+ 123456815      1.88168 E 24 
+
+OUT OF DATA IN  10     
+  
+  
+TIME   0 SECS.
+
+OLD T007
+RUN
+
+
+T007    18:49   DEC 25, 2026
+
+ .746478        .196324        4.12519 E-2     
+  
+TIME   0 SECS.
+
+OLD T008
+RUN
+
+
+T008    18:49   DEC 25, 2026
+
+-8   
+  
+  
+TIME   0 SECS.
+
+OLD T009
+RUN
+
+
+T009    18:49   DEC 25, 2026
+
+? 2,5
+
+ 7   
+  
+  
+TIME  20 SECS.
+
+OLD T010
+RUN
+
+
+T010    18:49   DEC 25, 2026
+
+
+ILLEGAL INSTRUCTION  IN 20 
+  
+  
+TIME   0 SECS.
+
+OLD T011
+RUN
+
+
+T011    18:49   DEC 25, 2026
+
+
+SQUARE ROOT OF NEGATIVE NUMBER IN  10     
+ 2.23607        0              1.73205
+  
+  
+TIME   0 SECS.
+
+OLD T012
+RUN
+
+
+T012    18:49   DEC 25, 2026
+
+
+ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T013
+RUN
+
+
+T013    18:49   DEC 25, 2026
+
+
+ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+  
+  
+TIME   0 SECS.
+
+OLD T014
+RUN
+
+
+T014    18:50   DEC 25, 2026
+
+
+ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40 
+  
+  
+TIME   0 SECS.
+
+OLD T015
+RUN
+
+
+T015    18:50   DEC 25, 2026
+
+
+ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40 
+  
+  
+TIME   0 SECS.
+
+OLD T016
+RUN
+
+
+T016    18:50   DEC 25, 2026
+
+ 7             -2   
+  
+  
+TIME   0 SECS.
+
+OLD T017
+RUN
+
+
+T017    18:50   DEC 25, 2026
+
+ 9   
+  
+  
+TIME   0 SECS.
+
+OLD T018
+RUN
+
+
+T018    18:50   DEC 25, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+OLD T019
+RUN
+
+
+T019    18:50   DEC 25, 2026
+
+
+ILLEGAL  VARIABLE    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T020
+RUN
+
+
+T020    18:50   DEC 25, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T021
+RUN
+
+
+T021    18:50   DEC 25, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T022
+RUN
+
+
+T022    18:50   DEC 25, 2026
+
+
+ILLEGAL  VARIABLE    IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T023
+RUN
+
+
+T023    18:50   DEC 25, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T024
+RUN
+
+
+T024    18:50   DEC 25, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T025
+RUN
+
+
+T025    18:50   DEC 25, 2026
+
+
+UNDEFINED NUMBER  99
+  
+  
+TIME   0 SECS.
+
+OLD T026
+RUN
+
+
+T026    18:50   DEC 25, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T027
+RUN
+
+
+T027    18:50   DEC 25, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+
+OLD T028
+RUN
+
+
+T028    18:51   DEC 25, 2026
+
+
+UNDEFINED NUMBER  99
+  
+  
+TIME   0 SECS.
+
+OLD T029
+RUN
+
+
+T029    18:51   DEC 25, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+NOT MATCHED WITH FOR IN 20 
+  
+  
+TIME   0 SECS.
+

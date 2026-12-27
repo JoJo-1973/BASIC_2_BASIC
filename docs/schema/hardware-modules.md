@@ -2,7 +2,7 @@
 owner: chat "Organizzazione del database" (consolidated by "Documentazione" 2026-12-06)
 scope: hardware modules (expansion units, cards, cartridges, devices), their dependencies, dialects as families, firmware access; columns are in schema.sql
 status: stable
-last_review: 2026-12-06
+last_review: 2026-12-27
 cap: 15 KB
 ---
 
@@ -18,6 +18,8 @@ For machines with expansion units, cards, cartridges or connectable devices (COM
 - `layer_relation` (layer, other layer, kind REQUIRES / SUPERSEDES, notes): REQUIRES = works only if the other layer is present (DOS, 80 columns and printer REQUIRE the box); SUPERSEDES = replaces the other where they overlap (Superboard: the ROM of the box and the BASIC ROM). A dependency on a version goes in `notes`. CONFLICTS is not in the schema until a real case exists. The stack stays ordered by `dialect_layer.position`; the relation documents it and the site uses it to warn.
 - `machine_peripheral.hardware_module_id` (optional): the module that provides the peripheral; it must be installed on that machine (trigger). View `v_machine_module` (machine, module, kind, hardware id, connection, port, slot, host, layer, firmware) feeds the machine page.
 - Modules are referenced by `code` (subselect), not by number: one chat can create a module and another use it. Ids of modules created by a chat are in that chat's block (COMX: 500000; `rules/id-blocks.md`).
+
+- **Evidence**: `machine_hardware_module` (how a module is connected: connection, slot, port) and `machine_dialect` (medium, default dialect) carry `evidence` (MANUAL / TESTED / INFERRED, never NULL once the owner has filled it; see the paragraph "Evidence" of `docs/rules/project-rules.md`), like `hardware_module` and `machine` (user decision 2026-12-27).
 
 ## Dialects are families
 

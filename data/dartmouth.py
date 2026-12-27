@@ -32,6 +32,7 @@ other dialects (zx80: 1, 2, 3...; fx700p: 100000 + n).
 """
 
 import copy
+import re
 import os
 import sys
 
@@ -206,21 +207,25 @@ TYPE_FORMAL = {(globals()[a], c): v for (a, c), v in TYPE_FORMAL_SPEC.items()}
 # statements that cannot cause an error (entry.no_errors): REM takes any text and STOP has no parameter; DTSS-Win ran
 # REM in five cases and STOP in three with no message (tests T354-T360, T362, 2026-12-18); the Card compiler was not tried.
 NO_ERRORS = {(L1, "REM"), (L2, "STOP"), (L5, "STOP")}
+# Parties of the layers (table layer_party; the parties are those of the table party, kept by Tassonomia). The authors of the
+# 1st, 2nd and 3rd edition and of the card version are Kemeny and Kurtz; the 4th edition manual is signed by the college.
+KK = [("P_JOHN_G_KEMENY", "DEVELOPER", 1), ("P_THOMAS_E_KURTZ", "DEVELOPER", 2)]
+LAYER_PARTIES = {ID + 1: KK, ID + 2: KK, ID + 3: KK, ID + 4: [("O_DARTMOUTH_COLLEGE", "DEVELOPER", 1)], ID + 5: KK}
 LAYERS = [
     dict(id=L1, code="DARTMOUTH_1ED_core", name="Dartmouth BASIC, 1st edition", kind="CORE",
-         author="John G. Kemeny, Thomas E. Kurtz", year=1964,
+         year=1964,
          notes="May 1964 [1]: the first edition; Part II (arrays, GOSUB, DIM, REM) is taken from [2]."),
     dict(id=L2, code="DARTMOUTH_2ED_layer", name="Dartmouth BASIC, 2nd edition", kind="LAYER",
-         author="John G. Kemeny, Thomas E. Kurtz", year=1964,
+         year=1964,
          notes="October 1964 [2]: STOP, the semicolon in PRINT, subscripts from 0."),
     dict(id=L3, code="DARTMOUTH_3ED_layer", name="Dartmouth BASIC, 3rd edition", kind="LAYER",
-         author="John G. Kemeny, Thomas E. Kurtz", year=1966,
+         year=1966,
          notes="1966 [3]: INPUT, RESTORE, MAT, SGN, INT as floor, nested GOSUB."),
     dict(id=L4, code="DARTMOUTH_4ED_layer", name="Dartmouth BASIC, 4th edition", kind="LAYER",
-         author="Dartmouth College", year=1968,
+         year=1968,
          notes="January 1968 [4]: strings, ON...GO TO, TAB, CHANGE, multi-line DEF, MAT INPUT."),
     dict(id=L5, code="DARTMOUTH_CARD_layer", name="Card BASIC", kind="LAYER",
-         author="John G. Kemeny, Thomas E. Kurtz", year=1964,
+         year=1964,
          notes="October 1964 [2] chapter IV: the 2nd edition run from punched cards, output on the printer."),
 ]
 DIALECTS = [
@@ -330,6 +335,57 @@ def find(entries, name, cat):
 LINE = dict(descr="Line number: an integer of up to five digits, written as a number (not a formula).",
             limit=(1, 99999), missing_line="ERROR", error="UNDEFINED_NUMBER")
 FN_ARG = dict(descr="Any formula.")
+FEATURE_YES_NO = {"MULTIPLE_STATEMENTS", "FOR_RUNS_ONCE", "FOR_VARIABLE_CHANGEABLE", "VARIABLE_TAB_STOPS", "FOR_STEP",
+                  "GOSUB_NESTING", "GOSUB_RECURSION", "RELATIONAL_REVERSED", "STRINGS_AS_ARRAYS", "SHARED_NAME_SPACE"}
+FEATURE_CODES = {   # closed lists of feature values (user decisions 2026-12-27): the text written so far -> the code
+    ("LET", "Mandatory"): "MANDATORY", ("STATEMENT_SEPARATOR", "None"): "NONE", ("TRUTH_TEST", "Relation only"): "COMPARISON_ONLY",
+    ("RELATIONAL_COMPOUND", "Sequence of the single tokens"): "SEQUENCE", ("DEFAULT_NUMERIC_TYPE", "Floating point"): "FLOATING_POINT",
+    ("DIM_REQUIREMENT", "Only above a size"): "ABOVE_SIZE", ("FORMAL_PARAMETER_SCOPE", "Local"): "LOCAL",
+    ("FOR_LIMIT_EVALUATED", "Once, at FOR"): "ONCE_AT_FOR", ("FOR_NESTING_CHECK", "Yes"): "YES",
+    ("FOR_REENTRY", "Opens a nested loop"): "NESTED", ("FOR_VALUE_AFTER_LOOP", "Value of the last passage"): "LAST_PASSAGE",
+    ("NEXT_VARIABLE", "Required"): "REQUIRED", ("STRING_STORAGE", "None"): "NONE",
+    ("STRING_STORAGE", "Dynamic up to 60 characters, declared beyond"): "DYNAMIC", ("TYPE_DECLARATION", "None"): "NONE",
+    ("MIXED_NUMERIC_MODES", "Not applicable"): "NOT_APPLICABLE", ("MODAL_KEYBOARD", "No"): "TYPED_IN_FULL",
+}
+LIST_KINDS = FEATURE_YES_NO | {k for k, _ in FEATURE_CODES} | {"FOR_LIMIT_EVALUATED", "FOR_VALUE_AFTER_LOOP", "FOR_REENTRY",
+                                                               "INTEGER_CONVERSION", "MIXED_NUMERIC_MODES"}
+
+
+def feature_code(kind, value):
+    """The code of a feature value of a closed list; free kinds and the removal marker are unchanged."""
+    if (kind, value) in FEATURE_CODES:
+        return FEATURE_CODES[(kind, value)]
+    if kind in LIST_KINDS:
+        if value == "Not stated":
+            return "NOT_STATED"
+        if kind in FEATURE_YES_NO and value in ("Yes", "No", "Not applicable"):
+            return value.upper().replace(" ", "_")
+    return value
+
+
+def feature_evidence(kind, value, notes):
+    """TESTED: checked on DTSS-Win; INFERRED: deduced, or not stated by the sources read; MANUAL: a source is cited."""
+    notes = notes or ""
+    if value == "Not stated" or "Inferred" in notes:
+        return "INFERRED"
+    if "Checked on DTSS-Win" in notes or "checked on DTSS-Win" in notes:
+        return "TESTED"
+    return "MANUAL" if re.search(r"\[\d+\]", notes) else "INFERRED"
+
+
+def error_evidence(descr):
+    """MANUAL: a manual or a listing states the message; TESTED: seen only on DTSS-Win; INFERRED: the rest (also a removal)."""
+    descr = descr or ""
+    if re.search(r"\[[1-4]\]|listing \[", descr):
+        return "MANUAL"
+    return "TESTED" if "DTSS-Win" in descr else "INFERRED"
+
+
+def source_evidence(src):
+    """MANUAL when the source of the row is a manual or listing of the time; INFERRED when it is only the secondary page."""
+    return "MANUAL" if src not in (SRC_WIKI, None) else "INFERRED"
+
+
 INF = "INFERRED"     # evidence of the facts taken from the October 1964 manual into the 1st edition
 
 # =====================================================================
@@ -1714,7 +1770,7 @@ PARAMETER_KINDS_4 = [
     ("CODE_LIST", "Numeric list", "ARRAY_NAME", None, "LIST", "The list of character codes of CHANGE...TO: one letter."),
 ]
 FEATURES_4 = [
-    ("INTEGER_CONVERSION", "Integer part (floor)", False, 'ON and TAB use the integer part of their formula. [4] pp. 36, 40'),
+    ("INTEGER_CONVERSION", "Not stated", False, 'ON and TAB use "the integer part" of their formula [4] pp. 36, 40; the manual does not say whether a negative value is truncated or floored (to verify; INT, the function, is another matter).'),
     ("FOR_VARIABLE_CHANGEABLE", "Yes", False, 'The start, limit and step are computed once, and the end test uses the current value of the variable. [4] p. 37'),
     ("VARIABLE_TAB_STOPS", "No", False, 'TAB(n) in PRINT moves to column n (0-74). [4] p. 40'),
     ("ARRAY_BASE", "0", False, 'As in the 2nd and 3rd editions, but the MAT statements ignore row and column 0, which still take room: for MAT the first element is (1,1). [4] pp. 53-61 [9] In the 3rd edition MAT counted from 0.'),
@@ -2792,23 +2848,29 @@ def generate():
            "--  GENERATED FILE from data/dartmouth.py: edit that file and regenerate.",
            "-- " + "=" * 69, "", "PRAGMA foreign_keys = ON;", "BEGIN;", ""]
     w = out.append
+    late = []     # statements that read the table party, filled by lineage.sql: run after it (-- AFTER_LINEAGE)
 
     for m in MACHINES:
-        w(row("machine", m))
+        w(row("machine", dict(m, evidence="MANUAL")))
     for mid, kind, provided, notes in MACHINE_PERIPHERALS:
-        w(row("machine_peripheral", dict(machine_id=mid, kind=kind, provided=provided, notes=notes)))
+        w(row("machine_peripheral", dict(machine_id=mid, kind=kind, provided=provided, notes=notes,
+                                                evidence="MANUAL")))
     for lay in LAYERS:
         w(row("layer", lay))
+        for pcode, role, pos in LAYER_PARTIES[lay["id"]]:
+            late.append(f"INSERT INTO layer_party (layer_id, party_id, role, position) "
+                        f"SELECT {lay['id']}, id, {q(role)}, {pos} FROM party WHERE code = {q(pcode)};")
     for d, stack, machines in DIALECTS:
         w(row("dialect", d))
         for pos, lid in enumerate(stack, start=1):
             w(row("dialect_layer", dict(dialect_id=d["id"], layer_id=lid, position=pos)))
         for mid, default in machines:
             w(row("machine_dialect", dict(machine_id=mid, dialect_id=d["id"], medium="OTHER", is_default=default,
-                                          notes="Compiler on the time-sharing system.")))
+                                          notes="Compiler on the time-sharing system.", evidence="MANUAL")))
     for m in MACHINES:
         w(row("machine_hardware_module", dict(machine_id=m["id"], hardware_module_id=290001, connection="PORT",
-                                              port="Teletype line", notes="The terminal of the time-sharing system.")))
+                                              port="Teletype line", notes="The terminal of the time-sharing system.",
+                                              evidence="MANUAL")))
         for kind, status, notes in MACHINE_TABLES + [("FIRMWARE_COMMANDS",) + MACHINE_FW_STATUS[m["id"]]]:
             w(f"INSERT INTO table_status (table_kind_id, machine_id, status, notes) "
               f"SELECT id, {m['id']}, {q(status)}, {q(notes)} FROM table_kind WHERE code = {q(kind)};")
@@ -2824,19 +2886,19 @@ def generate():
         w(row("firmware", dict(id=fw["id"], machine_id=fw["machine"], code=fw["code"], name=fw["name"],
                                kind="OPERATING_SYSTEM", rom_range=None, parse_mode="WHOLE_LINE",
                                error_effect=fw["error_effect"], prompt=fw["prompt"], input_buffer_size=None,
-                               overflow_effect=None, notes=fw["notes"])))
+                               overflow_effect=None, notes=fw["notes"], evidence="MANUAL")))
         for code, effect in fw["keys"]:
             if code in EDITING_KEY_CODES:
                 continue
-            w(row("firmware_input_key", dict(firmware_id=fw["id"], code=code, effect=effect)))
+            w(row("firmware_input_key", dict(firmware_id=fw["id"], code=code, effect=effect, evidence="MANUAL")))
         fw_cids = {}
         for pos, (name, syntax, actions, descr, ev, src, page) in enumerate(fw["commands"], start=1):
             cid = fw["id"] * 100 - ID * 99 + pos          # ID + 100 * n + position, n = number of the firmware
             w(row("firmware_command", dict(id=cid, firmware_id=fw["id"], position=pos, name=name, syntax=syntax,
                                            description=descr, evidence=ev, source_id=src, page=page)))
             for action, coverage, anotes in actions:
-                w(f"INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes) "
-                  f"SELECT {cid}, id, {q(coverage)}, {q(anotes)} FROM action WHERE code = {q(action)};")
+                w(f"INSERT INTO firmware_command_action (firmware_command_id, action_id, coverage, notes, evidence) "
+                  f"SELECT {cid}, id, {q(coverage)}, {q(anotes)}, 'MANUAL' FROM action WHERE code = {q(action)};")
             fw_cids[syntax] = cid
             params, tree = fw_tree(fw["id"], syntax)
             par_ids = {}
@@ -2846,7 +2908,7 @@ def generate():
                     w(row("parameter_kind", dict(id=fw_pkind[fw["id"]], firmware_id=fw["id"], code="LINE_NUMBER",
                                                  name="Line number", nature="LITERAL",
                                                  type_class_id=TYPE_CLASS["INTEGER"], radix=10,
-                                                 notes="A line of the program, typed in decimal digits.")))
+                                                 notes="A line of the program, typed in decimal digits.", evidence="MANUAL")))
                 fw_counter["par"] += 1
                 par_ids[name] = fw_counter["par"]
                 w(row("parameter", dict(id=fw_counter["par"], firmware_command_id=cid, name=name, conversion="NONE",
@@ -2869,12 +2931,13 @@ def generate():
         for n, (ecode, emsg, edescr, raised) in enumerate(fw.get("errors", []), start=1):
             eid = ID + 9000 + (fw["id"] - ID) * 10 + n
             w(row("error", dict(id=eid, firmware_id=fw["id"], code=ecode, message=emsg, operation="ADD",
-                                description=edescr, severity="ERROR", trappable=None)))
+                                description=edescr, severity="ERROR", trappable=None,
+                                evidence=error_evidence(edescr))))
             if raised == "ALL_BUT_HELLO":
                 raised = [sx for sx in fw_cids if sx != "HELLO"]
             for sx in raised:
-                w(f"INSERT INTO firmware_error_command (error_id, firmware_id, firmware_command_id) "
-                  f"VALUES ({eid}, {fw['id']}, {fw_cids[sx]});")
+                w(f"INSERT INTO firmware_error_command (error_id, firmware_id, firmware_command_id, evidence) "
+                  f"VALUES ({eid}, {fw['id']}, {fw_cids[sx]}, {q(error_evidence(edescr))});")
     for k, pr in enumerate(PROCEDURES_DTSS, start=1):
         pid = ID + k
         w(row("procedure", dict(id=pid, code=pr["code"], name=pr["name"], dialect_id=None, machine_id=pr["machine"],
@@ -2882,10 +2945,11 @@ def generate():
                                 page=pr["page"])))
         for pos, (kind, text, fwc, expected) in enumerate(pr["steps"], start=1):
             w(row("procedure_step", dict(procedure_id=pid, position=pos, kind=kind, text=text,
-                                         firmware_command_id=fwc, entry_id=None, expected_result=expected)))
+                                         firmware_command_id=fwc, entry_id=None, expected_result=expected,
+                                         evidence="MANUAL")))
         for code, coverage, note in pr["actions"]:
-            w(f"INSERT INTO procedure_action (procedure_id, action_id, coverage, notes) "
-              f"SELECT {pid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
+            w(f"INSERT INTO procedure_action (procedure_id, action_id, coverage, notes, evidence) "
+              f"SELECT {pid}, id, {q(coverage)}, {q(note)}, 'MANUAL' FROM action WHERE code = {q(code)};")
     w("")
 
     # cumulative state: code -> id of the latest version, over the layers seen so far
@@ -2935,7 +2999,7 @@ def generate():
         for cc in ld.get("character_codes", []):
             w(row("character_code", cc))
         for kc in ld.get("key_codes", []):
-            w(row("key_code", kc))
+            w(row("key_code", dict(kc, evidence="MANUAL")))
         for cc in ld.get("card_codes", []):
             w(row("card_code", cc))
         for area, mname, kind, fixed, points, mnotes in ld.get("memory_pointers", []):
@@ -2963,7 +3027,7 @@ def generate():
         if lid in EDITOR_CONFIGS:
             ec = EDITOR_CONFIGS[lid]
             w(row("editor_config", dict(id=ec["id"], layer_id=lid, code=ec["code"], name=ec["name"], editor_class="NONE",
-                                        edit_entry_id=None, is_default=1, position=1, notes=None,
+                                        edit_entry_id=None, is_default=1, position=1, notes=None, evidence="INFERRED",
                                         operation=ec["operation"], redefines_id=ec["redefines"])))
             for k, (opc, (kkey, kmod, kmach), enotes, eev, esrc, epage) in enumerate(ec["rows"], 1):
                 kid = [r["id"] for r in TTY_KEYS if r["key"] == kkey and r["modifier"] == kmod
@@ -2980,7 +3044,7 @@ def generate():
                                     **({"variable_use": "NONE"} if code == "LONG" else {}),   # type of values only
                                     type_class_id=TYPE_CLASS[cls], minimum=mn, maximum=mx, max_length=maxlen,
                                     precision=prec, operation="REPLACE" if old else "ADD", redefines_id=old,
-                                    notes=notes)))
+                                    notes=notes, evidence=source_evidence(ld["src"]))))
             type_id[code] = counter["dt"]
         for code, name, dtype, dims, rule, pattern, maxlen, sig, examples, notes in ld["variable_kinds"]:
             counter["vk"] += 1
@@ -2990,7 +3054,7 @@ def generate():
                                         name_pattern=pattern, max_name_length=maxlen, significant_chars=sig,
                                         examples=examples, notes=notes, operation="REPLACE" if old else "ADD",
                                         role=VARIABLE_ROLE.get(code, "GENERAL"),
-                                        redefines_id=old)))
+                                        redefines_id=old, evidence=source_evidence(ld["src"]))))
             vkind_id[code] = counter["vk"]
         for code, name, nature, cls, vkind, notes in ld["parameter_kinds"]:
             counter["pk"] += 1
@@ -2999,6 +3063,7 @@ def generate():
                                          type_class_id=TYPE_CLASS[cls] if cls else None,
                                          variable_kind_id=vkind_id[vkind] if vkind else None,
                                          data_type_id=type_id[PKIND_TYPE[code]] if code in PKIND_TYPE else None, notes=notes,
+                                         evidence=source_evidence(ld["src"]),
                                          is_line_number=1 if code in PKIND_LINE else 0,
                                          minimum=PKIND_LINE[code][0] if code in PKIND_LINE else None,
                                          maximum=PKIND_LINE[code][1] if code in PKIND_LINE else None,
@@ -3007,9 +3072,9 @@ def generate():
             pkind_id[code] = counter["pk"]
         for code, value, verified, notes in ld["features"]:
             old = feature_id.get(code)
-            w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id) "
-              f"SELECT {lid}, id, {q(value)}, {1 if verified else 0}, {q(notes)}, {q('REMOVE' if value == REMOVED else 'REPLACE' if old else 'ADD')}, "
-              f"{old or 'NULL'} FROM feature_kind WHERE code = {q(code)};")
+            w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) "
+              f"SELECT {lid}, id, {q(feature_code(code, value))}, {1 if verified else 0}, {q(notes)}, {q('REMOVE' if value == REMOVED else 'REPLACE' if old else 'ADD')}, "
+              f"{old or 'NULL'}, {q(feature_evidence(code, value, notes))} FROM feature_kind WHERE code = {q(code)};")
             # the feature id is not explicit: find it by layer and kind
             feature_id[code] = f"(SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id " \
                                f"WHERE f.layer_id = {lid} AND k.code = {q(code)})"
@@ -3019,7 +3084,8 @@ def generate():
             if op == "REMOVE":
                 assert old, code
                 w(row("error", dict(id=counter["err"], layer_id=lid, code=code, message=error_msg[code],
-                                    operation="REMOVE", redefines_id=old, trappable=None)))
+                                    operation="REMOVE", redefines_id=old, trappable=None,
+                                    evidence="INFERRED")))
                 del error_id[code]
                 continue
             operation = "REPLACE" if old else "ADD"
@@ -3027,16 +3093,18 @@ def generate():
             w(row("error", dict(id=counter["err"], layer_id=lid, code=code, message=message, operation=operation,
                                 redefines_id=old, description=descr,
                                 severity="WARNING" if code in WARNINGS else "ERROR",
-                                behaviour=WARNINGS.get(code), trappable=None)))
+                                behaviour=WARNINGS.get(code), trappable=None,
+                                evidence=error_evidence(descr))))
             error_id[code], error_msg[code] = counter["err"], message
         for selector, value, code, cause, verified in ld["error_rules"]:
             assert code in error_id, code
             w(row("error_rule", dict(layer_id=lid, selector=selector, selector_value=value, error_code=code,
-                                     cause=cause, verified=verified)))
+                                     cause=cause, verified=verified, evidence=error_evidence(cause))))
         for text, notes in ld["keywords"]:
             counter["kw"] += 1
             assert text not in keyword_id, text
-            w(row("keyword", dict(id=counter["kw"], layer_id=lid, text=text, notes=notes)))
+            w(row("keyword", dict(id=counter["kw"], layer_id=lid, text=text, notes=notes,
+                                  evidence=source_evidence(ld["src"]))))
             keyword_id[text] = counter["kw"]
         w("")
 
@@ -3059,7 +3127,8 @@ def generate():
             if e["remove"]:
                 assert prev, key
                 w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=category_id(e["cat"]),
-                                    operation="REMOVE", redefines_id=prev["id"], difference_notes=e["diff"])))
+                                    operation="REMOVE", redefines_id=prev["id"], difference_notes=e["diff"],
+                                    evidence="INFERRED")))
                 del entry_latest[key]
                 continue
             assert (prev is None) == (e["diff"] is None), (key, "REPLACE needs diff, ADD must not have it")
@@ -3068,7 +3137,8 @@ def generate():
                                 operation="REPLACE" if prev else "ADD", redefines_id=prev["id"] if prev else None,
                                 description=e["descr"], difference_notes=e["diff"], notes=e["notes"],
                                 no_errors=1 if (lid, e["name"]) in NO_ERRORS else 0,
-                                usage_mode=usage_mode(e))))
+                                usage_mode=usage_mode(e),
+                                evidence=source_evidence(src))))
             w(row("entry_source", dict(entry_id=eid, source_id=src, page=e["page"])))
             entry_par_ids, form_ids = {}, {}
             for k, f in enumerate(e["forms"], start=1):
@@ -3086,11 +3156,11 @@ def generate():
                     precedence=f["prec"], associativity=f["assoc"],
                     **({"returns_value": 0} if e["name"] in NO_VALUE_FORMS else {}),
                     operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None,
-                    evidence=f["ev"] or ("MANUAL" if ret and (ret[1] is not None or ret[2] is not None) else None))))
+                    evidence=f["ev"] or source_evidence(src))))
                 par_ids = {}
                 for name in parameter_names(f["tree"], []):
                     d = f["par"].get(name, {})
-                    pev = d.get("ev", "MANUAL" if d else None)
+                    pev = d.get("ev", source_evidence(src))
                     counter["par"] += 1
                     par_ids[name] = counter["par"]
                     assert d.get("error") is None or d["error"] in error_id, d.get("error")
@@ -3117,8 +3187,8 @@ def generate():
                 node(f["tree"], fid, None, 1, par_ids)
                 entry_par_ids.update({(k, name): pid for name, pid in par_ids.items()})
                 for code, coverage, note in f["actions"]:
-                    w(f"INSERT INTO form_action (form_id, action_id, coverage, notes) "
-                      f"SELECT {fid}, id, {q(coverage)}, {q(note)} FROM action WHERE code = {q(code)};")
+                    w(f"INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) "
+                      f"SELECT {fid}, id, {q(coverage)}, {q(note)}, {q(source_evidence(src))} FROM action WHERE code = {q(code)};")
             layer_forms.setdefault(e["name"], (eid, dict(form_ids)))
             # errors and examples: those of this layer, or (for a REPLACE) those of the previous version;
             # a name shared by two categories (=) gives them to the first one only
@@ -3140,13 +3210,15 @@ def generate():
                         continue
                     w(row("entry_error", dict(entry_id=eid, form_id=form_ids[fk] if fk else None, parameter_id=pid,
                                               error_code=x["code"], operation="REMOVE" if x["remove"] else "ADD",
-                                              cause=x["cause"], verified=x["verified"], position=k)))
+                                              cause=x["cause"], verified=x["verified"], position=k,
+                                              evidence=source_evidence(src))))
             for k, x in enumerate(examples, start=1):
                 w(row("example", dict(entry_id=eid, form_id=form_ids.get(x["form"] or (1 if len(form_ids) == 1 else 0)),
                                       position=k, title=x["title"], description=x["description"],
                                       code=x["code"], expected_result=x["expected"], verified=1 if x["verified"] else 0,
                                       source_id=(x["src"] or examples_src) if x["manual"] else None,
-                                      page=x["page"] if x["manual"] else None)))
+                                      page=x["page"] if x["manual"] else None,
+                                      evidence=("TESTED" if (x["src"] or examples_src) == SRC_DTSSWIN else "MANUAL") if x["manual"] else "INFERRED")))
             entry_latest[key] = dict(id=eid, errors=errors, examples=examples, ex_src=examples_src)
             w("")
 
@@ -3162,14 +3234,15 @@ def generate():
                 prev_sid = struct_ids.get((b, code))
                 b = base_of[b]
             struct_ids[(lid, code)] = sid
-            w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, operation, redefines_id) "
+            w(f"INSERT INTO block_structure (id, layer_id, code, name, kind_id, operation, redefines_id, evidence) "
               f"SELECT {sid}, {lid}, {q(code)}, {q(sname)}, id, {q('REPLACE' if prev_sid else 'ADD')}, "
-              f"{prev_sid if prev_sid else 'NULL'} FROM control_structure_kind WHERE code = {q(kcode)};")
+              f"{prev_sid if prev_sid else 'NULL'}, 'MANUAL' FROM control_structure_kind WHERE code = {q(kcode)};")
             for pos, (role, ename, fpos) in enumerate(parts, start=1):
                 counter["bsp"] += 1
                 peid, pforms = layer_forms[ename]
                 w(row("block_structure_part", dict(id=counter["bsp"], structure_id=sid, position=pos, role=role,
-                                                   entry_id=peid, form_id=pforms[fpos] if fpos else None)))
+                                                   entry_id=peid, form_id=pforms[fpos] if fpos else None,
+                                                   evidence="MANUAL")))
         for k, text in enumerate(ld["open_questions"], start=1):
             w(row("open_question", dict(layer_id=lid, position=k, question=text)))
         snapshots[lid] = copy.deepcopy((type_id, vkind_id, pkind_id, feature_id, error_id, error_msg, keyword_id,
@@ -3179,6 +3252,8 @@ def generate():
     w(f"UPDATE parameter_kind SET data_type_id = {type_id['LONG']}, is_line_number = 1, minimum = 1, maximum = 99999 "
       f"WHERE firmware_id IS NOT NULL AND code = 'LINE_NUMBER' AND id BETWEEN {ID} AND {ID + 9999};")
     w("COMMIT;")
+    out.append("-- AFTER_LINEAGE")
+    out.extend(late)
     return "\n".join(out) + "\n"
 
 
