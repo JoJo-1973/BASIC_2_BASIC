@@ -42342,5 +42342,2176 @@
   "shot_title": "MC6845|1870|COMX|VIS",
   "rulet_entry": "DOS OPEN",
   "rulet_property": "RERUN"
+ },
+ {
+  "id": "XN234 DOS: bare DOS",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "DOS: bare DOS",
+  "description": "Rule T battery, entry DOS DOS, property SYNTAX: bare DOS [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS DOS",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN235 DOS: an unknown word",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "DOS: an unknown word",
+  "description": "Rule T battery, entry DOS DOS, property SYNTAX: an unknown word [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS X"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS DOS",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN236 DOS: a number",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "DOS: a number",
+  "description": "Rule T battery, entry DOS DOS, property SYNTAX: a number [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS DOS",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN237 DOS: with parentheses",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "DOS: with parentheses",
+  "description": "Rule T battery, entry DOS DOS, property SYNTAX: with parentheses [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS ()"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS DOS",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN238 DOS: a string",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "DOS: a string",
+  "description": "Rule T battery, entry DOS DOS, property PARAMETER_TYPES: a string [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS \"CAT\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS DOS",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN239 WRITE: no argument",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: no argument",
+  "description": "Rule T battery, entry DOS WRITE, property SYNTAX: no argument [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS WRITE"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN240 WRITE: file not open",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: file not open",
+  "description": "Rule T battery, entry DOS WRITE, property ERRORS: file not open [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DIM B(3),X(3)",
+   "DOS WRITE,*1,B(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "ERRORS"
+ },
+ {
+  "id": "XN241 WRITE: file number only",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: file number only",
+  "description": "Rule T battery, entry DOS WRITE, property SYNTAX: file number only [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,*1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN242 WRITE: file number 9",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: file number 9",
+  "description": "Rule T battery, entry DOS WRITE, property LIMITS: file number 9 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,*9,B(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN243 WRITE: a constant",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: a constant",
+  "description": "Rule T battery, entry DOS WRITE, property PARAMETER_TYPES: a constant [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,*1,5"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN244 WRITE: a simple variable",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: a simple variable",
+  "description": "Rule T battery, entry DOS WRITE, property PARAMETER_TYPES: a simple variable [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "N=1",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,*1,N"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN245 WRITE: without the star",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: without the star",
+  "description": "Rule T battery, entry DOS WRITE, property SYNTAX: without the star [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,1,B(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN246 WRITE: element count 0",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: element count 0",
+  "description": "Rule T battery, entry DOS WRITE, property LIMITS: element count 0 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,*1,B(0)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN247 WRITE: element count above the array size",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: element count above the array size",
+  "description": "Rule T battery, entry DOS WRITE, property LIMITS: element count above the array size [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,*1,B(4)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN248 WRITE: in a program",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: in a program",
+  "description": "Rule T battery, entry DOS WRITE, property EFFECT: in a program [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 DIM B(3),X(3)",
+   "20 DOS CREATE,*1,\"T1\"",
+   "30 DOS WRITE,*1,B(3)",
+   "40 PRINT \"AFTER\"",
+   "CPOS(0,0):CLS",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "EFFECT"
+ },
+ {
+  "id": "XN249 READ: no argument",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: no argument",
+  "description": "Rule T battery, entry DOS READ, property SYNTAX: no argument [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS READ"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN250 READ: file not open",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: file not open",
+  "description": "Rule T battery, entry DOS READ, property ERRORS: file not open [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DIM B(3),X(3)",
+   "DOS READ,*1,X(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "ERRORS"
+ },
+ {
+  "id": "XN251 READ: file number only",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: file number only",
+  "description": "Rule T battery, entry DOS READ, property SYNTAX: file number only [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS READ,*1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN252 READ: file number 9",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: file number 9",
+  "description": "Rule T battery, entry DOS READ, property LIMITS: file number 9 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS READ,*9,X(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN253 READ: a constant",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: a constant",
+  "description": "Rule T battery, entry DOS READ, property PARAMETER_TYPES: a constant [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS READ,*1,5"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN254 READ: a simple variable",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: a simple variable",
+  "description": "Rule T battery, entry DOS READ, property PARAMETER_TYPES: a simple variable [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "N=1",
+   "CPOS(0,0):CLS",
+   "DOS READ,*1,N"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN255 READ: without the star",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: without the star",
+  "description": "Rule T battery, entry DOS READ, property SYNTAX: without the star [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS READ,1,X(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN256 READ: element count 0",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: element count 0",
+  "description": "Rule T battery, entry DOS READ, property LIMITS: element count 0 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS READ,*1,X(0)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN257 READ: element count above the array size",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: element count above the array size",
+  "description": "Rule T battery, entry DOS READ, property LIMITS: element count above the array size [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS READ,*1,X(4)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN258 READ: in a program",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: in a program",
+  "description": "Rule T battery, entry DOS READ, property EFFECT: in a program [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 DIM B(3),X(3)",
+   "20 DOS CREATE,*1,\"T1\"",
+   "30 DOS READ,*1,X(3)",
+   "40 PRINT \"AFTER\"",
+   "CPOS(0,0):CLS",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "EFFECT"
+ },
+ {
+  "id": "XN259 RDALT: no argument",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "RDALT: no argument",
+  "description": "Rule T battery, entry DOS RDALT, property SYNTAX: no argument [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS RDALT"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS RDALT",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN260 RDALT: file not open",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "RDALT: file not open",
+  "description": "Rule T battery, entry DOS RDALT, property ERRORS: file not open [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DIM B(3),X(3)",
+   "DOS RDALT,*1,X(3),X(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS RDALT",
+  "rulet_property": "ERRORS"
+ },
+ {
+  "id": "XN261 RDALT: file number only",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "RDALT: file number only",
+  "description": "Rule T battery, entry DOS RDALT, property SYNTAX: file number only [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS RDALT,*1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS RDALT",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN262 RDALT: file number 9",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "RDALT: file number 9",
+  "description": "Rule T battery, entry DOS RDALT, property LIMITS: file number 9 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS RDALT,*9,X(3),X(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS RDALT",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN263 RDALT: a constant",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "RDALT: a constant",
+  "description": "Rule T battery, entry DOS RDALT, property PARAMETER_TYPES: a constant [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS RDALT,*1,5"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS RDALT",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN264 RDALT: a simple variable",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "RDALT: a simple variable",
+  "description": "Rule T battery, entry DOS RDALT, property PARAMETER_TYPES: a simple variable [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "N=1",
+   "CPOS(0,0):CLS",
+   "DOS RDALT,*1,N"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS RDALT",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN265 RDALT: without the star",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "RDALT: without the star",
+  "description": "Rule T battery, entry DOS RDALT, property SYNTAX: without the star [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS RDALT,1,X(3),X(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS RDALT",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN266 RDALT: element count 0",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "RDALT: element count 0",
+  "description": "Rule T battery, entry DOS RDALT, property LIMITS: element count 0 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS RDALT,*1,X(0),X(0)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS RDALT",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN267 RDALT: element count above the array size",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "RDALT: element count above the array size",
+  "description": "Rule T battery, entry DOS RDALT, property LIMITS: element count above the array size [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "DIM B(3),X(3)",
+   "CPOS(0,0):CLS",
+   "DOS RDALT,*1,X(4),X(4)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS RDALT",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN268 RDALT: in a program",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "RDALT: in a program",
+  "description": "Rule T battery, entry DOS RDALT, property EFFECT: in a program [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 DIM B(3),X(3)",
+   "20 DOS CREATE,*1,\"T1\"",
+   "30 DOS RDALT,*1,X(3),X(3)",
+   "40 PRINT \"AFTER\"",
+   "CPOS(0,0):CLS",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS RDALT",
+  "rulet_property": "EFFECT"
+ },
+ {
+  "id": "XN269 WRITE: numeric array, read back",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: numeric array, read back",
+  "description": "Rule T battery, entry DOS WRITE, property EFFECT: numeric array, read back [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,*1,B(3)",
+   "DOS CLOSE,*1",
+   "DOS OPEN,*1,\"T1\"",
+   "DIM X(3)",
+   "DOS READ,*1,X(3)",
+   "PRINT X(1);X(2);X(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "EFFECT"
+ },
+ {
+  "id": "XN270 WRITE: string array, read back",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: string array, read back",
+  "description": "Rule T battery, entry DOS WRITE, property EFFECT: string array, read back [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "A$(1)=\"X\":A$(2)=\"Y\":A$(3)=\"Z\"",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,*1,A$(3)",
+   "DOS CLOSE,*1",
+   "DOS OPEN,*1,\"T1\"",
+   "DOS READ,*1,Y$(3)",
+   "PRINT Y$(1);Y$(2);Y$(3)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "EFFECT"
+ },
+ {
+  "id": "XN271 WRITE: write pointer after the write",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: write pointer after the write",
+  "description": "Rule T battery, entry DOS WRITE, property EFFECT: write pointer after the write [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,*1,B(3)",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "EFFECT"
+ },
+ {
+  "id": "XN272 WRITE: two arrays in one statement",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "WRITE: two arrays in one statement",
+  "description": "Rule T battery, entry DOS WRITE, property EFFECT: two arrays in one statement [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DIM C(3)",
+   "C(1)=4:C(2)=5:C(3)=6",
+   "CPOS(0,0):CLS",
+   "DOS WRITE,*1,B(3),C(3)",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS WRITE",
+  "rulet_property": "EFFECT"
+ },
+ {
+  "id": "XN273 READ: more elements than written",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: more elements than written",
+  "description": "Rule T battery, entry DOS READ, property ERRORS: more elements than written [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "DOS CLOSE,*1",
+   "DOS OPEN,*1,\"T1\"",
+   "DIM X(6)",
+   "CPOS(0,0):CLS",
+   "DOS READ,*1,X(6)",
+   "PRINT X(4)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "ERRORS"
+ },
+ {
+  "id": "XN274 READ: numeric data into a string array",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: numeric data into a string array",
+  "description": "Rule T battery, entry DOS READ, property PARAMETER_TYPES: numeric data into a string array [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "DOS CLOSE,*1",
+   "DOS OPEN,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS READ,*1,Y$(3)",
+   "PRINT Y$(1)"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN275 READ: read pointer after the read",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "READ: read pointer after the read",
+  "description": "Rule T battery, entry DOS READ, property EFFECT: read pointer after the read [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "DOS CLOSE,*1",
+   "DOS OPEN,*1,\"T1\"",
+   "DIM X(3)",
+   "CPOS(0,0):CLS",
+   "DOS READ,*1,X(3)",
+   "DOS GETRD,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS READ",
+  "rulet_property": "EFFECT"
+ },
+ {
+  "id": "XN276 PUTRD: no argument",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: no argument",
+  "description": "Rule T battery, entry DOS PUTRD, property SYNTAX: no argument [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS PUTRD"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN277 PUTRD: file not open",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: file not open",
+  "description": "Rule T battery, entry DOS PUTRD, property ERRORS: file not open [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1,0"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "ERRORS"
+ },
+ {
+  "id": "XN278 PUTRD: position 0",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: position 0",
+  "description": "Rule T battery, entry DOS PUTRD, property LIMITS: position 0 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1,0",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN279 PUTRD: position 1",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: position 1",
+  "description": "Rule T battery, entry DOS PUTRD, property LIMITS: position 1 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1,1",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN280 PUTRD: position 12",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: position 12",
+  "description": "Rule T battery, entry DOS PUTRD, property LIMITS: position 12 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1,12",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN281 PUTRD: position -1",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: position -1",
+  "description": "Rule T battery, entry DOS PUTRD, property LIMITS: position -1 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1,-1",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN282 PUTRD: position 65535",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: position 65535",
+  "description": "Rule T battery, entry DOS PUTRD, property LIMITS: position 65535 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1,65535",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN283 PUTRD: position 65536",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: position 65536",
+  "description": "Rule T battery, entry DOS PUTRD, property LIMITS: position 65536 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1,65536",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN284 PUTRD: a string position",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: a string position",
+  "description": "Rule T battery, entry DOS PUTRD, property PARAMETER_TYPES: a string position [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1,\"A\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN285 PUTRD: a variable position",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: a variable position",
+  "description": "Rule T battery, entry DOS PUTRD, property PARAMETER_TYPES: a variable position [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "N=3",
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1,N"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN286 PUTRD: position missing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: position missing",
+  "description": "Rule T battery, entry DOS PUTRD, property SYNTAX: position missing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN287 PUTRD: two positions",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: two positions",
+  "description": "Rule T battery, entry DOS PUTRD, property SYNTAX: two positions [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS PUTRD,*1,0,0"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN288 PUTRD: in a program",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTRD: in a program",
+  "description": "Rule T battery, entry DOS PUTRD, property EFFECT: in a program [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 DOS CREATE,*1,\"T1\"",
+   "20 DOS PUTRD,*1,0",
+   "30 PRINT \"AFTER\"",
+   "CPOS(0,0):CLS",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTRD",
+  "rulet_property": "EFFECT"
+ },
+ {
+  "id": "XN289 PUTWR: no argument",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: no argument",
+  "description": "Rule T battery, entry DOS PUTWR, property SYNTAX: no argument [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS PUTWR"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN290 PUTWR: file not open",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: file not open",
+  "description": "Rule T battery, entry DOS PUTWR, property ERRORS: file not open [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS PUTWR,0"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "ERRORS"
+ },
+ {
+  "id": "XN291 PUTWR: position 0",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: position 0",
+  "description": "Rule T battery, entry DOS PUTWR, property LIMITS: position 0 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTWR,0",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN292 PUTWR: position 1",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: position 1",
+  "description": "Rule T battery, entry DOS PUTWR, property LIMITS: position 1 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTWR,1",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN293 PUTWR: position 12",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: position 12",
+  "description": "Rule T battery, entry DOS PUTWR, property LIMITS: position 12 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTWR,12",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN294 PUTWR: position -1",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: position -1",
+  "description": "Rule T battery, entry DOS PUTWR, property LIMITS: position -1 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTWR,-1",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN295 PUTWR: position 65535",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: position 65535",
+  "description": "Rule T battery, entry DOS PUTWR, property LIMITS: position 65535 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTWR,65535",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN296 PUTWR: position 65536",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: position 65536",
+  "description": "Rule T battery, entry DOS PUTWR, property LIMITS: position 65536 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DIM B(3)",
+   "B(1)=1:B(2)=2:B(3)=3",
+   "DOS CREATE,*1,\"T1\"",
+   "DOS WRITE,*1,B(3)",
+   "CPOS(0,0):CLS",
+   "DOS PUTWR,65536",
+   "DOS GETWR,*1,P",
+   "PRINT P"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN297 PUTWR: a string position",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: a string position",
+  "description": "Rule T battery, entry DOS PUTWR, property PARAMETER_TYPES: a string position [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS PUTWR,\"A\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN298 PUTWR: a variable position",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: a variable position",
+  "description": "Rule T battery, entry DOS PUTWR, property PARAMETER_TYPES: a variable position [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "N=3",
+   "CPOS(0,0):CLS",
+   "DOS PUTWR,N"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "PARAMETER_TYPES"
+ },
+ {
+  "id": "XN299 PUTWR: position missing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: position missing",
+  "description": "Rule T battery, entry DOS PUTWR, property SYNTAX: position missing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS PUTWR"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN300 PUTWR: two positions",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: two positions",
+  "description": "Rule T battery, entry DOS PUTWR, property SYNTAX: two positions [observation: screenshot; no printer]",
+  "raw_keys": [
+   "DOS CREATE,*1,\"T1\"",
+   "CPOS(0,0):CLS",
+   "DOS PUTWR,0,0"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "SYNTAX"
+ },
+ {
+  "id": "XN301 PUTWR: in a program",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "PUTWR: in a program",
+  "description": "Rule T battery, entry DOS PUTWR, property EFFECT: in a program [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 DOS CREATE,*1,\"T1\"",
+   "20 DOS PUTWR,0",
+   "30 PRINT \"AFTER\"",
+   "CPOS(0,0):CLS",
+   "RUN"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS PUTWR",
+  "rulet_property": "EFFECT"
+ },
+ {
+  "id": "XN302 CREATE: file number 2",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "CREATE: file number 2",
+  "description": "Rule T battery, entry DOS CREATE, property LIMITS: file number 2 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS CREATE,*2,\"T1\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS CREATE",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN303 OPEN: file number 2",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "OPEN: file number 2",
+  "description": "Rule T battery, entry DOS OPEN, property LIMITS: file number 2 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS OPEN,*2,\"DEMO\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS OPEN",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN304 CREATE: file number 3",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "CREATE: file number 3",
+  "description": "Rule T battery, entry DOS CREATE, property LIMITS: file number 3 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS CREATE,*3,\"T1\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS CREATE",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN305 OPEN: file number 3",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "OPEN: file number 3",
+  "description": "Rule T battery, entry DOS OPEN, property LIMITS: file number 3 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS OPEN,*3,\"DEMO\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS OPEN",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN306 CREATE: file number 4",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "CREATE: file number 4",
+  "description": "Rule T battery, entry DOS CREATE, property LIMITS: file number 4 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS CREATE,*4,\"T1\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS CREATE",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN307 OPEN: file number 4",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "OPEN: file number 4",
+  "description": "Rule T battery, entry DOS OPEN, property LIMITS: file number 4 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS OPEN,*4,\"DEMO\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS OPEN",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN308 CREATE: file number 5",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "CREATE: file number 5",
+  "description": "Rule T battery, entry DOS CREATE, property LIMITS: file number 5 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS CREATE,*5,\"T1\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS CREATE",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN309 OPEN: file number 5",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "OPEN: file number 5",
+  "description": "Rule T battery, entry DOS OPEN, property LIMITS: file number 5 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS OPEN,*5,\"DEMO\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS OPEN",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN310 CREATE: file number 6",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "CREATE: file number 6",
+  "description": "Rule T battery, entry DOS CREATE, property LIMITS: file number 6 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS CREATE,*6,\"T1\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS CREATE",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN311 OPEN: file number 6",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "OPEN: file number 6",
+  "description": "Rule T battery, entry DOS OPEN, property LIMITS: file number 6 [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS OPEN,*6,\"DEMO\""
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS OPEN",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN312 LOAD: name 8 characters, existing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "LOAD: name 8 characters, existing",
+  "description": "Rule T battery, entry DOS LOAD, property LIMITS: name 8 characters, existing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS LOAD,\"DISKCOPY\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS LOAD",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN313 OPEN: name 8 characters, existing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "OPEN: name 8 characters, existing",
+  "description": "Rule T battery, entry DOS OPEN, property LIMITS: name 8 characters, existing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS OPEN,*1,\"DISKCOPY\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS OPEN",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN314 APPF: name 8 characters, existing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "APPF: name 8 characters, existing",
+  "description": "Rule T battery, entry DOS APPF, property LIMITS: name 8 characters, existing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS APPF,*1,\"DISKCOPY\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS APPF",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN315 LOAD: name 10 characters, existing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "LOAD: name 10 characters, existing",
+  "description": "Rule T battery, entry DOS LOAD, property LIMITS: name 10 characters, existing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS LOAD,\"F&M UNLOCK\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS LOAD",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN316 OPEN: name 10 characters, existing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "OPEN: name 10 characters, existing",
+  "description": "Rule T battery, entry DOS OPEN, property LIMITS: name 10 characters, existing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS OPEN,*1,\"F&M UNLOCK\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS OPEN",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN317 APPF: name 10 characters, existing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "APPF: name 10 characters, existing",
+  "description": "Rule T battery, entry DOS APPF, property LIMITS: name 10 characters, existing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS APPF,*1,\"F&M UNLOCK\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS APPF",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN318 LOAD: name 15 characters, existing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "LOAD: name 15 characters, existing",
+  "description": "Rule T battery, entry DOS LOAD, property LIMITS: name 15 characters, existing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS LOAD,\"F&M DISKMONITOR\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS LOAD",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN319 OPEN: name 15 characters, existing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "OPEN: name 15 characters, existing",
+  "description": "Rule T battery, entry DOS OPEN, property LIMITS: name 15 characters, existing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS OPEN,*1,\"F&M DISKMONITOR\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS OPEN",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN320 APPF: name 15 characters, existing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "APPF: name 15 characters, existing",
+  "description": "Rule T battery, entry DOS APPF, property LIMITS: name 15 characters, existing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS APPF,*1,\"F&M DISKMONITOR\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS APPF",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN321 LOAD: name 16 characters, missing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "LOAD: name 16 characters, missing",
+  "description": "Rule T battery, entry DOS LOAD, property LIMITS: name 16 characters, missing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS LOAD,\"F&M DISKMONITORS\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS LOAD",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN322 OPEN: name 16 characters, missing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "OPEN: name 16 characters, missing",
+  "description": "Rule T battery, entry DOS OPEN, property LIMITS: name 16 characters, missing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS OPEN,*1,\"F&M DISKMONITORS\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS OPEN",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN323 APPF: name 16 characters, missing",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "APPF: name 16 characters, missing",
+  "description": "Rule T battery, entry DOS APPF, property LIMITS: name 16 characters, missing [observation: screenshot; no printer]",
+  "raw_keys": [
+   "CPOS(0,0):CLS",
+   "DOS APPF,*1,\"F&M DISKMONITORS\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS APPF",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN324 DEL: name of 8 characters after SAVE",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "DEL: name of 8 characters after SAVE",
+  "description": "Rule T battery, entry DOS DEL, property LIMITS: name of 8 characters after SAVE [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 PRINT \"HI\"",
+   "DOS SAVE,\"ABCDEFGH\"",
+   "CPOS(0,0):CLS",
+   "DOS DEL,\"ABCDEFGH\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS DEL",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN325 DEL: name of 15 characters after SAVE",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "DEL: name of 15 characters after SAVE",
+  "description": "Rule T battery, entry DOS DEL, property LIMITS: name of 15 characters after SAVE [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 PRINT \"HI\"",
+   "DOS SAVE,\"ABCDEFGHIJKLMNO\"",
+   "CPOS(0,0):CLS",
+   "DOS DEL,\"ABCDEFGHIJKLMNO\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS DEL",
+  "rulet_property": "LIMITS"
+ },
+ {
+  "id": "XN326 DEL: name of 16 characters after SAVE",
+  "machines": [
+   "box"
+  ],
+  "block": "B32-rulet-dos",
+  "title": "DEL: name of 16 characters after SAVE",
+  "description": "Rule T battery, entry DOS DEL, property LIMITS: name of 16 characters after SAVE [observation: screenshot; no printer]",
+  "raw_keys": [
+   "NEW",
+   "10 PRINT \"HI\"",
+   "DOS SAVE,\"ABCDEFGHIJKLMNOP\"",
+   "CPOS(0,0):CLS",
+   "DOS DEL,\"ABCDEFGHIJKLMNOP\"",
+   "PRINT 1"
+  ],
+  "no_printer": true,
+  "wait_s": 60,
+  "screen_only": true,
+  "covers": [],
+  "base": "box",
+  "shot_title": "MC6845|1870|COMX|VIS",
+  "rulet_entry": "DOS DEL",
+  "rulet_property": "LIMITS"
  }
 ]

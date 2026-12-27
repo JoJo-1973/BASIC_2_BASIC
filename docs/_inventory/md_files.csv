@@ -31,8 +31,8 @@ data/sources/comx35/COMX_thermal_printer_card_analysis.md;2032;9;COMX-35 thermal
 data/sources/comx35/COMX_web_sources_notes.md;2699;22;"Notes from the comx35.com pages (read 2026-12-04; secondary source)";comx35;systems/comx35 (inventari);resta, da aggiornare;da_aggiornare;0;0;c991990edeaa0d4650236d2a7f28c595
 data/sources/dartmouth/D30_vs_DTSSWin.md;2922;52;D-30 Executive (Phase Four, 5 Oct 1965) vs DTSS-Win shell;dartmouth;systems/dartmouth (analisi, link);resta, linkare dal dossier;attivo;0;0;fb7fcb2cf418bfb215ae8df21b0b355e
 data/sources/lineage/README.md;6517;62;Lineage export (phase 0);Tassonomia;schema/lineage (link);resta, linkare;attivo;3;0;4bbcf56ce71fce34fd2e3b558255d40b
-docs/DECISIONS.md;7800;65;Decision log;Documentazione;docs/;resta;attivo;35;0;0b733a638bfd064fe03b789aa9abad94
-docs/INDEX.md;29464;157;Index of the .md files;Documentazione;docs/;resta;attivo;72;6;5d78a86ecff5bca0eccc4ac243945f3e
+docs/DECISIONS.md;8179;66;Decision log;Documentazione;docs/;resta;attivo;35;0;7508c04c87c57d56410cc95e7aed679b
+docs/INDEX.md;29464;157;Index of the .md files;Documentazione;docs/;resta;attivo;72;6;4ff55eb9118de3ea4b57f31ac4a5280a
 docs/INDEX_archive.md;6802;52;Index of the .md files;Documentazione;docs/;resta;attivo;4;1;6c732f88d3743a35f90b1033e7875307
 docs/INDEX_sources.md;4814;46;Index of the .md files;Documentazione;docs/;resta;attivo;0;0;cb511a21b0c10956d895e7c2ca5db574
 docs/OPEN_QUESTIONS.md;2355;20;Open questions;Documentazione;docs/;resta;attivo;0;5;bd17c34d776b4d4d705638eee4d8d028
@@ -100,7 +100,7 @@ docs/rules/id-blocks.md;5276;67;Id blocks of the data generators;Documentazione;
 docs/rules/project-rules.md;8557;65;Project rules: repository, language, schema rules, web interface, goals;Documentazione;docs/;resta;attivo;11;2;49d159095352d6a5ba8d2f73f19c0ea2
 docs/rules/rights-and-licence.md;3696;40;Rights and licence;Documentazione;docs/;resta;attivo;6;0;06bac1cd340e652598f4be636636bf13
 docs/rules/rule-t.md;5363;44;Rule T: a result on the machine never closes only the row it was run for;Documentazione;docs/;resta;attivo;1;0;f867f098979573a51f4ca8083035bf19
-docs/rules/shared-files.md;2815;43;Shared files: where they live and how they are edited;Documentazione;docs/;resta;attivo;1;1;f44f3c226b720ab9cedf88fab2b6ffdc
+docs/rules/shared-files.md;3539;47;Shared files: where they live and how they are edited;Documentazione;docs/;resta;attivo;1;1;e2220b40eac9de0954e3ac98aaba80c9
 docs/rules/test-suites.md;10467;83;Test suites for the dialects;Documentazione;docs/;resta;attivo;0;0;a84460b42ffe17b3eb6c8803ac7ffc62
 docs/rules/types-filling-order.md;2636;25;Filling the types of a dialect: order;Documentazione;docs/;resta;attivo;0;0;71b8539c16c083e9c1d7bb9f262800d9
 docs/schema/action-rules-and-special-entries.md;3933;38;Action rules and special entries;Documentazione;docs/;resta;attivo;1;0;6975f58bd0b6beb18820d62d24958cd1
@@ -132,7 +132,7 @@ docs/schema/unicode-charsets-sets.md;7998;29;Character sets generated;Documentaz
 docs/schema/unicode-charsets.md;8372;56;Fonts, sheets and mapping files of the character sets;Documentazione;docs/;resta;attivo;3;0;d0115ffc80f474bfc324e1e3b6b1386d
 docs/schema/unicode-pua.md;3005;19;Private-use code points;Documentazione;docs/;resta;attivo;1;0;499370e4c5d2874af8b0187363869b28
 docs/schema/unicode-state.md;4462;33;Unicode: state and procedures;Documentazione;docs/;resta;attivo;0;2;b166b85d77a223e6d218ae55152c8885
-docs/schema/unicode.md;11805;51;Unicode for the glyphs;Documentazione;docs/;resta;attivo;7;3;f9660bbe9775e7827bdd3967c43f6330
+docs/schema/unicode.md;11871;51;Unicode for the glyphs;Documentazione;docs/;resta;attivo;6;3;78a10bb39148031fbb91b5fbedf09ecc
 docs/schema/variable-types-and-base-marks.md;3118;38;Variable types and constants with a base mark;Documentazione;docs/;resta;attivo;1;0;7fc7cc6467d156b7c10c2f03dcd1fb84
 docs/site/design-rules.md;6130;47;Site design rules;Documentazione;docs/;resta;attivo;0;0;97932a889e66b7ad7fdadd4ea322282d
 docs/site/dialect-page-panels.md;4747;49;Dialect page: panels;Documentazione;docs/;resta;attivo;0;1;ab7a60d9e5cb6125150e0d9b97f0fe6c

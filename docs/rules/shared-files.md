@@ -36,6 +36,10 @@ A file can be edited by several chats, so:
 - Do not rebuild the database (`build_database.py`, `rebuild_all.py`) or the site (`build_site.py`) without an explicit request of the user.
 - A chat that changes inputs of the generators (for example the lineage CSV files) reports whether the database needs rebuilding; it does not rebuild it.
 
+## Git in the device shell (D-0450)
+
+The device shell cannot delete files, so a git command that writes in `.git/` can leave a stale `.git/index.lock` that blocks GitHub Desktop (it happened on 2026-12-25). In the device shell use only commands that do not write there: `git ls-files`, `git log`, `git show`, `git cat-file`, `git check-ignore --no-index`, `git --no-optional-locks status` and `git --no-optional-locks diff`. Never `git add`, `commit`, `stash`, `checkout`, `reset`, `pull`, `fetch`, `gc`, nor plain `git status` (it may refresh the index). Commits are made only by the user with GitHub Desktop. A chat that finds a stale `.git/*.lock` tells the user and the chat GitHub/SQL; it does not retry or delete it.
+
 ## Ownership
 
 - A file has one owner chat; the others read it and send change requests to the owner.

@@ -3,7 +3,7 @@
 INFERRED (internal emulator); Emma is the reference. The glyph table is learnt from the emulator itself (a cell bitmap gets the character that the emulator has at the
 same place, by vote), so a glyph that never appears in a learnt case is shown as `?`.
 
-  python tools/testsuite/comx_screen_compare.py run <block> [--max 30]      emulator screens (page memory, 960 bytes) -> SCREEN_<block>.jsonl (resumes)
+  python tools/testsuite/comx_screen_compare.py run <block> [--max 30] [--only C1,C2]   emulator screens (page memory, 960 bytes; `visible` = cells of the background colour as spaces) -> SCREEN_<block>.jsonl (resumes; --only runs those cases again)
   python tools/testsuite/comx_screen_compare.py learn <block> [<block>...]  builds the glyph table GLYPHS_40COL.json from the cases that have both
   python tools/testsuite/comx_screen_compare.py report <block> [--all]      Emma screen decoded and compared with the emulator; prints the cases that differ
 """
@@ -62,14 +62,20 @@ def png_cells(path):
     return rows
 
 
-def run(block, mx):
+def run(block, mx, only=None):
     from harness import comx_api as A
     out = os.path.join(OUT, "SCREEN_%s.jsonl" % block)
     done = set()
     if os.path.exists(out):
-        done = {json.loads(l)["case"] for l in open(out) if l.strip()}
+        recs = [json.loads(l) for l in open(out) if l.strip()]
+        if only:   # run these cases again: drop their old records
+            recs = [r for r in recs if r["case"] not in only]
+            open(out, "w").write("".join(json.dumps(r) + "\n" for r in recs))
+        done = {r["case"] for r in recs}
     n_run = 0
     for n in names_of(block):
+        if only and n not in only:
+            continue
         if n in done or not os.path.exists(os.path.join(PASTE, block, "results", n + ".png")):
             continue
         if n_run >= mx:
@@ -77,7 +83,9 @@ def run(block, mx):
         cfg = config_of(block, n)
         m = A.boot(board=(cfg == "box"), config=cfg)
         r = A.run_keyfile(m, os.path.join(PASTE, block, n + ".key.txt"), max_frames=600)
-        rec = {"case": n, "block": block, "config": cfg, "stop": r.get("stop"), "pmem": bytes(m.pmem[:960]).hex()}
+        vis = A.screen40_visible(m)[0]   # a cell that has the colour of the background is a space (Emma does not show it)
+        vis = ["".join(" " if (m.pmem[i * 40 + k] & 0x7F) == 0 else ch for k, ch in enumerate(row)) for i, row in enumerate(vis)]
+        rec = {"case": n, "block": block, "config": cfg, "stop": r.get("stop"), "pmem": bytes(m.pmem[:960]).hex(), "visible": vis}
         open(out, "a").write(json.dumps(rec) + "\n")
         n_run += 1
         print(n, cfg, rec["stop"], flush=True)
@@ -145,6 +153,8 @@ def decode(cells, table):
 
 
 def emu_text(rec):
+    if rec.get("visible"):
+        return [r.rstrip() for r in rec["visible"]]
     rows = []
     for e in emu_rows(rec):
         rows.append("".join(chr(c & 0x7F) if 32 <= (c & 0x7F) < 127 else ("." if (c & 0x7F) else " ") for c in e).rstrip())   # code 0 is a blank cell
@@ -210,7 +220,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "run":
         mx = int(a[a.index("--max") + 1]) if "--max" in a else 30
-        run(a[1], mx)
+        only = set(a[a.index("--only") + 1].split(",")) if "--only" in a else None
+        run(a[1], mx, only)
     elif a[0] == "learn":
         learn(a[1:])
     elif a[0] == "report":

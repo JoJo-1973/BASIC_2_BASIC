@@ -284,6 +284,56 @@ for _t, _ks in (("CREATE in a program, long wait", ["NEW", '10 DOS CREATE,*1,"T1
     add(_t.split()[0], "RERUN", "rerun: " + _t, _ks)
     CASES[-1]["wait_s"] = 90
 
+# ---- more entries and limits (request of comx35 2026-12-27-1500): READ WRITE RDALT PUTRD PUTWR, the bare DOS, file numbers *2..*6, long names --------------------------
+_n0 = len(CASES)
+_mk1 = ["DIM B(3)", "B(1)=1:B(2)=2:B(3)=3", "DOS CREATE,*1," + S("T1")]
+_op = ["DOS CLOSE,*1", "DOS OPEN,*1," + S("T1")]
+D("DOS", "SYNTAX", "bare DOS", ["DOS"])
+D("DOS", "SYNTAX", "an unknown word", ["DOS X"])
+D("DOS", "SYNTAX", "a number", ["DOS 1"])
+D("DOS", "SYNTAX", "with parentheses", ["DOS ()"])
+D("DOS", "PARAMETER_TYPES", "a string", ["DOS " + S("CAT")])
+for _e, _c in (("WRITE", "DOS WRITE,*1,B(3)"), ("READ", "DOS READ,*1,X(3)"), ("RDALT", "DOS RDALT,*1,X(3),X(3)")):
+    D(_e, "SYNTAX", "no argument", ["DOS " + _e])
+    D(_e, "ERRORS", "file not open", ["DIM B(3),X(3)", _c])
+    E(_e, "SYNTAX", "file number only", ["DOS CREATE,*1," + S("T1")], ["DOS %s,*1" % _e])
+    E(_e, "LIMITS", "file number 9", ["DOS CREATE,*1," + S("T1"), "DIM B(3),X(3)"], [_c.replace("*1", "*9")])
+    E(_e, "PARAMETER_TYPES", "a constant", ["DOS CREATE,*1," + S("T1")], ["DOS %s,*1,5" % _e])
+    E(_e, "PARAMETER_TYPES", "a simple variable", ["DOS CREATE,*1," + S("T1"), "N=1"], ["DOS %s,*1,N" % _e])
+    E(_e, "SYNTAX", "without the star", ["DOS CREATE,*1," + S("T1"), "DIM B(3),X(3)"], [_c.replace("*1", "1")])
+    E(_e, "LIMITS", "element count 0", ["DOS CREATE,*1," + S("T1"), "DIM B(3),X(3)"], [_c.replace("(3)", "(0)")])
+    E(_e, "LIMITS", "element count above the array size", ["DOS CREATE,*1," + S("T1"), "DIM B(3),X(3)"], [_c.replace("(3)", "(4)")])
+    P(_e, "EFFECT", "in a program", ["10 DIM B(3),X(3)", '20 DOS CREATE,*1,"T1"', "30 " + _c, '40 PRINT "AFTER"'])
+E("WRITE", "EFFECT", "numeric array, read back", _mk1, ["DOS WRITE,*1,B(3)"] + _op + ["DIM X(3)", "DOS READ,*1,X(3)", "PRINT X(1);X(2);X(3)"])
+E("WRITE", "EFFECT", "string array, read back", ["DOS CREATE,*1," + S("T1"), 'A$(1)="X":A$(2)="Y":A$(3)="Z"'], ["DOS WRITE,*1,A$(3)"] + _op + ["DOS READ,*1,Y$(3)", "PRINT Y$(1);Y$(2);Y$(3)"])
+E("WRITE", "EFFECT", "write pointer after the write", _mk1, ["DOS WRITE,*1,B(3)", "DOS GETWR,*1,P", "PRINT P"])
+E("WRITE", "EFFECT", "two arrays in one statement", _mk1 + ["DIM C(3)", "C(1)=4:C(2)=5:C(3)=6"], ["DOS WRITE,*1,B(3),C(3)", "DOS GETWR,*1,P", "PRINT P"])
+E("READ", "ERRORS", "more elements than written", _mk1 + ["DOS WRITE,*1,B(3)"] + _op + ["DIM X(6)"], ["DOS READ,*1,X(6)", "PRINT X(4)"])
+E("READ", "PARAMETER_TYPES", "numeric data into a string array", _mk1 + ["DOS WRITE,*1,B(3)"] + _op, ["DOS READ,*1,Y$(3)", "PRINT Y$(1)"])
+E("READ", "EFFECT", "read pointer after the read", _mk1 + ["DOS WRITE,*1,B(3)"] + _op + ["DIM X(3)"], ["DOS READ,*1,X(3)", "DOS GETRD,*1,P", "PRINT P"])
+for _n in ("PUTRD", "PUTWR"):
+    _star = "*1," if _n == "PUTRD" else ""
+    D(_n, "SYNTAX", "no argument", ["DOS " + _n])
+    D(_n, "ERRORS", "file not open", ["DOS %s,%s0" % (_n, _star)])
+    for _v in ("0", "1", "12", "-1", "65535", "65536"):
+        E(_n, "LIMITS", "position " + _v, _mk1 + ["DOS WRITE,*1,B(3)"], ["DOS %s,%s%s" % (_n, _star, _v), "DOS GETWR,*1,P", "PRINT P"])
+    E(_n, "PARAMETER_TYPES", "a string position", ["DOS CREATE,*1," + S("T1")], ["DOS %s,%s%s" % (_n, _star, S("A"))])
+    E(_n, "PARAMETER_TYPES", "a variable position", ["DOS CREATE,*1," + S("T1"), "N=3"], ["DOS %s,%sN" % (_n, _star)])
+    E(_n, "SYNTAX", "position missing", ["DOS CREATE,*1," + S("T1")], ["DOS %s%s" % (_n, ",*1" if _n == "PUTRD" else "")])
+    E(_n, "SYNTAX", "two positions", ["DOS CREATE,*1," + S("T1")], ["DOS %s,%s0,0" % (_n, _star)])
+    P(_n, "EFFECT", "in a program", ['10 DOS CREATE,*1,"T1"', "20 DOS %s,%s0" % (_n, _star), '30 PRINT "AFTER"'])
+for _n in range(2, 7):
+    D("CREATE", "LIMITS", "file number %d" % _n, ["DOS CREATE,*%d,%s" % (_n, S("T1"))])
+    D("OPEN", "LIMITS", "file number %d" % _n, ["DOS OPEN,*%d,%s" % (_n, S("DEMO"))])
+for _nm, _t in (("DISKCOPY", "8 characters, existing"), ("F&M UNLOCK", "10 characters, existing"), ("F&M DISKMONITOR", "15 characters, existing"), ("F&M DISKMONITORS", "16 characters, missing")):
+    D("LOAD", "LIMITS", "name " + _t, ["DOS LOAD," + S(_nm), "PRINT 1"])
+    D("OPEN", "LIMITS", "name " + _t, ["DOS OPEN,*1," + S(_nm), "PRINT 1"])
+    D("APPF", "LIMITS", "name " + _t, ["DOS APPF,*1," + S(_nm), "PRINT 1"])
+for _nm in ("ABCDEFGH", "ABCDEFGHIJKLMNO", "ABCDEFGHIJKLMNOP"):
+    E("DEL", "LIMITS", "name of %d characters after SAVE" % len(_nm), ["NEW", PROG, "DOS SAVE," + S(_nm)], ["DOS DEL," + S(_nm), "PRINT 1"])
+for _c in CASES[_n0:]:
+    _c["wait_s"] = 60
+
 
 def main():
     old = json.load(open(PATH, encoding="utf-8"))

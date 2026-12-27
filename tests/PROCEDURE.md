@@ -90,6 +90,25 @@ on a simulator or on the real machine and gives the results back.
 4. **Status**: simulator results stay INFERRED with the note "simulator"; real-machine results stay INFERRED too: only the
    user sets `verified`. The suite writes nothing into the data; a DIFFERENCE goes to the chat of the dialect.
 
+## Open work (list kept by the test chat; the details are in the named messages of `docs/_inbox/test/`, closed once listed here)
+
+Order (user, 2026-12-27): COMX-35 first; Dartmouth proceeds at the same time; ZX80 and Apple I start only when COMX is completely closed.
+
+**COMX-35** (the answer to `2026-12-27-0005_comx35_rule-t-battery-request`, `1220_comx35_next-battery` and `1500_comx35_dos-battery-entered` stays open until the battery is complete)
+- Run in the queue (`tests/comx35/paste/box/RUN_QUEUE.ps1`): B32 reruns C2315-C2333, B33-rulet-more C2192-C2314 (line numbers, integer parameters, STR$, USB SHAPE, V1.04 with tape.wav, USB AIBO and CLS, CARD, HSDC pointers after a failed PLOAD). Results go to `data/sources/comx35/coverage_rulet_dos.csv` and `coverage_rulet_more.csv`.
+- To prepare: DOS READ, WRITE, RDALT, PUTRD, PUTWR and the bare `DOS`; file numbers `*2` to `*6` one by one; name length 8 against 9 on OPEN, APPF, DEL, LOAD, RUN (comx35 `1500`).
+- To prepare when the syntax is known: plotter and thermal printer cases (syntax from comx35); PSAVE/DSAVE of the V1.00 core with a tape file.
+- Emulatori (`1830`, `1930`, `1235`, `1305`): colour compare done for C877 (same) and C878 (CTONE not modelled); B26-screen cannot be compared (emulator stops at key-wait: reported); serial first byte (C1095-C1098) and the memory dump after the failed PLOAD (B33 prints the pointers) open; the tape file of Emma is used with `cassette` and `cassette_dir`.
+- Organizzazione (`0410`, `0420`): the glyph comparison script (BASIC prints every code, the screenshot cells are compared with the stored bitmaps, `tools/<cpu>/`) after COMX; (`1340`): no tests for static facts of a dump (token values, keyword strings, error texts, tables, addresses): they become MANUAL by script; tests are only for behaviour.
+
+**Dartmouth** (in parallel with COMX)
+- `dartmouth 2359` Rule T battery for the 28 entries with a TESTED fact; `2030` run the 146 INFERRED examples; `1205` line number 0 (`0 PRINT 1`, LIST, RUN) and ON/TAB with a negative argument.
+- `emulatori 1850`, `0300`: archive the new DTSS-Win logs as `tests/dartmouth/logs/LOG_Tnnn_Tmmm.TXT`, add the numeric battery B01-B14 to `gen_dartmouth_cases.py` with new ids; `2150`, `2310`: logs T001-T130 received, comparison with the emulator done by emulatori; run `suite.py dartmouth --compare` against the checklist.
+
+**On hold until COMX is closed**
+- ZX80: `2250_zx80`, `2300_zx80` (REM bug, IN on port $FE, INKEY, checks to organize).
+- Apple I: `2300_apple1`, `1155_apple1`, `2220_apple1`, `0030_apple1`, `0100_apple1`, `2200_apple1`, `2250_apple1` (open points of the suite, line numbers, editing, keyboard and display routines, evidence batch).
+
 ## State of the dialects
 | Dialect | Backend | Notes |
 |---|---|---|

@@ -4,4 +4,4 @@ destinazione                 par.      byte da_rivedere
 da_rivedere                    13      8640         13
 rules_PROJECT_thin              3       768          0
 
-.md files: 205 (2587827 bytes)
+.md files: 205 (2588996 bytes)
