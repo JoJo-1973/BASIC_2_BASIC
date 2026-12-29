@@ -1,0 +1,10 @@
+8456696 vis=True class=wxWindowNR title=[COMX-35 - VIS 1870] rect=0,0,496,494
+12917092 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+21436728 vis=True class=wxWindowNR title=[COMX Thermal Printer Output] rect=104,0,600,920
+12914004 vis=False class=wxWindowNR title=[COMX-35] rect=30,710,166,749
+17173826 vis=False class=wxWindowNR title=[COMX-35] rect=78,78,478,328
+20122914 vis=False class=wxTimerHiddenWindow title=[] rect=0,0,136,39
+4656402 vis=False class=wxWindowNR title=[Emma 02] rect=30,217,430,467
+3803408 vis=False class=wxDisplayHiddenWindow title=[] rect=0,0,136,39
+26548290 vis=False class=MSCTFIME UI title=[MSCTFIME UI] rect=0,0,0,0
+13830786 vis=False class=IME title=[Default IME] rect=0,0,0,0

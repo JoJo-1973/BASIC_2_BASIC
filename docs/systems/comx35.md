@@ -62,7 +62,7 @@ Executed (archived on 2026-12-06 in `docs/archive/comx35/`, user's decision): `C
 
 Requests (archived on 2026-12-06 in `docs/archive/comx35/`): `COMX_request_to_organizzazione_2..5.md` (palettes, DEFxxx and variable types, base-mark constants, missing actions; absorbed in `schema.sql`, `data/base.sql` and `docs/schema/`, confirmed by Organizzazione) and `COMX_request_to_interfaccia_web.md` (absorbed by the site, confirmed by Interfaccia web). EOP and EOD are not missing: their forms are linked to the actions MEM_PROGRAM_END and MEM_DATA_END.
 
-Outside the folder: ROM and disk images in `Emma_02/data/Comx` (not in the repository), manuals as PDF in `data/sources/comx35/`, character set tables of the Unicode work in `data/sources/unicode/x-comx35-40col.txt`, `x-comx35-80col-v1.0.txt`, `x-comx35-80col-v1.1.txt`.
+Outside the folder: ROM and disk images in `tools/emulators/external/Emma_02/data/Comx` (not in the repository), manuals as PDF in `data/sources/comx35/`, character set tables of the Unicode work in `data/sources/unicode/x-comx35-40col.txt`, `x-comx35-80col-v1.0.txt`, `x-comx35-80col-v1.1.txt`.
 
 ## 5. Data and generators
 

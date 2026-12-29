@@ -203,8 +203,8 @@ istruzioni al secondo, un tick ogni sesto di secondo) è una stima.
 
 | File | Contenuto |
 |---|---|
-| `tools/gecos/run_basic.py` | il programma |
-| `tools/gecos/emu235.py` | emulatore GE-235 + AAU (ipotesi A1-A8 nell'intestazione) |
-| `tools/gecos/numfmt.py`, `funcs235.py` | prove su singole routine (formato numeri, funzioni) |
+| `tools/emulators/ge235/run_basic.py` | il programma |
+| `tools/emulators/ge235/emu235.py` | emulatore GE-235 + AAU (ipotesi A1-A8 nell'intestazione) |
+| `tools/emulators/ge235/numfmt.py`, `funcs235.py` | prove su singole routine (formato numeri, funzioni) |
 | `tools/gecos/README_GE235_tools.md` | note tecniche e storia dei risultati |
 | `data/sources/dartmouth/BASICCOMPILER.TRU` | l'oggetto del compilatore |

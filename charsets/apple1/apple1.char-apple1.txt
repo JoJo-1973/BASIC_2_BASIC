@@ -1,4 +1,4 @@
-# Name: Apple-1 display character set (Signetics 2513, Replica 1) - character code mapping (apple1)
+# Name: Apple-1 display character set (Signetics 2513) - character code mapping (apple1)
 # Unicode version: 18.0.0
 # Table version: 1.0
 # Table format: Format A
@@ -142,6 +142,7 @@
 0x7C	0x005C	# REVERSE SOLIDUS
 0x7D	0x005D	# RIGHT SQUARE BRACKET
 0x7E	0x005E	# CIRCUMFLEX ACCENT
+0x7F	0x005F	# LOW LINE
 0x80	0x0000	# NULL
 0x81	0x0001	# START OF HEADING
 0x82	0x0002	# START OF TEXT

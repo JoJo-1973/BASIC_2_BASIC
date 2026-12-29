@@ -1,0 +1,16 @@
+== verifyroms
+zx80        : aszmic.rom (4096 bytes) - NOT FOUND
+romset zx80 is bad
+1 romsets found, 0 were OK. rc 2
+== boot
+rc 0 Warning: -video none doesn't make much sense without -seconds_to_run
+Average speed: 1052.06% (5 seconds)
+
+frame 100 {'PC': '42', 'SP': '43FA', 'I': 'E', 'R': '8A'} screen ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '~K', '']
+frame 300 {'PC': 'C030', 'SP': '43FA', 'I': 'E', 'R': 'EA'} screen ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '~K', '']
+== PRINT 1 twice (reproducibility)
+identical regs/mem/dfile: True
+screen ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '?~S1~L', ''] regs {'PC': 'C04A', 'SP': '43FA', 'R': '80'}
+== 16K RAM
+16K SP 7FFA screen ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '?~S1~L', '']
+report C:\Users\stefa\Documents\BASIC_2_BASIC\tools\emulators\mame\mame_report.txt

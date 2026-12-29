@@ -135,6 +135,14 @@
   // the cell has data-pop (JSON): glyph or label enlarged, code, name, then only the fields the cell has; a control code
   // lists its action for each mode. Opens on click (no hover), a second click on the same cell, Escape or a click elsewhere closes it.
   var pop = null, popTimer = null;
+  function srcSpan(list) {       // A57: the sources of a row kept in fact_source, as reference marks with a tip (title and place)
+    var sp = document.createElement("span");
+    list.forEach(function (s, i) {
+      if (i) sp.appendChild(document.createTextNode(" "));
+      var m = document.createElement("span"); m.className = "ref"; m.textContent = "[" + s[0] + "]"; m.title = s[1]; sp.appendChild(m);
+    });
+    return sp;
+  }
   function pf(dl, label, node) {
     var dt = document.createElement("dt"), dd = document.createElement("dd");
     dt.textContent = label;
@@ -164,14 +172,22 @@
     } else { var tk = td.querySelector(".token"); gl.textContent = tk ? tk.textContent : ""; gl.classList.add("gp-text"); }
     var tt = document.createElement("div");
     var h = document.createElement("p"); h.className = "gp-title";
-    h.textContent = "Code " + data.c + " "; var sm = document.createElement("small"); sm.textContent = "$" + ("0" + data.c.toString(16).toUpperCase()).slice(-2); h.appendChild(sm);
+    h.textContent = (data.sk ? "Screen code " : "Code ") + data.c + " "; var sm = document.createElement("small"); sm.textContent = "$" + ("0" + data.c.toString(16).toUpperCase()).slice(-2); h.appendChild(sm);
+    if (data.role) { var rl = document.createElement("span"); rl.className = "gp-role"; rl.textContent = data.role; h.appendChild(rl); }          // A62
     tt.appendChild(h);
     if (data.t) { var sb = document.createElement("p"); sb.className = "gp-sub"; sb.textContent = data.t; tt.appendChild(sb); }
     hd.appendChild(gl); hd.appendChild(tt); pop.appendChild(hd);
     var dl = document.createElement("dl");
     if (data.k) pf(dl, "Kind", data.k);
-    if (data.sc !== null && data.sc !== undefined) pf(dl, "Screen code", String(data.sc));
+    if (data.sc !== null && data.sc !== undefined) pf(dl, "Screen code", String(data.sc) + (data.prim !== null && data.prim !== undefined ? " (primary: code " + data.prim + ")" : ""));
     if (data.g !== undefined && data.g !== "") pf(dl, "Glyph", data.g + " of the set");
+    if (data.gev) {          // A61: the reliability of the glyph image, apart from that of the code
+      var ge = document.createElement("span"), gm = document.createElement("span");
+      gm.className = "evm" + (data.gvf ? " evm-v" : ""); gm.textContent = data.gev.charAt(0); ge.appendChild(gm);
+      ge.appendChild(document.createTextNode({TESTED: "tested", MANUAL: "from the manual, not tested", INFERRED: "inferred, not tested"}[data.gev] || data.gev));
+      pf(dl, "Glyph image", ge);
+    }
+    if (data.same) pf(dl, "Same glyph as", data.same);
     if (data.hw) pf(dl, "Effect", data.hw);
     if (data.kw) pf(dl, "Keyword", data.kw);
     if (data.u) pf(dl, "Unicode", data.u);
@@ -179,6 +195,7 @@
     if (data.pua) pf(dl, "Private code point", data.pua);
     if (data.inv !== null && data.inv !== undefined) pf(dl, "Inverse of", String(data.inv));
     if (data.asc) pf(dl, "ASCII", data.asc);
+    if (data.src && data.src.length) pf(dl, "Sources", srcSpan(data.src));
     if (data.un) pf(dl, "Not used", data.un);
     if (data.col) {
       var sp = document.createElement("span"), sw = document.createElement("span");
@@ -220,6 +237,21 @@
       });
       pf(dl, "On the screen", sbox);
     }
+    if (data.fl && cv) {          // A61: the two phases of a flashing cell, side by side as the standards of A45; phase 1 is the glyph of the cell
+      var fbox = document.createElement("div"), ftb = td.closest("table.glyphs");
+      fbox.className = "gp-std";
+      [["phase 1", cv.dataset.inverse === "1"], ["phase 2", cv.dataset.inverse !== "1"]].forEach(function (ph) {
+        var hostF = document.createElement("span"), c4 = document.createElement("canvas");
+        ["width", "height", "colorHi", "colorLo", "dotHi", "dotLo", "palette"].forEach(function (k) { if (ftb && ftb.dataset[k] !== undefined) hostF.dataset[k] = ftb.dataset[k]; });
+        c4.dataset.b = cv.dataset.b; if (cv.dataset.color) c4.dataset.color = cv.dataset.color; if (ph[1]) c4.dataset.inverse = "1";
+        hostF.appendChild(c4); pop.appendChild(hostF); draw(hostF); pop.removeChild(hostF);
+        c4.style.width = c4.width * 2 + "px"; c4.style.height = c4.height * 2 + "px";
+        var cellF = document.createElement("div"), boxF = document.createElement("div"), lbF = document.createElement("span");
+        boxF.className = "gp-std-cv"; boxF.style.height = cv.height * 2 + "px"; boxF.appendChild(c4);
+        lbF.textContent = ph[0]; cellF.appendChild(boxF); cellF.appendChild(lbF); fbox.appendChild(cellF);
+      });
+      pf(dl, "Glyph (flashing)", fbox);
+    }
     if (data.typed && data.typed.length) {
       var kb = document.createElement("div");          // one way of typing it per line
       data.typed.forEach(function (t) {
@@ -232,6 +264,7 @@
       });
       pf(dl, "Typed as", kb);
     }
+    if (data.ntyp) pf(dl, "Typed as", "not typable");          // A62: a secondary code that no key gives
     if (data.vt && data.vt.length) {             // A46: the symbol is typed as a token
       var vb = document.createElement("div");
       var nt = document.createElement("div"); nt.textContent = "Not typed as this code."; vb.appendChild(nt);
@@ -276,6 +309,37 @@
   document.querySelectorAll("table.glyphs td[data-pop]").forEach(function (td) {
     td.addEventListener("click", function (e) { e.stopPropagation(); popToggle(td, popOpen); });
   });
+  function cpopOpen(td) {      // popup of a cell of the card codes (A59): the characters punched with the value, with their sources
+    var data;
+    try { data = JSON.parse(td.dataset.cpop); } catch (e) { return; }
+    popClose();
+    var host = td.closest("dialog") || document.body;
+    pop = document.createElement("div"); pop.className = "gpop";
+    var hd = document.createElement("div"); hd.className = "gp-head";
+    var tt = document.createElement("div");
+    var h = document.createElement("p"); h.className = "gp-title"; h.textContent = "Card value " + data.v + " ";
+    var sm = document.createElement("small"); sm.textContent = "$" + ("0" + data.v.toString(16).toUpperCase()).slice(-2); h.appendChild(sm);
+    tt.appendChild(h); hd.appendChild(tt); pop.appendChild(hd);
+    data.items.forEach(function (x) {
+      var dl = document.createElement("dl");
+      pf(dl, "Character", x.ch + (x.name ? " " + x.name : ""));
+      if (x.p) pf(dl, "Punches", x.p);
+      if (x.cc !== undefined) pf(dl, "Software code", x.cc + " ($" + ("0" + x.cc.toString(16).toUpperCase()).slice(-2) + ")");
+      if (x.bc) pf(dl, "BCD memory code", x.bc + " (octal)");
+      if (x.n) pf(dl, "Note", x.n);
+      if (x.src && x.src.length) pf(dl, "Sources", srcSpan(x.src));
+      pop.appendChild(dl);
+    });
+    host.appendChild(pop);
+    var r = td.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+    var x = Math.min(r.right + 6, window.innerWidth - pr.width - 8), y = Math.min(Math.max(8, r.top), window.innerHeight - pr.height - 8);
+    if (x < 8 || r.right + 6 + pr.width > window.innerWidth) x = Math.max(8, r.left - pr.width - 6);
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+  }
+  document.querySelectorAll("table.cardgrid td[data-cpop]").forEach(function (td) {
+    td.addEventListener("click", function (e) { e.stopPropagation(); popToggle(td, cpopOpen); });
+    td.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); popToggle(td, cpopOpen); } });
+  });
   // ---------------------------------------------------------------- keyboard planes and key popup (rule A42)
   // each keyboard grid has one table per plane (div.plane); the Plane menu shows one of them. The popup of a key
   // (data-kpop: label, position, planes) lists the key in every plane and marks the one on view.
@@ -291,9 +355,17 @@
     var hd = document.createElement("div"); hd.className = "gp-head";
     var tt = document.createElement("div");
     var h = document.createElement("p"); h.className = "gp-title"; h.textContent = "Key " + data.k; tt.appendChild(h);
-    if (data.w) { var sb = document.createElement("p"); sb.className = "gp-sub"; sb.textContent = data.w; tt.appendChild(sb); }
+    if (data.d) { var df = document.createElement("p"); df.className = "gp-sub"; df.textContent = "Differs from the base keyboard"; tt.appendChild(df); }
     hd.appendChild(tt); pop.appendChild(hd);
     var dl = document.createElement("dl");
+    function evm(e, f) { var m = document.createElement("span"); m.className = "evm" + (f ? " evm-v" : ""); m.textContent = e; return m; }
+    (data.hw || []).forEach(function (h) {          // the hardware lines come first (rule A63)
+      var dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = h.t; dd.textContent = h.v;
+      if (h.e) { dd.appendChild(document.createTextNode(" ")); dd.appendChild(evm(h.e, h.f)); }
+      if (h.src && h.src.length) { dd.appendChild(document.createTextNode(" ")); dd.appendChild(srcSpan(h.src)); }
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
     data.pl.forEach(function (p) {
       var dt = document.createElement("dt"), dd = document.createElement("dd");
       dt.textContent = p.p;
@@ -311,6 +383,8 @@
         if (v.rw) t.push("read with " + v.rw);
         if (v.n) t.push(v.n);
         line.appendChild(document.createTextNode(t.join(", ")));
+        if (v.e) { line.appendChild(document.createTextNode(" ")); line.appendChild(evm(v.e, v.f)); }
+        if (v.src && v.src.length) { line.appendChild(document.createTextNode(" ")); line.appendChild(srcSpan(v.src)); }
         dd.appendChild(line);
       });
       if (p.p === cur) { dt.className = "kplane cur"; dd.className = "kplane cur"; }
@@ -322,6 +396,54 @@
     if (x < 8 || r.right + 6 + pr.width > window.innerWidth) x = Math.max(8, r.left - pr.width - 6);
     pop.style.left = x + "px"; pop.style.top = y + "px";
   }
+  // ---------------------------------------------------------------- token popup (rule A64)
+  function tpopOpen(td) {
+    var data;
+    try { data = JSON.parse(td.dataset.tpop); } catch (e) { return; }
+    popClose();
+    var table = td.closest("table.tokgrid"), rootp = table ? (table.dataset.root || "") : "";
+    var host = td.closest("dialog") || document.body;
+    pop = document.createElement("div"); pop.className = "gpop";
+    var hd = document.createElement("div"); hd.className = "gp-head";
+    var tt = document.createElement("div"), h = document.createElement("p"); h.className = "gp-title";
+    h.textContent = "Token $" + ("0" + data.c.toString(16).toUpperCase()).slice(-2) + " ";
+    var sm = document.createElement("small"); sm.textContent = String(data.c) + (data.u.length > 1 ? " · " + data.u.length + " uses" : ""); h.appendChild(sm);
+    tt.appendChild(h); hd.appendChild(tt); pop.appendChild(hd);
+    function evm(e, f) { var m = document.createElement("span"); m.className = "evm" + (f ? " evm-v" : ""); m.textContent = e; return m; }
+    var dl = document.createElement("dl");
+    function row(label, node) { var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = label; dd.appendChild(node); dl.appendChild(dt); dl.appendChild(dd); return dd; }
+    data.u.forEach(function (u) {
+      var box = document.createElement("span"), b;
+      if (u.url || u.panel) { b = document.createElement("a"); b.href = u.url ? rootp + u.url : "#keywords"; if (!u.url) b.setAttribute("data-panel", ""); }
+      else { b = document.createElement("b"); }
+      b.textContent = u.k; box.appendChild(b);
+      if (u.x) box.appendChild(document.createTextNode(" — " + u.x));
+      if (u.ni) { var tg = document.createElement("span"); tg.className = "tag unimpl"; tg.textContent = "not implemented"; box.appendChild(document.createTextNode(" ")); box.appendChild(tg); }
+      if (u.e) { box.appendChild(document.createTextNode(" ")); box.appendChild(evm(u.e, u.f)); }
+      if (u.src && u.src.length) { box.appendChild(document.createTextNode(" ")); box.appendChild(srcSpan(u.src)); }
+      row("Keyword", box);
+      if (u.n) row("Notes", document.createTextNode(u.n));
+      if (u.o) row("Also", document.createTextNode("the keyword " + u.k + " is also " + u.o.join(", ")));
+    });
+    (data.i || []).forEach(function (i) {
+      var box = document.createElement("span"), b = document.createElement("i"); b.textContent = i.name; box.appendChild(b);
+      var t = [i.role, i.payload ? "followed by " + i.payload : null].filter(Boolean).join(", ");
+      if (t) box.appendChild(document.createTextNode(" — " + t));
+      if (i.e) { box.appendChild(document.createTextNode(" ")); box.appendChild(evm(i.e, i.f)); }
+      if (i.src && i.src.length) { box.appendChild(document.createTextNode(" ")); box.appendChild(srcSpan(i.src)); }
+      row("Internal", box);
+      if (i.n) row("Notes", document.createTextNode(i.n));
+    });
+    pop.appendChild(dl); host.appendChild(pop);
+    var r = td.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+    var x = Math.min(r.right + 6, window.innerWidth - pr.width - 8), y = Math.min(Math.max(8, r.top), window.innerHeight - pr.height - 8);
+    if (x < 8 || r.right + 6 + pr.width > window.innerWidth) x = Math.max(8, r.left - pr.width - 6);
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+  }
+  document.querySelectorAll("table.tokgrid td[data-tpop]").forEach(function (td) {
+    td.addEventListener("click", function (e) { if (e.target.closest("a")) return; e.stopPropagation(); popToggle(td, tpopOpen); });
+    td.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); popToggle(td, tpopOpen); } });
+  });
   document.querySelectorAll(".keydraw .kd[data-kpop]").forEach(function (td) {
     td.addEventListener("click", function (e) { e.stopPropagation(); popToggle(td, kpopOpen); });
     td.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); popToggle(td, kpopOpen); } });
@@ -343,6 +465,16 @@
       });
     }
     if (sel) { sel.addEventListener("change", show); show(); }
+  });
+  document.querySelectorAll(".kbset").forEach(function (set) {          // several keyboards of one machine: one button each
+    var btns = set.querySelectorAll(".kb-btn");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        set.querySelectorAll(".kbunit").forEach(function (u) { u.hidden = u.dataset.kb !== b.dataset.kb; });
+        popClose();
+      });
+    });
   });
   document.addEventListener("click", function (e) { if (pop && !pop.contains(e.target)) popClose(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") popClose(); });

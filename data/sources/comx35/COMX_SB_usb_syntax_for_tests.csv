@@ -1,0 +1,113 @@
+key,entry,title,syntax forms,parameters with limits (from the manual text),manual page (Superboard V1.2),needs (heuristic: check before skipping)
+PLOAD,USB PLOAD,Load a program from the PC,"USB PLOAD,filename [,start] [,S] [,R] [,Bx] | USB PLOAD,filename,start,B [,Bx]","filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.; start: First address to load to (rounded down to a multiple of 256); a variable expression cannot start with R, S or B.",p. 8,PC link (files of the PC)
+PSAVE,USB PSAVE,Save a program to the PC,"USB PSAVE,filename [,start] [,Bx] | USB PSAVE,filename,start,end [,exec] [,B] [,D] [,Bx]","end: Last address to save.; exec: Address where `USB PLOAD` with `R` starts the program.; filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.; start: First address to save (a variable expression cannot start with B or D).",p. 8,PC link (files of the PC)
+DLOAD,USB DLOAD,Load the variables from the PC,"USB DLOAD,filename","filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.",p. 9,PC link (files of the PC)
+DSAVE,USB DSAVE,Save the variables to the PC,"USB DSAVE,filename","filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.",p. 9,PC link (files of the PC)
+BLOAD,USB BLOAD,Load a RAM bank from the PC,"USB BLOAD,filename [,Bx]","filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.",p. 9,PC link (files of the PC)
+BSAVE,USB BSAVE,Save a RAM bank to the PC,"USB BSAVE,filename [,Bx]","filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.",p. 9,PC link (files of the PC)
+DEL,USB DEL,Delete a file on the PC,"USB DEL,filename [,A] [,B] [,I] [,R] [,T] [,X]","filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.",p. 10,PC link (files of the PC)
+COMP,USB COMP,Compare two files on the PC,"USB COMP(filename1,filename2 [,B] [,I] [,R] [,T])",filename1: Name of the first file.; filename2: Name of the second file.,p. 10,PC link (files of the PC)
+CD,USB CD,Change the PC directory,"USB CD [,dirname]","dirname: Name of a sub directory of the current PC directory, between quotation marks.",p. 10,PC link (files of the PC)
+MKDIR,USB MKDIR,Create a PC directory,"USB MKDIR,dirname","dirname: Name of a sub directory of the current PC directory, between quotation marks.",p. 10,PC link (files of the PC)
+RMDIR,USB RMDIR,Remove a PC directory,"USB RMDIR,dirname","dirname: Name of a sub directory of the current PC directory, between quotation marks.",p. 11,PC link (files of the PC)
+CAT,USB CAT,List the PC directory,USB CAT [/W],,p. 11,PC link (files of the PC)
+RLOAD,USB RLOAD,Load a program from a RAM bank,USB RLOAD (bank),"bank: Bank number, 8 to 14.",p. 12,none
+RSAVE,USB RSAVE,Save a program to a RAM bank,USB RSAVE (bank),"bank: Bank number, 8 to 14.",p. 13,none
+MOVE,USB MOVE,Move or copy a block of memory,"USB MOVE (start, end, destination [,force [,slot, bank]])","bank: Destination bank of a copy into the card window.; destination: First address of the copy.; end: Last address of the block (16-bit, decimal or hexadecimal, or a variable expression).; force: Not zero: do the move without any warning.; slot: Destination slot of a copy into the card window.; start: First address of the block (16-bit, decimal or hexadecimal, or a variable expression).",p. 13,none
+CLOCK,USB CLOCK,Show the clock on the screen,USB CLOCK (mode),"mode: 0 to 3: off, shown when idle, always shown, off.",p. 14,real-time clock
+RTCFT,USB RTCFT,Set the FT bit of the clock chip,USB RTCFT (state),"state: Value of the FT bit of the real-time clock, 0 or 1.",p. 14,real-time clock
+RTCPC,USB RTCPC,Set the clock from the PC,USB RTCPC,,p. 14,real-time clock; PC link (files of the PC); NVRAM (Emma: probably not kept)
+DATE,USB DATE,Read or set the date,"USB DATE | USB DATE,date","date: The date as text, in the format of the PC.",p. 14,real-time clock; PC link (files of the PC)
+TIME,USB TIME,Read or set the time,"USB TIME | USB TIME,time","time: The time as text, `hh:mm:ss`.",p. 14,real-time clock; PC link (files of the PC)
+TIMEAM,USB TIMEAM,"Set the time, AM","USB TIMEAM,time","time: The time as text, `hh:mm:ss`.",p. 15,real-time clock
+TIMEPM,USB TIMEPM,"Set the time, PM","USB TIMEPM,time","time: The time as text, `hh:mm:ss`.",p. 15,real-time clock
+LINE,USB LINE,"Use the line editor, or draw a line","USB LINE | USB LINE (x, y, color, x2, y2)","color: Colour number, 1 (black) to 8 (white), as in the screen colours of the COMX.; x: Horizontal position of the start.; x2: Horizontal position of the end.; y: Vertical position of the start.; y2: Vertical position of the end.",p. 16; p. 40,none
+SCREEN,USB SCREEN,"Use the screen editor, or set the start-up background",USB SCREEN | USB SCREEN (color),"color: Colour number, 1 (black) to 8 (white).",p. 16,NVRAM (Emma: probably not kept)
+COLOR,USB COLOR,Set the start-up character colours,USB COLOR (color_pair),"color_pair: Colour pair, 1 to 12.",p. 16,network; NVRAM (Emma: probably not kept)
+CTONE,USB CTONE,Set the start-up colour mode,USB CTONE (mode),"mode: 0 colour, 1 black and white.",p. 17,NVRAM (Emma: probably not kept)
+CHAR,USB CHAR,Choose the character set,USB CHAR [(character_set)],character_set: 0 to 7: the character set; 4 to 7 are not kept.,p. 17,NVRAM (Emma: probably not kept)
+FLASH,USB FLASH,Switch the screen flash on or off,USB FLASH (state),state: 0 or 1: off or on.,p. 17,NVRAM (Emma: probably not kept)
+LOGOTUNE,USB LOGOTUNE,Switch the start-up tune on or off,USB LOGOTUNE (state),state: 0 or 1: off or on.,p. 17,NVRAM (Emma: probably not kept)
+BOOTMSG,USB BOOTMSG,Switch the warm-start message on or off,USB BOOTMSG (state),state: 0 or 1: off or on.,p. 18,NVRAM (Emma: probably not kept)
+GO,USB GO,Switch between 40 and 80 columns,USB GO40 | USB GO80 [(state)],state: 0 or 1: automatic start of the 80-column card off or on.,p. 18,none
+SYSDISP,USB SYSDISP,Show the system settings,USB SYSDISP,,p. 18,NVRAM (Emma: probably not kept)
+SYSDEF,USB SYSDEF,Reset the system settings,USB SYSDEF,,p. 18,real-time clock; NVRAM (Emma: probably not kept)
+NVLOAD,USB NVLOAD,Restore the NVRAM from the PC,USB NVLOAD,,p. 20,PC link (files of the PC); NVRAM (Emma: probably not kept)
+NVSAVE,USB NVSAVE,Back up the NVRAM to the PC,USB NVSAVE,,p. 20,PC link (files of the PC); NVRAM (Emma: probably not kept)
+SYSLOAD,USB SYSLOAD,Restore the system settings from the PC,USB SYSLOAD,,p. 20,PC link (files of the PC); NVRAM (Emma: probably not kept)
+SYSSAVE,USB SYSSAVE,Back up the system settings to the PC,USB SYSSAVE,,p. 20,PC link (files of the PC); NVRAM (Emma: probably not kept)
+NVLIST,USB NVLIST,List the NVRAM software area,USB NVLIST,,p. 20,real-time clock; NVRAM (Emma: probably not kept)
+NVPOKE,USB NVPOKE,Store a byte in the NVRAM,"USB NVPOKE (address, value)","address: NVRAM address, within the NVRAM window.; value: The byte to store.",p. 21,NVRAM (Emma: probably not kept)
+NVPUT,USB NVPUT,Store data in the NVRAM software area,"USB NVPUT (id, source, bytes) | USB NVPUT (id, integer, string)","bytes: Number of bytes to store.; id: Software identification number in the NVRAM software area, 1 to 255.; integer: An integer variable.; source: First address of the block to store.; string: A string variable.",p. 21,NVRAM (Emma: probably not kept)
+NVGET,USB NVGET,Get data from the NVRAM software area,"USB NVGET (id, destination)","destination: First address where the block is put.; id: Software identification number in the NVRAM software area, 1 to 255.",p. 22,NVRAM (Emma: probably not kept)
+NVSGET,USB NVSGET,Get a stored string,USB NVSGET (id),"id: Software identification number in the NVRAM software area, 1 to 255.",p. 23,NVRAM (Emma: probably not kept)
+NVIGET,USB NVIGET,Get a stored integer,USB NVIGET (id),"id: Software identification number in the NVRAM software area, 1 to 255.",p. 23,NVRAM (Emma: probably not kept)
+NVSTART,USB NVSTART,Set the start of the NVRAM software area,USB NVSTART (start),"start: New start address of the software area, a multiple of 4.",p. 23,NVRAM (Emma: probably not kept)
+NVCLR,USB NVCLR,Clear the NVRAM software area,USB NVCLR,,p. 23,NVRAM (Emma: probably not kept)
+NVDEL,USB NVDEL,Delete a stored item,USB NVDEL (id),"id: Software identification number in the NVRAM software area, 1 to 255.",p. 24,NVRAM (Emma: probably not kept)
+JOY,USB JOY,Read a joystick,USB JOY (joystick),joystick: 1 or 2: the joystick.,p. 25,joystick
+INP,USB INP,Read an input port,USB INP (port),"port: Port number, 1 to 7.",p. 25,none
+OUT,USB OUT,Write to an output port,"USB OUT (port, value)","port: Port number, 1 to 7.; value: The value to send or store.",p. 25,none
+Q,USB Q,Read or set the Q line,USB Q (value) | USB Q,value: The new state of Q.,p. 25,none
+EF,USB EF,Read an EF line,USB EF (flag),"flag: Number of the flag, 1 to 4.",p. 25,none
+ONLINE,USB ONLINE,Switch the online features on or off,USB ONLINE (state),state: 0 or 1: off or on.,p. 26,network; PC link (files of the PC)
+URL,USB URL,Set the URL to fetch,"USB URL,url | USB URL (link)","link: Number of the link on the screen.; url: The address, as text.",p. 26,network
+URLGET,USB URLGET,Fetch a screen of the set URL,USB URLGET (screen),screen: Number of the screen of the page.,p. 26,network; PC link (files of the PC)
+URLDISP,USB URLDISP,Show the fetched screen,USB URLDISP,,p. 26,none
+BROWSER,USB BROWSER,Start the text browser,"USB BROWSER [,url]","url: Address to open, as text; the home page when omitted.",p. 27,network; joystick
+EMAIL,USB EMAIL,Start the e-mail editor,USB EMAIL,,p. 30,network; joystick; PC link (files of the PC)
+HSWEB,USB HSWEB,Send the high scores to the server,USB HSWEB,,p. 30,network; PC link (files of the PC); NVRAM (Emma: probably not kept)
+TLOAD,USB TLOAD,"Load a program from tape, turbo",USB TLOAD [+],,p. 32,none
+TSAVE,USB TSAVE,"Save a program to tape, turbo",USB TSAVE [+],,p. 32,none
+TDLOAD,USB TDLOAD,"Load the variables from tape, turbo",USB TDLOAD [+],,p. 32,none
+TDSAVE,USB TDSAVE,"Save the variables to tape, turbo",USB TDSAVE [+],,p. 32,none
+PON,USB PON,Switch the printer on,USB PON,,p. 33,none
+POFF,USB POFF,Switch the printer off,USB POFF,,p. 33,none
+PTV,USB PTV,Show the text on the screen while printing,USB PTV (mode),"mode: 0 printer only, 1 screen and printer.",p. 33,real-time clock
+PCNTL,USB PCNTL,Choose how control characters are printed,USB PCNTL (state),state: 0 or 1: off or on.,p. 33,NVRAM (Emma: probably not kept)
+PKB,USB PKB,Send the keyboard to the printer,USB PKB (state),state: 0 or 1: off or on.,p. 33,none
+PMEMDUMP,USB PMEMDUMP,Print a memory dump,"USB PMEMDUMP (start, end)","end: Last address of the block (16-bit, decimal or hexadecimal, or a variable expression).; start: First address of the block (16-bit, decimal or hexadecimal, or a variable expression).",p. 33,none
+PTEST,USB PTEST,Run the printer test,USB PTEST,,p. 34,none
+PSET,USB PSET,Set the serial printer,USB PSET,,p. 34,NVRAM (Emma: probably not kept)
+PLIST,USB PLIST,List the program on the printer,USB PLIST,,p. 34,none
+PPR,USB PPR,Print on the printer,USB PPR,,p. 34,none
+MON,USB MON,Start the F&M monitor,USB MON,,p. 35,none
+DMON,USB DMON,Start the F&M disk monitor,USB DMON,,p. 35,disk (DOS card)
+TENNIS,USB TENNIS,Play Tennismania,USB TENNIS,,p. 36,NVRAM (Emma: probably not kept)
+SPACE,USB SPACE,Play Space Invaders,USB SPACE,,p. 36,NVRAM (Emma: probably not kept)
+WORM,USB WORM,Play Eat a Worm,USB WORM,,p. 36,NVRAM (Emma: probably not kept)
+IMGTEST,USB IMGTEST,Check a disk image on the PC,"USB IMGTEST,filename","filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.",p. 37,disk (DOS card); PC link (files of the PC)
+IMGTODISK,USB IMGTODISK,Copy a disk image to a floppy disk,"USB IMGTODISK,filename [/drive]","drive: Drive number, 1 or 2.; filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.",p. 37,disk (DOS card); PC link (files of the PC)
+DISKTOIMG,USB DISKTOIMG,Copy a floppy disk to an image file,"USB DISKTOIMG,filename [/drive]","drive: Drive number, 1 or 2.; filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.",p. 37,disk (DOS card); PC link (files of the PC)
+BOOT,DOS BOOT,Boot the DOS from ROM,DOS BOOT,,p. 48,disk image
+INIT,DOS INIT,Format a disk,DOS INIT,,p. 48,disk image
+STARTUP,DOS STARTUP,Format a disk with a startup program,DOS STARTUP,,p. 48,disk image
+LABEL,DOS LABEL,Change the disk name,"DOS LABEL,diskname [/drive]","diskname: The new name, at most 8 characters.; drive: Drive number, 1 or 2.",p. 49,disk image
+LOCK,DOS LOCK,Protect files,"DOS LOCK [,filename] [,D] [,W] [/drive]","drive: Drive number, 1 or 2.; filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.",p. 49,disk image
+UNLOCK,DOS UNLOCK,Remove file protection,"DOS UNLOCK [,filename] [,D] [,W] [/drive]","drive: Drive number, 1 or 2.; filename: Name of the file on the PC, between quotation marks and without extension: the PC program adds `.comx`, `.bin`, `.ram`, `.img` or `.txt`.",p. 49,disk image
+DISKCOPY,DOS DISKCOPY,Copy a whole disk,DOS DISKCOPY,,p. 49,disk image
+FILECOPY,DOS FILECOPY,Copy a file,DOS FILECOPY,,p. 49,disk image
+GRAPH,USB GRAPH,Choose a graphic screen,USB GRAPH | USB GRAPH (screen),"screen: 0 to 7: the graphic screen; 0, 2, 4 and 6 also allow PRINT and CPOS.",p. 38,none
+PLOT,USB PLOT,Plot a pixel or a character,"USB PLOT (x, y, color) | USB PLOT (x, y, color, character)","character: Character number (A is 65, lower case 97 to 122).; color: Colour number, 1 (black) to 8 (white), as in the screen colours of the COMX.; x: Horizontal position.; y: Vertical position, from the bottom.",p. 40,none
+CIRCLE,USB CIRCLE,Draw a circle,"USB CIRCLE (x, y, color, radius)","color: Colour number, 1 (black) to 8 (white), as in the screen colours of the COMX.; radius: Radius in pixels.; x: Horizontal position of the centre.; y: Vertical position of the centre.",p. 40,none
+ELLIPSE,USB ELLIPSE,Draw an ellipse,"USB ELLIPSE (x, y, color, a, b)","a: Horizontal radius.; b: Vertical radius.; color: Colour number, 1 (black) to 8 (white), as in the screen colours of the COMX.; x: Horizontal position of the centre.; y: Vertical position of the centre.",p. 40,none
+DCHAR,USB DCHAR,Double the character lines,USB DCHAR (state),"state: 0 to 3: bit 0 sixteen lines, bit 1 clear the new lines.",p. 41,none
+SHAPE,USB SHAPE,"Shape a character, extended","USB SHAPE (character, shape_string)","character: Code of the character whose shape is defined.; shape_string: The shape bytes as hexadecimal digits, two per line.",p. 41,none
+TV,USB TV,Switch the picture on or off,USB TV (state),state: 0 or 1: off or on.,p. 41,none
+PPOKE,USB PPOKE,Store a byte in the page memory,"USB PPOKE (address, value)","address: Page RAM address, 0 to 1023.; value: The value to send or store.",p. 42,none
+CPOKE,USB CPOKE,Store a byte in the character memory,"USB CPOKE (address, value) | USB CPOKE (character, line, value)","address: Character RAM address, 0 to 2047.; character: Code of the character whose shape is changed.; line: Line of the character, 0 to 15.; value: The value to send or store.",p. 42,none
+CPEEK,USB CPEEK,Read a byte of the character memory,"USB CPEEK (address) | USB CPEEK (character, line)","address: Character RAM address, 0 to 2047.; character: Code of the character whose shape is read.; line: Line of the character, 0 to 15.",p. 42,none
+DWIDTH,USB DWIDTH,Double the pixel width,USB DWIDTH (state),state: 0 or 1: off or on.,p. 43,none
+DHEIGHT,USB DHEIGHT,Double the pixel height,USB DHEIGHT (state),state: 0 or 1: off or on.,p. 43,none
+LIGHTRM,USB LIGHTRM,Highlight a REM line,USB LIGHTRM line,line: Line number of the REM.,p. 44,real-time clock
+HIDERM,USB HIDERM,Hide the number of a REM line,USB HIDERM line,line: Line number of the REM.,p. 44,real-time clock
+VER,USB VER,Show the version,USB VER,,p. 50,real-time clock
+OLD,USB OLD,Restore the old program,"USB OLD [,address]",address: Start address of the program to recall.,p. 50,none
+HELP,USB HELP,Show the help for a command,"USB HELP [,command]","command: Text to look for, between quotation marks.",p. 50,none
+HISTORY,USB HISTORY,Show the last commands,USB HISTORY,,p. 50,none
+HEX,USB HEX,Convert a number to hexadecimal,USB HEX (value),value: The value to send or store.,p. 50,none
+BIN,USB BIN,Convert a number to binary,USB BIN (value),value: The value to send or store.,p. 50,none
+POS,USB POS,Read a character from the screen,"USB POS (row, column)","column: Column, from 0 at the left.; row: Row, from 0 at the top.",p. 50,none
+MEMDUMP,USB MEMDUMP,Show a memory dump,"USB MEMDUMP (start, end)","end: Last address of the block (16-bit, decimal or hexadecimal, or a variable expression).; start: First address of the block (16-bit, decimal or hexadecimal, or a variable expression).",p. 51,none
+CLS,USB CLS,Clear the screen,USB CLS,,p. 71,none
+AIBO,USB AIBO,Tribute text,USB AIBO,,,none

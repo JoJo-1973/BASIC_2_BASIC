@@ -6,8 +6,8 @@
 <title>DLOAD · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -82,7 +82,7 @@
   </tr>
   <tr>
     <td><a href="../entries/DLOAD-511004.html">COMX BASIC V1.04 (High Speed Direct Connect)</a></td>
-    <td>Same syntax as in V1.00; the bytes go on the serial line instead of the cassette (INFERRED).</td>
+    <td>Same syntax as in V1.00; the bytes go on the serial line instead of the cassette.</td>
     <td><span class="fam"><a href="../dialects/COMX35_BASIC_V104.html">COMX BASIC V1.04 (High Speed Direct Connect)</a></span></td>
   </tr>
   </tbody>
@@ -151,15 +151,15 @@
   <tbody>
   <tr><td>57</td>
       <td><code>ERR CODE 57</code></td>
-      <td>The file is not a BASIC program. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The file is not a BASIC program. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>58</td>
       <td><code>ERR CODE 58</code></td>
-      <td>The tape was written by PSAVE (the machine gives 58, not 57) (TESTED on the Emma 02). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The tape was written by PSAVE (the machine gives 58, not 57) (on Emma 02). <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>Only arrays come back (a dimensioned array keeps its values); simple variables stay 0 (TESTED on the Emma 02). The manual says the variables are loaded.</li></ol>
+<ol class="form-notes"><li>Arrays and string variables come back; simple numeric variables stay 0 (on Emma 02). DLOAD dimensions the saved array itself, also with no DIM before; with <code>DIM A(5)</code> before, a saved array of 3 elements replaces it and <code>A(4)</code> gives error 2; two arrays and a two-dimensional array come back too (on Emma 02). The source says numbers, strings and/or arrays are loaded. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a></li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Load the data <span class="tag warning">to verify</span></h4>
@@ -179,7 +179,7 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>65</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 65</span></a></td>
       <td>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations<br><small>Manual</small></td>
       <td>p. 65</td></tr>
   </tbody>
@@ -215,10 +215,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

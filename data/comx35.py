@@ -48,7 +48,7 @@ MACHINES = [
 
 L_CORE = ID + 1
 LAYERS = [
-    dict(id=L_CORE, code="COMX35_V100_core", name="COMX-35 BASIC V1.00", kind="CORE", author=None, year=1983,
+    dict(id=L_CORE, code="COMX35_V100_core", name="COMX-35 BASIC V1.00", kind="CORE", author=None, control_name_fallback="NONE", year=1983,
          notes='The BASIC of the first ROM revision, V1.00; revisions 1.01 to 1.04 differ by a few bytes.'),
 ]
 
@@ -109,7 +109,7 @@ SOURCES = [
      None, "MANUAL", None, "Local copy data/sources/comx35/COMX 35 - Introduction to BASIC Programming (ver2).pdf; "
      "the pages cited are the printed ones (PDF page = printed page + 23). Year not stated."),
     (SRC_MAN1, "COMX 35 Introduction to BASIC Programming (ver 1)", "COMX World Operations", "COMX World Operations",
-     None, "MANUAL", None, "Local copy data/sources/comx35/; to compare section by section with ver2. Year not stated."),
+     None, "MANUAL", None, "Local copy data/sources/comx35/; to compare section by section with ver2. Year not stated. Consulted, no fact cites it."),
     (SRC_TECH, "COMX 35 Technical Manual", "COMX World Operations", "COMX World Operations", None, "MANUAL", None,
      "Local copy data/sources/comx35/COMX35_Technical_Manual.pdf."),
     (SRC_CDP, "CDP1869C, CDP1870C, CDP1876C datasheet (CMOS Peripherals, p. 381)", "RCA", "RCA", None, "OTHER", None,
@@ -119,7 +119,7 @@ SOURCES = [
      "Local copy data/sources/comx35/COMX35_DOS_technical_manual.pdf (for the later DOS layer)."),
     (SRC_ANALYSIS, "COMX-35 ROM analysis notes (this project)", None, "BASIC 2 BASIC", 2026, "OTHER", None,
      "data/sources/comx35/COMX_*.md and COMX_BASIC_V1.00_handlers.csv, produced in the chat 'COMX-35 (e derivati)' with "
-     "tools/1802/dis1802.py and emu1802.py; results are INFERRED until tested."),
+     "tools/1802/dis1802.py and emu1802.py; results are INFERRED until tested. Consulted, no fact cites it."),
 ]
 
 # ---------------------------------------------------------------------
@@ -1538,26 +1538,26 @@ def screen_code_rows():
 
 COLOUR_NOTE = ("Bits 7 and 6 of each row of a glyph are not printed: read as an index 0 to 3 (CCB1, CCB0) they select the colour of the palette "
                "that draws the row. [5] Table 3. Bit 7 of the screen code is taken as the PCB line of the CDP1869 and selects the second half of the "
-               "palette (INFERRED). [2] app. A.2")
+               "palette (INFERRED). [2] App. A.2")
 
 CC_CONTROL = {   # code: (name in the manual or None, action, notes)
     0x80: ("Vertical tab", "Moves the cursor up one row.",
            "ROM table entry `$041C`. TESTED in Emma (2026-12-04): the next character appears one row up in the same column."),
-    0x81: ("Cursor left", "Moves the cursor one column to the right.",
-           "Manual A.2 calls code 129 cursor left, but the cursor moves one column to the RIGHT. TESTED in Emma; not checked on a real machine."),
+    0x81: ("Cursor right", "Moves the cursor one column to the right.",
+           "Named after the tested action. Manual A.2 calls code 129 \"Cursor left\", which is wrong: the cursor moves one column to the RIGHT (TESTED in Emma; not checked on a real machine). The manual contradicts itself: its list of special keys gives Control-K as \"Cursor right\", and Control-K returns 129 (TESTED in Emma with KEY)."),
     0x82: ("Line feed", "Moves the cursor down one row.",
            "ROM `$032C`. TESTED in Emma (2026-12-04): the next character appears one row down in the same column."),
-    0x83: ("Cursor right", "Moves the cursor one column to the left.",
-           "Manual A.2 calls code 131 cursor right, but the cursor moves one column to the LEFT. TESTED in Emma; not checked on a real machine."),
+    0x83: ("Cursor left", "Moves the cursor one column to the left.",
+           "Named after the tested action. Manual A.2 calls code 131 \"Cursor right\", which is wrong: the cursor moves one column to the LEFT (TESTED in Emma; not checked on a real machine). The manual contradicts itself: its list of special keys gives Control-J as \"Cursor left\", and Control-J returns 131 (TESTED in Emma with KEY)."),
     0x84: ("Carriage return", "Moves the cursor to the start of the row.",
            "TESTED in Emma: the next character appears in column 0 of the same row."),
     0x85: ("Clear to end of screen", "Blanks from the cursor to the end of the screen.",
            "ROM routine `$0441-$0463` writes spaces up to the pointer in RB, then restores the cursor. TESTED in Emma (2026-12-04, COMX_clear_test.bas)."),
-    0x86: ("DEL", "Moves the cursor one column to the left.",
+    0x86: (None, "Moves the cursor one column to the left.",
            "The DEL key gives it (TESTED in Emma with KEY); manual A.2 gives 134 to CNTL + C and 141 to DEL, which is swapped on the ROMs tried. As output it moves the cursor one column to the left, like code 131. TESTED in Emma. The 80-column board treats it as a delete, see its layer."),
-    0x0A: ("Line feed", "Moves the cursor down one row.",
+    0x0A: (None, "Moves the cursor down one row.",
            "Manual A.2 shows a graphic symbol for code 10, but the ROM treats it as a cursor move down, like code 130. The symbol is reachable only as a screen code. INFERRED from the ROM."),
-    0x0D: ("Carriage return", "Moves the cursor to the start of the row.",
+    0x0D: (None, "Moves the cursor to the start of the row.",
            "Manual A.2 shows a graphic symbol for code 13, but the ROM treats it as a carriage return, like code 132. The symbol is reachable only as a screen code. INFERRED from the ROM."),
 }
 # Codes the 80-column board treats differently: the core rows are the 40-column ones (mode COLUMNS_40), the rows of the board are COLUMNS_80.
@@ -1601,7 +1601,7 @@ def character_code_rows():
             r["unused_behaviour"] = unused
         r.update(id=CHARACTER_CODE_ID + c, layer_id=L_CORE, code=c, mode=None,
                  mode_id=MODE_40_ID if c in CC_COLUMNS_40 else None,
-                 evidence="INFERRED" if (0x86 <= c <= 0x8F or c in (0x0A, 0x0D)) else "MANUAL", operation="ADD", redefines_id=None)
+                 evidence="INFERRED" if (0x86 <= c <= 0x8F or c in (0x0A, 0x0D)) else "TESTED" if c in (0x81, 0x83) else "MANUAL", operation="ADD", redefines_id=None)
         extra = []
         if (c & 0x7F) in GLYPH_LOGO and (c <= 0x7F or c >= 0x90):
             extra.append("Glyph %d is part of the start-up logo (%s); see the glyph table." % (c & 0x7F, GLYPH_LOGO[c & 0x7F][0]))
@@ -1910,18 +1910,50 @@ def _split_place(text):
             extra.append("@ " + part)
     if extra:
         loc = "; ".join(([loc] if loc else []) + extra)
+    if loc:
+        loc = loc.replace("Sec. ", "sec. ")   # closed list of abbreviations (docs/schema/source-references.md)
     return page, loc, "; ".join(note) or None
 
 
+from comx35_text import clean_values
+
+
+# Source of a row (user decision 2026-12-28, message of Organizzazione 0400): written as a fact_source row, not in the old columns
+# source_id / page / location (nor entry_source). The text of `page` is split into page, location and note as before.
+FS_TABLES = {"syntax_form", "example", "editor_row", "firmware_command", "firmware_access", "firmware_language_command", "hardware_module",
+             "palette", "procedure", "color_space", "device_code", "function_call_precedence"}
+
+
+def _fact_source_row(table, rid, src, page, location=None):
+    pg, loc, note = _split_place(page) if page is not None else (None, None, None)
+    if location:
+        loc = location if not loc else loc + "; " + location
+    return ("INSERT INTO fact_source (table_name, row_id, source_id, page, location, notes) VALUES (%s, %s, %d, %s, %s, %s);"
+            % (q(table), rid, src, q(pg), q(loc), q(note)))
+
+
 def row(table, values):
+    if table == "entry_source":
+        return _fact_source_row("entry", str(values["entry_id"]), values["source_id"], values.get("page"), values.get("location"))
+    if table in FS_TABLES and ("source_id" in values or "page" in values or "location" in values):
+        values = dict(values)
+        src, pg, lc = values.pop("source_id", None), values.pop("page", None), values.pop("location", None)
+        main = row(table, values)
+        if src is None:
+            return main
+        rid = str(values["id"]) if values.get("id") is not None else "last_insert_rowid()"   # rows without an explicit id: the one just inserted
+        return main + "\n" + _fact_source_row(table, rid, src, pg, lc)
     if table in LOC_TABLES and values.get("page") is not None:
         values = dict(values)
         values["page"], values["location"], note = _split_place(values["page"])
+        if values["location"]:
+            values["location"] = values["location"].replace("Sec. ", "sec. ")   # closed list of abbreviations (docs/schema/source-references.md)
         if note:
             col = "notes" if "notes" in values else "description" if "description" in values else None
             if col is None:
                 raise ValueError("no notes or description column to hold %r" % note)
             values[col] = ((values[col] + " ") if values[col] else "") + "(" + note + ")"
+    values = clean_values(values, table)   # no evidence word in the free texts (comx35_text.py)
     return f"INSERT INTO {table} ({', '.join(values)}) VALUES ({', '.join(q(v) for v in values.values())});"
 
 
@@ -1996,7 +2028,7 @@ def generate():
             w(row("charset_display", dict(charset_id=cs["id"], video_standard="NTSC", rows_displayed=8, notes="Only the first 8 rows are displayed; the ninth row is not. PEEK (@41CA) gives 8 and PEEK (@41C3) 136 on an NTSC machine (TESTED on the Emma 02). [2] p. 145", evidence="TESTED")))
     w(row("attribute", dict(id=ID + 4600, machine_id=COMX35, position=1, name="CFC (CTONE)", bits="3", scope="GLOBAL",
                             location="Bit 3 of the byte sent to the video chip with OUT 3 (copy at $41C0); set by CTONE (X), "
-                                     "1 when X is not zero (ROM $0D7C-$0D94, INFERRED).",
+                                     "1 when X is not zero (ROM $0D7C-$0D94).",
                             description="Colour format control of the CDP1869/70. 0: background and dots have their own "
                                         "colours (the colours of the palettes). 1: the hue of the dots is the hue of the "
                                         "background, only the luminance of each dot changes ('tone' mode).",

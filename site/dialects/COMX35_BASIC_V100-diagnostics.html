@@ -6,8 +6,8 @@
 <title>Diagnostics · COMX BASIC V1.00 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -51,7 +51,7 @@
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">74</td></tr>
   <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">524</td></tr>
+      <td class="num">522</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
       <td class="num">28</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
@@ -59,7 +59,7 @@
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">14</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">961</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">959</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>1</small></h2>
@@ -456,15 +456,15 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="4"><a href="../entries/CALL-501077.html">CALL</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>CALL</code> or <code>CALL "A"</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>CALL</code> or <code>CALL "A"</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>CALL ()</code> or a string argument, <code>CALL ("A")</code>. (TESTED on the Emma 02, battery B30.)</td></tr>
+        <td><code>CALL ()</code> or a string argument, <code>CALL ("A")</code>. (on Emma 02, battery B30.)</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">36 <code>ERR CODE 36</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>Five arguments after the address. (TESTED on the Emma 02, battery B30.)</td></tr>
+        <td>Five arguments after the address. (on Emma 02, battery B30.)</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>parameter</small></td>
         <td><small>address · <code class="par">address</code></small></td>
@@ -472,11 +472,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/CLD-501012.html">CLD</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An argument after the statement, as in <code>CLD 1</code> (TESTED on the Emma 02).</td></tr>
+        <td>An argument after the statement, as in <code>CLD 1</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/CLS-501013.html">CLS</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An argument after the statement, as in <code>CLS 1</code> (TESTED on the Emma 02).</td></tr>
+        <td>An argument after the statement, as in <code>CLS 1</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/COLOR-501091.html">COLOR</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">67 <code>ERR CODE 67</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">color</code></small></td>
@@ -504,7 +504,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/DATA-501030.html">DATA</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">31 <code>ERR CODE 31</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">value</code></small></td>
-        <td>Syntax error in DATA. Not raised by <code>DATA 1,,2</code> (TESTED on the Emma 02).</td></tr>
+        <td>Syntax error in DATA. Not raised by <code>DATA 1,,2</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">31 <code>ERR CODE 31</code></a></td>
         <td><small>parameter</small></td>
         <td><small>value · <code class="par">value</code></small></td>
@@ -520,11 +520,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/DEFUS-501024.html">DEFUS</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A text or no argument (TESTED on the Emma 02).</td></tr>
+        <td>A text or no argument (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/DEG-501025.html">DEG</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An argument after the statement, as in <code>DEG 1</code> (TESTED on the Emma 02).</td></tr>
+        <td>An argument after the statement, as in <code>DEG 1</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="4"><a href="../entries/DIM-501027.html">DIM</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">2 <code>ERR CODE 2</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -532,11 +532,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">3 <code>ERR CODE 3</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>Dimension error (for instance a second DIM). Not raised by <code>DIM B(5)</code> done twice (TESTED on the Emma 02).</td></tr>
+        <td>Dimension error (for instance a second DIM). Not raised by <code>DIM B(5)</code> done twice (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A name of more than one letter, as <code>DIM AB(2)</code> or <code>DIM A1(2)</code> (TESTED on the Emma 02).</td></tr>
+        <td>A name of more than one letter, as <code>DIM AB(2)</code> or <code>DIM A1(2)</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">3 <code>ERR CODE 3</code></a></td>
         <td><small>parameter</small></td>
         <td><small>array · <code class="par">array</code></small></td>
@@ -548,7 +548,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">58 <code>ERR CODE 58</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>The tape was written by PSAVE (the machine gives 58, not 57) (TESTED on the Emma 02).</td></tr>
+        <td>The tape was written by PSAVE (the machine gives 58, not 57) (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/DOS-501085.html">DOS</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">62 <code>ERR CODE 62</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -556,15 +556,15 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/DSAVE-501082.html">DSAVE</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>DSAVE 1</code>: an argument after the statement (TESTED on the Emma 02).</td></tr>
+        <td><code>DSAVE 1</code>: an argument after the statement (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/EOD-501016.html">EOD</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An argument after the statement: the address is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>An argument after the statement: the address is printed and then the error comes (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/EOP-501017.html">EOP</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An argument after the statement: the address is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>An argument after the statement: the address is printed and then the error comes (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/EXIT-501005.html">EXIT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">10 <code>ERR CODE 10</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -604,11 +604,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>FORMAT typed without the size (TESTED on Emma).</td></tr>
+        <td>FORMAT typed without the size (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>More than one argument, <code>FORMAT 3,4</code>; the format stays. (TESTED on the Emma 02, battery B30.)</td></tr>
+        <td>More than one argument, <code>FORMAT 3,4</code>; the format stays. (on Emma 02, battery B30.)</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">6 <code>ERR CODE 6</code></a></td>
         <td><small>parameter</small></td>
         <td><small>size · <code class="par">size</code></small></td>
@@ -640,11 +640,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">47 <code>ERR CODE 47</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Condition)</small></td>
-        <td>Unacceptable operation in the IF statement. Not raised by <code>IF 1=1 REM</code> (TESTED on the Emma 02).</td></tr>
+        <td>Unacceptable operation in the IF statement. Not raised by <code>IF 1=1 REM</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">54 <code>ERR CODE 54</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">condition</code> (Condition)</small></td>
-        <td>A string variable of the condition has not been set (TESTED on the Emma 02: <code>IF A$ = "LIST" LET B=3 : GOTO 100</code> with A$ not set).</td></tr>
+        <td>A string variable of the condition has not been set (on Emma 02: <code>IF A$ = "LIST" LET B=3: GOTO 100</code> with A$ not set).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">16 <code>ERR CODE 16</code></a></td>
         <td><small>parameter</small></td>
         <td><small>condition · <code class="par">condition</code> (Condition)</small></td>
@@ -660,7 +660,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">33 <code>ERR CODE 33</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">variable</code> (String variable)</small></td>
-        <td>No such string found in the INPUT statement. Not raised by an empty answer to <code>INPUT A$</code>: it is accepted and LEN gives 0 (TESTED on the Emma 02).</td></tr>
+        <td>No such string found in the INPUT statement. Not raised by an empty answer to <code>INPUT A$</code>: it is accepted and LEN gives 0 (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">19 <code>ERR CODE 19</code></a></td>
         <td><small>parameter</small></td>
         <td><small>variable · <code class="par">variable</code> (Numeric variables)</small></td>
@@ -684,23 +684,23 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">27 <code>ERR CODE 27</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numeric)</small></td>
-        <td>A number or a letter is expected: a hexadecimal constant with <code>@</code> has fewer than four digits (TESTED on the Emma 02: <code>@1F3</code> gives this error, <code>@01F3</code> is accepted).</td></tr>
+        <td>A number or a letter is expected: a hexadecimal constant with <code>@</code> has fewer than four digits (on Emma 02: <code>@1F3</code> gives this error, <code>@01F3</code> is accepted).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">44 <code>ERR CODE 44</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numeric)</small></td>
-        <td>An integer above 2147483647 (TESTED on the Emma 02).</td></tr>
+        <td>An integer above 2147483647 (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numeric)</small></td>
-        <td>A floating point number above 1.7E38, as 1.8E38 (TESTED on the Emma 02).</td></tr>
+        <td>A floating point number above 1.7E38, as 1.8E38 (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">54 <code>ERR CODE 54</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numeric)</small></td>
-        <td><code>A$=5</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>A$=5</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numeric)</small></td>
-        <td><code>LET A=""</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>LET A=""</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">2 <code>ERR CODE 2</code></a></td>
         <td><small>parameter</small></td>
         <td><small>subscript_1 · <code class="par">subscript_1</code> (Numeric)</small></td>
@@ -716,7 +716,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/LIST-501019.html">LIST</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">23 <code>ERR CODE 23</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Whole program)</small></td>
-        <td>Syntax error in LIST. Not raised by <code>LIST A</code> (TESTED on the Emma 02).</td></tr>
+        <td>Syntax error in LIST. Not raised by <code>LIST A</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/MUSIC-501088.html">MUSIC</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">72 <code>ERR CODE 72</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">note</code></small></td>
@@ -728,7 +728,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/NEW-501020.html">NEW</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An argument after the statement, as in <code>NEW 1</code> (TESTED on the Emma 02).</td></tr>
+        <td>An argument after the statement, as in <code>NEW 1</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/NEXT-501007.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">26 <code>ERR CODE 26</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">var</code></small></td>
@@ -760,11 +760,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/POUT-501086.html">POUT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">62 <code>ERR CODE 62</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>ROM or ROM card not present. Not raised with no printer: error 21 comes (TESTED on the Emma 02).</td></tr>
+        <td>ROM or ROM card not present. Not raised with no printer: error 21 comes (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">21 <code>ERR CODE 21</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>No printer connected (TESTED on the Emma 02).</td></tr>
+        <td>No printer connected (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/PRINT-501001.html">PRINT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">item</code></small></td>
@@ -772,7 +772,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A list that ends with an operator, as in <code>PRINT 1+</code> (TESTED on the Emma 02).</td></tr>
+        <td>A list that ends with an operator, as in <code>PRINT 1+</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>parameter</small></td>
         <td><small>item · <code class="par">item</code></small></td>
@@ -780,11 +780,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/PSAVE-501080.html">PSAVE</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>PSAVE 1</code>: an argument after the statement (TESTED on the Emma 02).</td></tr>
+        <td><code>PSAVE 1</code>: an argument after the statement (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/RAD-501026.html">RAD</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An argument after the statement, as in <code>RAD 1</code> (TESTED on the Emma 02).</td></tr>
+        <td>An argument after the statement, as in <code>RAD 1</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/READ-501031.html">READ</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">18 <code>ERR CODE 18</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">variable</code></small></td>
@@ -808,7 +808,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/RESTORE-501032.html">RESTORE</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>RESTORE 999</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>RESTORE 999</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/RUN-501022.html">RUN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">46 <code>ERR CODE 46</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">line</code> (From a line)</small></td>
@@ -844,7 +844,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/TIMOUT-501079.html">TIMOUT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">28 <code>ERR CODE 28</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>TIMOUT(1,2)</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>TIMOUT(1,2)</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">46 <code>ERR CODE 46</code></a></td>
         <td><small>parameter</small></td>
         <td><small>line · <code class="par">line</code></small></td>
@@ -860,11 +860,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/TOUT-501084.html">TOUT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>TOUT "A"</code>: an argument after the statement (TESTED on the Emma 02).</td></tr>
+        <td><code>TOUT "A"</code>: an argument after the statement (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/TRACE-501023.html">TRACE</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A text or no argument (TESTED on the Emma 02).</td></tr>
+        <td>A text or no argument (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/VOLUME-501087.html">VOLUME</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">70 <code>ERR CODE 70</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">level</code></small></td>
@@ -884,11 +884,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/ABS-501036.html">ABS</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A text or an empty argument (TESTED on the Emma 02).</td></tr>
+        <td>A text or an empty argument (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>No parentheses or two arguments (TESTED on the Emma 02).</td></tr>
+        <td>No parentheses or two arguments (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/ASC-501052.html">ASC</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">1 <code>ERR CODE 1</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -896,7 +896,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">54 <code>ERR CODE 54</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A number instead of a string, as in <code>ASC(5)</code> (TESTED on the Emma 02).</td></tr>
+        <td>A number instead of a string, as in <code>ASC(5)</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/ATN-501040.html">ATN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -908,7 +908,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>No argument, as in <code>CHR$()</code> (TESTED on the Emma 02).</td></tr>
+        <td>No argument, as in <code>CHR$()</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">37 <code>ERR CODE 37</code></a></td>
         <td><small>parameter</small></td>
         <td><small>code · <code class="par">code</code></small></td>
@@ -924,15 +924,15 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/FNUM-501046.html">FNUM</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A text, an empty string or an empty argument (TESTED on the Emma 02).</td></tr>
+        <td>A text, an empty string or an empty argument (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>No parentheses (TESTED on the Emma 02).</td></tr>
+        <td>No parentheses (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>FNUM(1E38)</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>FNUM(1E38)</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/FVAL-501054.html">FVAL</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">17 <code>ERR CODE 17</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -944,15 +944,15 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>FVAL("1")</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>FVAL("1")</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/INT-501044.html">INT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A text or an empty argument (TESTED on the Emma 02).</td></tr>
+        <td>A text or an empty argument (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>No parentheses (TESTED on the Emma 02).</td></tr>
+        <td>No parentheses (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/INUM-501045.html">INUM</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -960,7 +960,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/KEY-501060.html">KEY</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An argument after KEY: the value 0 is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>An argument after KEY: the value 0 is printed and then the error comes (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="4"><a href="../entries/LEN-501055.html">LEN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">20 <code>ERR CODE 20</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">string</code></small></td>
@@ -972,7 +972,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">1 <code>ERR CODE 1</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>No argument, as in <code>LEN()</code> (TESTED on the Emma 02).</td></tr>
+        <td>No argument, as in <code>LEN()</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">20 <code>ERR CODE 20</code></a></td>
         <td><small>parameter</small></td>
         <td><small>string · <code class="par">string</code></small></td>
@@ -984,19 +984,19 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>Argument too large to convert. Not raised for <code>LOG(1E38)</code>: the machine prints 87.4982 (TESTED on the Emma 02).</td></tr>
+        <td>Argument too large to convert. Not raised for <code>LOG(1E38)</code>: the machine prints 87.4982 (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/MEM-501059.html">MEM</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An argument after MEM: the value is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>An argument after MEM: the value is printed and then the error comes (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">42 <code>ERR CODE 42</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>MEM</code> as a statement, or <code>MEM=1</code>. (TESTED on the Emma 02, battery B30.)</td></tr>
+        <td><code>MEM</code> as a statement, or <code>MEM=1</code>. (on Emma 02, battery B30.)</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">54 <code>ERR CODE 54</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>A$=MEM</code>: a number into a string variable. (TESTED on the Emma 02, battery B30.)</td></tr>
+        <td><code>A$=MEM</code>: a number into a string variable. (on Emma 02, battery B30.)</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/MIDS-501056.html">MID$</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">25 <code>ERR CODE 25</code></a></td>
         <td><small>manual</small></td>
         <td><small><code class="par">string</code></small></td>
@@ -1016,35 +1016,35 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/PEEK-501050.html">PEEK</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A text or an empty argument (TESTED on the Emma 02).</td></tr>
+        <td>A text or an empty argument (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>No parentheses (TESTED on the Emma 02).</td></tr>
+        <td>No parentheses (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/PI-501048.html">PI</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An argument after PI: the value is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>An argument after PI: the value is printed and then the error comes (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/RND-501049.html">RND</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">8 <code>ERR CODE 8</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Random fraction)</small></td>
-        <td><code>RND(0)</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>RND(0)</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Random fraction)</small></td>
-        <td>A text or an empty argument (TESTED on the Emma 02).</td></tr>
+        <td>A text or an empty argument (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Random fraction)</small></td>
-        <td><code>RND(1E38)</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>RND(1E38)</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/SGN-501037.html">SGN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A text or an empty argument (TESTED on the Emma 02).</td></tr>
+        <td>A text or an empty argument (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>No parentheses (TESTED on the Emma 02).</td></tr>
+        <td>No parentheses (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/SIN-501038.html">SIN</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -1052,11 +1052,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/SQR-501043.html">SQR</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>Argument too large to convert. Not raised for <code>SQR(1E38)</code>: the machine prints .1E+20 (TESTED on the Emma 02).</td></tr>
+        <td>Argument too large to convert. Not raised for <code>SQR(1E38)</code>: the machine prints.1E+20 (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/STRS-501057.html">STR$</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>STR$</code> without argument, without parentheses or with two arguments. (TESTED on the Emma 02, battery B30.)</td></tr>
+        <td><code>STR$</code> without argument, without parentheses or with two arguments. (on Emma 02, battery B30.)</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -1064,15 +1064,15 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/TAB-501058.html">TAB</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">6 <code>ERR CODE 6</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A negative argument (TESTED on the Emma 02).</td></tr>
+        <td>A negative argument (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/USR-501051.html">USR</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>PRINT USR</code> with no argument (TESTED on the Emma 02).</td></tr>
+        <td><code>PRINT USR</code> with no argument (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>PRINT USR("A")</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>PRINT USR("A")</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>parameter</small></td>
         <td><small>address · <code class="par">address</code></small></td>
@@ -1088,47 +1088,47 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/star-501063.html">*</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>The result is too large (TESTED on the Emma 02).</td></tr>
+        <td>The result is too large (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/plus-501061.html">+</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Addition)</small></td>
-        <td>The result is too large (TESTED on the Emma 02).</td></tr>
+        <td>The result is too large (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>1+"A"</code>, <code>1+-2</code> or <code>1++1</code>. (TESTED on the Emma 02, battery B30.)</td></tr>
+        <td><code>1+"A"</code>, <code>1+-2</code> or <code>1++1</code>. (on Emma 02, battery B30.)</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/minus-501062.html">-</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Subtraction)</small></td>
-        <td>The result is too large (TESTED on the Emma 02).</td></tr>
+        <td>The result is too large (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/slash-501064.html">/</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">8 <code>ERR CODE 8</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>Division by zero (TESTED on the Emma 02: <code>PRINT 1/0</code> with no printer on the screen shows ERR CODE 8).</td></tr>
+        <td>Division by zero (on Emma 02: <code>PRINT 1/0</code> with no printer on the screen shows ERR CODE 8).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/lt-501073.html">&lt;</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>In a PRINT list: the first operand is printed and then the error comes (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>After IF, text against text or against a number (TESTED on the Emma 02).</td></tr>
+        <td>After IF, text against text or against a number (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/lt-eq-501075.html">&lt;=</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>In a PRINT list: the first operand is printed and then the error comes (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>After IF, text against text or against a number (TESTED on the Emma 02).</td></tr>
+        <td>After IF, text against text or against a number (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/lt-gt-501071.html">&lt;&gt;</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>A string literal as the left operand of the comparison (TESTED on Emma).</td></tr>
+        <td>A string literal as the left operand of the comparison (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>In a PRINT list: the first operand is printed and then the error comes (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>parameter</small></td>
         <td><small>left · <code class="par">left</code> (Strings)</small></td>
@@ -1136,11 +1136,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/eq-501070.html">=</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>A string literal as the left operand of the comparison (TESTED on Emma).</td></tr>
+        <td>A string literal as the left operand of the comparison (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>In a PRINT list: the first operand is printed and then the error comes (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>parameter</small></td>
         <td><small>left · <code class="par">left</code> (Strings)</small></td>
@@ -1148,51 +1148,51 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/gt-501072.html">&gt;</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>In a PRINT list: the first operand is printed and then the error comes (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>After IF, text against text or against a number (TESTED on the Emma 02).</td></tr>
+        <td>After IF, text against text or against a number (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/gt-eq-501074.html">&gt;=</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>In a PRINT list: the first operand is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>In a PRINT list: the first operand is printed and then the error comes (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small> (Numbers)</small></td>
-        <td>After IF, text against text or against a number (TESTED on the Emma 02).</td></tr>
+        <td>After IF, text against text or against a number (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/AND-501066.html">AND</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">30 <code>ERR CODE 30</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A text operand, as <code>"A" AND 1</code>: the text is printed and then the error comes (TESTED on the Emma 02).</td></tr>
+        <td>A text operand, as <code>"A" AND 1</code>: the text is printed and then the error comes (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>A missing first operand, as <code>AND 1</code> (TESTED on the Emma 02).</td></tr>
+        <td>A missing first operand, as <code>AND 1</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="3"><a href="../entries/NOT-501069.html">NOT</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">5 <code>ERR CODE 5</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>NOT</code> with no parentheses, as <code>NOT 0</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>NOT</code> with no parentheses, as <code>NOT 0</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>NOT("A")</code>, <code>NOT("")</code> or <code>NOT()</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>NOT("A")</code>, <code>NOT("")</code> or <code>NOT()</code> (on Emma 02).</td></tr>
     <tr>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>NOT(1E38)</code> or <code>NOT(-1E38)</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>NOT(1E38)</code> or <code>NOT(-1E38)</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/OR-501067.html">OR</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An operand of <code>1E10</code> (TESTED on the Emma 02).</td></tr>
+        <td>An operand of <code>1E10</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/XOR-501068.html">XOR</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">15 <code>ERR CODE 15</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td>An operand of <code>1E10</code> (TESTED on the Emma 02).</td></tr>
+        <td>An operand of <code>1E10</code> (on Emma 02).</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/caret-501065.html">^</a></td>        <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors">9 <code>ERR CODE 9</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
-        <td><code>0^-1</code> (TESTED on the Emma 02).</td></tr>
+        <td><code>0^-1</code> (on Emma 02).</td></tr>
   </tbody>
 </table>
 <h3>Errors of the dialect that no entry uses <small>24</small></h3>
@@ -1259,13 +1259,13 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td><small>E56</small></td><td>TAPE WRITE error</td></tr>
   <tr><td class="num">59</td>
       <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors"><code>ERR CODE 59</code></a></td>
-      <td><small>E59</small></td><td>Reserved: the manual gives no meaning. The ROM raises it in LET (helper called by the handler at $2500, INFERRED).</td></tr>
+      <td><small>E59</small></td><td>Reserved: the source gives no meaning. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a> The ROM raises it in LET (helper called by the handler at $2500, ).</td></tr>
   <tr><td class="num">60</td>
       <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors"><code>ERR CODE 60</code></a></td>
-      <td><small>E60</small></td><td>Reserved: the manual gives no meaning.</td></tr>
+      <td><small>E60</small></td><td>Reserved: the source gives no meaning. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a></td></tr>
   <tr><td class="num">61</td>
       <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors"><code>ERR CODE 61</code></a></td>
-      <td><small>E61</small></td><td>Reserved: the manual gives no meaning.</td></tr>
+      <td><small>E61</small></td><td>Reserved: the source gives no meaning. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a></td></tr>
   <tr><td class="num">65</td>
       <td class="nowrap"><a href="../dialects/COMX35_BASIC_V100.html#errors"><code>ERR CODE 65</code></a></td>
       <td><small>E65</small></td><td>No such SUBSCRIPT VARIABLE defined</td></tr>
@@ -1279,150 +1279,221 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <h3>Manual syntax different from the rebuilt one <small>71</small></h3>
 
 <table>
-  <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th></tr></thead>
+  <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th><th>Why</th></tr></thead>
   <tbody>
   <tr><td class="name"><a href="../entries/CALL-501077.html">CALL</a></td>
-      <td><code class="syntax"><span class="kw">CALL</span><span class="kw">(</span><span class="par">address</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">argument1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">argument2</span><span class="meta">]</span><span class="meta">]</span><span class="kw">)</span></code></td><td><code>CALL (expr [, expr [, expr]])</code></td></tr>
+      <td><code class="syntax"><span class="kw">CALL</span><span class="kw">(</span><span class="par">address</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">argument1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">argument2</span><span class="meta">]</span><span class="meta">]</span><span class="kw">)</span></code></td><td><code>CALL (expr [, expr [, expr]])</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/COLOR-501091.html">COLOR</a></td>
-      <td><code class="syntax"><span class="kw">COLOR</span><span class="kw">(</span><span class="par">color</span><span class="kw">)</span></code></td><td><code>COLOR (X)</code></td></tr>
+      <td><code class="syntax"><span class="kw">COLOR</span><span class="kw">(</span><span class="par">color</span><span class="kw">)</span></code></td><td><code>COLOR (X)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/CPOS-501014.html">CPOS</a></td>
-      <td><code class="syntax"><span class="kw">CPOS</span> <span class="kw">(</span><span class="par">row</span><span class="kw">,</span> <span class="par">column</span><span class="kw">)</span></code></td><td><code>CPOS (expr, expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">CPOS</span> <span class="kw">(</span><span class="par">row</span><span class="kw">,</span> <span class="par">column</span><span class="kw">)</span></code></td><td><code>CPOS (expr, expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/CTONE-501093.html">CTONE</a></td>
-      <td><code class="syntax"><span class="kw">CTONE</span><span class="kw">(</span><span class="par">flag</span><span class="kw">)</span></code></td><td><code>CTONE (X)</code></td></tr>
+      <td><code class="syntax"><span class="kw">CTONE</span><span class="kw">(</span><span class="par">flag</span><span class="kw">)</span></code></td><td><code>CTONE (X)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/DATA-501030.html">DATA</a></td>
-      <td><code class="syntax"><span class="kw">DATA</span> <span class="par">value</span><span class="meta">[</span>,<span class="par">value</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DATA item [, item] ...</code></td></tr>
+      <td><code class="syntax"><span class="kw">DATA</span> <span class="par">value</span><span class="meta">[</span>,<span class="par">value</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DATA item [, item] ...</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/DEFINT-501003.html">DEFINT</a></td>
-      <td><code class="syntax"><span class="kw">DEFINT</span> <span class="meta">[</span><span class="par">last</span><span class="meta">]</span></code></td><td><code>DEFINT [var name]</code></td></tr>
+      <td><code class="syntax"><span class="kw">DEFINT</span> <span class="meta">[</span><span class="par">last</span><span class="meta">]</span></code></td><td><code>DEFINT [var name]</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/DEFUS-501024.html">DEFUS</a></td>
-      <td><code class="syntax"><span class="kw">DEFUS</span> <span class="par">address</span></code></td><td><code>DEFUS expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">DEFUS</span> <span class="par">address</span></code></td><td><code>DEFUS expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/DIM-501027.html">DIM</a></td>
-      <td><code class="syntax"><span class="kw">DIM</span> <span class="par">array</span> <span class="kw">(</span><span class="par">size_1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">size_2</span><span class="meta">]</span><span class="kw">)</span><span class="meta">[</span>,<span class="par">array</span> <span class="kw">(</span><span class="par">size_1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">size_2</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DIM var(expr[,expr]) [, var(expr[,expr])] ...</code></td></tr>
+      <td><code class="syntax"><span class="kw">DIM</span> <span class="par">array</span> <span class="kw">(</span><span class="par">size_1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">size_2</span><span class="meta">]</span><span class="kw">)</span><span class="meta">[</span>,<span class="par">array</span> <span class="kw">(</span><span class="par">size_1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">size_2</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>DIM var(expr[,expr]) [, var(expr[,expr])] ...</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/EDIT-501015.html">EDIT</a></td>
-      <td><code class="syntax"><span class="kw">EDIT</span> <span class="par">line</span></code></td><td><code>EDIT expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">EDIT</span> <span class="par">line</span></code></td><td><code>EDIT expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/EXIT-501005.html">EXIT</a></td>
-      <td><code class="syntax"><span class="kw">EXIT</span> <span class="par">line</span></code></td><td><code>EXIT expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">EXIT</span> <span class="par">line</span></code></td><td><code>EXIT expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/FIXED-501028.html">FIXED</a></td>
-      <td><code class="syntax"><span class="kw">FIXED</span> <span class="par">digits</span></code></td><td><code>FIXED expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">FIXED</span> <span class="par">digits</span></code></td><td><code>FIXED expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a></td>
-      <td><code class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">incr</span><span class="meta">]</span></code></td><td><code>FOR var = expr1 TO expr2 [STEP expr3]</code></td></tr>
+      <td><code class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span> <span class="meta">[</span><span class="kw">STEP</span> <span class="par">incr</span><span class="meta">]</span></code></td><td><code>FOR var = expr1 TO expr2 [STEP expr3]</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/FORMAT-501018.html">FORMAT</a></td>
-      <td><code class="syntax"><span class="kw">FORMAT</span> <span class="par">size</span></code></td><td><code>FORMAT N</code></td></tr>
+      <td><code class="syntax"><span class="kw">FORMAT</span> <span class="par">size</span></code></td><td><code>FORMAT N</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/GOSUB-501008.html">GOSUB</a></td>
-      <td><code class="syntax"><span class="kw">GOSUB</span> <span class="par">line</span></code></td><td><code>GOSUB expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">GOSUB</span> <span class="par">line</span></code></td><td><code>GOSUB expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/GOTO-501002.html">GOTO</a></td>
-      <td><code class="syntax"><span class="kw">GOTO</span> <span class="par">line</span></code></td><td><code>GOTO expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">GOTO</span> <span class="par">line</span></code></td><td><code>GOTO expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(Numeric variables)</small></td>
-      <td><code class="syntax"><span class="kw">INPUT</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>INPUT var [, var] ...</code></td></tr>
+      <td><code class="syntax"><span class="kw">INPUT</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>INPUT var [, var] ...</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a> <small>(String variable)</small></td>
-      <td><code class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">prompt</span><span class="meta">]</span> <span class="par">variable</span></code></td><td><code>INPUT [&#34;text&#34;] A$</code></td></tr>
+      <td><code class="syntax"><span class="kw">INPUT</span> <span class="meta">[</span><span class="par">prompt</span><span class="meta">]</span> <span class="par">variable</span></code></td><td><code>INPUT [&#34;text&#34;] A$</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/LET-501034.html">LET</a> <small>(Numeric)</small></td>
-      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="meta">[</span><span class="kw">(</span><span class="par">subscript_1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">subscript_2</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">expression</span></code></td><td><code>[LET] var = expr</code></td></tr>
+      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="meta">[</span><span class="kw">(</span><span class="par">subscript_1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">subscript_2</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">expression</span></code></td><td><code>[LET] var = expr</code></td>
+      <td><span class="gap">to explain</span></td></tr>
   <tr><td class="name"><a href="../entries/LET-501034.html">LET</a> <small>(String)</small></td>
-      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="meta">[</span><span class="kw">(</span><span class="par">subscript</span><span class="kw">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">expression</span></code></td><td><code>[LET] svar = sexpr</code></td></tr>
+      <td><code class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="meta">[</span><span class="kw">(</span><span class="par">subscript</span><span class="kw">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">expression</span></code></td><td><code>[LET] svar = sexpr</code></td>
+      <td><span class="gap">to explain</span></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a> <small>(From a line)</small></td>
-      <td><code class="syntax"><span class="kw">LIST</span> <span class="par">first</span></code></td><td><code>LIST expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">LIST</span> <span class="par">first</span></code></td><td><code>LIST expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a> <small>(Between two lines)</small></td>
-      <td><code class="syntax"><span class="kw">LIST</span> <span class="par">first</span><span class="kw">,</span> <span class="par">last</span></code></td><td><code>LIST expr, expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">LIST</span> <span class="par">first</span><span class="kw">,</span> <span class="par">last</span></code></td><td><code>LIST expr, expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/MUSIC-501088.html">MUSIC</a></td>
-      <td><code class="syntax"><span class="kw">MUSIC</span><span class="kw">(</span><span class="par">note</span><span class="kw">,</span> <span class="par">octave</span><span class="kw">,</span> <span class="par">amplitude</span><span class="kw">)</span></code></td><td><code>MUSIC (X, Y, Z)</code></td></tr>
+      <td><code class="syntax"><span class="kw">MUSIC</span><span class="kw">(</span><span class="par">note</span><span class="kw">,</span> <span class="par">octave</span><span class="kw">,</span> <span class="par">amplitude</span><span class="kw">)</span></code></td><td><code>MUSIC (X, Y, Z)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/NOISE-501090.html">NOISE</a></td>
-      <td><code class="syntax"><span class="kw">NOISE</span><span class="kw">(</span><span class="par">range</span><span class="kw">,</span> <span class="par">amplitude</span><span class="kw">)</span></code></td><td><code>NOISE (Y, Z)</code></td></tr>
+      <td><code class="syntax"><span class="kw">NOISE</span><span class="kw">(</span><span class="par">range</span><span class="kw">,</span> <span class="par">amplitude</span><span class="kw">)</span></code></td><td><code>NOISE (Y, Z)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/POKE-501035.html">POKE</a></td>
-      <td><code class="syntax"><span class="kw">POKE</span> <span class="kw">(</span><span class="par">address</span><span class="kw">,</span> <span class="par">value</span><span class="kw">)</span></code></td><td><code>POKE (expr1, expr2)</code></td></tr>
+      <td><code class="syntax"><span class="kw">POKE</span> <span class="kw">(</span><span class="par">address</span><span class="kw">,</span> <span class="par">value</span><span class="kw">)</span></code></td><td><code>POKE (expr1, expr2)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/PRINT-501001.html">PRINT</a></td>
-      <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="par">item</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="kw">,</span> <span class="meta">|</span> <span class="kw">;</span><span class="meta">&gt;</span> <span class="par">item</span><span class="meta">[</span><span class="meta">&lt;</span><span class="kw">,</span> <span class="meta">|</span> <span class="kw">;</span><span class="meta">&gt;</span> <span class="par">item</span><span class="meta">]</span><span class="meta">...</span><span class="meta">]</span> <span class="meta">[</span><span class="kw">,</span> <span class="meta">|</span> <span class="kw">;</span><span class="meta">]</span><span class="meta">]</span></code></td><td><code>PRINT [item [separator item] ... [separator]]</code></td></tr>
+      <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="par">item</span> <span class="meta">[</span><span class="meta">&lt;</span><span class="kw">,</span> <span class="meta">|</span> <span class="kw">;</span><span class="meta">&gt;</span> <span class="par">item</span><span class="meta">[</span><span class="meta">&lt;</span><span class="kw">,</span> <span class="meta">|</span> <span class="kw">;</span><span class="meta">&gt;</span> <span class="par">item</span><span class="meta">]</span><span class="meta">...</span><span class="meta">]</span> <span class="meta">[</span><span class="kw">,</span> <span class="meta">|</span> <span class="kw">;</span><span class="meta">]</span><span class="meta">]</span></code></td><td><code>PRINT [item [separator item] ... [separator]]</code></td>
+      <td><span class="gap">to explain</span></td></tr>
   <tr><td class="name"><a href="../entries/READ-501031.html">READ</a></td>
-      <td><code class="syntax"><span class="kw">READ</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>READ var [, var] ...</code></td></tr>
+      <td><code class="syntax"><span class="kw">READ</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>READ var [, var] ...</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/REM-501029.html">REM</a></td>
-      <td><code class="syntax"><span class="kw">REM</span> <span class="meta">[</span><span class="par">text</span><span class="meta">]</span></code></td><td><code>REM text</code></td></tr>
+      <td><code class="syntax"><span class="kw">REM</span> <span class="meta">[</span><span class="par">text</span><span class="meta">]</span></code></td><td><code>REM text</code></td>
+      <td><span class="gap">to explain</span></td></tr>
   <tr><td class="name"><a href="../entries/RENUMBER-501021.html">RENUMBER</a></td>
-      <td><code class="syntax"><span class="kw">RENUMBER</span> <span class="meta">[</span><span class="par">step</span><span class="meta">]</span></code></td><td><code>RENUMBER [N]</code></td></tr>
+      <td><code class="syntax"><span class="kw">RENUMBER</span> <span class="meta">[</span><span class="par">step</span><span class="meta">]</span></code></td><td><code>RENUMBER [N]</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/RUN-501022.html">RUN</a> <small>(From a line)</small></td>
-      <td><code class="syntax"><span class="kw">RUN</span> <span class="par">line</span></code></td><td><code>RUN expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">RUN</span> <span class="par">line</span></code></td><td><code>RUN expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/SCREEN-501092.html">SCREEN</a></td>
-      <td><code class="syntax"><span class="kw">SCREEN</span><span class="kw">(</span><span class="par">colour</span><span class="kw">)</span></code></td><td><code>SCREEN (X)</code></td></tr>
+      <td><code class="syntax"><span class="kw">SCREEN</span><span class="kw">(</span><span class="par">colour</span><span class="kw">)</span></code></td><td><code>SCREEN (X)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/SHAPE-501094.html">SHAPE</a></td>
-      <td><code class="syntax"><span class="kw">SHAPE</span><span class="kw">(</span><span class="par">code</span><span class="kw">,</span> <span class="par">rows</span><span class="kw">)</span></code></td><td><code>SHAPE (code, &#34;hex&#34;)</code></td></tr>
+      <td><code class="syntax"><span class="kw">SHAPE</span><span class="kw">(</span><span class="par">code</span><span class="kw">,</span> <span class="par">rows</span><span class="kw">)</span></code></td><td><code>SHAPE (code, &#34;hex&#34;)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/TIME-501078.html">TIME</a></td>
-      <td><code class="syntax"><span class="kw">TIME</span><span class="kw">(</span><span class="par">units</span><span class="kw">)</span></code></td><td><code>TIME (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">TIME</span><span class="kw">(</span><span class="par">units</span><span class="kw">)</span></code></td><td><code>TIME (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/TIMOUT-501079.html">TIMOUT</a></td>
-      <td><code class="syntax"><span class="kw">TIMOUT</span><span class="kw">(</span><span class="par">line</span><span class="kw">)</span></code></td><td><code>TIMOUT (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">TIMOUT</span><span class="kw">(</span><span class="par">line</span><span class="kw">)</span></code></td><td><code>TIMOUT (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/TONE-501089.html">TONE</a></td>
-      <td><code class="syntax"><span class="kw">TONE</span><span class="kw">(</span><span class="par">frequency</span><span class="kw">,</span> <span class="par">octave</span><span class="kw">,</span> <span class="par">amplitude</span><span class="kw">)</span></code></td><td><code>TONE (X, Y, Z)</code></td></tr>
+      <td><code class="syntax"><span class="kw">TONE</span><span class="kw">(</span><span class="par">frequency</span><span class="kw">,</span> <span class="par">octave</span><span class="kw">,</span> <span class="par">amplitude</span><span class="kw">)</span></code></td><td><code>TONE (X, Y, Z)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/TRACE-501023.html">TRACE</a></td>
-      <td><code class="syntax"><span class="kw">TRACE</span> <span class="par">flag</span></code></td><td><code>TRACE expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">TRACE</span> <span class="par">flag</span></code></td><td><code>TRACE expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/VOLUME-501087.html">VOLUME</a></td>
-      <td><code class="syntax"><span class="kw">VOLUME</span><span class="kw">(</span><span class="par">level</span><span class="kw">)</span></code></td><td><code>VOLUME (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">VOLUME</span><span class="kw">(</span><span class="par">level</span><span class="kw">)</span></code></td><td><code>VOLUME (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/WAIT-501011.html">WAIT</a></td>
-      <td><code class="syntax"><span class="kw">WAIT</span> <span class="kw">(</span><span class="par">time</span><span class="kw">)</span></code></td><td><code>WAIT (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">WAIT</span> <span class="kw">(</span><span class="par">time</span><span class="kw">)</span></code></td><td><code>WAIT (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/ASC-501052.html">ASC</a></td>
-      <td><code class="syntax"><span class="kw">ASC</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>ASC (sexpr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">ASC</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>ASC (sexpr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/CHRS-501053.html">CHR$</a></td>
-      <td><code class="syntax"><span class="kw">CHR$</span><span class="kw">(</span><span class="par">code</span><span class="meta">[</span>,<span class="par">code</span><span class="meta">]</span><span class="meta">...</span><span class="kw">)</span></code></td><td><code>CHR$ (expr [, expr] ...)</code></td></tr>
+      <td><code class="syntax"><span class="kw">CHR$</span><span class="kw">(</span><span class="par">code</span><span class="meta">[</span>,<span class="par">code</span><span class="meta">]</span><span class="meta">...</span><span class="kw">)</span></code></td><td><code>CHR$ (expr [, expr] ...)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/COS-501039.html">COS</a></td>
-      <td><code class="syntax"><span class="kw">COS</span><span class="kw">(</span><span class="par">angle</span><span class="kw">)</span></code></td><td><code>COS (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">COS</span><span class="kw">(</span><span class="par">angle</span><span class="kw">)</span></code></td><td><code>COS (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/FVAL-501054.html">FVAL</a></td>
-      <td><code class="syntax"><span class="kw">FVAL</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>FVAL (sexpr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">FVAL</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>FVAL (sexpr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/LEN-501055.html">LEN</a></td>
-      <td><code class="syntax"><span class="kw">LEN</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>LEN (string var)</code></td></tr>
+      <td><code class="syntax"><span class="kw">LEN</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>LEN (string var)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/MIDS-501056.html">MID$</a></td>
-      <td><code class="syntax"><span class="kw">MID$</span><span class="kw">(</span><span class="par">string</span><span class="kw">,</span> <span class="par">start</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">length</span><span class="meta">]</span><span class="kw">)</span></code></td><td><code>MID$ (string var, expr1 [, expr2])</code></td></tr>
+      <td><code class="syntax"><span class="kw">MID$</span><span class="kw">(</span><span class="par">string</span><span class="kw">,</span> <span class="par">start</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">length</span><span class="meta">]</span><span class="kw">)</span></code></td><td><code>MID$ (string var, expr1 [, expr2])</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/MOD-501047.html">MOD</a></td>
-      <td><code class="syntax"><span class="kw">MOD</span><span class="kw">(</span><span class="par">expr_1</span><span class="kw">,</span> <span class="par">expr_2</span><span class="kw">)</span></code></td><td><code>MOD (expr1, expr2)</code></td></tr>
+      <td><code class="syntax"><span class="kw">MOD</span><span class="kw">(</span><span class="par">expr_1</span><span class="kw">,</span> <span class="par">expr_2</span><span class="kw">)</span></code></td><td><code>MOD (expr1, expr2)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/PEEK-501050.html">PEEK</a></td>
-      <td><code class="syntax"><span class="kw">PEEK</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>PEEK (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">PEEK</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>PEEK (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/RND-501049.html">RND</a> <small>(Random integer)</small></td>
-      <td><code class="syntax"><span class="kw">RND</span><span class="kw">(</span><span class="par">limit</span><span class="kw">)</span></code></td><td><code>RND (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">RND</span><span class="kw">(</span><span class="par">limit</span><span class="kw">)</span></code></td><td><code>RND (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/SIN-501038.html">SIN</a></td>
-      <td><code class="syntax"><span class="kw">SIN</span><span class="kw">(</span><span class="par">angle</span><span class="kw">)</span></code></td><td><code>SIN (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">SIN</span><span class="kw">(</span><span class="par">angle</span><span class="kw">)</span></code></td><td><code>SIN (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/STRS-501057.html">STR$</a></td>
-      <td><code class="syntax"><span class="kw">STR$</span><span class="kw">(</span><span class="par">number</span><span class="kw">)</span></code></td><td><code>STR$ (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">STR$</span><span class="kw">(</span><span class="par">number</span><span class="kw">)</span></code></td><td><code>STR$ (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/TAB-501058.html">TAB</a></td>
-      <td><code class="syntax"><span class="kw">TAB</span><span class="kw">(</span><span class="par">column</span><span class="kw">)</span></code></td><td><code>TAB (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">TAB</span><span class="kw">(</span><span class="par">column</span><span class="kw">)</span></code></td><td><code>TAB (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/USR-501051.html">USR</a></td>
-      <td><code class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">address</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">argument</span><span class="meta">]</span><span class="kw">)</span></code></td><td><code>USR (expr [, expr])</code></td></tr>
+      <td><code class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">address</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">argument</span><span class="meta">]</span><span class="kw">)</span></code></td><td><code>USR (expr [, expr])</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/lparen-rparen-501076.html">( )</a></td>
-      <td><code class="syntax"><span class="kw">(</span><span class="par">operand</span><span class="kw">)</span></code></td><td><code>(expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">(</span><span class="par">operand</span><span class="kw">)</span></code></td><td><code>(expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/star-501063.html">*</a></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">*</span> <span class="par">right</span></code></td><td><code>expr * expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">*</span> <span class="par">right</span></code></td><td><code>expr * expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/plus-501061.html">+</a> <small>(Addition)</small></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">+</span> <span class="par">right</span></code></td><td><code>expr + expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">+</span> <span class="par">right</span></code></td><td><code>expr + expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/plus-501061.html">+</a> <small>(String concatenation)</small></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">+</span> <span class="par">right</span></code></td><td><code>sexpr + sexpr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">+</span> <span class="par">right</span></code></td><td><code>sexpr + sexpr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/plus-501061.html">+</a> <small>(Unary plus)</small></td>
-      <td><code class="syntax"><span class="kw">+</span> <span class="par">operand</span></code></td><td><code>+expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">+</span> <span class="par">operand</span></code></td><td><code>+expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/minus-501062.html">-</a> <small>(Subtraction)</small></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">-</span> <span class="par">right</span></code></td><td><code>expr - expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">-</span> <span class="par">right</span></code></td><td><code>expr - expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/minus-501062.html">-</a> <small>(Unary minus)</small></td>
-      <td><code class="syntax"><span class="kw">-</span> <span class="par">operand</span></code></td><td><code>-expr</code></td></tr>
+      <td><code class="syntax"><span class="kw">-</span> <span class="par">operand</span></code></td><td><code>-expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/slash-501064.html">/</a></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">/</span> <span class="par">right</span></code></td><td><code>expr / expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">/</span> <span class="par">right</span></code></td><td><code>expr / expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/lt-501073.html">&lt;</a></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></code></td><td><code>expr &lt; expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></code></td><td><code>expr &lt; expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/lt-eq-501075.html">&lt;=</a></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;=</span> <span class="par">right</span></code></td><td><code>expr &lt;= expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;=</span> <span class="par">right</span></code></td><td><code>expr &lt;= expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/lt-gt-501071.html">&lt;&gt;</a> <small>(Numbers)</small></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;&gt;</span> <span class="par">right</span></code></td><td><code>expr &lt;&gt; expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;&gt;</span> <span class="par">right</span></code></td><td><code>expr &lt;&gt; expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/lt-gt-501071.html">&lt;&gt;</a> <small>(Strings)</small></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;&gt;</span> <span class="par">right</span></code></td><td><code>svar &lt;&gt; sexpr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;&gt;</span> <span class="par">right</span></code></td><td><code>svar &lt;&gt; sexpr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/eq-501070.html">=</a> <small>(Numbers)</small></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>expr = expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>expr = expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/eq-501070.html">=</a> <small>(Strings)</small></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>svar = sexpr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>svar = sexpr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/gt-501072.html">&gt;</a></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;</span> <span class="par">right</span></code></td><td><code>expr &gt; expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;</span> <span class="par">right</span></code></td><td><code>expr &gt; expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/gt-eq-501074.html">&gt;=</a></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;=</span> <span class="par">right</span></code></td><td><code>expr &gt;= expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;=</span> <span class="par">right</span></code></td><td><code>expr &gt;= expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/AND-501066.html">AND</a></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">AND</span> <span class="par">right</span></code></td><td><code>expr AND expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">AND</span> <span class="par">right</span></code></td><td><code>expr AND expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/NOT-501069.html">NOT</a></td>
-      <td><code class="syntax"><span class="kw">NOT</span><span class="kw">(</span><span class="par">operand</span><span class="kw">)</span></code></td><td><code>NOT (expr)</code></td></tr>
+      <td><code class="syntax"><span class="kw">NOT</span><span class="kw">(</span><span class="par">operand</span><span class="kw">)</span></code></td><td><code>NOT (expr)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/OR-501067.html">OR</a></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">OR</span> <span class="par">right</span></code></td><td><code>expr OR expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">OR</span> <span class="par">right</span></code></td><td><code>expr OR expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/XOR-501068.html">XOR</a></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">XOR</span> <span class="par">right</span></code></td><td><code>expr XOR expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">XOR</span> <span class="par">right</span></code></td><td><code>expr XOR expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/caret-501065.html">^</a></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">^</span> <span class="par">right</span></code></td><td><code>expr ^ expr</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">^</span> <span class="par">right</span></code></td><td><code>expr ^ expr</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   </tbody>
 </table>
 <h3>Forms without the manual's syntax <small>3</small></h3>
@@ -1436,7 +1507,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>524</small></h2>
+<h2 id="evidence">Evidence <small>522</small></h2>
 <p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
 
 <table class="diag-evidence">
@@ -1451,7 +1522,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
 <td class="num">89</td><td class="num"></td><td class="num"></td><td class="num">17</td>      <td class="num">106</td></tr>
   <tr><td><a href="#ev-character_code">Character codes</a></td>
-<td class="num">244</td><td class="num hot">12</td><td class="num"></td><td class="num"></td>      <td class="num">256</td></tr>
+<td class="num">242</td><td class="num hot">12</td><td class="num"></td><td class="num">2</td>      <td class="num">256</td></tr>
   <tr><td><a href="#ev-variable_layout_field">Variables in memory</a></td>
 <td class="num"></td><td class="num hot">1</td><td class="num"></td><td class="num">11</td>      <td class="num">12</td></tr>
   <tr><td><a href="#ev-program_layout_field">Program in memory</a></td>
@@ -1737,11 +1808,11 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/XOR-501068.html">XOR</a></li>
   <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-501065.html">^</a></li>
 </ul>
-<h3 id="ev-character_code">Character codes <small>256 not tested</small></h3>
+<h3 id="ev-character_code">Character codes <small>254 not tested</small></h3>
 
 <ul class="diag-ev-list">
   <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100.html#characters">10, 13, 134-143</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100.html#characters">0-9, 11-12, 14-133, 144-255</a></li>
+  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100.html#characters">0-9, 11-12, 14-128, 130, 132-133, 144-255</a></li>
 </ul>
 <h3 id="ev-variable_layout_field">Variables in memory <small>1 not tested</small></h3>
 
@@ -1823,6 +1894,16 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 
 <ul><li><a href="../machines/COMX35.html#firmware">80-Column Card Firmware (Versions 1.0 and 1.1)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Disk Controller Card Firmware</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">F&amp;M EPROM Switchboard Program (Versions 1.1 and 1.2)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">F&amp;M EPROM Switchboard Program (Superboard Variant)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (F&amp;M)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Parallel)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Plotter)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Bank-Switched RAM Card Routines</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">COMX-35 Printer Interface Card (Serial RS-232C)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Disk Monitor (USB DMON)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Firmware V2.0 (FW Build 200)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Monitor (USB MON)</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Thermal Printer Interface Card Firmware</a> <small>COMX-35</small></li><li><a href="../machines/COMX35.html#firmware">Superboard Firmware V1.0</a> <small>COMX-35</small></li></ul><h3>Problems of the block structures <small>0</small></h3>
 <p class="nothing">Nothing left</p>
+<h3>Primary and secondary codes <small>0</small></h3>
+<p class="note">Screen codes that several character codes print (a screen code printed by one code is not listed). The primary is the code that a key alone gives, else the one with the fewest modifiers; the others are secondary (rule A62).</p>
+<h4>Several codes typed by a key alone <small>0</small></h4>
+<p class="nothing">Nothing left</p>
+<h4>Primary without a key <small>0</small></h4>
+<p class="nothing">Nothing left</p>
+<h4>Secondary with a key <small>0</small></h4>
+<p class="nothing">Nothing left</p>
+<h4>No key gives it <small>0</small></h4>
+<p class="note">Information only: several codes print the screen code and no key gives any of them (folded codes, codes reached by POKE or from a program). There is no primary.</p>
 <h3>Keywords without token <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Variable types without name length <small>0</small></h3>
@@ -1854,7 +1935,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td>Five glyph tables (40-column V1.00, V1.01-V1.03, V1.04; 80-column v1.0 and v1.1).</td></tr>
   <tr><td>Screen codes</td>
       <td class="st-complete">complete</td>
-      <td>Codes 0-255 -&gt; glyph code &amp; $7F. Bits 7 and 6 of each row of a glyph are not printed: read as an index 0 to 3 (CCB1, CCB0) they select the colour of the palette that draws the row. <a class="ref" href="../machines/COMX35.html#source-5">[5]<span class="ref-tip"><b>CDP1869C, CDP1870C, CDP1876C datasheet (CMOS Peripherals, p. 381)</b><br>RCA · RCA</span></a> Table 3. Bit 7 of the screen code is taken as the PCB line of the CDP1869 and selects the second half of the palette (INFERRED). <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a> app. A.2</td></tr>
+      <td>Codes 0-255 -&gt; glyph code &amp; $7F. Bits 7 and 6 of each row of a glyph are not printed: read as an index 0 to 3 (CCB1, CCB0) they select the colour of the palette that draws the row. <a class="ref" href="../machines/COMX35.html#source-5">[5]<span class="ref-tip"><b>CDP1869C, CDP1870C, CDP1876C datasheet (CMOS Peripherals, p. 381)</b><br>RCA · RCA</span></a> Table 3. Bit 7 of the screen code is taken as the PCB line of the CDP1869 and selects the second half of the palette (INFERRED). <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>App. A.2</span></a></td></tr>
   <tr><td>Color codes and attributes</td>
       <td class="st-complete">complete</td>
       <td>Eight hardware colours, palettes of COLOR and SCREEN, CTONE palettes and the CFC attribute.</td></tr>
@@ -1867,14 +1948,14 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <table>
   <thead><tr><th>Attribute</th><th>Bits</th><th>Description</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td>CFC (CTONE)</td><td><code>3</code></td><td>Colour format control of the CDP1869/70. 0: background and dots have their own colours (the colours of the palettes). 1: the hue of the dots is the hue of the background, only the luminance of each dot changes ('tone' mode).</td><td>TESTED in the Emma emulator (2026-12-04, 16 screenshots, data/sources/comx35/ctone_s<em>_t</em>.png, notes in COMX_CTONE_test_results.md): the luminance of a dot with CFC = 1 is that of the hardware colour with R = CCB0, B = CCB1, G = PCB (levels of the datasheet, the emulator draws one of them at 76 % instead of 70 %). Not seen on a real machine. With COLOR (1) and COLOR (5) (other COLB bits) the emulator draws the same levels per displayed colour, which is a different index-to-level assignment (see COMX_CTONE_test_results.md).</td></tr>
+  <tr><td>CFC (CTONE)</td><td><code>3</code></td><td>Colour format control of the CDP1869/70. 0: background and dots have their own colours (the colours of the palettes). 1: the hue of the dots is the hue of the background, only the luminance of each dot changes ('tone' mode).</td><td>On Emma 02 emulator (2026-12-04, 16 screenshots, data/sources/comx35/ctone_s<em>_t</em>.png, notes in COMX_CTONE_test_results.md): the luminance of a dot with CFC = 1 is that of the hardware colour with R = CCB0, B = CCB1, G = PCB (levels of the datasheet, the emulator draws one of them at 76 % instead of 70 %). Not seen on a real machine. With COLOR (1) and COLOR (5) (other COLB bits) the emulator draws the same levels per displayed colour, which is a different index-to-level assignment (see COMX_CTONE_test_results.md).</td></tr>
   </tbody>
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 </body>
 </html>

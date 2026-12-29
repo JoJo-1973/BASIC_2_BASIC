@@ -37,7 +37,7 @@ SOURCES = [
                     "$1200 (CPU address $D200); entry points called through the handler."),
     (SRC_IMAGES, "COMX-35 DOS disk images", "COMX World Operations, F&M", "Emma 02 project (data/Comx/Disks)", None,
      "OTHER", None, "Raw images of 128-byte sectors: dos.1.4+f&m.disk.tools.img, games.img, assembler.img (70 or "
-                    "140 blocks of 1,024 bytes). Used to check the directory and block-map layout."),
+                    "140 blocks of 1,024 bytes). Used to check the directory and block-map layout. Consulted, no fact cites it."),
     (SRC_FDDNL, "Gebruiksaanwijzing diskinterfacekaart voor de COMX-35 en de COMX PC-1", "COMX (Dutch importer)", None, 1984,
      "MANUAL", None, "User manual in Dutch, 23 pages (local copy data/sources/comx35/COMX35_FDD_controller_manual-NL.pdf). "
                      "Page numbers below are the printed ones. Texts read by OCR and checked on the page images for the "
@@ -330,7 +330,7 @@ PROCEDURES = [
       ("TEXT", "For each source file type its name and drive; READING ... and WRITING ... are shown.", None),
       ("KEYS", "CNTL S when FILENAME ? appears to finish.", "READY")]),
     ("COMX35_DOS_COPY_MASTER", "Make a working copy of the master disk",
-     "Dutch manual p. 3-4: format a blank disk and copy each utility with LOAD and SAVE (the master disk is only for "
+     "Format a blank disk and copy each utility with LOAD and SAVE (the master disk is only for "
      "making copies). Reset with RT and the [[SPACE]] bar and start again with `DOS NEW` after each program.",
      [("BASIC", 'DOS NEW', "COMX DOS V1.2 / COPYRIGHT BY COMX - 1984"),
       ("BASIC", 'DOS URUN,"INIT"', "Format the blank disk (answers as in the format procedure)."),
@@ -562,7 +562,9 @@ def generate():
     for pn, (pcode, pname, pdescr, steps) in enumerate(PROCEDURES, start=1):
         pid = D + 4000 + pn
         w(row("procedure", dict(id=pid, code=pcode, name=pname, dialect_id=DIALECT_DOS, machine_id=None, detail="STEPS",
-                                description=pdescr, verified=0, source_id=SRC_DOS, page="ch. 6")))
+                                description=pdescr, verified=0, evidence="MANUAL",
+                                source_id=SRC_FDDNL if pcode == "COMX35_DOS_COPY_MASTER" else SRC_DOS,
+                                page="pp. 3-4" if pcode == "COMX35_DOS_COPY_MASTER" else "ch. 6")))
         for k, (kind, text, result) in enumerate(steps, start=1):
             assert k <= 4
             w(row("procedure_step", dict(procedure_id=pid, position=k, kind=kind, text=text, firmware_command_id=None,

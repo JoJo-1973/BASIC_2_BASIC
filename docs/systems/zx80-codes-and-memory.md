@@ -23,3 +23,7 @@ Main dossier: `docs/systems/zx80.md`. ROM check of the memory layouts: `docs/sys
 - Screen codes: 0-63 and 128-191 map to the glyph with the same number; the inverse is a separate tile of the ROM (`glyph.inverse_of`). `$76` is `hw_interpreted = 1` (NEWLINE of the display file). No `code_attribute` rows: the machine has no attribute other than the inverse tile.
 - Charset: one set, `is_default = 1`, no language or country. Unicode matches are `INFERRED`.
 - Key codes: `decoded_by = ROM`; K and L mode are `plane_state`, SHIFT is the modifier. Key sequences are not stored.
+
+## PRINT of the codes 112-119 (2026-12-28)
+
+`PRINT CHR$(n)` for n = 112 to 119 prints one `?` (screen code $0F) and ends with report 0/-2, including n = 118 (NEWLINE): PR-STRING at $070C sends every code with bit 6 set to PO-TOKEN ($0584), which prints `?` for codes below $D4. Read from the listing (INFERRED) and seen on MAME 0.289; EightyOne not yet run. The earlier expectation "nothing visible" on the internal emulator was a guess, not a result.

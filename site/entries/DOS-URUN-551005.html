@@ -6,8 +6,8 @@
 <title>DOS URUN · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -66,7 +66,7 @@
   <pre class="syntax"><span class="kw">DOS</span> <span class="lit">URUN</span><span class="lit">,</span> <span class="par">filename</span> <span class="meta">[</span><span class="lit">/</span> <span class="par">drive</span><span class="meta">]</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 23</span></a>, p. 23:
     <code>DOS URUN,&lt;&#34;F.N.&#34;&gt; [/DR]</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
+<span class="tag warning">differs from the rebuilt syntax</span> <span class="tag" title="No explanation of the difference is recorded">not explained</span></p>
 
 
 
@@ -74,15 +74,15 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">filename</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">filename</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>file name</td>
       <td>Whole range</td>
       <td>Name of the file or program.</td>
     </tr>
     <tr>
-      <td><code class="par">drive</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">drive</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>drive number</td>
-      <td><code>1-2</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Drive number.</small><br></td>
+      <td><code>1-2</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Drive number.</small><br></td>
       <td>1 or 2; default 1 (the drive that holds the system disk at boot).</td>
     </tr>
     </tbody>
@@ -115,7 +115,7 @@
         <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/CALL-300017.html">Apple I BASIC</a>, <a href="../entries/CALL-300017.html">D</a>, <a href="../entries/CALL-300017.html">D (Huston Version)</a>, <a href="../entries/CALL-300017.html">D (Nelson&#39;s Patch)</a></span><span class="fam"><b>COMX BASIC</b>: <a href="../entries/CALL-501077.html">V1.00</a>, <a href="../entries/CALL-501077.html">V1.04 (High Speed Direct Connect)</a></span><span class="fam"><a href="../entries/CALL-501077.html">F&amp;M BASIC V2.00</a></span></td>
       </tr>
       <tr>
-        <td><code>USR</code><span class="tag">partial</span><br><small>Token parsed; the handler is $0000 and the program crashes (emulator, INFERRED)</small></td>
+        <td><code>USR</code><span class="tag">partial</span><br><small>Token parsed; the handler is $0000 and the program crashes (emulator)</small></td>
         <td><span class="fam"><b>Apple I BASIC</b>: <a href="../entries/USR-300053.html">Apple I BASIC</a>, <a href="../entries/USR-300053.html">D</a>, <a href="../entries/USR-300053.html">D (Huston Version)</a>, <a href="../entries/USR-300053.html">D (Nelson&#39;s Patch)</a></span></td>
       </tr>
       <tr>
@@ -157,42 +157,48 @@
 <table class="entry-errors">
   <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
   <tbody>
+  <tr><td>21</td>
+      <td><code>ERR CODE 21</code></td>
+      <td>On Emma 02 (battery B32, C2331): <code>PRINT 1</code> gives ERR CODE 21. <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>62</td>
       <td><code>ERR CODE 62</code></td>
-      <td>The DOS ROM card is not present. <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The DOS ROM card is not present. <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>102</td>
       <td><code>ERR CODE 102</code></td>
-      <td>Manual message: disk read error. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>Disk read error. Which commands raise it is read from the meaning of the message (not tested). <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td>110</td>
+      <td><code>ERR CODE 110</code></td>
+      <td>On Emma 02 (battery B32, C2044): <code>DOS URUN,"HELP","INIT"</code> gives ERR CODE 110. <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>121</td>
       <td><code>ERR CODE 121</code></td>
-      <td>The drive number is not 1 or 2, or the slash is followed by something else. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The drive number is not 1 or 2, or the slash is followed by something else. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>124</td>
       <td><code>ERR CODE 124</code></td>
-      <td>Manual message: input file name error. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>Input file name error. Which commands raise it is read from the meaning of the message (not tested). <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>125</td>
       <td><code>ERR CODE 125</code></td>
-      <td>A comma is missing after the sub-command or between the arguments. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>A comma is missing after the sub-command or between the arguments. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>126</td>
       <td><code>ERR CODE 126</code></td>
-      <td>The word after DOS is not one of the sub-commands. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The word after DOS is not one of the sub-commands. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>128</td>
       <td><code>ERR CODE 128</code></td>
-      <td>A closing quotation mark of a file name is missing. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>A closing quotation mark of a file name is missing. On Emma 02 (battery B32, C2036): <code>DOS URUN</code> gives ERR CODE 128. <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>130</td>
       <td><code>ERR CODE 130</code></td>
-      <td>Manual message: file not found in directory. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>File not found in directory. Which commands raise it is read from the meaning of the message (not tested). On Emma 02 (battery B32, C2037): <code>DOS URUN,"NOFILE"</code> gives ERR CODE 130. <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>Used to start the utilities BOOT, INIT, DEMO, LOCK, UNLOCK, COPY, HELP and MERGE.</li></ol>
+<ol class="form-notes"><li>Used to start the utilities BOOT, INIT, DEMO, LOCK, UNLOCK, COPY, HELP and MERGE.</li><li>Battery B32 (DOS V1.4 on the expansion box, Emma 02): <code>PRINT 1</code> gives the screen restarts with the banner COMX BASIC V1.00 READY; the typed PRINT 1 a…; <code>DOS URUN,"HELP","INIT"</code> gives ERR CODE 110; <code>DOS URUN</code> gives ERR CODE 128; <code>DOS URUN,"NOFILE"</code> gives ERR CODE 130; <code>DOS URUN,"HELP"</code> gives banner, then the prompt INPUT ERROR CODE: (the HELP utility starts and waits f…; <code>DOS URUN,"DEMO"</code> gives DOS banner shown, then no READY (nothing else on the screen) | rerun C2331: URU…; <code>DOS URUN,""</code> gives ERR CODE 128; <code>RUN</code> gives banner, then the prompt INPUT ERROR CODE: (URUN of HELP in a program), AFTER n….</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Start the format utility <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">DOS</b> URUN,&quot;INIT&quot;</pre>
 <pre class="dialogue"><code class="typed">DOS URUN,&quot;INIT&quot;</code>
-<samp class="answer">INSERT FORMAT DISK THEN PRESS ANY KEY</samp></pre><figcaption>Start the format utility. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>23</span></a>, p. 23.</small></figcaption>
+<samp class="answer">INSERT FORMAT DISK THEN PRESS ANY KEY</samp></pre><figcaption>Start the format utility. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 23</span></a>, p. 23.</small></figcaption>
 </figure>
 
 <h2>Related entries</h2>
@@ -205,12 +211,12 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>23</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 23</span></a></td>
       <td>COMX 35 DOS Technical Manual, COMX World Operations<br><small>Manual</small></td>
       <td>p. 23</td></tr>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-20">[20]<span class="ref-tip"><b>COMX-35 DOS controller ROM fdc.bin</b><br>COMX World Operations · Emma 02 project (data/Comx)<br>@ $D200</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-20">[20]<span class="ref-tip"><b>COMX-35 DOS controller ROM fdc.bin</b><br>COMX World Operations · Emma 02 project (data/Comx)<br>p. @ $D200 · @ $D200</span></a></td>
       <td>COMX-35 DOS controller ROM fdc.bin, COMX World Operations</td>
-      <td>p. @ $D200</td></tr>
+      <td>p. @ $D200 · @ $D200</td></tr>
   </tbody>
 </table>
 <nav class="entry-nav entry-nav-bottom entry-nav-table" aria-label="Entries of the dialects">
@@ -232,10 +238,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

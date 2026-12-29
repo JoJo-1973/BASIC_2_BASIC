@@ -11,8 +11,7 @@ param(
 $here = $PSScriptRoot
 # block, then optional case ids (empty = all cases of the block)
 $queue = @(
-  @{ Block = "B32-rulet-dos"; Ids = @("C2315","C2316","C2317","C2318","C2319","C2320","C2321","C2322","C2323","C2324","C2325","C2326","C2327","C2328","C2329","C2330","C2331","C2332","C2333") }
-  @{ Block = "B33-rulet-more"; Ids = @() }
+  @{ Block = "B36-last"; Ids = @() }
 )
 $t0 = Get-Date
 foreach ($q in $queue) {

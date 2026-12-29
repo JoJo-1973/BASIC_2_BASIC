@@ -9,7 +9,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from comx35 import q, row
+from comx35 import q as _q, row
+from comx35_text import clean_text
+
+
+def q(v):
+    return _q(clean_text(v))
 
 COMX35 = 500001
 L_CORE, L_FM, L_80 = 500001, 590001, 560001

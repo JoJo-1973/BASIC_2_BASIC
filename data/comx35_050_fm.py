@@ -26,7 +26,7 @@ SRC_MAN, SRC_ROM, SRC_EX = D + 2, D + 3, D + 4
 
 SOURCES = [
     (SRC_MAN, "F&M BASIC V2.00 manual (FMBasicManual.pdf)", "F&M", "F&M", None, "MANUAL", None,
-     "Dutch, 4 scanned pages (local copy data/sources/comx35/FMBasicManual.pdf; the pages are rotated): starting up, the screen editor, "
+     "Dutch, 4 scanned pages (local copy data/sources/comx35/FMBasicManual.pdf; the pages are rotated; the scan has no printed page numbers, so the page numbers cited are the scan pages: 3 = word list LIJST 2, 4 = error messages): starting up, the screen editor, "
      "the [[CNTL]] keys, the function keys, the new BASIC commands, the TURBO, printer and JOY-CARD commands, the lists of words (LIJST 1 "
      "and 2) and the error messages 73-84. Read on the page images (notes in COMX_FH_BASIC_notes.md)."),
     (SRC_ROM, "F&M BASIC V2.00 memory image f&m.basic.bin", "F&M", "Emma 02 project (data/Comx/F&M EPROM Switchboard)", None, "OTHER", None,
@@ -36,7 +36,7 @@ SOURCES = [
      "(REM lines `*** F&M BASIC V2.00 ***`, `~ COPYRIGHT F&M`, then POKE and `CALL (@5000)`)."),
     (SRC_EX, "Example programs of the Emma folder F&M Basic (Alpha X$.comx, SET(X).comx, TYP.comx)", "F&M", "Emma 02 project (data/Comx/F&M Basic)", None,
      "OTHER", None, "Tape files of three small programs written with F&M BASIC. They show how the new words are stored in a program: "
-                    "`CALL (@6265)` for ALPHA, `CALL (@5E01)` for SET and `USR (@5E8D)` for TYP (the handler address of the word table)."),
+                    "`CALL (@6265)` for ALPHA, `CALL (@5E01)` for SET and `USR (@5E8D)` for TYP (the handler address of the word table). Consulted, no fact cites it."),
 ]
 LAYER = dict(id=L_FM, code="COMX35_FM_V200_layer", name="F&M BASIC V2.00", kind="LAYER", author=None,
              year=None,
@@ -105,7 +105,7 @@ CARD_CALLS = {
 
 def word_note(word):
     w = next(x for x in WORD_TABLE if x[1] == word)
-    note = ("Number %d in the word list [90002] (LIJST 2). The word is stored in a program in a form of its own (INFERRED, see the layer notes)." % w[0])
+    note = ("Number %d in the word list LIJST 2. [90002] p. 3 The word is stored in a program in a form of its own (INFERRED, see the layer notes)." % w[0])
     if word in CARD_CALLS:
         note += " " + CARD_CALLS[word]
     return note
@@ -376,7 +376,7 @@ def generate():
                                      fixed_value=addr, points_to=nt, variable_kind_id=None, notes=None, evidence="INFERRED" if nm == "IMAGE_START" else "MANUAL",
                                      operation="ADD", redefines_id=None)))
     for _name in ("CDUMP", "CLIST", "J-ON", "JOY1", "JOY2", "P-OFF", "PC-ON", "PLIST"):
-        w("UPDATE entry SET no_errors = 1, notes = COALESCE(notes || ' ', '') || 'The manual gives no error for this word. [90002] sec. 4' WHERE name = %s AND layer_id = %d;" % (q(_name), L_FM))
+        w("UPDATE entry SET no_errors = 1, notes = COALESCE(notes || ' ', '') || 'No error is given for this word. [90002] sec. 4' WHERE name = %s AND layer_id = %d;" % (q(_name), L_FM))
     ts = [("ERRORS", "COMPLETE", "Errors 73-84 of the manual."), ("FIRMWARE_COMMANDS", "PARTIAL", "MON calls the memory examine and change routine of the printer card (action MEM_EDIT), which is listed in the firmware table of that card; it is not a monitor.")]
     for code, status, note in ts:
         w("INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, %d, %s, %s FROM table_kind WHERE code = %s;"

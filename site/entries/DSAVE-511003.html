@@ -6,8 +6,8 @@
 <title>DSAVE · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -57,7 +57,7 @@
   </tr>
   <tr class="here">
     <td><b>COMX BASIC V1.04 (High Speed Direct Connect)</b><br><small>this page</small></td>
-    <td>Same syntax as in V1.00; the bytes go on the serial line instead of the cassette (INFERRED).</td>
+    <td>Same syntax as in V1.00; the bytes go on the serial line instead of the cassette.</td>
     <td><span class="fam"><a href="../dialects/COMX35_BASIC_V104.html">COMX BASIC V1.04 (High Speed Direct Connect)</a></span></td>
   </tr>
   </tbody>
@@ -136,10 +136,17 @@
 
 
 <h2>Errors</h2>
-<p class="note"><span class="tag warning">errors not recorded</span></p>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>42</td>
+      <td><code>ERR CODE 42</code></td>
+      <td><code>DSAVE 1</code> or <code>DSAVE "A"</code>. <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>Sends the data (numbers, strings and arrays) on the serial line.</li><li>It sends a block of type 05, then the length and the data (INFERRED from the code).</li></ol>
+<ol class="form-notes"><li>Sends the data (numbers, strings and arrays) on the serial line.</li><li>It sends a block of type 05, then the length and the data (from the code). Battery B33: on the HSDC configuration <code>DSAVE</code> returns at once when there are no variables or only a string (<code>A$</code>). With numeric variables or an array Emma opens the file dialog of the operating system; with a tape file set it returns and the next line runs. <code>DSAVE 1</code> and <code>DSAVE "A"</code> give error 42. <code>I%=3</code> gives error 27, so an integer variable cannot be created and saved. On the box with the V1.04 ROM every form tried completes without the dialog; whether the tape file was written was not checked. Tape test on the box with the V1.04 ROM: DSAVE returns at once and the tape file holds only silence; PLOAD and DLOAD from that file load nothing.</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Save the data through the serial line <span class="tag warning">to verify</span></h4>
@@ -165,10 +172,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

@@ -11,7 +11,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import comx35 as c
-from comx35 import q
+from comx35 import q as _q
+from comx35_text import clean_text
+
+
+def q(v):   # free texts carry no evidence word; the evidence values are written as literals, not through q
+    return _q(clean_text(v))
 
 L = c.L_CORE
 T = " (TESTED on the Emma 02)"
@@ -108,7 +113,7 @@ NOTES = [
     ("AND", "`256 AND 1` gives 0 and `32768 AND 1` gives 0: only the low byte counts" + T + "."),
     ("ABS", "`ABS(1E38)` prints .1E+39 with no error" + T + "."),
     ("INT", "`INT(-2.5)` gives -3 and `INT(1E38)` prints .1E+39 with no error" + T + "."),
-    ("PEEK", "The address wraps modulo 65536: `PEEK(65536)` equals `PEEK(0)` and `PEEK(-1)` equals `PEEK(65535)`; no range error" + T + "."),
+    ("PEEK", "The address wraps modulo 65536: `PEEK(65536)` equals `PEEK(0)` and `PEEK(-1)` equals `PEEK(65535)`; no range error" + T + ". A fractional address is rounded: `PEEK(20000.9)` reads address 20001" + T + "."),
     ("FNUM", "`FNUM(2.5)` gives 3 and `FNUM(-2.5)` gives -3" + T + "."),
     ("RND", "`RND` alone gives a value below 1; `RND(1)` gave 0, `RND(10)` gave 2 and `RND(-1)` gave 0" + T + "."),
     ("DEFUS", "No range error: `DEFUS -1`, `DEFUS 65536`, `DEFUS 4399` and `DEFUS 5000` were accepted; `DEFUS 4400` raises the free memory (MEM 30934 to 43990)" + T + "."),
@@ -129,15 +134,17 @@ NOTES = [
     ("SIN", "`SIN(1E38)` keeps the machine busy for more than a minute" + T + "."),
     ("COS", "`COS(1E38)` keeps the machine busy for more than a minute" + T + "."),
     ("CPOS", "Row 0 is the top row, row 1 the row of the logo and row 23 the last row; row 24 wraps to the top. Column 39 is the last and column 40 wraps to 0. A negative value gives no error: row -1 lands on row 7 and column -1 on column 23" + T + "."),
-    ("FORMAT", "The values 0 to 15 are accepted; -1 and 16 give error 6" + T + "."),
+    ("FORMAT", "The values 0 to 15 are accepted; -1 and 16 give error 6" + T + ". A fractional value is rounded to the nearest integer: 0.5 acts as 0 (12345 prints *), 5.9 as 5 (12345 prints with one leading space), -0.5 and 15.5 give error 6" + T + "."),
+    ("STR$", "`PRINT STR$(5)+STR$(6)` prints 5 and `A$=STR$(5)+STR$(6)` gives a string of length 1: the second operand is not appended" + T + "."),
+    ("LIST", "Line numbers: 0, 1 and 65534 are accepted and run; 65536 wraps to line 0; -1 gives error 27 and nothing is stored; 1.5 resets the machine (the COMX logo and copyright screen appear); line 65535 fills the screen with dotted garbage and the machine hangs when it is listed or reached by GOTO" + T + ". `GOTO 0` with no line 0 gives error 46" + T + "."),
     ("FIXED", "-1 gives error 6; 99 gives no error" + T + "."),
     ("MUSIC", "No range error was seen for any value tried" + T + "."), ("NOISE", "No range error was seen for any value tried" + T + "."),
     ("TONE", "No range error was seen for any value tried" + T + "."), ("VOLUME", "No range error was seen for any value tried" + T + "."),
     ("SCREEN", "No range error was seen for any value tried" + T + "."), ("COLOR", "No range error was seen for any value tried" + T + "."),
-    ("CHR$", "No range error was seen for any value tried" + T + "."), ("POKE", "No range error was seen for any value tried" + T + "."),
+    ("CHR$", "No range error was seen for any value tried" + T + "."), ("POKE", "No range error was seen for any value tried" + T + ". With the parentheses form `POKE (20000,v)` a value is rounded to the nearest integer (halves away from zero) and the byte wraps modulo 256: 255.9 gives 0, -0.5 gives 255, 0.5 gives 1, 254.5 gives 255, 256.1 gives 0" + T + "."),
     ("DEFUS", "`DEFUS 5` gives no error" + T + "."),
-    ("DSAVE", "Arrays are saved and come back with DLOAD; simple variables do not: after DLOAD, A and B set to 5 and 7 stay 0" + T + ". The manual says the variables are loaded."),
-    ("DLOAD", "Only arrays come back (a dimensioned array keeps its values); simple variables stay 0" + T + ". The manual says the variables are loaded."),
+    ("DSAVE", "Arrays are saved and come back with DLOAD; simple variables do not: after DLOAD, A and B set to 5 and 7 stay 0, also when set to 0 before and when saved together with an array" + T + ". String variables are saved and come back" + T + ". The manual says numbers, strings and/or arrays are saved."),
+    ("DLOAD", "Arrays and string variables come back; simple numeric variables stay 0" + T + ". DLOAD dimensions the saved array itself, also with no DIM before; with `DIM A(5)` before, a saved array of 3 elements replaces it and `A(4)` gives error 2; two arrays and a two-dimensional array come back too" + T + ". The manual says numbers, strings and/or arrays are loaded."),
     ("PSAVE", "A program saved with PSAVE comes back with PLOAD, LIST shows it and RUN works" + T + "."),
     ("INPUT", "The prompt text is followed by a space, as in `INPUT \"NAME\" A$`; a `;` or a `,` after the text gives error 21" + T + "."),
     ("EDIT", "`EDIT 9999` opens the editor on an empty line" + T + "."),
@@ -179,7 +186,7 @@ def generate():
     w("UPDATE parameter_kind_base_mark SET notes = 'Manual 5.2-5.3: #F8. Tested on the Emma 02: `LET B=#F8` gives 248. Letter case not tested.' "
       f"WHERE parameter_kind_id = {c.PARAMETER_KIND_ID['NUM_EXPR']} AND mark = '#';")
     for name in NO_ERRORS_TESTED:
-        w(f"UPDATE entry SET no_errors = 1, notes = COALESCE(notes || ' ', '') || 'No error was seen for any text tried (TESTED on the Emma 02).' WHERE name = {q(name)} AND layer_id = {L};")
+        w(f"UPDATE entry SET no_errors = 1, notes = COALESCE(notes || ' ', '') || 'No error was seen for any text tried (on the Emma 02).' WHERE name = {q(name)} AND layer_id = {L};")
     w("COMMIT;")
     return "\n".join(out) + "\n"
 

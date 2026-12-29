@@ -10,6 +10,8 @@ Nothing here sets verified.
 import csv
 import os
 
+from comx35_text import clean_text
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATE = "2026-12-27"
 CORE = 500001
@@ -53,7 +55,7 @@ for op in ("=", "<>", "<", ">", "<=", ">="):
 
 
 def q(s):
-    return "'" + s.replace("'", "''") + "'"
+    return "'" + clean_text(s).replace("'", "''") + "'"
 
 
 def main():

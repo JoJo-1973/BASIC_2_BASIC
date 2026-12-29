@@ -6,8 +6,8 @@
 <title>LET · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -84,7 +84,7 @@
   <pre class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="meta">[</span><span class="kw">(</span><span class="par">subscript_1</span> <span class="meta">[</span><span class="kw">,</span> <span class="par">subscript_2</span><span class="meta">]</span><span class="kw">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">expression</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 82</span></a>, p. 82:
     <code>[LET] var = expr</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
+<span class="tag warning">differs from the rebuilt syntax</span> <span class="tag" title="No explanation of the difference is recorded">not explained</span></p>
 
 
 
@@ -92,25 +92,25 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">variable</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">variable</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric variable name</td>
       <td>Whole range</td>
       <td>Variable that receives the value.</td>
     </tr>
     <tr>
-      <td><code class="par">subscript_1</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">subscript_1</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>First subscript.</td>
     </tr>
     <tr>
-      <td><code class="par">subscript_2</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">subscript_2</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Second subscript.</td>
     </tr>
     <tr>
-      <td><code class="par">expression</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">expression</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Value assigned.</td>
@@ -124,7 +124,7 @@
   <pre class="syntax"><span class="meta">[</span><span class="kw">LET</span><span class="meta">]</span> <span class="par">variable</span> <span class="meta">[</span><span class="kw">(</span><span class="par">subscript</span><span class="kw">)</span><span class="meta">]</span> <span class="kw">=</span> <span class="par">expression</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 82</span></a>, p. 82:
     <code>[LET] svar = sexpr</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
+<span class="tag warning">differs from the rebuilt syntax</span> <span class="tag" title="No explanation of the difference is recorded">not explained</span></p>
 
 
 
@@ -132,19 +132,19 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">variable</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">variable</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>string variable name</td>
       <td>Whole range</td>
       <td>Variable that receives the value.</td>
     </tr>
     <tr>
-      <td><code class="par">subscript</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">subscript</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
-      <td><code>0-255</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Index of a string array.</small><br></td>
+      <td><code>0-255</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Index of a string array.</small><br></td>
       <td>Index of the string array, 0-255.</td>
     </tr>
     <tr>
-      <td><code class="par">expression</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">expression</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>string expression</td>
       <td>Whole range</td>
       <td>Value assigned.</td>
@@ -243,31 +243,31 @@
   <tbody>
   <tr><td>2</td>
       <td><code>ERR CODE 2</code></td>
-      <td><span class="tag">Numeric</span> Array out of range or not dimensioned. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric</span> Array out of range or not dimensioned. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>9</td>
       <td><code>ERR CODE 9</code></td>
-      <td><span class="tag">Numeric</span> <code>LET A=""</code> (TESTED on the Emma 02). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric</span> <code>LET A=""</code> (on Emma 02). <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>15</td>
       <td><code>ERR CODE 15</code></td>
-      <td><span class="tag">Numeric</span> A floating point number above 1.7E38, as 1.8E38 (TESTED on the Emma 02). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric</span> A floating point number above 1.7E38, as 1.8E38 (on Emma 02). <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>21</td>
       <td><code>ERR CODE 21</code></td>
-      <td><span class="tag">Numeric</span> Syntax error in the assignment. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>Syntax error in ASSIGNMENT statement <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>21</td>
       <td><code>ERR CODE 21</code></td>
-      <td>Syntax error in ASSIGNMENT statement <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric</span> Syntax error in the assignment. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>27</td>
       <td><code>ERR CODE 27</code></td>
-      <td><span class="tag">Numeric</span> A number or a letter is expected: a hexadecimal constant with <code>@</code> has fewer than four digits (TESTED on the Emma 02: <code>@1F3</code> gives this error, <code>@01F3</code> is accepted). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric</span> A number or a letter is expected: a hexadecimal constant with <code>@</code> has fewer than four digits (on Emma 02: <code>@1F3</code> gives this error, <code>@01F3</code> is accepted). <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>34</td>
       <td><code>ERR CODE 34</code></td>
-      <td><span class="tag">Numeric</span> Missing equal sign in the assignment. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric</span> Missing equal sign in the assignment. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>44</td>
       <td><code>ERR CODE 44</code></td>
-      <td><span class="tag">Numeric</span> An integer above 2147483647 (TESTED on the Emma 02). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric</span> An integer above 2147483647 (on Emma 02). <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>54</td>
       <td><code>ERR CODE 54</code></td>
-      <td><span class="tag">Numeric</span> <code>A$=5</code> (TESTED on the Emma 02). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric</span> <code>A$=5</code> (on Emma 02). <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 <h2>Tables</h2>
@@ -282,7 +282,7 @@
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>After the target the ROM accepts a string variable or a numeric one, then a subscript in parentheses, then the equal sign: array elements are valid targets (INFERRED from the ROM).</li></ol><h3>Features of the dialects</h3>
+<ol class="form-notes"><li>After the target the ROM accepts a string variable or a numeric one, then a subscript in parentheses, then the equal sign: array elements are valid targets (from the ROM).</li></ol><h3>Features of the dialects</h3>
 <p class="note"><small>Characteristics of the dialect that change how the statement behaves.</small></p>
 <table class="eq-table features">
   <thead><tr><th>Feature</th><th>Value</th><th>Dialects</th></tr></thead>
@@ -305,7 +305,7 @@
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">LET</b> B=#F8: C=@1F3</pre>
 <pre class="dialogue"><code class="typed">LET B=#F8: C=@1F3</code>
-<samp class="answer">ERR CODE 27 Case C1420.</samp></pre><figcaption>The manual shows this line; on the Emma 02 <code>@1F3</code> gives ERR CODE 27 because <code>@</code> needs four hexadecimal digits: <code>@01F3</code> works (TESTED). <small>Source: <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></figcaption>
+<samp class="answer">ERR CODE 27 Case C1420.</samp></pre><figcaption>The source shows this line; on the Emma 02 <code>@1F3</code> gives ERR CODE 27 because <code>@</code> needs four hexadecimal digits: <code>@01F3</code> works. <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a> <small>Source: <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Input a string <span class="tag warning">to verify</span></h4>
@@ -322,7 +322,7 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>82</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 82</span></a></td>
       <td>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations<br><small>Manual</small></td>
       <td>p. 82</td></tr>
   </tbody>
@@ -364,10 +364,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

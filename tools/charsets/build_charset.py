@@ -63,15 +63,14 @@ SETS = {
                                                            "Code 0x1E, the exponent sign of a negative exponent (a small capital E with a minus), has a private-use code point. Codes 0x3A-0x3F, 0x5A, 0x5B and 0x7A-0x7F "
                                                            "are blank and have no character (0x7A: another converter, bas2fx70, maps the backslash there; not confirmed). "
                                                            "The character cell of the fonts is 6 x 8: the bitmap of 5 x 7 plus one empty column on the right and one empty row under the baseline.")]),
-    "apple1": dict(charset_code="APPLE1_DISPLAY", same_charsets=["APPLE1_DISPLAY_REPLICA1"], machine_id=300001, same_machines=[300002],
-                   machine="Apple-1 and Replica 1", title="Apple-1 display character set (Signetics 2513, Replica 1)", family="B2B Apple1", char_space="apple1",
+    "apple1": dict(charset_code="APPLE1_DISPLAY", machine_id=300001,
+                   machine="Apple-1", title="Apple-1 display character set (Signetics 2513)", family="B2B Apple1", char_space="apple1",
                    char_space_note="the 8-bit codes that the display of the Apple-1 receives (bit 7 is ignored), 0-255",
                    controls={**{c: c for c in range(0x20)}, **{c: c - 0x80 for c in range(0x80, 0xA0)}, 0xDF: 0x005F},   # the keyboard always sends bit 7 set (hardware): by meaning 0x80-0x9F are the controls 0x00-0x1F, which the display can receive too; 0xDF is the underscore (the monitor treats it as backspace, the mapping follows the glyph) (user decisions 2026-12-23)
-                   notice=NOTICE % "Apple-1 (Signetics 2513 CM2140 character generator) and Replica 1",
-                   full_notice=FULL_NOTICE % "Apple-1 and Replica 1 (Signetics 2513 CM2140 datasheet)",
+                   notice=NOTICE % "Apple-1 (Signetics 2513 CM2140 character generator)",
+                   full_notice=FULL_NOTICE % "Apple-1 (Signetics 2513 CM2140 datasheet)",
                    sheet_notes=[("What is in the set", "64 glyphs of the Signetics 2513 CM2140 character generator: codes 0x20-0x5F of ASCII, upper case only, 5 x 7 dots in a cell of 7 x 8 "
-                                                       "(the top row and the two outer columns are empty). The Apple-1 and the Replica 1 have the same glyphs, the same screen codes and the same character codes "
-                                                       "(checked in the database), so they share this set. The display ignores bit 7, and the lower-case codes 0x60-0x7E show the glyph of the upper-case code 0x40-0x5E, "
+                                                       "(the top row and the two outer columns are empty). The Replica 1 has its own set (its video firmware has other bitmaps for 8 glyphs). The display ignores bit 7, and the lower-case codes 0x60-0x7E show the glyph of the upper-case code 0x40-0x5E, "
                                                        "so the character-code file has several codes for one character (the lowest is canonical). "
                                                        "The keyboard always sends bit 7 set, a consequence of the hardware, so by meaning the codes 0x80-0x9F (CTRL and a key) are the controls 0x00-0x1F: they map to U+0000-U+001F (0x84 is CTRL-D, 0x8D new line, 0x9B ESC), and so do the codes 0x00-0x1F themselves (software can write them to the display). The code 0xDF is the underscore key: the display shows an underscore, and the monitor and BASIC use it as backspace; the mapping follows the glyph (U+005F), what a program does with the code is in the data of the character code. "
                                                        "The chip also exists as CM4800 with katakana: not entered.")]),
@@ -98,6 +97,18 @@ SETS = {
                      controls={c: c for c in list(range(32)) + [127]},
                      notice=ASR_NOTICE, full_notice=ASR_FULL, sheet_notes=ASR_NOTES),
 }
+
+# The Replica 1 (Briel Computers): its own glyphs from the video firmware r1_video_rev_c.asm (bitmap evidence MANUAL, user decision 2026-12-28); screen codes and character codes are those of the Apple-1 in the database (unchecked on a Replica 1).
+SETS["replica1"] = dict(SETS["apple1"], charset_code="APPLE1_DISPLAY_REPLICA1", machine_id=300002, machine="Replica 1", title="Replica 1 display character set (video firmware)",
+                        family="B2B Replica1", char_space="replica1", controls={0x0D: 0x000D, 0x8D: 0x000D, 0xDF: 0x005F},   # firmware: only $01 (clear screen), $02 (home) and $0D (new line) act, the other codes below $20 are ignored: only the new line has a Unicode equivalent of certain meaning (as for the COMX-35)
+                        char_space_note="the 8-bit codes that the display of the Replica 1 receives (bit 7 is ignored), 0-255",
+                        notice=NOTICE % "Replica 1 (Briel Computers, video firmware Rev C)", full_notice=FULL_NOTICE % "Replica 1 (video firmware Rev C of Briel Computers)",
+                        sheet_notes=[("What is in the set", "64 glyphs of the video firmware of the Replica 1 (ATmega8, Rev C of Briel Computers; the listing is GPL v2 with the added condition that commercial use is prohibited): "
+                                                            "codes 0x20-0x5F of ASCII, upper case only, 5 x 7 dots in a cell of 6 x 8 (the left column is empty, the underscore is on the eighth row). "
+                                                            "Eight glyphs differ from the Apple-1 (Signetics 2513): : @ G J R W Y _. The data tables of the firmware also hold shapes for 0x60 (a grave accent), 0x6D (a single dot), 0x7B-0x7E (parts of { | } ~), blank glyphs for the other codes 0x61-0x7A, and a full block for each of 0x80-0xFF: not entered (whether the video program ever displays them is not checked). "
+                                                            "The screen codes and the character codes are those of the Apple-1 as in the database; they were not checked on a Replica 1. "
+                                                            "The display ignores bit 7 (the keyboard always sends it set; the codes 0x80-0xFF show the glyph of the code without bit 7). Of the codes below 0x20 the video firmware acts on three only: 0x01 clears the screen, 0x02 puts the cursor at the top left, 0x0D is the new line; the others are ignored. Only the new line (0x0D and 0x8D, U+000D) has a Unicode control of certain meaning, so no line is written for the other codes. The code 0xDF is the underscore key (U+005F). "
+                                                            "The bitmaps are MANUAL: they are the data tables of the firmware listing.")])
 
 NTSC_MAP_NOTES = ["NTSC: the PAL machine displays the 9 rows of each glyph, the NTSC machine only the first 8 (a limit of the video hardware, TESTED on the Emma 02).",
                   "The code points are those of the PAL glyphs, so that the mappings of the two standards are equal (user decision 2026-12-25). Where the ninth row had pixels the NTSC shape",

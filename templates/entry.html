@@ -72,7 +72,9 @@
   {% if x.f.original_syntax %}
   <p class="manual">{% set fpg = (x.f.page|string) if x.f.page else "" %}{% set fpg = (fpg if fpg[:1]|lower in "abcdefghijklmnopqrstuvwxyz" else "p. " ~ fpg) if fpg else "" %}In the manual{% if x.source %} {{ source_mark(x.source, fpg or None) }}{% endif %}{% if fpg %}, {{ fpg }}{% endif %}:
     <code>{{ x.f.original_syntax }}</code>
-    {% if x.matches == false %}<span class="tag warning">differs from the rebuilt syntax</span>{% endif %}</p>
+    {% if x.matches == false %}<span class="tag warning">differs from the rebuilt syntax</span>{% if not x.why %} <span class="tag" title="No explanation of the difference is recorded">not explained</span>{% endif %}{% endif %}
+    {% if x.why %}<span class="tag">{{ x.why.kind }}</span> {{ ev_mark(x.why.evidence, x.why.verified) }}{% endif %}</p>
+  {% if x.why %}<p class="note">{{ x.why.description|mdi }}{{ fact_chips("syntax_difference", x.why.id) }}</p>{% endif %}
   {% elif x.source %}
   <p class="manual">In the manual {{ source_mark(x.source) }}: <span class="tag warning">syntax not found in the manual</span></p>
   {% endif %}

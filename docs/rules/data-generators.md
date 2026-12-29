@@ -49,6 +49,11 @@ Every row a generator writes carries its source (read, with `page` and `location
 
 `party` is filled only by `data/lineage.sql`, which is loaded last. A data script whose statements read `party` (`layer_party`: `INSERT ... SELECT ... FROM party`) writes them at the END of the generated .sql, after one line `-- AFTER_LINEAGE`; `build_database.py` runs what follows that line after `data/lineage.sql`. At most one marker per file (the build stops otherwise); only rows that read `party` go after it. Check: `v_layer_party_gap` has no row of the layers of the dialect after the rebuild (D-0445).
 
+## Sources of a row: `fact_source` and references in free texts (D-0460..D-0463)
+
+- The source of a row is recorded in `fact_source` (table_name, `row_id` = the id, or `row_key` = the key columns joined by `/` for tables with a composite key; source, page, location, notes; several per row) for EVERY table with an `evidence` column. A MANUAL row needs at least one source (`v_fact_source_gap`); write the `fact_source` row at the point where the row is written. The old source columns and `entry_source` are removed (D-0470): write the source only in `fact_source`. Rules: `docs/schema/fact-source.md`.
+- A free text (notes, description) does not say "verified", "tested", "inferred" and names no source or section in words. A reference in a text is the callout `[N]` plus a locator from closed lists, after the full stop (`text. [3] pp. 52-53; sec. 4.2; Fig. 7`; grammar in `docs/schema/source-references.md`). The build turns every correct `[N] locator` of a free text of an `id` table into a `fact_source` row (INSERT OR IGNORE): the owner writes only the text. A fact with no text to carry the reference (key positions, glyphs, tables of codes) needs its own `fact_source` row from the generator. Check: `python tools/refs.py`.
+
 ## See also
 
 - `docs/rules/id-blocks.md`, `docs/rules/files.md`, `docs/schema/features-and-examples.md`, `docs/schema/operators-keywords-notation.md`.

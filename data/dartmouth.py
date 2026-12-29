@@ -86,6 +86,8 @@ SRC_MAY64, SRC_OCT64, SRC_GE67, SRC_4ED, SRC_WIKI, SRC_KURTZ, SRC_LISTINGS, SRC_
 SRC_TTYKB = ID + 11
 SRC_TTY1963 = ID + 15
 SRC_TTYPHOTO = ID + 16
+SRC_ASCII63 = ID + 17
+SRC_ASCII68 = ID + 18
 SRC_D30 = ID + 12
 SRC_DTSSCMD = ID + 13
 SRC_GE235 = ID + 14
@@ -143,21 +145,32 @@ SOURCES = [
      "keyboard: SHIFT and CTRL characters, lockouts, notes 1-7), 5.21-5.28 (how SHIFT and CTRL change the code "
      "elements), figure 12 (typical keyboard). Read by the database chat. The Model 33 typewheel chart "
      "(data/sources/dartmouth/33-typewheel-chart_orig.jpg) gives the printing characters."),
-    (SRC_TTYPHOTO, "Photograph of an ASR-33 with an ALT MODE keyboard (Tymshare terminal, for sale)", None, None, None, "WEB", None,
+    (SRC_TTYPHOTO, "Photograph of an ASR-33 with an ALT MODE keyboard (Tymshare terminal, for sale)", None, None, None, "IMAGE", None,
      "Local copy: data/sources/dartmouth/ASR-33_ALT_MODE.jpg (undated; provenance not recorded, added by the user 2026-12-24). The "
      "caps show ALT MODE, WRU (E), TAPE (R), TAPE struck through (T), TAB (I), X OFF (S), EOT (D), RU (F), BELL (G), VT (K), FORM (L), "
      "LINE FEED, RE-TURN, RUB OUT; Q has no legend; keys HERE IS, REPT and BREAK are present. Where a photograph and a diagram "
      "differ the photograph wins (user rule 2026-12-24)."),
+    (SRC_ASCII68, "USA Standard Code for Information Interchange, USAS X3.4-1968", None,
+     "United States of America Standards Institute", 1968, "MANUAL", None,
+     "Local copy: data/sources/dartmouth/ASCII_X3.4-1968.pdf (approved October 10, 1968; supplied by the user 2026-12-27; copyright "
+     "of the USASI, never published). Section 4.1, legend p. 7: the names of the control characters NUL to US and DEL, used for "
+     "the later ASR-33 (keyboard with ESC)."),
+    (SRC_ASCII63, "American Standard Code for Information Interchange, ASA X3.4-1963", None,
+     "American Standards Association", 1963, "MANUAL", None,
+     "Local copy: data/sources/dartmouth/ASCII_X3.4-1963.pdf (approved June 17, 1963; supplied by the user 2026-12-27; "
+     "copyright of the ASA, never published). Code table p. 5, legend pp. 5-6: the names of the control codes (NULL, SOM, "
+     "EOA, EOM, EOT, WRU, RU, BELL, FE0, HT/SK, LF, VTAB, FF, CR, SO, SI, DC0-DC4, ERR, SYNC, LEM, S0-S7, ACK, ESC, DEL) and "
+     "the \"unassigned control\" at code 125, which the ALT MODE key of the Teletype sends."),
     (SRC_TTY1963, "Teletype Bulletin 273B, Model 32 and Model 33 (January 1963, Change 1)", None, None, 1963, "MANUAL", None,
      "Local copy: data/sources/dartmouth/273bmod32-33jan63.pdf (no text layer; read as an image). Paragraph 7-5.c.(5), figure "
      "7-12 \"Keyboard Arrangement - Model 33\", page 7-12 (page 248 of the pdf): the first key of the Q row is ALT MODE, where "
      "the keyboard of 1974 [SRC_TTYKB] has ESC. Found by the user, read by the database chat (Altair and Dartmouth)."),
     (SRC_D30, "Dartmouth Time-Sharing System, Datanet-30 executive program (updated 5 October 1965)",
-     "Michael D. Busch", "Dartmouth College", 1965, "WEB", None,
+     "Michael D. Busch", "Dartmouth College", 1965, "LISTING", "https://dtss.dartmouth.edu/proofed/D-30%20Exec.txt",
      "Assembly listing of the program of the Datanet-30, the communications computer of the GE-235 that read the "
      "Teletype lines and recognized the commands (\"Phase four: forty Teletypes\"). Local copy: "
      "data/sources/dartmouth/D-30 Exec.txt (the line numbers cited are those of the file). Used for the firmware of "
-     "the GE-235: what it states is INFERRED from the code."),
+     "the GE-235: what it states is deduced from the code."),
     (SRC_DTSSCMD, "DTSS Commands: the Original-Original Version", "Thomas E. Kurtz", "Dartmouth College", 2007, "WEB",
      "https://dtss.dartmouth.edu/DTSS-Win.zip",
      "Three-page guide to the commands of the DTSS-Win simulator [8] (HELLO, NEW, OLD, SAVE, REPLACE, RENAME, CAT, "
@@ -226,7 +239,7 @@ LAYERS = [
          notes="January 1968 [4]: strings, ON...GO TO, TAB, CHANGE, multi-line DEF, MAT INPUT."),
     dict(id=L5, code="DARTMOUTH_CARD_layer", name="Card BASIC", kind="LAYER",
          year=1964,
-         notes="October 1964 [2] chapter IV: the 2nd edition run from punched cards, output on the printer."),
+         notes="October 1964: the 2nd edition run from punched cards, output on the printer. [2] ch. IV"),
 ]
 DIALECTS = [
     # dialect, layers of its stack, machines (machine_id, is_default)
@@ -397,9 +410,9 @@ DATA_TYPES_1 = [
      "65535)."),
     # code, name, suffix, class, minimum, maximum, max_length, precision, notes
     ("REAL", "Number", None, "REAL", -5.7896e76, 5.7896e76, None, None,
-     "Floating point on the GE-225/235: about 30 bits of mantissa (DTSS-Win, 2026-12-18: 2^29 + 1 differs from 2^29 but 2^30 + 1 does not differ from 2^30, tests T515-T516; 5.78E76 is accepted and 5.79E76 gives OVERFLOW, T507-T510) (the manual says up to 9 digits, \"the limit of "
+     "Floating point on the GE-225/235: about 30 bits of mantissa (DTSS-Win, 2026-12-18: 2^29 + 1 differs from 2^29 but 2^30 + 1 does not differ from 2^30, tests T515-T516; 5.78E76 is accepted and 5.79E76 gives OVERFLOW, T507-T510) (up to 9 digits, \"the limit of "
      "accuracy of the computer\"), binary exponent from -256 to 255 [6], so magnitudes from about "
-     "4.31809E-78 to 5.78960E76 (the limits printed in the GE manual [3], p. 37). A constant has up to 9 digits, "
+     "4.31809E-78 to 5.78960E76 (the limits as printed). [3] p. 37 A constant has up to 9 digits, "
      "a decimal point and a minus sign, and can be followed by E and a power of ten: `5E1`, `2.39E-12` [1] p. 5."),
 ]
 
@@ -449,15 +462,15 @@ FEATURES_1 = [
     # code, value, verified, notes
     ("LINE_NUMBERS", "1-99999", False,
      "Called instruction numbers; the statements run in the order of their numbers, whatever the order they were "
-     "typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10000 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604, T605-T612; the same for 99999 and 100000), while the targets 100, 999, 1000, 2000, 5000, 9000 and 9999 are accepted: the largest jump target is 9999. Stored lines go higher: a last line numbered 11000, 20000, 32767 and 99999 is accepted and the program runs (T613-T616). A jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391). All OBSERVED on DTSS-Win, 2026-12-24; the limit of 9999 for the target is shown for the compiler of February 1965 only and is not entered as a limit of the parameter. Long lines: the source text of a line is stored whole (LIST shows it, the terminal wraps at 80 characters), but when the program is run (compiled) the characters 83 and 84 of the line, line number included, are replaced by `'0`: a PRINT label whose closing quote falls there never closes (72 or 73 letters after `10 PRINT \"`: INCORRECT FORMAT IN 10), a pair after the closing quote gives ILLEGAL FORMULA (71 letters), otherwise the pair is printed in the text (T617-T638, T651-T655, T652 by hand; OBSERVED on DTSS-Win, INFERRED rule; whether it belongs to the original compiler of 1965 and to the other editions is not known; a REM line of 200 letters is unaffected)."),
+     "typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10000 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604, T605-T612; the same for 99999 and 100000), while the targets 100, 999, 1000, 2000, 5000, 9000 and 9999 are accepted: the largest jump target is 9999. Stored lines go higher: a last line numbered 11000, 20000, 32767 and 99999 is accepted and the program runs (T613-T616). A jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391). All on DTSS-Win, 2026-12-24; the limit of 9999 for the target is shown for the compiler of February 1965 only and is not entered as a limit of the parameter. Long lines: the source text of a line is stored whole (LIST shows it, the terminal wraps at 80 characters), but when the program is run (compiled) the characters 83 and 84 of the line, line number included, are replaced by `'0`: a PRINT label whose closing quote falls there never closes (72 or 73 letters after `10 PRINT \"`: INCORRECT FORMAT IN 10), a pair after the closing quote gives ILLEGAL FORMULA (71 letters), otherwise the pair is printed in the text (T617-T638, T651-T655, T652 by hand; seen on DTSS-Win, the rule is deduced; whether it belongs to the original compiler of 1965 and to the other editions is not known; a REM line of 200 letters is unaffected)."),
     ("MULTIPLE_STATEMENTS", "No", False, None),
     ("STATEMENT_SEPARATOR", "None", False, None),
     ("LET", "Mandatory", False, '`10 A=5*5` is not a statement. [5]'),
     ("TRUE_VALUE", "None", False, 'A relation appears only in IF...THEN. [1] p. 12'),
     ("FALSE_VALUE", "None", False, None),
     ("TRUTH_TEST", "Relation only", False, 'A formula alone is not a condition.'),
-    ("RELATIONAL_COMPOUND", "Sequence of the single tokens", False, '`<=`, `>=` and `<>` are two characters typed one after the other: there is no key for a single character. [1] p. 12 [2] The compiler of February 1965 reads the characters one at a time, after deleting the blanks, so `< =` is `<=` (object run on the emulator of the GE-235, INFERRED, 2026-12-04). [7] Not tried on the 1964 compiler nor on those of the 3rd and 4th editions: to verify.'),
-    ("RELATIONAL_REVERSED", "No", False, '`=<`, `=>` and `><` give ILLEGAL FORMULA, not ILLEGAL RELATION, also with a blank between the characters (object run on the emulator of the GE-235, INFERRED, 2026-12-04). [7] DTSS-Win gives the same answers (tests T339-T350, 2026-12-18). The manuals show only `<=`, `>=` and `<>`. Not tried on the 1964 compiler nor on those of the 3rd and 4th editions: to verify.'),
+    ("RELATIONAL_COMPOUND", "Sequence of the single tokens", False, '`<=`, `>=` and `<>` are two characters typed one after the other: there is no key for a single character. [1] p. 12 [2] The compiler of February 1965 reads the characters one at a time, after deleting the blanks, so `< =` is `<=` (object run on the emulator of the GE-235, 2026-12-04). [7] Not tried on the 1964 compiler nor on those of the 3rd and 4th editions: to verify.'),
+    ("RELATIONAL_REVERSED", "No", False, '`=<`, `=>` and `><` give ILLEGAL FORMULA, not ILLEGAL RELATION, also with a blank between the characters (object run on the emulator of the GE-235, 2026-12-04). [7] DTSS-Win gives the same answers (tests T339-T350, 2026-12-18). The manuals show only `<=`, `>=` and `<>`. Not tried on the 1964 compiler nor on those of the 3rd and 4th editions: to verify.'),
     ("DEFAULT_NUMERIC_TYPE", "Floating point", False, 'The one type holds for variables, subscripts, FOR counters and constants. [1] p. 5 [2] [6] The compiler of February 1965 keeps every value in two words. [7]'),
     ("TYPE_DECLARATION", "None", False, 'The only declaration is DIM, which gives the size of a list or table, not a type. Read in the statement lists of the manuals and in the table of statements of the compiler of February 1965. [1] [2] [3] [4] [7]'),
     ("MIXED_NUMERIC_MODES", "Not applicable", False, None),
@@ -474,7 +487,7 @@ FEATURES_1 = [
     ("NEXT_VARIABLE", "Required", False, 'It must be "precisely the same one". [1] p. 9 [3] p. 21 [4] p. 36'),
     ("FOR_LIMIT_EVALUATED", "Not stated", False, None),
     ("FOR_VALUE_AFTER_LOOP", "Not stated", False, None),
-    ("FOR_NESTING_CHECK", "Yes", False, 'NOT MATCH WITH FOR is given while compiling, for a NEXT with another variable and for crossed loops. [2] appendix A'),
+    ("FOR_NESTING_CHECK", "Yes", False, 'NOT MATCH WITH FOR is given while compiling, for a NEXT with another variable and for crossed loops. [2] App. A'),
     ("FOR_REENTRY", "Not stated", False, None),
     ("GOSUB_NESTING", "No", False, 'Part II of [1] is missing. A GOSUB inside a subroutine "just won\'t work". [2] p. 43 Kurtz writes that GOSUB used a stack, and the compiler of February 1965 (DTSS-Win) nests them. [9]'),
     ("GOSUB_RECURSION", "No", False, 'The compiler of February 1965 (DTSS-Win) runs a recursive subroutine all the same (TESTF4). [2] p. 43'),
@@ -484,13 +497,13 @@ ERRORS_1 = [
     # code, message, description. The May manual [1] p. 19 shows five messages (marked); the others are the
     # error stops of the October 1964 manual [2] pp. 53-54, assumed to exist already.
     ("ILLEGAL_FORMULA", "ILLEGAL FORMULA", "The commonest error: missing parentheses, illegal variable names, "
-                                           "missing multiplication signs, illegal numbers. Shown in [1] p. 19. DTSS-Win (compiler of February 1965, OBSERVED, "
+                                           "missing multiplication signs, illegal numbers. Shown in [1] p. 19. DTSS-Win (compiler of February 1965, "
                                            "2026-12-18) prints it for `PRINT (1+` and `PRINT FNA(1+)` but hangs, printing nothing, on a formula ending with "
                                            "an operator in PRINT, LET, DEF and FOR (`PRINT 1+`, tests T449-T459)."),
     ("INCORRECT_FORMAT", "INCORRECT FORMAT", "The form of the statement is wrong, especially IF...THEN and FOR. "
                                              "Shown in [1] p. 19."),
     ("END_NOT_LAST", "END IS NOT LAST", "A statement has a number greater than END (also two END statements). "
-                                        "Shown in [1] p. 19. DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18) does not print it for "
+                                        "Shown in [1] p. 19. DTSS-Win (compiler of February 1965, 2026-12-18) does not print it for "
                                         "`10 END` followed by `20 PRINT 5`: nothing is printed (test T506)."),
     ("UNDEFINED_NUMBER", "UNDEFINED NUMBER", "GO TO or IF...THEN names a line number that does not exist. Shown "
                                              "in [1] p. 19."),
@@ -504,14 +517,14 @@ ERRORS_1 = [
                                                    "From [2]."),
     ("ILLEGAL_INSTRUCTION", "ILLEGAL INSTRUCTION", "The word after the line number is not a statement. From [2]."),
     ("ILLEGAL_VARIABLE", "ILLEGAL VARIABLE", "From [2]."),
-    ("NO_END", "NO END INSTRUCTION", "From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, `10 PRINT 5` and RUN). The eleven cases W1-W11 of 2026-12-18 (one line, a three-digit number, two or three lines, a bad line, a blank-only line, a long REM, trailing blanks, unordered numbers) all give the same ten messages and never NO END INSTRUCTION; the number after IN is empty for `1 PRINT 5`, 23 for `123 PRINT 5` and 0 for the others, and a wrong line is reported before the series (`ILLEGAL INSTRUCTION IN 10`, `INCORRECT FORMAT IN 20`). INFERRED: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached."),
+    ("NO_END", "NO END INSTRUCTION", "From [2]. In the compiler of February 1965 [7] it is printed by the routine lister (label lab11, BA-3 line 66) when the character translation meets the code EOM (-45 in s2). DTSS-Win does not print it: a program without END, run, gives ILLEGAL NUMBER ten times (log of 2026-11-29, `10 PRINT 5` and RUN). The eleven cases W1-W11 of 2026-12-18 (one line, a three-digit number, two or three lines, a bad line, a blank-only line, a long REM, trailing blanks, unordered numbers) all give the same ten messages and never NO END INSTRUCTION; the number after IN is empty for `1 PRINT 5`, 23 for `123 PRINT 5` and 0 for the others, and a wrong line is reported before the series (`ILLEGAL INSTRUCTION IN 10`, `INCORRECT FORMAT IN 20`). Deduced: the simulator does not send the code EOM, so the compiler reads past the last line, finds a CR where a line number should be and gives the message of the line-number routine until the limit of 10 messages is reached."),
     ("UNDEFINED_FUNCTION", "UNDEFINED FUNCTION", "A function FN is used but never defined with DEF. From [2]."),
     ("PROGRAM_TOO_LONG", "PROGRAM TOO LONG", "From [2]. In the compiler of February 1965 [7]: more than 240 lines, or "
-                                             "the object program reaching the source text (BA-1 pp. 4, 7). Seen on DTSS-Win (OBSERVED, 2026-12-01): "
+                                             "the object program reaching the source text (BA-1 pp. 4, 7). Seen on DTSS-Win (2026-12-01): "
                                              "up to 239 PRINT lines with the same constant (240 with END), the 240th PRINT gives it; with different constants "
                                              "the limit is 75 lines (the 76th gives it), so the limit is on lines and on distinct constants, not on length."),
     ("TOO_MUCH_DATA", "TOO MUCH DATA", "From [2]. Not seen on DTSS-Win (compiler of February 1965): a program with more than 64 DATA values, "
-     "distinct or repeated, gives NO END INSTRUCTION; 5000 values give ILLEGAL NUMBER repeated and 5200 print nothing (OBSERVED, 2026-12-01)."),
+     "distinct or repeated, gives NO END INSTRUCTION; 5000 values give ILLEGAL NUMBER repeated and 5200 print nothing (2026-12-01)."),
     ("TOO_MANY_LABELS", "TOO MANY LABELS", "The labels to print are too long altogether. From [2]."),
     ("TOO_MANY_LOOPS", "TOO MANY LOOPS", "More than 26 FOR loops. From [2]. The listing of February 1965 [7] gives it "
                                          "for the 27th FOR statement and also for a 14th loop open at once (BA-1 p. 19)."),
@@ -582,7 +595,7 @@ ENTRIES_1 = [
             "by examples. Whether a final comma keeps the next PRINT on the same line is stated only in [2].\n\n"
             "DTSS-Win (compiler of February 1965) prints the round brackets of a label as square ones: "
             "`PRINT \"()\"` and `PRINT \"[]\"` both print `[]`. The compiler listing of February 1965 [7] explains it "
-            "(INFERRED): its translation table s2 (BA-3 lines 1284-1360) turns the codes of the round brackets into "
+            "(deduced): its translation table s2 (BA-3 lines 1284-1360) turns the codes of the round brackets into "
             "61 and 62, the codes of the square brackets, so the label keeps square brackets and the Teletype prints "
             "them.",
       page="7-8"),
@@ -613,7 +626,7 @@ ENTRIES_1 = [
         F(S(K("DEF"), K("FN"), P("letter", "FN_LETTER", att=True), L("(", att=True), P("argument", "FN_ARGUMENT", att=True),
             L(")", att=True), K("="), P("formula")),
           {"letter": dict(descr="A to Z: up to 26 functions."),
-           "argument": dict(descr="Used only for the definition; the manual says not to use it elsewhere in the "
+           "argument": dict(descr="Used only for the definition; it is not to be used elsewhere in the "
                                   "program."),
            "formula": dict(descr="Any formula containing the argument; on one line.")},
           [("FN_DEFINE", "FULL", None)], orig="DEF FNC(Z) = Z↑3 + 2.7*Z")],
@@ -655,7 +668,7 @@ ENTRIES_1 = [
           [("PROG_REM", "FULL", None)], orig="REM", ev=INF)],
       notes="Taken from the 2nd edition manual [2] p. 45 (Part II of [1] is missing). It takes any text up to the end of "
             "the line and cannot fail: DTSS-Win (compiler of February 1965) ran it as line 1, with no text, just before END, "
-            "with 70 characters and as the target of a GO TO with no message (tests T354-T358, INFERRED).",
+            "with 70 characters and as the target of a GO TO with no message (tests T354-T358).",
       src=SRC_OCT64, page="45"),
     # ----------------------------------------------------------- functions
     E("SIN", "FUNCTION", "Sine; the argument is in radians.", [
@@ -721,10 +734,10 @@ ENTRIES_1 = [
             "February 1965 (DTSS-Win) prints 1 for `1/0`, with no message. The GE manual [3] p. 36 describes another "
             "behaviour: DIVISION BY ZERO is printed, the largest positive number is the result and the program goes "
             "on; DTSS-Win shows none of the trap messages (DIVISION BY ZERO, OVERFLOW, UNDERFLOW). The cause of the 1 "
-            "is in the dossier docs/systems/ge235-compiler-analysis.md (INFERRED, 2026-12-01).", page="5"),
+            "is in the dossier docs/systems/ge235-compiler-analysis.md (2026-12-01).", page="5"),
     E("+", "OPERATOR", "Addition.", [
         F(binary("+"), {}, [("OP_ADD", "FULL", None)], prec=2, assoc=LEFT, op="ARITHMETIC", ret=("REAL", None, None))],
-      notes="Unary plus on DTSS-Win (compiler of February 1965, OBSERVED 2026-12-24, T639-T650): accepted at the start of an expression "
+      notes="Unary plus on DTSS-Win (compiler of February 1965, 2026-12-24, T639-T650): accepted at the start of an expression "
             "(`PRINT +5` prints 5, `PRINT +2^2` prints 4, `LET A=+5`, `+(2+3)`, `+A`, `IF +1<2`); refused with ILLEGAL FORMULA after an operator or "
             "another sign (`3*+2`, `3++2`, `3-+2`, `-+2`, `+-2`, `-+2^2`) and before a string. The unary minus is refused after an operator "
             "too (`3*-2`, `3--2`). The manuals do not describe a unary plus, so it is not entered as a form.",
@@ -744,9 +757,9 @@ for _op, _action, _name in (("=", "OP_EQ", "Equal"), ("<>", "OP_NE", "Not equal"
     ENTRIES_1.append(E(_op, "OPERATOR", f"{_name}: only in the relation of IF...THEN.", [
         F(binary(_op), {}, [(_action, "FULL", None)], prec=1, op="RELATIONAL")],
         notes="Numbers only: strings came with the 4th edition."
-              + {"<>": " In the compiler of February 1965 the reversed form `><` gives ILLEGAL FORMULA (INFERRED, emulator).",
-                 ">=": " In the compiler of February 1965 the reversed form `=>` gives ILLEGAL FORMULA (INFERRED, emulator).",
-                 "<=": " In the compiler of February 1965 the reversed form `=<` gives ILLEGAL FORMULA (INFERRED, emulator)."}.get(_op, ""),
+              + {"<>": " In the compiler of February 1965 the reversed form `><` gives ILLEGAL FORMULA (emulator).",
+                 ">=": " In the compiler of February 1965 the reversed form `=>` gives ILLEGAL FORMULA (emulator).",
+                 "<=": " In the compiler of February 1965 the reversed form `=<` gives ILLEGAL FORMULA (emulator)."}.get(_op, ""),
         page="12"))
 
 # The links marked [7] come from the compiler listing of February 1965 (BA-1, BA-2; INFERRED, read 2026-11-29): each
@@ -895,7 +908,7 @@ TABLES_1 = [
     # table kind, status, notes (DIALECT scope)
     ("DEVICE_CODES", "NOT_APPLICABLE", "No statement names a device: the output goes to the Teletype, or to the high-speed printer in Card BASIC [2] p. 50, and the input comes from the keyboard or from the cards."),
     ("CHARACTER_CODES", "COMPLETE", "The codes of the Teletype ASR-33 terminal, a firmware shared with the Altair (data/asr33.py) (ASCII-1963, 64 printable characters, upper case "
-                                    "only [10]; DTSS-Win accepts the commands OLD, NEW, LIST and RUN typed in lower case, but a program line typed in lower case loses its letters: `10 pRINT 5` is compiled as `10 RINT 5` and gives ILLEGAL INSTRUCTION IN 10, `10 print 1+12` becomes line 101 with the statement `+12` (log of 2026-11-29; INFERRED: the lower case letters reach the compiler with codes that the table s2 deletes, like the blanks)), as the terminal handles them: the printer decodes eight control codes "
+                                    "only [10]; DTSS-Win accepts the commands OLD, NEW, LIST and RUN typed in lower case, but a program line typed in lower case loses its letters: `10 pRINT 5` is compiled as `10 RINT 5` and gives ILLEGAL INSTRUCTION IN 10, `10 print 1+12` becomes line 101 with the statement `+12` (log of 2026-11-29; deduced: the lower case letters reach the compiler with codes that the table s2 deletes, like the blanks)), as the terminal handles them: the printer decodes eight control codes "
                                     "(ENQ, BEL, LF, CR, DC1-DC4) with its function levers and ignores the others; NUL "
                                     "and RUB-OUT are punched on tape (information supplied by the editor). The table "
                                     "of CHANGE in the 4th edition [4] p. 68 gives the same codes. The internal code of "
@@ -910,7 +923,7 @@ TABLES_1 = [
                                    "this table does not apply to it. [Teletype 33 Keyboard 574-121-100TC]"),
     ("ERRORS", "PARTIAL", "Printed with the line number: `ILLEGAL FORMULA IN 30` [1] p. 19 (some messages without "
                           "it, e.g. `NO DATA`). The May manual shows five messages; the others are from [2]. No statement "
-                          "traps errors. INFERRED from the lists of statements [1] [2] [3] [4]."),
+                          "traps errors. Deduced from the lists of statements [1] [2] [3] [4]."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Parentheses, then the change of sign (before the power, source [6]), the "
                                         "power, * and /, + and -, left to right at the same level [2] p. 10."),
     ("VARIABLE_LAYOUT", "TO_DO", "Compiled program: to be taken from the listings [7]. The manuals do not describe the "
@@ -932,11 +945,11 @@ MACHINE_TABLES = [
 MACHINE_FW_STATUS = {
     GE225: ("PARTIAL", "The commands of the time-sharing system in May 1964 [1] pp. 16-18, the only ones the "
                        "manual names."),
-    GE235: ("PARTIAL", "Two versions of the commands of the time-sharing system: October 1964 [2] pp. 17-21 and 1965 "
-                       "(GE manual [3] appendix C and the Datanet-30 listing [12]). Only the commands that BASIC uses "
-                       "are described; the others are named in the notes of the firmware."),
-    GE635: ("PARTIAL", "The commands of the time-sharing system of the 4th edition [4] appendix A: only those that BASIC "
-                       "uses; the others are named in the notes of the firmware."),
+    GE235: ("PARTIAL", "Two versions of the commands of the time-sharing system: October 1964 and 1965 "
+                       "(the GE manual and the Datanet-30 listing). Only the commands that BASIC uses "
+                       "are described; the others are named in the notes of the firmware. [2] pp. 17-21 [3] App. C [12]"),
+    GE635: ("PARTIAL", "The commands of the time-sharing system of the 4th edition: only those that BASIC "
+                       "uses; the others are named in the notes of the firmware. [4] App. A"),
 }
 
 # ---------------------------------------------------------------------
@@ -1051,21 +1064,20 @@ FIRMWARE_DTSS = [
                       "carried out: the executive answers with one of its own error messages and waits for the next "
                       "line (decoded from the listing [12]).",
          errors=[("UNKNOWN_COMMAND", "WHAT?", "Printed when a word is not a command: the first word of a line is not one of the commands of "
-                  "the executive, so no command raises it (listing [12] lines 2882-2886). INFERRED.", []),
+                  "the executive, so no command raises it. [12] Ln. 2882-2886", []),
                  ("NO_HELLO", "YOU HAVE FORGOTTEN TO TYPE -HELLO-...", "Printed when a command is typed before the "
-                  "`HELLO` sequence is completed (listing [12] line 3421). INFERRED.", "ALL_BUT_HELLO"),
+                  "`HELLO` sequence is completed. [12] Ln. 3421", "ALL_BUT_HELLO"),
                  ("ILLEGAL_USER_NUMBER", "ILLEGAL USER NUMBER/RETYPE IT--", "Printed when the answer to the user number "
-                  "prompt is not a letter and five digits, or six digits other than 000000 (listing [12] lines "
-                  "3200-3310). INFERRED.", ["HELLO"])],
+                  "prompt is not a letter and five digits, or six digits other than 000000. [12] Ln. "
+                  "3200-3310", ["HELLO"])],
          prompt="READY.",
          keys=[(13, "RETURN: the computer ignores the line being typed until this key is pushed [3] p. 39."),
                (24, "[[CTRL]] + [[X]]: deletes the whole line being typed; it also acts as a carriage return [3] p. 39."),
                (95, "← ([[SHIFT]] + [[O]]): deletes the character or space before it; typed N times, the N characters before "
                     "it [3] p. 39 (code 95 is the back arrow of the ASCII of 1963, the underscore later)."),
-               (ord("S"), S_KEY_STOP + " The executive accepts S as a command of its own [12] line 1310.")],
-         notes="The commands of the GE-235 system as in the GE manual [3] appendix C (pp. 39-42, \"Control "
-               "commands\"), which matches the program of the Datanet-30 of October 1965 [12]: the communications "
-               "computer that read the Teletype lines. Details from the listing are INFERRED. The executive "
+               (ord("S"), S_KEY_STOP + " The executive accepts S as a command of its own. [12] Ln. 1310")],
+         notes="The commands of the GE-235 system (the control commands), which match the program of the Datanet-30 of October 1965: the communications "
+               "computer that read the Teletype lines. [3] pp. 39-42; App. C [12] Details from the listing are deduced. The executive "
                "treats a line whose first character is a digit as a line of the program and any other line as a "
                "command; it looks the command up by its first three characters in a sorted table (ICLST, lines "
                "1256-1325, binary search), so a longer word with the same start is accepted, except NEX, refused "
@@ -1077,14 +1089,14 @@ FIRMWARE_DTSS = [
                "DIAL, DUMP, KEYBOARD, MONITOR, NOTICE, NUMBER, OCTAL, OFF, ON, RRF, `TAPE`, TEST, USERS, WARN and WRF "
                "(several of them only for the control Teletype of the operators).\n\n"
                "DTSS-Win [8] does not run this executive: its compiler is the original, but its commands are those of "
-               "a shell of its own ([13] and tests typed on DTSS-Win on 2026-11-30, TESTED). The differences: the "
+               "a shell of its own ([13] and tests typed on DTSS-Win on 2026-11-30). The differences: the "
                "commands are abbreviated to three letters (`OL` is answered {{WHAT?}}); `NEW`, `OLD` and RENAME may be "
                "followed by the program name on the same line (`OLD T001`), otherwise the prompt is {{NEW PROGRAM "
                "NAME--}} or {{OLD PROGRAM NAME--}} (the listing has PROBLEM), and an empty answer repeats the prompt; "
                "`OLD` of a name that is not saved gives {{PROGRAM NOT SAVED--name}}; SAVE refuses a name already saved "
                "({{PROGRAM ALREADY SAVED, USE REPLACE}}) and REPLACE overwrites it without a message; UNSAVE name "
-               "deletes a saved program; LIST of an empty program prints {{NO PROGRAM.}} (as the listing [12] line "
-               "2358); CAT (CATALOG, which ignores arguments) prints {{SAVED PROGRAMS, USER NUMBER 999999}}, the date "
+               "deletes a saved program; LIST of an empty program prints {{NO PROGRAM.}} (as in the listing). [12] Ln. "
+               "2358 CAT (CATALOG, which ignores arguments) prints {{SAVED PROGRAMS, USER NUMBER 999999}}, the date "
                "and the time, then the names in five columns, in alphabetical order; SYSTEM BASIC or SYSTEM ALGOL "
                "changes the language and keeps the program in memory; `HELLO` is ignored; BYE and GOODBYE print {{OFF AT}} "
                "and the date (the listing [12] prints the time) for a fraction of a second and close the "
@@ -1106,17 +1118,17 @@ FIRMWARE_DTSS = [
              C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
                 "Asks for the user number, the system, {{NEW OR OLD}} and the problem name [3] p. 40:\n\n"
                 "```dialogue\n{{USER NUMBER--}}999999\n{{SYSTEM--}}BASIC\n{{NEW OR OLD--}}NEW\n{{NEW PROBLEM NAME--}}M36-2\n{{READY.}}\n```\n\n"
-                "From the listing [12] lines 3200-3310: the user number must be a letter and five digits or six "
+                "The user number must be a letter and five digits or six "
                 "digits (not 000000), else it is asked again; of the system name the first three "
                 "letters are kept, and EDI is refused; `HELLO` or `STOP` typed as an answer restarts or abandons the "
-                "sequence.", "MANUAL", SRC_GE67, "39-40"),
+                "sequence. [12] Ln. 3200-3310", "MANUAL", SRC_GE67, "39-40"),
              C_("Run", "RUN", [("PROG_RUN", "FULL", "Compiles and runs")],
                 "Begins the computation of a program. Typed during a computation it tells that a program is running "
                 "and how much machine time has elapsed since the run began ({{RUNNING TIME ... SECONDS}} in the "
-                "listing [12] line 3523).", "MANUAL", SRC_GE67, "41"),
+                "listing). [12] Ln. 3523", "MANUAL", SRC_GE67, "41"),
              C_("Stop", "< STOP | S >", [("PROG_BREAK", "FULL", None)],
                 "Stops the computation at once. It can be typed even when the Teletype is typing at full speed. The "
-                "executive answers {{STOP.}} and {{READY.}} ([12] line 5147); S alone does the same.",
+                "executive answers {{STOP.}} and {{READY.}}; S alone does the same. [12] Ln. 5147",
                 "MANUAL", SRC_GE67, "41"),
              C_("List", "LIST [-line]", [("PROG_LIST", "FULL", None)],
                 "Types an up-to-date listing of the program; {{LIST--}}`xxxxx` (as printed in [3]) starts at line xxxxx "
@@ -1143,23 +1155,23 @@ FIRMWARE_DTSS = [
                 "characters.", "MANUAL", SRC_GE67, "41"),
              C_("Change system", "SYSTEM", [("SYSTEM_SELECT", "FULL", None)],
                 "Changes the language system (BASIC, ALGOL...) without the sign-on sequence; it asks "
-                "{{ENTER SYSTEM NAME--}} ([12] line 3395).", "MANUAL", SRC_GE67, "41"),
+                "{{ENTER SYSTEM NAME--}}. [12] Ln. 3395", "MANUAL", SRC_GE67, "41"),
              C_("End the session", "< GOODBYE | BYE >", [("SESSION_END", "FULL", None)],
                 "Disconnects from the computer; if that fails, push CLR [3] p. 40. The executive erases the user "
-                "number and the problem name, types {{OFF AT}} and the time, and feeds 14 lines of paper ([12] lines "
-                "3341-3370).", "MANUAL", SRC_GE67, "40"),
+                "number and the problem name, types {{OFF AT}} and the time, and feeds 14 lines of paper. [12] Ln. "
+                "3341-3370", "MANUAL", SRC_GE67, "40"),
          ]),
     dict(id=FW_1968, machine=GE635, code="DTSS_GE635_1968", name="Dartmouth Time-Sharing System on the GE-635 (1968)",
          error_effect=None, prompt="READY.",
          keys=[(ord("S"), S_KEY_STOP + " The S is not printed [4] p. 26."),
                (0, "[[CTRL]] + [[SHIFT]] + [[P]] (code 0 on the ASR-33 keyboard): \"will always give you a new start\" when in "
                    "serious trouble [4].")],
-         notes="The commands of the time-sharing system of the 4th edition [4] appendix A (\"Using the time-sharing "
-               "system\", pp. 77-81; the table of control commands is on pp. 80-81). After connecting, the system "
+         notes="The commands of the time-sharing system of the 4th edition (\"Using the time-sharing "
+               "system\"; the table of control commands is on pp. 80-81). [4] pp. 77-81; App. A After connecting, the system "
                "types a heading ({{GE 600-LINE T/S FROM DARTMOUTH}}, the Teletype number and the time) before "
                "{{USER NUMBER--}}; it no longer asks for the system.\n\n"
-               "Commands not used by BASIC, named only to say that they exist: EDIT (see appendix C of [4]), STATUS "
-               "and TTY (state of the Teletype) [4] pp. 80-81.",
+               "Commands not used by BASIC, named only to say that they exist: EDIT (see App. C), STATUS "
+               "and TTY (state of the Teletype). [4] pp. 80-81; App. C",
          commands=[
              C_("Start a session", "HELLO", [("SESSION_START", "FULL", None)],
                 "To be typed when a new user takes over on a Teletype that is already connected [4] p. 80. The "
@@ -1214,7 +1226,7 @@ FIRMWARE_DTSS = [
 FW_LINE_KIND_ID = ID + 5000         # + n: parameter kind LINE_NUMBER of firmware n
 FW_DASH_NOTE = ("The manuals print the dash long (`LIST --XXXXX`), but their example is typed with one hyphen: "
                 "`LIST-70` [2] p. 20.")
-FW_D30_NOTE = "The executive compares only the first three characters of the line with its table [12] lines 2735-2758."
+FW_D30_NOTE = "The executive compares only the first three characters of the line with its table. [12] Ln. 2735-2758"
 
 
 def fw_tree(fw_id, syntax):
@@ -1227,7 +1239,7 @@ def fw_tree(fw_id, syntax):
     def word(w):
         note = FW_D30_NOTE if d30 and len(w) > 3 else None
         if w == "S":
-            note = "S alone (the rest of the line blank): the executive's short form of STOP [12] line 1310."
+            note = "S alone (the rest of the line blank): the executive's short form of STOP. [12] Ln. 1310"
         return n("LITERAL", text=w, notes=note)
     params = []
     if "|" in syntax:
@@ -1343,7 +1355,7 @@ ENTRIES_2 = [
       notes="It can replace a GO TO the END line where a program has several ends [2] p. 45. The command STOP typed "
             "at the Teletype, which stops whatever is going on, belongs to the time-sharing system (see the firmware "
             "of the machine). It has no parameter and cannot fail: DTSS-Win (compiler of February 1965) stops silently, "
-            "as line 1, in the middle of the program and as the only statement before END (tests T359, T360, T362, INFERRED); inside a subroutine it ends the run at once, with no "
+            "as line 1, in the middle of the program and as the only statement before END (tests T359, T360, T362); inside a subroutine it ends the run at once, with no "
             "message (T568: only the 1 before the STOP is printed).", page="45"),
     redo(_print1, "The semicolon packs the output: the next item starts at the next multiple of three characters.",
          forms=[F(S(K("PRINT"), O(S(PRINT_ITEM_1, R(S(PRINT_SEP_2, PRINT_ITEM_1), min=0), O(PRINT_SEP_2)))),
@@ -1358,8 +1370,8 @@ ENTRIES_2 = [
                "decimal point [2] pp. 31-35. On DTSS-Win (compiler of February 1965) the exponent is printed after a "
                "space (`5.82077 E-9`, `1.71799 E 8`), and a value that rounds to an integer without being one keeps "
                "the point (`1.`, `-45.`). The object of that compiler prints an integer in full up to 2^30 - 1 = 1073741823 "
-               "(ten digits, not nine) and rounds every other number to six significant digits (INFERRED from the "
-               "emulator of the GE-235, 2026-12-01). Tested on DTSS-Win on 2026-12-01 (OBSERVED, tests T001-T267): 999999999 prints; "
+               "(ten digits, not nine) and rounds every other number to six significant digits (deduced from the "
+               "emulator of the GE-235, 2026-12-01). Tested on DTSS-Win on 2026-12-01 (tests T001-T267): 999999999 prints; "
                "a constant of ten digits or more typed in the program (1000000000, 1073741823, 123456789012) does not run, it loops on `OVERFLOW IN 0`, "
                "so the 2^30 - 1 limit holds only for computed values; `PRINT 1E6` gives 1000000, `PRINT 1E-7` gives `1.00000 E-7`; "
                "the values of RND below 0.1 print in E form (`4.12519 E-2`, `5.02632 E-2`), so a number below 0.1 is not printed in plain form here.",
@@ -1423,16 +1435,16 @@ TABLES_2 = [
                            "the object contains all the message texts of the listing as fields of 20 characters; a statement is recognised from its first letter through "
                            "the q-jump table (BA-1) and then only the letters that tell it apart are compared (DATA, DEF, DIM, FOR, GO TO, IF, INPUT, LET, NEXT, PRINT, READ, REM, STOP in full; "
                            "END, RETURN and the B of GOSUB are not followed beyond their first letters, so ENDXYZ, RETXYZ and GOSUX may be accepted); "
-                           "limits found in the object code and the listing (INFERRED, 2026-12-01, disassembly in tools/gecos/; the code from 20000 octal is word for word the listing): "
+                           "limits found in the object code and the listing (2026-12-01, disassembly in tools/gecos/; the code from 20000 octal is word for word the listing): "
                            "GOSUB: 162 words of stack (`rst` to `exl`, one word per level, `push` tests K = -162 with bxh; no test for a subroutine already active, so recursion runs); "
-                           "on DTSS-Win 161 nested GOSUB were accepted and the 162nd gave the error (TESTED; word 0 of the stack holds the address of the RETURN BEFORE GOSUB routine, see CONTROL_STRUCTURES_3); "
+                           "on DTSS-Win 161 nested GOSUB were accepted and the 162nd gave the error (word 0 of the stack holds the address of the RETURN BEFORE GOSUB routine, see CONTROL_STRUCTURES_3); "
                            "FOR: 13 open loops (compile time, table n of 42 words, 3 per loop, bxh 39), the 14th FOR gives TOO MANY LOOPS (agrees with TESTF6/TESTF7); at run time 26 slots "
                            "(irn grows by 4 for each FOR, refused above 100), so the 27th FOR statement is refused; numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241, not measured); "
-                           "DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers (NOT CONFIRMED, and not the limit in values: a later reading of the object by the disassembler chat gives 20 buffers of 64 values = 1280 values, TOO MUCH DATA with 1281, INFERRED; the 65th value fills the first buffer and causes the first call of the executive for the disk, which is where DTSS-Win stops at 64; NOT CONFIRMED: on DTSS-Win 64 values run and from 65 the answer is NO END INSTRUCTION, see the paragraph Final tests of 2026-12-01 below); a constant has at most 16 characters (ILLEGAL CONSTANT); "
+                           "DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers (NOT CONFIRMED, and not the limit in values: a later reading of the object by the disassembler chat gives 20 buffers of 64 values = 1280 values, TOO MUCH DATA with 1281; the 65th value fills the first buffer and causes the first call of the executive for the disk, which is where DTSS-Win stops at 64; NOT CONFIRMED: on DTSS-Win 64 values run and from 65 the answer is NO END INSTRUCTION, see the paragraph Final tests of 2026-12-01 below); a constant has at most 16 characters (ILLEGAL CONSTANT); "
                            "DIM: each element takes 2 words and the arrays grow down from 8188 (vinit, octal 17774) until they meet the end of the program (ploc, at least 4052), so the limit is "
                            "about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win (tests T244-T290, 2026-12-06): a short program accepts up to 2063 elements and refuses from 2064 (also 2500, 3000, 3500, 4000 and 5000), a program with 40 more lines of PRINT 1 accepts up to 1946, so the formula agrees; DTSS-Win (tests T308-T338 and T472-T495, 2026-12-18): the refused size falls by 3 elements for each extra line of PRINT 1 (up to A(2033) with 10 extra lines, A(1823) with 80, A(1583) with 160); a table is accepted up to (rows+1)(columns+1) = 2064 elements (A(42,47) runs, A(34,58) and A(43,46) are refused); the refusal prints CUT PROGRAM OR DIMS. alone up to 2068 and DIMENSION TOO LARGE IN 10 before it from 2069; A(30,60) runs, A(44,45) and A(40,50) are refused; the limits of each "
                            "single dimension are a separate matter, not studied. Each statement tests only the letters it needs (END = E, N, D) and the rest of the word is not read. "
-                           "Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (INFERRED, 2026-12-01; tools/gecos/emu235.py, "
+                           "Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (2026-12-01; tools/gecos/emu235.py, "
                            "which agrees with what DTSS-Win shows: RND 75 then 20, 5.82077 E-9, 1.71799 E 8, TAN(.785398) = 1., -44.9999997 = -45., EXP(1000) = 0, INT(-7.8) = -7): "
                            "RND is x = (33 * x + 604042784) mod 2^30 with the value x / 2^30 in [0,1), period 2^25, and the seed of the object (the listing would give another one): "
                            "INT(100*RND(1))+1 gives 75, 20, 5, 93, 6, 23, 87, 7, 59, 94 and the first values are .746478 .196324 4.12519 E-2 .92387 5.02632 E-2 (as printed by DTSS-Win). "
@@ -1443,7 +1455,7 @@ TABLES_2 = [
                            "0^0 = 1, 0^(-1) gives its message and a very large number (DTSS-Win: 5.78960 E 76), (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator "
                            "(DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message (1E-38 squared prints 0 although 1E-76 is above 4.3E-78: not understood, test T352); OVERFLOW: see the final tests. "
                            "DIM: the first bound is packed as (rows+1)*512 + (columns+1), so a bound above 511 does not fit; a repeated DIM is not checked (new allocation, the old one is lost). "
-                           "Map of the messages (INFERRED, listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): "
+                           "Map of the messages (listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): "
                            "OUT OF DATA (ends), SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER and LOG OF ZERO (go on), PROGRAM OVER TIME LIMIT (64 seconds, TEACH, ends), "
                            "RETURN BEFORE GOSUB (ends), SUBSCRIPT ERROR (the subscript is truncated, 0 is allowed, negative or above the declared limit is an error, ends), "
                            "DIVISION BY ZERO, OVERFLOW and UNDERFLOW (trap, go on; not shown by DTSS-Win), ZERO TO A NEGATIVE POWER and ABSOLUTE VALUE RAISED TO POWER (go on), "
@@ -1455,7 +1467,7 @@ TABLES_2 = [
                            "Seen on DTSS-Win and explained by the code: the limit of 10 messages (counter er, cab ten); the carriage return at the start of the message (err20 and rmess write "
                            "it into the first word of the buffer); no END gives ILLEGAL NUMBER again and again because DTSS-Win does not send the end-of-message code (-45) that the object waits for; "
                            "no IN for the messages that end the run; lower case letters: table s2 has no entry for them, blanks and tabs are deleted (-48), the quote is copied (-12), "
-                           "so the deletion of lower case letters seen on DTSS-Win comes from the front end of the simulator (INFERRED). Differences between the object and the listing "
+                           "so the deletion of lower case letters seen on DTSS-Win comes from the front end of the simulator. Differences between the object and the listing "
                            "that change the behaviour: BA-3 line 400 stores the blank in the output buffer (exo) and not in exc, `bxh exl-rst,1` has K = -162, one more pair in table mstab; "
                            "every other routine and constant of the zone 1400-3667 behaves as in the listing. "
                            "Limits behind them, appendix B p. 55: about two feet of "
@@ -1464,7 +1476,7 @@ TABLES_2 = [
                            "and table elements. Messages about the whole program or line, not tied to one statement: "
                            "ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE "
                            "NUMBER, PROGRAM TOO LONG. "
-                           "Final tests of 2026-12-01 (OBSERVED on DTSS-Win, tests T001-T267: 83 PASS, 2 FAIL, 8 NOT TESTABLE, 174 OBSERVED; not verified by the user): "
+                           "Final tests of 2026-12-01 (on DTSS-Win, tests T001-T267: 83 PASS, 2 FAIL, 8 NOT TESTABLE, 174 observed; not verified by the user): "
                            "PROGRAM TOO LONG at the 240th PRINT of the same constant (the table-f reading, 240 lines, holds; the reading with 81 lines and 150 constants does not) "
                            "and at the 76th line with different constants; DATA: 64 values run, 65 or more give NO END INSTRUCTION (cause not understood; the 5120 inferred from the object is wrong "
                            "or is not the limit reached first); TOO MANY LOOPS at the 14th nested FOR and at the 27th FOR in sequence (as inferred); GOSUB: the counter test prints 1 to 162 and then the error, "
@@ -1472,10 +1484,10 @@ TABLES_2 = [
                            "and CUT PROGRAM OR DIMS; TOO MANY LABELS at about 175 labels in PRINT; 0^-1 gives ZERO TO A NEGATIVE POWER and 5.78960 E 76, LOG(0) gives LOG OF ZERO and -5.78960 E 76 "
                            "(the largest number of the machine, not infinity); EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38, EXP(-90) = 8.19401 E-40; "
                            "LET X=1.2.3 gives no ILLEGAL CONSTANT, it loops on OVERFLOW IN 0 (96 times); a program without END gives ten ILLEGAL NUMBER; "
-                           "with more than 64 DATA values only NO END INSTRUCTION is printed, even if other lines have errors (the compile messages, at most 10, are collected and printed after END; what DTSS-Win does with that call is unknown); a program without END prints ten ILLEGAL NUMBER whose number after IN is the line number of the text without its first character (75 PRINT 7 gives 5, 10 PRINT gives 0), mechanism unknown (INFERRED, emulator comparison of 2026-12-01); under TEST a loop ends with PROGRAM OVER TIME LIMIT. TEST ABORTED IN 10 after 1 MINS. 4 SECS. (64 s), and a correct library program prints CONGRATULATIONS. YOUR PROGRAM WORKS."),
+                           "with more than 64 DATA values only NO END INSTRUCTION is printed, even if other lines have errors (the compile messages, at most 10, are collected and printed after END; what DTSS-Win does with that call is unknown); a program without END prints ten ILLEGAL NUMBER whose number after IN is the line number of the text without its first character (75 PRINT 7 gives 5, 10 PRINT gives 0), mechanism unknown (emulator comparison of 2026-12-01); under TEST a loop ends with PROGRAM OVER TIME LIMIT. TEST ABORTED IN 10 after 1 MINS. 4 SECS. (64 s), and a correct library program prints CONGRATULATIONS. YOUR PROGRAM WORKS."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "As in the 1st edition [2] p. 10."),
     ("VARIABLE_LAYOUT", "PARTIAL", "From the compiler listing of February 1965 [7] (BA-1 pp. 0-1, 17-18, 45; "
-     "INFERRED): every number takes 2 words (floating point); variables are allocated downward from 17774 octal; a "
+     "deduced): every number takes 2 words (floating point); variables are allocated downward from 17774 octal; a "
      "list without DIM takes 11 elements (22 words), a table 11 by 11 (242 words), subscripts from 0; the dimension "
      "table dimx holds, for each array letter, the location of the first element and the numbers of columns and rows. "
      "A number is two 20-bit words in the floating-point format of the GE-235: the exponent in the 9 high bits of the "
@@ -1484,7 +1496,7 @@ TABLES_2 = [
      "from the routines intchk (BA-2 lines 1470-1500: a negative exponent means not an integer, an exponent over 30 "
      "too) and con (BA-1 line 2219). The rows are not entered: the size of the fields of variable_layout_field is "
      "in bytes, and the GE-235 has 20-bit words. Pointers: see memory_pointer."),
-    ("PROGRAM_LAYOUT", "PARTIAL", "From the compiler listing of February 1965 [7] (BA-1 pp. 0-7; INFERRED): the source "
+    ("PROGRAM_LAYOUT", "PARTIAL", "From the compiler listing of February 1965 [7] (BA-1 pp. 0-7): the source "
      "is kept as text, three 6-bit characters of the GE-235 per word, each line ending with a carriage return; at "
      "most 240 lines and five-digit line numbers. The compiler deletes the blanks, translates the characters through "
      "its table s2 and compiles each line into object code that starts with 3 words (SPB, the binary line number, "
@@ -1528,7 +1540,7 @@ ERRORS_3 = [
     ("ABS_RAISED_TO_POWER", "ABSOLUTE VALUE RAISED TO POWER", "A negative base with a non-integer exponent: the "
                                                              "absolute value is used and the program goes on [3] p. 37.",
      None),
-    ("OVERFLOW", "OVERFLOW", "A result of about 5.78960E76 or more [3] p. 37. DTSS-Win (compiler of February 1965, OBSERVED, 2026-12-18) prints no message and the value printed is not the result: 1E38 squared is 1.00000 E 76 and ten times that prints 0, 2^255 and 2^256 print 0, `1E40*1E40` prints 0, `5E76+5E76` and `5E76-(-5E76)` print 5.00000 E 76 (the first operand), `1E40/1E-40` prints 1.00000 E 40 (the dividend) (tests T351, T353, T569-T572). The user judges it most likely an inexactness of the simulator DTSS-Win (2026-12-18), so the rule of the manual stands: the message OVERFLOW; the emulator of the object gives other values (T351: 7.45834 E-78).", None),
+    ("OVERFLOW", "OVERFLOW", "A result of about 5.78960E76 or more [3] p. 37. DTSS-Win (compiler of February 1965, 2026-12-18) prints no message and the value printed is not the result: 1E38 squared is 1.00000 E 76 and ten times that prints 0, 2^255 and 2^256 print 0, `1E40*1E40` prints 0, `5E76+5E76` and `5E76-(-5E76)` print 5.00000 E 76 (the first operand), `1E40/1E-40` prints 1.00000 E 40 (the dividend) (tests T351, T353, T569-T572). The user judges it most likely an inexactness of the simulator DTSS-Win (2026-12-18), so the rule of the manual stands: the message OVERFLOW; the emulator of the object gives other values (T351: 7.45834 E-78).", None),
     ("UNDERFLOW", "UNDERFLOW", "A result smaller than about 4.31809E-78: it becomes 0 [3] p. 37.", None),
     ("EXP_TOO_LARGE", "EXP TOO LARGE", "[3] p. 37.", None),
     ("LOG_NEGATIVE", "LOG OF NEGATIVE NUMBER", "The logarithm of the absolute value is used [3] p. 37.", None),
@@ -1718,8 +1730,8 @@ TABLES_3 = [
     ("CHARACTER_CODES", "COMPLETE", "As in the 1st edition."),
     ("KEYBOARD_CODES", "COMPLETE", "The same Teletype keyboard as the 1st edition: no rows of its own. INPUT reads "
                                    "whole lines, not single keys."),
-    ("ERRORS", "COMPLETE", "From the GE manual [3] appendix A: compile-time messages and run-time messages; some run-time "
-                           "errors only print a message and the program goes on. Printed with the line number, as in the 2nd edition. No statement traps errors."),
+    ("ERRORS", "COMPLETE", "Compile-time messages and run-time messages; some run-time "
+                           "errors only print a message and the program goes on. Printed with the line number, as in the 2nd edition. No statement traps errors. [3] App. A"),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "The change of sign now comes after the power. [5]"),
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented."),
     ("PROGRAM_LAYOUT", "TO_DO", "Not documented."),
@@ -1976,7 +1988,7 @@ ENTRY_ERRORS_4 = {
     "MAT": [EE("DIMENSION_ERROR", "The dimensions of the matrices do not agree.", verified=True),
             EE("ILLEGAL_MAT_MULTIPLE", "The result is also a factor: MAT A = A * B.", form=3, verified=True),
             EE("ILLEGAL_MAT_TRANSPOSE", "MAT A = TRN(A).", form=8, verified=True),
-            EE("ILLEGAL_MAT_FUNCTION", "A MAT function other than the legal ones of chapter 2 [4] p. 72.", verified=True)],
+            EE("ILLEGAL_MAT_FUNCTION", "A MAT function other than the legal ones. [4] p. 72; ch. 2", verified=True)],
     "MAT INPUT": [EE("INPUT_FORMAT", "The values typed are not in the right form.")],
     "CHANGE...TO": [EE("MISMATCHED_STRING", "The two sides are not a string and a list.")],
 }
@@ -2097,7 +2109,7 @@ ENTRIES_C += [
          page="50-51", src=None),
     E("PAGE", "STATEMENT", "Starts a new page of the printed output.", [
         F(S(K("PAGE")), {}, [("IO_NEW_PAGE", "FULL", None)], orig="PAGE")],
-      notes="The manual gives no other detail [2] p. 50.", page="50"),
+      notes="No other detail is given. [2] p. 50", page="50"),
     E("MAT READ", "STATEMENT", "Reads one matrix of the dimensions shown from the data.", [
         F(S(K("MAT"), K("READ"), P("matrix", "MATRIX_NAME"), L("(", att=True), P("m", att=True),
             O(S(L(",", att=True), P("n", att=True)), att=True), L(")", att=True)),
@@ -2149,10 +2161,10 @@ OPEN_QUESTIONS_C = [
 TABLES_C = [
     ("CHARACTER_CODES", "TO_DO", "The rows shown are those of the Teletype terminal. On the cards: single quote "
                                  "for the double quote, multiple punch 5-8 for the semicolon [2] p. 50. The card codes "
-                                 "are in card_code (from the table s2 of the compiler [7], punches INFERRED); the codes "
+                                 "are in card_code (from the table s2 of the compiler [7], punches deduced); the codes "
                                  "of the printer are not entered (no source)."),
     ("KEYBOARD_CODES", "NOT_APPLICABLE", "No keyboard: punched cards. The keyboard rows of the core are REMOVEd."),
-    ("ERRORS", "COMPLETE", "The messages of appendix A of [2] pp. 53-54; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards). No statement traps errors."),
+    ("ERRORS", "COMPLETE", "The messages; none is marked as Card BASIC only. Not tied to a statement: ILLEGAL INSTRUCTION, ILLEGAL LINE NUMBER, PROGRAM TOO LONG, and TOO MUCH DATA (there is no DATA statement: the data are a deck of cards). No statement traps errors. [2] pp. 53-54; App. A"),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "As in the 2nd edition; relations as three-letter words."),
     ("VARIABLE_LAYOUT", "TO_DO", "Not documented."),
     ("PROGRAM_LAYOUT", "TO_DO", "A deck of cards, one statement per card."),
@@ -2173,7 +2185,7 @@ TABLES_C = [
 # only for the combinations that send a code. The eighth bit is always marking on a non-parity keyboard (note 4):
 # the code recorded is the 7-bit one. layout_x/layout_y/layout_width: the drawing of figure 12 (page 12) of the manual, read on it
 # (DIAGRAM, approximate: the keyboard is a mechanical codebar, not a matrix); see asr33.layout_of.
-TTYKB = "[Teletype 33 Keyboard, 574-121-100TC] "
+TTYKB = ""     # the source of the keyboard codes is a fact_source row per key (written after the sources)
 
 
 # The drawing of the keyboard (layout_*) is shared with the Altair: data/asr33.py (layout_of).
@@ -2194,7 +2206,7 @@ def tty_key_rows(layer_id):
 
     def add(key, modifier, code, notes=None, is_modifier=0, machine_id=None):
         r = dict(id=ID + 3000 + len(rows), layer_id=layer_id, key=key, modifier=modifier, code=code, is_modifier=is_modifier,
-                 notes=(TTYKB + notes) if notes else TTYKB.strip())
+                 notes=notes or "")
         if machine_id is not None:
             r["machine_id"] = machine_id
         rows.append(r)
@@ -2228,14 +2240,14 @@ def tty_key_rows(layer_id):
             "not [[ESC]] ($1B). ALT MODE was the name of code $7D in ASCII-1963.", machine_id=_mid)
         add("\u2190", None, 0x5F, "The left arrow of the manuals [1] p. 16, [2] p. 16: the character printed above the O key, "
             "so the same code as [[SHIFT]] + [[O]]; it erases the last character typed.", machine_id=_mid)
-    add("RUBOUT", None, 0x7F, "Blocked by CTRL. Printed RUB OUT on the keyboard of 1963 (figure 7-12 of [Teletype 273B]), DELETE on the keyboard of 1974.")
+    add("RUBOUT", None, 0x7F, "Blocked by CTRL. Printed RUB OUT on the keyboard of 1963, DELETE on the keyboard of 1974. [15] Fig. 7-12")
     # REPT, BREAK and HERE IS are not drawn in figure 7-12 of 1963, but the photograph of an ALT MODE keyboard shows them [SRC_TTYPHOTO]
-    add("REPT", None, None, "Repeats the character being sent while it is held; no code of its own (5.16). Not drawn in figure 7-12 of 1963; "
-        "seen on the photograph of an ALT MODE keyboard.")
-    add("BREAK", None, None, "Opens the line (a long space), no code (5.15). Not drawn in figure 7-12 of 1963; seen on the photograph of "
-        "an ALT MODE keyboard.")
+    add("REPT", None, None, "Repeats the character being sent while it is held; no code of its own (5.16). Not drawn in the figure of the keyboard of 1963; "
+        "seen on the photograph of an ALT MODE keyboard. [15] Fig. 7-12 [16]")
+    add("BREAK", None, None, "Opens the line (a long space), no code (5.15). Not drawn in the figure of the keyboard of 1963; seen on the photograph of "
+        "an ALT MODE keyboard. [15] Fig. 7-12 [16]")
     add("HERE IS", None, None, "Starts the local answerback of the typing unit; no code is sent by the keyboard (5.17). Not drawn in "
-        "figure 7-12 of 1963; seen on the photograph of an ALT MODE keyboard.")
+        "the figure of the keyboard of 1963; seen on the photograph of an ALT MODE keyboard. [15] Fig. 7-12 [16]")
     for _side in ("LEFT", "RIGHT"):
         add("SHIFT", None, None, "Inverts code element 5. Two keys that work the same, a left one and a right one.", is_modifier=1)
         rows[-1]["key_instance"] = _side
@@ -2245,7 +2257,7 @@ def tty_key_rows(layer_id):
             # the keyboard of 1963 [SRC_TTY1963] has ALT MODE where the keyboard of 1974 has ESC (the first key of the Q row)
             r["layout_x"], r["layout_y"] = asr33.layout_of("ESC")["layout_x"], asr33.layout_of("ESC")["layout_y"]
             r["is_keycap"] = 1
-            r["notes"] += " The first key of the Q row on the keyboard of 1963 (figure 7-12 of [Teletype 273B], p. 7-12)."
+            r["notes"] += " The first key of the Q row on the keyboard of 1963. [15] Fig. 7-12"
             continue
         if r["key"] == "ESC":
             r["notes"] += (" The keyboard of 1963 has no ESC key (ALT MODE is where the keyboard of 1974 has it): the code "
@@ -2263,12 +2275,14 @@ def tty_key_rows(layer_id):
         if "machine_id" in r:
             continue
         if r["modifier"] is None and r["key"] in UPPER_LEGEND_1963:
-            r["notes"] += " Keytop of 1963 (figure 7-12 of %s): %s printed above the key." % (TTY1963.strip(), UPPER_LEGEND_1963[r["key"]])
+            r["notes"] += " Keytop of 1963: %s printed above the key. [15] Fig. 7-12" % UPPER_LEGEND_1963[r["key"]]
         if r["modifier"] in ("SHIFT", "SHIFT + CTRL") and r["key"] in "KLM":
-            r["notes"] += (" To verify for the keyboard of 1963: figure 7-12 of %s has no legend above the key; the code is "
-                           "that of the figure of 1974." % TTY1963.strip())
+            r["notes"] += (" To verify for the keyboard of 1963: the figure has no legend above the key; the code is "
+                           "that of the figure of 1974. [15] Fig. 7-12")
         if r["modifier"] == "CTRL" and r["key"] in CTRL_LEGEND_1963:
-            r["notes"] += " Keytop of 1963 (figure 7-12 of %s): %s printed above the key." % (TTY1963.strip(), CTRL_LEGEND_1963[r["key"]])
+            r["notes"] += " Keytop of 1963: %s printed above the key. [15] Fig. 7-12" % CTRL_LEGEND_1963[r["key"]]
+    for r in rows:
+        r["notes"] = r["notes"].strip() or None
     for r in rows:
         if r["key"] == "RUBOUT":
             r["key"] = "RUB OUT"     # the legend of the keyboard of 1963, as printed
@@ -2425,7 +2439,7 @@ CONTROL_STRUCTURES_1 = [
      "runs is not documented.", None),
     (ID + 4002, "GOSUB", None, None, None, "FIXED", 1, None, "ILLEGAL_RETURN",
      "One level only: a GOSUB inside a subroutine \"just won't work\", and no error is given for it [2] p. 43. "
-     "RETURN before any GOSUB: ILLEGAL RETURN, found while compiling [2] appendix A. Taken from the 2nd edition manual "
+     "RETURN before any GOSUB: ILLEGAL RETURN, found while compiling [2] App. A. Taken from the 2nd edition "
      "(Part II of [1] is missing). Kurtz [9] writes that GOSUB used a stack for the return address; the compiler of "
      "February 1965 (DTSS-Win) nests GOSUBs.", None),
     (ID + 4003, "USER_FUNCTION", None, None, None, None, None, None, None,
@@ -2630,39 +2644,109 @@ def card_punches(v):
     return "-".join(rows + ["8", str(row - 8)])
 
 
+# Forms whose syntax as printed in the manual differs from the one rebuilt from the tree only in notation (the site lists them):
+# the manual prints a typical statement or an example, with letters or numbers that stand for the parts, where the rebuilt syntax
+# names the parts; the pair is (entry, syntax as printed). The reason is deduced from the comparison of the two texts.
+SYNTAX_NOTATION = {
+    ('DATA', 'DATA 1, 2, 3'),
+    ('DEF', 'DEF FNC(Z) = Z↑3 + 2.7*Z'),
+    ('DIM', 'DIM A(17), B(15,20)'),
+    ('FOR...TO...STEP', 'FOR V = F1 TO F2'),
+    ('FOR...TO...STEP', 'FOR <unsubscripted variable> = <expression> TO <expression> STEP <expression>'),
+    ('GO TO', 'GO TO N'),
+    ('GOSUB', 'GOSUB N'),
+    ('IF...THEN', 'IF F1 α F2 THEN N'),
+    ('LET', 'LET V = F'),
+    ('NEXT', 'NEXT V'),
+    ('NEXT', 'NEXT <unsubscripted variable>'),
+    ('PRINT', 'PRINT "TEXT" X'),
+    ('READ', 'READ A, B, C'),
+    ('ABS', 'ABS(X)'),
+    ('ATN', 'ATN(X)'),
+    ('COS', 'COS(X)'),
+    ('EXP', 'EXP(A)'),
+    ('FN', 'FNC(X)'),
+    ('INT', 'INT(X)'),
+    ('LOG', 'LOG(A)'),
+    ('RND', 'RND(X)'),
+    ('SIN', 'SIN(X)'),
+    ('SQR', 'SQR(A)'),
+    ('TAN', 'TAN(X)'),
+    ('↑', 'X↑2'),
+    ('INPUT', 'INPUT X, Y'),
+    ('MAT', 'MAT C = ZER(M,N)'),
+    ('MAT', 'MAT C = CON(M,N)'),
+    ('MAT', 'MAT C = IDN(N)'),
+    ('MAT PRINT', 'MAT PRINT A'),
+    ('MAT READ', 'MAT READ A, B'),
+    ('MAT READ', 'MAT READ A(M,N)'),
+    ('SGN', 'SGN(X)'),
+    ('CHANGE...TO', 'CHANGE A$ TO A'),
+    ('CHANGE...TO', 'CHANGE A TO A$'),
+    ('DEF', 'DEF FNA(X) = formula'),
+    ('DEF', 'DEF FNA(X)'),
+    ('LET', 'LET X = Y = A(3,1) = 1'),
+    ('ON...GO TO', 'ON expr GO TO l1, l2, ...'),
+    ('COT', 'COT(X)'),
+    ('TAB', 'TAB(N)'),
+    ('EQU', 'A EQU B'),
+    ('GQU', 'A GQU B'),
+    ('GRT', 'A GRT B'),
+    ('LQU', 'A LQU B'),
+    ('LSS', 'A LSS B'),
+    ('NQU', 'A NQU B'),
+}
+
+
+# Of those, the ones where the manual prints concrete values or names (a worked example) and not only symbols that stand for the parts.
+SYNTAX_EXAMPLE = {"DATA 1, 2, 3", "DEF FNC(Z) = Z↑3 + 2.7*Z", "DIM A(17), B(15,20)", "READ A, B, C", "INPUT X, Y", "MAT C = ZER(M,N)",
+                  "MAT C = CON(M,N)", "MAT C = IDN(N)", "MAT PRINT A", "MAT READ A, B", "MAT READ A(M,N)", "CHANGE A$ TO A",
+                  "CHANGE A TO A$", 'PRINT "TEXT" X', "LET X = Y = A(3,1) = 1", "X↑2"}
+
+
+def syntax_difference_note(orig):
+    if orig in SYNTAX_EXAMPLE:
+        return ("The manual prints a worked example (`%s`) instead of a general form; the rebuilt syntax names the parts of the "
+                "statement. Same statement, no behaviour differs." % orig)
+    if "<" in orig and ">" in orig and "unsubscripted" in orig:
+        return ("The manual names the parts of the statement between angle brackets (`%s`); the rebuilt syntax names them in its "
+                "own words. Same statement, another notation." % orig)
+    return ("The manual prints a typical statement (`%s`) instead of a general form: its letters, numbers or words stand for the "
+            "parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs." % orig)
+
+
 def card_code_rows(layer_id):
     rows = []
     for k, (v, ch, name) in enumerate(CARD_S2, start=1):
         punches = "5-8" if v == 13 else card_punches(v)      # the manual's notation for the one it names
         notes = []
         if v == 13:
-            notes.append("The manual calls it a 5-8 multiple punch [2] p. 50.")
+            notes.append("It is called a 5-8 multiple punch.")
         if v in (12, 60):
             notes.append("The compiler gives it the internal code %d, that of the square bracket, so round and square "
                          "brackets are the same character for BASIC." % (61 if v == 12 else 62))
         if v == 28:
             notes.append("The quote: in s2 it is copied as it is and starts or ends a label. On the cards the labels "
-                         "are between single quotes [2] p. 50; on the Teletype the same code is the double quote "
-                         "(DTSS-Win maps the double quote to it). The manual [14] shows its own symbol, a currency sign "
+                         "are between single quotes; on the Teletype the same code is the double quote "
+                         "(DTSS-Win maps the double quote to it). The table of the machine shows its own symbol, a currency sign "
                          "(12-4-8).")
         if v == 29:
             notes.append("Marked -63 in s2: deleted from the line, like the blanks (the header of s2).")
-        notes.append("Punch checked on the GE-235 manual [14], appendix E-1: BCD memory code %02o." % v)
         if v in (10, 49):
-            notes.append("s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /). The manual [14] gives "
+            notes.append("s2 has two slashes, at 10 and at 49 (0-1, the usual card code of /). The table of the machine gives "
                          "2-8 (code 10) as the Index action of the console typewriter, with no character on cards or "
                          "printer, so the slash at 10 is the comment of the listing; DTSS-Win reads the apostrophe there.")
         if v == 11:
-            notes.append("The manual [14] shows # (3-8) here on the printer; the colon is the Teletype reading of the code.")
+            notes.append("The table of the machine shows # (3-8) here on the printer; the colon is the Teletype reading of the code.")
         if v == 12:
-            notes.append("The manual [14] shows @ (4-8) on cards and printer.")
+            notes.append("The table of the machine shows @ (4-8) on cards and printer.")
         if v == 15:
-            notes.append("The manual [14] shows the square root sign (7-8) on the console typewriter.")
+            notes.append("The table of the machine shows the square root sign (7-8) on the console typewriter.")
         if v == 47:
             notes.append("The power: s2 has the up arrow, so it can be punched; the manual does not say how.")
         asc = CARD_ASCII.get(ch, ord(ch) if len(ch) == 1 and ord(ch) < 128 else None)
         rows.append(dict(id=ID + 6000 + k, layer_id=layer_id, machine_id=GE235, character=ch, name=name,
-                         punches=punches, value=v, char_code=asc,
+                         punches=punches, value=v, char_code=asc, bcd_code="%02o" % v,
                          notes=" ".join(notes) or None, evidence="MANUAL"))
     return rows
 
@@ -2752,9 +2836,41 @@ def q(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
+# The source of a row is a fact_source row (message of Organizzazione 2026-12-28): the old columns source_id, page and location
+# of these tables, and the table entry_source, are no longer written.
+_FS_OLD_COLUMNS = {"syntax_form", "example", "editor_row", "firmware_command", "firmware_access", "firmware_language_command",
+                   "hardware_module", "palette", "procedure", "color_space", "device_code", "function_call_precedence",
+                   "key_position_evidence", "firmware_command_state"}
+_FS_COMPOSITE = {"key_position_evidence": ("machine_id",)}
+_FS_NEXT = [ID + 80000]
+
+
+def fact_source_stmt(table, row_id, source_id, page=None, location=None, row_key=None):
+    """INSERT of a fact_source row (row_id may be the SQL expression last_insert_rowid())."""
+    fid = _FS_NEXT[0]
+    _FS_NEXT[0] += 1
+    ref_col, ref = ("row_key", q(row_key)) if row_key is not None else ("row_id", row_id)
+    return (f"INSERT INTO fact_source (id, table_name, {ref_col}, source_id, page, location) "
+            f"VALUES ({fid}, {q(table)}, {ref}, {source_id}, {q(page)}, {q(location)});")
+
+
 def row(table, values):
+    if table == "entry_source":
+        if values.get("source_id") is None:
+            return ""
+        return fact_source_stmt("entry", values["entry_id"], values["source_id"], values.get("page"), values.get("location"))
+    extra = ""
+    if table in _FS_OLD_COLUMNS and "source_id" in values:
+        values = dict(values)
+        sid, page, loc = values.pop("source_id"), values.pop("page", None), values.pop("location", None)
+        if sid is not None:
+            if table in _FS_COMPOSITE:
+                key = "/".join(str(values[c]) for c in _FS_COMPOSITE[table])
+                extra = "\n" + fact_source_stmt(table, None, sid, page, loc, row_key=key)
+            else:
+                extra = "\n" + fact_source_stmt(table, values["id"] if "id" in values else "last_insert_rowid()", sid, page, loc)
     columns = ", ".join(values)
-    return f"INSERT INTO {table} ({columns}) VALUES ({', '.join(q(v) for v in values.values())});"
+    return f"INSERT INTO {table} ({columns}) VALUES ({', '.join(q(v) for v in values.values())});" + extra
 
 
 _REL_OPS = {"=", "<>", "<", "<=", ">", ">=", "EQU", "NQU", "LSS", "LQU", "GRT", "GQU"}
@@ -2856,7 +2972,7 @@ def generate():
         w(row("machine_peripheral", dict(machine_id=mid, kind=kind, provided=provided, notes=notes,
                                                 evidence="MANUAL")))
     for lay in LAYERS:
-        w(row("layer", lay))
+        w(row("layer", dict(lay, control_name_fallback="ASCII_ABBREVIATION")))
         for pcode, role, pos in LAYER_PARTIES[lay["id"]]:
             late.append(f"INSERT INTO layer_party (layer_id, party_id, role, position) "
                         f"SELECT {lay['id']}, id, {q(role)}, {pos} FROM party WHERE code = {q(pcode)};")
@@ -2877,9 +2993,12 @@ def generate():
     for s in SOURCES:
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
     for m in MACHINES:
-        w(row("key_position_evidence", dict(machine_id=m["id"], evidence="DIAGRAM", source_id=SRC_TTYKB, page="12",
-              notes=asr33.LAYOUT_EVIDENCE_NOTES + " The caps and the keys HERE IS, REPT and BREAK of the ALT MODE keyboard are read on a photograph (data/sources/dartmouth/ASR-33_ALT_MODE.jpg), the positions of the keys are those of the diagram. Dartmouth uses the keyboard of 1963: ALT MODE in place of ESC (Teletype 273B figure 7-12, p. 7-12); the other keys are those of the figure of 1974, which the 1963 photo of the keyboard shows in the same places (Altair, 2026-12-22).")))
+        w(row("key_position_evidence", dict(machine_id=m["id"], evidence="DIAGRAM", source_id=SRC_TTYKB, page="12", location="Fig. 12",
+              notes=asr33.LAYOUT_EVIDENCE_NOTES + " The caps and the keys HERE IS, REPT and BREAK of the ALT MODE keyboard are read on a photograph (data/sources/dartmouth/ASR-33_ALT_MODE.jpg), the positions of the keys are those of the diagram. Dartmouth uses the keyboard of 1963: ALT MODE in place of ESC. [15] Fig. 7-12 The other keys are those of the figure of 1974, which the 1963 photo of the keyboard shows in the same places (Altair, 2026-12-22).")))
 
+    # the source of the code of each keyboard key: the keyboard manual (one fact_source row per key_code row; the page is not recorded)
+    for k, r in enumerate(TTY_KEYS):
+        w(row("fact_source", dict(id=ID + 60000 + k, table_name="key_code", row_id=r["id"], source_id=SRC_TTYKB)))
     # the commands of the time-sharing system, as firmware of the machines (after the sources: source_id)
     fw_pkind, fw_counter = {}, dict(par=ID + 5000, node=ID * 10 + 50000)
     for fw in FIRMWARE_DTSS:
@@ -2942,7 +3061,7 @@ def generate():
         pid = ID + k
         w(row("procedure", dict(id=pid, code=pr["code"], name=pr["name"], dialect_id=None, machine_id=pr["machine"],
                                 detail="STEPS", description=pr["description"], verified=0, source_id=pr["source"],
-                                page=pr["page"])))
+                                page=pr["page"], evidence=source_evidence(pr["source"]))))
         for pos, (kind, text, fwc, expected) in enumerate(pr["steps"], start=1):
             w(row("procedure_step", dict(procedure_id=pid, position=pos, kind=kind, text=text,
                                          firmware_command_id=fwc, entry_id=None, expected_result=expected,
@@ -3002,6 +3121,10 @@ def generate():
             w(row("key_code", dict(kc, evidence="MANUAL")))
         for cc in ld.get("card_codes", []):
             w(row("card_code", cc))
+            # the source of every card code: the table of the GE-235 manual; the manual of October 1964 for the 5-8 punch and the quote
+            w(fact_source_stmt("card_code", cc["id"], SRC_GE235, location="App. E-1"))
+            if cc["value"] in (13, 28):
+                w(fact_source_stmt("card_code", cc["id"], SRC_OCT64, page="50"))
         for area, mname, kind, fixed, points, mnotes in ld.get("memory_pointers", []):
             w(row("memory_pointer", dict(layer_id=lid, area=area, name=mname, kind=kind, fixed_value=fixed,
                                          points_to=points, notes=mnotes, evidence="INFERRED")))
@@ -3033,9 +3156,11 @@ def generate():
                 kid = [r["id"] for r in TTY_KEYS if r["key"] == kkey and r["modifier"] == kmod
                        and r.get("machine_id") == kmach]
                 assert len(kid) == 1, (kkey, kmod, kmach, kid)
-                w(f"INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, notes, evidence, "
-                  f"source_id, page) SELECT {ec['id'] * 10 + k}, {ec['id']}, 'ENTRY', id, {k}, {kid[0]}, {q(enotes)}, "
-                  f"{q(eev)}, {esrc}, {q(epage)} FROM editor_operation WHERE code = {q(opc)};")
+                w(f"INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, notes, evidence"
+                  f") SELECT {ec['id'] * 10 + k}, {ec['id']}, 'ENTRY', id, {k}, {kid[0]}, {q(enotes)}, "
+                  f"{q(eev)} FROM editor_operation WHERE code = {q(opc)};")
+                if esrc:
+                    w(fact_source_stmt("editor_row", ec["id"] * 10 + k, esrc, epage))
         for code, name, suffix, cls, mn, mx, maxlen, prec, notes in ld["data_types"]:
             counter["dt"] += 1
             old = type_id.get(code)
@@ -3075,6 +3200,13 @@ def generate():
             w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) "
               f"SELECT {lid}, id, {q(feature_code(code, value))}, {1 if verified else 0}, {q(notes)}, {q('REMOVE' if value == REMOVED else 'REPLACE' if old else 'ADD')}, "
               f"{old or 'NULL'}, {q(feature_evidence(code, value, notes))} FROM feature_kind WHERE code = {q(code)};")
+            if feature_evidence(code, value, notes) == "MANUAL":
+                # the sources cited in the notes with no locator: the row is tied to each of them (no page read)
+                for n in sorted(set(re.findall(r"\[(\d+)\](?! (?:pp?\.|ch\.|sec\.|App\.|Tab\.|Fig\.|Pt\.|Sh\.|Col\.|Fn\.|Ex\.|Ln\.|@))", notes or "")), key=int):
+                    fsid = _FS_NEXT[0]
+                    _FS_NEXT[0] += 1
+                    w(f"INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT {fsid}, 'feature', f.id, {ID + int(n)} "
+                      f"FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = {lid} AND k.code = {q(code)};")
             # the feature id is not explicit: find it by layer and kind
             feature_id[code] = f"(SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id " \
                                f"WHERE f.layer_id = {lid} AND k.code = {q(code)})"
@@ -3157,6 +3289,9 @@ def generate():
                     **({"returns_value": 0} if e["name"] in NO_VALUE_FORMS else {}),
                     operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None,
                     evidence=f["ev"] or source_evidence(src))))
+                if (e["name"], f["orig"]) in SYNTAX_NOTATION:
+                    w(row("syntax_difference", dict(form_id=fid, kind="EXAMPLE" if f["orig"] in SYNTAX_EXAMPLE else "NOTATION", description=syntax_difference_note(f["orig"]),
+                                                    evidence="INFERRED")))
                 par_ids = {}
                 for name in parameter_names(f["tree"], []):
                     d = f["par"].get(name, {})
@@ -3176,6 +3311,11 @@ def generate():
                                                       notes=lim[2] if len(lim) > 2 else None,
                                                       min_inclusive=lim[3] if len(lim) > 3 else 1,
                                                       max_inclusive=lim[4] if len(lim) > 4 else 1, evidence=pev)))
+                        if pev == "MANUAL":      # the source of the limit is the source of the form that states it
+                            fsid = _FS_NEXT[0]
+                            _FS_NEXT[0] += 1
+                            w(f"INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT {fsid}, 'parameter_limit', last_insert_rowid(), "
+                              f"source_id FROM fact_source WHERE table_name = 'syntax_form' AND row_id = {fid};")
                     for value, meaning in d.get("allowed", []):
                         w(row("allowed_value", dict(parameter_id=counter["par"], value=value, meaning=meaning,
                                                     evidence=pev)))
@@ -3184,6 +3324,10 @@ def generate():
                                                   mode="TRUNCATE" if lid == L1 else "FLOOR",
                                                   notes="The result is still a real number.",
                                                   evidence="TESTED" if lid == L1 else "MANUAL")))
+                    fsid = _FS_NEXT[0]
+                    _FS_NEXT[0] += 1
+                    w(f"INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT {fsid}, 'form_conversion', last_insert_rowid(), "
+                      f"source_id FROM fact_source WHERE table_name = 'syntax_form' AND row_id = {fid};")
                 node(f["tree"], fid, None, 1, par_ids)
                 entry_par_ids.update({(k, name): pid for name, pid in par_ids.items()})
                 for code, coverage, note in f["actions"]:
@@ -3212,6 +3356,8 @@ def generate():
                                               error_code=x["code"], operation="REMOVE" if x["remove"] else "ADD",
                                               cause=x["cause"], verified=x["verified"], position=k,
                                               evidence=source_evidence(src))))
+                    if source_evidence(src) == "MANUAL":
+                        w(fact_source_stmt("entry_error", "last_insert_rowid()", src))
             for k, x in enumerate(examples, start=1):
                 w(row("example", dict(entry_id=eid, form_id=form_ids.get(x["form"] or (1 if len(form_ids) == 1 else 0)),
                                       position=k, title=x["title"], description=x["description"],
@@ -3252,6 +3398,55 @@ def generate():
     w(f"UPDATE parameter_kind SET data_type_id = {type_id['LONG']}, is_line_number = 1, minimum = 1, maximum = 99999 "
       f"WHERE firmware_id IS NOT NULL AND code = 'LINE_NUMBER' AND id BETWEEN {ID} AND {ID + 9999};")
     w("COMMIT;")
+    # Card BASIC has no keyboard: its REMOVE rows of the keys have the source of the layer (chapter IV of the manual of October 1964)
+    w(f"INSERT INTO fact_source (id, table_name, row_id, source_id, location) SELECT {ID + 62000} + (id - {ID + 3500}), 'key_code', id, "
+      f"{SRC_OCT64}, 'ch. IV' FROM key_code WHERE layer_id = {L5} AND operation = 'REMOVE';")
+
+    # The source of rows that the generator does not tie to a sentence: the source of the parent row that cites it, with no page
+    # (message of Organizzazione 2026-12-28): the source of the layer for its keywords, error messages, kinds and structures,
+    # the source of the syntax form for its parameters. One INSERT per table, ids ID+70000 and following.
+    for k, (tb, base) in enumerate((("keyword", 0), ("parameter_kind", 1000), ("error", 2000), ("variable_kind", 3000),
+                                    ("data_type", 4000), ("block_structure", 5000))):
+        for spec in LAYER_DATA:
+            w(f"INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT {ID + 70000 + base} + ROW_NUMBER() OVER (ORDER BY id) "
+              f"+ {100 * (spec['layer']['id'] - ID)}, '{tb}', id, {spec['src']} FROM {tb} "
+              f"WHERE layer_id = {spec['layer']['id']} AND evidence = 'MANUAL';")
+    w(f"INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT {ID + 76000} + ROW_NUMBER() OVER (ORDER BY p.id), 'block_structure_part', p.id, "
+      f"f.source_id FROM block_structure_part p JOIN block_structure b ON b.id = p.structure_id "
+      f"JOIN fact_source f ON f.table_name = 'block_structure' AND f.row_id = b.id WHERE p.evidence = 'MANUAL';")
+    w(f"INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT {ID + 77000} + ROW_NUMBER() OVER (ORDER BY p.id), 'parameter', p.id, "
+      f"f.source_id FROM parameter p JOIN fact_source f ON f.table_name = 'syntax_form' AND f.row_id = p.form_id WHERE p.id BETWEEN {ID} AND {ID + 99999} "
+      f"AND p.evidence = 'MANUAL';")
+    w(f"INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT {ID + 77500} + ROW_NUMBER() OVER (ORDER BY p.id), 'parameter', p.id, "
+      f"f.source_id FROM parameter p JOIN fact_source f ON f.table_name = 'firmware_command' AND f.row_id = p.firmware_command_id "
+      f"WHERE p.id BETWEEN {ID} AND {ID + 99999} AND p.evidence = 'MANUAL';")
+    # the printable characters 32-94 of the ASR-33 are the characters of the table of the 4th edition (printed page 68)
+    w(f"INSERT INTO fact_source (id, table_name, row_id, source_id, page) SELECT {ID + 78500} + ROW_NUMBER() OVER (ORDER BY id), 'character_code', id, "
+      f"{SRC_4ED}, '68' FROM character_code WHERE id BETWEEN 291000 AND 292999 AND kind = 'PRINTABLE' AND code BETWEEN 32 AND 94 "
+      f"AND evidence = 'MANUAL' AND name IS NULL;")
+    # the Teletype modules and their code firmware: the keyboard of 1963 is described by Bulletin 273B, that of 1974 by the keyboard manual
+    for k, (tb, rid, src) in enumerate((("hardware_module", 290001, SRC_TTY1963), ("hardware_module", 290002, SRC_TTYKB),
+                                        ("firmware", 290001, SRC_TTY1963), ("firmware", 290002, SRC_TTYKB))):
+        w(fact_source_stmt(tb, rid, src))
+    # the machines: the sources that the notes of each machine cite (sources with no pages: no locator)
+    for _mid, _srcs in ((GE225, (SRC_WIKI,)), (GE235, (SRC_KURTZ, SRC_DTSSWIN, SRC_HOPL)), (GE635, (SRC_HOPL,))):
+        for _s in _srcs:
+            w(fact_source_stmt("machine", _mid, _s))
+    # the line number kind of a firmware: the source of the commands of that firmware
+    w(f"INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT {ID + 79000} + ROW_NUMBER() OVER (ORDER BY pk.id), 'parameter_kind', pk.id, "
+      f"MIN(f.source_id) FROM parameter_kind pk JOIN firmware_command c ON c.firmware_id = pk.firmware_id "
+      f"JOIN fact_source f ON f.table_name = 'firmware_command' AND f.row_id = c.id WHERE pk.id BETWEEN {ID} AND {ID + 99999} "
+      f"AND pk.evidence = 'MANUAL' AND pk.firmware_id IS NOT NULL GROUP BY pk.id;")
+    # sources cited in a text with no locator (a web page, a photograph): the rows that cite them
+    for k, (tb, ids, pat, src) in enumerate((("character_code", "id BETWEEN 291000 AND 292999", "[10]", SRC_TTY33),
+                                             ("key_code", f"id BETWEEN {ID} AND {ID + 99999}", "[16]", SRC_TTYPHOTO),
+                                             ("firmware", f"id BETWEEN {ID} AND {ID + 99999}", "[13]", SRC_DTSSCMD))):
+        w(f"INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT {ID + 79500 + 100 * k} + ROW_NUMBER() OVER (ORDER BY id), "
+          f"'{tb}', id, {src} FROM {tb} WHERE {ids} AND notes LIKE '%{pat}%';")
+    # the names of the control codes come from the code tables of the standards (ASA X3.4-1963 pp. 5-6, USAS X3.4-1968 p. 7)
+    w(f"INSERT INTO fact_source (id, table_name, row_id, source_id, page) SELECT {ID + 78000} + ROW_NUMBER() OVER (ORDER BY id), 'character_code', id, "
+      f"CASE WHEN id < 292000 THEN {SRC_ASCII63} ELSE {SRC_ASCII68} END, CASE WHEN id < 292000 THEN '5-6' ELSE '7' END "
+      f"FROM character_code WHERE id BETWEEN 291000 AND 292999 AND evidence = 'MANUAL' AND name IS NOT NULL;")
     out.append("-- AFTER_LINEAGE")
     out.extend(late)
     return "\n".join(out) + "\n"

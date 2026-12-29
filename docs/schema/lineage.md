@@ -37,7 +37,7 @@ The column `dialect_code` of `lineage_node.csv` (column 11) gives `dialect.code`
 
 - `lineage_node_source` (node, source, fact EXISTENCE/YEAR/AUTHOR/PRODUCER/OTHER, page, notes; OTHER needs a note saying which fact) and `lineage_edge_source` (edge by its two ends, source, page, notes), on the shared table `source`. `lineage_node.source_note` stays as free text next to the structured sources; nodes and edges without a source get no rows (never invented).
 - CSV files (Tassonomia): `sources.csv` (code;title;author;publisher;year;kind;url;notes), `lineage_node_source.csv` (node_code;source_code;fact;page;notes), `lineage_edge_source.csv` (parent_code;child_code;source_code;page;notes). The ids of the lineage sources are 900001+ (file order; 146 rows in the database). A source already in the database can be reused through an optional column `existing_source_id` in `sources.csv` (no new row). Existing source ids used by the CSV files (1, 200001-200005, 200007-200009, 300001, 300003-300005, 300008, 300013, 400001-400003) must not change.
-- The sources of the nodes linked to a dialect stay in `entry_source` for the entries; the lineage facts (year, parent) are separate rows.
+- The sources of the nodes linked to a dialect stay in `fact_source` (table `entry`) for the entries; the lineage facts (year, parent) are separate rows.
 - Migration done by Tassonomia (2026-11-29) and continued for Telebasic, COMX and Altair: every VERIFIED node and edge has a structured source (534 node rows, 137 edge rows today). The three placeholder sources mark weak rows (`v_lineage_weak_source`).
 
 ## Site

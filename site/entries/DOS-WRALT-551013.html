@@ -6,8 +6,8 @@
 <title>DOS WRALT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -66,7 +66,7 @@
   <pre class="syntax"><span class="kw">DOS</span> <span class="lit">WRALT</span><span class="lit">,</span> <span class="lit">*</span> <span class="par">work</span><span class="lit">,</span> <span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string_array</span> <span class="meta">|</span> <span class="par">numeric_array</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 28</span></a>, p. 28:
     <code>DOS WRALT,*WN,A$(X),B$(Y),...</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
+<span class="tag warning">differs from the rebuilt syntax</span> <span class="tag" title="No explanation of the difference is recorded">not explained</span></p>
 
 
 
@@ -74,19 +74,19 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">work</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">work</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
-      <td><code>1-6</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Six text files can be open at the same time.</small><br></td>
-      <td>Work number of the text file, 1 to 6 (the manual's text says six files can be open).</td>
+      <td><code>1-6</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>Six text files can be open at the same time.</small><br></td>
+      <td>Work number of the text file, 1 to 6 (the source's text says six files can be open). <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a></td>
     </tr>
     <tr>
-      <td><code class="par">string_array</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">string_array</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>string array</td>
       <td>Whole range</td>
       <td>A string array element: the array and its size.</td>
     </tr>
     <tr>
-      <td><code class="par">numeric_array</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">numeric_array</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric array</td>
       <td>Whole range</td>
       <td>A numeric array element: the array and its size.</td>
@@ -130,51 +130,57 @@
 <table class="entry-errors">
   <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
   <tbody>
+  <tr><td>2</td>
+      <td><code>ERR CODE 2</code></td>
+      <td>On Emma 02 (battery B32, C2182): <code>DOS WRALT,*1,B(0),C(0)</code> gives ERR CODE 2. <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>62</td>
       <td><code>ERR CODE 62</code></td>
-      <td>The DOS ROM card is not present. <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The DOS ROM card is not present. <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>112</td>
       <td><code>ERR CODE 112</code></td>
-      <td>Manual message: work id. number error. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>Work id. Number error. Which commands raise it is read from the meaning of the message (not tested). On Emma 02 (battery B32, C2188): <code>DOS WRALT,*9,B(3)</code> gives ERR CODE 112. <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>114</td>
       <td><code>ERR CODE 114</code></td>
-      <td>Manual message: more than 8 arrays already exist. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>More than 8 arrays already exist. Which commands raise it is read from the meaning of the message (not tested). <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>115</td>
       <td><code>ERR CODE 115</code></td>
-      <td>Manual message: string or array variable error. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>String or array variable error. Which commands raise it is read from the meaning of the message (not tested). On Emma 02 (battery B32, C2185): <code>DOS WRALT,*1,5</code> gives ERR CODE 115. <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>118</td>
       <td><code>ERR CODE 118</code></td>
-      <td>Manual message: string exceeds record length. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>String exceeds record length. Which commands raise it is read from the meaning of the message (not tested). <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>121</td>
       <td><code>ERR CODE 121</code></td>
-      <td>The drive number is not 1 or 2, or the slash is followed by something else. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The drive number is not 1 or 2, or the slash is followed by something else. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>122</td>
       <td><code>ERR CODE 122</code></td>
-      <td>Manual message: not enough disk memory. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>Not enough disk memory. Which commands raise it is read from the meaning of the message (not tested). <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td>123</td>
+      <td><code>ERR CODE 123</code></td>
+      <td>On Emma 02 (battery B32, C2186): <code>DOS WRALT,*1,N</code> gives ERR CODE 123. <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>125</td>
       <td><code>ERR CODE 125</code></td>
-      <td>A comma is missing after the sub-command or between the arguments. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>A comma is missing after the sub-command or between the arguments. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>126</td>
       <td><code>ERR CODE 126</code></td>
-      <td>The word after DOS is not one of the sub-commands. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The word after DOS is not one of the sub-commands. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>128</td>
       <td><code>ERR CODE 128</code></td>
-      <td>A closing quotation mark of a file name is missing. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>A closing quotation mark of a file name is missing. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>133</td>
       <td><code>ERR CODE 133</code></td>
-      <td>Manual message: file name not yet opened. Which commands raise it is read from the meaning of the message (not tested). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>File name not yet opened. Which commands raise it is read from the meaning of the message (not tested). On Emma 02 (battery B32, C2175): <code>DOS WRALT</code> gives ERR CODE 133. <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>Only the size of the first array counts: if later arrays are shorter the file may be damaged.</li></ol>
+<ol class="form-notes"><li>Only the size of the first array counts: if later arrays are shorter the file may be damaged.</li><li>Battery B32 (DOS V1.4 on the expansion box, Emma 02): <code>DOS WRALT,*1,B(0),C(0)</code> gives ERR CODE 2; <code>DOS WRALT,*9,B(3)</code> gives ERR CODE 112; <code>DOS WRALT,*1,5</code> gives ERR CODE 115; <code>DOS WRALT,*1,N</code> gives ERR CODE 123; <code>DOS WRALT</code> gives ERR CODE 133; <code>PRINT X(1);X(2);X(3)</code> gives no error; written B(3),C(3), read back with RDALT into X(3),X(3): PRINT X(1);X(…; <code>PRINT Y$(1);Y$(3);X(1);X(3)</code> gives no error; A$(3) and B(3) written, read back with RDALT into Y$(3),X(3): Y$(1)=X…; <code>PRINT P</code> gives no error; GETWR gives P=12 after one array of three elements; <code>PRINT P</code> gives no error; GETWR gives P=24 after B(3),C(2); <code>DOS WRALT,*1,B(4),C(4)</code> gives ERR CODE 2; <code>DOS WRALT,*1,B(255),C(255)</code> gives ERR CODE 2; <code>RUN</code> gives no error; the program continued and printed AFTER.</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Write alternately <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">DOS</b> WRALT,*1,A$(5),B(5),C$(5)</pre>
 <pre class="dialogue"><code class="typed">DOS WRALT,*1,A$(5),B(5),C$(5)</code>
-<samp class="answer">Name 1, age 1, job 1, name 2, ...</samp></pre><figcaption>Write alternately. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>28</span></a>, p. 28.</small></figcaption>
+<samp class="answer">Name 1, age 1, job 1, name 2, ...</samp></pre><figcaption>Write alternately. <small>Source: <a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 28</span></a>, p. 28.</small></figcaption>
 </figure>
 
 <h2>Related entries</h2>
@@ -186,12 +192,12 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>28</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-6">[6]<span class="ref-tip"><b>COMX 35 DOS Technical Manual</b><br>COMX World Operations · COMX World Operations<br>p. 28</span></a></td>
       <td>COMX 35 DOS Technical Manual, COMX World Operations<br><small>Manual</small></td>
       <td>p. 28</td></tr>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-20">[20]<span class="ref-tip"><b>COMX-35 DOS controller ROM fdc.bin</b><br>COMX World Operations · Emma 02 project (data/Comx)<br>@ $D200</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-20">[20]<span class="ref-tip"><b>COMX-35 DOS controller ROM fdc.bin</b><br>COMX World Operations · Emma 02 project (data/Comx)<br>p. @ $D200 · @ $D200</span></a></td>
       <td>COMX-35 DOS controller ROM fdc.bin, COMX World Operations</td>
-      <td>p. @ $D200</td></tr>
+      <td>p. @ $D200 · @ $D200</td></tr>
   </tbody>
 </table>
 <nav class="entry-nav entry-nav-bottom entry-nav-table" aria-label="Entries of the dialects">
@@ -213,10 +219,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

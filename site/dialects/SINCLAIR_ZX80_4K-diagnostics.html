@@ -6,8 +6,8 @@
 <title>Diagnostics · Sinclair ZX80 BASIC (4K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -57,9 +57,9 @@
   <tr class=""><td><a href="#tables">Tables</a></td>
       <td class="num">2</td></tr>
   <tr class=""><td><a href="#gaps">Gaps</a></td>
-      <td class="num">9</td></tr>
+      <td class="num">10</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">462</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">463</th></tr></tfoot>
 </table>
 
 <h2 id="open-questions">Open questions <small>1</small></h2>
@@ -118,56 +118,80 @@
 <h3>Manual syntax different from the rebuilt one <small>24</small></h3>
 
 <table>
-  <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th></tr></thead>
+  <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th><th>Why</th></tr></thead>
   <tbody>
   <tr><td class="name"><a href="../entries/DIM-17.html">DIM</a></td>
-      <td><code class="syntax"><span class="kw">DIM</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span></code></td><td><code>DIM a(n)</code></td></tr>
+      <td><code class="syntax"><span class="kw">DIM</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span></code></td><td><code>DIM a(n)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/FOR-TO-14.html">FOR...TO</a></td>
-      <td><code class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span></code></td><td><code>FOR a = n TO n</code></td></tr>
+      <td><code class="syntax"><span class="kw">FOR</span> <span class="par">var</span> <span class="kw">=</span> <span class="par">start</span> <span class="kw">TO</span> <span class="par">limit</span></code></td><td><code>FOR a = n TO n</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/GO-SUB-12.html">GO SUB</a></td>
-      <td><code class="syntax"><span class="kw">GO SUB</span> <span class="par">line</span></code></td><td><code>GO SUB n</code></td></tr>
+      <td><code class="syntax"><span class="kw">GO SUB</span> <span class="par">line</span></code></td><td><code>GO SUB n</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/GO-TO-11.html">GO TO</a></td>
-      <td><code class="syntax"><span class="kw">GO TO</span> <span class="par">line</span></code></td><td><code>GO TO n</code></td></tr>
+      <td><code class="syntax"><span class="kw">GO TO</span> <span class="par">line</span></code></td><td><code>GO TO n</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/IF-THEN-10.html">IF...THEN</a></td>
-      <td><code class="syntax"><span class="kw">IF</span> <span class="par">condition</span> <span class="kw">THEN</span> <span class="par">statement</span></code></td><td><code>IF n THEN statement</code></td></tr>
+      <td><code class="syntax"><span class="kw">IF</span> <span class="par">condition</span> <span class="kw">THEN</span> <span class="par">statement</span></code></td><td><code>IF n THEN statement</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/INPUT-9.html">INPUT</a></td>
-      <td><code class="syntax"><span class="kw">INPUT</span> <span class="par">variable</span></code></td><td><code>INPUT dest</code></td></tr>
+      <td><code class="syntax"><span class="kw">INPUT</span> <span class="par">variable</span></code></td><td><code>INPUT dest</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/LIST-1.html">LIST</a></td>
-      <td><code class="syntax"><span class="kw">LIST</span> <span class="meta">[</span><span class="par">line</span><span class="meta">]</span></code></td><td><code>LIST n</code></td></tr>
+      <td><code class="syntax"><span class="kw">LIST</span> <span class="meta">[</span><span class="par">line</span><span class="meta">]</span></code></td><td><code>LIST n</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/NEXT-15.html">NEXT</a></td>
-      <td><code class="syntax"><span class="kw">NEXT</span> <span class="par">var</span></code></td><td><code>NEXT a</code></td></tr>
+      <td><code class="syntax"><span class="kw">NEXT</span> <span class="par">var</span></code></td><td><code>NEXT a</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/POKE-20.html">POKE</a></td>
-      <td><code class="syntax"><span class="kw">POKE</span> <span class="par">address</span><span class="kw">,</span><span class="par">value</span></code></td><td><code>POKE n,n</code></td></tr>
+      <td><code class="syntax"><span class="kw">POKE</span> <span class="par">address</span><span class="kw">,</span><span class="par">value</span></code></td><td><code>POKE n,n</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/PRINT-8.html">PRINT</a></td>
-      <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="par">item</span><span class="meta">]</span><span class="meta">[</span><span class="meta">&lt;</span><span class="kw">;</span> <span class="meta">|</span> <span class="kw">,</span><span class="meta">&gt;</span><span class="meta">[</span><span class="par">item</span><span class="meta">]</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>PRINT &lt;list&gt;</code></td></tr>
+      <td><code class="syntax"><span class="kw">PRINT</span> <span class="meta">[</span><span class="par">item</span><span class="meta">]</span><span class="meta">[</span><span class="meta">&lt;</span><span class="kw">;</span> <span class="meta">|</span> <span class="kw">,</span><span class="meta">&gt;</span><span class="meta">[</span><span class="par">item</span><span class="meta">]</span><span class="meta">]</span><span class="meta">...</span></code></td><td><code>PRINT &lt;list&gt;</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/RANDOMISE-21.html">RANDOMISE</a></td>
-      <td><code class="syntax"><span class="kw">RANDOMISE</span> <span class="meta">[</span><span class="par">seed</span><span class="meta">]</span></code></td><td><code>RANDOMISE n</code></td></tr>
+      <td><code class="syntax"><span class="kw">RANDOMISE</span> <span class="meta">[</span><span class="par">seed</span><span class="meta">]</span></code></td><td><code>RANDOMISE n</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/REM-22.html">REM</a></td>
-      <td><code class="syntax"><span class="kw">REM</span> <span class="meta">[</span><span class="par">text</span><span class="meta">]</span></code></td><td><code>REM any text</code></td></tr>
+      <td><code class="syntax"><span class="kw">REM</span> <span class="meta">[</span><span class="par">text</span><span class="meta">]</span></code></td><td><code>REM any text</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/RUN-2.html">RUN</a></td>
-      <td><code class="syntax"><span class="kw">RUN</span> <span class="meta">[</span><span class="par">line</span><span class="meta">]</span></code></td><td><code>RUN n</code></td></tr>
+      <td><code class="syntax"><span class="kw">RUN</span> <span class="meta">[</span><span class="par">line</span><span class="meta">]</span></code></td><td><code>RUN n</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/ABS-23.html">ABS</a></td>
-      <td><code class="syntax"><span class="kw">ABS</span><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td><td><code>ABS(n)</code></td></tr>
+      <td><code class="syntax"><span class="kw">ABS</span><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td><td><code>ABS(n)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/CHRS-24.html">CHR$</a></td>
-      <td><code class="syntax"><span class="kw">CHR$</span><span class="kw">(</span><span class="par">code</span><span class="kw">)</span></code></td><td><code>CHR$(n)</code></td></tr>
+      <td><code class="syntax"><span class="kw">CHR$</span><span class="kw">(</span><span class="par">code</span><span class="kw">)</span></code></td><td><code>CHR$(n)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/CODE-25.html">CODE</a></td>
-      <td><code class="syntax"><span class="kw">CODE</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>CODE(s)</code></td></tr>
+      <td><code class="syntax"><span class="kw">CODE</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>CODE(s)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/PEEK-26.html">PEEK</a></td>
-      <td><code class="syntax"><span class="kw">PEEK</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>PEEK(n)</code></td></tr>
+      <td><code class="syntax"><span class="kw">PEEK</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>PEEK(n)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/RND-27.html">RND</a></td>
-      <td><code class="syntax"><span class="kw">RND</span><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td><td><code>RND(n)</code></td></tr>
+      <td><code class="syntax"><span class="kw">RND</span><span class="kw">(</span><span class="par">expr</span><span class="kw">)</span></code></td><td><code>RND(n)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/STRS-28.html">STR$</a></td>
-      <td><code class="syntax"><span class="kw">STR$</span><span class="kw">(</span><span class="par">number</span><span class="kw">)</span></code></td><td><code>STR$(n)</code></td></tr>
+      <td><code class="syntax"><span class="kw">STR$</span><span class="kw">(</span><span class="par">number</span><span class="kw">)</span></code></td><td><code>STR$(n)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/TLS-29.html">TL$</a></td>
-      <td><code class="syntax"><span class="kw">TL$</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>TL$(s)</code></td></tr>
+      <td><code class="syntax"><span class="kw">TL$</span><span class="kw">(</span><span class="par">string</span><span class="kw">)</span></code></td><td><code>TL$(s)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/USR-30.html">USR</a></td>
-      <td><code class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>USR(n)</code></td></tr>
+      <td><code class="syntax"><span class="kw">USR</span><span class="kw">(</span><span class="par">address</span><span class="kw">)</span></code></td><td><code>USR(n)</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/lt-38.html">&lt;</a> <small>(Between strings)</small></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></code></td><td><code>s&lt;s</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&lt;</span> <span class="par">right</span></code></td><td><code>s&lt;s</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/eq-36.html">=</a> <small>(Between strings)</small></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>s=s</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">=</span> <span class="par">right</span></code></td><td><code>s=s</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr><td class="name"><a href="../entries/gt-37.html">&gt;</a> <small>(Between strings)</small></td>
-      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;</span> <span class="par">right</span></code></td><td><code>s&gt;s</code></td></tr>
+      <td><code class="syntax"><span class="par">left</span> <span class="kw">&gt;</span> <span class="par">right</span></code></td><td><code>s&gt;s</code></td>
+      <td><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   </tbody>
 </table>
 <h3>Forms without the manual's syntax <small>14</small></h3>
@@ -407,7 +431,7 @@
 
 <table>
   <thead><tr><th>Section</th><th>Feature</th><th>Answer</th></tr></thead>
-  <tbody><tr><td><small>Arrays</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">DIM requirement of arrays</a></td><td><code>ALWAYS</code></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Maximum array dimensions</a></td><td><code>1</code></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>DYNAMIC</code> <small>The empty string is allowed; there is no DIM for strings.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">String terminator character</a></td><td><code>Code 1</code> <small>The empty string is just the terminator. <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a></small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Strings as arrays of characters</a></td><td><code>NO</code></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>NONE</code> <small>Only <code>=</code>, <code>&gt;</code> and <code>&lt;</code> exist. <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a></small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>NOT_APPLICABLE</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Type of a simple numeric variable at start</a></td><td><code>INTEGER_16</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Declaring the type of the variables</a></td><td><code>NONE</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Operations between different numeric types</a></td><td><code>NOT_APPLICABLE</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Scalars, arrays and user functions share the name space</a></td><td><code>NO</code> <small>An array can have the same name as a variable: they are different variables.</small></td></tr></tbody>
+  <tbody><tr><td><small>Arrays</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">DIM requirement of arrays</a></td><td><code>ALWAYS</code></td></tr><tr><td><small>Arrays</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Maximum array dimensions</a></td><td><code>1</code></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How string variables are stored</a></td><td><code>DYNAMIC</code> <small>The empty string is allowed; there is no DIM for strings.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">String terminator character</a></td><td><code>Code 1</code> <small>The empty string is just the terminator.</small></td></tr><tr><td><small>Strings</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Strings as arrays of characters</a></td><td><code>NO</code></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">How &lt;=, &gt;= and &lt;&gt; are written</a></td><td><code>NONE</code> <small>Only <code>=</code>, <code>&gt;</code> and <code>&lt;</code> exist.</small></td></tr><tr><td><small>Operators</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</a></td><td><code>NOT_APPLICABLE</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Type of a simple numeric variable at start</a></td><td><code>INTEGER_16</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Declaring the type of the variables</a></td><td><code>NONE</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Operations between different numeric types</a></td><td><code>NOT_APPLICABLE</code></td></tr><tr><td><small>Variable types</small></td><td><a href="../dialects/SINCLAIR_ZX80_4K.html#features">Scalars, arrays and user functions share the name space</a></td><td><code>NO</code> <small>An array can have the same name as a variable: they are different variables.</small></td></tr></tbody>
 </table>
 
 <h2 id="tables">Tables <small>2</small></h2>
@@ -416,13 +440,13 @@
 <table>
   <thead><tr><th>Table</th><th>Of</th><th>State</th><th>Notes</th></tr></thead>
   <tbody><tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#tables">Keyboard codes</a></td><td>Sinclair ZX80 BASIC (4K)</td>
-      <td><span class="tag warning">partial</span></td><td>The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (MAIN-KEYS of the ROM listing <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002</span></a>), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered.</td></tr><tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#tables">Editing</a></td><td>Sinclair ZX80 BASIC (4K)</td>
-      <td><span class="tag warning">partial</span></td><td>Find, replace, copy, undo and deletion of a whole line with one key are not found in the sources: to verify with tests. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980</span></a></td></tr></tbody>
+      <td><span class="tag warning">partial</span></td><td>The ZX80 BASIC has no INKEY$: the codes are those the editor receives from the keyboard routine (table MAIN-KEYS of the ROM listing), entered for the whole keyboard: planes K mode, L mode and SHIFT and the position in the matrix. The unshifted key codes of the other planes and the way a program can read the keys (the routine at $013F, or IN on port $FE) are not entered. <a class="ref" href="../machines/ZX80.html#source-2">[2]<span class="ref-tip"><b>An Assembly Listing of the ROM of the Sinclair ZX80</b><br>Geoff Wearmouth · 2002<br>@ $006C</span></a></td></tr><tr><td><a href="../dialects/SINCLAIR_ZX80_4K.html#tables">Editing</a></td><td>Sinclair ZX80 BASIC (4K)</td>
+      <td><span class="tag warning">partial</span></td><td>Find, replace, copy, undo and deletion of a whole line with one key are not found in the sources: to verify with tests.</td></tr></tbody>
 </table>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>9</small></h2>
+<h2 id="gaps">Gaps <small>10</small></h2>
 <h3>Parameters without description <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Forms without actions <small>0</small></h3>
@@ -444,6 +468,16 @@
 <p class="nothing">Nothing left</p>
 <h3>Problems of the block structures <small>0</small></h3>
 <p class="nothing">Nothing left</p>
+<h3>Primary and secondary codes <small>1</small></h3>
+<p class="note">Screen codes that several character codes print (a screen code printed by one code is not listed). The primary is the code that a key alone gives, else the one with the fewest modifiers; the others are secondary (rule A62).</p>
+<h4>Several codes typed by a key alone <small>0</small></h4>
+<p class="nothing">Nothing left</p>
+<h4>Primary without a key <small>0</small></h4>
+<p class="nothing">Nothing left</p>
+<h4>Secondary with a key <small>1</small></h4>
+<ul><li>Sinclair ZX80: screen code 15 <small>printed by 15, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 120, 121, 122, 123, 124, 125, 126, 127, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 241, 242, 245, 255</small></li></ul>
+<h4>No key gives it <small>0</small></h4>
+<p class="note">Information only: several codes print the screen code and no key gives any of them (folded codes, codes reached by POKE or from a program). There is no primary.</p>
 <h3>Keywords without token <small>8</small></h3>
 
 <p class="diag-list"><a class="kw" href="../entries/ABS-23.html">ABS</a> · <a class="kw" href="../entries/CHRS-24.html">CHR$</a> · <a class="kw" href="../entries/CODE-25.html">CODE</a> · <a class="kw" href="../entries/PEEK-26.html">PEEK</a> · <a class="kw" href="../entries/RND-27.html">RND</a> · <a class="kw" href="../entries/STRS-28.html">STR$</a> · <a class="kw" href="../entries/TLS-29.html">TL$</a> · <a class="kw" href="../entries/USR-30.html">USR</a></p><h3>Variable types without name length <small>0</small></h3>
@@ -482,9 +516,9 @@
 </table>
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 </body>
 </html>

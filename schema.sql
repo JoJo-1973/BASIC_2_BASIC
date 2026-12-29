@@ -57,7 +57,12 @@ CREATE TABLE machine (
     -- is not documented)'). NULL = nothing to say. English, plain words.
     keyboard_description TEXT,
     notes         TEXT,
+    -- Block of ids of the sources this system's rows cite, only when it is not the block of the system's own ids
+    -- (e.g. a system whose rows are in block 0 but whose sources are in block 100000; NULL = the block of the id). Used by
+    -- tools/refs.py and build_site.py to read '[N]' in a text.
+    source_block  INTEGER CHECK (source_block IS NULL OR source_block >= 0 AND source_block % 100000 = 0),
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     CHECK (video_kind IS NOT NULL AND video_kind <> 'NONE' OR (video_graphics IS NULL AND video_provided IS NULL)),
     CHECK (video_kind IS NULL OR video_kind <> 'TELEPRINTER' OR video_graphics IS NULL OR video_graphics = 'TEXT_ONLY')
 ) STRICT;
@@ -74,6 +79,7 @@ CREATE TABLE machine_peripheral (
     -- installed on the same machine (trigger below).
     hardware_module_id INTEGER REFERENCES hardware_module(id),
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     CHECK (kind <> 'OTHER' OR name IS NOT NULL)
 ) STRICT;
 CREATE UNIQUE INDEX ux_machine_peripheral ON machine_peripheral(machine_id, kind, provided, COALESCE(name, ''));
@@ -94,9 +100,6 @@ CREATE TABLE hardware_module (
     hardware_id  INTEGER CHECK (hardware_id >= 0),-- id read from the hardware (the byte $C001 of the COMX cards); NULL = none or not known
     description  TEXT,                            -- Markdown: what it is and does, a few lines
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    source_id    INTEGER REFERENCES source(id),
-    page         TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     notes        TEXT                             -- Markdown
 ) STRICT;
 
@@ -116,6 +119,7 @@ CREATE TABLE machine_hardware_module (
     connects_to_id      INTEGER REFERENCES hardware_module(id),
     notes               TEXT,                     -- differences of this machine (for a module shared by several machines)
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (machine_id, hardware_module_id),
     FOREIGN KEY (machine_id, connects_to_id) REFERENCES machine_hardware_module(machine_id, hardware_module_id),
     CHECK (connects_to_id IS NULL OR connects_to_id <> hardware_module_id),
@@ -142,7 +146,8 @@ CREATE TABLE dialect (
     author      TEXT,                                 -- DEPRECATED (user decision 2026-12-27): the parties come from the genealogy node (v_dialect_party); the column goes when v_dialect_party_gap is empty
     year        INTEGER,
     description TEXT,                             -- 1-2 English sentences ending with a full stop: what, machine, year, what distinguishes it (header of the dialect page)
-    notes       TEXT                              -- informative notes (shown as Notes), never work notes
+    notes       TEXT,                             -- informative notes (shown as Notes), never work notes
+    source_block INTEGER CHECK (source_block IS NULL OR source_block >= 0 AND source_block % 100000 = 0)   -- as machine.source_block
 ) STRICT;
 
 CREATE TABLE machine_dialect (
@@ -153,6 +158,7 @@ CREATE TABLE machine_dialect (
     is_default  INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0,1)),
     notes       TEXT,
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (machine_id, dialect_id)
 ) STRICT;
 
@@ -166,6 +172,12 @@ CREATE TABLE layer (
     -- The module whose effect on the language this layer is (DOS of a drive, 80-column card...); NULL = not a
     -- module's. A module can have no layer (a printer that adds no statement) and a layer can have no module.
     hardware_module_id INTEGER REFERENCES hardware_module(id),
+    -- How the site names a control code of this layer that has no name in the source (user decision 2026-12-27, closed list:
+    -- a new convention is a decision, then a new value). ASCII_ABBREVIATION = the standard ASCII abbreviation (EOT, DC1);
+    -- CONTROL_LETTER = codes 1-26 shown as CTRL + A..Z (Commodore); NONE = 'unnamed'. NULL = not stated: it behaves as
+    -- ASCII_ABBREVIATION on machines with an ASCII encoding, as NONE otherwise. For a dialect the value of the topmost layer of
+    -- its stack that states one holds.
+    control_name_fallback TEXT CHECK (control_name_fallback IN ('ASCII_ABBREVIATION','CONTROL_LETTER','NONE')),
     notes       TEXT
 ) STRICT;
 
@@ -269,7 +281,8 @@ CREATE TABLE source (
     author      TEXT,
     publisher   TEXT,
     year        INTEGER,
-    kind        TEXT,                             -- 'MANUAL', 'BOOK', 'MAGAZINE', 'WEB'
+    -- Closed list (user decision 2026-12-27), mandatory since 2026-12-28 (every source states its kind). A new kind is a decision.
+    kind        TEXT    NOT NULL CHECK (kind IN ('MANUAL','BOOK','MAGAZINE','WEB','IMAGE','LISTING','OTHER')),
     url         TEXT,
     notes       TEXT
 ) STRICT;
@@ -344,6 +357,7 @@ CREATE TABLE data_type (
     -- must be empty (a variable kind that the declaration excludes).
     variable_use   TEXT    NOT NULL DEFAULT 'SCALAR_AND_INDEXED' CHECK (variable_use IN ('SCALAR_AND_INDEXED','SCALAR_ONLY','NONE')),
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (layer_id, code)
 ) STRICT;
 
@@ -376,6 +390,7 @@ CREATE TABLE variable_kind (
     -- v_variable_kind_role_problem; OTHER = another specialized kind.
     role           TEXT    NOT NULL DEFAULT 'GENERAL' CHECK (role IN ('GENERAL','LOOP_CONTROL','FORMAL_PARAMETER','USER_FUNCTION','OTHER')),
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (layer_id, code)
 ) STRICT;
 
@@ -398,7 +413,8 @@ CREATE TABLE type_declaration (
     reset_by        TEXT,                                           -- what puts the declarations back: 'NEW', 'CLEAR, RUN', ...
     must_end_line   INTEGER NOT NULL DEFAULT 0 CHECK (must_end_line IN (0,1)),   -- nothing may follow it on the line
     notes           TEXT,
-    evidence        TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED'))
+    evidence        TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1))   -- 0 = to be verified; only the user sets 1
 ) STRICT;
 
 -- Variables in memory: the fields of each variable type, in order.
@@ -416,6 +432,7 @@ CREATE TABLE variable_layout_field (
     byte_order        TEXT    CHECK (byte_order IN ('BIG','LITTLE')),
     description       TEXT,
     evidence          TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (variable_kind_id, layout, position)
 ) STRICT;
 
@@ -429,6 +446,7 @@ CREATE TABLE memory_area (
     epilogue      TEXT,
     notes         TEXT,
     evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     operation     TEXT    NOT NULL DEFAULT 'ADD'
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES memory_area(id),
@@ -455,6 +473,7 @@ CREATE TABLE memory_pointer (
     variable_kind_id INTEGER REFERENCES variable_kind(id),
     notes            TEXT,
     evidence         TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     operation        TEXT    NOT NULL DEFAULT 'ADD'
                      CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id     INTEGER REFERENCES memory_pointer(id),
@@ -649,6 +668,7 @@ CREATE TABLE firmware_error_command (
     firmware_command_id  INTEGER NOT NULL,
     notes                TEXT,                    -- Markdown: when the command gives it (only what the error row does not say)
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (error_id, firmware_command_id),
     FOREIGN KEY (error_id, firmware_id) REFERENCES error(id, firmware_id) ON DELETE CASCADE,
     FOREIGN KEY (firmware_command_id, firmware_id) REFERENCES firmware_command(id, firmware_id) ON DELETE CASCADE
@@ -706,7 +726,13 @@ CREATE TABLE character_code (
     screen_code   INTEGER,                            -- code written in the screen map (table screen_code)
     -- Intrinsic attributes: table code_attribute (closed list attribute_kind).
     action        TEXT,                               -- for CONTROL
+    -- Names of a control code (user decision 2026-12-27, rule A53 of the site). `name` = the SHORT designation as the source
+    -- writes it (PETSCII: WHT, CRSR DOWN, RVS ON, HOME, DEL, RETURN, CLR), one spelling per machine; when the source has no
+    -- official short one, its long name (then full_name is NULL). `full_name` = the long name that goes with a short one
+    -- ('Clear screen' for CLR); the site shows it in the popup. A code with no name in the source stays NULL: the site names
+    -- it by layer.control_name_fallback. Never an invented label.
     name          TEXT,
+    full_name     TEXT,
     notes         TEXT,
     evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     operation     TEXT    NOT NULL DEFAULT 'ADD'
@@ -735,6 +761,62 @@ CREATE UNIQUE INDEX ux_character_code_mode ON character_code(layer_id, code, mod
 CREATE UNIQUE INDEX ux_character_code_fw_all  ON character_code(firmware_id, code) WHERE mode_id IS NULL AND firmware_id IS NOT NULL;
 CREATE UNIQUE INDEX ux_character_code_fw_mode ON character_code(firmware_id, code, mode_id) WHERE mode_id IS NOT NULL AND firmware_id IS NOT NULL;
 
+-- Keyboards of a machine (user decision 2026-12-28): a machine can have several (Replica 1: the Apple II keyboard and a PS/2
+-- keyboard; later localised keyboards). Same pattern as `charset`: a keyboard with base_keyboard_id is a VARIANT for the same
+-- layout (localised keycaps, language/country) and holds ONLY the keys that differ; the others are inherited (v_effective_key).
+-- A different layout (Apple II / PS/2, ISO / ANSI) is a keyboard of its own, with no base. A key row with keyboard_id NULL
+-- belongs to the only keyboard of the machine (no row here needed for a machine with one keyboard).
+CREATE TABLE keyboard (
+    id               INTEGER PRIMARY KEY,
+    machine_id       INTEGER NOT NULL REFERENCES machine(id) ON DELETE CASCADE,
+    code             TEXT    NOT NULL CHECK (code GLOB '[A-Z]*' AND code NOT GLOB '*[^A-Z0-9_]*'),   -- 'APPLE2', 'PS2'
+    name             TEXT    NOT NULL,                  -- 'Apple II keyboard', 'PS/2 keyboard'
+    base_keyboard_id INTEGER REFERENCES keyboard(id),   -- same layout it inherits from
+    variant_kind     TEXT    CHECK (variant_kind IN ('NATIONAL','REVISION')),
+    -- Localisation of the keycaps (as charset): ISO 639-1 language and ISO 3166-1 country; NULL = none stated.
+    language         TEXT    CHECK (language IS NULL OR (length(language) = 2 AND language NOT GLOB '*[^a-z]*')),
+    country          TEXT    CHECK (country IS NULL OR (length(country) = 2 AND country NOT GLOB '*[^A-Z]*')),
+    -- The character set whose characters the keys give or whose legends are printed (a localised keyboard goes with the
+    -- localised set); NULL = not tied to one.
+    charset_id       INTEGER REFERENCES charset(id),
+    -- Meaning of key_code.hw_code of this keyboard: MATRIX (hw_x/hw_y, no hw_code), PORT_CODE (a value read from a port or
+    -- register), PS2_SET2 (scan code of the PS/2 set 2; the E0 prefix is written as the high byte: $E075 = Up). NULL = not stated.
+    hw_encoding      TEXT    CHECK (hw_encoding IN ('MATRIX','PORT_CODE','PS2_SET2')),
+    -- Format in which the documentation of the machine writes the hardware codes of this keyboard (the C64 key number in
+    -- decimal, PS/2 scan codes in hexadecimal); the site writes them so. NULL = not stated (the site writes hexadecimal).
+    hw_code_format   TEXT    CHECK (hw_code_format IN ('HEX','DEC')),
+    -- Meaning of hw_x and hw_y when the documentation names the lines otherwise than column and row (the X and Y lines of the
+    -- MM5740 encoder of the Apple-1); NULL = X is the column and Y the row of the key matrix.
+    hw_xy_notes      TEXT,
+    is_default       INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0,1)),   -- the one the site shows first
+    description      TEXT,                              -- one short sentence under the title of its panel
+    notes            TEXT,
+    evidence         TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified         INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
+    -- Where the scheme of THIS keyboard (layout_x, layout_y) comes from, as key_position_evidence does for the only keyboard of a
+    -- machine (a keyboard of this table uses these columns, not that table).
+    layout_evidence  TEXT    CHECK (layout_evidence IN ('MATRIX','PHOTO','DIAGRAM')),
+    layout_notes     TEXT,
+    UNIQUE (machine_id, code),
+    CHECK (base_keyboard_id IS NULL OR base_keyboard_id <> id),
+    CHECK (base_keyboard_id IS NOT NULL OR variant_kind IS NULL)
+) STRICT;
+
+-- What the keyboard hardware gives when no key is pressed (user decision 2026-12-29; the site shows it under the drawing of the
+-- keyboard): one row per keyboard, with its own evidence and verified. VALUE = a defined value is read (C64: $40 left by the
+-- KERNAL scan in $CB; ZX80: $1F, the five column lines high); SILENT = nothing is sent or signalled (Apple-1 strobe not asserted;
+-- PS/2: no code while no key is down). No row = not documented, no note is drawn. Source: fact_source ('keyboard_no_key', id).
+CREATE TABLE keyboard_no_key (
+    id          INTEGER PRIMARY KEY,
+    keyboard_id INTEGER NOT NULL UNIQUE REFERENCES keyboard(id) ON DELETE CASCADE,
+    kind        TEXT    NOT NULL CHECK (kind IN ('VALUE','SILENT')),
+    value       INTEGER CHECK (value >= 0),           -- only for VALUE
+    notes       TEXT,                                 -- how it is signalled or read, English, plain words
+    evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified    INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
+    CHECK ((kind = 'VALUE') = (value IS NOT NULL))
+) STRICT;
+
 -- Keyboard codes (DIALECT scope): the code the BASIC gives for a key, also
 -- for keys without a character code (PgUp, NumLock with INKEY in GW-BASIC or
 -- BBC BASIC), and the keyword a key enters (ZX80 K mode).
@@ -744,6 +826,7 @@ CREATE TABLE key_code (
     verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     layer_id      INTEGER NOT NULL REFERENCES layer(id),
     machine_id    INTEGER REFERENCES machine(id),     -- NULL = all machines
+    keyboard_id   INTEGER REFERENCES keyboard(id),    -- NULL = the only keyboard of the machine; else it must be a keyboard of the machine (v_key_keyboard_problem)
     key           TEXT    NOT NULL,                   -- key label: 'A', 'PgUp', 'NEWLINE'
     -- Keyboard plane of the row; NULL = unmodified. The legends of the modifier keys as PRINTED on the keys (CNTL on the COMX-35,
     -- CTRL elsewhere), joined by ' + ' (the site makes one grid per distinct value); each part is the `key` of a modifier key
@@ -818,6 +901,7 @@ CREATE TABLE key_read_method (
     text        TEXT    NOT NULL,                                                                  -- 'INPUT', 'KEY', 'PEEK(-12272)'
     notes       TEXT,
     evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the way is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (machine_id, code)
 ) STRICT;
 
@@ -835,9 +919,7 @@ CREATE TABLE key_code_read (
 CREATE TABLE key_position_evidence (
     machine_id  INTEGER PRIMARY KEY REFERENCES machine(id) ON DELETE CASCADE,
     evidence    TEXT    NOT NULL CHECK (evidence IN ('MATRIX','PHOTO','DIAGRAM')),
-    source_id   INTEGER REFERENCES source(id),
-    page        TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     notes       TEXT
 ) STRICT;
 
@@ -856,8 +938,12 @@ CREATE TABLE card_code (
     punches       TEXT,                               -- '5-8', '12-1'
     value         INTEGER CHECK (value >= 0),         -- value read by the card reader
     char_code     INTEGER CHECK (char_code >= 0),
+    -- BCD memory code of the character (GE-235: two octal digits as the manual prints them, '00' to '76'); NULL = not stated.
+    -- Text, not a number: the notation is octal and a digit string cannot be read as decimal by mistake.
+    bcd_code      TEXT    CHECK (bcd_code IS NULL OR (length(bcd_code) = 2 AND bcd_code NOT GLOB '*[^0-7]*')),
     notes         TEXT,
     evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified      INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     operation     TEXT    NOT NULL DEFAULT 'ADD'
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES card_code(id)
@@ -895,6 +981,7 @@ CREATE TABLE musical_note (
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES musical_note(id),
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     CHECK (note NOT GLOB '?b*'),                      -- sharps only (C#): the flats (Db) are derived by the site
     CHECK ((frequency_pal_hz IS NULL) = (frequency_ntsc_hz IS NULL)),
     CHECK (frequency_hz IS NULL OR frequency_pal_hz IS NULL),
@@ -924,6 +1011,7 @@ CREATE TABLE program_layout_field (
     byte_order    TEXT    CHECK (byte_order IN ('BIG','LITTLE')),
     description   TEXT,
     evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     operation     TEXT    NOT NULL DEFAULT 'ADD'
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES program_layout_field(id),
@@ -967,9 +1055,7 @@ CREATE TABLE color_space (
     pattern     TEXT    CHECK (pattern NOT GLOB '*[^RGBYCIX]*'),   -- R G B; other letters for other components (luminance...)
     rule        TEXT    NOT NULL,
     evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    source_id   INTEGER REFERENCES source(id),
-    page        TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     notes       TEXT,
     UNIQUE (machine_id, code)
 ) STRICT;
@@ -989,8 +1075,11 @@ CREATE TABLE charset (
     name             TEXT    NOT NULL,
     base_charset_id  INTEGER REFERENCES charset(id),   -- set it inherits from
     -- NATIONAL: a variant for a language; REVISION: another revision of the ROM that differs by a few glyphs
-    -- (language NULL; a chain of revisions is allowed: V1.04 based on V1.01 based on V1.00). NULL = a set of its own.
-    variant_kind     TEXT    CHECK (variant_kind IN ('NATIONAL','REVISION')),
+    -- (language NULL; a chain of revisions is allowed: V1.04 based on V1.01 based on V1.00); ATTRIBUTE: the same shapes drawn
+    -- another way when an attribute or control code of the machine says so (teletext separated against contiguous mosaics,
+    -- selected by codes 25/26: `selection` says how), language NULL; the site draws both versions of a glyph side by side.
+    -- NULL = a set of its own.
+    variant_kind     TEXT    CHECK (variant_kind IN ('NATIONAL','REVISION','ATTRIBUTE')),
     -- Localisation: ISO 639-1 language (two lowercase letters: 'it', 'de', 'fr', 'es') and, if the set depends on the
     -- country the machine was sold in, ISO 3166-1 alpha-2 country (two capitals: 'GB', 'US', 'DE'); NULL = none.
     language         TEXT    CHECK (language IS NULL OR (length(language) = 2 AND language NOT GLOB '*[^a-z]*')),
@@ -1068,6 +1157,7 @@ CREATE TABLE glyph (
     name        TEXT,
     notes       TEXT,
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (charset_id, code),
     CHECK (source <> 'ROM' OR generator IS NULL),
     CHECK (no_unicode = 0 OR (unicode IS NULL AND unicode_name IS NULL)),
@@ -1227,9 +1317,6 @@ CREATE TABLE palette (
     context     TEXT    CHECK (context IN ('OUTPUT','KEYBOARD_ECHO')),   -- who writes the character (NULL = any)
     entry_id    INTEGER REFERENCES entry(id),     -- the entry (statement) that selects it, if one does
     evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    source_id   INTEGER REFERENCES source(id),
-    page        TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     notes       TEXT,
     UNIQUE (machine_id, code),
     CHECK ((scope = 'DIALECT') = (layer_id IS NOT NULL)),
@@ -1275,6 +1362,7 @@ CREATE TABLE palette_entry (
     attribute_effect TEXT,                        -- what the attributes (BRIGHT, CTONE, ...) do to this index, in words
     notes       TEXT,
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (palette_id, idx)
 ) STRICT;
 
@@ -1301,6 +1389,7 @@ CREATE TABLE palette_selector (
     color_index  INTEGER NOT NULL,
     notes        TEXT,
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (entry_id, value, palette_id),
     FOREIGN KEY (palette_id, color_index) REFERENCES palette_entry(palette_id, idx)
 ) STRICT;
@@ -1373,9 +1462,6 @@ CREATE TABLE syntax_form (
     title                 TEXT,                   -- 'Arc', 'Filled box'
     description           TEXT,
     original_syntax       TEXT,                   -- as written in the manual
-    source_id             INTEGER REFERENCES source(id),
-    page                  TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     -- returned value (functions, operators, system variables)
     -- 0 = the function produces an effect (output, cursor movement: TAB, SPC) and returns no value: the site writes
     -- "Returns: no value"; return_type_id and return_min/max must then be empty (view v_returns_value_problem).
@@ -1396,6 +1482,24 @@ CREATE TABLE syntax_form (
     operator_class_id     INTEGER REFERENCES operator_class(id),
     evidence              TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     UNIQUE (entry_id, position)
+) STRICT;
+
+-- Why the syntax of the manual (syntax_form.original_syntax) differs from the one rebuilt from the tree (user decision 2026-12-28):
+-- one row per form that has an explanation, with its own evidence and verified. The comparison itself is made by the site; this
+-- table holds what is known about the difference and how it is known (a reading of the manual: MANUAL; a run on the reference
+-- machine: TESTED; a deduction: INFERRED). Source of the row: fact_source ('syntax_difference', id) or `[N] locator` in the text.
+CREATE TABLE syntax_difference (
+    id          INTEGER PRIMARY KEY,
+    form_id     INTEGER NOT NULL UNIQUE REFERENCES syntax_form(id) ON DELETE CASCADE,
+    -- MANUAL_ERROR: the manual is wrong (the machine does otherwise); MANUAL_OMISSION: the manual leaves out something the
+    -- machine accepts; NOTATION: same syntax written in another notation; VERSION: the manual describes another version of
+    -- the dialect or ROM; EXAMPLE: the manual prints a worked example or a typical statement where the rebuilt syntax names the
+    -- parts (the manual column is not a syntax); OTHER: say it in the description (a case that needs OTHER often means the list
+    -- should grow: tell Organizzazione del database).
+    kind        TEXT    NOT NULL CHECK (kind IN ('MANUAL_ERROR','MANUAL_OMISSION','NOTATION','VERSION','EXAMPLE','OTHER')),
+    description TEXT    NOT NULL,               -- English, plain words: what differs and what the machine does (a test case id if tested)
+    evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified    INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1))   -- 0 = to be verified; only the user sets 1
 ) STRICT;
 
 -- Reusable sub-grammars (e.g. the coordinate pair of BASIC 7.0).
@@ -1462,6 +1566,7 @@ CREATE TABLE control_structure_field (
     byte_order           TEXT    CHECK (byte_order IN ('BIG','LITTLE')),
     description          TEXT,
     evidence             TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (control_structure_id, position)
 ) STRICT;
 
@@ -1572,6 +1677,7 @@ CREATE TABLE parameter_kind (
                       CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id      INTEGER REFERENCES parameter_kind(id),
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (layer_id, code),
     UNIQUE (firmware_id, code),
     CHECK ((layer_id IS NULL) <> (firmware_id IS NULL)),
@@ -1601,6 +1707,7 @@ CREATE TABLE parameter_kind_base_mark (
     internal_token_id  INTEGER REFERENCES internal_token(id),   -- what the tokenizer writes in the line for this form
     error_code         TEXT,                             -- error for an invalid digit (error.code)
     evidence           TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     notes              TEXT,
     PRIMARY KEY (parameter_kind_id, mark, side),
     CHECK (end_mark IS NULL OR side = 'PREFIX'),
@@ -1641,7 +1748,8 @@ CREATE TABLE parameter_limit (
     min_inclusive  INTEGER NOT NULL DEFAULT 1 CHECK (min_inclusive IN (0,1)),
     max_inclusive  INTEGER NOT NULL DEFAULT 1 CHECK (max_inclusive IN (0,1)),
     notes          TEXT,                           -- limits that depend on the context
-    evidence       TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED'))
+    evidence       TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1))   -- 0 = to be verified; only the user sets 1
 ) STRICT;
 
 -- Discrete, non-contiguous values (e.g. SCREEN 0,1,2).
@@ -1651,7 +1759,8 @@ CREATE TABLE allowed_value (
     machine_id    INTEGER REFERENCES machine(id),
     value         TEXT    NOT NULL,
     meaning       TEXT,
-    evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED'))
+    evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1))   -- 0 = to be verified; only the user sets 1
 ) STRICT;
 
 -- ---------------------------------------------------------------------
@@ -1783,6 +1892,7 @@ CREATE TABLE form_action (
     -- section of the machine page. NULL = not recorded (gap). See v_monitor_link_problem / v_monitor_link_gap.
     firmware_id INTEGER REFERENCES firmware(id),
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (form_id, action_id)
 ) STRICT;
 
@@ -1819,10 +1929,7 @@ CREATE TABLE example (
     -- how the expected_result is known: MANUAL (printed in a source), TESTED (run on the machine or an emulator),
     -- INFERRED (deduced); NULL = not assessed
     evidence         TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    verified         INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),
-    source_id        INTEGER REFERENCES source(id),        -- where the example comes from, if any
-    page             TEXT,
-    location TEXT    -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
+    verified         INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1))
 ) STRICT;
 
 -- Related entries (SEE_ALSO). The keywords that open and close a block are in block_structure / block_structure_part.
@@ -1834,14 +1941,46 @@ CREATE TABLE reference (
     PRIMARY KEY (entry_id, related_entry_id, kind)
 ) STRICT;
 
-CREATE TABLE entry_source (
-    entry_id   INTEGER NOT NULL REFERENCES entry(id) ON DELETE CASCADE,
-    source_id  INTEGER NOT NULL REFERENCES source(id),
-    page       TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
-    notes      TEXT,
-    PRIMARY KEY (entry_id, source_id)
+-- Where a fact comes from: the ONE place for the source of a row (user decision 2026-12-27: free texts carry no source name or
+-- section). One row = one source of one row; several sources per row allowed. The row is named by `table_name` plus
+-- `row_id` (the `id` of the row) or, for the tables whose key is composite or is not `id`, by `row_key` = the key columns
+-- in primary-key order joined by '/' (form_action: '<form_id>/<action_id>'; key_position_evidence: '<machine_id>').
+-- There is no foreign key on the row: v_fact_source_problem catches a dangling pointer. Page and location follow the rule of
+-- v_page_location_problem. Every table with an `evidence` column can have rows here (the closed list below). A MANUAL row
+-- needs at least one: v_fact_source_gap is the work list. Not used: the lineage tables (their own *_source tables).
+-- The tables have no source columns of their own (removed 2026-12-28, after the copy of the old values; D-0470): the source of a row is here.
+CREATE TABLE fact_source (
+    id          INTEGER PRIMARY KEY,
+    table_name  TEXT    NOT NULL CHECK (table_name IN (
+    'abbreviation','allowed_value','attribute','block_structure',
+    'block_structure_part','card_code','character_code','character_mode',
+    'charset_display','code_attribute','color','color_space',
+    'control_structure','control_structure_field','data_type','device_code',
+    'editor_config','editor_config_switch','editor_row','entry',
+    'entry_error','error','error_rule','example',
+    'feature','firmware','firmware_access','firmware_command',
+    'firmware_language_command','firmware_rom_area','firmware_state','form_conversion',
+    'function_call_precedence','glyph','hardware_module','internal_token',
+    'key_code','keyboard','keyboard_no_key','key_read_method','keyword','machine',
+    'machine_market','machine_peripheral','memory_area','memory_pointer',
+    'musical_note','palette','parameter','parameter_kind',
+    'parameter_limit','procedure','program_layout_field','screen_code',
+    'syntax_difference','syntax_form','token','type_declaration','variable_kind',
+    'variable_layout_field','firmware_command_action','firmware_command_state','firmware_error_command',
+    'firmware_ignored_code','firmware_input_key','form_action','key_position_evidence',
+    'machine_dialect','machine_hardware_module','palette_entry','palette_selector',
+    'parameter_kind_base_mark','procedure_action','procedure_step'
+    )),
+    row_id      INTEGER,
+    row_key     TEXT,
+    source_id   INTEGER NOT NULL REFERENCES source(id),
+    page        TEXT,
+    location    TEXT,   -- ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
+    notes       TEXT,
+    CHECK ((row_id IS NULL) <> (row_key IS NULL)),
+    CHECK ((table_name IN ('firmware_command_action','firmware_command_state','firmware_error_command','firmware_ignored_code','firmware_input_key','form_action','key_position_evidence','machine_dialect','machine_hardware_module','palette_entry','palette_selector','parameter_kind_base_mark','procedure_action','procedure_step')) = (row_key IS NOT NULL))
 ) STRICT;
+CREATE UNIQUE INDEX ux_fact_source ON fact_source(table_name, COALESCE(row_id, row_key), source_id, COALESCE(page, ''), COALESCE(location, ''));
 
 -- ---------------------------------------------------------------------
 -- 11. LINEAGE (genealogy of all BASIC dialects, documented or not)
@@ -2215,6 +2354,7 @@ CREATE TABLE firmware (
     state_description TEXT,
     notes       TEXT,                             -- Markdown
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     CHECK (machine_id IS NOT NULL OR hardware_module_id IS NOT NULL)
 ) STRICT;
 
@@ -2239,6 +2379,7 @@ CREATE TABLE firmware_ignored_code (
     last_code    INTEGER NOT NULL CHECK (last_code BETWEEN 0 AND 127),
     notes        TEXT,
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (firmware_id, first_code),
     CHECK (last_code >= first_code)
 ) STRICT;
@@ -2251,6 +2392,7 @@ CREATE TABLE firmware_input_key (
     code         INTEGER NOT NULL CHECK (code >= 0),
     effect       TEXT    NOT NULL,                -- Markdown
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (firmware_id, code)
 ) STRICT;
 
@@ -2271,6 +2413,7 @@ CREATE TABLE firmware_state (
     initial_kind   TEXT    CHECK (initial_kind IN ('VALUE','NOT_INITIALIZED','NOT_STATED')),
     initial_value  TEXT,                          -- the value, only when initial_kind = VALUE
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (firmware_id, code)
 ) STRICT;
 
@@ -2289,9 +2432,6 @@ CREATE TABLE firmware_command (
     syntax       TEXT    NOT NULL,
     description  TEXT,                            -- Markdown
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    source_id    INTEGER REFERENCES source(id),
-    page         TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     -- The BASIC entry (statement) this command is the implementation of, when there is one (COMX-35: the 24 commands of the
     -- disk card for the 20 'DOS xxx' entries; the 112 'USB xxx' entries of the Superboard). Several commands can lead to
     -- the same entry; NULL = no entry (monitor commands). The site links the command to the entry.
@@ -2327,9 +2467,7 @@ CREATE TABLE firmware_access (
     error_id             INTEGER REFERENCES error(id), -- the firmware error this access ends in (same firmware: v_firmware_error_problem)
     notes                TEXT,                    -- Markdown
     evidence             TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    source_id            INTEGER REFERENCES source(id),
-    page                 TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (firmware_id, syntax),
     FOREIGN KEY (firmware_command_id, firmware_id) REFERENCES firmware_command(id, firmware_id) ON DELETE CASCADE,
     CHECK (outcome <> 'RUNS' OR firmware_command_id IS NOT NULL),
@@ -2346,7 +2484,7 @@ CREATE TABLE firmware_command_state (
     access              TEXT    NOT NULL CHECK (access IN ('READS','WRITES','READS_WRITES')),
     effect              TEXT,                     -- Markdown: e.g. 'becomes the address of the last location examined'
     evidence            TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- effects read in a listing and stated by the user differ
-    source_id           INTEGER REFERENCES source(id),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (firmware_command_id, state_id)
 ) STRICT;
 
@@ -2358,6 +2496,7 @@ CREATE TABLE firmware_command_action (
     coverage             TEXT    NOT NULL DEFAULT 'FULL' CHECK (coverage IN ('FULL','PARTIAL')),
     notes                TEXT,
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (firmware_command_id, action_id)
 ) STRICT;
 CREATE INDEX idx_firmware_command_action_action ON firmware_command_action(action_id);
@@ -2377,9 +2516,6 @@ CREATE TABLE firmware_language_command (
     syntax       TEXT    NOT NULL,
     description  TEXT,                            -- Markdown
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    source_id    INTEGER REFERENCES source(id),
-    page         TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     UNIQUE (firmware_id, position)
 ) STRICT;
 
@@ -2399,9 +2535,7 @@ CREATE TABLE procedure (
     description  TEXT,                            -- Markdown
     -- 0 = to be verified (as for examples: what Claude writes starts at 0)
     verified     INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),
-    source_id    INTEGER REFERENCES source(id),
-    page         TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
+    evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the procedure is known (user decision 2026-12-27; NULL = not assessed); MANUAL needs a fact_source row
     CHECK (dialect_id IS NOT NULL OR machine_id IS NOT NULL)
 ) STRICT;
 
@@ -2416,6 +2550,7 @@ CREATE TABLE procedure_step (
     entry_id             INTEGER REFERENCES entry(id),             -- kind BASIC
     expected_result      TEXT,
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (procedure_id, position)
 ) STRICT;
 
@@ -2436,6 +2571,7 @@ CREATE TABLE procedure_action (
     -- Only for the action SYS_MONITOR: the firmware (kind MONITOR) that the procedure starts (see form_action).
     firmware_id   INTEGER REFERENCES firmware(id),
     evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     PRIMARY KEY (procedure_id, action_id)
 ) STRICT;
 CREATE INDEX idx_procedure_action_action ON procedure_action(action_id);
@@ -2721,7 +2857,7 @@ JOIN character_code c ON c.firmware_id = fm.firmware_id AND c.operation <> 'REMO
 CREATE VIEW v_dialect_key_code AS
 WITH candidates AS (
     SELECT dl.dialect_id, k.id AS key_code_id, k.layer_id, k.operation,
-           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, k.key, k.key_instance, k.modifier, k.plane_state, k.machine_id
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, k.key, k.key_instance, k.modifier, k.plane_state, k.machine_id, k.keyboard_id
                               ORDER BY dl.position DESC) AS rn
     FROM dialect_layer dl
     JOIN key_code k ON k.layer_id = dl.layer_id
@@ -3255,6 +3391,7 @@ CREATE TABLE form_conversion (
     mode                  TEXT    NOT NULL CHECK (mode IN ('TRUNCATE','FLOOR','ROUND','PARSE','FORMAT','CODE')),
     notes                 TEXT,
     evidence              TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (form_id, from_standard_type_id, to_standard_type_id)
 ) STRICT;
 
@@ -3356,9 +3493,6 @@ CREATE TABLE device_code (
     device       TEXT    NOT NULL,                 -- the device in plain words: 'Printer', 'Cassette tape', 'Disk drive 1'
     code         TEXT    NOT NULL,                 -- name or number as written: '4', 'LPT:', '#2'
     description  TEXT,                             -- Markdown: what the code selects, restrictions, statements that use it
-    source_id    INTEGER REFERENCES source(id),
-    page         TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     evidence     TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
     operation    TEXT    NOT NULL DEFAULT 'ADD' CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id INTEGER REFERENCES device_code(id),
@@ -3442,9 +3576,6 @@ CREATE TABLE editor_row (
     code                INTEGER,
     notes               TEXT,                     -- not the description of the command or the key (G15); 'to verify' if the source does not say
     evidence            TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    source_id           INTEGER REFERENCES source(id),
-    page                TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
     CHECK (key_code_id IS NOT NULL OR entry_id IS NOT NULL OR firmware_command_id IS NOT NULL OR key_text IS NOT NULL OR code IS NOT NULL)
 ) STRICT;
 
@@ -3487,9 +3618,7 @@ CREATE TABLE function_call_precedence (
     precedence    INTEGER CHECK (precedence IS NULL OR precedence >= 1),   -- same scale as syntax_form.precedence
     associativity TEXT    CHECK (associativity IN ('LEFT','RIGHT','NONE')),
     evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    source_id     INTEGER REFERENCES source(id),
-    page          TEXT,
-    location TEXT,   -- place in the source that is not a page: ch. 6, sec. 3.2, App. B, Tab. 2, Fig. 12, @ $E9AA (canonical abbreviations, see v_page_location_problem)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     notes         TEXT,
     operation     TEXT    NOT NULL DEFAULT 'ADD' CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES function_call_precedence(id),
@@ -3557,6 +3686,7 @@ CREATE TABLE code_attribute (
     palette_id        INTEGER REFERENCES palette(id),          -- PALETTE
     notes             TEXT,
     evidence          TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     CHECK ((screen_code_id IS NULL) <> (character_code_id IS NULL)),
     CHECK (scope = 'CELL' OR character_code_id IS NULL),
     CHECK ((value IS NOT NULL) + (color_id IS NOT NULL) + (palette_id IS NOT NULL) = 1)
@@ -3571,6 +3701,7 @@ CREATE TABLE machine_market (
     video_standard TEXT    NOT NULL CHECK (video_standard IN ('PAL','NTSC')),
     notes          TEXT,
     evidence       TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (machine_id, country)
 ) STRICT;
 
@@ -3584,6 +3715,7 @@ CREATE TABLE charset_display (
     rows_displayed INTEGER NOT NULL CHECK (rows_displayed > 0),
     notes          TEXT,
     evidence       TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (charset_id, video_standard)
 ) STRICT;
 
@@ -3601,6 +3733,7 @@ CREATE TABLE firmware_rom_area (
     contents      TEXT    NOT NULL,                   -- what the area holds
     notes         TEXT,
     evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (firmware_id, position)
 ) STRICT;
 
@@ -3690,6 +3823,43 @@ FROM key_code k
 WHERE k.read_with IS NOT NULL AND k.operation <> 'REMOVE'
   AND NOT EXISTS (SELECT 1 FROM key_code_read r WHERE r.key_code_id = k.id);
 
+-- Must be empty: a key row with no keyboard on a machine that has keyboard rows (then every key row of the machine names its
+-- keyboard), a key row whose keyboard belongs to another machine, a keyboard whose base is of another machine, a base chain
+-- that does not end, or a keyboard whose charset is of another machine.
+CREATE VIEW v_key_keyboard_problem AS
+SELECT 'key_code' AS table_name, k.id AS row_id, 'keyboard of another machine' AS problem
+FROM key_code k JOIN keyboard b ON b.id = k.keyboard_id WHERE k.machine_id IS NOT b.machine_id
+UNION ALL
+SELECT 'key_code', k.id, 'keyboard_id NULL on a machine that has keyboards'
+FROM key_code k WHERE k.keyboard_id IS NULL AND k.machine_id IS NOT NULL AND EXISTS (SELECT 1 FROM keyboard b WHERE b.machine_id = k.machine_id)
+UNION ALL
+SELECT 'keyboard', b.id, 'base keyboard of another machine'
+FROM keyboard b JOIN keyboard p ON p.id = b.base_keyboard_id WHERE p.machine_id <> b.machine_id
+UNION ALL
+SELECT 'keyboard', b.id, 'charset of another machine'
+FROM keyboard b JOIN charset c ON c.id = b.charset_id WHERE c.machine_id IS NOT NULL AND c.machine_id <> b.machine_id;
+
+-- The keys of a keyboard with the inheritance resolved (as v_effective_glyph for glyphs): the keys of the base keyboard
+-- (also over several levels) that the variant does not redefine, plus its own. A key is identified by (key, key_instance,
+-- modifier, plane_state, layer_id); a row of the variant with the same identity replaces the inherited one, and operation
+-- REMOVE hides it. A key row with keyboard_id NULL belongs to the machine's only keyboard and is not listed here.
+CREATE VIEW v_effective_key AS
+WITH RECURSIVE chain (keyboard_id, ancestor_id, distance) AS (
+    SELECT id, id, 0 FROM keyboard
+    UNION ALL
+    SELECT c.keyboard_id, s.base_keyboard_id, c.distance + 1
+    FROM chain c JOIN keyboard s ON s.id = c.ancestor_id
+    WHERE s.base_keyboard_id IS NOT NULL AND c.distance < 16
+),
+candidates AS (
+    SELECT c.keyboard_id, k.id AS key_code_id, k.keyboard_id AS source_keyboard_id, k.operation,
+           ROW_NUMBER() OVER (PARTITION BY c.keyboard_id, k.layer_id, k.key, COALESCE(k.key_instance, ''),
+                                           COALESCE(k.modifier, ''), COALESCE(k.plane_state, '')
+                              ORDER BY c.distance) AS rn
+    FROM chain c JOIN key_code k ON k.keyboard_id = c.ancestor_id
+)
+SELECT keyboard_id, key_code_id, source_keyboard_id FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
+
 -- firmware_state rows whose initial_kind is missing or does not agree with initial_value. Must be empty.
 CREATE VIEW v_firmware_state_problem AS
 SELECT id AS firmware_state_id, firmware_id, initial_kind, initial_value
@@ -3703,7 +3873,7 @@ WHERE initial_kind IS NULL
 -- Pt. (part), Sh. (sheet), Col. (column), Fn. (footnote), Ex. (example), Ln. (listing line), or @ (address in ROM or memory).
 -- Rows that break it; must be empty.
 CREATE VIEW v_page_location_problem AS
-WITH RECURSIVE src AS (SELECT 'color_space' AS tbl, rowid AS row_id, page, location FROM color_space UNION ALL SELECT 'device_code' AS tbl, rowid AS row_id, page, location FROM device_code UNION ALL SELECT 'editor_row' AS tbl, rowid AS row_id, page, location FROM editor_row UNION ALL SELECT 'entry_source' AS tbl, rowid AS row_id, page, location FROM entry_source UNION ALL SELECT 'example' AS tbl, rowid AS row_id, page, location FROM example UNION ALL SELECT 'firmware_access' AS tbl, rowid AS row_id, page, location FROM firmware_access UNION ALL SELECT 'firmware_command' AS tbl, rowid AS row_id, page, location FROM firmware_command UNION ALL SELECT 'firmware_language_command' AS tbl, rowid AS row_id, page, location FROM firmware_language_command UNION ALL SELECT 'function_call_precedence' AS tbl, rowid AS row_id, page, location FROM function_call_precedence UNION ALL SELECT 'hardware_module' AS tbl, rowid AS row_id, page, location FROM hardware_module UNION ALL SELECT 'key_position_evidence' AS tbl, rowid AS row_id, page, location FROM key_position_evidence UNION ALL SELECT 'lineage_edge_source' AS tbl, rowid AS row_id, page, location FROM lineage_edge_source UNION ALL SELECT 'lineage_node_source' AS tbl, rowid AS row_id, page, location FROM lineage_node_source UNION ALL SELECT 'palette' AS tbl, rowid AS row_id, page, location FROM palette UNION ALL SELECT 'procedure' AS tbl, rowid AS row_id, page, location FROM procedure UNION ALL SELECT 'syntax_form' AS tbl, rowid AS row_id, page, location FROM syntax_form),
+WITH RECURSIVE src AS (SELECT 'fact_source' AS tbl, rowid AS row_id, page, location FROM fact_source UNION ALL SELECT 'lineage_edge_source' AS tbl, rowid AS row_id, page, location FROM lineage_edge_source UNION ALL SELECT 'lineage_node_source' AS tbl, rowid AS row_id, page, location FROM lineage_node_source ),
 parts(tbl, row_id, part, rest) AS (
     SELECT tbl, row_id, '', location || '; ' FROM src WHERE location IS NOT NULL
     UNION ALL
@@ -3718,6 +3888,164 @@ SELECT tbl, row_id, 'location', part FROM parts
 WHERE part <> '' AND part NOT GLOB 'ch. ?*' AND part NOT GLOB 'sec. ?*' AND part NOT GLOB 'App. ?*' AND part NOT GLOB 'Tab. ?*'
   AND part NOT GLOB 'Fig. ?*' AND part NOT GLOB 'Pt. ?*' AND part NOT GLOB 'Sh. ?*' AND part NOT GLOB 'Col. ?*'
   AND part NOT GLOB 'Fn. ?*' AND part NOT GLOB 'Ex. ?*' AND part NOT GLOB 'Ln. ?*' AND part NOT GLOB '@ ?*';
+
+-- fact_source rows that point at no row of their table. Must be empty.
+CREATE VIEW v_fact_source_problem AS
+SELECT f.id, f.table_name, f.row_id, f.row_key
+FROM fact_source f
+WHERE (f.table_name = 'keyboard_no_key' AND NOT EXISTS (SELECT 1 FROM keyboard_no_key t WHERE t.id = f.row_id)) OR (f.table_name = 'syntax_difference' AND NOT EXISTS (SELECT 1 FROM syntax_difference t WHERE t.id = f.row_id)) OR (f.table_name = 'keyboard' AND NOT EXISTS (SELECT 1 FROM keyboard t WHERE t.id = f.row_id)) OR (f.table_name = 'abbreviation' AND NOT EXISTS (SELECT 1 FROM abbreviation t WHERE t.id = f.row_id)) OR (f.table_name = 'allowed_value' AND NOT EXISTS (SELECT 1 FROM allowed_value t WHERE t.id = f.row_id)) OR (f.table_name = 'attribute' AND NOT EXISTS (SELECT 1 FROM attribute t WHERE t.id = f.row_id)) OR (f.table_name = 'block_structure' AND NOT EXISTS (SELECT 1 FROM block_structure t WHERE t.id = f.row_id)) OR (f.table_name = 'block_structure_part' AND NOT EXISTS (SELECT 1 FROM block_structure_part t WHERE t.id = f.row_id)) OR (f.table_name = 'card_code' AND NOT EXISTS (SELECT 1 FROM card_code t WHERE t.id = f.row_id)) OR (f.table_name = 'character_code' AND NOT EXISTS (SELECT 1 FROM character_code t WHERE t.id = f.row_id)) OR (f.table_name = 'character_mode' AND NOT EXISTS (SELECT 1 FROM character_mode t WHERE t.id = f.row_id)) OR (f.table_name = 'charset_display' AND NOT EXISTS (SELECT 1 FROM charset_display t WHERE t.id = f.row_id)) OR (f.table_name = 'code_attribute' AND NOT EXISTS (SELECT 1 FROM code_attribute t WHERE t.id = f.row_id)) OR (f.table_name = 'color' AND NOT EXISTS (SELECT 1 FROM color t WHERE t.id = f.row_id)) OR (f.table_name = 'color_space' AND NOT EXISTS (SELECT 1 FROM color_space t WHERE t.id = f.row_id)) OR (f.table_name = 'control_structure' AND NOT EXISTS (SELECT 1 FROM control_structure t WHERE t.id = f.row_id)) OR (f.table_name = 'control_structure_field' AND NOT EXISTS (SELECT 1 FROM control_structure_field t WHERE t.id = f.row_id)) OR (f.table_name = 'data_type' AND NOT EXISTS (SELECT 1 FROM data_type t WHERE t.id = f.row_id)) OR (f.table_name = 'device_code' AND NOT EXISTS (SELECT 1 FROM device_code t WHERE t.id = f.row_id)) OR (f.table_name = 'editor_config' AND NOT EXISTS (SELECT 1 FROM editor_config t WHERE t.id = f.row_id)) OR (f.table_name = 'editor_config_switch' AND NOT EXISTS (SELECT 1 FROM editor_config_switch t WHERE t.id = f.row_id)) OR (f.table_name = 'editor_row' AND NOT EXISTS (SELECT 1 FROM editor_row t WHERE t.id = f.row_id)) OR (f.table_name = 'entry' AND NOT EXISTS (SELECT 1 FROM entry t WHERE t.id = f.row_id)) OR (f.table_name = 'entry_error' AND NOT EXISTS (SELECT 1 FROM entry_error t WHERE t.id = f.row_id)) OR (f.table_name = 'error' AND NOT EXISTS (SELECT 1 FROM error t WHERE t.id = f.row_id)) OR (f.table_name = 'error_rule' AND NOT EXISTS (SELECT 1 FROM error_rule t WHERE t.id = f.row_id)) OR (f.table_name = 'example' AND NOT EXISTS (SELECT 1 FROM example t WHERE t.id = f.row_id)) OR (f.table_name = 'feature' AND NOT EXISTS (SELECT 1 FROM feature t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware' AND NOT EXISTS (SELECT 1 FROM firmware t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_access' AND NOT EXISTS (SELECT 1 FROM firmware_access t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_command' AND NOT EXISTS (SELECT 1 FROM firmware_command t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_language_command' AND NOT EXISTS (SELECT 1 FROM firmware_language_command t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_rom_area' AND NOT EXISTS (SELECT 1 FROM firmware_rom_area t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_state' AND NOT EXISTS (SELECT 1 FROM firmware_state t WHERE t.id = f.row_id)) OR (f.table_name = 'form_conversion' AND NOT EXISTS (SELECT 1 FROM form_conversion t WHERE t.id = f.row_id)) OR (f.table_name = 'function_call_precedence' AND NOT EXISTS (SELECT 1 FROM function_call_precedence t WHERE t.id = f.row_id)) OR (f.table_name = 'glyph' AND NOT EXISTS (SELECT 1 FROM glyph t WHERE t.id = f.row_id)) OR (f.table_name = 'hardware_module' AND NOT EXISTS (SELECT 1 FROM hardware_module t WHERE t.id = f.row_id)) OR (f.table_name = 'internal_token' AND NOT EXISTS (SELECT 1 FROM internal_token t WHERE t.id = f.row_id)) OR (f.table_name = 'key_code' AND NOT EXISTS (SELECT 1 FROM key_code t WHERE t.id = f.row_id)) OR (f.table_name = 'key_read_method' AND NOT EXISTS (SELECT 1 FROM key_read_method t WHERE t.id = f.row_id)) OR (f.table_name = 'keyword' AND NOT EXISTS (SELECT 1 FROM keyword t WHERE t.id = f.row_id)) OR (f.table_name = 'machine' AND NOT EXISTS (SELECT 1 FROM machine t WHERE t.id = f.row_id)) OR (f.table_name = 'machine_market' AND NOT EXISTS (SELECT 1 FROM machine_market t WHERE t.id = f.row_id)) OR (f.table_name = 'machine_peripheral' AND NOT EXISTS (SELECT 1 FROM machine_peripheral t WHERE t.id = f.row_id)) OR (f.table_name = 'memory_area' AND NOT EXISTS (SELECT 1 FROM memory_area t WHERE t.id = f.row_id)) OR (f.table_name = 'memory_pointer' AND NOT EXISTS (SELECT 1 FROM memory_pointer t WHERE t.id = f.row_id)) OR (f.table_name = 'musical_note' AND NOT EXISTS (SELECT 1 FROM musical_note t WHERE t.id = f.row_id)) OR (f.table_name = 'palette' AND NOT EXISTS (SELECT 1 FROM palette t WHERE t.id = f.row_id)) OR (f.table_name = 'parameter' AND NOT EXISTS (SELECT 1 FROM parameter t WHERE t.id = f.row_id)) OR (f.table_name = 'parameter_kind' AND NOT EXISTS (SELECT 1 FROM parameter_kind t WHERE t.id = f.row_id)) OR (f.table_name = 'parameter_limit' AND NOT EXISTS (SELECT 1 FROM parameter_limit t WHERE t.id = f.row_id)) OR (f.table_name = 'procedure' AND NOT EXISTS (SELECT 1 FROM procedure t WHERE t.id = f.row_id)) OR (f.table_name = 'program_layout_field' AND NOT EXISTS (SELECT 1 FROM program_layout_field t WHERE t.id = f.row_id)) OR (f.table_name = 'screen_code' AND NOT EXISTS (SELECT 1 FROM screen_code t WHERE t.id = f.row_id)) OR (f.table_name = 'syntax_form' AND NOT EXISTS (SELECT 1 FROM syntax_form t WHERE t.id = f.row_id)) OR (f.table_name = 'token' AND NOT EXISTS (SELECT 1 FROM token t WHERE t.id = f.row_id)) OR (f.table_name = 'type_declaration' AND NOT EXISTS (SELECT 1 FROM type_declaration t WHERE t.id = f.row_id)) OR (f.table_name = 'variable_kind' AND NOT EXISTS (SELECT 1 FROM variable_kind t WHERE t.id = f.row_id)) OR (f.table_name = 'variable_layout_field' AND NOT EXISTS (SELECT 1 FROM variable_layout_field t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_command_action' AND NOT EXISTS (SELECT 1 FROM firmware_command_action t WHERE t.firmware_command_id || '/' || t.action_id = f.row_key)) OR (f.table_name = 'firmware_command_state' AND NOT EXISTS (SELECT 1 FROM firmware_command_state t WHERE t.firmware_command_id || '/' || t.state_id = f.row_key)) OR (f.table_name = 'firmware_error_command' AND NOT EXISTS (SELECT 1 FROM firmware_error_command t WHERE t.error_id || '/' || t.firmware_command_id = f.row_key)) OR (f.table_name = 'firmware_ignored_code' AND NOT EXISTS (SELECT 1 FROM firmware_ignored_code t WHERE t.firmware_id || '/' || t.first_code = f.row_key)) OR (f.table_name = 'firmware_input_key' AND NOT EXISTS (SELECT 1 FROM firmware_input_key t WHERE t.firmware_id || '/' || t.code = f.row_key)) OR (f.table_name = 'form_action' AND NOT EXISTS (SELECT 1 FROM form_action t WHERE t.form_id || '/' || t.action_id = f.row_key)) OR (f.table_name = 'key_position_evidence' AND NOT EXISTS (SELECT 1 FROM key_position_evidence t WHERE CAST(t.machine_id AS TEXT) = f.row_key)) OR (f.table_name = 'machine_dialect' AND NOT EXISTS (SELECT 1 FROM machine_dialect t WHERE t.machine_id || '/' || t.dialect_id = f.row_key)) OR (f.table_name = 'machine_hardware_module' AND NOT EXISTS (SELECT 1 FROM machine_hardware_module t WHERE t.machine_id || '/' || t.hardware_module_id = f.row_key)) OR (f.table_name = 'palette_entry' AND NOT EXISTS (SELECT 1 FROM palette_entry t WHERE t.palette_id || '/' || t.idx = f.row_key)) OR (f.table_name = 'palette_selector' AND NOT EXISTS (SELECT 1 FROM palette_selector t WHERE t.entry_id || '/' || t.value || '/' || t.palette_id = f.row_key)) OR (f.table_name = 'parameter_kind_base_mark' AND NOT EXISTS (SELECT 1 FROM parameter_kind_base_mark t WHERE t.parameter_kind_id || '/' || t.mark || '/' || t.side = f.row_key)) OR (f.table_name = 'procedure_action' AND NOT EXISTS (SELECT 1 FROM procedure_action t WHERE t.procedure_id || '/' || t.action_id = f.row_key)) OR (f.table_name = 'procedure_step' AND NOT EXISTS (SELECT 1 FROM procedure_step t WHERE t.procedure_id || '/' || t.position = f.row_key));
+
+-- Work list: rows with evidence MANUAL ("a source states it") and no fact_source row. A link row with a composite key (form_action,
+-- procedure_step, palette_entry...) is covered by its own row OR by a row of its parent (form -> syntax_form, command -> firmware_command,
+-- procedure, palette, firmware, machine, parameter_kind). Empty = every MANUAL fact says where it comes from.
+CREATE VIEW v_fact_source_gap AS
+SELECT 'procedure' AS table_name, t.id AS row_id, NULL AS row_key FROM procedure t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'procedure' AND f.row_id = t.id)
+UNION ALL
+SELECT 'keyboard_no_key' AS table_name, t.id AS row_id, NULL AS row_key FROM keyboard_no_key t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'keyboard_no_key' AND f.row_id = t.id)
+UNION ALL
+SELECT 'syntax_difference' AS table_name, t.id AS row_id, NULL AS row_key FROM syntax_difference t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'syntax_difference' AND f.row_id = t.id)
+UNION ALL
+SELECT 'keyboard' AS table_name, t.id AS row_id, NULL AS row_key FROM keyboard t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'keyboard' AND f.row_id = t.id)
+UNION ALL
+SELECT 'abbreviation' AS table_name, t.id AS row_id, NULL AS row_key FROM abbreviation t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'abbreviation' AND f.row_id = t.id)
+UNION ALL
+SELECT 'allowed_value' AS table_name, t.id AS row_id, NULL AS row_key FROM allowed_value t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'allowed_value' AND f.row_id = t.id)
+UNION ALL
+SELECT 'attribute' AS table_name, t.id AS row_id, NULL AS row_key FROM attribute t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'attribute' AND f.row_id = t.id)
+UNION ALL
+SELECT 'block_structure' AS table_name, t.id AS row_id, NULL AS row_key FROM block_structure t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'block_structure' AND f.row_id = t.id)
+UNION ALL
+SELECT 'block_structure_part' AS table_name, t.id AS row_id, NULL AS row_key FROM block_structure_part t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'block_structure_part' AND f.row_id = t.id)
+UNION ALL
+SELECT 'card_code' AS table_name, t.id AS row_id, NULL AS row_key FROM card_code t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'card_code' AND f.row_id = t.id)
+UNION ALL
+SELECT 'character_code' AS table_name, t.id AS row_id, NULL AS row_key FROM character_code t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'character_code' AND f.row_id = t.id)
+UNION ALL
+SELECT 'character_mode' AS table_name, t.id AS row_id, NULL AS row_key FROM character_mode t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'character_mode' AND f.row_id = t.id)
+UNION ALL
+SELECT 'charset_display' AS table_name, t.id AS row_id, NULL AS row_key FROM charset_display t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'charset_display' AND f.row_id = t.id)
+UNION ALL
+SELECT 'code_attribute' AS table_name, t.id AS row_id, NULL AS row_key FROM code_attribute t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'code_attribute' AND f.row_id = t.id)
+UNION ALL
+SELECT 'color' AS table_name, t.id AS row_id, NULL AS row_key FROM color t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'color' AND f.row_id = t.id)
+UNION ALL
+SELECT 'color_space' AS table_name, t.id AS row_id, NULL AS row_key FROM color_space t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'color_space' AND f.row_id = t.id)
+UNION ALL
+SELECT 'control_structure' AS table_name, t.id AS row_id, NULL AS row_key FROM control_structure t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'control_structure' AND f.row_id = t.id)
+UNION ALL
+SELECT 'control_structure_field' AS table_name, t.id AS row_id, NULL AS row_key FROM control_structure_field t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'control_structure_field' AND f.row_id = t.id)
+UNION ALL
+SELECT 'data_type' AS table_name, t.id AS row_id, NULL AS row_key FROM data_type t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'data_type' AND f.row_id = t.id)
+UNION ALL
+SELECT 'device_code' AS table_name, t.id AS row_id, NULL AS row_key FROM device_code t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'device_code' AND f.row_id = t.id)
+UNION ALL
+SELECT 'editor_config' AS table_name, t.id AS row_id, NULL AS row_key FROM editor_config t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'editor_config' AND f.row_id = t.id)
+UNION ALL
+SELECT 'editor_config_switch' AS table_name, t.id AS row_id, NULL AS row_key FROM editor_config_switch t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'editor_config_switch' AND f.row_id = t.id)
+UNION ALL
+SELECT 'editor_row' AS table_name, t.id AS row_id, NULL AS row_key FROM editor_row t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'editor_row' AND f.row_id = t.id)
+UNION ALL
+SELECT 'entry' AS table_name, t.id AS row_id, NULL AS row_key FROM entry t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'entry' AND f.row_id = t.id)
+UNION ALL
+SELECT 'entry_error' AS table_name, t.id AS row_id, NULL AS row_key FROM entry_error t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'entry_error' AND f.row_id = t.id)
+UNION ALL
+SELECT 'error' AS table_name, t.id AS row_id, NULL AS row_key FROM error t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'error' AND f.row_id = t.id)
+UNION ALL
+SELECT 'error_rule' AS table_name, t.id AS row_id, NULL AS row_key FROM error_rule t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'error_rule' AND f.row_id = t.id)
+UNION ALL
+SELECT 'example' AS table_name, t.id AS row_id, NULL AS row_key FROM example t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'example' AND f.row_id = t.id)
+UNION ALL
+SELECT 'feature' AS table_name, t.id AS row_id, NULL AS row_key FROM feature t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'feature' AND f.row_id = t.id)
+UNION ALL
+SELECT 'firmware' AS table_name, t.id AS row_id, NULL AS row_key FROM firmware t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware' AND f.row_id = t.id)
+UNION ALL
+SELECT 'firmware_access' AS table_name, t.id AS row_id, NULL AS row_key FROM firmware_access t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware_access' AND f.row_id = t.id)
+UNION ALL
+SELECT 'firmware_command' AS table_name, t.id AS row_id, NULL AS row_key FROM firmware_command t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware_command' AND f.row_id = t.id)
+UNION ALL
+SELECT 'firmware_language_command' AS table_name, t.id AS row_id, NULL AS row_key FROM firmware_language_command t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware_language_command' AND f.row_id = t.id)
+UNION ALL
+SELECT 'firmware_rom_area' AS table_name, t.id AS row_id, NULL AS row_key FROM firmware_rom_area t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware_rom_area' AND f.row_id = t.id)
+UNION ALL
+SELECT 'firmware_state' AS table_name, t.id AS row_id, NULL AS row_key FROM firmware_state t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware_state' AND f.row_id = t.id)
+UNION ALL
+SELECT 'form_conversion' AS table_name, t.id AS row_id, NULL AS row_key FROM form_conversion t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'form_conversion' AND f.row_id = t.id)
+UNION ALL
+SELECT 'function_call_precedence' AS table_name, t.id AS row_id, NULL AS row_key FROM function_call_precedence t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'function_call_precedence' AND f.row_id = t.id)
+UNION ALL
+SELECT 'glyph' AS table_name, t.id AS row_id, NULL AS row_key FROM glyph t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'glyph' AND f.row_id = t.id)
+UNION ALL
+SELECT 'hardware_module' AS table_name, t.id AS row_id, NULL AS row_key FROM hardware_module t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'hardware_module' AND f.row_id = t.id)
+UNION ALL
+SELECT 'internal_token' AS table_name, t.id AS row_id, NULL AS row_key FROM internal_token t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'internal_token' AND f.row_id = t.id)
+UNION ALL
+SELECT 'key_code' AS table_name, t.id AS row_id, NULL AS row_key FROM key_code t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'key_code' AND f.row_id = t.id)
+UNION ALL
+SELECT 'key_read_method' AS table_name, t.id AS row_id, NULL AS row_key FROM key_read_method t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'key_read_method' AND f.row_id = t.id)
+UNION ALL
+SELECT 'keyword' AS table_name, t.id AS row_id, NULL AS row_key FROM keyword t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'keyword' AND f.row_id = t.id)
+UNION ALL
+SELECT 'machine' AS table_name, t.id AS row_id, NULL AS row_key FROM machine t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'machine' AND f.row_id = t.id)
+UNION ALL
+SELECT 'machine_market' AS table_name, t.id AS row_id, NULL AS row_key FROM machine_market t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'machine_market' AND f.row_id = t.id)
+UNION ALL
+SELECT 'machine_peripheral' AS table_name, t.id AS row_id, NULL AS row_key FROM machine_peripheral t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'machine_peripheral' AND f.row_id = t.id)
+UNION ALL
+SELECT 'memory_area' AS table_name, t.id AS row_id, NULL AS row_key FROM memory_area t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'memory_area' AND f.row_id = t.id)
+UNION ALL
+SELECT 'memory_pointer' AS table_name, t.id AS row_id, NULL AS row_key FROM memory_pointer t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'memory_pointer' AND f.row_id = t.id)
+UNION ALL
+SELECT 'musical_note' AS table_name, t.id AS row_id, NULL AS row_key FROM musical_note t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'musical_note' AND f.row_id = t.id)
+UNION ALL
+SELECT 'palette' AS table_name, t.id AS row_id, NULL AS row_key FROM palette t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'palette' AND f.row_id = t.id)
+UNION ALL
+SELECT 'parameter' AS table_name, t.id AS row_id, NULL AS row_key FROM parameter t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'parameter' AND f.row_id = t.id)
+UNION ALL
+SELECT 'parameter_kind' AS table_name, t.id AS row_id, NULL AS row_key FROM parameter_kind t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'parameter_kind' AND f.row_id = t.id)
+UNION ALL
+SELECT 'parameter_limit' AS table_name, t.id AS row_id, NULL AS row_key FROM parameter_limit t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'parameter_limit' AND f.row_id = t.id)
+UNION ALL
+SELECT 'program_layout_field' AS table_name, t.id AS row_id, NULL AS row_key FROM program_layout_field t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'program_layout_field' AND f.row_id = t.id)
+UNION ALL
+SELECT 'screen_code' AS table_name, t.id AS row_id, NULL AS row_key FROM screen_code t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'screen_code' AND f.row_id = t.id)
+UNION ALL
+SELECT 'syntax_form' AS table_name, t.id AS row_id, NULL AS row_key FROM syntax_form t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'syntax_form' AND f.row_id = t.id)
+UNION ALL
+SELECT 'token' AS table_name, t.id AS row_id, NULL AS row_key FROM token t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'token' AND f.row_id = t.id)
+UNION ALL
+SELECT 'type_declaration' AS table_name, t.id AS row_id, NULL AS row_key FROM type_declaration t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'type_declaration' AND f.row_id = t.id)
+UNION ALL
+SELECT 'variable_kind' AS table_name, t.id AS row_id, NULL AS row_key FROM variable_kind t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'variable_kind' AND f.row_id = t.id)
+UNION ALL
+SELECT 'variable_layout_field' AS table_name, t.id AS row_id, NULL AS row_key FROM variable_layout_field t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'variable_layout_field' AND f.row_id = t.id)
+UNION ALL
+SELECT 'firmware_command_action', NULL, t.firmware_command_id || '/' || t.action_id FROM firmware_command_action t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware_command_action' AND f.row_key = t.firmware_command_id || '/' || t.action_id) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'firmware_command' AND p.row_id = t.firmware_command_id)
+UNION ALL
+SELECT 'firmware_command_state', NULL, t.firmware_command_id || '/' || t.state_id FROM firmware_command_state t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware_command_state' AND f.row_key = t.firmware_command_id || '/' || t.state_id) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'firmware_command' AND p.row_id = t.firmware_command_id)
+UNION ALL
+SELECT 'firmware_error_command', NULL, t.error_id || '/' || t.firmware_command_id FROM firmware_error_command t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware_error_command' AND f.row_key = t.error_id || '/' || t.firmware_command_id) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'firmware_command' AND p.row_id = t.firmware_command_id)
+UNION ALL
+SELECT 'firmware_ignored_code', NULL, t.firmware_id || '/' || t.first_code FROM firmware_ignored_code t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware_ignored_code' AND f.row_key = t.firmware_id || '/' || t.first_code) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'firmware' AND p.row_id = t.firmware_id)
+UNION ALL
+SELECT 'firmware_input_key', NULL, t.firmware_id || '/' || t.code FROM firmware_input_key t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'firmware_input_key' AND f.row_key = t.firmware_id || '/' || t.code) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'firmware' AND p.row_id = t.firmware_id)
+UNION ALL
+SELECT 'form_action', NULL, t.form_id || '/' || t.action_id FROM form_action t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'form_action' AND f.row_key = t.form_id || '/' || t.action_id) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'syntax_form' AND p.row_id = t.form_id)
+UNION ALL
+SELECT 'key_position_evidence', NULL, CAST(t.machine_id AS TEXT) FROM key_position_evidence t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'key_position_evidence' AND f.row_key = CAST(t.machine_id AS TEXT))
+UNION ALL
+SELECT 'machine_dialect', NULL, t.machine_id || '/' || t.dialect_id FROM machine_dialect t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'machine_dialect' AND f.row_key = t.machine_id || '/' || t.dialect_id) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'machine' AND p.row_id = t.machine_id)
+UNION ALL
+SELECT 'machine_hardware_module', NULL, t.machine_id || '/' || t.hardware_module_id FROM machine_hardware_module t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'machine_hardware_module' AND f.row_key = t.machine_id || '/' || t.hardware_module_id) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'machine' AND p.row_id = t.machine_id)
+UNION ALL
+SELECT 'palette_entry', NULL, t.palette_id || '/' || t.idx FROM palette_entry t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'palette_entry' AND f.row_key = t.palette_id || '/' || t.idx) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'palette' AND p.row_id = t.palette_id)
+UNION ALL
+SELECT 'palette_selector', NULL, t.entry_id || '/' || t.value || '/' || t.palette_id FROM palette_selector t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'palette_selector' AND f.row_key = t.entry_id || '/' || t.value || '/' || t.palette_id) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'palette' AND p.row_id = t.palette_id)
+UNION ALL
+SELECT 'parameter_kind_base_mark', NULL, t.parameter_kind_id || '/' || t.mark || '/' || t.side FROM parameter_kind_base_mark t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'parameter_kind_base_mark' AND f.row_key = t.parameter_kind_id || '/' || t.mark || '/' || t.side) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'parameter_kind' AND p.row_id = t.parameter_kind_id)
+UNION ALL
+SELECT 'procedure_action', NULL, t.procedure_id || '/' || t.action_id FROM procedure_action t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'procedure_action' AND f.row_key = t.procedure_id || '/' || t.action_id) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'procedure' AND p.row_id = t.procedure_id)
+UNION ALL
+SELECT 'procedure_step', NULL, t.procedure_id || '/' || t.position FROM procedure_step t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'procedure_step' AND f.row_key = t.procedure_id || '/' || t.position) AND NOT EXISTS (SELECT 1 FROM fact_source p WHERE p.table_name = 'procedure' AND p.row_id = t.procedure_id);
 
 -- Must be empty: errors and warnings whose links do not fit (D-0318, D-0321).
 --  ACCESS_ERROR_OTHER_FIRMWARE  firmware_access.error_id is not an error of the same firmware

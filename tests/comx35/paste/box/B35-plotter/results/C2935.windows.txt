@@ -1,0 +1,14 @@
+9181292 vis=False class=tooltips_class32 title=[] rect=26,26,1226,658
+68160634 vis=True class=wxWindowNR title=[COMX-35 - VIS 1870, Software: C:\Users\stefa\AppData\Local\B2B_comx35_emma\emma\data\Comx\Plotter\\Character Set.comx] rect=0,0,496,494
+33621226 vis=True class=wxWindowNR title=[COMX-35 - MC6845, Software: C:\Users\stefa\AppData\Local\B2B_comx35_emma\emma\data\Comx\Plotter\\Character Set.comx] rect=520,0,1188,483
+31332418 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+25298998 vis=True class=wxWindowNR title=[Plotter Output] rect=300,0,1300,920
+47847980 vis=False class=ComboLBox title=[] rect=0,23,120,70
+9050252 vis=False class=ComboLBox title=[] rect=0,23,100,55
+6556090 vis=False class=wxWindowNR title=[COMX-35] rect=30,710,166,749
+9701648 vis=False class=wxWindowNR title=[COMX-35, Software: C:\Users\stefa\AppData\Local\B2B_comx35_emma\emma\data\Comx\Plotter\\Character Set.comx] rect=182,182,582,432
+9636110 vis=False class=wxTimerHiddenWindow title=[] rect=0,0,136,39
+39323772 vis=False class=wxWindowNR title=[Emma 02] rect=30,217,430,467
+15533096 vis=False class=wxDisplayHiddenWindow title=[] rect=0,0,136,39
+7670584 vis=False class=MSCTFIME UI title=[MSCTFIME UI] rect=0,0,0,0
+38798518 vis=False class=IME title=[Default IME] rect=0,0,0,0

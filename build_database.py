@@ -2,7 +2,8 @@
 
 Usage:
     python build_database.py            -> schema + data/base.sql + all the other data/*.sql
-                                           (data/lineage.sql last: it refers to the dialects)
+                                           (data/lineage.sql last: it refers to the dialects;
+                                           then tools/refs.py writes the fact_source rows of the '[N] locator' references of the texts)
                                            A script can end with the line `-- AFTER_LINEAGE`: what follows it
                                            is run after data/lineage.sql (rows that read the table `party`,
                                            which only lineage.sql fills: layer_party)
@@ -85,6 +86,12 @@ def main():
     for path, text in deferred:      # after the last script (lineage.sql): the table party is filled now
         conn.executescript(text)
         print(f"loaded (after lineage) {os.path.relpath(path, FOLDER)}")
+
+    if not args.empty and not args.test:
+        sys.path.insert(0, os.path.join(FOLDER, "tools"))
+        import refs                      # references '[N] locator' in the free texts become fact_source rows
+        seen, new = refs.derive_fact_source(conn)
+        print(f"fact_source from the texts: {seen} references, {new} new rows")
 
     errors = conn.execute("PRAGMA foreign_key_check").fetchall()
     if errors:

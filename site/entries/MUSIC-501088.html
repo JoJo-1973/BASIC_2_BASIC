@@ -6,8 +6,8 @@
 <title>MUSIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -84,30 +84,30 @@
   <pre class="syntax"><span class="kw">MUSIC</span><span class="kw">(</span><span class="par">note</span><span class="kw">,</span> <span class="par">octave</span><span class="kw">,</span> <span class="par">amplitude</span><span class="kw">)</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 21</span></a>, p. 21:
     <code>MUSIC (X, Y, Z)</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
-
+<span class="tag warning">differs from the rebuilt syntax</span><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></p>
+<p class="note">The original syntax of the form is <code>MUSIC (X, Y, Z)</code>; the rebuilt syntax is the same grammar with named parameters instead of the original placeholders (X, Y, expr, var, ...). Found by comparing the two texts with every parameter replaced by one placeholder. <span class="ref" tabindex="0" title="COMX 35 - Introduction to BASIC Programming (ver2) · COMX World Operations">[2]</span></p>
 
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">note</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">note</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
-      <td><code>0-7</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>0 = off, 1-7 = DO to TI.</small><br><code>0</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = Rest (sound off)<br><code>1</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = DO (C)<br><code>2</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = RE (D)<br><code>3</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = MI (E)<br><code>4</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = FA (F)<br><code>5</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = SOL (G)<br><code>6</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = LA (A)<br><code>7</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = TI (B)<br></td>
+      <td><code>0-7</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>0 = off, 1-7 = DO to TI.</small><br><code>0</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = Rest (sound off)<br><code>1</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = DO (C)<br><code>2</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = RE (D)<br><code>3</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = MI (E)<br><code>4</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = FA (F)<br><code>5</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = SOL (G)<br><code>6</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = LA (A)<br><code>7</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> = TI (B)<br></td>
       <td>Note 1-7, 0 = off.</td>
     </tr>
     <tr>
-      <td><code class="par">octave</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">octave</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
-      <td><code>1-8</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span><br></td>
+      <td><code>1-8</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span><br></td>
       <td>Octave 1-8.</td>
     </tr>
     <tr>
-      <td><code class="par">amplitude</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">amplitude</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
-      <td><code>0-15</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>One program text of the manual says 0-9.</small><br></td>
-      <td>Amplitude 0-15 (one program text of the manual says 0-9).</td>
+      <td><code>0-15</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>One program text of the manual says 0-9.</small><br></td>
+      <td>Amplitude 0-15 (one program text of the source says 0-9). <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a></td>
     </tr>
     </tbody>
   </table>
@@ -146,15 +146,15 @@
   <tbody>
   <tr><td>72</td>
       <td><code>ERR CODE 72</code></td>
-      <td>The number of arguments must be 3. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>NUMBER OF ARGUMENTS in TONE or MUSIC MUST BE 3 <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>72</td>
       <td><code>ERR CODE 72</code></td>
-      <td>NUMBER OF ARGUMENTS in TONE or MUSIC MUST BE 3 <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The number of arguments must be 3. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>No range error was seen for any value tried (TESTED on the Emma 02).</li></ol>
+<ol class="form-notes"><li>No range error was seen for any value tried (on Emma 02).</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Play a note <span class="tag warning">to verify</span></h4>
@@ -169,7 +169,7 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>21</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 21</span></a></td>
       <td>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations<br><small>Manual</small></td>
       <td>p. 21</td></tr>
   </tbody>
@@ -211,10 +211,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

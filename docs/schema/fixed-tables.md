@@ -60,5 +60,9 @@ A table kind with `is_optional = 1` (COLORS, MUSICAL_NOTES, DEVICE_CODES; user d
 ## Sources: `page` and `location` (user decision 2026-12-27)
 
 - `page` is the page of the source where the fact is stated: a number, or a non-numeric form (`iv`, `A-3`, `22b`); never with a prefix (`p.`, `pp.`), never a list or a range with `;`, no `$`, no `(`, at most 20 characters.
-- `location` (next to `page` in the 16 tables that have a source: `entry_source`, `example`, `syntax_form`, `parameter`... see `schema.sql`) says where on the page or when there is no page: parts separated by `;`, each starting with a canonical abbreviation: `ch.` chapter, `sec.` section, `App.` appendix, `Tab.` table, `Fig.` figure, `Pt.` part, `Sh.` sheet, `Col.` column, `Fn.` footnote, `Ex.` example, `Ln.` line, or `@` an address of the listing. Example: page `52`, location `sec. 3; Tab. 2`.
+- `location` (next to `page` in `fact_source` and in the lineage source tables) says where on the page or when there is no page: parts separated by `;`, each starting with a canonical abbreviation: `ch.` chapter, `sec.` section, `App.` appendix, `Tab.` table, `Fig.` figure, `Pt.` part, `Sh.` sheet, `Col.` column, `Fn.` footnote, `Ex.` example, `Ln.` line, or `@` an address of the listing. Example: page `52`, location `sec. 3; Tab. 2`.
 - The view `v_page_location_problem` lists the rows that break these rules (must end empty once the owners have converted their rows). `python tools/page_split.py "p. 52; sec. 3"` splits an old text into `page` and `location`; `--db basic2basic.db` lists the old values and those to convert by hand.
+
+## The source of a row
+
+See `schema/fact-source.md` (table `fact_source`, composite keys, transition) and `schema/source-references.md` (the `[N] locator` form in texts).

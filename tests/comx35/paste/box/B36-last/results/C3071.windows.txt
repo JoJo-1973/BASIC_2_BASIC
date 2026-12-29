@@ -1,0 +1,14 @@
+46402074 vis=False class=tooltips_class32 title=[] rect=130,130,1330,762
+64032152 vis=True class=wxWindowNR title=[COMX-35 - VIS 1870] rect=0,0,496,494
+100535282 vis=True class=wxWindowNR title=[COMX-35 - MC6845] rect=520,0,1188,483
+45024826 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+3344892 vis=True class=wxWindowNR title=[Plotter Output] rect=300,0,1300,920
+28514546 vis=False class=ComboLBox title=[] rect=0,23,120,70
+48699310 vis=False class=ComboLBox title=[] rect=0,23,100,55
+33295038 vis=False class=wxWindowNR title=[COMX-35] rect=30,710,166,749
+97716858 vis=False class=wxWindowNR title=[COMX-35] rect=78,78,478,328
+27004050 vis=False class=wxTimerHiddenWindow title=[] rect=0,0,136,39
+44106986 vis=False class=wxWindowNR title=[Emma 02] rect=30,217,430,467
+26413384 vis=False class=wxDisplayHiddenWindow title=[] rect=0,0,136,39
+79367536 vis=False class=MSCTFIME UI title=[MSCTFIME UI] rect=0,0,0,0
+49086532 vis=False class=IME title=[Default IME] rect=0,0,0,0

@@ -23,6 +23,7 @@ The list of the `.md` files is `docs/INDEX.md`. How files are shared and edited:
 | `rebuild_all.py` | Rebuilds everything from scratch: runs every `data/*.py`, then `build_database.py`, then `build_site.py`, stopping at the first error (`--no-site`: data and database only). Disconnect the database in Letos before running it |
 | `.gitignore`, `.gitattributes` | Git settings (see `docs/rules/project-rules.md`, Repository) |
 | `README.md`, `.nojekyll` | Presentation of the repository; GitHub Pages setting |
+| `_to_delete/<slug>/` | temporary files and folders of each chat (scratch outputs, test dumps, screenshots, `__pycache__`, `*.tmp`, emulator logs, intermediate and superseded copies); ignored by git; chats never delete, the user empties it; nothing that another chat or a generator reads, and no source, result or documentation, belongs there (D-0468) |
 | `PROJECT.md` | Project rules (being replaced by a thin version, see `docs/DECISIONS.md`) |
 | `TODO.txt` | Not described in PROJECT.md (owner to describe) |
 
@@ -60,7 +61,7 @@ Generated `.sql` files are not edited by hand. The load order of the COMX-35 fil
 - `comx35/`: the COMX-35 analyses and tables, owned by the chat COMX-35.
 - `fx700p/`: manuals, saved web pages, `bas2fx70/` and `casutil/`, owned by the chat Casio FX-700P. `apple1/images/`: the Apple I ROM images (local, third-party).
 - What is public and what stays local, folder by folder: `data/sources/README.md` (owner: chat GitHub/SQL; whitelist in `.gitignore`).
-- Other contents (not exhaustive): `zx80/zx80_charset.png` (image of the character set); `zx80/zx80_keyboard.png` (keyboard legends drawn by Grant Searle); `fx700p/fx700p_charset.png` (the 128 FX-700P glyphs, 5x7 pixels in a 16x8 grid); `dartmouth/basicmanual_1964.pdf` (Dartmouth BASIC manual of May 1964, Part I); `dartmouth/BASIC_4th_Edition_Jan68.pdf` (Dartmouth BASIC 4th edition); `dartmouth/196410_BASIC.pdf` (Dartmouth BASIC of 1 October 1964: 2nd edition and Card BASIC); `dartmouth/Kurtz.pdf` (T. E. Kurtz, "BASIC", HOPL I, 1981); `dartmouth/teletype.ttf` (the font "TeleType ASR 33 UK", (c) 2015 David Bonham, from which the Dartmouth glyphs are rasterized).
+- Other contents (not exhaustive; the images are local only, removed from the public history by D-0469): `zx80/zx80_charset.png` (image of the character set); `zx80/zx80_keyboard.png` (keyboard legends drawn by Grant Searle); `fx700p/fx700p_charset.png` (the 128 FX-700P glyphs, 5x7 pixels in a 16x8 grid); `dartmouth/basicmanual_1964.pdf` (Dartmouth BASIC manual of May 1964, Part I); `dartmouth/BASIC_4th_Edition_Jan68.pdf` (Dartmouth BASIC 4th edition); `dartmouth/196410_BASIC.pdf` (Dartmouth BASIC of 1 October 1964: 2nd edition and Card BASIC); `dartmouth/Kurtz.pdf` (T. E. Kurtz, "BASIC", HOPL I, 1981); `dartmouth/teletype.ttf` (the font "TeleType ASR 33 UK", (c) 2015 David Bonham, from which the Dartmouth glyphs are rasterized).
 
 ## `tools/`
 
@@ -68,6 +69,8 @@ Outside `data/` because `rebuild_all.py` runs every `data/*.py`.
 
 | Folder / file | Contents | Owner |
 |---|---|---|
+| `tools/gap_by_owner.py`, `tools/tested_check.py` | rows of `v_fact_source_gap` by owner; monitor of the evidence TESTED and verified (nothing TESTED for machines without a reference emulator); owner Organizzazione |
+| `tools/sources_check.py` | read-only check of the register `source` (no title, kind NULL, WEB with no url, sources no row points to); owner Organizzazione |
 | `tools/unicode/` | `unicode_tables.py` (names and tables, read by the generators), `x_tables.py`, `pua_registry.py`, `classify_<machine>.py` (classification of the glyphs) | chat Unicode |
 | `tools/z80/` | `asm_z80.py`, `emu_z80.py`, `zx80_keys.py`, `zx80_inkey.asm`, `zx80_runner.py`, `zx80_tokenize.py`, `README_Z80_tools.md` (see `docs/systems/zx80.md`) | chat ZX80-ZX81 |
 | `tools/6502/`, `tools/8080/`, `tools/1802/` | emulators and assemblers for the CPU, until they move into the framework (README in the folder where present) | system chats |
@@ -76,7 +79,6 @@ Outside `data/` because `rebuild_all.py` runs every `data/*.py`.
 | `tools/dartmouth/` | `make_tests.py`, `tests/` | chat Dartmouth / test chat |
 | `tools/testsuite/` | `suite.py` (common driver), `backends/<dialect>.py` (one per emulator): see `docs/rules/test-suites.md` | chat "Test e verifica esempi" |
 | `tools/site/` | `make_favicon.py` | chat Interfaccia web |
-| `tools/lineage_c9_migration.py`, `tools/lineage_emma02_request_20261204.py` | one-off migration scripts | chat Tassonomia |
 | `tools/docs_manuals.py` | generates `data/sources/MANUALS.md`, the local inventory of manuals and datasheets (never published) | chat Documentazione |
 | `tools/docs_inventory.py`, `tools/docs_split.py` | documentation reorganization (phases 0 and 2) | chat Documentazione |
 

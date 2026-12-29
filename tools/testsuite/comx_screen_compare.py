@@ -43,6 +43,9 @@ def png_cells(path):
     from PIL import Image
     im = Image.open(path).convert("RGB")
     w, h = im.size
+    if (w, h) == (244, 220):   # bare machines: the same 240 x 216 picture with a border of 2 pixels
+        im = im.crop((2, 2, 242, 218))
+        w, h = im.size
     if (w, h) != (240, 216):
         return None
     px = im.load()
@@ -81,7 +84,9 @@ def run(block, mx, only=None):
         if n_run >= mx:
             break
         cfg = config_of(block, n)
-        m = A.boot(board=(cfg == "box"), config=cfg)
+        from PIL import Image
+        wide = Image.open(os.path.join(PASTE, block, "results", n + ".png")).width > 300   # 40-column Emma image: about 240 pixels wide (80 columns: about twice); board=True is the 80-column card (emulatori 2026-12-27-1600)
+        m = A.boot(board=(cfg == "box" and wide), config=cfg)
         r = A.run_keyfile(m, os.path.join(PASTE, block, n + ".key.txt"), max_frames=600)
         vis = A.screen40_visible(m)[0]   # a cell that has the colour of the background is a space (Emma does not show it)
         vis = ["".join(" " if (m.pmem[i * 40 + k] & 0x7F) == 0 else ch for k, ch in enumerate(row)) for i, row in enumerate(vis)]

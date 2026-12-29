@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_evidence.html" import ev_mark %}
 {% block title %}Diagnostics · {{ dialect_name(dia) }}{% endblock %}
 
 {% macro ev(value) %}<span class="ev ev-{{ (value or 'NULL')|lower }}">{{ value or 'NULL' }}</span>{% endmacro %}
@@ -92,11 +93,12 @@
 {{ nothing(syntax_differs) }}
 {% if syntax_differs %}
 <table>
-  <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th></tr></thead>
+  <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th><th>Why</th></tr></thead>
   <tbody>
   {% for x in syntax_differs %}
   <tr><td class="name">{{ form_link(x) }}</td>
-      <td><code class="syntax">{{ x.rebuilt }}</code></td><td><code>{{ x.original }}</code></td></tr>
+      <td><code class="syntax">{{ x.rebuilt }}</code></td><td><code>{{ x.original }}</code></td>
+      <td>{% if x.why %}<span class="tag">{{ x.why.kind }}</span> {{ ev_mark(x.why.evidence, x.why.verified) }}{% else %}<span class="gap">to explain</span>{% endif %}</td></tr>
   {% endfor %}
   </tbody>
 </table>
@@ -212,6 +214,18 @@
 <h3>Problems of the block structures <small>{{ bs_problems|length }}</small></h3>
 {{ nothing(bs_problems) }}
 {% if bs_problems %}<ul>{% for p in bs_problems %}<li><code>{{ p.code }}</code>: {{ p.problem }}</li>{% endfor %}</ul>{% endif %}
+{% macro code_list(items) %}{% if items %}<ul>{% for x in items[:30] %}<li>{{ x.machine.name }}: screen code {{ x.screen }} <small>printed by {{ x.codes|join(', ') }}</small></li>{% endfor %}{% if items|length > 30 %}<li><small>and {{ items|length - 30 }} more</small></li>{% endif %}</ul>{% endif %}{% endmacro %}
+<h3>Primary and secondary codes <small>{{ code_checks.primary_no_key|length + code_checks.secondary_key|length + code_checks.several|length }}</small></h3>
+<p class="note">Screen codes that several character codes print (a screen code printed by one code is not listed). The primary is the code that a key alone gives, else the one with the fewest modifiers; the others are secondary (rule A62).</p>
+<h4>Several codes typed by a key alone <small>{{ code_checks.several|length }}</small></h4>
+{{ nothing(code_checks.several) }}{{ code_list(code_checks.several) }}
+<h4>Primary without a key <small>{{ code_checks.primary_no_key|length }}</small></h4>
+{{ nothing(code_checks.primary_no_key) }}{{ code_list(code_checks.primary_no_key) }}
+<h4>Secondary with a key <small>{{ code_checks.secondary_key|length }}</small></h4>
+{{ nothing(code_checks.secondary_key) }}{{ code_list(code_checks.secondary_key) }}
+<h4>No key gives it <small>{{ code_checks.no_key|length }}</small></h4>
+<p class="note">Information only: several codes print the screen code and no key gives any of them (folded codes, codes reached by POKE or from a program). There is no primary.</p>
+{% if code_checks.no_key %}<p class="diag-list">{{ code_checks.no_key|length }} screen codes.</p>{% endif %}
 <h3>Keywords without token <small>{{ keywords_no_token|length }}</small></h3>
 {{ nothing(keywords_no_token) }}
 {% if keywords_no_token %}<p class="diag-list">{% for k in keywords_no_token %}{% set ku = keyword_url(k, None, None, dia) %}{% if ku %}<a class="kw" href="{{ root }}{{ ku }}">{{ k.text }}</a>{% else %}<span class="kw">{{ k.text }}</span>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}

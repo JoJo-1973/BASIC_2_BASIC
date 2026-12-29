@@ -196,8 +196,8 @@ EX = [
 out = []
 for fid, title, code, exp in EX:
     out.append(
-        "INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified, source_id, page) "
-        "SELECT f.entry_id, f.id, NULL, COALESCE((SELECT MAX(x.position) FROM example x WHERE x.entry_id = f.entry_id), 0) + 1, %s, %s, %s, %s, 0, NULL, NULL "
+        "INSERT INTO example (entry_id, form_id, machine_id, position, title, description, code, expected_result, verified) "
+        "SELECT f.entry_id, f.id, NULL, COALESCE((SELECT MAX(x.position) FROM example x WHERE x.entry_id = f.entry_id), 0) + 1, %s, %s, %s, %s, 0 "
         "FROM syntax_form f WHERE f.id = %d;" % (q(title), q(title + "."), q(code), q(exp) if exp else "NULL", fid))
 path = os.path.join(HERE, "comx35_140_examples.sql")
 with open(path, "w", encoding="utf-8", newline="\n") as fh:

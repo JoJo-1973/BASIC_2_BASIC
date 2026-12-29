@@ -32,7 +32,7 @@ SOURCES = [
      "4 KB each: v1.0 md5 9d45f1d95e832d8ce45a9dcb8cc65199, v1.1 md5 267988762dd6f041c3d1affe1b57fb7b. Identical code; "
      "33 bytes differ (the version digit at offset $0F and the character generator)."),
 ]
-LAYER = dict(id=L80, code="COMX35_80COL_layer", name="COMX-35 80-column board", kind="LAYER", author=None,
+LAYER = dict(id=L80, code="COMX35_80COL_layer", name="COMX-35 80-column board", kind="LAYER", author=None, control_name_fallback="NONE",
              year=1984,
              notes='The 80-column video card: an 80 x 24 text display, with no new BASIC statement.')
 POINTERS = [  # name, kind, (address, size) or fixed value, points_to, evidence
@@ -58,21 +58,21 @@ CTRL = "$%02X (%d)"
 # control codes whose meaning changes with the board: (code, kind, action, name, notes)
 TESTED_CODES = {2, 8, 17, 20, 129, 131, 134}  # Emma, B26-screen C1282-C1293
 CHARCODES = [
-    (2, "CONTROL", "Toggles the inverse mask.", "Inverse toggle", "While the mask is on, the codes written get bit 7 set: ABC is stored as 193-195. In the 40-column BASIC this code prints graphic symbol 2. TESTED in Emma."),
-    (6, "CONTROL", "Toggles the keyword mode.", "Keyword mode toggle", "In keyword mode [[CNTL]] + [[A]] to [[Z]] type words. Not in the manual."),
-    (8, "CONTROL", "Clears the screen and moves the cursor to the top left.", "Clear screen", None),
-    (10, "CONTROL", "Moves the cursor down one row, scrolling at the bottom.", "Line feed", None),
-    (12, "CONTROL", "Toggles the case mask (shift lock).", "Shift lock toggle", None),
-    (13, "CONTROL", "Moves the cursor to column 0 of the same row.", "Carriage return", None),
-    (17, "CONTROL", "Restores the 40-column hooks.", "40 columns", "The manual gives [[CNTL]] + [[Q]] for the change from 80 to 40 columns. TESTED in Emma: PRINT CHR$(17) sends the output back to the 40-column screen, and a new CARD S4 switches the board on again. [60002] p. 4"),
-    (20, "CONTROL", "Runs the built-in test.", "Self test", "The manual gives [[CNTL]] + [[T]] for the built-in self test. TESTED in Emma: PRINT CHR$(20) starts it and the screen is filled glyph after glyph. The loop ends on [[CNTL]] + [[Q]] (INFERRED from the ROM). [60002] p. 4"),
+    (2, "CONTROL", "Toggles the inverse mask.", None, "While the mask is on, the codes written get bit 7 set: ABC is stored as 193-195. In the 40-column BASIC this code prints graphic symbol 2. TESTED in Emma."),
+    (6, "CONTROL", "Toggles the keyword mode.", None, "In keyword mode [[CNTL]] + [[A]] to [[Z]] type words. Not in the manual."),
+    (8, "CONTROL", "Clears the screen and moves the cursor to the top left.", None, None),
+    (10, "CONTROL", "Moves the cursor down one row, scrolling at the bottom.", None, None),
+    (12, "CONTROL", "Toggles the case mask (shift lock).", None, None),
+    (13, "CONTROL", "Moves the cursor to column 0 of the same row.", None, None),
+    (17, "CONTROL", "Restores the 40-column hooks.", None, "The manual gives [[CNTL]] + [[Q]] for the change from 80 to 40 columns. TESTED in Emma: PRINT CHR$(17) sends the output back to the 40-column screen, and a new CARD S4 switches the board on again. [60002] p. 4"),
+    (20, "CONTROL", "Runs the built-in test.", None, "The manual gives [[CNTL]] + [[T]] for the built-in self test. TESTED in Emma: PRINT CHR$(20) starts it and the screen is filled glyph after glyph. The loop ends on [[CNTL]] + [[Q]] (INFERRED from the ROM). [60002] p. 4"),
     (128, "CONTROL", "Moves the cursor up one row.", "Vertical tab", "As in the core layer. The direction was read from where the next characters landed in Emma."),
-    (129, "CONTROL", "Moves the cursor one column to the right.", "Cursor left", "As in the core layer: the manual calls it cursor left. The cursor does not erase."),
+    (129, "CONTROL", "Moves the cursor one column to the right.", "Cursor right", "As in the core layer: named after the tested action; manual A.2 wrongly calls it \"Cursor left\". The cursor does not erase."),
     (130, "CONTROL", "Moves the cursor down one row.", "Line feed", "As in the core layer. The direction was read from where the next characters landed in Emma."),
-    (131, "CONTROL", "Moves the cursor one column to the left.", "Cursor right", "As in the core layer: the manual calls it cursor right."),
+    (131, "CONTROL", "Moves the cursor one column to the left.", "Cursor left", "As in the core layer: named after the tested action; manual A.2 wrongly calls it \"Cursor right\"."),
     (132, "UNUSED", None, None, "Not handled by the output routine of the board: written to the screen as a glyph."),
     (133, "UNUSED", None, None, "Not handled by the output routine of the board: written to the screen as a glyph."),
-    (134, "CONTROL", "Moves one column left and writes a space.", "Delete", None),
+    (134, "CONTROL", "Moves one column left and writes a space.", None, None),
 ]
 OPEN_QUESTIONS = [  # text, resolved, notes
     ("What is the table of 8-character words at `$C4F0`?", 1,

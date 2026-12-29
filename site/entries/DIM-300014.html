@@ -6,8 +6,8 @@
 <title>DIM · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -66,7 +66,7 @@
   <pre class="syntax"><span class="kw">DIM</span> <span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">length</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">[</span>,<span class="meta">&lt;</span><span class="par">string</span><span class="kw">(</span><span class="par">length</span><span class="kw">)</span> <span class="meta">|</span> <span class="par">array</span><span class="kw">(</span><span class="par">size</span><span class="kw">)</span><span class="meta">&gt;</span><span class="meta">]</span><span class="meta">...</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></a>, p. 12:
     <code>DIM var1 (expr1), var2 (expr2) ...</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
+<span class="tag warning">differs from the rebuilt syntax</span> <span class="tag" title="No explanation of the difference is recorded">not explained</span></p>
 
 
 
@@ -74,25 +74,25 @@
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">string</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">string</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>string variable name</td>
       <td>Whole range</td>
       <td>A string variable.</td>
     </tr>
     <tr>
-      <td><code class="par">length</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">length</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
-      <td><code>1-255</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>for a string: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6</span></a> rule 2</small><br></td>
+      <td><code>1-255</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>for a string: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6</span></a> rule 2</small><br></td>
       <td>Maximum length of the string.</td>
     </tr>
     <tr>
-      <td><code class="par">array</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">array</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric array name</td>
       <td>Whole range</td>
       <td>Name of the array.</td>
     </tr>
     <tr>
-      <td><code class="par">size</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">size</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
       <td>Whole range</td>
       <td>Highest subscript of the dimension.</td>
@@ -152,44 +152,44 @@
   <tbody>
   <tr><td>—</td>
       <td><code>&gt;255</code></td>
-      <td>A string of size above 255 (tested on the emulator: &gt;256 ERR in C, &gt;255 ERR from D). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
+      <td>A string of size above 255 (tested on the emulator: &gt;256 ERR in C, &gt;255 ERR from D). <span class="evm evm-v" data-ev="I" data-vf="1" role="button" tabindex="0" aria-label="Inferred, verified: what this means">I</span></td></tr>
   <tr><td>—</td>
       <td><code>&gt;32767</code></td>
-      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>—</td>
       <td><code>DIM</code></td>
-      <td>The array or string already exists and is not the last variable created. The last one created can be dimensioned again, with no error, for an array and for a string (tested on the emulator). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
+      <td>The array or string already exists and is not the last variable created. The last one created can be dimensioned again, with no error, for an array and for a string (tested on the emulator). <span class="evm evm-v" data-ev="I" data-vf="1" role="button" tabindex="0" aria-label="Inferred, verified: what this means">I</span></td></tr>
   <tr><td>—</td>
       <td><code>MEM FULL</code></td>
-      <td>The array or string would reach the program (tested: DIM D(2000) with the default memory). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
+      <td>The array or string would reach the program (tested: DIM D(2000) with the default memory). <span class="evm evm-v" data-ev="I" data-vf="1" role="button" tabindex="0" aria-label="Inferred, verified: what this means">I</span></td></tr>
   <tr><td>—</td>
       <td><code>RANGE</code></td>
-      <td>A numeric array of size 0 or negative, or too large to be computed (DIM A(32767) in the emulator). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
+      <td>A numeric array of size 0 or negative, or too large to be computed (DIM A(32767) in the emulator). <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>—</td>
       <td><code>STRING</code></td>
-      <td>A string of size 0 (tested on the emulator). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
+      <td>A string of size 0 (tested on the emulator). <span class="evm evm-v" data-ev="I" data-vf="1" role="button" tabindex="0" aria-label="Inferred, verified: what this means">I</span></td></tr>
   </tbody>
 </table><h3 class="err-dialects"><a href="../dialects/APPLE1_BASIC_C.html#errors">Apple I BASIC</a></h3><table class="entry-errors">
   <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
   <tbody>
   <tr><td>—</td>
       <td><code>&gt;256</code></td>
-      <td>A string of size above 255 (tested on the emulator: &gt;256 ERR in C, &gt;255 ERR from D). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
+      <td>A string of size above 255 (tested on the emulator: &gt;256 ERR in C, &gt;255 ERR from D). <span class="evm evm-v" data-ev="I" data-vf="1" role="button" tabindex="0" aria-label="Inferred, verified: what this means">I</span></td></tr>
   <tr><td>—</td>
       <td><code>&gt;32767</code></td>
-      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
+      <td>A numeric expression whose value or intermediate result is outside -32767..32767. <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>—</td>
       <td><code>DIM</code></td>
-      <td>The array or string already exists and is not the last variable created. The last one created can be dimensioned again, with no error, for an array and for a string (tested on the emulator). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
+      <td>The array or string already exists and is not the last variable created. The last one created can be dimensioned again, with no error, for an array and for a string (tested on the emulator). <span class="evm evm-v" data-ev="I" data-vf="1" role="button" tabindex="0" aria-label="Inferred, verified: what this means">I</span></td></tr>
   <tr><td>—</td>
       <td><code>MEM FULL</code></td>
-      <td>The array or string would reach the program (tested: DIM D(2000) with the default memory). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
+      <td>The array or string would reach the program (tested: DIM D(2000) with the default memory). <span class="evm evm-v" data-ev="I" data-vf="1" role="button" tabindex="0" aria-label="Inferred, verified: what this means">I</span></td></tr>
   <tr><td>—</td>
       <td><code>RANGE</code></td>
-      <td>A numeric array of size 0 or negative, or too large to be computed (DIM A(32767) in the emulator). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
+      <td>A numeric array of size 0 or negative, or too large to be computed (DIM A(32767) in the emulator). <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>—</td>
       <td><code>STRING</code></td>
-      <td>A string of size 0 (tested on the emulator). <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
+      <td>A string of size 0 (tested on the emulator). <span class="evm evm-v" data-ev="I" data-vf="1" role="button" tabindex="0" aria-label="Inferred, verified: what this means">I</span></td></tr>
   </tbody>
 </table>
 <h2>Tables</h2>
@@ -204,7 +204,7 @@
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>Array variables are not initialized. Memory limits give MEM FULL ERR. A string size outside 1-255: the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a> says RANGE ERR, the code gives &gt;255 ERR (INFERRED <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>). A string not dimensioned has a maximum length of 0 according to the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a> (1 in the code).</li></ol><h3>Features of the dialects</h3>
+<ol class="form-notes"><li>Array variables are not initialized. Memory limits give MEM FULL ERR. A string size outside 1-255: the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a> says RANGE ERR, the code gives &gt;255 ERR (emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>). A string not dimensioned has a maximum length of 0 according to the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a> (1 in the code).</li></ol><h3>Features of the dialects</h3>
 <p class="note"><small>Characteristics of the dialect that change how the statement behaves.</small></p>
 <table class="eq-table features">
   <thead><tr><th>Feature</th><th>Value</th><th>Dialects</th></tr></thead>
@@ -223,13 +223,13 @@
   <h4>An array <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">DIM</b> A(100)</pre>
-<figcaption>Dimensions the array A with 100 elements. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>12</span></a>, p. 12.</small></figcaption>
+<figcaption>Dimensions the array A with 100 elements. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></a>. <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></a>, p. 12.</small></figcaption>
 </figure>
 <figure class="example">
   <h4>Strings and an array <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing"><b class="kw">DIM</b> A$(20),B$(10),C(50)</pre>
-<figcaption>Dimensions two strings of 20 and 10 characters and an array of 50 elements. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12.</span></a> <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>12</span></a>, p. 12.</small></figcaption>
+<figcaption>Dimensions two strings of 20 and 10 characters and an array of 50 elements. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></a>. <small>Source: <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></a>, p. 12.</small></figcaption>
 </figure>
 
 
@@ -237,9 +237,15 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>12</span></a></td>
+  <tr><td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a></td>
+      <td>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976)<br><small>Manual</small></td>
+      <td><span class="tag warning">page missing</span></td></tr>
+  <tr><td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></a></td>
       <td>Preliminary Apple BASIC Users Manual, Apple Computer Company (1976)<br><small>Manual</small></td>
       <td>p. 12</td></tr>
+  <tr><td><a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a></td>
+      <td>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026), chat &#34;Apple I&#34; (2026)</td>
+      <td></td></tr>
   </tbody>
 </table>
 <nav class="entry-nav entry-nav-bottom entry-nav-table" aria-label="Entries of the dialects">
@@ -261,10 +267,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

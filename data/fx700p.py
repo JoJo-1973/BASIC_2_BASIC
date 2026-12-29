@@ -113,8 +113,9 @@ SOURCES = [
     (ID + 5, "bas2fx70.c", "Piotr Piatek", None, None, "WEB", "https://mk.bs0dd.net/piotr433/programs.htm",
      "C source of a converter from ASCII BASIC to the FX-700P tape image: keyword tokens, table from ASCII to "
      "the Casio character codes, format of a program line and of the tape file."),
-    (ID + 6, "FX-700P character set (image)", None, None, None, "WEB", None,
-     "The 128 glyphs, 5x7 pixels, in a 16x8 grid for the codes 0-127 (data/sources/fx700p/fx700p_charset.png)."),
+    (ID + 6, "FX-700P character set (image)", "Piotr Piatek", None, None, "IMAGE", "https://mk.bs0dd.net/piotr433/charset1.png",
+     "Image charset1.png of the page of source [7]: the 128 glyphs, 5x7 pixels, in a 16x8 grid for the codes 0-127. "
+     "The local file data/sources/fx700p/fx700p_charset.png (80x56 pixels, one pixel per dot) holds the same grid."),
     (ID + 7, "Casio FX-700P - data formats", "Piotr Piatek", None, None, "WEB",
      "https://mk.bs0dd.net/piotr433/formats.htm",
      "Memory map, numeric and string variables, program lines, FOR and GOSUB stacks, tape file formats."),
@@ -133,13 +134,13 @@ SOURCES = [
      "limit it raised from 64 to 512 items, source files with [P0] sections, and the LOAD A sound data it produces "
      "(WAV 22,050 Hz, 8 bit, mono). It offers a Perl script, pbsavea.pl, that converts a .bas text file into a WAV "
      "file for a real PB-100, and modified bas730.c and list730.c from the CASsette IO Utilities (source [3]). "
-     "These are the simulator author's own conventions, not facts about the real machine."),
+     "These are the simulator author's own conventions, not facts about the real machine. Consulted, no fact cites it."),
     (ID + 11, "BASIC Comparison Sheet", "Marcus von Cube", None, None, "WEB", "http://www.mvcsys.de/doc/basic-compare.html",
      "Table comparing the BASIC of Casio, Sharp, HP and other pocket computers (last history entry 2012; local copy "
      "data/sources/fx700p/basic-compare.ods). The column of the PB-100, PB-300, FX-700P and FX-710P is a secondary "
      "source: it was read against the generator on 2026-12-06 and agrees with it; it adds that FOR I=1 TO 2 STEP -1 "
      "runs the body once and leaves I=0, that rounding to d decimals is RND(x,-d-1), that character arrays A$(...) exist "
-     "and that the printer is an FA-3 with an FP-12S (the manual, p. 64, names no model). It is not a test on the machine."),
+     "and that the printer is an FA-3 with an FP-12S (the manual, p. 64, names no model). It is not a test on the machine. Consulted: cited only in open questions, no fact cites it."),
     (ID + 12, "Casio PB-100 Instruction Manual", "Casio", "Casio", None, "MANUAL", "https://www.manualslib.com/manual/3495998/Casio-Pb-100.html",
      "67 pages (local copy data/sources/fx700p/Casio-PB-100-Instruction-Manual.pdf, text layer). 544 steps and 26 memories, "
      "expandable to 94 (222 with the OR-1 RAM pack, 1,568 steps; the specifications page reads 1,668 in the text layer); "
@@ -155,14 +156,15 @@ SOURCES = [
     (ID + 15, "TRS-80 PC-4 Cassette Interface Owner's Manual (Cat. No. 26-3651)", "Tandy / Radio Shack", "Tandy / Radio Shack", None, "MANUAL", None,
      "Local copy data/sources/fx700p/PC-4_Cassette_Interface_Owners_Manual_19xx_Tandy_text.pdf (24 pages). The cassette "
      "interface sold with the PC-4 (year not stated)."),
-    (ID + 16, "Casio FX-700P keyboard (photo)", None, None, None, "WEB", None,
-     "High-resolution photo of the keyboard, added by the editor on 2026-12-20 (local copy data/sources/fx700p/FX700p.jpg). "
+    (ID + 16, "Casio FX-700P keyboard (photo)", None, "ledudu.com", None, "IMAGE", "https://casio.ledudu.com/pockets.asp?type=10&lg=eng",
+     "High-resolution photo of the keyboard from the page of the FX-700P on casio.ledudu.com (the display of the unit shows the site name; local copy data/sources/fx700p/FX700p.jpg). "
      "The keys are labelled S and F; the keywords are printed above (S) and below (F) the letter keys."),
-    (ID + 17, "Casio PB-100 keyboard (photo)", None, None, None, "WEB", None,
-     "Photo of the keyboard, added by the editor on 2026-12-20 (local copy data/sources/fx700p/pb100.jpg). The key S has "
+    (ID + 17, "Casio PB-100 keyboard (photo)", None, "ledudu.com", None, "IMAGE", "https://casio.ledudu.com/pockets.asp?lg=eng&type=2",
+     "Photo of the keyboard from the page of the PB-100 on casio.ledudu.com (the display of the unit shows the site name; local copy data/sources/fx700p/pb100.jpg). The key S has "
      "the legend SHIFT beside it and there is no F key."),
-    (ID + 18, "TRS-80 PC-4 keyboard (photo)", None, None, None, "WEB", None,
-     "High-resolution photo of the keyboard, added by the editor on 2026-12-20 (local copy "
+    (ID + 18, "TRS-80 PC-4 keyboard (photo)", "Piotr433", "Wikimedia Commons", 2015, "IMAGE",
+     "https://commons.wikimedia.org/wiki/File:Tandy_PC-4_pocket_computer.JPG",
+     "High-resolution photo of the keyboard, file Tandy PC-4 pocket computer.JPG (1,698 x 822 pixels; local copy "
      "data/sources/fx700p/Tandy_PC-4_pocket_computer.jpg). The key S has the legend SHIFT beside it and there is no F key; "
      "the keywords printed above the letter keys differ from those of the FX-700P and the PB-100."),
 ]
@@ -185,9 +187,9 @@ DATA_TYPES = [
     # id, code, name, suffix, class, minimum, maximum, bytes, notes
     (ID + 1, "REAL", "Real number", None, "REAL", -9.999999999e99, 9.999999999e99, None,
      "Absolute values from 1E-99 to 9.999999999E99, and 0. Calculations use 12 mantissa digits; the display has 10 "
-     "mantissa positions, minus sign included (8 with an exponent). [1] The digits are stored as 12 decimal digits. [7] "
+     "mantissa positions, minus sign included (8 with an exponent). [1] p. 69 The digits are stored as 12 decimal digits. [7] "
      "Below 1E-99 the result becomes 0. In a program a number is stored as its characters; the exponent is a "
-     "character of its own: ᴇ (code $1F), or ᴇ- ($1E) for a negative exponent. [5]"),
+     "character of its own: ᴇ (code $1F), or ᴇ- ($1E) for a negative exponent. [5] Ln. 269-274"),
     (ID + 2, "STRING", "Character string", "$", "STRING", None, None, None,
      "Only joining (+) and comparison are possible."),
     (ID + 3, "EXCLUSIVE_STRING", "Exclusive character string", None, "STRING", None, None, None,
@@ -337,12 +339,12 @@ def EE(code, cause=None, verified=False, form=None, par=None, remove=False):
 # Entries without argument whose cause is in no line of the error list of the PB-100 manual [12] (entry.no_errors):
 # inferred, not tested.
 NO_ERRORS = {"STOP", "END", "KEY", "RAN#", "π"}
-NO_ERRORS_NOTE = ("No error is known: it has no argument and the error list of the manual [12] gives no cause "
-                  "for it (inferred, not tested).")
+NO_ERRORS_NOTE = ("No error is known: it has no argument and the list of errors gives no cause "
+                  "for it (inferred, not tested). [12] p. 61")
 
 ENTRY_ERRORS = {
-    "VAC": [EE("SYNTAX", "Written in a multistatement (the manual [1] says it cannot be used there; the error is inferred).")],
-    "EXP": [EE("SYNTAX", "An argument other than 1 (the manual [1] says it can only be 1; the error is inferred).")],
+    "VAC": [EE("SYNTAX", "Written in a multistatement (it cannot be used there [1]; the error is inferred).")],
+    "EXP": [EE("SYNTAX", "An argument other than 1 (it can only be 1 [1]; the error is inferred).")],
     "FOR...TO...STEP": [EE("NESTING", "More than 4 nested FOR loops. [1] The FOR stack has 4 "
                                       "places. [7] The PokecomGO2 simulator has no limit. [9]")],
     "NEXT": [EE("NESTING", "NEXT outside a FOR loop. [1] The PokecomGO2 simulator gives error 2. [9]")],
@@ -533,6 +535,84 @@ VARIABLE_LAYOUTS = {
 }
 VARIABLE_LAYOUT_EVIDENCE = "MANUAL"
 
+# Why the original syntax of a form differs from the one rebuilt from the tree (table syntax_difference, user decision
+# 2026-12-28). Only the forms where the reason is known are listed: the placeholders of the original are renamed in the
+# tree, the structure is the same. (form id, kind, original name -> tree name, page of the original). No row = not explained.
+def _names(pairs):
+    return "; ".join(f"`{a}` is `{b}`" for a, b in pairs)
+
+SYNTAX_DIFFERENCES = []
+for _fid, _name, _arg in ((49, "ABS", "expr"), (41, "ACS", "expr"), (40, "ASN", "expr"), (42, "ATN", "expr"),
+                          (47, "INT", "expr"), (45, "LN", "expr"), (46, "LOG", "expr"), (48, "FRAC", "expr"),
+                          (50, "SGN", "expr"), (43, "SQR", "expr"), (38, "COS", "angle"), (37, "SIN", "angle"),
+                          (39, "TAN", "angle")):
+    SYNTAX_DIFFERENCES.append((_fid, "NOTATION",
+        f"The original writes the argument of {_name} as `x`; the tree names it `{_arg}`. Same syntax. [1] p. 61"))
+SYNTAX_DIFFERENCES += [
+    (35, "NOTATION", "The original writes the two arguments of MID as `m` and `n`; the tree names them `start` and `count`. "
+                     "Same syntax. [1] p. 55; [1] p. 68"),
+    (51, "NOTATION", "The original writes the two arguments of RND as `x` and `y`; the tree names them `expr` and `power`. "
+                     "Same syntax. [1] p. 61"),
+    (22, "NOTATION", "The placeholders of the original (`v`, `e1`, `e2`, `e3`) are named `var`, `start`, `limit` and `incr` in "
+                     "the tree. Same syntax. [1] p. 67"),
+    (23, "NOTATION", "The original writes the loop variable of NEXT as `v`; the tree names it `var`. Same syntax. [1] p. 67"),
+    (1, "NOTATION", "The original writes the optional line of RUN as `line number`; the tree names it `line`. Same syntax. "
+                    "[1] p. 67"),
+    (2, "NOTATION", "The original writes the optional line of LIST as `line number`; the tree names it `first`. Same syntax. "
+                    "[1] p. 67"),
+    (29, "NOTATION", "The original groups the three choices of SET with braces, `{En|Fn|N}`; the tree uses the choice mark and "
+                     "names them `Edigits`, `Fdigits` and `N`. Same syntax. [1] p. 68"),
+    (18, "NOTATION", "The original writes the two parts of the one-line IF as `comparison` and `command`; the tree names them "
+                     "`condition` and `statement`. Same syntax. [1] p. 66"),
+]
+
+
+SYNTAX_DIFFERENCES += [
+    (54, "NOTATION", "The original writes the operands of the power operator as `x` and `y`; the tree names them `left` and "
+                     "`right`. Same syntax. [1] p. 12"),
+    (34, "NOTATION", "The original writes `LEN (character variable)`; the tree names the argument `string` and restricts it to "
+                     "a character variable, with no space before the parenthesis. Same syntax. [1] p. 55"),
+    (36, "NOTATION", "The original writes `VAL (character variable)`; the tree names the argument `string` and restricts it to "
+                     "a character variable, with no space before the parenthesis. Same syntax. [1] p. 56"),
+    (27, "NOTATION", "The original lists the three choices of the angle unit, `{4|5|6}`; the tree has one parameter `unit` whose "
+                     "allowed values are 4, 5 and 6. Same syntax. [1] p. 61; [1] p. 68"),
+    (33, "NOTATION", "The original writes `CSR n` followed by the separator, `{;|,}`; the tree puts the separator in the PRINT "
+                     "form and names the argument `position`, a numerical expression whose decimal part is cut off, from 0 to "
+                     "11. Same syntax. [1] p. 53; [1] p. 66"),
+    (7, "NOTATION", "The original writes the file name between quotes, `[\"filename\"]`; the tree names it `filename`, a "
+                    "string literal, which is written between quotes. Same syntax. [1] p. 63"),
+    (8, "NOTATION", "The original writes the file name between quotes, `[\"filename\"]`; the tree names it `filename`, a "
+                    "string literal, which is written between quotes. Same syntax. [1] p. 63"),
+    (9, "NOTATION", "The original writes the file name between quotes, `[\"filename\"]`; the tree names it `filename`, a "
+                    "string literal, which is written between quotes. Same syntax. [1] p. 63"),
+    (10, "NOTATION", "The original writes the file name between quotes, `[\"filename\"]`; the tree names it `filename`, a "
+                     "string literal, which is written between quotes. Same syntax. [1] p. 63"),
+    (11, "NOTATION", "The original writes the file name between quotes, `[\"filename\"]`; the tree names it `filename`, a "
+                     "string literal, which is written between quotes. Same syntax. [1] p. 64"),
+    (32, "OTHER", "The original shows the function inside its assignment, `Character variable = KEY`; the tree describes the "
+                  "function alone, `KEY`, whose result is assigned to a character variable. [1] p. 52; [1] p. 66"),
+    (15, "MANUAL_OMISSION", "The command list gives `GOTO {line number | variable}`; the text also allows a numerical "
+                           "expression as the line, which the tree allows for `line`. [1] p. 37; [1] p. 66"),
+    (19, "MANUAL_OMISSION", "The command list gives `GOSUB {line number | variable}`; the text also allows a "
+                           "numerical expression as the line (its decimal part is cut off), which the tree allows for `line`. "
+                           "[1] p. 56; [1] p. 66"),
+    (17, "MANUAL_OMISSION", "The command list gives `IF comparison THEN line number`; the text adds that the line "
+                           "can be a numerical expression and that `#n` (n from 0 to 9) jumps to a program area, which the "
+                           "tree shows as `<line | #area>`. [1] p. 40; [1] p. 66"),
+    (13, "MANUAL_OMISSION", "The command list gives `INPUT variable string`; the text gives the full format, with "
+                            "an optional message before each variable and several variables in one statement, which the tree "
+                            "follows. [1] p. 51; [1] p. 66"),
+    (14, "MANUAL_OMISSION", "The command list gives `PRINT output control function {;|,} output element [{;|,} ...]`; the "
+                            "examples of the manual put the output control function between items (`PRINT X;CSR 5;X\u21912`) and a "
+                            "separator at the end (`PRINT A;`), which the tree allows. [1] p. 37; [1] p. 53; [1] p. 66"),
+    (30, "MANUAL_OMISSION", "The command list gives `PUT [\"filename\"] variable`; the text gives `variable 1 "
+                            "[, variable 2]`, the data of the variables from the first through the second, which the tree names "
+                            "`first` and `last`. The file name is a string literal, written between quotes. [1] p. 64; [1] p. 68"),
+    (31, "MANUAL_OMISSION", "The command list gives `GET [\"filename\"] variable`; the text gives `variable 1 "
+                            "[, variable 2]`, the variables loaded from the first through the second, which the tree names "
+                            "`first` and `last`. The file name is a string literal, written between quotes. [1] p. 64; [1] p. 68"),
+]
+
 # ---------------------------------------------------------------------
 # Character set (source [6]): 128 glyphs of 5x7 pixels for the codes 0-127.
 # Bitmaps: 7 bytes in hexadecimal, one row per byte, bit 7 = leftmost pixel
@@ -664,7 +744,7 @@ VARIABLE_KINDS = [
     (ID + 2, "STRING", "Character variable", "STRING", 0, "one letter followed by $", r"^[A-Z]\$$", 1, 0, "A$, X$",
      "Uses the memory of the numeric variable with the same letter."),
     (ID + 3, "EXCLUSIVE_STRING", "Exclusive character variable", "EXCLUSIVE_STRING", 0, "the sign $ alone", r"^\$$", 1, 0, "$",
-     "MID works on it only. It has no array. [1]"),
+     "MID works on it only. It has no array. [1] p. 55"),
     (ID + 4, "NUMERIC_ARRAY", "Numeric array", "REAL", 1,
      "one letter followed by a subscript in parentheses", r"^[A-Z]$", 1, 0, "A(5), Z(10)",
      "A view of the memories: A(0) = A, A(1) = B, ..., A(25) = Z; in general the "
@@ -674,7 +754,7 @@ VARIABLE_KINDS = [
      "one letter followed by $ and a subscript in parentheses", r"^[A-Z]\$$", 1, 0, "A$(5), K$(9)",
      "Like the numeric array, a view of the memories: A$(0) = A$, A$(1) = B$, ...; an element uses the memory "
      "of the numeric element with the same letter and subscript. `K$(0)` to `K$(9)` are the memories K to T, so "
-     "they cannot be used together with K(0)-K(9). [8] The FX-700P manual shows numeric arrays only: not tested."),
+     "they cannot be used together with K(0)-K(9). [8] p. 131 Only numeric arrays are shown for the FX-700P."),
 ]
 
 # Parameter types: id, code, name, nature, type class, variable kind, notes
@@ -688,7 +768,7 @@ PARAMETER_KINDS = [
     (ID + 6, "STR_VAR", "Character variable", "VARIABLE", None, "STRING", None),
     (ID + 7, "ARRAY_ELEMENT", "Array element", "ARRAY_ELEMENT", None, "NUMERIC_ARRAY", "E.g. A(5)."),
     (ID + 11, "STR_ARRAY_ELEMENT", "Character array element", "ARRAY_ELEMENT", None, "STRING_ARRAY",
-     "E.g. K$(3). Described in a PC-4 guide, not tested on the FX-700P. [8]"),
+     "E.g. K$(3). Described in a PC-4 guide, not tested on the FX-700P. [8] p. 131"),
     (ID + 9, "CONDITION", "Comparison", "CONDITION", "NUMERIC", None,
      "Two expressions of the same type joined by = ≠ > ≥ < ≤. Strings are compared by their character codes."),
     (ID + 10, "STATEMENT", "Statement", "STATEMENT", None, None, None),
@@ -751,12 +831,12 @@ def F(tree, par=None, actions=(), orig=None, title=None, ret=None, descr=None, p
                 prec=prec, op=op, assoc=assoc, ev=ev, page=page, rv=rv)
 
 
-IN_PROGRAM_IGNORED = ("In a program: not known on the real machine (the manual [12] says the tape commands work "
-                      "only manually). The PokecomGO2 simulator (source [9]) accepts the line and skips the "
+_NOT_KNOWN = "In a program: not known on the real machine."
+IN_PROGRAM_IGNORED = ("{head} The PokecomGO2 simulator (source [9]) accepts the line and skips the "
                       "command when it is reached, with no error.")
 
 A_NOTE = ("The `A` of the \"all areas\" form is the letter A, not a keyword: it has no token of its own "
-          "(the token tables of bas2fx70 [5] have only LIST, CLEAR, SAVE and LOAD).")
+          "(the token tables of bas2fx70 have only LIST, CLEAR, SAVE and LOAD). [5] Ln. 35-77")
 
 LINE = dict(descr="Target line number.", conversion="TRUNCATE",
             limit=(1, 9999), missing_line="ERROR", error="UNDEFINED_LINE")
@@ -781,7 +861,7 @@ ENTRIES = [
           [("PROG_LIST", "FULL", None)], orig="LIST [line number]", title="Current area", page="28"),
         F(S(K("LIST"), L("A", meaning="All program areas P0-P9")), {}, [("PROG_LIST", "FULL", "All areas, and the variables too")],
           orig="LIST A", title="All areas", page="64")],
-      notes=A_NOTE + "\n\n" + IN_PROGRAM_IGNORED + " Tried with `10 LIST`.", page="28"),
+      notes=A_NOTE + "\n\n" + IN_PROGRAM_IGNORED.format(head="In a program: the command cannot be written there. [12] p. 55") + " Tried with `10 LIST`.", page="28"),
     E("CLEAR", "COMMAND", "Erases the program of the current area, or (CLEAR A) the programs of all areas P0-P9.", [
         F(S(K("CLEAR")), {}, [("PROG_NEW", "PARTIAL", "Only the current program area")], orig="CLEAR",
           title="Current area"),
@@ -793,8 +873,8 @@ ENTRIES = [
           {"memories": dict(descr="Memories to add to the 26 of A-Z: DEFM 30 gives 56. Each memory takes 8 steps. "
                                   "Without it, the number of memories is shown.", limit=(0, 196))},
           [("VAR_RESERVE", "FULL", None)], orig=None)],
-      notes="The answer is shown as {{***VAR:56}}. The exclusive character variable $ is not counted. According to "
-            "the FX-730P manual [2], DEFM can only be used manually on the PB-100 and FX-700P.\n\n" + IN_PROGRAM_IGNORED +
+      notes="The answer is shown as {{***VAR:56}}. The exclusive character variable $ is not counted. DEFM can "
+            "only be used manually on the PB-100 and FX-700P (as stated for the FX-730P). [2] sec. 4-8\n\n" + IN_PROGRAM_IGNORED.format(head=_NOT_KNOWN) +
             " Tried with `10 DEFM 5`.", page="8"),
     E("SAVE", "COMMAND", "Records on tape the program of the current area, or (SAVE A) the programs of all areas.", [
         F(S(K("SAVE"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
@@ -803,7 +883,7 @@ ENTRIES = [
           [("TAPE_PROG_SAVE", "FULL", None)], orig='SAVE A ["filename"]', title="All areas")],
       notes=A_NOTE + "\n\nOnly manually. `SAVE A` records the ten programs in one file; an empty program is recorded "
             "as empty. The name has up to 8 characters, in quotes; without it, the first file found. "
-            "The tape format is in the dossier (sources [5], [7]).", page="63"),
+            "The tape format is in the dossier. [5] Ln. 355-395 [7]", page="63"),
     E("LOAD", "COMMAND", "Loads from tape a program into the current area, or (LOAD A) the programs of all areas "
                          "recorded with SAVE A.", [
         F(S(K("LOAD"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
@@ -817,7 +897,7 @@ ENTRIES = [
     E("VER", "COMMAND", "Checks that a program or data file has been recorded correctly on tape.", [
         F(S(K("VER"), O(P("filename", "STR_LITERAL"))), {"filename": FILENAME},
           [("TAPE_PROG_VERIFY", "FULL", None)], orig='VER ["filename"]')],
-      notes=IN_PROGRAM_IGNORED + " Tried with `10 VER`.", page="64"),
+      notes=IN_PROGRAM_IGNORED.format(head=_NOT_KNOWN) + " Tried with `10 VER`.", page="64"),
     # ---------------------------------------------------------- statements
     E("=", "STATEMENT", "Assignment: gives a variable the value of an expression.", [
         F(C(S(C(P("variable", "NUM_VAR"), P("variable", "ARRAY_ELEMENT")), K("="), P("expression", "NUM_EXPR")),
@@ -921,7 +1001,7 @@ ENTRIES = [
            "first": dict(descr="First variable; with $, write it first."),
            "last": dict(descr="Last variable: all the memories from the first to the last are recorded.")},
           [("TAPE_DATA_SAVE", "FULL", None)], orig='PUT ["filename"] variable')],
-      notes="The variables are recorded without their names. The tape format is in the dossier (source [7]).",
+      notes="The variables are recorded without their names. The tape format is in the dossier. [7]",
       page="64"),
     E("GET", "STATEMENT", "Loads variables from tape.", [
         F(S(K("GET"), O(P("filename", "STR_LITERAL")), C(P("first", "NUM_VAR"), P("first", "STR_VAR"), P("first", "ARRAY_ELEMENT"), P("first", "STR_ARRAY_ELEMENT")), O(S(L(","), C(P("last", "NUM_VAR"), P("last", "STR_VAR"), P("last", "ARRAY_ELEMENT"), P("last", "STR_ARRAY_ELEMENT"))))),
@@ -980,8 +1060,8 @@ ENTRIES = [
     E("EXP", "FUNCTION", "The number e (2.718281828...).", [
         F(S(K("EXP"), L("1")), {}, [("MATH_EXP", "PARTIAL", "Only EXP 1, the constant e")], orig="EXP 1",
           ret=("REAL", None, None))],
-      notes="The manual [1] calls it a command that calls out the value of the exponential table: the argument can "
-            "only be 1. It cannot be used in a continuous calculation nor in a multistatement. For e↑x, assign "
+      notes="It is called a command that calls out the value of the exponential table: the argument can "
+            "only be 1. [1] p. 61 It cannot be used in a continuous calculation nor in a multistatement. [1] p. 62 For e↑x, assign "
             "EXP 1 to a variable and use ↑.", page="61"),
     E("LN", "FUNCTION", "Natural logarithm.", [
         F(fn("LN"), {"expr": dict(descr=EXPR, limit=(0, None, None, 0, 1), error="MATHEMATICAL")},
@@ -1005,8 +1085,8 @@ ENTRIES = [
         F(S(K("RND("), P("expr", att=True), L(",", att=True), P("power", att=True), L(")", att=True)),
           {"expr": dict(descr=EXPR), "power": dict(descr="Power of 10 of the digit to keep: -2 rounds to hundredths.")},
           [("MATH_ROUND", "FULL", None)], orig="RND (x, y)", ret=("REAL", None, None))],
-      notes="The parentheses are required. Not a random number: see RAN#. The manual [1] rounds 12.3*4.56 = 56.088 to "
-            "10^-2 and shows 56.1 (to be checked).", page="61"),
+      notes="The parentheses are required. Not a random number: see RAN#. The manual rounds 12.3*4.56 = 56.088 to "
+            "10^-2 and shows 56.1 (to be checked). [1] p. 20", page="61"),
     E("RAN#", "FUNCTION", "Random number between 0 and 1.", [
         F(S(K("RAN#")), {}, [("RND_VALUE", "PARTIAL", "Only between 0 and 1")], orig="RAN #",
           ret=("REAL", 0, 1, 0, 0))],
@@ -1024,7 +1104,7 @@ ENTRIES = [
           title="Change of sign", ret=("REAL", None, None)),
         F(binary("-"), OPERANDS, [("OP_SUB", "FULL", None)], orig=None, assoc=LEFT, prec=2, op="ARITHMETIC",
           title="Subtraction", ret=("REAL", None, None))],
-      notes="The manual [1] does not say where the change of sign stands in the order of calculation. It is placed "
+      notes="The manual does not say where the change of sign stands in the order of calculation. [1] p. 69 It is placed "
             "**before** the power as in the PokecomGO2 simulator (source [9]), where `-2↑2` gives 4, that is "
             "`(-2)↑2`, not -4; there it can also follow another operator (`2↑-2` = 0.25, `3--2` = 5, `-2*-3` = 6) "
             "or a function (`SIN -30` = -0.5 in MODE 4). Not tested on the real machine.", page="10"),
@@ -1054,8 +1134,8 @@ for _op, _action, _name in (("=", "OP_EQ", "Equal"), ("≠", "OP_NE", "Not equal
         F(S(P("left", "STR_EXPR"), K(_op), P("right", "STR_EXPR")), STR_OPERANDS, [(_action.replace("OP_", "OP_STR_"), "FULL", None)],
           orig=None, prec=1,
           op="RELATIONAL", title="Between strings", rv=0)],
-      notes="Strings are compared by their character codes (the manual [1] says ASCII); a number cannot be compared "
-            "with a string.", page="40"))
+      notes="Strings are compared by their character codes (stated to be ASCII); a number cannot be compared "
+            "with a string. [1] p. 41", page="40"))
 
 
 # ---------------------------------------------------------------------
@@ -1313,7 +1393,60 @@ def q(v):
     return "'" + cite(str(v)).replace("'", "''") + "'"
 
 
+_EVIDENCE_WORDS = [(re.compile(r"The FX-700P manual shows numeric arrays only\."), "Only numeric arrays are shown for the FX-700P."),
+                   (re.compile(r"\(the manual says (the tape commands work only manually|it cannot be used there|it can only be 1)"), r"(\1"),
+                   (re.compile(r"the error list of the manual gives no cause"), "the list of errors gives no cause"),
+                   (re.compile(r"The manual calls it a command"), "It is called a command"),
+                   (re.compile(r"\(the manual says ASCII\)"), "(stated to be ASCII)"),
+                   (re.compile(r"\(inferred from the list of statements\)"), "(see the list of statements)"),
+                   (re.compile(r"\(inferred:\s*"), "("), (re.compile(r":\s*not tested(?=\.)"), ""),
+                   (re.compile(r"\s*\(inferred, not tested\)"), ""), (re.compile(r"\s*\(inferred\)"), ""),
+                   (re.compile(r";\s*the error is inferred"), ""), (re.compile(r"\s*Not tested( on the real machine)?\."), ""),
+                   (re.compile(r",\s*not tested on the (real machine|FX-700P)"), "")]
+
+
+def clean(text):
+    """Free texts carry no evidence word: the evidence is in the column `evidence` (rule of 2026-12-27)."""
+    if not isinstance(text, str):
+        return text
+    for rx, sub in _EVIDENCE_WORDS:
+        text = rx.sub(sub, text)
+    return text
+
+
+# Sources of the rows: every [N] of a free text that has no locator becomes a fact_source row without page (the rows with
+# a locator are derived by the build). [10] [11] are consulted only: no fact cites them.
+_FS = {}
+_REF_LOC = re.compile(r"\[(\d{1,2})\]\s*(?:p\.|pp\.|ch\.|sec\.|App\.|Tab\.|Fig\.|Pt\.|Sh\.|Col\.|Fn\.|Ex\.|Ln\.|@)")
+_REF_ANY = re.compile(r"\[(\d{1,2})\]")
+
+
+def note_refs(table, rid, *texts):
+    if not isinstance(rid, int):
+        return
+    for t in texts:
+        if not isinstance(t, str):
+            continue
+        located = {m.group(1) for m in _REF_LOC.finditer(t)}
+        for m in _REF_ANY.finditer(t):
+            n = int(m.group(1))
+            if m.group(1) not in located and n not in (10, 11) and 1 <= n <= 18:
+                _FS.setdefault((table, rid), set()).add(ID + n)
+
+
+_FSX = []
+
+
+def fsx(table, rid, sid, page=None, key=None):
+    """Source of a row (table fact_source). rid is an id or a SQL expression that gives it; key is the row_key."""
+    _FSX.append((table, rid, key, sid, page))
+
+
 def row(table, values):
+    if table != "source":
+        values = {c: (clean(v) if c in ("notes", "cause", "description", "action", "question") else v) for c, v in values.items()}
+        if table not in ("entry_source", "key_position_evidence"):
+            note_refs(table, values.get("id"), *(values.get(c) for c in ("notes", "cause", "description", "action")))
     columns = ", ".join(values)
     return f"INSERT INTO {table} ({columns}) VALUES ({', '.join(q(v) for v in values.values())});"
 
@@ -1352,9 +1485,9 @@ def generate():
     w = out.append
     layer_id = LAYER["id"]
 
-    w(row("machine", dict(MACHINE, evidence="MANUAL")))
+    w(row("machine", dict(MACHINE, source_block=ID, evidence="MANUAL")))
     for m in OTHER_MACHINES:
-        w(row("machine", dict(m, evidence="MANUAL")))
+        w(row("machine", dict(m, source_block=ID, evidence="MANUAL")))
     # Peripherals of the FX-700P: the options named in the machine notes (the model of the printer is not in the sources).
     w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="CASSETTE", provided="EXPANSION", evidence="MANUAL",
                                      notes="FA-3 cassette interface (option), selected by the CE2 line of the expansion port; a tape command "
@@ -1367,7 +1500,7 @@ def generate():
                                          notes=CASSETTE_NOTES[m["code"]])))
         w(row("machine_peripheral", dict(machine_id=m["id"], kind="PRINTER", provided="EXPANSION", evidence="MANUAL",
                                          notes="Mini printer (option), as on the FX-700P; the manual names no model (sources [12], [13]).")))
-    w(row("dialect", DIALECT))
+    w(row("dialect", dict(DIALECT, source_block=ID)))
     w(row("layer", LAYER))
     w(row("dialect_layer", dict(dialect_id=DIALECT["id"], layer_id=layer_id, position=1)))
     machines = [MACHINE] + OTHER_MACHINES
@@ -1394,11 +1527,11 @@ def generate():
                                            byte_order=order, description=descr, evidence=PROGRAM_LAYOUT_EVIDENCE)))
     for kind, status, notes in LAYER_TABLES:
         w(f"INSERT INTO table_status (table_kind_id, layer_id, status, notes) "
-          f"SELECT id, {layer_id}, {q(status)}, {q(notes)} FROM table_kind WHERE code = {q(kind)};")
+          f"SELECT id, {layer_id}, {q(status)}, {q(clean(notes))} FROM table_kind WHERE code = {q(kind)};")
     for m in machines:
         for kind, status, notes in MACHINE_TABLES:
             w(f"INSERT INTO table_status (table_kind_id, machine_id, status, notes) "
-              f"SELECT id, {m['id']}, {q(status)}, {q(notes)} FROM table_kind WHERE code = {q(kind)};")
+              f"SELECT id, {m['id']}, {q(status)}, {q(clean(notes))} FROM table_kind WHERE code = {q(kind)};")
     w("")
     for s in SOURCES:
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
@@ -1446,14 +1579,14 @@ def generate():
         fcode, fev = FEATURE_CODES[code]
         for v in ((fcode,) if isinstance(fcode, str) else fcode if fcode else (value,)):
             w(f"INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) "
-              f"SELECT {layer_id}, id, {q(v)}, {q(fev)}, {1 if verified else 0}, {q(notes)} FROM feature_kind WHERE code = {q(code)};")
+              f"SELECT {layer_id}, id, {q(v)}, {q(fev)}, {1 if verified else 0}, {q(clean(notes))} FROM feature_kind WHERE code = {q(code)};")
     w("")
     error_codes = {x[0] for x in ERRORS}
     for code, number, descr in ERRORS:
         w(row("error", dict(layer_id=layer_id, code=code, number=number, message=f"ERR{number}", description=descr, trappable=None, evidence="MANUAL")))
     w(row("function_call_precedence", dict(layer_id=layer_id, kind="INTRINSIC", precedence=6, evidence="MANUAL",
-                                           source_id=SRC_MANUAL, page="10",
                                            notes="Functions are calculated first, before the power.")))
+    fsx("function_call_precedence", f"(SELECT id FROM function_call_precedence WHERE layer_id = {layer_id} AND kind = 'INTRINSIC')", SRC_MANUAL, "10")
     for selector, value, code, cause, verified in ERROR_RULES:
         assert code in error_codes, code
         w(row("error_rule", dict(layer_id=layer_id, selector=selector, selector_value=value, error_code=code,
@@ -1514,9 +1647,10 @@ def generate():
                                layout_width=width, key_instance="EXPONENT" if expo else None,
                                notes="The exponent key (E in a box), not the letter E." if expo else None)))
     for m, src in zip(machines, (ID + 16, ID + 17, ID + 18)):
-        w(row("key_position_evidence", dict(machine_id=m["id"], evidence="PHOTO", source_id=src,
+        w(row("key_position_evidence", dict(machine_id=m["id"], evidence="PHOTO",
                                             notes="Scheme read on the photo; the three keyboards have the same grid. The "
                                                   "hardware matrix is not known.")))
+        fsx("key_position_evidence", None, src, key=str(m["id"]))
     w("")
 
     names = [(e["name"], e["cat"]) for e in ENTRIES]
@@ -1563,7 +1697,7 @@ def generate():
                             notes=(((e["notes"] + "\n\n") if e["notes"] else "") + NO_ERRORS_NOTE)
                             if e["name"] in NO_ERRORS else e["notes"],
                             usage_mode=usage_mode(e), no_errors=1 if e["name"] in NO_ERRORS else 0, evidence="MANUAL")))
-        w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL, page=e["page"])))
+        fsx("entry", eid, SRC_MANUAL, e["page"])
         entry_par_ids = {}
         for k, f in enumerate(e["forms"], start=1):
             counter["form"] += 1
@@ -1571,7 +1705,7 @@ def generate():
             ret = f["ret"]
             w(row("syntax_form", dict(
                 id=fid, entry_id=eid, position=k, title=f["title"], description=f["descr"],
-                original_syntax=f["orig"], source_id=SRC_MANUAL, page=f["page"] or e["page"],
+                original_syntax=f["orig"],
                 return_type_id=type_id[ret[0]] if ret else None,
                 return_min=ret[1] if ret else None, return_max=ret[2] if ret else None,
                 return_min_inclusive=ret[3] if ret and len(ret) > 3 else 1,
@@ -1580,6 +1714,7 @@ def generate():
                 operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None,
                 evidence=f["ev"] or "MANUAL",
                 **({"returns_value": 0} if not f["rv"] else {}))))
+            fsx("syntax_form", fid, SRC_MANUAL, f["page"] or e["page"])
             if (e["name"], k) in CONVERSIONS:
                 cf, ct, cm, cn, cev = CONVERSIONS[(e["name"], k)]
                 w(row("form_conversion", dict(form_id=fid, from_standard_type_id=cf, to_standard_type_id=ct,
@@ -1608,7 +1743,7 @@ def generate():
             entry_par_ids.update({(k, name): pid for name, pid in par_ids.items()})
             for code, coverage, note in f["actions"]:
                 w(f"INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) "
-                  f"SELECT {fid}, id, {q(coverage)}, {q(note)}, 'INFERRED' FROM action WHERE code = {q(code)};")
+                  f"SELECT {fid}, id, {q(coverage)}, {q(clean(note))}, 'INFERRED' FROM action WHERE code = {q(code)};")
         form_ids = {k: counter["form"] - len(e["forms"]) + k for k in range(1, len(e["forms"]) + 1)}
         # errors and examples of "=" go to the right entry: the assignment is a STATEMENT, the comparison an OPERATOR
         is_first = entry_id[e["name"]] == eid
@@ -1631,9 +1766,9 @@ def generate():
             w(row("example", dict(entry_id=eid, form_id=form_ids[xf],
                                   position=k, title=x["title"], description=x["description"],
                                   code=x["code"], expected_result=x["expected"], verified=1 if x["verified"] else 0,
-                                  evidence="MANUAL" if x["manual"] else "INFERRED",
-                                  source_id=SRC_MANUAL if x["manual"] else None,
-                                  page=x["page"] if x["manual"] else None)))
+                                  evidence="MANUAL" if x["manual"] else "INFERRED")))
+            if x["manual"]:
+                fsx("example", f"(SELECT id FROM example WHERE entry_id = {eid} AND position = {k})", SRC_MANUAL, x["page"])
         w("")
 
     for a, b, kind in REFERENCES:
@@ -1650,13 +1785,89 @@ def generate():
     w(row("editor_config", dict(id=ec["id"], layer_id=layer_id, code=ec["code"], name=ec["name"],
                                 editor_class=ec["editor_class"], is_default=ec["is_default"], position=1, evidence="INFERRED", notes=ec["notes"])))
     for k, (part, oper, ent, key, notes, evid, page) in enumerate(EDITOR_ROWS, start=1):
-        w(f"INSERT INTO editor_row (id, config_id, part, operation_id, position, entry_id, key_text, notes, evidence, source_id, page) "
+        w(f"INSERT INTO editor_row (id, config_id, part, operation_id, position, entry_id, key_text, notes, evidence) "
           f"VALUES ({ec['id'] * 1 + k}, {ec['id']}, {q(part)}, (SELECT id FROM editor_operation WHERE code = {q(oper)}), {k}, "
           + (f"(SELECT id FROM entry WHERE layer_id = {layer_id} AND name = {q(ent)})" if ent else "NULL")
-          + f", {q(key)}, {q(notes)}, {q(evid)}, {ID + 12}, {q(page)});")
+          + f", {q(key)}, {q(clean(notes))}, {q(evid)});")
+        fsx("editor_row", ec["id"] * 1 + k, ID + 12, page)
+        note_refs("editor_row", ec["id"] * 1 + k, clean(notes))
     for k, text in enumerate(OPEN_QUESTIONS, start=1):
         w(row("open_question", dict(layer_id=layer_id, position=k, question=text)))
     w("")
+    w("-- fact_source: sources named without a locator (page unknown), keywords, parameters (source of their form)")
+    for table, rid, key, sid, page in _FSX:
+        if key is not None:
+            w(f"INSERT OR IGNORE INTO fact_source (table_name, row_key, source_id, page) VALUES ({q(table)}, {q(key)}, {sid}, {q(page)});")
+        else:
+            w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page) VALUES ({q(table)}, {rid}, {sid}, {q(page)});")
+    for (t, rid), sids in sorted(_FS.items()):
+        for sid in sorted(sids):
+            w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ({q(t)}, {rid}, {sid});")
+    w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) "
+      f"SELECT 'keyword', id, {ID + 1} FROM keyword WHERE layer_id = {layer_id} AND evidence = 'MANUAL';")
+    w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) "
+      f"SELECT 'parameter', p.id, s.source_id, s.page, s.location FROM parameter p JOIN fact_source s "
+      f"ON s.table_name = 'syntax_form' AND s.row_id = p.form_id "
+      f"WHERE p.evidence = 'MANUAL' AND p.id BETWEEN {ID} AND {ID + 99999};")
+    for t, ids_sql, srcs in [
+            ("parameter_kind", f"SELECT id FROM parameter_kind WHERE layer_id = {layer_id}", [ID + 1]),
+            ("variable_kind", f"SELECT id FROM variable_kind WHERE layer_id = {layer_id}", [ID + 1]),
+            ("data_type", f"SELECT id FROM data_type WHERE layer_id = {layer_id}", [ID + 1]),
+            ("block_structure", f"SELECT id FROM block_structure WHERE layer_id = {layer_id}", [ID + 1]),
+            ("block_structure_part", f"SELECT p.id FROM block_structure_part p JOIN block_structure b ON b.id = p.structure_id WHERE b.layer_id = {layer_id}", [ID + 1]),
+            ("machine", f"SELECT id FROM machine WHERE id = {ID + 2}", [ID + 12, ID + 14]),
+            ("machine", f"SELECT id FROM machine WHERE id = {ID + 3}", [ID + 13])]:
+        for sid in srcs:
+            w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) SELECT {q(t)}, id, {sid} FROM ({ids_sql}) "
+              f"WHERE id IN (SELECT id FROM {t} WHERE evidence = 'MANUAL');")
+    # Rows with auto ids (outside the block): chosen by owner. Source without page unless stated.
+    M3 = f"({ID + 2}, {ID + 3}, {ID + 4})" if False else f"(2, {ID + 2}, {ID + 3})"
+    FS_SEL = [
+        ("error", f"layer_id = {layer_id}", [(ID + 1, "65")]),
+        ("error_rule", f"layer_id = {layer_id}", [(ID + 1, None)]),
+        ("entry_error", f"entry_id IN (SELECT id FROM entry WHERE layer_id = {layer_id})", [(ID + 1, None)]),
+        ("form_conversion", f"form_id IN (SELECT id FROM syntax_form WHERE entry_id IN (SELECT id FROM entry WHERE layer_id = {layer_id}))", [(ID + 1, None)]),
+        ("character_code", f"layer_id = {layer_id} AND is_token = 0 AND kind = 'PRINTABLE'", [(ID + 6, None)]),
+        ("character_code", f"layer_id = {layer_id} AND (is_token = 1 OR kind = 'CONTROL')", [(ID + 5, None)]),
+        ("key_code", f"layer_id = {layer_id} AND machine_id = 2", [(ID + 1, None), (ID + 16, None)]),
+        ("key_code", f"layer_id = {layer_id} AND machine_id = {ID + 2}", [(ID + 12, None), (ID + 17, None)]),
+        ("key_code", f"layer_id = {layer_id} AND machine_id = {ID + 3}", [(ID + 8, None), (ID + 18, None)]),
+        ("key_code", f"layer_id = {layer_id} AND machine_id IS NULL", [(ID + 16, None), (ID + 17, None), (ID + 18, None)]),
+        ("machine_dialect", f"dialect_id = 2 AND machine_id = 2", [(ID + 1, None)]),
+        ("machine_dialect", f"dialect_id = 2 AND machine_id = {ID + 2}", [(ID + 12, None)]),
+        ("machine_dialect", f"dialect_id = 2 AND machine_id = {ID + 3}", [(ID + 13, None)])]
+    for t, cond, srcs in FS_SEL:
+        for sid, page in srcs:
+            key = "id" if t != "machine_dialect" else None
+            if key:
+                w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page) SELECT {q(t)}, id, {sid}, {q(page)} "
+                  f"FROM {t} WHERE {cond} AND evidence = 'MANUAL';")
+            else:
+                w(f"INSERT OR IGNORE INTO fact_source (table_name, row_key, source_id, page) SELECT {q(t)}, machine_id || '/' || dialect_id, {sid}, {q(page)} "
+                  f"FROM {t} WHERE {cond} AND evidence = 'MANUAL';")
+    for mid, kind, srcs in [(ID + 1 if False else 2, "CASSETTE", [ID + 4]), (2, "PRINTER", [ID + 4]),
+                            (ID + 2, "CASSETTE", [ID + 12]), (ID + 2, "PRINTER", [ID + 12, ID + 13]),
+                            (ID + 3, "CASSETTE", [ID + 13, ID + 15]), (ID + 3, "PRINTER", [ID + 12, ID + 13])]:
+        for sid in srcs:
+            w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) SELECT 'machine_peripheral', id, {sid} "
+              f"FROM machine_peripheral WHERE machine_id = {mid} AND kind = {q(kind)} AND evidence = 'MANUAL';")
+    w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) SELECT 'feature', id, {ID + 1} "
+      f"FROM feature WHERE layer_id = {layer_id} AND evidence = 'MANUAL';")
+    w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) SELECT 'token', id, {ID + 5} "
+      f"FROM token WHERE keyword_id IN (SELECT id FROM keyword WHERE layer_id = {layer_id}) AND evidence = 'MANUAL';")
+    for t, col in (("parameter_limit", "parameter_id"), ("allowed_value", "parameter_id")):
+        w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) "
+          f"SELECT {q(t)}, x.id, f.source_id, f.page, f.location FROM {t} x JOIN fact_source f "
+          f"ON f.table_name = 'parameter' AND f.row_id = x.{col} WHERE x.evidence = 'MANUAL' AND x.{col} BETWEEN {ID} AND {ID + 99999};")
+    for k, (fid, kind, descr) in enumerate(SYNTAX_DIFFERENCES, start=1):
+        w(row("syntax_difference", dict(id=ID + k, form_id=ID + fid, kind=kind, description=descr, evidence="MANUAL",
+                                        verified=0)))
+    for sid in (ID + 7,):
+        w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) SELECT 'program_layout_field', id, {sid} "
+          f"FROM program_layout_field WHERE layer_id = {layer_id} AND evidence = 'MANUAL';")
+        w(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) SELECT 'variable_layout_field', id, {sid} "
+          f"FROM variable_layout_field WHERE variable_kind_id IN (SELECT id FROM variable_kind WHERE layer_id = {layer_id}) "
+          f"AND evidence = 'MANUAL';")
     w("COMMIT;")
     w("-- AFTER_LINEAGE")
     for pcode, role in LAYER_PARTIES:

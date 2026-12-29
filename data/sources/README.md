@@ -10,7 +10,7 @@ The repository is public, but most of this folder is not. **Third-party material
 
 1. the files the generators read, so that a clone of the repository can rebuild the database:
    - `lineage/*.csv` (read by `data/lineage.py`);
-   - `comx35/*.csv` (read by `data/comx35.py` and `data/comx35_zzusb.py`);
+   - `comx35/*.csv` (read by the COMX-35 generators `data/comx35*.py` and by the test tools in `tools/testsuite/`);
    - `unicode/UnicodeData.txt`, `ReadMe.txt`, `pua-b2b.txt`, `pua-b2b-approx.txt` and the mapping tables `x-*.txt` written by the project (read by `tools/unicode/unicode_tables.py` and `pua_registry.py`);
 2. the project's own work: analyses (`.md`), tables (`.csv`), test programs (`.bas`) and their key files, test results, emulator logs and screenshots.
 
@@ -19,7 +19,7 @@ The rule is written as a whitelist in the root `.gitignore`. A new file in a sub
 | Folder | Public | Local only |
 |---|---|---|
 | `altair/` | the two memory maps `*_memory_map.md` | manuals, tape images (`.tap`) and their notes, disassembly listings (`.lst`) |
-| `apple1/` | nothing | manuals, disassemblies (`.asm`, `.s`), ROM listing, images, the MM5740 keyboard table, the ROM images in `images/` |
+| `apple1/` | nothing | manuals, disassemblies (`.asm`, `.s`), ROM listing, images, the MM5740 keyboard table, the ROM images in `images/`, the Replica 1 firmware sources in `replica1_firmware/` |
 | `comx35/` | analyses `*.md`, tables `*.csv`, test programs `*.bas` and `*_keyfile.txt`, emulator screenshots `ctone_*.png` | manuals (PDF; two of them are over the 100 MB limit of GitHub), page scans in `_pagine/` |
 | `datasheets/` | nothing | datasheets of CPUs, video and I/O chips |
 | `dartmouth/` | `D30_vs_DTSSWin.md` (the DTSS-Win logs are in `tests/dartmouth/logs/exploration/`) | manuals, listings `BA-1.txt` to `BA-3.txt` and `D-30 Exec.txt`, `BASICCOMPILER.TRU`, `DTSS.EXE`, `teletype.ttf`, images |

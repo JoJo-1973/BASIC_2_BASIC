@@ -1,5 +1,5 @@
 # COMX-35 Superboard V1.2: analysis of the firmware images (2026-12-05)
-Images: `Emma_02/data/Comx/Usb FW/` (`sb.0000.bin` 16 KB, `sb.c000-0..7.bin` 8 KB each, `sb.e000.bin` 4 KB, `sb.f800.bin` 2 KB, `sb.config`), manual `Superboard_V1_2_Manual.pdf`. Disassembled by hand, nothing run.
+Images: `tools/emulators/external/Emma_02/data/Comx/Usb FW/` (`sb.0000.bin` 16 KB, `sb.c000-0..7.bin` 8 KB each, `sb.e000.bin` 4 KB, `sb.f800.bin` 2 KB, `sb.config`), manual `Superboard_V1_2_Manual.pdf`. Disassembled by hand, nothing run.
 
 ## Which BASIC it comes from
 `sb.0000.bin` against the COMX ROMs, byte by byte over 16 KB: `comx35.1.1.bin` 1,928 differences (106 regions), `comx35.1.2.bin` and `comx35.1.3.bin` 1,930, `comx35.bin` (V1.00) 1,929, the 1.04 ROMs 2,747. The V1.01-V1.03 ROMs differ among themselves by 2-5 bytes (see COMX_charsets.md), so the SB ROM derives from the **V1.01-V1.03 family, closest to `comx35.1.1.bin` (V1.01 if the files are numbered like the versions)**; the exact one cannot be told apart by 2 bytes. The ROM is not "a few patched bytes": about 1,900 bytes change, the start-up code (`$0019-$0257`, the copyright banner is gone) is rewritten, and the changes in the language are those listed in COMX_Superboard_notes.md.

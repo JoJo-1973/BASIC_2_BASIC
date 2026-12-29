@@ -5,8 +5,14 @@
 <h1>How to read the reliability of the data</h1>
 <p class="subtitle">The small marks next to a datum say where the fact comes from. They are not a scale of quality: a tested fact is not better than a stated one, it is checked in another way. A datum with no mark has not been assessed.</p>
 <dl class="ev-defs">
-{% for k, title, text in evidence_text %}<dt>{% if k == 'V' %}<span class="evm-v">&#10003;</span>{% else %}<span class="evm evm-{{ {'M': 'manual', 'T': 'tested', 'I': 'inferred'}[k] }}">{{ k }}</span>{% endif %} {{ title }}</dt><dd>{{ text }}</dd>
+{% for k, title, text in evidence_text %}<dt>{% if k == 'V' %}<span class="evm evm-v">M</span> <span class="evm evm-v">I</span> <span class="evm evm-v">T</span>{% else %}<span class="evm">{{ k }}</span>{% endif %} {{ title }}</dt><dd>{{ text }}</dd>
 {% endfor %}
 </dl>
-<p class="note">A click on a mark opens its definition and a link to this page. In the grids of the character, screen and keyboard codes the mark of a tested code is left out: tested is the usual case there, and only manual (M), inferred (I) and verified (&#10003;) are drawn.</p>
+<h2 id="genealogy">Marks of the genealogy</h2>
+<p>In the lineage pages the marks are about the place of a node or a link in the family tree, not about the facts of a dialect. A node or link with no mark has been read on a source.</p>
+<dl class="ev-defs">
+<dt><span class="evm">?</span> Not yet read on a source</dt><dd>{{ genealogy_text[0][2] }}</dd>
+<dt><span class="evm evm-doubt">!</span> In doubt</dt><dd>{{ genealogy_text[1][2] }}</dd>
+</dl>
+<p class="note">A click on a mark opens its definition and a link to this page. The letter is the origin of the fact; the circle is empty while the editor has not checked it and filled when he has. In the grids of the character, screen and keyboard codes the mark of a tested, not verified code is left out: tested is the usual case there.</p>
 {% endblock %}

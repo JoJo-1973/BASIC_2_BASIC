@@ -6,8 +6,8 @@
 <title>FORMAT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -72,7 +72,7 @@
 
 <p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#entries">COMX BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V104.html#entries">COMX BASIC V1.04 (High Speed Direct Connect)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00</a> ›</p>
 <h1><span class="entry-name">FORMAT</span> <span class="category">Statement</span></h1>
-<div class="subtitle md"><p>Sets the field size of the numeric output (1 to 15); FORMAT 0 turns it off. The size is required: FORMAT alone gives error 9 (TESTED on Emma). A number too wide for the field prints asterisks (a negative number prints a minus sign and N-1 asterisks).</p></div>
+<div class="subtitle md"><p>Sets the field size of the numeric output (1 to 15); FORMAT 0 turns it off. The size is required: FORMAT alone gives error 9 (on Emma 02). A number too wide for the field prints asterisks (a negative number prints a minus sign and N-1 asterisks).</p></div>
 <dl class="facts">
 <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>  <dt>Layer</dt><dd>COMX-35 BASIC V1.00</dd>
   <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V104.html">COMX BASIC V1.04 (High Speed Direct Connect)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
@@ -84,17 +84,17 @@
   <pre class="syntax"><span class="kw">FORMAT</span> <span class="par">size</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 106</span></a>, p. 106:
     <code>FORMAT N</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
-
+<span class="tag warning">differs from the rebuilt syntax</span><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></p>
+<p class="note">The original syntax of the form is <code>FORMAT N</code>; the rebuilt syntax is the same grammar with named parameters instead of the original placeholders (X, Y, expr, var, ...). Found by comparing the two texts with every parameter replaced by one placeholder. <span class="ref" tabindex="0" title="COMX 35 - Introduction to BASIC Programming (ver2) · COMX World Operations">[2]</span></p>
 
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">size</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">size</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric expression</td>
-      <td><code>0-15</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>0 = off.</small><br></td>
+      <td><code>0-15</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <small>0 = off.</small><br></td>
       <td>Field size, 1 to 15; 0 = off.</td>
     </tr>
     </tbody>
@@ -142,21 +142,21 @@
   <tbody>
   <tr><td>6</td>
       <td><code>ERR CODE 6</code></td>
-      <td>ARGUMENT out of range <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>ARGUMENT out of range <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>6</td>
       <td><code>ERR CODE 6</code></td>
-      <td>The size is out of range. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The size is out of range. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>9</td>
       <td><code>ERR CODE 9</code></td>
-      <td>FORMAT typed without the size (TESTED on Emma). <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>FORMAT typed without the size (on Emma 02). <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>42</td>
       <td><code>ERR CODE 42</code></td>
-      <td>More than one argument, <code>FORMAT 3,4</code>; the format stays. (TESTED on the Emma 02, battery B30.) <span class="evm evm-tested" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
+      <td>More than one argument, <code>FORMAT 3,4</code>; the format stays. (on Emma 02, battery B30.) <span class="evm" data-ev="T" role="button" tabindex="0" aria-label="Tested: what this means">T</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>The word is in the ROM's word table but not in the keyword index of the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; the ROM raises error 6 for it. The values 0 to 15 are accepted; -1 and 16 give error 6 (TESTED on the Emma 02). Battery B30: 1 to 6 print the asterisks for 1/3 (the number does not fit), 7 and above print .333334 right-aligned in the field; 0 turns the format off; 16, 255, 256, 257 and -1 give error 6 and keep the previous format; <code>FORMAT "3"</code> error 9; <code>FORMAT 3,4</code> error 42 (the format stays); <code>FORMAT (3)</code> and <code>FORMAT 3.5</code> are accepted (3.5 acts as 3); a string is never cut; NEW restores the default format.</li></ol>
+<ol class="form-notes"><li>The word is in the ROM's word table but not in the keyword index <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations</span></a>; the ROM raises error 6 for it. The values 0 to 15 are accepted; -1 and 16 give error 6 (on Emma 02). A fractional value is rounded to the nearest integer: 0.5 acts as 0 (12345 prints *), 5.9 as 5 (12345 prints with one leading space), -0.5 and 15.5 give error 6 (on Emma 02). Battery B30: 1 to 6 print the asterisks for 1/3 (the number does not fit), 7 and above print.333334 right-aligned in the field; 0 turns the format off; 16, 255, 256, 257 and -1 give error 6 and keep the previous format; <code>FORMAT "3"</code> error 9; <code>FORMAT 3,4</code> error 42 (the format stays); <code>FORMAT (3)</code> and <code>FORMAT 3.5</code> are accepted (3.5 acts as 3); a string is never cut; NEW restores the default format.</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Field of six <span class="tag warning">to verify</span></h4>
@@ -165,7 +165,7 @@
 <b class="kw">PRINT</b> 12</pre>
 <pre class="dialogue"><code class="typed">FORMAT 6</code>
 <code class="typed">PRINT 12</code>
-<samp class="answer">PRINT 12 after FORMAT 6 prints &quot;    12&quot; (right-aligned in 6 columns) Case C1404.</samp></pre><figcaption>The number is printed in a field of six characters, so 12 comes out with four spaces before it (TESTED on the Emma 02).</figcaption>
+<samp class="answer">PRINT 12 after FORMAT 6 prints &quot;    12&quot; (right-aligned in 6 columns) Case C1404.</samp></pre><figcaption>The number is printed in a field of six characters, so 12 comes out with four spaces before it (on Emma 02).</figcaption>
 </figure>
 
 <h2>Related entries</h2>
@@ -177,7 +177,7 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>106</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 106</span></a></td>
       <td>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations<br><small>Manual</small></td>
       <td>p. 106</td></tr>
   </tbody>
@@ -219,10 +219,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

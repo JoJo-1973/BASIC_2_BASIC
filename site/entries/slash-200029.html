@@ -6,8 +6,8 @@
 <title>/ · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -88,19 +88,19 @@
   <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a>: <span class="tag warning">syntax not found in the manual</span></p>
 
 
-  <p class="returns"><strong>Returns:</strong> Number <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></p>
+  <p class="returns"><strong>Returns:</strong> Number <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></p>
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">left</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">left</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>formula</td>
       <td>Whole range</td>
       <td>Left operand.</td>
     </tr>
     <tr>
-      <td><code class="par">right</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">right</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>formula</td>
       <td>Whole range</td>
       <td>Right operand.</td>
@@ -150,10 +150,10 @@
   <tbody>
   <tr><td>—</td>
       <td><code>ILLEGAL FORMULA</code></td>
-      <td>The formula is not written correctly. <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
+      <td>The formula is not written correctly. <span class="evm evm-v" data-ev="I" data-vf="1" role="button" tabindex="0" aria-label="Inferred, verified: what this means">I</span></td></tr>
   <tr><td>—</td>
       <td><code>UNDEFINED FUNCTION</code></td>
-      <td>The formula uses an FN function that is never defined. <span class="evm evm-inferred" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><span class="evm-v" data-ev="V" role="button" tabindex="0" aria-label="Verified: what this means">&#10003;</span></td></tr>
+      <td>The formula uses an FN function that is never defined. <span class="evm evm-v" data-ev="I" data-vf="1" role="button" tabindex="0" aria-label="Inferred, verified: what this means">I</span></td></tr>
   </tbody>
 </table>
 <h2>Tables</h2>
@@ -168,7 +168,7 @@
 </table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li><code>A/B/C</code> is <code>(A/B)/C</code> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 10.</span></a> Division by zero is not described in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> or <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>; the compiler of February 1965 (DTSS-Win) prints 1 for <code>1/0</code>, with no message. The GE manual <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 36</span></a> describes another behaviour: DIVISION BY ZERO is printed, the largest positive number is the result and the program goes on; DTSS-Win shows none of the trap messages (DIVISION BY ZERO, OVERFLOW, UNDERFLOW). The cause of the 1 is in the dossier docs/systems/ge235-compiler-analysis.md (INFERRED, 2026-12-01).</li></ol>
+<ol class="form-notes"><li><code>A/B/C</code> is <code>(A/B)/C</code> <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 10</span></a>. Division by zero is not described in <a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf</span></a> or <a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf</span></a>; the compiler of February 1965 (DTSS-Win) prints 1 for <code>1/0</code>, with no message. The GE manual <a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 36</span></a> describes another behaviour: DIVISION BY ZERO is printed, the largest positive number is the result and the program goes on; DTSS-Win shows none of the trap messages (DIVISION BY ZERO, OVERFLOW, UNDERFLOW). The cause of the 1 is in the dossier docs/systems/ge235-compiler-analysis.md (2026-12-01).</li></ol>
 <h2>Examples</h2>
 <figure class="example">
   <h4>Division from the left</h4>
@@ -184,9 +184,15 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>5</span></a></td>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-1">[1]<span class="ref-tip"><b>BASIC Instruction Manual, May 1964 (First Draft)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf<br>p. 5</span></a></td>
       <td><a href="https://www.dartmouth.edu/basicfifty/basicmanual_1964.pdf">BASIC Instruction Manual, May 1964 (First Draft)</a>, John G. Kemeny, Thomas E. Kurtz (1964)<br><small>Manual</small></td>
       <td>p. 5</td></tr>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-2">[2]<span class="ref-tip"><b>BASIC (1 October 1964)</b><br>John G. Kemeny, Thomas E. Kurtz · Dartmouth College Computation Center · 1964<br>https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf<br>p. 10</span></a></td>
+      <td><a href="https://bitsavers.org/pdf/dartmouth/dtss/196410_BASIC.pdf">BASIC (1 October 1964)</a>, John G. Kemeny, Thomas E. Kurtz (1964)<br><small>Manual</small></td>
+      <td>p. 10</td></tr>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-3">[3]<span class="ref-tip"><b>BASIC Language Reference Manual (June 1965, rev. January 1967)</b><br>General Electric · General Electric Information Service Department · 1967<br>https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf<br>p. 36</span></a></td>
+      <td><a href="https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/ge/MarkI_Timesharing/202026A_BASIC_Language_Reference_Manual_Jan1967.pdf">BASIC Language Reference Manual (June 1965, rev. January 1967)</a>, General Electric (1967)<br><small>Manual</small></td>
+      <td>p. 36</td></tr>
   </tbody>
 </table>
 <nav class="entry-nav entry-nav-bottom entry-nav-table" aria-label="Entries of the dialects">
@@ -214,10 +220,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

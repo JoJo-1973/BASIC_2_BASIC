@@ -6,8 +6,8 @@
 <title>READ · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -72,7 +72,7 @@
 
 <p class="breadcrumbs"><a href="../dialects/COMX35_BASIC_V100.html#entries">COMX BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V104.html#entries">COMX BASIC V1.04 (High Speed Direct Connect)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html#entries">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#entries">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html#entries">F&amp;M BASIC V2.00</a> ›</p>
 <h1><span class="entry-name">READ</span> <span class="category">Statement</span></h1>
-<div class="subtitle md"><p>Assigns the next DATA items to the variables; strings are read into string variables. Every READ gives error 21 in V1.04, also in immediate mode, and works in V1.00 (TESTED on the Emma 02).</p></div>
+<div class="subtitle md"><p>Assigns the next DATA items to the variables; strings are read into string variables. Every READ gives error 21 in V1.04, also in immediate mode, and works in V1.00 (on Emma 02).</p></div>
 <dl class="facts">
 <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>  <dt>Layer</dt><dd>COMX-35 BASIC V1.00</dd>
   <dt>Dialects</dt><dd><a href="../dialects/COMX35_BASIC_V100.html">COMX BASIC V1.00</a>, <a href="../dialects/COMX35_BASIC_V104.html">COMX BASIC V1.04 (High Speed Direct Connect)</a>, <a href="../dialects/COMX35_SUPERBOARD_BASIC.html">COMX BASIC V1.02 (Super Board V1.2, Build 200)</a>, <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a>, <a href="../dialects/COMX35_FM_BASIC_V200.html">F&amp;M BASIC V2.00</a></dd>
@@ -84,15 +84,15 @@
   <pre class="syntax"><span class="kw">READ</span> <span class="par">variable</span><span class="meta">[</span>,<span class="par">variable</span><span class="meta">]</span><span class="meta">...</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 116</span></a>, p. 116:
     <code>READ var [, var] ...</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
-
+<span class="tag warning">differs from the rebuilt syntax</span><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></p>
+<p class="note">The original syntax of the form is <code>READ var [, var] ...</code>; the rebuilt syntax is the same grammar with named parameters instead of the original placeholders (X, Y, expr, var, ...). Found by comparing the two texts with every parameter replaced by one placeholder. <span class="ref" tabindex="0" title="COMX 35 - Introduction to BASIC Programming (ver2) · COMX World Operations">[2]</span></p>
 
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">variable</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">variable</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric variable name<br><small>or</small> string variable name</td>
       <td>Whole range</td>
       <td>Variable that receives the next DATA value.</td>
@@ -134,13 +134,13 @@
   <tbody>
   <tr><td>18</td>
       <td><code>ERR CODE 18</code></td>
-      <td>A READ item is not a variable or string name. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>A READ item is not a variable or string name. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>19</td>
       <td><code>ERR CODE 19</code></td>
-      <td>Syntax error in READ. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>Syntax error in READ. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>32</td>
       <td><code>ERR CODE 32</code></td>
-      <td>No more DATA found. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>No more DATA found. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 <h2>Tables</h2>
@@ -171,7 +171,7 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>116</span></a></td>
+  <tr><td><a class="ref" href="../machines/COMX35.html#source-2">[2]<span class="ref-tip"><b>COMX 35 - Introduction to BASIC Programming (ver2)</b><br>COMX World Operations · COMX World Operations<br>p. 116</span></a></td>
       <td>COMX 35 - Introduction to BASIC Programming (ver2), COMX World Operations<br><small>Manual</small></td>
       <td>p. 116</td></tr>
   </tbody>
@@ -213,10 +213,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

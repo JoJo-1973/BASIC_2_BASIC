@@ -2,10 +2,10 @@ node_a_code;node_b_code;kind;status;notes
 TI_BASIC_TI_99_4_99_4A;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;CONFORMS_TO;VERIFIED;
 SINCLAIR_4K_BASIC_ZX80;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;CONFORMS_TO;VERIFIED;Incomplete conformity.
 TRUE_BASIC;FULL_BASIC_ECMA_116_ANSI_X3_113_ISO_10279;CONFORMS_TO;VERIFIED;
-DECIMAL_BASIC;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, unverified."
-DECIMAL_BASIC;FULL_BASIC_ECMA_116_ANSI_X3_113_ISO_10279;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, unverified."
-BAS_UNIX_INTERPRETER;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, unverified."
-BAS_UNIX_INTERPRETER;FULL_BASIC_ECMA_116_ANSI_X3_113_ISO_10279;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, unverified."
+DECIMAL_BASIC;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, not read on a source."
+DECIMAL_BASIC;FULL_BASIC_ECMA_116_ANSI_X3_113_ISO_10279;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, not read on a source."
+BAS_UNIX_INTERPRETER;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, not read on a source."
+BAS_UNIX_INTERPRETER;FULL_BASIC_ECMA_116_ANSI_X3_113_ISO_10279;CONFORMS_TO;UNVERIFIED;"The source file says ""ANSI/ISO standard"" without saying whether Minimal or Full BASIC; both are recorded, not read on a source."
 SBASIC;MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;INFLUENCE;DOUBT;"The tree drew an arrow SBASIC -> ""ANSI standard (family 4)"" without naming the standard; a standard is not a descendant, so it is recorded here, attached to Minimal BASIC as a doubtful influence."
 DARTMOUTH_BASIC_4TH_EDITION;HP_TIME_SHARED_BASIC;INFLUENCE;VERIFIED;"The source says ""Dartmouth BASIC"" without an edition; attached to the 4th edition. To be reviewed: if a source states ""based on"", it becomes descent."
 HP_TIME_SHARED_BASIC;INTEGER_BASIC;INFLUENCE;VERIFIED;Strings and substrings.
@@ -13,7 +13,7 @@ HP_TIME_SHARED_BASIC;ATARI_BASIC_REV_A_B_C;INFLUENCE;VERIFIED;Strings and substr
 HP_TIME_SHARED_BASIC;SINCLAIR_8K_BASIC_ZX81;INFLUENCE;VERIFIED;"Wikipedia says substrings were later used in ""Sinclair BASIC"" without a version; attached to the first Sinclair BASIC with strings."
 ROCKY_MOUNTAIN_BASIC_HP_BASIC;INTEGER_BASIC;INFLUENCE;DOUBT;"The source says ""HP BASIC"" (marked ""✔ ?""); which HP BASIC is not stated, attached to the node named HP BASIC."
 DATA_GENERAL_BUSINESS_BASIC;ATARI_BASIC_REV_A_B_C;INFLUENCE;VERIFIED;"Wikipedia infobox ""Influenced""; SMI: ""based on the concepts and syntax""."
-BASIC_PLUS;MBASIC_BASIC_80;INFLUENCE;VERIFIED;"Wikipedia: ""patterned very closely on BASIC-PLUS""; it does not mention Altair BASIC or inherited code. User decision 27/11/2026: strong influence only, not descent. The source says ""Microsoft BASIC"" in general; attached to MBASIC / BASIC-80."
+BASIC_PLUS;MBASIC_BASIC_80;INFLUENCE;VERIFIED;"Wikipedia: ""patterned very closely on BASIC-PLUS""; it does not mention Altair BASIC or inherited code. Strong influence only, not descent. The source says ""Microsoft BASIC"" in general; attached to MBASIC / BASIC-80."
 MBASIC_BASIC_80;DAI_BASIC;INFLUENCE;VERIFIED;Strong Microsoft influence, but written by DAI.
 MBASIC_BASIC_80;SORD_M5_BASIC_I_BASIC_G_BASIC_F;INFLUENCE;DOUBT;"Applies to BASIC-F; the node covers the three Sord BASICs."
 DARTMOUTH_BASIC_4TH_EDITION;BENTON_HARBOR_BASIC;INFLUENCE;VERIFIED;"""Inspired by Dartmouth BASIC""; edition not stated, attached to the 4th."
@@ -38,5 +38,7 @@ MICROTAN_BASIC;ORIC_1_BASIC_V1_0;SAME_HARDWARE;UNVERIFIED;"Same producer (Tanger
 GAME_BASIC_C64_PETCAT_GAME;GAME_BASIC_DRAFT;HOMONYM;VERIFIED;The petcat extension has no link with Wozniak's paper draft.
 DRAGON_BASIC;DRAGO_BASIC_V2_2_PETCAT_DRAGO;HOMONYM;VERIFIED;Drago BASIC (C64 extension) is not Dragon BASIC (Dragon 32).
 MEGABASIC_HOMONYM_DESCENDANT_OF_NORTH_STAR;YS_MEGABASIC;HOMONYM;VERIFIED;Megabasic (North Star line) vs YS MegaBasic (Spectrum).
-CARD_BASIC;DARTMOUTH_TELEBASIC_REV_1;SAME_HARDWARE;UNVERIFIED;Same machine (GE-235) and the same character-translation table s2: the card codes of Card BASIC come from it (chat Dartmouth, 2026-12-01). The card compiler itself has not been read.
+CARD_BASIC;DARTMOUTH_TELEBASIC_REV_1;SAME_HARDWARE;UNVERIFIED;Same machine (GE-235) and the same character-translation table s2: the card codes of Card BASIC come from it. The card compiler itself has not been read.
 RC_BASIC;RCA_BASIC3;SAME_HARDWARE;VERIFIED;"Both are present on the Elf2K, Pico/Elf, SBC1802 and Membership Card boards (ROM banners read in the Emma 02 folder; a Tiny BASIC is on the same boards, no new node)."
+CASIO_PB_1000_PB_2000C_BASIC;CASIO_FX_850P_FX_880P_VX_4_BASIC;COMPATIBLE;UNVERIFIED;"Same family ""JIS Standard BASIC by Casio"" per casioutil; direction of derivation not known."
+CASIO_FX_700P_PB_100_BASIC;CASIO_FX_730P_BASIC;COMPATIBLE;UNVERIFIED;Programs written for the PB-100 family can basically be used on the FX-730P (FX-730P manual, section 4-8, summary only).

@@ -6,8 +6,8 @@
 <title>IF · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -53,29 +53,29 @@
   <pre class="syntax"><span class="kw">IF</span> <span class="par">condition</span> <span class="kw">THEN</span> <span class="meta">&lt;</span><span class="par">line</span> <span class="meta">|</span> <span class="lit">#</span><span class="par">area</span><span class="meta">&gt;</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 40</span></a>, p. 40:
     <code>IF comparison THEN line number</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
-
+<span class="tag warning">differs from the rebuilt syntax</span><span class="tag">Manual omission</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></p>
+<p class="note">The command list gives <code>IF comparison THEN line number</code>; the text adds that the line can be a numerical expression and that <code>#n</code> (n from 0 to 9) jumps to a program area, which the tree shows as <code>&lt;line | #area&gt;</code>. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 40</span></a>; <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 66</span></a> <span class="ref" tabindex="0" title="FX-700P Instruction Manual · p. 40">[1]</span> <span class="ref" tabindex="0" title="FX-700P Instruction Manual · p. 66">[1]</span></p>
 
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">condition</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">condition</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>comparison</td>
       <td><small>Condition:</small> Only a comparison (A=B, A&lt;B ...) <span class="tag warning">to verify</span><br></td>
       <td>Expression tested.</td>
     </tr>
     <tr>
-      <td><code class="par">line</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">line</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>line number</td>
-      <td><code>1-9999</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span><br><small>Line numbers:</small> <code>1-9999</code> <span class="tag warning">to verify</span><br></td>
+      <td><code>1-9999</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span><br><small>Line numbers:</small> <code>1-9999</code> <span class="tag warning">to verify</span><br></td>
       <td>Line to jump to when the condition is true.</td>
     </tr>
     <tr>
-      <td><code class="par">area</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">area</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>program area</td>
-      <td><code>0-9</code><span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span><br></td>
+      <td><code>0-9</code><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span><br></td>
       <td>Program area whose first line is the jump target when the condition is true.</td>
     </tr>
     </tbody>
@@ -87,21 +87,21 @@
   <pre class="syntax"><span class="kw">IF</span> <span class="par">condition</span><span class="lit">;</span> <span class="par">statement</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 40</span></a>, p. 40:
     <code>IF comparison ; command</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
-
+<span class="tag warning">differs from the rebuilt syntax</span><span class="tag">Notation</span> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></p>
+<p class="note">The original writes the two parts of the one-line IF as <code>comparison</code> and <code>command</code>; the tree names them <code>condition</code> and <code>statement</code>. Same syntax. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 66</span></a> <span class="ref" tabindex="0" title="FX-700P Instruction Manual · p. 66">[1]</span></p>
 
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">condition</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">condition</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>comparison</td>
       <td><small>Condition:</small> Only a comparison (A=B, A&lt;B ...) <span class="tag warning">to verify</span><br></td>
       <td>Expression tested.</td>
     </tr>
     <tr>
-      <td><code class="par">statement</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">statement</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>statement</td>
       <td>Whole range</td>
       <td>Statement run when the condition is true.</td>
@@ -191,13 +191,13 @@
   <tbody>
   <tr><td>3</td>
       <td><code>ERR3</code></td>
-      <td>A calculation in the expression goes out of range, or its result is indefinite or impossible. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>A calculation in the expression goes out of range, or its result is indefinite or impossible. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>4</td>
       <td><code>ERR4</code></td>
-      <td><span class="tag">Jump</span> Undefined line number: the line of a GOTO or GOSUB does not exist. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Jump</span> Undefined line number: the line of a GOTO or GOSUB does not exist. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>6</td>
       <td><code>ERR6</code></td>
-      <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The expression uses a memory that has not been expanded, or a numeric and a character variable of the same letter. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
@@ -218,7 +218,7 @@
   <h4>Conditional statement <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a></small></p>
   <pre class="listing">70 <b class="kw">IF</b> A&gt;B;B=A</pre>
-<figcaption>B gets the value of A when A is greater. <small>Source: <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>41</span></a>, p. 41.</small></figcaption>
+<figcaption>B gets the value of A when A is greater. <small>Source: <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 41</span></a>, p. 41.</small></figcaption>
 </figure>
 
 
@@ -226,7 +226,7 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>40</span></a></td>
+  <tr><td><a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio<br>p. 40</span></a></td>
       <td>FX-700P Instruction Manual<br><small>Manual</small></td>
       <td>p. 40</td></tr>
   </tbody>
@@ -237,10 +237,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

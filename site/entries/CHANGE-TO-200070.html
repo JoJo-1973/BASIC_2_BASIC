@@ -6,8 +6,8 @@
 <title>CHANGE...TO · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798379561">
-<script src="../static/theme.js?v=1798379561"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798539537">
+<script src="../static/theme.js?v=1798539537"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -53,21 +53,21 @@
   <pre class="syntax"><span class="kw">CHANGE</span> <span class="par">string</span> <span class="kw">TO</span> <span class="par">array</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 67-69</span></a>, p. 67-69:
     <code>CHANGE A$ TO A</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
-
+<span class="tag warning">differs from the rebuilt syntax</span><span class="tag">Example</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></p>
+<p class="note">The manual prints a worked example (<code>CHANGE A$ TO A</code>) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.</p>
 
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">string</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">string</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>string variable</td>
       <td>Whole range</td>
       <td>String converted.</td>
     </tr>
     <tr>
-      <td><code class="par">array</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">array</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric list</td>
       <td>Whole range</td>
       <td>Array that holds or receives the character codes.</td>
@@ -81,21 +81,21 @@
   <pre class="syntax"><span class="kw">CHANGE</span> <span class="par">array</span> <span class="kw">TO</span> <span class="par">string</span></pre>
   <p class="manual">In the manual <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 67-69</span></a>, p. 67-69:
     <code>CHANGE A TO A$</code>
-<span class="tag warning">differs from the rebuilt syntax</span></p>
-
+<span class="tag warning">differs from the rebuilt syntax</span><span class="tag">Example</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></p>
+<p class="note">The manual prints a worked example (<code>CHANGE A TO A$</code>) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.</p>
 
 
   <table class="parameters">
     <thead><tr><th>Parameter</th><th>Type</th><th>Allowed values</th><th>Description</th></tr></thead>
     <tbody>
     <tr>
-      <td><code class="par">array</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">array</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>numeric list</td>
       <td>Whole range</td>
       <td>Array that holds or receives the character codes.</td>
     </tr>
     <tr>
-      <td><code class="par">string</code> <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
+      <td><code class="par">string</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>string variable</td>
       <td>Whole range</td>
       <td>String converted.</td>
@@ -144,7 +144,7 @@
   <tbody>
   <tr><td>—</td>
       <td><code>MISMATCHED STRING OPERATION</code></td>
-      <td>The two sides are not a string and a list. <span class="evm evm-manual" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td>The two sides are not a string and a list. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 
@@ -174,7 +174,7 @@
 70 <b class="kw">DATA</b> 5, 65, 66, 67, 68, 69
 80 <b class="kw">END</b></pre>
 <pre class="dialogue"><code class="typed">RUN</code>
-<samp class="answer">ABCDE</samp></pre><figcaption>Turns a list of character codes into a string: the codes 65 to 69 give ABCDE. <small>Source: <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>68-69</span></a>, p. 68-69.</small></figcaption>
+<samp class="answer">ABCDE</samp></pre><figcaption>Turns a list of character codes into a string: the codes 65 to 69 give ABCDE. <small>Source: <a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 68-69</span></a>, p. 68-69.</small></figcaption>
 </figure>
 
 
@@ -182,9 +182,12 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>67-69</span></a></td>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 67-69</span></a></td>
       <td><a href="https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt">BASIC, 4th Edition (January 1968)</a>, Dartmouth College (1968)<br><small>Manual</small></td>
       <td>p. 67-69</td></tr>
+  <tr><td><a class="ref" href="../machines/GE225.html#source-4">[4]<span class="ref-tip"><b>BASIC, 4th Edition (January 1968)</b><br>Dartmouth College · Dartmouth Publications · 1968<br>https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt<br>p. 67-68</span></a></td>
+      <td><a href="https://archive.org/stream/bitsavers_dartmouthB_3679804/BASIC_4th_Edition_Jan68_djvu.txt">BASIC, 4th Edition (January 1968)</a>, Dartmouth College (1968)<br><small>Manual</small></td>
+      <td>p. 67-68</td></tr>
   </tbody>
 </table>
 <nav class="entry-nav entry-nav-bottom" aria-label="Entries of Dartmouth BASIC 4th Edition">
@@ -193,10 +196,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798379561"></script>
-<script src="../static/evidence.js?v=1798379561"></script>
-<script src="../static/search_index.js?v=1798379561"></script>
-<script src="../static/search.js?v=1798379561"></script>
+<script src="../static/evidence_defs.js?v=1798539537"></script>
+<script src="../static/evidence.js?v=1798539537"></script>
+<script src="../static/search_index.js?v=1798539537"></script>
+<script src="../static/search.js?v=1798539537"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

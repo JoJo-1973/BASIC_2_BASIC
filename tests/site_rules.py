@@ -1463,6 +1463,259 @@ def check_all_pages():
             fail("T1", str(path.relative_to(SITE)), "a 'More' toggle is not allowed")
 
 
+def check_evidence_marks():
+    """A48/A54: a reliability mark is the letter M, I or T in a circle (filled when verified); a mark with no letter is the tick of a verified
+    row with no evidence; the marks of the three letters carry data-ev; the glyph grids draw no empty T (tested is the usual case there).
+    A46: the cell typed as a token carries a title. A53: the Control codes table has the column Long name and no key caps in the names.
+    Also reads the database: a verified row with no evidence is a data anomaly."""
+    for path in sorted(SITE.rglob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if rel == "reliability.html":          # the explanation page draws samples of the marks, with no popup
+            continue
+        for m in re.finditer(r'<span class="evm([^"]*)"([^>]*)>([^<]*)</span>', text):
+            cls, attrs, letter = m.group(1), m.group(2), m.group(3).strip()
+            ev = re.search(r'data-ev="([^"]*)"', attrs)
+            if not ev:
+                fail("A54", rel, "a reliability mark without data-ev")
+                continue
+            if ev.group(1) in ("M", "I", "T") and letter != ev.group(1):
+                fail("A54", rel, "mark %s shows the letter '%s'" % (ev.group(1), letter))
+            if ev.group(1) == "V" and (letter != "\u2713" and letter != "&#10003;" or "evm-v" not in cls):
+                fail("A54", rel, "the mark of a verified row with no evidence is a filled circle with a tick")
+        if re.search(r'class="evm evm-(manual|tested|inferred)"|class="evm-v"', text):
+            fail("A54", rel, "old shape of the reliability mark (square, dashed, tick)")
+        for m in re.finditer(r'<td class="g-[^"]*"[^>]*>(.*?)</td>', text, re.S):
+            if re.search(r'<span class="evm" data-ev="T"', m.group(1)):
+                fail("A54", rel, "empty T in a glyph cell: a tested, not verified code has no mark")
+                break
+        for m in re.finditer(r'<span class="via-tok"([^>]*)>', text):
+            if "title=" not in m.group(1):
+                fail("A46", rel, "the mark of a code typed as a token has no title")
+                break
+    for path in sorted((SITE / "dialects").glob("*.html")):
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        i = text.find('<table class="control-codes">')
+        if i < 0:
+            continue
+        head = text[i:text.find("</thead>", i)]
+        if "<th>Name</th>" in head or ("<th>Long name</th>" not in head and "<th>Name" in head):
+            fail("A53", "dialects/" + path.name, "the Control codes table has the column Name: it is Short name (when some row has one) and Long name")
+        body = text[i:text.find("</table>", i)]
+        if re.search(r'<td class="s-name"><kbd>', body):
+            fail("A53", "dialects/" + path.name, "the short name of a control code is plain text, not key caps")
+    import sqlite3
+    dbp = ROOT / "basic2basic.db"
+    if dbp.exists():
+        try:
+            c = sqlite3.connect("file:%s?mode=ro" % dbp, uri=True)
+            for (t,) in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall():
+                cols = [r[1] for r in c.execute("PRAGMA table_info(%s)" % t)]
+                if "verified" in cols and "evidence" in cols:
+                    n = c.execute("SELECT COUNT(*) FROM %s WHERE verified = 1 AND evidence IS NULL" % t).fetchone()[0]
+                    if n:
+                        fail("A54", "database", "%s: %d row(s) verified with no evidence" % (t, n))
+            c.close()
+        except sqlite3.Error:
+            pass
+
+
+def check_fact_sources():
+    """A57: a source chip of a table row (class "ref" with a title) shows [N] with N a number and a title that is not empty; the popups
+    carry "src" as a list of [label, tip] pairs; a tip does not repeat the same place twice (page and location with the same text)."""
+    import html as _h
+    import json as _j
+    for path in sorted(SITE.rglob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        for m in re.finditer(r'<span class="ref" tabindex="0" title="([^"]*)">\[([^\]]*)\]</span>', text):
+            if not m.group(2).isdigit() or not m.group(1).strip():
+                fail("A57", rel, "source chip [%s] without a number or without a tip" % m.group(2))
+            parts = [x.strip() for x in _h.unescape(m.group(1)).split(" \u00b7 ")]
+            if len(parts) > 1 and parts[-1] == parts[-2]:
+                fail("A57", rel, "the place of a source is shown twice: %s" % parts[-1])
+        for m in re.finditer(r"data-(?:pop|kpop)='([^']*)'", text):
+            try:
+                data = _j.loads(_h.unescape(m.group(1)))
+            except ValueError:
+                continue
+            stack = [data]
+            while stack:
+                x = stack.pop()
+                if isinstance(x, dict):
+                    if "src" in x and not all(isinstance(r, list) and len(r) == 2 and all(isinstance(t, str) for t in r) for r in x["src"]):
+                        fail("A57", rel, "popup src is not a list of [label, tip]")
+                    stack.extend(x.values())
+                elif isinstance(x, list):
+                    stack.extend(x)
+
+
+def check_keyboard_hardware():
+    """A63: a keyboard with hardware data has the "Hardware code" view first and open; the cells of that view carry a code, a position or "no code"
+    (never the text None); a key of the view has its hardware lines first in the popup; a View menu entry marked keycap is never the hardware one."""
+    import html as _h
+    import json as _j
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        for um in re.finditer(r'<div class="keyplanes" data-main="(\d+)">(.*?)(?=<div class="keyplanes"|<p class="note legend">|$)', text, re.S):
+            body = um.group(2)
+            opts = re.findall(r'<option value="(\d+)"[^>]*>([^<]*)</option>', body)
+            has_hw = 'class="hwv"' in body
+            if has_hw:
+                if not opts or opts[0][1] != "Hardware code" or um.group(1) != "0":
+                    fail("A63", rel, "keyboard with hardware cells whose first and open view is not 'Hardware code'")
+                if any(n == "Hardware code (keycap)" for _, n in opts):
+                    fail("A63", rel, "the hardware view is marked as the keycap view")
+            for cm in re.finditer(r'<div class="kd [^"]*"[^>]*data-kpop=\'([^\']*)\'[^>]*>(.*?)</div>', body, re.S):
+                if "None" in cm.group(2):
+                    fail("A63", rel, "key cell with the text None")
+                if 'class="hwv"' in cm.group(2):
+                    try:
+                        data = _j.loads(_h.unescape(cm.group(1)))
+                    except ValueError:
+                        fail("A63", rel, "key popup that is not JSON")
+                        continue
+                    if not data.get("hw"):
+                        fail("A63", rel, "key %s: a hardware cell with no hardware lines in the popup" % data.get("k"))
+
+
+def check_token_popups():
+    """A64: every used cell of a Token codes grid has a popup (data-tpop, JSON, with the byte and one block for each use), no tooltip (title),
+    the mark x n only with several uses, and the circle of the reliability when a use has evidence."""
+    import html as _h
+    import json as _j
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        for tm in re.finditer(r'<table class="tokgrid"[^>]*>(.*?)</table>', text, re.S):
+            for m in re.finditer(r'<td class="(t-used|t-unimpl|t-internal)"([^>]*)>(.*?)</td>', tm.group(1), re.S):
+                if " title=" in m.group(2):
+                    fail("A64", rel, "token cell with a tooltip")
+                pm = re.search(r"data-tpop='([^']*)'", m.group(2))
+                if not pm:
+                    fail("A64", rel, "token cell without popup")
+                    continue
+                try:
+                    data = _j.loads(_h.unescape(pm.group(1)))
+                except ValueError:
+                    fail("A64", rel, "token popup that is not JSON")
+                    continue
+                n = len(data.get("u", []))
+                has_x = "tk-n" in m.group(3)
+                if has_x != (n > 1):
+                    fail("A64", rel, "byte %s: %d uses and the mark x n %s" % (data.get("c"), n, "present" if has_x else "missing"))
+                if any(u.get("e") for u in data.get("u", [])) and 'class="evm' not in m.group(3):
+                    fail("A64", rel, "byte %s: evidence without a circle in the cell" % data.get("c"))
+
+
+def check_memory_map():
+    """A65: the map of the areas (div.memmap) has no text None, never two gaps in a row, and no gap at its ends; the legend follows it."""
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        for m in re.finditer(r'<div class="memmap"[^>]*>(.*?)</div>\n(?:<div class="memmap-un">.*?</div>\n)?<p class="note legend">', text, re.S):
+            body = m.group(1)
+            if "None" in body:
+                fail("A65", rel, "memory map with the text None")
+            kinds = re.findall(r'<div class="(mm-gap|mm-seg)', body)
+            if not kinds or kinds[0] == "mm-gap" or kinds[-1] == "mm-gap" or "mm-gap" in [a for a, b in zip(kinds, kinds[1:]) if a == b]:
+                fail("A65", rel, "memory map with a gap at an end or two gaps in a row")
+        if 'class="memmap"' in text and text.count('class="memmap"') != text.count("Areas in memory order, from the pointers"):
+            fail("A65", rel, "memory map without its legend")
+
+
+def check_screen_and_primary():
+    """A61, A62: the cells of the Screen codes grids (popup with "sk", a hardware code shows a name, a mark for MANUAL/INFERRED rows, no "None");
+    the roles of the Character codes popups (primary or secondary; a secondary names its primary, which is another code; "not typable" only
+    without keys); the Diagnostics pages have the table of the primary and secondary codes."""
+    import html as _h
+    import json as _j
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if path.name.endswith("-diagnostics.html"):
+            if "Primary and secondary codes" not in text:
+                fail("A62", rel, "Diagnostics without the table of the primary and secondary codes")
+            continue
+        for tm in re.finditer(r'<table class="glyphs screengrid"[^>]*>(.*?)</table>', text, re.S):
+            for m in re.finditer(r'<td class="([^"]*)" data-pop=\'([^\']*)\'>(.*?)</td>', tm.group(1), re.S):
+                try:
+                    data = _j.loads(_h.unescape(m.group(2)))
+                except ValueError:
+                    fail("A61", rel, "screen cell with a popup that is not JSON")
+                    continue
+                body = m.group(3)
+                if data.get("sk") != 1:
+                    fail("A61", rel, "screen code %s: popup without the flag of a screen code" % data.get("c"))
+                if "None" in body:
+                    fail("A61", rel, "screen code %s: the text None in the cell" % data.get("c"))
+                if "g-control" in m.group(1) and not re.search(r'<span class="token[^"]*">[^<]+</span>', body):
+                    fail("A61", rel, "screen code %s: a hardware code without name or hex code in the cell" % data.get("c"))
+                if data.get("ev") in ("m", "i") and 'class="evm' not in body:
+                    fail("A61", rel, "screen code %s: evidence %s without a mark in the cell" % (data.get("c"), data["ev"]))
+                if data.get("same") and re.search(r"(^|[ ,-])%d($|[ ,-])" % data["c"], data["same"]):
+                    fail("A61", rel, "screen code %s: 'Same glyph as' names the code itself" % data["c"])
+        for m in re.finditer(r"data-pop='([^']*)'", text):
+            try:
+                data = _j.loads(_h.unescape(m.group(1)))
+            except ValueError:
+                continue
+            if data.get("sk"):
+                continue
+            role = data.get("role")
+            if role and role not in ("primary", "secondary"):
+                fail("A62", rel, "code %s: unknown role %s" % (data.get("c"), role))
+            if role == "secondary" and (data.get("prim") is None or data.get("prim") == data.get("c")):
+                fail("A62", rel, "code %s: a secondary code without a primary, or its own primary" % data.get("c"))
+            if data.get("ntyp") and (role != "secondary" or data.get("typed")):
+                fail("A62", rel, "code %s: 'not typable' on a code that is not secondary or has keys" % data.get("c"))
+
+
+def check_place_and_features():
+    """A50: place_text writes "p. 52", "p. 102, 103 · sec. 3", a location alone without "p.", keeps a page that starts with an abbreviation and
+    shows a location equal to the page once. A49: group_features joins the dialects with the same feature and value in one line, names the
+    dialects only when they are not all those of the entry, and marks the line unverified when some row is. Pages: no "p. p." and no "None"."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_site_t", ROOT / "build_site.py")
+    bs = importlib.util.module_from_spec(spec)
+    saved = sys.argv
+    sys.argv = ["x"]
+    try:
+        spec.loader.exec_module(bs)
+    finally:
+        sys.argv = saved
+    cases = [((52, None), "p. 52"), (("102, 103", "sec. 3"), "p. 102, 103 \u00b7 sec. 3"), ((None, "@ $0E00"), "@ $0E00"),
+             (("App. II", None), "App. II"), (("App. II", "App. II"), "App. II"), ((None, None), "")]
+    for (page, loc), want in cases:
+        got = bs.place_text(page, loc)
+        if got != want:
+            fail("A50", "build_site.py", "place_text(%r, %r) = %r, expected %r" % (page, loc, got, want))
+
+    class Fake:
+        def feature_text(self, kind, value):
+            return value
+    rows = [{"feature_kind_id": 1, "value": "A", "code": "X", "name": "Kind", "dialect_id": 1, "dialect": {"id": 1}, "verified": 1},
+            {"feature_kind_id": 1, "value": "A", "code": "X", "name": "Kind", "dialect_id": 2, "dialect": {"id": 2}, "verified": 0},
+            {"feature_kind_id": 1, "value": "B", "code": "X", "name": "Kind", "dialect_id": 3, "dialect": {"id": 3}, "verified": 1}]
+    out = bs.group_features(Fake(), rows, [1, 2, 3])
+    if len(out) != 2:
+        fail("A49", "build_site.py", "group_features: %d lines instead of 2 (same feature and value is one line)" % len(out))
+    else:
+        a = [g for g in out if g["value"] == "A"][0]
+        b = [g for g in out if g["value"] == "B"][0]
+        if len(a["dialects"]) != 2 or a["verified"] or a["all_dialects"]:
+            fail("A49", "build_site.py", "group_features: line of A (two dialects, not verified, not all) is wrong")
+        if not b["verified"] or b["all_dialects"]:
+            fail("A49", "build_site.py", "group_features: line of B is wrong")
+    for path in sorted(SITE.rglob("*.html")):
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"\bp\. p\.|\bp\. None\b|\u00b7 None\b", text):
+            fail("A50", str(path.relative_to(SITE)), "a place of a source with 'p. p.' or 'None'")
+
+
 def check_refs():
     """G6: the pages cited in a reference are in its tip, never in the running text."""
     for sub in ("machines", "dialects"):
@@ -1556,6 +1809,13 @@ def main():
     check_source_numbers()
     check_css()
     check_actions()
+    check_evidence_marks()
+    check_fact_sources()
+    check_screen_and_primary()
+    check_keyboard_hardware()
+    check_token_popups()
+    check_memory_map()
+    check_place_and_features()
     for f in FAILS:
         print(f)
     print("%d violation(s) in %d machine page(s)" % (len(FAILS), len(mpages)) if FAILS else "OK (%d machine pages)" % len(mpages))

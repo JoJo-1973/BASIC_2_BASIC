@@ -74,6 +74,40 @@ TTY_IGNORED = {
 }
 
 
+# Names of the control codes, one spelling per module (user decision 2026-12-27: each version of the terminal uses the short and
+# long names of the standard of its time). Original module (1963): ASA X3.4-1963, code table p. 5 and legend pp. 5-6 (data/sources/
+# dartmouth/ASCII_X3.4-1963.pdf, md5 910fe9f3e9f682fa06af9056a0f7ebbb): (short name, long name as the legend writes it). Code 125
+# is the "unassigned control" of the standard, which the ALT MODE key of the Teletype sends: name as printed on the key.
+# Codes 124 (ACK) and 126 (ESC) are named as the table writes them; what the ASR-33 does with them is not stated.
+NAMES_1963 = {
+    0: ("NULL", "Null/Idle"), 1: ("SOM", "Start of message"), 2: ("EOA", "End of address"), 3: ("EOM", "End of message"),
+    4: ("EOT", "End of transmission"), 5: ("WRU", "\"Who are you?\""), 6: ("RU", "\"Are you...?\""),
+    7: ("BELL", "Audible signal"), 8: ("FE0", "Format effector"), 9: ("HT/SK", "Horizontal tabulation; skip (punched card)"),
+    10: ("LF", "Line feed"), 11: ("VTAB", "Vertical tabulation"), 12: ("FF", "Form feed"), 13: ("CR", "Carriage return"),
+    14: ("SO", "Shift out"), 15: ("SI", "Shift in"), 16: ("DC0", "Device control reserved for data link escape"),
+    17: ("DC1", "Device control"), 18: ("DC2", "Device control"), 19: ("DC3", "Device control"),
+    20: ("DC4", "Device control (stop)"), 21: ("ERR", "Error"), 22: ("SYNC", "Synchronous idle"),
+    23: ("LEM", "Logical end of media"), **{24 + k: (f"S{k}", "Separator (information)") for k in range(8)},
+    124: ("ACK", "Acknowledge"), 125: ("ALT MODE", "Unassigned control"), 126: ("ESC", "Escape"),
+    127: ("DEL", "Delete/Idle"),
+}
+# Later module (ESC): USA Standard Code for Information Interchange, USAS X3.4-1968, approved October 10, 1968, section 4.1
+# legend p. 7 (data/sources/dartmouth/ASCII_X3.4-1968.pdf, md5 a2c74a2a2ae736a9d8bf30a88cf40c45; the same names as RFC 20):
+# (abbreviation, name as the legend writes it, without the class tags CC/FE/IS).
+NAMES_1968 = {
+    0: ("NUL", "Null"), 1: ("SOH", "Start of Heading"), 2: ("STX", "Start of Text"), 3: ("ETX", "End of Text"),
+    4: ("EOT", "End of Transmission"), 5: ("ENQ", "Enquiry"), 6: ("ACK", "Acknowledge"),
+    7: ("BEL", "Bell (audible or attention signal)"), 8: ("BS", "Backspace"),
+    9: ("HT", "Horizontal Tabulation (punched card skip)"), 10: ("LF", "Line Feed"), 11: ("VT", "Vertical Tabulation"),
+    12: ("FF", "Form Feed"), 13: ("CR", "Carriage Return"), 14: ("SO", "Shift Out"), 15: ("SI", "Shift In"),
+    16: ("DLE", "Data Link Escape"), 17: ("DC1", "Device Control 1"), 18: ("DC2", "Device Control 2"),
+    19: ("DC3", "Device Control 3"), 20: ("DC4", "Device Control 4 (Stop)"), 21: ("NAK", "Negative Acknowledge"),
+    22: ("SYN", "Synchronous Idle"), 23: ("ETB", "End of Transmission Block"), 24: ("CAN", "Cancel"),
+    25: ("EM", "End of Medium"), 26: ("SUB", "Substitute"), 27: ("ESC", "Escape"), 28: ("FS", "File Separator"),
+    29: ("GS", "Group Separator"), 30: ("RS", "Record Separator"), 31: ("US", "Unit Separator"), 127: ("DEL", "Delete"),
+}
+
+
 def character_code_rows(variant="ORIGINAL"):
     """Codes 0-127: what the Teletype ASR-33 does with each code. Printable: 32-95 (64 characters, upper case only).
     variant ORIGINAL: the terminal of 1963 (ALT MODE, code 125); ESC: the later terminal (ESC key, code 27)."""
@@ -81,9 +115,9 @@ def character_code_rows(variant="ORIGINAL"):
     for code in range(128):
         r = dict(id=(CODE_BASE_ESC if esc else CODE_BASE) + code, firmware_id=FIRMWARE_ESC if esc else FIRMWARE, code=code,
                  evidence="MANUAL")
-        names = KEY_NAMES_ESC if esc else KEY_NAMES
-        if code in names:
-            r["name"] = names[code]
+        std = NAMES_1968 if esc else NAMES_1963
+        if code in std:
+            r["name"], r["full_name"] = std[code]
         if 32 <= code <= 95:
             r.update(kind="PRINTABLE", screen_code=code)
             if code == 95:
@@ -97,16 +131,22 @@ def character_code_rows(variant="ORIGINAL"):
             r.update(kind="UNUSED", unused_behaviour="OTHER",
                      notes="Not on the ASR-33 (no lower case). What the printer does when it receives them is not stated; "
                            "on some Teletypes these codes duplicate the upper-case ones. [10] [4] p. 68")
+            if code in (124, 126) and not esc:
+                r["notes"] = ("Named ACK (124) and ESC (126) by the code table of ASA X3.4-1963 p. 5, which has them in its last "
+                              "column; whether the ASR-33 sends them or what the printer does with them is not stated.")
             if code == 125 and not esc:
-                r["notes"] = ("Sent by the ALT MODE key of the keyboard of 1963 (Teletype Bulletin 273B, figure 7-12); the "
-                              "Dartmouth systems read it as \"delete the line being typed\" [1] p. 16. What the printer does "
+                r["notes"] = ("Sent by the ALT MODE key of the keyboard of 1963. [15] Fig. 7-12 The "
+                              "Dartmouth systems read it as \"delete the line being typed\". [1] p. 16 What the printer does "
                               "with it is not stated.")
         else:
             r.update(kind="UNUSED", unused_behaviour="NOTHING", notes=TTY_IGNORED.get(code))
             if code == 27 and esc:
-                r["notes"] = ("Sent by the ESC key of the keyboard of 1974 (Teletype 574-121-100TC issue 4, figure 12), the key "
-                              "that the keyboard of 1963 has as ALT MODE. What the printer does with it is not stated "
+                r["notes"] = ("Sent by the ESC key of the keyboard of 1974, the key "
+                              "that the keyboard of 1963 has as ALT MODE. [11] Fig. 12 What the printer does with it is not stated "
                               "(to verify); what a program does with it belongs to the dialect.")
+        cap = (KEY_NAMES_ESC if esc else KEY_NAMES).get(code)
+        if cap:
+            r["notes"] = ((r.get("notes") + " ") if r.get("notes") else "") + f"Keycap legend: {cap}."
         yield r
 
 
@@ -128,7 +168,7 @@ _LAYOUT.update({"HERE IS": (12.5, 0), "ESC": (0.0, 1), "LINE FEED": (11.0, 1), "
 _LAYOUT_WIDTH = {"SPACE": 4}                                  # the others are 1
 _SHIFT_LAYOUT = {"LEFT": (0.75, 3), "RIGHT": (11.75, 3)}      # the two SHIFT keys, width 1
 
-LAYOUT_EVIDENCE_NOTES = ("Figure 12 of the manual, a typical alphanumeric keyboard of the Teletype 33: the drawing of four rows "
+LAYOUT_EVIDENCE_NOTES = ("A typical alphanumeric keyboard of the Teletype 33: the drawing of four rows "
                          "and the space bar (layout_x, layout_y, layout_width, units of one key, quarter steps), measured on "
                          "the centres of the key circles; approximate.")
 

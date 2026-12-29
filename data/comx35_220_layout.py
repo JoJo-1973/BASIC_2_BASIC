@@ -45,8 +45,9 @@ def generate():
     w = out.append
     w("INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (%d, %s, 'Stefan de Bruin (Etxmato)', 'Wikimedia Commons', 2008, 'WEB', 'https://commons.wikimedia.org/wiki/File:Comx-35.jpg', %s);"
       % (SRC_PHOTO, q("Photograph of a COMX 35 (Wikipedia)"), q("Local copy data/sources/comx35/Comx-35.jpg. Taken from Wikimedia Commons (page given by the user, 2026-12-22). Description: The COMX 35; home made picture, transferred from en.wikipedia; date 30 May 2008 (original upload; original text 2006). Licence: Creative Commons Attribution-Share Alike 3.0 Unported, or the GNU Free Documentation License 1.2 or later (both on the page).")))
-    w("INSERT INTO key_position_evidence (machine_id, evidence, source_id, page, notes) VALUES (%d, 'PHOTO', %d, NULL, %s);"
-      % (COMX35, SRC_PHOTO, q("Scheme read from the photograph: five rows, the staggered rows start at 0.5, the space bar is 6.75 units wide, the narrow orange keys 0.75 and the wide ones 1.25. "
+    w("INSERT INTO fact_source (table_name, row_key, source_id) VALUES ('key_position_evidence', '%d', %d);" % (COMX35, SRC_PHOTO))
+    w("INSERT INTO key_position_evidence (machine_id, evidence, notes) VALUES (%d, 'PHOTO', %s);"
+      % (COMX35, q("Scheme read from the photograph: five rows, the staggered rows start at 0.5, the space bar is 6.75 units wide, the narrow orange keys 0.75 and the wide ones 1.25. "
                               "The joystick directions are placed on the arrows printed around the stick. The matrix of the keyboard (hw_x, hw_y) is not entered.")))
     n = 0
     for label, x, y, width, inst, kind in KEYS:

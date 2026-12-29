@@ -152,9 +152,9 @@ SB_STATES = [
     ("PRINTER_SETTINGS", "Printer settings", "Settings of the printer commands (PCNTL, PTV, PKB, PSET); kept in NVRAM.", "PERSISTENT", "not stated"),
     ("ONLINE_STATUS", "Online status", "Online features on or off (`USB ONLINE`); kept in NVRAM.", "PERSISTENT", "not stated"),
     ("SCREEN_FLASH", "Screen flash", "Flash of the screen with SHAPE, COLOR and `USB CHAR`; kept in NVRAM (`USB FLASH`).", "PERSISTENT", "not stated"),
-    ("COPY_BUFFER", "Copy buffer", "96 characters, filled by [[CNTL]] + [[X]] and pasted by [[CNTL]] + [[V]]; if no RAM chip is installed the [[CNTL]] + [[R]] buffer is used.", "PERSISTENT", "empty (INFERRED)"),
+    ("COPY_BUFFER", "Copy buffer", "96 characters, filled by [[CNTL]] + [[X]] and pasted by [[CNTL]] + [[V]]; if no RAM chip is installed the [[CNTL]] + [[R]] buffer is used.", "PERSISTENT", "empty"),
     ("REPEAT_BUFFER", "Repeat buffer", "The last eight lines for [[CNTL]] + [[R]], kept at `$4000-$405F` (copied to the command line buffer at `$4200`); needs a RAM chip on the Superboard.",
-     "PERSISTENT", "empty (INFERRED)"),
+     "PERSISTENT", "empty"),
 ]
 
 

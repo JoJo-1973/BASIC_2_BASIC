@@ -10,9 +10,10 @@ cap: 15 KB
 ## General rules (user decision 2026-12-27)
 
 **Adding a dialect.**
-1. Every row written has a source actually read (`entry_source` with `page` and `location` where the table has them) and, in every table that has an `evidence` column, a value: MANUAL (a source states the fact), TESTED (checked on the machine or an emulator) or INFERRED (deduced). Never NULL: NULL means "not assessed" and is removed by the owner. Where no source states a fact, the fact stays "da verificare" and is not guessed.
+1. Every row written has a source actually read (a row of `fact_source` (`schema/fact-source.md`; the old `entry_source` and own source columns no longer exist); never in a free text) and, in every table that has an `evidence` column, a value: MANUAL (a source states the fact), TESTED (checked on the machine or an emulator) or INFERRED (deduced). Never NULL: NULL means "not assessed" and is removed by the owner. Where no source states a fact, the fact stays "da verificare" and is not guessed.
 2. Only the tables that apply to the dialect are filled; the others stay empty (a time-sharing dialect has no palette, firmware or musical notes). Tables without an `evidence` column (structure such as `syntax_node` and `syntax_form`, `table_status`, `layer_party`, features, genealogy by Tassonomia) are still part of the job.
 3. Ids: no generator refers by number to a row whose id is generated (D-0431). `verified` stays 0; only the user sets 1.
+4. Free texts (`notes`, `description`, `cause`, `action`...) carry no evidence word (INFERRED, TESTED, MANUAL), no source name and no section in words. A reference is only the callout `[N]` plus a locator from the closed lists (`[3] p. 52; sec. 4.2`, grammar in `schema/source-references.md`, check `python tools/refs.py`), after the full stop of the sentence it supports (rule A26). What is not the label stays in the text (the compiler or emulator that supports the evidence, e.g. "compiler of February 1965", and the claim); the date of the check is removed. Where the evidence of one claim differs from that of its row, the claim gets its own row (user decisions 2026-12-27).
 
 **Coverage and reliability (two different things).**
 1. Coverage is completeness: which tables and which entries are filled (`table_status`, `form_action.coverage`, the 14 items below, `v_*_gap` views).

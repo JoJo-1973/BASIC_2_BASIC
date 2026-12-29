@@ -10,10 +10,12 @@
     pop = document.createElement("div"); pop.className = "gpop evpop"; pop.setAttribute("role", "dialog");
     var h = document.createElement("b"); h.textContent = d[0] + ". "; pop.appendChild(h);
     pop.appendChild(document.createTextNode(d[1]));
+    var v = (window.EVIDENCE || {}).V;
+    if (v && el.getAttribute("data-vf")) pop.appendChild(document.createTextNode(" " + v[1]));
     var p = document.createElement("p"), a = document.createElement("a");
-    a.href = (document.body.getAttribute("data-root") || "") + "reliability.html";
-    a.textContent = "How to read the reliability of the data"; p.appendChild(a); pop.appendChild(p);
-    document.body.appendChild(pop);
+    a.href = (document.body.getAttribute("data-root") || "") + "reliability.html" + (el.getAttribute("data-ev") === "N" || el.getAttribute("data-ev") === "D" ? "#genealogy" : "");
+    a.textContent = el.getAttribute("data-ev") === "N" || el.getAttribute("data-ev") === "D" ? "How to read the marks of the genealogy" : "How to read the reliability of the data"; p.appendChild(a); pop.appendChild(p);
+    (el.closest("dialog") || document.body).appendChild(pop);          // a panel is a modal dialog: a popup on the body would stay behind it
     var r = el.getBoundingClientRect();
     pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - pop.offsetWidth - 8)) + "px";
     pop.style.top = Math.min(r.bottom + 4, window.innerHeight - pop.offsetHeight - 8) + "px";

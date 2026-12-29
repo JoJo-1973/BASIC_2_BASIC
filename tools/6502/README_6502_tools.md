@@ -35,3 +35,7 @@ Files (on disk, in `tools/6502/` of the working folder; they import each other, 
   (derived files, third-party ROM content: kept local, not in the public repository; the test suite builds them in memory).
 - The cases live in `tests/apple1/tests.json` and are run, exported as text to paste into POM1 and compared with a POM1
   transcript by `tools/testsuite/suite.py apple1 --tests / --export / --compare` (see `tests/PROCEDURE.md`).
+- `glyph_mame_check.py` compares the Apple-1 glyphs of the database with the checksums of the MAME character ROM (`s2513.d2`) and with the POM1 `charmap.rom`.
+- `replica1_firmware_check.py` reads the Replica 1 firmware in `data/sources/apple1/replica1_firmware/` (Briel, GPL v2; local, not in the repository): the video glyph tables
+  and the PS/2 keyboard table. `python3 tools/6502/replica1_firmware_check.py [db]` summary and comparison with the database; `--keys` the PS/2 table (scan code, plain, SHIFT, CTRL);
+  `--glyphs` the glyphs of $20-$7F as read; `--csv` code, character, the 8 row bytes of the firmware (hex) and the 7 rows as 5-bit values. It never writes the database.

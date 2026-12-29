@@ -1,4 +1,4 @@
-# Name: Apple-1 display character set (Signetics 2513, Replica 1) - glyph mapping
+# Name: Apple-1 display character set (Signetics 2513) - glyph mapping
 # Unicode version: 18.0.0
 # Table version: 1.0
 # Table format: Format A

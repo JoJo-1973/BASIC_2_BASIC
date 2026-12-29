@@ -212,3 +212,115 @@ C2188|ERR CODE 112
 C2189|no output, no error (READY)
 C2190|ERR CODE 115
 C2191|no error; the program continued and printed AFTER
+C2315|ERR CODE 128 (string variable as file name); PRINT 1 prints 1
+C2316|no error (9 character name); PRINT 1 prints 1
+C2317|no error (name with a space); PRINT 1 prints 1
+C2318|ERR CODE 122 (drive 2); PRINT 1 prints 1
+C2319|no error (start address only); PRINT 1 prints 1
+C2320|ERR CODE 107 (DEL of the protected BOOT); PRINT 1 prints 1
+C2321|ERR CODE 107 (DEL of the protected DEMO); PRINT 1 prints 1
+C2322|ERR CODE 128 (string variable as file name); PRINT 1 prints 1
+C2323|ERR CODE 130 (REN of the protected BOOT); PRINT 1 prints 1
+C2324|ERR CODE 128 (string variables as names); PRINT 1 prints 1
+C2325|ERR CODE 130 (empty new name, protected DEMO); PRINT 1 prints 1
+C2326|no error (REN of a file just saved); PRINT 1 prints 1
+C2327|no error; the program with CREATE, CLOSE, PRINT continued and printed AFTER (with the longer wait)
+C2328|ERR CODE 130; PRINT 1 prints 1
+C2329|no error; READY returns and PRINT 1 prints 1 (LOAD of DEMO with the longer wait)
+C2330|the screen shows a help page SYMBOLS (F.N. FILENAME (MAX. 18 CHARACTERS), DR, WN, R(N), VAR, PTR, W, D, F, B, SADR, EADR) and `< PRESS SPACE BAR TO GO TO MENU >`: DEMO is a menu program; PRINT 1 not reached
+C2331|the screen restarts with the banner COMX BASIC V1.00 READY; the typed PRINT 1 arrives as `RINT 1` and gives ERR CODE 21 (the first key was taken by the program)
+C2332|no error; PRINT 1 prints 1
+C2333|ERR CODE 129; PRINT 1 prints 1
+C2334|ERR CODE 126
+C2335|ERR CODE 126
+C2336|ERR CODE 126
+C2337|ERR CODE 126
+C2338|ERR CODE 126
+C2339|ERR CODE 133
+C2340|ERR CODE 133
+C2341|ERR CODE 125
+C2342|ERR CODE 112
+C2343|ERR CODE 115
+C2344|ERR CODE 123
+C2345|ERR CODE 115
+C2346|ERR CODE 2
+C2347|ERR CODE 2
+C2348|no error; the program continued and printed AFTER
+C2349|ERR CODE 133
+C2350|ERR CODE 133
+C2351|ERR CODE 125
+C2352|ERR CODE 112
+C2353|ERR CODE 115
+C2354|ERR CODE 5
+C2355|ERR CODE 115
+C2356|ERR CODE 2
+C2357|no error, no output (READY); X(4) with DIM X(3) is not refused here
+C2358|no error; the program continued and printed AFTER
+C2359|ERR CODE 133
+C2360|ERR CODE 133
+C2361|ERR CODE 125
+C2362|ERR CODE 112
+C2363|ERR CODE 115
+C2364|ERR CODE 5
+C2365|ERR CODE 115
+C2366|ERR CODE 2
+C2367|no error, no output (READY)
+C2368|no error; the program continued and printed AFTER
+C2369|no error; numeric array written and read back: PRINT X(1);X(2);X(3) gives 123
+C2370|no error; string array written and read back: PRINT Y$(1);Y$(2);Y$(3) gives XYZ
+C2371|no error; GETWR gives P=12 after WRITE of B(3)
+C2372|no error; GETWR gives P=24 after WRITE of B(3),C(3)
+C2373|no error; READ of 6 elements after 3 written: PRINT X(4) gives 0
+C2374|ERR CODE 104 (numeric data read into a string array); PRINT Y$(1) then gives ERR CODE 54
+C2375|no error; GETRD gives P=12 after READ of three elements
+C2376|ERR CODE 133
+C2377|ERR CODE 133
+C2378|no error; position 0 accepted (file with three elements written); GETWR then gives P=12
+C2379|no error; position 1 accepted; GETWR gives P=12
+C2380|ERR CODE 103 (position 12 = the end of the written data); GETWR gives P=12
+C2381|ERR CODE 116; GETWR gives P=12
+C2382|ERR CODE 103; GETWR gives P=12
+C2383|ERR CODE 116; GETWR gives P=12
+C2384|ERR CODE 116
+C2385|ERR CODE 103 (variable N=3 on an empty file)
+C2386|ERR CODE 125
+C2387|ERR CODE 110
+C2388|ERR CODE 103 (position 0 on a new empty file, in a program); AFTER not printed
+C2389|ERR CODE 133
+C2390|ERR CODE 133
+C2391|no error; position 0 accepted; GETWR then gives P=0
+C2392|no error; position 1 accepted; GETWR gives P=1
+C2393|ERR CODE 103 (position 12 = end of the written data); GETWR gives P=12
+C2394|ERR CODE 116; GETWR gives P=12
+C2395|ERR CODE 103; GETWR gives P=12
+C2396|ERR CODE 116; GETWR gives P=12
+C2397|ERR CODE 116
+C2398|ERR CODE 103 (variable N=3 on an empty file)
+C2399|ERR CODE 125
+C2400|ERR CODE 110
+C2401|ERR CODE 103 (position 0 on a new empty file, in a program); AFTER not printed
+C2402|no error (READY)
+C2403|no error (READY)
+C2404|no error (READY)
+C2405|no error (READY)
+C2406|no error (READY)
+C2407|no error (READY)
+C2408|no error (READY)
+C2409|no error (READY)
+C2410|no error (READY)
+C2411|no error (READY)
+C2412|no error; PRINT 1 prints 1
+C2413|no error; PRINT 1 prints 1
+C2414|no error; PRINT 1 prints 1
+C2415|no error; PRINT 1 prints 1
+C2416|no error; PRINT 1 prints 1
+C2417|no error; PRINT 1 prints 1
+C2418|no error; PRINT 1 prints 1
+C2419|no error; PRINT 1 prints 1
+C2420|no error; PRINT 1 prints 1
+C2421|ERR CODE 130; PRINT 1 prints 1
+C2422|ERR CODE 130; PRINT 1 prints 1
+C2423|ERR CODE 130; PRINT 1 prints 1
+C2424|no error; PRINT 1 prints 1 (DEL of a file saved with an 8 character name)
+C2425|no error; PRINT 1 prints 1 (DEL of a file saved with a 15 character name)
+C2426|no error; PRINT 1 prints 1 (DEL of a file saved with a 16 character name)

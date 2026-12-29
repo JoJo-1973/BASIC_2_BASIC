@@ -3,7 +3,7 @@ DARTMOUTH_BASIC_1ST_EDITION;DARTMOUTH_BASIC_2ND_EDITION;VERSION;VERIFIED;
 DARTMOUTH_BASIC_2ND_EDITION;DARTMOUTH_TELEBASIC_REV_1;VERSION;UNVERIFIED;"Placement by features and date (reserve 21); replaces the direct edge 2nd -> 3rd edition of the previous tree."
 DARTMOUTH_TELEBASIC_REV_1;DARTMOUTH_BASIC_3RD_EDITION;VERSION;UNVERIFIED;"Placement by features and date (reserve 21): the compiler has part of the 3rd edition features; Kurtz says Dartmouth stopped developing the 3rd edition in 1965, so it may be an incomplete state of the 3rd edition instead of its ancestor."
 DARTMOUTH_BASIC_3RD_EDITION;DARTMOUTH_BASIC_4TH_EDITION;VERSION;VERIFIED;
-DARTMOUTH_BASIC_2ND_EDITION;CARD_BASIC;DESCENT;VERIFIED;Card BASIC is the 2nd edition run from punched cards (October 1964 manual, read by the database chat).
+DARTMOUTH_BASIC_2ND_EDITION;CARD_BASIC;DESCENT;VERIFIED;Card BASIC is the 2nd edition run from punched cards (October 1964 manual).
 DARTMOUTH_BASIC_4TH_EDITION;DARTMOUTH_BASIC_5TH_EDITION;VERSION;UNVERIFIED;"Implied by the family heading ""Dartmouth (continuation)""; not drawn as an arrow in the tree."
 DARTMOUTH_BASIC_5TH_EDITION;DARTMOUTH_BASIC_6TH_EDITION;VERSION;VERIFIED;
 DARTMOUTH_BASIC_6TH_EDITION;DARTMOUTH_BASIC_7TH_EDITION;VERSION;VERIFIED;Year of the 7th edition to be checked (1979 in the tree, 1980 in an earlier table note).
@@ -25,7 +25,7 @@ PALO_ALTO_TINY_BASIC;LEVEL_I_BASIC_TRS_80;DESCENT;VERIFIED;Adaptation of Palo Al
 LEVEL_I_BASIC_TRS_80;GALAKSIJA_BASIC;DESCENT;VERIFIED;"Reserve 2: partly based on Level I code, which the author believed to be Microsoft BASIC; the tree follows the text, not the infobox."
 PALO_ALTO_TINY_BASIC;BALLY_BASIC_ASTRO_BASIC;DESCENT;VERIFIED;Expansion of Palo Alto Tiny BASIC by Jamie Fenton.
 NIBL;6502_TINY_BASIC_2023;DESCENT;VERIFIED;
-6800_TINY_BASIC;ENHANCED_6800_TINY_BASIC;DESCENT;UNVERIFIED;"Tree has it verified; the table row is still ""to verify""."
+6800_TINY_BASIC;ENHANCED_6800_TINY_BASIC;DESCENT;UNVERIFIED;"The tree has it read on a source; the table row is not yet."
 TBI68K;ARDUINO_BASIC;DESCENT;VERIFIED;
 ARDUINO_BASIC;TINYBASIC_PLUS;DESCENT;VERIFIED;
 1802_TINY_BASIC;RCA_VIP_VP700_TINY_BASIC;DESCENT;VERIFIED;Reserve 13: order of the 6800 and 1802 versions disputed between sources.
@@ -107,7 +107,7 @@ COMMODORE_BASIC_2_0;METABASIC_64;DESCENT;VERIFIED;"Extension of Commodore BASIC 
 COMMODORE_BASIC_2_0;VICTREE_SKYLES;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
 COMMODORE_BASIC_2_0;S_A_M_SOFTWARE_AUTOMATIC_MOUTH_FOR_C64;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
 COMMODORE_BASIC_2_0;BASOTTER_C64_PLUS_1520_PLOTTER;DESCENT;VERIFIED;"Extension of Commodore BASIC V2 (tree block ""Extensions of BASIC V2"")."
-COMMODORE_BASIC_2_0;FINAL_CARTRIDGE_III_BASIC_EXTENSION;DESCENT;UNVERIFIED;"petcat flag f; producer and authors to be verified."
+COMMODORE_BASIC_2_0;FINAL_CARTRIDGE_III_BASIC_EXTENSION;DESCENT;UNVERIFIED;"petcat flag f; producer and authors to be read on a source."
 COMMODORE_BASIC_2_0;MAX_BASIC_MINI_BASIC_I;DESCENT;UNVERIFIED;MAX BASIC is the full V2, Mini BASIC I a reduced V2.
 SIMONS_BASIC;SIMONS_BASIC_EXTENSION_SIMONS_BASIC_2;DESCENT;VERIFIED;Needs the original Simons' BASIC cartridge.
 SIMONS_BASIC;TUNED_SIMONS_BASIC_TSB;DESCENT;VERIFIED;Extension of Simons' BASIC by Arndt Dettke, 1986.
@@ -122,7 +122,7 @@ BASIC_68;ALTAIR_680_BASIC;DESCENT;VERIFIED;
 ALTAIR_680_BASIC;SWTPC_8K_BASIC;DESCENT;DOUBT;"GRT 1978 edition is the Altair 680 BASIC implemented on the SWTPC 6800; amateur source."
 BASIC_68;MICROCOLOR_BASIC_MC_10_ALICE;DESCENT;UNVERIFIED;"Listed under BASIC-68 in the tree; the table says ""same family as Color BASIC""."
 BASIC_69;COLOR_BASIC_EXTENDED_DISK_SUPER_EXTENDED;DESCENT;VERIFIED;
-BASIC_69;DRAGON_BASIC;DESCENT;UNVERIFIED;"Derivation from BASIC-69 not verified in the tree; the table says Microsoft (Extended Color BASIC)."
+BASIC_69;DRAGON_BASIC;DESCENT;UNVERIFIED;"Derivation from BASIC-69 not read on a source in the tree; the table says Microsoft (Extended Color BASIC)."
 BASIC_69;THOMSON_BASIC_1_0_128_512;DESCENT;DOUBT;Reserve 3: Thomson BASIC 1.0 = MS BASIC-69, a single source.
 GAME_BASIC_DRAFT;APPLE_I_BASIC;DESCENT;VERIFIED;Game BASIC was only a paper draft, never implemented.
 APPLE_I_BASIC;APPLE_I_BASIC_A_B;VERSION;UNVERIFIED;"The node ""Apple I BASIC"" stands for the dialect; A and B are its first versions (witness testimony only)."
@@ -221,3 +221,5 @@ COMX_BASIC;COMX_SUPERBOARD_BASIC;DESCENT;VERIFIED;"Child of the COMX BASIC V1.00
 COMX_BASIC;COMX_BASIC_V1_00_EXPANSION_BOX;DESCENT;VERIFIED;"The box ROM is a copy of part of the BASIC ROM with 8 bytes changed; POUT becomes CARD."
 SINCLAIR_4K_BASIC_ZX80;SINCLAIR_8K_BASIC_ZX80_PROTOTYPE;VERSION;UNVERIFIED;Planned drop-in replacement of the 4K ROM.
 SINCLAIR_8K_BASIC_ZX80_PROTOTYPE;SINCLAIR_8K_BASIC_ZX81;VERSION;UNVERIFIED;"The ROM sold in 1981 is the ZX81 ROM; the prototype differs from it (arrays from 0, commands dropped for the printer)."
+CASIO_FX_700P_PB_100_BASIC;CASIO_PB_100F_BASIC;VERSION;UNVERIFIED;"PB-100F is an upgrade of the PB-100 (ledudu.com); adds STR$."
+CASIO_FX_700P_PB_100_BASIC;CASIO_FX_730P_BASIC;VERSION;UNVERIFIED;Same series (casioutil). The FX-730P manual (section 4-8) states that programs for the PB-100 family can basically be used on the FX-730P despite listed differences (commands and functions renamed): program compatibility, descent not stated.

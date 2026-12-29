@@ -42,7 +42,7 @@
 
   // a procedure (P) or a firmware command (F) that carries out the action
   function mark(ev) {
-    var m = {INFERRED: ["evm-inferred", "I"], MANUAL: ["evm-manual", "M"], TESTED: ["evm-tested", "T"]}[ev];
+    var m = {INFERRED: ["", "I"], MANUAL: ["", "M"], TESTED: ["", "T"]}[ev];
     if (!m) return null;
     var s = el("span", "evm " + m[0], m[1]); s.setAttribute("data-ev", m[1]); s.tabIndex = 0; s.setAttribute("role", "button");
     return s;

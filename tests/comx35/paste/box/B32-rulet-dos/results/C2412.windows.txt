@@ -1,0 +1,9 @@
+26348952 vis=True class=wxWindowNR title=[COMX-35 - VIS 1870, Software: DISKCOPY] rect=0,0,496,494
+87821354 vis=True class=wxWindowNR title=[COMX-35 - MC6845, Software: DISKCOPY] rect=520,0,1188,483
+53611888 vis=False class=wxWindowNR title=[COMX-35] rect=30,710,166,749
+41946468 vis=False class=wxWindowNR title=[COMX-35, Software: DISKCOPY] rect=104,104,504,354
+47844536 vis=False class=wxTimerHiddenWindow title=[] rect=0,0,136,39
+27528348 vis=False class=wxWindowNR title=[Emma 02] rect=30,217,430,467
+75041778 vis=False class=wxDisplayHiddenWindow title=[] rect=0,0,136,39
+27069846 vis=False class=MSCTFIME UI title=[MSCTFIME UI] rect=0,0,0,0
+11209840 vis=False class=IME title=[Default IME] rect=0,0,0,0

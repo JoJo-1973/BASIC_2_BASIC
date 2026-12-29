@@ -12,7 +12,7 @@ Sources: the Project instructions (claude.ai), the "Where the files live" decisi
 
 ## Where the files live
 
-- The version on disk (`C:\Users\stefa\Documents\BASIC_2_BASIC`) is the only authoritative one.
+- The version on disk (the project folder on the user's disk) is the only authoritative one.
 - The documents of the claude.ai Project are **not** working files: do not read, write or copy files into the Project unless the user asks.
 - `PROJECT.md` lives only on disk. There is no `claude/PROJECT.md`: do not create it.
 - A file that exists both in the Project docs and on disk: compare the md5 and take the most recent; if they differ, the disk wins unless the user says otherwise.

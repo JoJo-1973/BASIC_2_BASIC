@@ -1,12 +1,12 @@
 ---
 owner: chat "Interfaccia web"
-scope: standing style rules A44-A48 of the panels of the codes: names of codes, PAL/NTSC popup, symbols typed as a token, keyboard description, reliability marks
+scope: standing style rules A44-A52 of the panels of the codes: names of codes, PAL/NTSC popup, symbols typed as a token, keyboard description, reliability marks
 status: stable
 last_review: 2026-12-26
 cap: 15 KB
 ---
 
-# Style rules A44-A48 of the panels of the codes (owner: chat "Interfaccia web")
+# Style rules A44-A52 of the panels of the codes (owner: chat "Interfaccia web")
 
 Continues `docs/site/style-dialect-panels-codes.md` (A39-A43). The general rules are in `docs/STYLE_SITE.md`.
 
@@ -24,3 +24,9 @@ The mark of A48 (`ev_mark(evidence, verified)`) also appears on the rows of: var
 The equivalents (v_action_cover) show, after the name of what carries out the action, the mark of the link to the action (`link_evidence`, from form_action, procedure_action or firmware_command_action); the mark of the firmware command itself stays next to its syntax. An action given by rows with different evidence appears once for each row, so each has its own mark.
 
 The "read with" text of a key is the list of its ways (key_code_read, text of key_read_method), joined with ", "; a key without rows there keeps the old key_code.read_with text until the data are migrated.
+
+## A52 — Dialogue inside an example block
+
+In an example (dark block, `code-bg`) the typed text of a dialogue is the block colour (`code-fg`) on a tint of it (18% over `code-bg`); the computer's answer uses `--par-on-code` (the dark-mode green of the theme: amber #5fd68a, red #ffc24a, green #ffb000, the same in light and dark mode) on a 16% tint over `code-bg`. User decision 2026-12-27, after a mockup: the light chip with neon text was unreadable. Outside examples the dialogue keeps the page colours.
+
+Rules A53-A57 are in `docs/site/style-dialect-panels-codes-3.md`, A58-A60 and A63-A64 in `docs/site/style-dialect-panels-codes-4.md`, A61-A62 in `docs/site/style-dialect-panels-screen-codes.md`.

@@ -525,18 +525,34 @@ DARTMOUTH_BASIC_4TH_EDITION;S_WIKI_DARTMOUTH_BASIC;OTHER;;;name: Name and ordina
 CARD_BASIC;S_DTSS_MANUAL_1964_10;OTHER;;;"name: ""Card BASIC"" is the name of the manual of 1 Oct 1964, ch. IV; the prefix ""Dartmouth"" is ours."
 APPLE_I_BASIC_C;S_SANDER_APPLE1NOTES;OTHER;;;name: The letter C is a label of the disassemblies and of Applefritter, not of a manual.
 APPLE_I_BASIC_D;S_SANDER_APPLE1NOTES;OTHER;;;"name: The letter D is a label of the disassemblies and of Applefritter; the Preliminary Apple BASIC Users Manual calls it ""Apple BASIC""."
-APPLE_I_BASIC_HUSTON;S_SANDER_APPLE1NOTES;OTHER;;;"name: Sander, Applefritter 22/05/2017; ""Huston Version"" per the decision of 2026-12-12, not checked in a source by me."
+APPLE_I_BASIC_HUSTON;S_SANDER_APPLE1NOTES;OTHER;;;"name: Sander, Applefritter 22/05/2017; ""Huston Version"" is the dialect name, not checked in a source by me."
 APPLE_I_BASIC_NELSON_S_PATCH;S_HOWELL_APPLEFRITTER;OTHER;;;"name: Weak: the attribution to Nelson is Howell's deduction; the Pagetable page names no patch."
-SINCLAIR_4K_BASIC_ZX80;S_ZX80_MANUAL;OTHER;;;"name: Appendix II ""4K BASIC FOR ZX-80"" of the Davenport manual 1980, as reported by the user and the ZX80 chat; not re-read by me."
-ALTAIR_BASIC_1_0;S_ALTAIR_1_0_DISASSEMBLY;OTHER;;;"name: Banner ""8080 BASIC VER 1.0"" on the tape (chat Altair); the product name ""Altair BASIC"" is common use."
-COMX_BASIC;S_EMMA02_ROM_BANNERS;OTHER;;;"name: Banner TESTED on the Emma 02 by the COMX chat, 2026-12-12: the COMX logo in graphic characters followed by ""BASIC V1.00"" (bare COMX-35 and standard box); the node covers V1.00-V1.03 (2-5 bytes apart, outside the token table)."
+SINCLAIR_4K_BASIC_ZX80;S_ZX80_MANUAL;OTHER;;;"name: Appendix II ""4K BASIC FOR ZX-80"" of the Davenport manual 1980, as reported by the user; not re-read by me."
+ALTAIR_BASIC_1_0;S_ALTAIR_1_0_DISASSEMBLY;OTHER;;;"name: Banner ""8080 BASIC VER 1.0"" on the tape; the product name ""Altair BASIC"" is common use."
+COMX_BASIC;S_EMMA02_ROM_BANNERS;OTHER;;;"name: Banner seen on the Emma 02: the COMX logo in graphic characters followed by ""BASIC V1.00"" (bare COMX-35 and standard box); the node covers V1.00-V1.03 (2-5 bytes apart, outside the token table)."
 F_M_BASIC_V2_00_COMX_35;S_EMMA02_ROM_BANNERS;OTHER;;;"name: Banner ""F&M BASIC V2.00 - COPYRIGHT F&M""."
-COMX_SUPERBOARD_BASIC;S_SUPERBOARD_MANUAL;OTHER;;;"name: Banner TESTED on the Emma 02 by the COMX chat: ""COMX BASIC V1.02"", then ""SUPER BOARD V1.2"" and ""F&M SCREEN EDITOR V2.00""; manual cover ""COMX-35 Superboard V1.2""; ""SB BASIC ROM"" is an alias."
-COMX_BASIC_V1_04_HSDC;S_EMMA02_ROM_BANNERS;OTHER;;;"name: Banners ""COMX PAL BASIC V1.04"" and ""HIGH SPEED DIRECT CONNECT V1.00"" (COMX chat, TESTED on Emma 02); the diversifier follows the dialect version string."
-ALTAIR_BASIC_2_0;S_ALTAIR_2_0_DISASSEMBLY;OTHER;;;"name: Banner ""ALTAIR BASIC VERSION 2.0"" and ""[EIGHT-K VERSION]"" read in the disassembly of the tape by the Altair chat."
+COMX_SUPERBOARD_BASIC;S_SUPERBOARD_MANUAL;OTHER;;;"name: Banner seen on the Emma 02: ""COMX BASIC V1.02"", then ""SUPER BOARD V1.2"" and ""F&M SCREEN EDITOR V2.00""; manual cover ""COMX-35 Superboard V1.2""; ""SB BASIC ROM"" is an alias."
+COMX_BASIC_V1_04_HSDC;S_EMMA02_ROM_BANNERS;OTHER;;;"name: Banners ""COMX PAL BASIC V1.04"" and ""HIGH SPEED DIRECT CONNECT V1.00"" (on the Emma 02); the diversifier follows the dialect version string."
+ALTAIR_BASIC_2_0;S_ALTAIR_2_0_DISASSEMBLY;OTHER;;;"name: Banner ""ALTAIR BASIC VERSION 2.0"" and ""[EIGHT-K VERSION]"" read in the disassembly of the tape."
 COMX_BASIC_V1_00_EXPANSION_BOX;S_COMX_EXPBOX_MANUAL;EXISTENCE;;;Expansion Box Manual
 COMX_BASIC_V1_00_EXPANSION_BOX;S_COMX_EXPBOX_ROM;EXISTENCE;;;Firmware dump
 COMX_BASIC_V1_00_EXPANSION_BOX;S_COMX_EXPBOX_MANUAL;PRODUCER;;;COMX World Operations
 COMX_BASIC_V1_00_EXPANSION_BOX;S_COMX_EXPBOX_MANUAL;OTHER;;;"name: ""Expansion Box"" is the manual title; name chosen by the dialect (assigned)."
 SINCLAIR_8K_BASIC_ZX80_PROTOTYPE;S_FRUITCAKE_ZX80_ROMUPGRADE;EXISTENCE;;;No known dump
 SINCLAIR_8K_BASIC_ZX80_PROTOTYPE;S_FRUITCAKE_ZX80_ROMUPGRADE;YEAR;;;Announcement 11 Sep 1980
+CASIO_PB_100F_BASIC;S_LEDUDU_PB_100F;EXISTENCE;;;Upgrade of the PB-100: STR$ and S+EXE
+CASIO_PB_100F_BASIC;S_LEDUDU_PB_100F;YEAR;;;
+CASIO_FX_702P_BASIC;S_WIKI_CASIO_FX_702P;EXISTENCE;;;
+CASIO_FX_702P_BASIC;S_WIKI_CASIO_FX_702P;YEAR;;;
+CASIO_FX_702P_BASIC;S_MVCSYS_CASIOUTIL;OTHER;;;Standalone dialect: GSB, RET, PRT, INP (fact: separate from the PB-100 series)
+CASIO_FX_700P_PB_100_BASIC;S_LEDUDU_PB_100;YEAR;;;"October 1982; the Casio date August 1982 is not in a source on file"
+CASIO_FX_700P_PB_100_BASIC;S_MVCSYS_CASIOUTIL;OTHER;;;PB-100 series grouping: PB-100, FX-700P, FX-730P and others
+CASIO_PB_700_BASIC;S_MVCSYS_CASIOUTIL;OTHER;;;PB-700 series: PB-700, PB-770, FX-750P
+CASIO_PB_1000_PB_2000C_BASIC;S_MVCSYS_CASIOUTIL;OTHER;;;JIS Standard BASIC family with the FX-850P line
+CASIO_FX_850P_FX_880P_VX_4_BASIC;S_WIKI_CASIO_FX_850P;YEAR;;;Introduced 1987
+CASIO_FX_850P_FX_880P_VX_4_BASIC;S_MVCSYS_CASIOUTIL;OTHER;;;JIS Standard BASIC family: FX-850P, FX-870P, FX-880P, FX-890P, VX-1..4, Z-1, PB-1000
+CASIO_FX_730P_BASIC;S_CASIO_FX_730P_MANUAL;EXISTENCE;;;
+CASIO_FX_730P_BASIC;S_MVCSYS_CASIOUTIL;OTHER;;;PB-100 series grouping
+CASIO_FX_700P_PB_100_BASIC;S_LEDUDU_TANDY_PC4;OTHER;;;TRS-80 PC-4 is called a PB-100F (with S+EXE and STR$): conflicts with the PC-4 manuals (reserve 28)
+CASIO_FX_700P_PB_100_BASIC;S_PBSIM;OTHER;;;"Group ""Pocket BASIC Ver 1.0"": PB-100, PB-200, PB-300, FX-700P, FX-802P (search snippet only)"
+CASIO_PB_100F_BASIC;S_PBSIM;OTHER;;;"Group ""Pocket BASIC Ver 2.x"" with PB-110, PB-120, PB-220, PB-400, PB-410, FX-710P, FX-720P (search snippet only)"

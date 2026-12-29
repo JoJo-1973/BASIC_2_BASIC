@@ -45,12 +45,12 @@ STATEMENTS = [
 ]
 # examples: the expected result printed in a source is MANUAL; a result written without a source is INFERRED; examples
 # without an expected result stay NULL (not assessed) until they are run on Emma (then TESTED).
-STATEMENTS.append("UPDATE example SET evidence = CASE WHEN source_id IS NOT NULL THEN 'MANUAL' ELSE 'INFERRED' END "
+STATEMENTS.append("UPDATE example SET evidence = CASE WHEN EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'example' AND f.row_id = example.id) THEN 'MANUAL' ELSE 'INFERRED' END "
                   "WHERE evidence IS NULL AND expected_result IS NOT NULL AND expected_result <> '' "
                   "AND entry_id %s;" % R)
 # the remaining examples (no expected result, not run yet): MANUAL if printed in a source, else INFERRED; TESTED only after
 # the run on Emma and the review of Rule T of their entry
-STATEMENTS.append("UPDATE example SET evidence = CASE WHEN source_id IS NOT NULL THEN 'MANUAL' ELSE 'INFERRED' END "
+STATEMENTS.append("UPDATE example SET evidence = CASE WHEN EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'example' AND f.row_id = example.id) THEN 'MANUAL' ELSE 'INFERRED' END "
                   "WHERE evidence IS NULL AND entry_id %s;" % R)
 
 # Rule of the 22 tables added 2026-12-27 (message of Organizzazione): evidence of the rows of the COMX block; the value follows
@@ -107,7 +107,7 @@ def csv_statements():
             exp = (r.get("expected_result") or "").strip()
             # Rule T: an example is TESTED only when its entry has the review of all its properties; until then the run is
             # recorded in the expected result and the evidence is INFERRED (data/comx35_950_review.py raises it to TESTED)
-            sets = ["evidence = CASE WHEN source_id IS NOT NULL THEN 'MANUAL' ELSE 'INFERRED' END"]
+            sets = ["evidence = CASE WHEN EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'example' AND f.row_id = example.id) THEN 'MANUAL' ELSE 'INFERRED' END"]
             if not exp:
                 text = res
                 if r.get("layer", "").startswith("COMX35_DOS"):

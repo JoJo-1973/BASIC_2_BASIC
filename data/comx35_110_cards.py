@@ -22,6 +22,9 @@ import comx35_010_80col as col
 import comx35_020_dos as dos
 import comx35_040_firmware as fwm
 from comx35 import q, row
+from comx35_text import clean_text
+
+FW_MANUAL = {540001: 80002, 540004: 60002, 540005: 30102, 540007: 70002}   # the manual of the card (source number - 500000)
 
 D = c.ID + 40000
 FW_PAR, FW_SER, FW_FM, FW_80, FW_USB10, FW_DOS, FW_RAM = D + 1, D + 2, D + 3, D + 4, D + 5, D + 6, D + 7
@@ -188,7 +191,7 @@ FIRMWARE = [
          module="COMX35_EXPANSION_BOX",
          description="The 4 KB EPROM of the expansion box (file expansion.bin). Its first half replaces a part of the BASIC ROM, and its second half holds the box firmware, "
                      "which handles `CARD` and `DOS` and finds the interface cards in the four slots.",
-         notes="The EPROM (2732) is chip-selected at `$E800-$EFFF` and at `$1600-$17FF`, manual 3.1; INFERRED by comparing the file with comx35.bin.",
+         notes="The EPROM (2732) is chip-selected at `$E800-$EFFF` and at `$1600-$17FF`, manual 3.1; found by comparing the file with comx35.bin.",
          areas=[("$000-$7FF", "$1000-$17FF", "Copy of the BASIC ROM with 8 bytes changed: `$1227-$122A` `POUT` becomes `CARD` (`$AD`), `$1558-$155B` handlers of `DOS` and `CARD` both become `$E817`"),
                 ("$800-$FFF", "$E800-$EFFF", "Box firmware (code up to about `$EDA5`, then `$FF`)")]),
     dict(id=FW_RAM, code="COMX35_RAM_CARD_FIRMWARE", name="Bank-Switched RAM Card Routines",
@@ -290,7 +293,7 @@ def generate():
     for fw in FIRMWARE:
         w("INSERT INTO firmware (id, machine_id, hardware_module_id, code, name, kind, rom_range, description, notes) VALUES "
           f"({fw['id']}, {'NULL' if fw.get('no_machine') else c.COMX35}, (SELECT id FROM hardware_module WHERE code = {q(fw['module'])}), {q(fw['code'])}, {q(fw['name'])}, {q(fw.get('kind', 'CARD_ROM'))}, "
-          f"{q(fw['rom_range'])}, {q(fw['description'])}, {q(fw['notes'])});")
+          f"{q(fw['rom_range'])}, {q(clean_text(fw['description'], FW_MANUAL.get(fw['id'], 2)))}, {q(clean_text(fw['notes'], FW_MANUAL.get(fw['id'], 2)))});")
         for _pos, (_fo, _cpu, _cont) in enumerate(fw.get("areas", ()), start=1):
             w(row("firmware_rom_area", dict(firmware_id=fw["id"], position=_pos, file_offsets=_fo, cpu_address=_cpu, contents=_cont, notes=None, evidence="INFERRED")))
     node = (D + 300000) * 10

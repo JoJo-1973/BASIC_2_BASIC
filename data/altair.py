@@ -62,7 +62,7 @@ SOURCES = [
      "Local copy: data/sources/altair/BASIC_Ver_1-0_memory_map.md."),
     (SRC_TTY33, "Teletype Model 33", None, "Wikipedia", None, "WEB", "https://en.wikipedia.org/wiki/Teletype_Model_33",
      "Typewheel of 64 characters; the keyboard sends 7-bit ASCII but only its upper-case subset: no lower case, no "
-     "` { | } ~. Same source as in data/dartmouth.py."),
+     "` { | } ~. Same source as in data/dartmouth.py. Consulted, no fact cites it: the ASR-33 rows of Altair are the shared module's (Dartmouth's block)."),
     (SRC_TTYKB, "33 Keyboard: general description and principles of operation (Section 574-121-100TC, issue 4, "
                 "June 1974)", None, "Teletype Corporation", 1974, "MANUAL", None,
      "Local copy: data/sources/dartmouth/574-121-100TC - Keyboard Operation.pdf (read by the database chat for "
@@ -89,14 +89,14 @@ MODULES = [
                      "2.0 reads the front-panel switches at start-up to choose between those flags and active-high "
                      "ones. The readme mentions two revisions of the board (rev 0 and rev 1); which setting matches "
                      "which revision is not stated by the code.",
-         evidence="INFERRED", source_id=SRC_MAP, page=None,
+         evidence="INFERRED",
          notes="Read from the disassemblies of 1.0 [3] and 8K 2.0 [8]. The 1.0 tape of the archive is patched for rev 1 "
                "by its curator [2]."),
     dict(id=ID + 2, code="ALTAIR_88_2SIO", name="MITS 88-2SIO Dual Serial Interface Board", kind="CARD", hardware_id=None,
          description="Dual serial interface board built around the 6850 ACIA. The variant of the Altair BASIC 1.0 tape "
                      "made for it uses the first port as the console, with active-high ready flags, and sets the "
                      "6850 up at cold start.",
-         evidence="INFERRED", source_id=SRC_MAP, page=None,
+         evidence="INFERRED",
          notes="Read from the memory map of 1.0 [3]. The 2SIO tape is a variant of the archive's curator, not a MITS "
                "version [2]; the readme of the 8K 2.0 tape says that version does not support the 88-2SIO [7]."),
 ]
@@ -120,7 +120,7 @@ DIALECT = dict(id=ID + 1, code="ALTAIR_BASIC_1_0", name="Altair BASIC", version=
                      "string variables), own floating-point format (not MBF). Authors as in the taxonomy node Altair BASIC; "
                      "for 1.0 in particular they are not stated by the sources read.")
 LAYER = dict(id=ID + 1, code="ALTAIR_BASIC_1_0_core", name="Altair BASIC 1.0", kind="CORE",
-             year=1975,
+             year=1975, control_name_fallback="ASCII_ABBREVIATION",
              notes="The first BASIC of the Altair 8800: numbers only, ON...GOTO, one-dimensional arrays.")
 # Parties of the layers (table layer_party; party codes of the table party, kept by Tassonomia). The persons of the 1.0 are not
 # stated by the sources read, so the 1.0 layer has only the producer; the persons of the 2.0 are named in its copyright text [6].
@@ -153,8 +153,8 @@ VARIABLE_KINDS = [
     (ID + 1, "NUMERIC", "Numeric variable", "FLOAT32", 0,
      "a letter, optionally followed by a letter or a digit; further letters and digits are read and ignored",
      r"^[A-Z][A-Z0-9]*$", None, 2, "A, B1, XY",
-     "Only the first two characters count: names that start with the same two are the same variable [1] (routine at "
-     "0882H). Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created "
+     "Only the first two characters count: names that start with the same two are the same variable [1] @ $0882. "
+     "Keywords are crunched anywhere in the line, so a name cannot contain a reserved word. A variable is created "
      "(value 0) the first time it is met, also when it is only read."),
     (ID + 3, "LOOP_VAR", "Loop control variable", "FLOAT32", 0,
      "same names as the numeric variables", r"^[A-Z][A-Z0-9]*$", None, 2, "I, J1",
@@ -192,12 +192,12 @@ EDITOR = dict(code="LINE_EDITOR", name="Line editor", editor_class="NONE", rows=
     ("ENTRY", "CANCEL_LINE", ("P", "SHIFT"), None, "It starts a new input line. The same in 2.0 [6].", "INLIN 0386H"),
     ("ENTRY", "END_LINE", ("RETURN", None), None, "The same in 2.0 [6].", "INLIN 0386H"),
     ("EDIT", "DELETE_LINE", None, "Line number alone + RETURN",
-     "An unknown number is ignored, with no error. The same in 2.0 [6] (MAIN at 030BH).", "MAIN 0222H"),
+     "An unknown number is ignored, with no error. The same in 2.0 (MAIN) [6] @ $030B.", "MAIN 0222H"),
 ])
 PARAMETER_KINDS = [
     # id, code, name, nature, type class, variable kind, notes
     (ID + 1, "LINE_NUMBER", "Line number", "LITERAL", "NUMERIC", None,
-     "Digits only, not an expression. A larger number gives SN [1] (routine at 0540H)."),
+     "Digits only, not an expression. A larger number gives SN [1] @ $0540."),
     (ID + 2, "NUM_LITERAL", "Numeric literal", "LITERAL", "NUMERIC", None,
      "Digits with an optional point and an exponent E with an optional sign."),
     (ID + 3, "STR_LITERAL", "String literal", "LITERAL", "STRING", None, "Enclosed in quotes; only in PRINT."),
@@ -265,8 +265,10 @@ FEATURES = [
     ("TYPE_DECLARATION", "NONE", False,
      "No DEFINT, DEFSNG, DEFDBL or DEFSTR in the keyword table, so type_declaration has no rows. The same in 8K 2.0, where "
      "the type is fixed by the name alone (a trailing `$` gives a string); DEF there only defines FN functions."),
-    ("MIXED_NUMERIC_MODES", "NOT_APPLICABLE", False,
-     "One numeric type. In 8K 2.0 mixing a string and a number is a type mismatch (TM), which is not a numeric mode."),
+    ("MIXED_NUMERIC_MODES", "NOT_STATED", False,
+     "The listing shows one numeric type (FLOAT32) and no integer or double type, but no source read states that there are no mixed numeric modes. "
+     "The 1975 manual describes mixed modes only for Extended BASIC (integers, double precision), not for 4K or 8K [9] p. 76. "
+     "In 8K 2.0 mixing a string and a number is a type mismatch (TM), which is not a numeric mode."),
     ("MULTIPLE_STATEMENTS", "YES", False, None),
     ("STATEMENT_SEPARATOR", "COLON", False, "CHRGET (RST 2) treats `:` like the end of the line."),
     ("LET", "OPTIONAL", False, "A statement that does not start with a token is an assignment."),
@@ -758,8 +760,8 @@ LAYER_TABLES = [
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Binary operators from the table at 004EH: + and - 79H, * and / 7AH, ^ 7FH; equal "
                                         "precedences from left to right; the unary minus applies to its operand first. "
                                         "Relational signs only in IF."),
-    ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly [1] (routine at 0882H)."),
-    ("PROGRAM_LAYOUT", "COMPLETE", "Read from the disassembly [1] (line entry at 0222H, relinking at 0283H)."),
+    ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly [1] @ $0882."),
+    ("PROGRAM_LAYOUT", "COMPLETE", "Read from the disassembly [1] @ $0222; @ $0283 (line entry, relinking)."),
     ("MUSICAL_NOTES", "NOT_APPLICABLE", "No sound statements."),
     ("DEVICE_CODES", "NOT_APPLICABLE", "No statement addresses a device by name or number: there are no file or tape statements, and OUT, INP and WAIT take an I/O port number, not a device code [1]."),
     ("EDITING", "COMPLETE", "No editor: a line is corrected while it is typed and modified by retyping it; read in the input routine [1]."),
@@ -804,7 +806,7 @@ def character_code_rows(layer_id, base_id):
         yield r
 
 
-TTYKB = "[Teletype 33 Keyboard, 574-121-100TC] "
+TTYKB = "[5] p. 12; Fig. 12 "
 # How a BASIC program reads a key (table key_read_method; user 2026-12-27): only INPUT, both versions. The routines (INCHR...) are in
 # the memory maps, not on the key rows.
 KEY_READ_METHOD = dict(id=ID + 3900, machine_id=ID + 1, code="INPUT", text="INPUT",
@@ -898,6 +900,15 @@ EVIDENCE_TABLES = {"keyword", "token", "entry", "error", "editor_config", "block
                   "data_type", "variable_kind", "parameter_kind", "error_rule", "entry_error", "machine", "machine_hardware_module"}
 
 
+FS_NEXT = [ID + 30000]   # ids of the fact_source rows written next to a row (block ID+30000..)
+
+
+def fact_source_row(table, row_id, source_id, page=None, location=None):
+    FS_NEXT[0] += 1
+    return row("fact_source", dict(id=FS_NEXT[0], table_name=table, row_id=row_id, source_id=source_id,
+                                   page=page, location=location))
+
+
 def row(table, values):
     if table in EVIDENCE_TABLES and "evidence" not in values:
         values = dict(values, evidence=EVIDENCE)
@@ -945,7 +956,7 @@ FEAT_NOTES = {
     (L1C, "LET"): None,
     (L1C, "TRUE_VALUE"): "Relational signs work only in IF; a comparison has no value of its own. [1]",
     (L1C, "FALSE_VALUE"): None,
-    (L1C, "RELATIONAL_COMPOUND"): "`<=`, `>=` and `<>` are read as two tokens whose bit masks are combined (table at 004EH). [1]",
+    (L1C, "RELATIONAL_COMPOUND"): "`<=`, `>=` and `<>` are read as two tokens whose bit masks are combined (table at 004EH). [1] @ $004E",
     (L1C, "RELATIONAL_REVERSED"): "`=<`, `=>` and `><` give the same masks as the normal forms. Blanks between the signs "
                                   "are accepted, a repeated sign counts once (`<<` is `<`) and `<=>` is always true. [1]",
     (L1C, "INTEGER_CONVERSION"): "INT(-1.5) = -2. The same routine converts subscripts, TAB and the ON index. [1]",
@@ -1190,10 +1201,14 @@ def generate():
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
     for m in MODULES:
         w(row("hardware_module", m))
+        w(fact_source_row("hardware_module", m["id"], SRC_MAP))
+        if m["id"] == ID + 1:   # its note says it was read from the 8K 2.0 memory layout too
+            w(fact_source_row("hardware_module", m["id"], SRC_MAP2))
     for mm in MACHINE_MODULES:
         w(row("machine_hardware_module", mm))
-    w(row("key_position_evidence", dict(machine_id=MACHINE["id"], evidence="DIAGRAM", source_id=SRC_TTYKB, page="12",
-          notes=asr33.LAYOUT_EVIDENCE_NOTES)))
+    w(row("key_position_evidence", dict(machine_id=MACHINE["id"], evidence="DIAGRAM", notes=asr33.LAYOUT_EVIDENCE_NOTES)))
+    w(f"INSERT INTO fact_source (id, table_name, row_key, source_id, page, location) VALUES ({ID + 8002}, "
+      f"'key_position_evidence', {q(str(MACHINE['id']))}, {SRC_TTYKB}, '12', 'Fig. 12');")
     for spec in LAYER_SPECS:
         w(row("layer", spec["layer"]))
         for pcode, role, pos, pnote in LAYER_PARTIES[spec["layer"]["id"]]:
@@ -1214,6 +1229,11 @@ def generate():
                    bs=ID + 7000, bsp=ID + 7100)
     for spec in LAYER_SPECS:
         gen_layer(spec, st, counter, w)
+    # Source of the rows of machine_dialect (table without a text to carry the reference): the readme of each tape.
+    for k, (d, layers) in enumerate(DIALECTS):
+        src = SRC_TAPE if d["code"] == "ALTAIR_BASIC_1_0" else SRC_TAPE2
+        w(f"INSERT INTO fact_source (id, table_name, row_key, source_id) VALUES ({ID + 8000 + k}, 'machine_dialect', "
+          f"{q(str(MACHINE['id']) + '/' + str(d['id']))}, {src});")
     w("COMMIT;")
     # The table party is filled by data/lineage.sql, loaded last: the rows that read it go after this marker (build_database.py).
     w("")
@@ -1324,9 +1344,10 @@ def gen_layer(spec, st, counter, w):
                 kmod = "modifier IS NULL" if key[1] is None else f"modifier = {q(key[1])}"
                 kid = f"(SELECT id FROM key_code WHERE layer_id = {lid} AND key = {q(key[0])} AND {kmod})"
             w(f"INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, key_text, notes, "
-              f"evidence, source_id, page) SELECT {ID + 8100 + n}, {ID + 8001}, {q(part)}, o.id, {n}, {kid}, "
-              f"{q(ktext)}, {q(notes)}, {q(EVIDENCE)}, {ID + 1}, {q(page)} FROM editor_operation o "
+              f"evidence) SELECT {ID + 8100 + n}, {ID + 8001}, {q(part)}, o.id, {n}, {kid}, "
+              f"{q(ktext)}, {q(notes)}, {q(EVIDENCE)} FROM editor_operation o "
               f"WHERE o.code = {q(opcode)};")
+            w(fact_source_row("editor_row", ID + 8100 + n, ID + 1, location="@ $" + page.split()[1].rstrip("H")))
     w("")
 
     error_id = st["error_id"]
@@ -1434,7 +1455,7 @@ def gen_layer(spec, st, counter, w):
             assert prev, key
             w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=CATEGORY[e["cat"]], description=e["descr"], usage_mode=e["usage"] or "BOTH",
                                 operation="REMOVE", redefines_id=prev, difference_notes=e["diff"])))
-            w(row("entry_source", dict(entry_id=eid, source_id=spec["src"], page=None)))
+            w(fact_source_row("entry", eid, spec["src"]))
             del st["entry_latest"][key]
             continue
         assert (prev is None) == (e["diff"] is None), (key, "REPLACE needs diff, ADD must not have it")
@@ -1446,7 +1467,7 @@ def gen_layer(spec, st, counter, w):
                             notes=e["notes"], usage_mode=e["usage"] or "BOTH", operation="REPLACE" if prev else "ADD",
                             redefines_id=prev, difference_notes=e["diff"],
                             **({"no_errors": 1} if (layer_key, e["name"]) in NO_ERRORS else {}))))
-        w(row("entry_source", dict(entry_id=eid, source_id=spec["src"], page=None)))
+        w(fact_source_row("entry", eid, spec["src"]))
         entry_par_ids, form_ids = {}, {}
         for k, f in enumerate(e["forms"], start=1):
             counter["form"] += 1
@@ -1454,11 +1475,12 @@ def gen_layer(spec, st, counter, w):
             ret = f["ret"]
             w(row("syntax_form", dict(
                 id=fid, entry_id=eid, position=k, title=f["title"], description=f["descr"], original_syntax=None,
-                source_id=spec["src"], return_type_id=type_id[ret[0]] if ret else None,
+                return_type_id=type_id[ret[0]] if ret else None,
                 return_min=ret[1] if ret else None, return_max=ret[2] if ret else None,
                 precedence=f["prec"], associativity=f["assoc"],
                 operator_class_id=OPERATOR_CLASS[f["op"]] if f["op"] else None, evidence=EVIDENCE,
                 **({"returns_value": 0} if f.get("noret") else {}))))
+            w(fact_source_row("syntax_form", fid, spec["src"]))
             par_ids = {}
             for name in parameter_names(f["tree"], []):
                 d = f["par"].get(name, {})
@@ -1481,7 +1503,7 @@ def gen_layer(spec, st, counter, w):
             assert xform or not e["forms"], (e["name"], x["title"], "example of an entry with several forms needs form=")
             w(row("example", dict(entry_id=eid, form_id=form_ids[xform] if xform else None, position=k,
                                   title=x["title"], description=caption(x), code=x["code"],
-                                  expected_result=x["expected"], evidence=EVIDENCE, verified=0, source_id=None)))
+                                  expected_result=x["expected"], evidence=EVIDENCE, verified=0)))
         for k, x in enumerate(spec["entry_errors"].get(e["name"], []), start=1):
             assert x["code"] in error_codes, (e["name"], x["code"])
             targets = ([(x["form"], entry_par_ids[(x["form"], x["par"])])] if x["form"] and x["par"] else
@@ -1531,7 +1553,7 @@ MEDIUMS = {}
 # memory map (BASIC_8K_Ver_2-0_memory_map.md), chat "Altair BASIC", 2026-11-29. Evidence INFERRED, verified = 0,
 # nothing run on an emulator. Only the 8K tape is known: the 4K version of 2.0 is not entered.
 # =====================================================================
-SRC_LST2, SRC_TAPE2, SRC_MAP2 = ID + 6, ID + 7, ID + 8
+SRC_LST2, SRC_TAPE2, SRC_MAP2, SRC_MAN75 = ID + 6, ID + 7, ID + 8, ID + 9
 SOURCES += [
     (SRC_LST2, "Altair 8K BASIC 2.0 - 8080 disassembly (BASIC_8K_Ver_2-0.lst)", "BASIC 2 BASIC, chat \"Altair BASIC\"",
      None, 2026, "LISTING", None,
@@ -1544,6 +1566,11 @@ SOURCES += [
     (SRC_MAP2, "Altair 8K BASIC 2.0 - memory layout and language (BASIC_8K_Ver_2-0_memory_map.md)",
      "BASIC 2 BASIC, chat \"Altair BASIC\"", None, 2026, "OTHER", None,
      "Memory map, strings, stack frames, errors and features read from the disassembly [6]."),
+    (SRC_MAN75, "MITS Altair BASIC Reference Manual (1975)", "MITS", "MITS, Inc.", 1975, "MANUAL", None,
+     "Scanned manual of the 4K, 8K and Extended versions of 1975, with an errata sheet. Local copy: data/sources/altair/"
+     "BASIC Manual 75.pdf (md5 f6eacb141912a5302c812b26d486c76a). It names the keys CONTROL/C and CONTROL/O (printed page 42). "
+     "Whether its 8K text is that of the 8K 2.0 of the tape is da verificare: its break message differs from that of the "
+     "listing."),
 ]
 DIALECT2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K", name="Altair BASIC", version="2.0 (8K)",
                 description="The 8K BASIC of the MITS Altair 8800, 1975: adds strings, DEF FN, multi-dimensional arrays and "
@@ -1554,7 +1581,7 @@ DIALECT2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K", name="Altair BASIC", vers
                       "(Wikipedia: version 2.0, 4K and 8K, released on 1 July 1975). Prompt {{OK}}, strings, DEF FN, "
                       "multi-dimensional arrays; the 4K version of 2.0 is not entered (no tape).")
 LAYER2 = dict(id=ID + 2, code="ALTAIR_BASIC_2_0_8K_layer", name="Altair BASIC 2.0 (8K)", kind="LAYER",
-              year=1975,
+              year=1975, control_name_fallback="ASCII_ABBREVIATION",
               notes="Adds strings, DEF FN, multi-dimensional arrays and ON...GOSUB; the tokens are renumbered.")
 MEDIUM2 = ("TAPE", "Paper tape in the MITS checksum format, loaded by the bootstrap and the checksum loader; the readme "
                    "also mentions the 88-ACR cassette interface [7].")
@@ -1580,7 +1607,7 @@ VARIABLE_KINDS2 = [
      "A(n,m) creates (n+1)*(m+1) elements. Arrays and simple variables with the same name are separate [6]. The number of "
      "dimensions is kept in one byte, hence 255 as the maximum; no other limit seen in the code (da verificare)."),
     ("STRING", "String variable", "STRING", 0, STR_RULE, r"^[A-Z][A-Z0-9]*\$$", None, 2, "A$, N1$",
-     "Bit 7 of the second name byte marks a string variable, so A and A$ are different variables [6] (routine at 0B24H)."),
+     "Bit 7 of the second name byte marks a string variable, so A and A$ are different variables [6] @ $0B24."),
     ("STRING_ARRAY", "String array", "STRING", 255, STR_RULE + "; subscripts in parentheses",
      r"^[A-Z][A-Z0-9]*\$$", None, 2, "A$(3)", "Elements are 4-byte descriptors."),
     ("FORMAL_PARAMETER", "Formal parameter", "FLOAT32", 0,
@@ -1618,7 +1645,7 @@ VARIABLE_LAYOUTS2 = {
 }
 PARAMETER_KINDS2 = [
     ("LINE_NUMBER", "Line number", "LITERAL", "NUMERIC", None,
-     "Digits only, not an expression. A larger number gives SN [6] (limit 6552 before the last digit, routine at 067EH)."),
+     "Digits only, not an expression. A larger number gives SN (limit 6552 before the last digit) [6] @ $067E."),
     ("INT_EXPR", "Integer expression", "EXPRESSION", "NUMERIC", None,
      "A numeric expression converted to an integer (rounded down). The limits depend on the routine: 0-32767 for "
      "addresses (0665H), 0-255 for bytes (1037H); outside them FC."),
@@ -2206,9 +2233,9 @@ def character_code_rows2(layer_id, base_id):
                      notes="On output CR, LF and the NUL characters set by NULL.")
         elif code == 3:
             r.update(kind="CONTROL", name="CTRL + C", action="Stops the running program",
-                     notes="Checked before every statement and while listing; the program stops with {{BREAK IN n}}.")
+                     notes="Checked before every statement and while listing; the program stops with {{BREAK IN n}}. The name: [9] p. 42.")
         elif code == 15:
-            r.update(kind="CONTROL", name="CTRL + O", action="Switches the output off and on", notes="The output flag is at 020FH.")
+            r.update(kind="CONTROL", name="CTRL + O", action="Switches the output off and on", notes="The output flag is at 020FH. The name: [9] p. 42.")
         elif code == 7:
             r.update(kind="CONTROL", action="Rings the bell",
                      notes="Sent when the input line is full (71 characters).")
@@ -2246,7 +2273,7 @@ LAYER_TABLES2 = [
                            "Every code is raised somewhere in the code; descriptions from the conditions."),
     ("OPERATOR_PRECEDENCE", "COMPLETE", "Table at 0079H: ^ 7FH, change of sign 7DH, * / 7BH, + - 79H, relational 64H, NOT "
                                         "5AH, AND 50H, OR 46H; equal precedences from left to right."),
-    ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly [6] (PTRGET 0B24H, arrays 0C4CH-0D25H, strings 0D73H)."),
+    ("VARIABLE_LAYOUT", "COMPLETE", "Read from the disassembly [6] @ $0B24; @ $0C4C-$0D25; @ $0D73 (PTRGET, arrays, strings)."),
     ("PROGRAM_LAYOUT", "COMPLETE", "As in 1.0, with line numbers up to 65529."),
 ]
 OPEN_QUESTIONS2 = [

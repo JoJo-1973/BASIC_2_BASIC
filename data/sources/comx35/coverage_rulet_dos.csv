@@ -36,7 +36,7 @@ C2011,DOS SAVE,SYNTAX,"DOS SAVE,""M1"",@4400,@4500,B / DOS CAT",box,no error; ca
 C2012,DOS SAVE,EFFECT,"NEW / 10 DOS SAVE,""T3"" / 20 PRINT ""AFTER"" / RUN",box,file saved; the program continued and printed AFTER,
 C2013,DOS LOAD,SYNTAX,DOS LOAD,box,ERR CODE 128,128
 C2014,DOS LOAD,ERRORS,"DOS LOAD,""NOFILE""",box,ERR CODE 130,130
-C2015,DOS LOAD,EFFECT,"DOS LOAD,""DEMO"" / LIST 10,20",box,"DOS banner shown, then no READY and no LIST output within the wait (LIST 10,20 not executed)",
+C2015,DOS LOAD,EFFECT,"DOS LOAD,""DEMO"" / LIST 10,20",box,"DOS banner shown, then no READY and no LIST output within the wait (LIST 10,20 not executed) | rerun C2329: LOAD of DEMO returns to READY (the first run ended too early)",
 C2016,DOS LOAD,PARAMETER_TYPES,"DOS LOAD,1",box,ERR CODE 128,128
 C2017,DOS LOAD,PARAMETER_TYPES,"A$=""DEMO"" / DOS LOAD,A$ / LIST 10,20",box,"ERR CODE 128 (string variable as name); LIST 10,20 lists nothing",128
 C2018,DOS LOAD,LIMITS,"DOS LOAD,""""",box,ERR CODE 128,128
@@ -44,12 +44,12 @@ C2019,DOS LOAD,LIMITS,"DOS LOAD,""DEMODEMOD""",box,ERR CODE 130,130
 C2020,DOS LOAD,SYNTAX,"DOS LOAD,""BOOT""/2",box,"no error, no output (READY)",
 C2021,DOS LOAD,LIMITS,"DOS LOAD,""DEMO""/3",box,ERR CODE 121,121
 C2022,DOS LOAD,SYNTAX,"DOS LOAD,""DEMO"",""BOOT""",box,ERR CODE 110,110
-C2023,DOS LOAD,EFFECT,"NEW / 10 PRINT ""HI"" / DOS LOAD,""DEMO"" / LIST 10,20",box,"DOS banner shown, then no READY and no LIST output within the wait",
+C2023,DOS LOAD,EFFECT,"NEW / 10 PRINT ""HI"" / DOS LOAD,""DEMO"" / LIST 10,20",box,"DOS banner shown, then no READY and no LIST output within the wait | rerun C2329: LOAD of DEMO returns to READY (the first run ended too early)",
 C2024,DOS LOAD,EFFECT,"DOS LOAD,""HELP""",box,"no error, no output (READY) (HELP is a machine code file)",
-C2025,DOS LOAD,EFFECT,"NEW / 10 DOS LOAD,""DEMO"" / 20 PRINT ""AFTER"" / RUN",box,"DOS banner shown, then no READY, AFTER not printed",
+C2025,DOS LOAD,EFFECT,"NEW / 10 DOS LOAD,""DEMO"" / 20 PRINT ""AFTER"" / RUN",box,"DOS banner shown, then no READY, AFTER not printed | rerun C2329: LOAD of DEMO returns to READY (the first run ended too early)",
 C2026,DOS RUN,SYNTAX,DOS RUN,box,ERR CODE 128,128
 C2027,DOS RUN,ERRORS,"DOS RUN,""NOFILE""",box,ERR CODE 130,130
-C2028,DOS RUN,EFFECT,"DOS RUN,""DEMO""",box,"DOS banner shown, then no READY (nothing else on the screen)",
+C2028,DOS RUN,EFFECT,"DOS RUN,""DEMO""",box,"DOS banner shown, then no READY (nothing else on the screen) | rerun C2330: RUN of DEMO shows the SYMBOLS help page and waits for the space bar",
 C2029,DOS RUN,PARAMETER_TYPES,"DOS RUN,1",box,ERR CODE 128,128
 C2030,DOS RUN,PARAMETER_TYPES,"A$=""DEMO"" / DOS RUN,A$",box,ERR CODE 128,128
 C2031,DOS RUN,LIMITS,"DOS RUN,""""",box,ERR CODE 128,128
@@ -60,7 +60,7 @@ C2035,DOS RUN,EFFECT,"NEW / 10 DOS RUN,""DEMO"" / 20 PRINT ""AFTER"" / RUN",box,
 C2036,DOS URUN,SYNTAX,DOS URUN,box,ERR CODE 128,128
 C2037,DOS URUN,ERRORS,"DOS URUN,""NOFILE""",box,ERR CODE 130,130
 C2038,DOS URUN,EFFECT,"DOS URUN,""HELP""",box,"banner, then the prompt INPUT ERROR CODE : (the HELP utility starts and waits for input)",
-C2039,DOS URUN,EFFECT,"DOS URUN,""DEMO""",box,"DOS banner shown, then no READY (nothing else on the screen)",
+C2039,DOS URUN,EFFECT,"DOS URUN,""DEMO""",box,"DOS banner shown, then no READY (nothing else on the screen) | rerun C2331: URUN of DEMO restarts the machine (banner COMX BASIC V1.00) and takes the first key",
 C2040,DOS URUN,PARAMETER_TYPES,"DOS URUN,1",box,ERR CODE 128,128
 C2041,DOS URUN,PARAMETER_TYPES,"A$=""HELP"" / DOS URUN,A$",box,ERR CODE 128,128
 C2042,DOS URUN,LIMITS,"DOS URUN,""""",box,ERR CODE 128,128
@@ -124,12 +124,12 @@ C2099,DOS CREATE,SYNTAX,"DOS CREATE,*1,""T1"",/R3",box,ERR CODE 123,123
 C2100,DOS CREATE,SYNTAX,"DOS CREATE,*1,""T1"",/R(3)/2",box,ERR CODE 122,122
 C2101,DOS CREATE,SYNTAX,"DOS CREATE,*1,""T1""/2",box,ERR CODE 122,122
 C2102,DOS CREATE,SYNTAX,"DOS CREATE,*1,""T1"",""T2""",box,ERR CODE 110,110
-C2103,DOS CREATE,EFFECT,"NEW / 10 DOS CREATE,*1,""T1"" / 20 DOS CLOSE,*1 / 30 PRINT ""AFTER"" / RUN",box,"DOS banner shown, then no READY and no AFTER (program with CREATE, CLOSE, PRINT)",
+C2103,DOS CREATE,EFFECT,"NEW / 10 DOS CREATE,*1,""T1"" / 20 DOS CLOSE,*1 / 30 PRINT ""AFTER"" / RUN",box,"DOS banner shown, then no READY and no AFTER (program with CREATE, CLOSE, PRINT) | rerun C2327: the program continues and prints AFTER (the first run ended too early)",
 C2104,DOS OPEN,SYNTAX,DOS OPEN,box,ERR CODE 112,112
 C2105,DOS OPEN,SYNTAX,"DOS OPEN,*1",box,ERR CODE 125,125
-C2106,DOS OPEN,ERRORS,"DOS OPEN,*1,""NOFILE""",box,"DOS banner shown, then no READY, no error",
-C2107,DOS OPEN,EFFECT,"DOS CREATE,*1,""T1"" / DOS CLOSE,*1 / DOS OPEN,*1,""T1""",box,"INCOMPLETE: the setup (CREATE, CLOSE) was still running when the case ended; the case must be rerun with a longer wait",
-C2108,DOS OPEN,ERRORS,"DOS CREATE,*1,""T1"" / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / DOS OPEN,*1,""T1""",box,INCOMPLETE: the case ended while the last command line was being typed; must be rerun with a longer wait,
+C2106,DOS OPEN,ERRORS,"DOS OPEN,*1,""NOFILE""",box,"DOS banner shown, then no READY, no error | rerun C2328: ERR CODE 130",
+C2107,DOS OPEN,EFFECT,"DOS CREATE,*1,""T1"" / DOS CLOSE,*1 / DOS OPEN,*1,""T1""",box,"INCOMPLETE: the setup (CREATE, CLOSE) was still running when the case ended; the case must be rerun with a longer wait | rerun C2332: no error",
+C2108,DOS OPEN,ERRORS,"DOS CREATE,*1,""T1"" / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / DOS OPEN,*1,""T1""",box,INCOMPLETE: the case ended while the last command line was being typed; must be rerun with a longer wait | rerun C2333: ERR CODE 129,
 C2109,DOS OPEN,ERRORS,"DOS CREATE,*1,""T1"" / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / DOS OPEN,*2,""T1""",box,"ERR CODE 129 (OPEN,*2 of a file created and closed earlier; the setup completed)",129
 C2110,DOS OPEN,EFFECT,"DOS OPEN,*1,""DEMO""",box,"no error, no output (READY)",
 C2111,DOS OPEN,LIMITS,"DOS OPEN,*0,""DEMO""",box,"no error, no output (READY)",
@@ -213,22 +213,115 @@ C2188,DOS WRALT,LIMITS,"DIM B(3),C(3) / B(1)=1:B(2)=2:B(3)=3 / C(1)=4:C(2)=5:C(3
 C2189,DOS WRALT,SYNTAX,"DIM B(3),C(3) / B(1)=1:B(2)=2:B(3)=3 / C(1)=4:C(2)=5:C(3)=6 / A$(1)=""X"":A$(2)=""Y"":A$(3)=""Z"" / DOS CREATE,*1,""T1"" / DOS WRALT,B(3),C(3)",box,"no output, no error (READY)",
 C2190,DOS WRALT,SYNTAX,"DIM B(3),C(3) / B(1)=1:B(2)=2:B(3)=3 / C(1)=4:C(2)=5:C(3)=6 / A$(1)=""X"":A$(2)=""Y"":A$(3)=""Z"" / DOS CREATE,*1,""T1"" / DOS WRALT,1,B(3)",box,ERR CODE 115,115
 C2191,DOS WRALT,EFFECT,"NEW / 10 DIM B(3),C(3) / 20 DOS CREATE,*1,""T1"" / 30 DOS WRALT,*1,B(3),C(3) / 40 DOS CLOSE,*1 / 50 PRINT ""AFTER"" / RUN",box,no error; the program continued and printed AFTER,
-C2315,DOS SAVE,RERUN,"NEW / 10 PRINT ""HI"" / A$=""T2"" / DOS SAVE,A$ / PRINT 1",box,,
-C2316,DOS SAVE,RERUN,"NEW / 10 PRINT ""HI"" / DOS SAVE,""ABCDEFGHI"" / PRINT 1",box,,
-C2317,DOS SAVE,RERUN,"NEW / 10 PRINT ""HI"" / DOS SAVE,""A B"" / PRINT 1",box,,
-C2318,DOS SAVE,RERUN,"NEW / 10 PRINT ""HI"" / DOS SAVE,""T1""/2 / PRINT 1",box,,
-C2319,DOS SAVE,RERUN,"DOS SAVE,""M1"",@4400 / PRINT 1",box,,
-C2320,DOS DEL,RERUN,"DOS DEL,""BOOT"" / PRINT 1",box,,
-C2321,DOS DEL,RERUN,"DOS DEL,""DEMO"" / PRINT 1",box,,
-C2322,DOS DEL,RERUN,"A$=""DEMO"" / DOS DEL,A$ / PRINT 1",box,,
-C2323,DOS REN,RERUN,"DOS REN,""BOOT"",""BOOT2"" / PRINT 1",box,,
-C2324,DOS REN,RERUN,"A$=""DEMO"" / B$=""DEMO2"" / DOS REN,A$,B$ / PRINT 1",box,,
-C2325,DOS REN,RERUN,"DOS REN,""DEMO"","""" / PRINT 1",box,,
-C2326,DOS REN,RERUN,"NEW / 10 PRINT ""HI"" / DOS SAVE,""T1"" / DOS REN,""T1"",""T2"" / PRINT 1",box,,
-C2327,DOS CREATE,RERUN,"NEW / 10 DOS CREATE,*1,""T1"" / 20 DOS CLOSE,*1 / 30 PRINT ""AFTER"" / RUN",box,,
-C2328,DOS OPEN,RERUN,"DOS OPEN,*1,""NOFILE"" / PRINT 1",box,,
-C2329,DOS LOAD,RERUN,"DOS LOAD,""DEMO"" / PRINT 1",box,,
-C2330,DOS RUN,RERUN,"DOS RUN,""DEMO"" / PRINT 1",box,,
-C2331,DOS URUN,RERUN,"DOS URUN,""DEMO"" / PRINT 1",box,,
-C2332,DOS OPEN,RERUN,"DOS CREATE,*1,""T1"" / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / PRINT 1",box,,
-C2333,DOS OPEN,RERUN,"DOS CREATE,*1,""T1"" / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / DOS OPEN,*1,""T1"" / PRINT 1",box,,
+C2315,DOS SAVE,RERUN,"NEW / 10 PRINT ""HI"" / A$=""T2"" / DOS SAVE,A$ / PRINT 1",box,ERR CODE 128 (string variable as file name); PRINT 1 prints 1,128
+C2316,DOS SAVE,RERUN,"NEW / 10 PRINT ""HI"" / DOS SAVE,""ABCDEFGHI"" / PRINT 1",box,no error (9 character name); PRINT 1 prints 1,
+C2317,DOS SAVE,RERUN,"NEW / 10 PRINT ""HI"" / DOS SAVE,""A B"" / PRINT 1",box,no error (name with a space); PRINT 1 prints 1,
+C2318,DOS SAVE,RERUN,"NEW / 10 PRINT ""HI"" / DOS SAVE,""T1""/2 / PRINT 1",box,ERR CODE 122 (drive 2); PRINT 1 prints 1,122
+C2319,DOS SAVE,RERUN,"DOS SAVE,""M1"",@4400 / PRINT 1",box,no error (start address only); PRINT 1 prints 1,
+C2320,DOS DEL,RERUN,"DOS DEL,""BOOT"" / PRINT 1",box,ERR CODE 107 (DEL of the protected BOOT); PRINT 1 prints 1,107
+C2321,DOS DEL,RERUN,"DOS DEL,""DEMO"" / PRINT 1",box,ERR CODE 107 (DEL of the protected DEMO); PRINT 1 prints 1,107
+C2322,DOS DEL,RERUN,"A$=""DEMO"" / DOS DEL,A$ / PRINT 1",box,ERR CODE 128 (string variable as file name); PRINT 1 prints 1,128
+C2323,DOS REN,RERUN,"DOS REN,""BOOT"",""BOOT2"" / PRINT 1",box,ERR CODE 130 (REN of the protected BOOT); PRINT 1 prints 1,130
+C2324,DOS REN,RERUN,"A$=""DEMO"" / B$=""DEMO2"" / DOS REN,A$,B$ / PRINT 1",box,ERR CODE 128 (string variables as names); PRINT 1 prints 1,128
+C2325,DOS REN,RERUN,"DOS REN,""DEMO"","""" / PRINT 1",box,"ERR CODE 130 (empty new name, protected DEMO); PRINT 1 prints 1",130
+C2326,DOS REN,RERUN,"NEW / 10 PRINT ""HI"" / DOS SAVE,""T1"" / DOS REN,""T1"",""T2"" / PRINT 1",box,no error (REN of a file just saved); PRINT 1 prints 1,
+C2327,DOS CREATE,RERUN,"NEW / 10 DOS CREATE,*1,""T1"" / 20 DOS CLOSE,*1 / 30 PRINT ""AFTER"" / RUN",box,"no error; the program with CREATE, CLOSE, PRINT continued and printed AFTER (with the longer wait)",
+C2328,DOS OPEN,RERUN,"DOS OPEN,*1,""NOFILE"" / PRINT 1",box,ERR CODE 130; PRINT 1 prints 1,130
+C2329,DOS LOAD,RERUN,"DOS LOAD,""DEMO"" / PRINT 1",box,no error; READY returns and PRINT 1 prints 1 (LOAD of DEMO with the longer wait),
+C2330,DOS RUN,RERUN,"DOS RUN,""DEMO"" / PRINT 1",box,"the screen shows a help page SYMBOLS (F.N. FILENAME (MAX. 18 CHARACTERS), DR, WN, R(N), VAR, PTR, W, D, F, B, SADR, EADR) and `< PRESS SPACE BAR TO GO TO MENU >`: DEMO is a menu program; PRINT 1 not reached",
+C2331,DOS URUN,RERUN,"DOS URUN,""DEMO"" / PRINT 1",box,the screen restarts with the banner COMX BASIC V1.00 READY; the typed PRINT 1 arrives as `RINT 1` and gives ERR CODE 21 (the first key was taken by the program),21
+C2332,DOS OPEN,RERUN,"DOS CREATE,*1,""T1"" / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / PRINT 1",box,no error; PRINT 1 prints 1,
+C2333,DOS OPEN,RERUN,"DOS CREATE,*1,""T1"" / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / DOS OPEN,*1,""T1"" / PRINT 1",box,ERR CODE 129; PRINT 1 prints 1,129
+C2334,DOS DOS,SYNTAX,DOS,box,ERR CODE 126,126
+C2335,DOS DOS,SYNTAX,DOS X,box,ERR CODE 126,126
+C2336,DOS DOS,SYNTAX,DOS 1,box,ERR CODE 126,126
+C2337,DOS DOS,SYNTAX,DOS (),box,ERR CODE 126,126
+C2338,DOS DOS,PARAMETER_TYPES,"DOS ""CAT""",box,ERR CODE 126,126
+C2339,DOS WRITE,SYNTAX,DOS WRITE,box,ERR CODE 133,133
+C2340,DOS WRITE,ERRORS,"DIM B(3),X(3) / DOS WRITE,*1,B(3)",box,ERR CODE 133,133
+C2341,DOS WRITE,SYNTAX,"DOS CREATE,*1,""T1"" / DOS WRITE,*1",box,ERR CODE 125,125
+C2342,DOS WRITE,LIMITS,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS WRITE,*9,B(3)",box,ERR CODE 112,112
+C2343,DOS WRITE,PARAMETER_TYPES,"DOS CREATE,*1,""T1"" / DOS WRITE,*1,5",box,ERR CODE 115,115
+C2344,DOS WRITE,PARAMETER_TYPES,"DOS CREATE,*1,""T1"" / N=1 / DOS WRITE,*1,N",box,ERR CODE 123,123
+C2345,DOS WRITE,SYNTAX,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS WRITE,1,B(3)",box,ERR CODE 115,115
+C2346,DOS WRITE,LIMITS,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS WRITE,*1,B(0)",box,ERR CODE 2,2
+C2347,DOS WRITE,LIMITS,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS WRITE,*1,B(4)",box,ERR CODE 2,2
+C2348,DOS WRITE,EFFECT,"NEW / 10 DIM B(3),X(3) / 20 DOS CREATE,*1,""T1"" / 30 DOS WRITE,*1,B(3) / 40 PRINT ""AFTER"" / RUN",box,no error; the program continued and printed AFTER,
+C2349,DOS READ,SYNTAX,DOS READ,box,ERR CODE 133,133
+C2350,DOS READ,ERRORS,"DIM B(3),X(3) / DOS READ,*1,X(3)",box,ERR CODE 133,133
+C2351,DOS READ,SYNTAX,"DOS CREATE,*1,""T1"" / DOS READ,*1",box,ERR CODE 125,125
+C2352,DOS READ,LIMITS,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS READ,*9,X(3)",box,ERR CODE 112,112
+C2353,DOS READ,PARAMETER_TYPES,"DOS CREATE,*1,""T1"" / DOS READ,*1,5",box,ERR CODE 115,115
+C2354,DOS READ,PARAMETER_TYPES,"DOS CREATE,*1,""T1"" / N=1 / DOS READ,*1,N",box,ERR CODE 5,5
+C2355,DOS READ,SYNTAX,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS READ,1,X(3)",box,ERR CODE 115,115
+C2356,DOS READ,LIMITS,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS READ,*1,X(0)",box,ERR CODE 2,2
+C2357,DOS READ,LIMITS,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS READ,*1,X(4)",box,"no error, no output (READY); X(4) with DIM X(3) is not refused here",
+C2358,DOS READ,EFFECT,"NEW / 10 DIM B(3),X(3) / 20 DOS CREATE,*1,""T1"" / 30 DOS READ,*1,X(3) / 40 PRINT ""AFTER"" / RUN",box,no error; the program continued and printed AFTER,
+C2359,DOS RDALT,SYNTAX,DOS RDALT,box,ERR CODE 133,133
+C2360,DOS RDALT,ERRORS,"DIM B(3),X(3) / DOS RDALT,*1,X(3),X(3)",box,ERR CODE 133,133
+C2361,DOS RDALT,SYNTAX,"DOS CREATE,*1,""T1"" / DOS RDALT,*1",box,ERR CODE 125,125
+C2362,DOS RDALT,LIMITS,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS RDALT,*9,X(3),X(3)",box,ERR CODE 112,112
+C2363,DOS RDALT,PARAMETER_TYPES,"DOS CREATE,*1,""T1"" / DOS RDALT,*1,5",box,ERR CODE 115,115
+C2364,DOS RDALT,PARAMETER_TYPES,"DOS CREATE,*1,""T1"" / N=1 / DOS RDALT,*1,N",box,ERR CODE 5,5
+C2365,DOS RDALT,SYNTAX,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS RDALT,1,X(3),X(3)",box,ERR CODE 115,115
+C2366,DOS RDALT,LIMITS,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS RDALT,*1,X(0),X(0)",box,ERR CODE 2,2
+C2367,DOS RDALT,LIMITS,"DOS CREATE,*1,""T1"" / DIM B(3),X(3) / DOS RDALT,*1,X(4),X(4)",box,"no error, no output (READY)",
+C2368,DOS RDALT,EFFECT,"NEW / 10 DIM B(3),X(3) / 20 DOS CREATE,*1,""T1"" / 30 DOS RDALT,*1,X(3),X(3) / 40 PRINT ""AFTER"" / RUN",box,no error; the program continued and printed AFTER,
+C2369,DOS WRITE,EFFECT,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / DIM X(3) / DOS READ,*1,X(3) / PRINT X(1);X(2);X(3)",box,no error; numeric array written and read back: PRINT X(1);X(2);X(3) gives 123,
+C2370,DOS WRITE,EFFECT,"DOS CREATE,*1,""T1"" / A$(1)=""X"":A$(2)=""Y"":A$(3)=""Z"" / DOS WRITE,*1,A$(3) / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / DOS READ,*1,Y$(3) / PRINT Y$(1);Y$(2);Y$(3)",box,no error; string array written and read back: PRINT Y$(1);Y$(2);Y$(3) gives XYZ,
+C2371,DOS WRITE,EFFECT,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS GETWR,*1,P / PRINT P",box,no error; GETWR gives P=12 after WRITE of B(3),
+C2372,DOS WRITE,EFFECT,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DIM C(3) / C(1)=4:C(2)=5:C(3)=6 / DOS WRITE,*1,B(3),C(3) / DOS GETWR,*1,P / PRINT P",box,"no error; GETWR gives P=24 after WRITE of B(3),C(3)",
+C2373,DOS READ,ERRORS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / DIM X(6) / DOS READ,*1,X(6) / PRINT X(4)",box,no error; READ of 6 elements after 3 written: PRINT X(4) gives 0,
+C2374,DOS READ,PARAMETER_TYPES,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / DOS READ,*1,Y$(3) / PRINT Y$(1)",box,ERR CODE 104 (numeric data read into a string array); PRINT Y$(1) then gives ERR CODE 54,104
+C2375,DOS READ,EFFECT,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS CLOSE,*1 / DOS OPEN,*1,""T1"" / DIM X(3) / DOS READ,*1,X(3) / DOS GETRD,*1,P / PRINT P",box,no error; GETRD gives P=12 after READ of three elements,
+C2376,DOS PUTRD,SYNTAX,DOS PUTRD,box,ERR CODE 133,133
+C2377,DOS PUTRD,ERRORS,"DOS PUTRD,*1,0",box,ERR CODE 133,133
+C2378,DOS PUTRD,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTRD,*1,0 / DOS GETWR,*1,P / PRINT P",box,no error; position 0 accepted (file with three elements written); GETWR then gives P=12,
+C2379,DOS PUTRD,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTRD,*1,1 / DOS GETWR,*1,P / PRINT P",box,no error; position 1 accepted; GETWR gives P=12,
+C2380,DOS PUTRD,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTRD,*1,12 / DOS GETWR,*1,P / PRINT P",box,ERR CODE 103 (position 12 = the end of the written data); GETWR gives P=12,103
+C2381,DOS PUTRD,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTRD,*1,-1 / DOS GETWR,*1,P / PRINT P",box,ERR CODE 116; GETWR gives P=12,116
+C2382,DOS PUTRD,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTRD,*1,65535 / DOS GETWR,*1,P / PRINT P",box,ERR CODE 103; GETWR gives P=12,103
+C2383,DOS PUTRD,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTRD,*1,65536 / DOS GETWR,*1,P / PRINT P",box,ERR CODE 116; GETWR gives P=12,116
+C2384,DOS PUTRD,PARAMETER_TYPES,"DOS CREATE,*1,""T1"" / DOS PUTRD,*1,""A""",box,ERR CODE 116,116
+C2385,DOS PUTRD,PARAMETER_TYPES,"DOS CREATE,*1,""T1"" / N=3 / DOS PUTRD,*1,N",box,ERR CODE 103 (variable N=3 on an empty file),103
+C2386,DOS PUTRD,SYNTAX,"DOS CREATE,*1,""T1"" / DOS PUTRD,*1",box,ERR CODE 125,125
+C2387,DOS PUTRD,SYNTAX,"DOS CREATE,*1,""T1"" / DOS PUTRD,*1,0,0",box,ERR CODE 110,110
+C2388,DOS PUTRD,EFFECT,"NEW / 10 DOS CREATE,*1,""T1"" / 20 DOS PUTRD,*1,0 / 30 PRINT ""AFTER"" / RUN",box,"ERR CODE 103 (position 0 on a new empty file, in a program); AFTER not printed",103
+C2389,DOS PUTWR,SYNTAX,DOS PUTWR,box,ERR CODE 133,133
+C2390,DOS PUTWR,ERRORS,"DOS PUTWR,0",box,ERR CODE 133,133
+C2391,DOS PUTWR,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTWR,0 / DOS GETWR,*1,P / PRINT P",box,no error; position 0 accepted; GETWR then gives P=0,
+C2392,DOS PUTWR,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTWR,1 / DOS GETWR,*1,P / PRINT P",box,no error; position 1 accepted; GETWR gives P=1,
+C2393,DOS PUTWR,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTWR,12 / DOS GETWR,*1,P / PRINT P",box,ERR CODE 103 (position 12 = end of the written data); GETWR gives P=12,103
+C2394,DOS PUTWR,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTWR,-1 / DOS GETWR,*1,P / PRINT P",box,ERR CODE 116; GETWR gives P=12,116
+C2395,DOS PUTWR,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTWR,65535 / DOS GETWR,*1,P / PRINT P",box,ERR CODE 103; GETWR gives P=12,103
+C2396,DOS PUTWR,LIMITS,"DIM B(3) / B(1)=1:B(2)=2:B(3)=3 / DOS CREATE,*1,""T1"" / DOS WRITE,*1,B(3) / DOS PUTWR,65536 / DOS GETWR,*1,P / PRINT P",box,ERR CODE 116; GETWR gives P=12,116
+C2397,DOS PUTWR,PARAMETER_TYPES,"DOS CREATE,*1,""T1"" / DOS PUTWR,""A""",box,ERR CODE 116,116
+C2398,DOS PUTWR,PARAMETER_TYPES,"DOS CREATE,*1,""T1"" / N=3 / DOS PUTWR,N",box,ERR CODE 103 (variable N=3 on an empty file),103
+C2399,DOS PUTWR,SYNTAX,"DOS CREATE,*1,""T1"" / DOS PUTWR",box,ERR CODE 125,125
+C2400,DOS PUTWR,SYNTAX,"DOS CREATE,*1,""T1"" / DOS PUTWR,0,0",box,ERR CODE 110,110
+C2401,DOS PUTWR,EFFECT,"NEW / 10 DOS CREATE,*1,""T1"" / 20 DOS PUTWR,0 / 30 PRINT ""AFTER"" / RUN",box,"ERR CODE 103 (position 0 on a new empty file, in a program); AFTER not printed",103
+C2402,DOS CREATE,LIMITS,"DOS CREATE,*2,""T1""",box,no error (READY),
+C2403,DOS OPEN,LIMITS,"DOS OPEN,*2,""DEMO""",box,no error (READY),
+C2404,DOS CREATE,LIMITS,"DOS CREATE,*3,""T1""",box,no error (READY),
+C2405,DOS OPEN,LIMITS,"DOS OPEN,*3,""DEMO""",box,no error (READY),
+C2406,DOS CREATE,LIMITS,"DOS CREATE,*4,""T1""",box,no error (READY),
+C2407,DOS OPEN,LIMITS,"DOS OPEN,*4,""DEMO""",box,no error (READY),
+C2408,DOS CREATE,LIMITS,"DOS CREATE,*5,""T1""",box,no error (READY),
+C2409,DOS OPEN,LIMITS,"DOS OPEN,*5,""DEMO""",box,no error (READY),
+C2410,DOS CREATE,LIMITS,"DOS CREATE,*6,""T1""",box,no error (READY),
+C2411,DOS OPEN,LIMITS,"DOS OPEN,*6,""DEMO""",box,no error (READY),
+C2412,DOS LOAD,LIMITS,"DOS LOAD,""DISKCOPY"" / PRINT 1",box,no error; PRINT 1 prints 1,
+C2413,DOS OPEN,LIMITS,"DOS OPEN,*1,""DISKCOPY"" / PRINT 1",box,no error; PRINT 1 prints 1,
+C2414,DOS APPF,LIMITS,"DOS APPF,*1,""DISKCOPY"" / PRINT 1",box,no error; PRINT 1 prints 1,
+C2415,DOS LOAD,LIMITS,"DOS LOAD,""F&M UNLOCK"" / PRINT 1",box,no error; PRINT 1 prints 1,
+C2416,DOS OPEN,LIMITS,"DOS OPEN,*1,""F&M UNLOCK"" / PRINT 1",box,no error; PRINT 1 prints 1,
+C2417,DOS APPF,LIMITS,"DOS APPF,*1,""F&M UNLOCK"" / PRINT 1",box,no error; PRINT 1 prints 1,
+C2418,DOS LOAD,LIMITS,"DOS LOAD,""F&M DISKMONITOR"" / PRINT 1",box,no error; PRINT 1 prints 1,
+C2419,DOS OPEN,LIMITS,"DOS OPEN,*1,""F&M DISKMONITOR"" / PRINT 1",box,no error; PRINT 1 prints 1,
+C2420,DOS APPF,LIMITS,"DOS APPF,*1,""F&M DISKMONITOR"" / PRINT 1",box,no error; PRINT 1 prints 1,
+C2421,DOS LOAD,LIMITS,"DOS LOAD,""F&M DISKMONITORS"" / PRINT 1",box,ERR CODE 130; PRINT 1 prints 1,130
+C2422,DOS OPEN,LIMITS,"DOS OPEN,*1,""F&M DISKMONITORS"" / PRINT 1",box,ERR CODE 130; PRINT 1 prints 1,130
+C2423,DOS APPF,LIMITS,"DOS APPF,*1,""F&M DISKMONITORS"" / PRINT 1",box,ERR CODE 130; PRINT 1 prints 1,130
+C2424,DOS DEL,LIMITS,"NEW / 10 PRINT ""HI"" / DOS SAVE,""ABCDEFGH"" / DOS DEL,""ABCDEFGH"" / PRINT 1",box,no error; PRINT 1 prints 1 (DEL of a file saved with an 8 character name),
+C2425,DOS DEL,LIMITS,"NEW / 10 PRINT ""HI"" / DOS SAVE,""ABCDEFGHIJKLMNO"" / DOS DEL,""ABCDEFGHIJKLMNO"" / PRINT 1",box,no error; PRINT 1 prints 1 (DEL of a file saved with a 15 character name),
+C2426,DOS DEL,LIMITS,"NEW / 10 PRINT ""HI"" / DOS SAVE,""ABCDEFGHIJKLMNOP"" / DOS DEL,""ABCDEFGHIJKLMNOP"" / PRINT 1",box,no error; PRINT 1 prints 1 (DEL of a file saved with a 16 character name),

@@ -10,6 +10,9 @@ __pycache__/
 # Private slash commands of the chats (local only, never in the repository)
 .claude/
 
+# Temporary files of the chats, emptied by the user (local only, D-0468)
+/_to_delete/
+
 # Site previews (local only)
 _preview/
 

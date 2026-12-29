@@ -109,6 +109,14 @@ Order (user, 2026-12-27): COMX-35 first; Dartmouth proceeds at the same time; ZX
 - ZX80: `2250_zx80`, `2300_zx80` (REM bug, IN on port $FE, INKEY, checks to organize).
 - Apple I: `2300_apple1`, `1155_apple1`, `2220_apple1`, `0030_apple1`, `0100_apple1`, `2200_apple1`, `2250_apple1` (open points of the suite, line numbers, editing, keyboard and display routines, evidence batch).
 
+## Run queue (emulator runs, one at a time; rule of the user, 2026-12-28)
+
+Preparation (reading, writing cases, entering results) goes in parallel; every emulator run goes in this queue, one at a time, never two emulators at once and never while an Emma case captures the screen. COMX first; Dartmouth takes the free slots. The owner of the queue is the test chat.
+
+1. **COMX, Emma 02** (the user starts it): `tests/comx35/paste/box/RUN_QUEUE.ps1` runs the blocks named in it, one case after the other, and skips nothing by itself: the list holds the cases without a result. Order: B33-rulet-more (rest of the USB battery and the plotter), then B34-night (DOS WRITE, READ, RDALT, PUTRD, PUTWR and the bare DOS, file numbers, name length, Superboard DOS words, type model). Before a night run: no sleep, no screen lock, no other window on the desktop.
+2. **Dartmouth, DTSS-Win** (the user types or loads each program with OLD, one session at a time): next batch B01-B14 (14 programs of the numeric battery, DATA and READ only, no INPUT), then the Rule T battery of the 28 entries and the two extra cases of the chat dartmouth (line number 0 and 1; TAB and ON with a negative argument), then the other open programs. T131-T236 (106 programs) have observations in `tests/dartmouth/CHECKLIST.md` but no raw log in `logs/`: they are run again only if the user wants the raw logs.
+3. After each Dartmouth session the log is copied to `tests/dartmouth/logs/LOG_Bnn_Bmm.TXT` (or `LOG_Tnnn_Tmmm.TXT`) and removed from the DTSS-Win folder, then `suite.py dartmouth --compare` reads it.
+
 ## State of the dialects
 | Dialect | Backend | Notes |
 |---|---|---|

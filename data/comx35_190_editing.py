@@ -10,7 +10,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from comx35 import q, _split_place  # noqa: E402
+from comx35 import q as _q, _split_place  # noqa: E402
+from comx35_text import clean_text  # noqa: E402
+
+
+def q(v):
+    return _q(clean_text(v))
 
 SRC_INTRO, SRC_SB, SRC_FM = 500002, 530102, 590002
 L_CORE, L_SB, L_FM = 500001, 550002, 590001
@@ -120,9 +125,10 @@ def generate():
         pg, loc, pnote = _split_place(page) if page else (None, None, None)
         if pnote:
             notes = ((notes.strip() + " ") if notes else "") + "(" + pnote + ")"
-        w("INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, entry_id, firmware_command_id, key_text, notes, evidence, source_id, page, location) "
-          "VALUES (%d, %d, %s, (SELECT id FROM editor_operation WHERE code = %s), %d, %s, %s, %s, %s, %s, %s, %d, %s, %s);"
-          % (599100 + n, cfg, q(part), q(op), pos[(cfg, part)], keyid, entid, fwid, q(text) if text else "NULL", q(notes.strip()) if notes else "NULL", q(ev), src, q(pg), q(loc)))
+        w("INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id, entry_id, firmware_command_id, key_text, notes, evidence) "
+          "VALUES (%d, %d, %s, (SELECT id FROM editor_operation WHERE code = %s), %d, %s, %s, %s, %s, %s, %s);"
+          % (599100 + n, cfg, q(part), q(op), pos[(cfg, part)], keyid, entid, fwid, q(text) if text else "NULL", q(notes.strip()) if notes else "NULL", q(ev)))
+        w("INSERT INTO fact_source (table_name, row_id, source_id, page, location) VALUES ('editor_row', %d, %d, %s, %s);" % (599100 + n, src, _q(pg), _q(loc)))
     w("COMMIT;")
     return "\n".join(out) + "\n"
 

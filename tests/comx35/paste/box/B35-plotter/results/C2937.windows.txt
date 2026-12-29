@@ -1,0 +1,30 @@
+23796196 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+34608862 vis=False class=Auto-Suggest Dropdown title=[] rect=510,486,727,726
+6424996 vis=False class=Auto-Suggest Dropdown title=[] rect=0,0,100,240
+106763180 vis=False class=tooltips_class32 title=[] rect=182,182,1382,814
+33818170 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+9832720 vis=True class=wxWindowNR title=[COMX-35 - VIS 1870] rect=0,0,496,494
+14882566 vis=True class=wxWindowNR title=[COMX-35 - MC6845] rect=520,0,1188,483
+5244004 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+5707826 vis=False class=ComboLBox title=[] rect=423,90,697,318
+48110148 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+7936454 vis=False class=_SearchEditBoxFakeWindow title=[] rect=0,0,0,0
+5377474 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+12458284 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+27268854 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+5507558 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+19928268 vis=True class=#32770 title=[Select the PL80 ROM file to load] rect=308,31,972,541
+46534132 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+9702856 vis=True class=wxWindowNR title=[Plotter Output] rect=300,0,1300,920
+10947894 vis=False class=ComboLBox title=[] rect=0,23,188,55
+32900344 vis=False class=ComboLBox title=[] rect=0,24,241,283
+18614600 vis=False class=WorkerW title=[] rect=0,0,136,39
+5904444 vis=False class=ComboLBox title=[] rect=0,23,120,70
+38672184 vis=False class=ComboLBox title=[] rect=0,23,100,55
+30609010 vis=False class=wxWindowNR title=[COMX-35] rect=30,710,166,749
+39454844 vis=False class=wxWindowNR title=[COMX-35] rect=130,130,530,380
+8914932 vis=False class=wxTimerHiddenWindow title=[] rect=0,0,136,39
+33752298 vis=False class=wxWindowNR title=[Emma 02] rect=30,217,430,467
+15664168 vis=False class=wxDisplayHiddenWindow title=[] rect=0,0,136,39
+9767182 vis=False class=MSCTFIME UI title=[MSCTFIME UI] rect=0,0,0,0
+38929590 vis=False class=IME title=[Default IME] rect=0,0,0,0

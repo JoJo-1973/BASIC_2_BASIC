@@ -1,0 +1,19 @@
+ZEsarUX binary: C:\Users\stefa\Documents\BASIC_2_BASIC\tools\emulators\external\ZEsarUX\zesarux.exe
+version: 13.1-B1 | machine: ZX80
+ROM md5: e03bd725f98be45aac39c85f7fd41ce4 (expected e03bd725f98be45aac39c85f7fd41ce4)
+1 KB after boot: PC=c045 SP=43fa AF=dd2a BC=012c HL=c044 DE=c045 IX=ffff IY=4
+exit code: 0
+16 KB after boot: PC=c02c SP=7ffa AF=dd1a BC=190f HL=c02b DE=c02c IX=ffff IY=4
+--- reproducibility: 3 boots of 1,000,000 opcodes per option set (identical lines = reproducible)
+default -> ['PC=c045 SP=43fa AF=dd22 BC=013', 'PC=c045 SP=43fa AF=dd22 BC=013', 'PC=0046 SP=43fa AF=dd2a BC=012'] | not reproducible
+no autoframeskip -> ['PC=c045 SP=43fa AF=dd2a BC=012', 'PC=c045 SP=43fa AF=dd2a BC=012', 'PC=c045 SP=43fa AF=dd2a BC=012'] | REPRODUCIBLE
+frameskip 0 -> ['PC=c045 SP=43fa AF=dd22 BC=013', 'PC=c045 SP=43fa AF=dd22 BC=013', 'PC=0047 SP=43fa AF=dd22 BC=013'] | not reproducible
+realvideo -> ['PC=c045 SP=43fa AF=dd02 BC=010', 'PC=c045 SP=43fa AF=dd22 BC=013', 'PC=c045 SP=43fa AF=dd02 BC=010'] | not reproducible
+emulator speed 10000% -> ['PC=c045 SP=43fa AF=dd22 BC=013', 'PC=c045 SP=43fa AF=dd2a BC=012', 'PC=c045 SP=43fa AF=dd22 BC=013'] | not reproducible
+--- keys and screen
+video null | display file end: 76767676760fb1b8
+  get-ocr non-blank characters: 3
+  save-screen: file written, 312630 bytes | 
+video default window | display file end: 76767676760fb1b8
+  get-ocr non-blank characters: 3
+  save-screen: file written, 312630 bytes | 

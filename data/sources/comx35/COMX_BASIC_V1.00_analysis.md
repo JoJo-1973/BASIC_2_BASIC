@@ -4,7 +4,7 @@ Chat "COMX-35 (e derivati)". **Preliminary**: nothing here is in the database ye
 MANUAL = stated by a manual (OCR text, not checked on the page images), INFERRED = read in the ROM or deduced, TESTED = none yet.
 
 ## 1. Sources used
-- ROM: `Emma_02/data/Comx/comx35.bin` (16384 bytes, md5 `2abe3e8eca2bda786359e2e6cca432b2`), the BASIC V1.00 ROM of the COMX-35. Not copied into the project (third-party, repository is public): decide where it goes.
+- ROM: `tools/emulators/external/Emma_02/data/Comx/comx35.bin` (16384 bytes, md5 `2abe3e8eca2bda786359e2e6cca432b2`), the BASIC V1.00 ROM of the COMX-35. Not copied into the project (third-party, repository is public).
 - Manuals in this folder, read as text extracted with `pdftotext` (the PDFs are scans with OCR): *Introduction to BASIC Programming* ver2 (177 pages) and ver1 (171 pages), *COMX 35 Technical Manual* (66 pages). The two DOS manuals were not read.
 - Tool written for this analysis: `tools/1802/dis1802.py` (first-pass linear disassembler of the documented 1802 set; no emulator yet).
 
@@ -146,3 +146,9 @@ Format of an entry (INFERRED from the data): `[attribute byte][name, last charac
 3. The Technical Manual mentions a "System Software Bulletin" (issues 1 and 2): check whether it describes ROM revisions (it could explain V1.01-V1.03; the ROMs differ by 2-5 bytes).
 4. The 16 KB ROM must be disassembled and run: dispatch tables, error raising points, number format, line editor, cassette format. A table of 33 addresses at `$15A0` and one of 21 at `$1500` look like jump tables but may be SCRT calls with inline addresses; the disassembler must know `D4 hh ll` (CALL) and `D5` (RETURN) first.
 5. Hardware/emulation: no 1802 emulator in `tools/`; EMMA-02 (Windows) is the reference emulator, ours would be built on the ROM like the Z80 and 6502 ones.
+
+## DSAVE / DLOAD in the code (INFERRED, first reading, not tested)
+- `DSAVE` ($1675) sends two blocks through the byte-send routine at $0FD2: a block of type `$11` that starts with the bytes at $4400 (the system page; the count is derived from R3) and a block of type `$12` that starts with a header of pointer differences and then the data area. `DLOAD` ($0E03) reads a type `$11` block and a type `$12` block, copies the bytes to memory and adds the loaded sizes to the pointers at $4400.
+- So the code does not restrict the data blocks to arrays. Whether the simple variables sit inside the saved area was not followed: the allocation of simple variables was not read. The manual (Introduction ver2, sec. 3.13.2 p. 65) says numbers, strings and/or arrays.
+- The Emma result (A and B print 0 after DLOAD) is not explained by this reading. Open: where the simple variables live and whether DLOAD resets them after loading.
+- Emma test of 2026-12-28 (tape, core V1.00): arrays (one, two, two-dimensional) and string variables come back after DLOAD; simple numeric variables stay 0 even when saved together with an array. The manual text does not exclude them; the reason is not known (TESTED result, cause open).
