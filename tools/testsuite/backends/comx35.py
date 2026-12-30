@@ -57,7 +57,7 @@ class Backend:
             path = os.path.join(self.root, *self.NAMES_FILE)
             data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"cases": {}}
             self._names = dict(data["cases"])
-            self._next = max([int(v[1:]) for v in self._names.values()] + [0]) + 1
+            self._next = max([int(v[1:]) for v in self._names.values()] + [int(data.get("next", 1)) - 1, 0]) + 1  # "next" keeps the highest number ever assigned reserved
             self._added = False
         return self._names
 
@@ -75,7 +75,7 @@ class Backend:
             return
         path = os.path.join(self.root, *self.NAMES_FILE)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        data = {"note": "case id -> file name; never reused", "cases": dict(sorted(names.items(), key=lambda kv: kv[1]))}
+        data = {"note": "case id -> file name; never reused", "next": self._next, "cases": dict(sorted(names.items(), key=lambda kv: kv[1]))}
         open(path + ".new", "w", encoding="utf-8", newline="\n").write(json.dumps(data, indent=1, ensure_ascii=False))
         os.replace(path + ".new", path)
         self._added = False
@@ -108,6 +108,12 @@ class Backend:
             if c.get("box_rom"):   # another box ROM (f&m.expansion.3.1.bin / 3.2.bin) in the F&M preset
                 assert s.count("f&amp;m.expansion.3.2.bin") == 1
                 s = s.replace("f&amp;m.expansion.3.2.bin", c["box_rom"].replace("&", "&amp;"))
+            if c.get("key_input_extra"):   # more addresses where Emma feeds a key (the wait loops of the monitors, C7B3 ...)
+                s, n_sub = re.subn(r"(<key_input>[^<]*?)(\s*</key_input>)", lambda m: m.group(1) + ", " + c["key_input_extra"] + m.group(2), s)
+                assert n_sub == 1
+            if c.get("slot1_rom"):   # another ROM in slot 1 (Superboard preset: the printer ROM slot), e.g. usb_super.bin
+                assert s.count("f&amp;m.printer.1.2.bin") == 1
+                s = s.replace("f&amp;m.printer.1.2.bin", c["slot1_rom"].replace("&", "&amp;"))
             m = re.search(r"    <printer type=\"[a-z]+\">.*?</printer>\r?\n", s, re.S)
             if m and not c.get("no_printer"):   # the printer writes its file in the folder of the case
                 pr = re.sub(r"(<out>2</out>)", "\\1\n        <dirname>%s</dirname>\n        <filename>printout.txt</filename>" % d, m.group(0), count=1)
@@ -171,7 +177,8 @@ class Backend:
     def _keys(c):
         if c.get("raw_keys") is not None:   # the case gives the key lines itself (capitals only, no sentinel, no card)
             assert all(x == x.upper() for x in c["raw_keys"]), "%s: not in capitals" % c["id"]
-            return ("\r\n".join([""] + c["raw_keys"]) + "\r\n").encode("latin-1")
+            # a key line ending in "~" is sent without the carriage return (one key, e.g. the menu keys of the Superboard monitors)
+            return "".join(x[:-1] if x.endswith("~") else x + "\r\n" for x in [""] + c["raw_keys"]).encode("latin-1")
         lines = [x for x in c["lines"]]
         run = c.get("run") or ["RUN"]
         for x in lines + run:
@@ -193,6 +200,8 @@ class Backend:
             pre = (block + "/") if block else ""
             for c in cs:
                 files.append((pre + c["file"] + ".key.txt", [c["id"]], self._keys(c)))
+                if c.get("hold_note"):   # what the person presses by hand with -Hold: printed in the PowerShell window before the case is closed
+                    files.append((pre + c["file"] + ".hold.txt", [c["id"]], (c["hold_note"] + "\n").encode("ascii")))
                 files.append((pre + "b2b_%s.xml" % c["file"], [c["id"]], self._xml(c).encode("utf-8")))
             files.append((pre + "RUN_ALL.ps1", [c["id"] for c in cs], self._script([c["file"] for c in cs], {c["file"]: c["wait_s"] for c in cs if c.get("wait_s")}, {c["file"]: c["shot_title"] for c in cs if c.get("shot_title")}, {c["file"]: c["comx_load"] for c in cs if c.get("comx_load")}, {c["file"]: c["print_mode"] for c in cs if c.get("print_mode") is not None}, {c["file"]: "|".join(c["late_keys"]) for c in cs if c.get("late_keys")}).encode("ascii")))
         return files
@@ -373,7 +382,7 @@ foreach ($n in $names) {
   }
   Start-Sleep -Seconds 1
   if ((Get-Content (Join-Path $PSScriptRoot "b2b_$n.xml") -Raw) -match 'tape\.wav') { [void]$p.CloseMainWindow(); [void]$p.WaitForExit(8000) }   # a case with a tape file: close Emma normally so that it finishes the tape file (killing it leaves the file cut short and without the RIFF header)
-  if ($Hold) { Write-Host ("== {0}: Emma stays open for manual tests. Press Enter here when you are done (it is then closed and the next case starts)." -f $n); [void](Read-Host); [void]$p.CloseMainWindow(); [void]$p.WaitForExit(8000); Set-Content (Join-Path $PSScriptRoot ("results\" + $n + ".ini2.txt")) (Select-String -Path $ini -Pattern "PL80|Rom_File" | ForEach-Object { $_.Line }) }   # after the manual test Emma is closed normally so that it writes its ini: the PL80 lines it saved go to results\<id>.ini2.txt   # -Hold: control passes to the person after the photos
+  if ($Hold) { $hn = Join-Path $PSScriptRoot ($n + ".hold.txt"); if (Test-Path $hn) { Write-Host ""; Write-Host ("== {0}: PRESS BY HAND, then say what you saw:" -f $n) -ForegroundColor Yellow; Get-Content $hn | ForEach-Object { Write-Host ("   " + $_) -ForegroundColor Yellow } }; Write-Host ("== {0}: Emma stays open for manual tests. Press Enter here when you are done (it is then closed and the next case starts)." -f $n); [void](Read-Host); try { [void][B2BShota]::Front([uint32]$p.Id, "MC6845"); Add-Type -AssemblyName System.Drawing; Add-Type -AssemblyName System.Windows.Forms; $vh = [System.Windows.Forms.SystemInformation]::VirtualScreen; $bh = New-Object System.Drawing.Bitmap $vh.Width, $vh.Height; $gh = [System.Drawing.Graphics]::FromImage($bh); $gh.CopyFromScreen($vh.Left, $vh.Top, 0, 0, $bh.Size); $bh.Save((Join-Path $PSScriptRoot ("results\" + $n + ".hold.png"))) } catch { Write-Host "no photo after Enter: $_" }; [void]$p.CloseMainWindow(); [void]$p.WaitForExit(8000); Set-Content (Join-Path $PSScriptRoot ("results\" + $n + ".ini2.txt")) (Select-String -Path $ini -Pattern "PL80|Rom_File" | ForEach-Object { $_.Line }) }   # after the manual test Emma is closed normally so that it writes its ini: the PL80 lines it saved go to results\<id>.ini2.txt   # -Hold: control passes to the person after the photos
   Stop-Process -Id $p.Id -ErrorAction SilentlyContinue
   New-Item -ItemType Directory -Force (Join-Path $PSScriptRoot "results") | Out-Null
   Get-ChildItem $dir -Filter "printout*.txt" -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item $_.FullName (Join-Path $PSScriptRoot ("results\$n." + $_.Name)) -Force }

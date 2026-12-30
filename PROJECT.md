@@ -2,7 +2,7 @@
 
 Encyclopedia of the BASIC dialects of the 8-bit computers of the 1980s. SQLite database (3.37+, `STRICT` tables) built from generators; Letos is **only for consulting** it. Working folder `C:\Users\stefa\Documents\BASIC_2_BASIC`, public repository `https://github.com/JoJo-1973/BASIC_2_BASIC`, site on GitHub Pages. All project texts are in English; replies to the user are in Italian.
 
-This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/INDEX.md` lists the `.md` files with owner and state (the source files and the archive are in `docs/INDEX_sources.md` and `docs/INDEX_archive.md`). The previous 230 KB `PROJECT.md` is kept in `docs/archive/PROJECT_frozen_2026-12-06.md` (md5 21888ad83e026787ff5d21613940f87a).
+This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/INDEX.md` lists the `.md` files with owner and state (the source files, the archive, the dossiers of the systems and the decision files are in `docs/INDEX_sources.md`, `docs/INDEX_archive.md`, `docs/INDEX_systems.md` and `docs/INDEX_decisions.md`). The previous 230 KB `PROJECT.md` is kept in `docs/archive/PROJECT_frozen_2026-12-06.md` (md5 21888ad83e026787ff5d21613940f87a).
 
 ## Inviolable rules
 
@@ -17,7 +17,7 @@ This file is short on purpose (cap 15 KB). The knowledge is in `docs/`; `docs/IN
 9. **Texts and identifiers in English**, including file names, scripts, the site and documentation.
 10. **Taxonomy**: only the chat "Tassonomia" edits `taxonomy/` and the lineage CSV files (`data/sources/lineage/`); the tree holds only ancestry, everything else goes to the relations file. Perimeter: all dialects of the genealogy except TI-BASIC calculators, COMAL, Dartmouth ancestors and HP RPN calculators (excluded by decision). Inclusion: only versions showing a real evolution of the dialect (user decision 2026-11-28).
 11. **Temporary files go in `_to_delete/<slug>/`** (root of the project folder, ignored by git): scratch outputs, test dumps, screenshots, `__pycache__`, `*.tmp`, emulator logs, superseded copies. Chats never delete: the user empties it. Nothing another chat or a generator reads belongs there (`docs/rules/files.md`).
-12. **Survey before designing tests or tools**: read the manuals and datasheets of the system, its CPU and chips, the dossier, what the emulator can show or write, and ask the owner chats for syntax and observable outputs; feed new knowledge back after each run (`docs/rules/test-suites.md`, section "Survey before designing").
+12. **Survey before designing tests or tools**: read the manuals and datasheets of the system, its CPU and chips, the dossier, what the emulator can show or write, and ask the owner chats for syntax and observable outputs; check every command against the recorded syntax and results; list the state preconditions of stateful commands (`docs/rules/test-state-preconditions.md`); feed new knowledge back after each run (`docs/rules/test-suites.md`, section "Survey before designing").
 
 ## Who owns what (proposed; confirmed in `docs/INDEX.md`)
 

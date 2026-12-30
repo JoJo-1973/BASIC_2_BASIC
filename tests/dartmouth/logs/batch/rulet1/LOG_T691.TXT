@@ -1,0 +1,11 @@
+OLD T691
+RUN
+
+
+T691    02:15   DEC 30, 2026
+
+A1+B2=C3  
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,12 @@
+OLD T823
+RUN
+
+
+T823    02:51   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 20 
+  
+  
+TIME   0 SECS.
+

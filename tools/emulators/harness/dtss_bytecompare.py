@@ -16,9 +16,9 @@ def blocks(path):
     out = collections.OrderedDict()
     cur, name = None, None
     for line in txt.split('\n'):
-        m = re.match(r'^OLD (T\d+)\s*$', line)
+        m = re.match(r'^OLD (T\d+)\s*$', line, re.I)          # the 2026-12-29 logs are typed in lower case: `old t131`
         if m:
-            name = m.group(1)
+            name = m.group(1).upper()
             cur = out.setdefault(name, [])
             cur.clear()
         if cur is not None:

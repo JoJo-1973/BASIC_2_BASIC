@@ -57,3 +57,7 @@ Every row a generator writes carries its source (read, with `page` and `location
 ## See also
 
 - `docs/rules/id-blocks.md`, `docs/rules/files.md`, `docs/schema/features-and-examples.md`, `docs/schema/operators-keywords-notation.md`.
+
+## New rows in a generator with verified rows (D-0541)
+
+A row verified by the user is recorded in `data/verified.csv`, keyed by its id and a fingerprint of its content (D-0528, D-0532). In a generator that has verified rows, a new row of a table with automatic ids is written AFTER the existing rows: otherwise the ids of the verified rows shift and their verification becomes stale (case Apple I, 2026-12-30: 19 `entry_error` rows). Explicit ids are better where possible. The fingerprint protects: a shifted row is reported NOT APPLIED, never verified by mistake.

@@ -1,0 +1,12 @@
+OLD T800
+RUN
+
+
+T800    02:44   DEC 30, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+

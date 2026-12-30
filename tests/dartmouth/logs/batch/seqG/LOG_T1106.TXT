@@ -1,0 +1,12 @@
+OLD T1106
+RUN
+
+
+T1106   19:38   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

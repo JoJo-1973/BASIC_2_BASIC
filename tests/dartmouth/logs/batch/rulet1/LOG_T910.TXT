@@ -1,0 +1,13 @@
+OLD T910
+RUN
+
+
+T910    03:14   DEC 30, 2026
+
+
+LOG OF ZERO IN  10     
+-5.78960 E 76 
+  
+  
+TIME   0 SECS.
+

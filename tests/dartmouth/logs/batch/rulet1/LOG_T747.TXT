@@ -1,0 +1,12 @@
+OLD T747
+RUN
+
+
+T747    02:30   DEC 30, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

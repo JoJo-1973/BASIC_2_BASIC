@@ -1,0 +1,12 @@
+OLD T767
+RUN
+
+
+T767    02:35   DEC 30, 2026
+
+
+OUT OF DATA IN  20     
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,4 @@
+10 LET X = Y = 1
+20 LET A$ = "YES"
+30 PRINT X; Y; A$
+40 END

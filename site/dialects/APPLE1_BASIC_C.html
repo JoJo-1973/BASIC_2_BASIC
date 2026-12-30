@@ -6,8 +6,8 @@
 <title>Apple I BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798539537">
-<script src="../static/theme.js?v=1798539537"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798672471">
+<script src="../static/theme.js?v=1798672471"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -54,8 +54,8 @@
 <div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
 <div class="bar-group"><span class="bar-label">Optional</span>
-<a class="optional" href="#procedures" data-panel>Procedures <small>10</small></a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/APPLE1_BASIC_C-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>500</small></a></div>
+<a class="optional" href="#procedures" data-panel>Procedures <small>10</small></a></div>  <div class="bar-group">
+  <a class="diagnostics" href="../dialects/APPLE1_BASIC_C-diagnostics.html" title="What is missing, to verify or inconsistent">Gaps <small>302</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -466,7 +466,7 @@
 <table class="layer-table">
   <thead><tr><th></th><th>Layer</th><th>Presence</th><th>Producer</th><th>Developers</th><th>Year</th><th>Entries</th><th>Notes</th></tr></thead>
   <tbody><tr><td class="n">1</td>
-    <td>Apple I BASIC C <small>core</small><br><code>APPLE1_C_core</code></td>
+    <td>Apple I BASIC C <small>core</small> <br><code>APPLE1_C_core</code></td>
     <td>Always</td>
 <td></td><td><a href="../lineage/party-P-STEVE-WOZNIAK.html">Steve Wozniak</a></td>
     <td>1976</td>
@@ -479,205 +479,206 @@
 <dialog class="panel" id="keywords" aria-labelledby="keywords-title">
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">66 keywords.</p>
-<table class="keywords">
+<p class="ev-summary"><span class="evm" data-ev="I">I</span> 66<span class="sep">|</span>verified 0 of 66 (0 %)</p>
+<table class="keywords" data-root="../">
   <thead><tr><th>Keyword</th><th>Token</th>    <th>Used in</th></tr></thead>
   <tbody>
-  <tr><td><span class="kw">&#34;</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "\"", "l": "Apple I BASIC C", "t": ["$28 (opening quote)", "$29 (closing quote)"]}'><td><span class="kw">&#34;</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$28</code> <small>opening quote</small><br><code>$29</code> <small>closing quote</small></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/hash-300036.html">#</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "#", "l": "Apple I BASIC C", "t": ["$17 (numeric not-equal)", "$3A (string not-equal)"]}'><td><a class="kw" href="../entries/hash-300036.html">#</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$17</code> <small>numeric not-equal</small><br><code>$3A</code> <small>string not-equal</small></td><td></td>
 </tr>
-  <tr><td><span class="kw">$</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "$", "l": "Apple I BASIC C", "t": ["$40"]}'><td><span class="kw">$</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$40</code></td><td></td>
 </tr>
-  <tr><td><span class="kw">(</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "(", "l": "Apple I BASIC C", "t": ["$22 (after a string name in DIM)", "$2A (substring source)", "$2D (numeric array subscript)", "$34 (after a numeric array name in DIM)", "$38 (in a numeric expression)", "$3F (after a function name)", "$42 (substring destination)"], "u": [{"n": "DIM", "r": "", "u": "entries/DIM-300014.html"}, {"n": "LET", "r": "", "u": "entries/LET-300009.html"}, {"n": "ABS", "r": "", "u": "entries/ABS-300024.html"}, {"n": "INP", "r": "", "u": "entries/INP-300026.html"}, {"n": "RND", "r": "", "u": "entries/RND-300027.html"}, {"n": "SIGN", "r": "", "u": "entries/SIGN-300025.html"}, {"n": "USR", "r": "", "u": "entries/USR-300053.html"}, {"n": "( )", "r": "", "u": "entries/lparen-rparen-300045.html"}, {"n": "Substring", "r": "", "u": "entries/Substring-300046.html"}]}'><td><span class="kw">(</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$22</code> <small>after a string name in DIM</small><br><code>$2A</code> <small>substring source</small><br><code>$2D</code> <small>numeric array subscript</small><br><code>$34</code> <small>after a numeric array name in DIM</small><br><code>$38</code> <small>in a numeric expression</small><br><code>$3F</code> <small>after a function name</small><br><code>$42</code> <small>substring destination</small></td><td><a href="../entries/DIM-300014.html">DIM</a><br><a href="../entries/LET-300009.html">LET</a><br><a href="../entries/ABS-300024.html">ABS</a><br><a href="../entries/INP-300026.html">INP</a><br><a href="../entries/RND-300027.html">RND</a><br><a href="../entries/SIGN-300025.html">SIGN</a><br><a href="../entries/USR-300053.html">USR</a><br><a href="../entries/lparen-rparen-300045.html">( )</a><br><a href="../entries/Substring-300046.html">Substring</a></td>
 </tr>
-  <tr><td><span class="kw">)</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": ")", "l": "Apple I BASIC C", "t": ["$72"], "u": [{"n": "DIM", "r": "", "u": "entries/DIM-300014.html"}, {"n": "LET", "r": "", "u": "entries/LET-300009.html"}, {"n": "ABS", "r": "", "u": "entries/ABS-300024.html"}, {"n": "INP", "r": "", "u": "entries/INP-300026.html"}, {"n": "LEN", "r": "", "u": "entries/LEN-300028.html"}, {"n": "RND", "r": "", "u": "entries/RND-300027.html"}, {"n": "SIGN", "r": "", "u": "entries/SIGN-300025.html"}, {"n": "USR", "r": "", "u": "entries/USR-300053.html"}, {"n": "( )", "r": "", "u": "entries/lparen-rparen-300045.html"}, {"n": "Substring", "r": "", "u": "entries/Substring-300046.html"}]}'><td><span class="kw">)</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$72</code></td><td><a href="../entries/DIM-300014.html">DIM</a><br><a href="../entries/LET-300009.html">LET</a><br><a href="../entries/ABS-300024.html">ABS</a><br><a href="../entries/INP-300026.html">INP</a><br><a href="../entries/LEN-300028.html">LEN</a><br><a href="../entries/RND-300027.html">RND</a><br><a href="../entries/SIGN-300025.html">SIGN</a><br><a href="../entries/USR-300053.html">USR</a><br><a href="../entries/lparen-rparen-300045.html">( )</a><br><a href="../entries/Substring-300046.html">Substring</a></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/star-300031.html">*</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "*", "l": "Apple I BASIC C", "t": ["$14"]}'><td><a class="kw" href="../entries/star-300031.html">*</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$14</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/plus-300029.html">+</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "+", "l": "Apple I BASIC C", "t": ["$12 (binary)", "$35 (unary)"]}'><td><a class="kw" href="../entries/plus-300029.html">+</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$12</code> <small>binary</small><br><code>$35</code> <small>unary</small></td><td></td>
 </tr>
-  <tr><td><span class="kw">,</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"al": ["replaced by , in Apple I BASIC D"], "e": "I", "k": ",", "l": "Apple I BASIC C", "t": ["$05 (in LIST)", "$0A (in DEL)", "$0E (in AUTO)", "$23 (between the substring limits)", "$26 (in INPUT before a string)", "$27 (in INPUT before a number)", "$43 (in DIM before a string)", "$44 (in DIM before a numeric array)", "$48 (in PRINT before a string)", "$49 (in PRINT before a number)", "$5A (in NEXT)", "$68 (in PLOT)", "$6A (in HLIN)", "$6D (in VLIN)"], "u": [{"n": "AUTO", "r": "", "u": "entries/AUTO-300006.html"}, {"n": "DEL", "r": "", "u": "entries/DEL-300003.html"}, {"n": "HLIN...AT", "r": "", "u": "entries/HLIN-AT-300050.html"}, {"n": "INPUT", "r": "", "u": "entries/INPUT-300022.html"}, {"n": "LIST", "r": "", "u": "entries/LIST-300001.html"}, {"n": "PLOT", "r": "", "u": "entries/PLOT-300049.html"}, {"n": "PRINT", "r": "", "u": "entries/PRINT-300010.html"}, {"n": "VLIN...AT", "r": "", "u": "entries/VLIN-AT-300051.html"}, {"n": "Substring", "r": "", "u": "entries/Substring-300046.html"}]}'><td><span class="kw">,</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$05</code> <small>in LIST</small><br><code>$0A</code> <small>in DEL</small><br><code>$0E</code> <small>in AUTO</small><br><code>$23</code> <small>between the substring limits</small><br><code>$26</code> <small>in INPUT before a string</small><br><code>$27</code> <small>in INPUT before a number</small><br><code>$43</code> <small>in DIM before a string</small><br><code>$44</code> <small>in DIM before a numeric array</small><br><code>$48</code> <small>in PRINT before a string</small><br><code>$49</code> <small>in PRINT before a number</small><br><code>$5A</code> <small>in NEXT</small><br><code>$68</code> <small>in PLOT</small><br><code>$6A</code> <small>in HLIN</small><br><code>$6D</code> <small>in VLIN</small></td><td><a href="../entries/AUTO-300006.html">AUTO</a><br><a href="../entries/DEL-300003.html">DEL</a><br><a href="../entries/HLIN-AT-300050.html">HLIN...AT</a><br><a href="../entries/INPUT-300022.html">INPUT</a><br><a href="../entries/LIST-300001.html">LIST</a><br><a href="../entries/PLOT-300049.html">PLOT</a><br><a href="../entries/PRINT-300010.html">PRINT</a><br><a href="../entries/VLIN-AT-300051.html">VLIN...AT</a><br><a href="../entries/Substring-300046.html">Substring</a></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/minus-300030.html">-</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "-", "l": "Apple I BASIC C", "t": ["$13 (binary)", "$36 (unary)"]}'><td><a class="kw" href="../entries/minus-300030.html">-</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$13</code> <small>binary</small><br><code>$36</code> <small>unary</small></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/slash-300032.html">/</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "/", "l": "Apple I BASIC C", "t": ["$15"]}'><td><a class="kw" href="../entries/slash-300032.html">/</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$15</code></td><td></td>
 </tr>
-  <tr><td><span class="kw">:</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": ":", "l": "Apple I BASIC C", "t": ["$03"]}'><td><span class="kw">:</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$03</code></td><td></td>
 </tr>
-  <tr><td><span class="kw">;</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": ";", "l": "Apple I BASIC C", "t": ["$45 (in PRINT before a string)", "$46 (in PRINT before a number)", "$47 (at the end of PRINT)"], "u": [{"n": "PRINT", "r": "", "u": "entries/PRINT-300010.html"}]}'><td><span class="kw">;</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$45</code> <small>in PRINT before a string</small><br><code>$46</code> <small>in PRINT before a number</small><br><code>$47</code> <small>at the end of PRINT</small></td><td><a href="../entries/PRINT-300010.html">PRINT</a></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/lt-300038.html">&lt;</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "\u003c", "l": "Apple I BASIC C", "t": ["$1C"]}'><td><a class="kw" href="../entries/lt-300038.html">&lt;</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$1C</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/lt-eq-300040.html">&lt;=</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "\u003c=", "l": "Apple I BASIC C", "t": ["$1A"]}'><td><a class="kw" href="../entries/lt-eq-300040.html">&lt;=</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$1A</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/lt-gt-300037.html">&lt;&gt;</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "\u003c\u003e", "l": "Apple I BASIC C", "t": ["$1B (numeric not-equal)"]}'><td><a class="kw" href="../entries/lt-gt-300037.html">&lt;&gt;</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$1B</code> <small>numeric not-equal</small></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/eq-300035.html">=</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "=", "l": "Apple I BASIC C", "t": ["$16 (numeric comparison)", "$39 (string comparison)", "$56 (in FOR)", "$70 (string assignment)", "$71 (numeric assignment)"], "u": [{"n": "FOR...TO...STEP", "r": "FOR...NEXT loop: open", "u": "entries/FOR-TO-STEP-300018.html"}, {"n": "LET", "r": "", "u": "entries/LET-300009.html"}]}'><td><a class="kw" href="../entries/eq-300035.html">=</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$16</code> <small>numeric comparison</small><br><code>$39</code> <small>string comparison</small><br><code>$56</code> <small>in FOR</small><br><code>$70</code> <small>string assignment</small><br><code>$71</code> <small>numeric assignment</small></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-300009.html">LET</a></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/gt-300039.html">&gt;</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "\u003e", "l": "Apple I BASIC C", "t": ["$19"]}'><td><a class="kw" href="../entries/gt-300039.html">&gt;</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$19</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/gt-eq-300041.html">&gt;=</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "\u003e=", "l": "Apple I BASIC C", "t": ["$18"]}'><td><a class="kw" href="../entries/gt-eq-300041.html">&gt;=</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$18</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/ABS-300024.html">ABS</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "ABS", "l": "Apple I BASIC C", "t": ["$31"]}'><td><a class="kw" href="../entries/ABS-300024.html">ABS</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$31</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/AND-300042.html">AND</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "AND", "l": "Apple I BASIC C", "t": ["$1D"]}'><td><a class="kw" href="../entries/AND-300042.html">AND</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$1D</code></td><td></td>
 </tr>
-  <tr><td><span class="kw">AT</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"al": ["replaced by AT in Apple I BASIC D"], "e": "I", "k": "AT", "l": "Apple I BASIC C", "ni": 1, "t": ["$6B (in HLIN)", "$6E (in VLIN)"], "u": [{"n": "HLIN...AT", "r": "", "u": "entries/HLIN-AT-300050.html"}, {"n": "VLIN...AT", "r": "", "u": "entries/VLIN-AT-300051.html"}]}'><td><span class="kw">AT</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$6B</code> <small>in HLIN</small><br><code>$6E</code> <small>in VLIN</small></td><td><a href="../entries/HLIN-AT-300050.html">HLIN...AT</a><br><a href="../entries/VLIN-AT-300051.html">VLIN...AT</a></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/AUTO-300006.html">AUTO</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "AUTO", "l": "Apple I BASIC C", "t": ["$0D"]}'><td><a class="kw" href="../entries/AUTO-300006.html">AUTO</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$0D</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/CALL-300017.html">CALL</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "CALL", "l": "Apple I BASIC C", "t": ["$4D"]}'><td><a class="kw" href="../entries/CALL-300017.html">CALL</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$4D</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/CLR-300005.html">CLR</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "CLR", "l": "Apple I BASIC C", "t": ["$0C"]}'><td><a class="kw" href="../entries/CLR-300005.html">CLR</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$0C</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/COLOR-300055.html">COLOR</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "COLOR", "l": "Apple I BASIC C", "ni": 1, "t": ["$3C"]}'><td><a class="kw" href="../entries/COLOR-300055.html">COLOR</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$3C</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/COLOR-300048.html">COLOR=</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "COLOR=", "l": "Apple I BASIC C", "ni": 1, "t": ["$66"]}'><td><a class="kw" href="../entries/COLOR-300048.html">COLOR=</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$66</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/DEL-300003.html">DEL</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "DEL", "l": "Apple I BASIC C", "t": ["$09"]}'><td><a class="kw" href="../entries/DEL-300003.html">DEL</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$09</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/DIM-300014.html">DIM</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "DIM", "l": "Apple I BASIC C", "t": ["$4E (first a string)", "$4F (first a numeric array)"]}'><td><a class="kw" href="../entries/DIM-300014.html">DIM</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$4E</code> <small>first a string</small><br><code>$4F</code> <small>first a numeric array</small></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/END-300023.html">END</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "END", "l": "Apple I BASIC C", "t": ["$51"]}'><td><a class="kw" href="../entries/END-300023.html">END</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$51</code></td><td></td>
 </tr>
-  <tr><td><span class="kw">FOR</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "FOR", "l": "Apple I BASIC C", "t": ["$55"], "u": [{"n": "FOR...TO...STEP", "r": "FOR...NEXT loop: open", "u": "entries/FOR-TO-STEP-300018.html"}]}'><td><span class="kw">FOR</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$55</code></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/GOSUB-300020.html">GOSUB</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "GOSUB", "l": "Apple I BASIC C", "t": ["$5C"], "u": [{"n": "GOSUB...RETURN subroutine call", "r": "open"}]}'><td><a class="kw" href="../entries/GOSUB-300020.html">GOSUB</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$5C</code></td><td>GOSUB...RETURN subroutine call <small>(open)</small></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/GOTO-300013.html">GOTO</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "GOTO", "l": "Apple I BASIC C", "t": ["$5F"]}'><td><a class="kw" href="../entries/GOTO-300013.html">GOTO</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$5F</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/HIMEM-300056.html">HIMEM</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "HIMEM", "l": "Apple I BASIC C", "t": ["$3D"]}'><td><a class="kw" href="../entries/HIMEM-300056.html">HIMEM</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$3D</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/HIMEM-300007.html">HIMEM=</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "HIMEM=", "l": "Apple I BASIC C", "t": ["$10"]}'><td><a class="kw" href="../entries/HIMEM-300007.html">HIMEM=</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$10</code></td><td></td>
 </tr>
-  <tr><td><span class="kw">HLIN</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "HLIN", "l": "Apple I BASIC C", "ni": 1, "t": ["$69"], "u": [{"n": "HLIN...AT", "r": "", "u": "entries/HLIN-AT-300050.html"}]}'><td><span class="kw">HLIN</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$69</code></td><td><a href="../entries/HLIN-AT-300050.html">HLIN...AT</a></td>
 </tr>
-  <tr><td><span class="kw">IF</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "IF", "l": "Apple I BASIC C", "t": ["$60"], "u": [{"n": "IF...THEN", "r": "", "u": "entries/IF-THEN-300012.html"}]}'><td><span class="kw">IF</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$60</code></td><td><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/INP-300026.html">INP</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"al": ["replaced by INP in Apple I BASIC D"], "e": "I", "k": "INP", "l": "Apple I BASIC C", "t": ["$2E"]}'><td><a class="kw" href="../entries/INP-300026.html">INP</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$2E</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/INPUT-300022.html">INPUT</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "INPUT", "l": "Apple I BASIC C", "t": ["$52 (first a string variable)", "$53 (with a prompt)", "$54 (first a numeric variable)"]}'><td><a class="kw" href="../entries/INPUT-300022.html">INPUT</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$52</code> <small>first a string variable</small><br><code>$53</code> <small>with a prompt</small><br><code>$54</code> <small>first a numeric variable</small></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/INPX-300054.html">INPX</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"al": ["replaced by INPX in Apple I BASIC D"], "e": "I", "k": "INPX", "l": "Apple I BASIC C", "ni": 1, "t": ["$33"]}'><td><a class="kw" href="../entries/INPX-300054.html">INPX</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$33</code></td><td></td>
 </tr>
-  <tr><td><span class="kw">LEN(</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "LEN(", "l": "Apple I BASIC C", "t": ["$3B"], "u": [{"n": "LEN", "r": "", "u": "entries/LEN-300028.html"}]}'><td><span class="kw">LEN(</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$3B</code></td><td><a href="../entries/LEN-300028.html">LEN</a></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/LET-300009.html">LET</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "LET", "l": "Apple I BASIC C", "t": ["$5E"]}'><td><a class="kw" href="../entries/LET-300009.html">LET</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$5E</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/LIST-300001.html">LIST</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "LIST", "l": "Apple I BASIC C", "t": ["$04 (with line numbers)", "$06 (no argument)"]}'><td><a class="kw" href="../entries/LIST-300001.html">LIST</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$04</code> <small>with line numbers</small><br><code>$06</code> <small>no argument</small></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/LOMEM-300057.html">LOMEM</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "LOMEM", "l": "Apple I BASIC C", "t": ["$3E"]}'><td><a class="kw" href="../entries/LOMEM-300057.html">LOMEM</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$3E</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/LOMEM-300008.html">LOMEM=</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "LOMEM=", "l": "Apple I BASIC C", "t": ["$11"]}'><td><a class="kw" href="../entries/LOMEM-300008.html">LOMEM=</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$11</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/MOD-300033.html">MOD</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "MOD", "l": "Apple I BASIC C", "t": ["$1F"]}'><td><a class="kw" href="../entries/MOD-300033.html">MOD</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$1F</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/NEXT-300019.html">NEXT</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "NEXT", "l": "Apple I BASIC C", "t": ["$59"], "u": [{"n": "FOR...NEXT loop", "r": "close"}]}'><td><a class="kw" href="../entries/NEXT-300019.html">NEXT</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$59</code></td><td>FOR...NEXT loop <small>(close)</small></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/NOT-300044.html">NOT</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "NOT", "l": "Apple I BASIC C", "t": ["$37"]}'><td><a class="kw" href="../entries/NOT-300044.html">NOT</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$37</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/OFF-300047.html">OFF</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "OFF", "l": "Apple I BASIC C", "ni": 1, "t": ["$0F"]}'><td><a class="kw" href="../entries/OFF-300047.html">OFF</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$0F</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/OR-300043.html">OR</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "OR", "l": "Apple I BASIC C", "t": ["$1E"]}'><td><a class="kw" href="../entries/OR-300043.html">OR</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$1E</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/OUT-300016.html">OUT</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"al": ["replaced by OUT in Apple I BASIC D"], "e": "I", "k": "OUT", "l": "Apple I BASIC C", "t": ["$64"]}'><td><a class="kw" href="../entries/OUT-300016.html">OUT</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$64</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/PLOT-300049.html">PLOT</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "PLOT", "l": "Apple I BASIC C", "ni": 1, "t": ["$67"]}'><td><a class="kw" href="../entries/PLOT-300049.html">PLOT</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$67</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/PRINT-300010.html">PRINT</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "PRINT", "l": "Apple I BASIC C", "t": ["$61 (first item a string)", "$62 (first item a number)", "$63 (no items)"]}'><td><a class="kw" href="../entries/PRINT-300010.html">PRINT</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$61</code> <small>first item a string</small><br><code>$62</code> <small>first item a number</small><br><code>$63</code> <small>no items</small></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/REM-300015.html">REM</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "REM", "l": "Apple I BASIC C", "t": ["$5D"]}'><td><a class="kw" href="../entries/REM-300015.html">REM</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$5D</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/RETURN-300021.html">RETURN</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "RETURN", "l": "Apple I BASIC C", "t": ["$5B"], "u": [{"n": "GOSUB...RETURN subroutine call", "r": "close"}]}'><td><a class="kw" href="../entries/RETURN-300021.html">RETURN</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$5B</code></td><td>GOSUB...RETURN subroutine call <small>(close)</small></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/RND-300027.html">RND</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "RND", "l": "Apple I BASIC C", "t": ["$2F"]}'><td><a class="kw" href="../entries/RND-300027.html">RND</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$2F</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/RUN-300002.html">RUN</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "RUN", "l": "Apple I BASIC C", "t": ["$07 (with a line number)", "$08 (no argument)"]}'><td><a class="kw" href="../entries/RUN-300002.html">RUN</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$07</code> <small>with a line number</small><br><code>$08</code> <small>no argument</small></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/SCR-300004.html">SCR</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "SCR", "l": "Apple I BASIC C", "t": ["$0B"]}'><td><a class="kw" href="../entries/SCR-300004.html">SCR</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$0B</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/SIGN-300025.html">SIGN</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"al": ["replaced by SIGN in Apple I BASIC D"], "e": "I", "k": "SIGN", "l": "Apple I BASIC C", "t": ["$30"]}'><td><a class="kw" href="../entries/SIGN-300025.html">SIGN</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$30</code></td><td></td>
 </tr>
-  <tr><td><span class="kw">STEP</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "STEP", "l": "Apple I BASIC C", "t": ["$58"], "u": [{"n": "FOR...TO...STEP", "r": "FOR...NEXT loop: open", "u": "entries/FOR-TO-STEP-300018.html"}]}'><td><span class="kw">STEP</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$58</code></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/TAB-300011.html">TAB</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "TAB", "l": "Apple I BASIC C", "t": ["$50"]}'><td><a class="kw" href="../entries/TAB-300011.html">TAB</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$50</code></td><td></td>
 </tr>
-  <tr><td><span class="kw">THEN</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "THEN", "l": "Apple I BASIC C", "t": ["$24 (line number)", "$25 (statement)"], "u": [{"n": "IF...THEN", "r": "", "u": "entries/IF-THEN-300012.html"}]}'><td><span class="kw">THEN</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$24</code> <small>line number</small><br><code>$25</code> <small>statement</small></td><td><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>
 </tr>
-  <tr><td><span class="kw">TO</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"al": ["replaced by TO in Apple I BASIC D"], "e": "I", "k": "TO", "l": "Apple I BASIC C", "t": ["$57", "$65 (in OUT)"], "u": [{"n": "FOR...TO...STEP", "r": "FOR...NEXT loop: open", "u": "entries/FOR-TO-STEP-300018.html"}, {"n": "OUT", "r": "", "u": "entries/OUT-300016.html"}]}'><td><span class="kw">TO</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$57</code><br><code>$65</code> <small>in OUT</small></td><td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/OUT-300016.html">OUT</a></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/USR-300053.html">USR</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "USR", "l": "Apple I BASIC C", "ni": 1, "t": ["$32"]}'><td><a class="kw" href="../entries/USR-300053.html">USR</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$32</code></td><td></td>
 </tr>
-  <tr><td><span class="kw">VLIN</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"al": ["replaced by VLIN in Apple I BASIC D"], "e": "I", "k": "VLIN", "l": "Apple I BASIC C", "ni": 1, "t": ["$6C"], "u": [{"n": "VLIN...AT", "r": "", "u": "entries/VLIN-AT-300051.html"}]}'><td><span class="kw">VLIN</span> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$6C</code></td><td><a href="../entries/VLIN-AT-300051.html">VLIN...AT</a></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/VTAB-300052.html">VTAB</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"al": ["replaced by VTAB in Apple I BASIC D"], "e": "I", "k": "VTAB", "l": "Apple I BASIC C", "ni": 1, "t": ["$6F"]}'><td><a class="kw" href="../entries/VTAB-300052.html">VTAB</a> <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$6F</code></td><td></td>
 </tr>
-  <tr><td><a class="kw" href="../entries/caret-300034.html">^</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "^", "l": "Apple I BASIC C", "t": ["$20"]}'><td><a class="kw" href="../entries/caret-300034.html">^</a> <span class="evm" data-ev="I">I</span></td>
 <td class="tokens"><code>$20</code></td><td></td>
 </tr>
   </tbody>
@@ -1105,53 +1106,70 @@
 <dialog class="panel" id="operators" aria-labelledby="operators-title">
   <header><h2 id="operators-title">Operator precedence</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">The operators at the top are evaluated first. The precedence is the number used by the manual.</p>
-<table class="operators">
-  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th></tr></thead>
+<p class="ev-summary"><span class="evm" data-ev="M">M</span> 20<span class="sep">&middot;</span><span class="evm" data-ev="I">I</span> 2<span class="sep">|</span>verified 0 of 22 (0 %)</p>
+<table class="operators" data-root="../">
+  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th><th>Source</th></tr></thead>
   <tbody>
-  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+  <tr class="gap-row "><td class="num"><span class="gap">not recorded</span></td>
       <td>Function call</td>
       <td><span class="gap"><code>intrinsic function, SIN(x)</code></span></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td></td></tr>
+  <tr class="gap-row "><td class="num"><span class="gap">not recorded</span></td>
       <td>Function call</td>
       <td><span class="gap"><code>function defined by the user</code></span></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td></td></tr>
+  <tr class="gap-row "><td class="num"><span class="gap">not recorded</span></td>
       <td>Grouping</td>
       <td><span class="gap"><code>( )</code></span></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">7</td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not recorded", "e": "I", "o": "^", "p": 7, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976"]], "t": "Power (does not work)"}]'><td class="num">7</td>
       <td>Arithmetic</td>
-      <td><a class="op" href="../entries/caret-300034.html">^</a></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">6</td>
+      <td><a class="op" href="../entries/caret-300034.html">^</a><span class="evm" data-ev="I">I</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not recorded", "e": "M", "o": "Substring", "p": 7, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 7"]], "t": "From a position"}, {"a": "not recorded", "e": "M", "o": "Substring", "p": 7, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 7"]], "t": "Between two positions"}]'><td class="num">7</td>
+      <td>String</td>
+      <td><a class="op" href="../entries/Substring-300046.html">Substring</a><span class="evm" data-ev="M">M</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 7">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not applicable", "e": "I", "o": "+", "p": 6, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 4"]], "t": "Unary plus"}, {"a": "not applicable", "e": "M", "o": "-", "p": 6, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 4"]], "t": "Negation"}]'><td class="num">6</td>
       <td>Unary arithmetic</td>
-      <td><a class="op" href="../entries/plus-300029.html">+</a> <small>unary plus</small><span class="sep"> </span><a class="op" href="../entries/minus-300030.html">-</a> <small>negation</small></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">6</td>
+      <td><a class="op" href="../entries/plus-300029.html">+</a> <small>unary plus</small><span class="evm" data-ev="I">I</span><span class="sep"> </span><a class="op" href="../entries/minus-300030.html">-</a> <small>negation</small><span class="evm" data-ev="M">M</span></td>
+      <td>associativity not applicable</td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 4">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not applicable", "e": "M", "o": "NOT", "p": 6, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 4"]]}]'><td class="num">6</td>
       <td>Logical</td>
-      <td><a class="op" href="../entries/NOT-300044.html">NOT</a></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">5</td>
+      <td><a class="op" href="../entries/NOT-300044.html">NOT</a><span class="evm" data-ev="M">M</span></td>
+      <td>associativity not applicable</td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 4">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not recorded", "e": "M", "o": "*", "p": 5, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 4"]], "t": "Multiplication"}, {"a": "not recorded", "e": "M", "o": "/", "p": 5, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 4"]], "t": "Division"}, {"a": "not recorded", "e": "M", "o": "MOD", "p": 5, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 5"]], "t": "Remainder"}]'><td class="num">5</td>
       <td>Arithmetic</td>
-      <td><a class="op" href="../entries/star-300031.html">*</a><span class="sep"> </span><a class="op" href="../entries/slash-300032.html">/</a><span class="sep"> </span><a class="op" href="../entries/MOD-300033.html">MOD</a></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">4</td>
+      <td><a class="op" href="../entries/star-300031.html">*</a><span class="evm" data-ev="M">M</span><span class="sep"> </span><a class="op" href="../entries/slash-300032.html">/</a><span class="evm" data-ev="M">M</span><span class="sep"> </span><a class="op" href="../entries/MOD-300033.html">MOD</a><span class="evm" data-ev="M">M</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 4">[1]</span> <span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 5">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not recorded", "e": "M", "o": "+", "p": 4, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 4"]], "t": "Addition"}, {"a": "not recorded", "e": "M", "o": "-", "p": 4, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 4"]], "t": "Subtraction"}]'><td class="num">4</td>
       <td>Arithmetic</td>
-      <td><a class="op" href="../entries/plus-300029.html">+</a> <small>addition</small><span class="sep"> </span><a class="op" href="../entries/minus-300030.html">-</a> <small>subtraction</small></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">3</td>
+      <td><a class="op" href="../entries/plus-300029.html">+</a> <small>addition</small><span class="evm" data-ev="M">M</span><span class="sep"> </span><a class="op" href="../entries/minus-300030.html">-</a> <small>subtraction</small><span class="evm" data-ev="M">M</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 4">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not recorded", "e": "M", "o": "=", "p": 3, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 5"]], "t": "Between numbers"}, {"a": "not recorded", "e": "M", "o": "=", "p": 3, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 8"]], "t": "Between strings"}, {"a": "not recorded", "e": "M", "o": "#", "p": 3, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 5"]], "t": "Between numbers"}, {"a": "not recorded", "e": "M", "o": "#", "p": 3, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 8"]], "t": "Between strings"}, {"a": "not recorded", "e": "M", "o": "\u003c\u003e", "p": 3, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 5"]], "t": "Between numbers"}, {"a": "not recorded", "e": "M", "o": "\u003c", "p": 3, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 5"]], "t": "Between numbers"}, {"a": "not recorded", "e": "M", "o": "\u003e", "p": 3, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 5"]], "t": "Between numbers"}, {"a": "not recorded", "e": "M", "o": "\u003c=", "p": 3, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 5"]], "t": "Between numbers"}, {"a": "not recorded", "e": "M", "o": "\u003e=", "p": 3, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 5"]], "t": "Between numbers"}]'><td class="num">3</td>
       <td>Relational</td>
-      <td><a class="op" href="../entries/eq-300035.html">=</a><span class="sep"> </span><a class="op" href="../entries/hash-300036.html">#</a><span class="sep"> </span><a class="op" href="../entries/lt-gt-300037.html">&lt;&gt;</a><span class="sep"> </span><a class="op" href="../entries/lt-300038.html">&lt;</a><span class="sep"> </span><a class="op" href="../entries/gt-300039.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/lt-eq-300040.html">&lt;=</a><span class="sep"> </span><a class="op" href="../entries/gt-eq-300041.html">&gt;=</a></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">2</td>
+      <td><a class="op" href="../entries/eq-300035.html">=</a><span class="evm" data-ev="M">M</span><span class="sep"> </span><a class="op" href="../entries/hash-300036.html">#</a><span class="evm" data-ev="M">M</span><span class="sep"> </span><a class="op" href="../entries/lt-gt-300037.html">&lt;&gt;</a><span class="evm" data-ev="M">M</span><span class="sep"> </span><a class="op" href="../entries/lt-300038.html">&lt;</a><span class="evm" data-ev="M">M</span><span class="sep"> </span><a class="op" href="../entries/gt-300039.html">&gt;</a><span class="evm" data-ev="M">M</span><span class="sep"> </span><a class="op" href="../entries/lt-eq-300040.html">&lt;=</a><span class="evm" data-ev="M">M</span><span class="sep"> </span><a class="op" href="../entries/gt-eq-300041.html">&gt;=</a><span class="evm" data-ev="M">M</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 5">[1]</span> <span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 8">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not recorded", "e": "M", "o": "AND", "p": 2, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 5"]]}]'><td class="num">2</td>
       <td>Logical</td>
-      <td><a class="op" href="../entries/AND-300042.html">AND</a></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">1</td>
+      <td><a class="op" href="../entries/AND-300042.html">AND</a><span class="evm" data-ev="M">M</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 5">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not recorded", "e": "M", "o": "OR", "p": 1, "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 5"]]}]'><td class="num">1</td>
       <td>Logical</td>
-      <td><a class="op" href="../entries/OR-300043.html">OR</a></td>
-      <td><span class="gap">not recorded</span></td></tr>
+      <td><a class="op" href="../entries/OR-300043.html">OR</a><span class="evm" data-ev="M">M</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 5">[1]</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -1159,10 +1177,11 @@
 
 <dialog class="panel" id="types" aria-labelledby="types-title">
   <header><h2 id="types-title">Data types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table>
-  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th></tr></thead>
+  <div class="panel-body"><p class="ev-summary"><span class="evm" data-ev="M">M</span> 2<span class="sep">|</span>verified 0 of 2 (0 %)</p>
+<table class="datatypes" data-root="../">
+  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th><th>Source</th></tr></thead>
   <tbody>
-  <tr><td>Integer</td>
+  <tr class="dtrow" tabindex="0" data-dtpop='{"e": "M", "fm": "binary", "n": "Integer", "nt": "The only number type. Range -32767 to 32767 [1] p. 4; a result outside gives \u003e32767 ERR. Division truncates. Stored in two bytes, little endian.", "rg": "-32767 to 32767", "sg": "yes", "sge": "M", "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 4"]], "sz": "2 bytes", "vu": "scalar and indexed"}'><td>Integer <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>Integer</td>
       <td></td>
       <td class="num">16</td>
@@ -1171,8 +1190,9 @@
       <td></td>
       <td>binary</td>
       <td>yes</td>
-      <td>The only number type. Range -32767 to 32767 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></a>; a result outside gives &gt;32767 ERR. Division truncates. Stored in two bytes, little endian.</td></tr>
-  <tr><td>String of fixed length</td>
+      <td>The only number type. Range -32767 to 32767 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></a>; a result outside gives &gt;32767 ERR. Division truncates. Stored in two bytes, little endian.</td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 4">[1]</span></td></tr>
+  <tr class="dtrow" tabindex="0" data-dtpop='{"e": "M", "n": "String", "nt": "A sequence of characters except the quotation mark, with a maximum length set by DIM (1 to 255) and a length that varies up to it (LEN). A string needs n + 1 bytes in memory. Without DIM the maximum length is 0 according to the manual [1] p. 6, 1 character in the code (emulator [8]).", "rg": "up to 255 characters", "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 6"], ["8", "Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026) \u00b7 chat \"Apple I\" \u00b7 2026"]], "vu": "scalar only"}'><td>String of fixed length <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>Character string</td>
       <td><code>$</code></td>
       <td class="num"></td>
@@ -1181,7 +1201,8 @@
       <td></td>
       <td></td>
       <td></td>
-      <td>A sequence of characters except the quotation mark, with a maximum length set by DIM (1 to 255) and a length that varies up to it (LEN). A string needs n + 1 bytes in memory. Without DIM the maximum length is 0 according to the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6, 1</span></a> character in the code (emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td></tr>
+      <td>A sequence of characters except the quotation mark, with a maximum length set by DIM (1 to 255) and a length that varies up to it (LEN). A string needs n + 1 bytes in memory. Without DIM the maximum length is 0 according to the manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6, 1</span></a> character in the code (emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 6">[1]</span> <span class="ref" title="Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026) · chat &#34;Apple I&#34; · 2026">[8]</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -1330,58 +1351,76 @@
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">17 errors, 2 not raised by any recorded entry.</p>
-<div class="md"><p>The 17 messages of the ROM, printed as <code>*** text ERR</code> (STOPPED AT n and RETYPE LINE are not errors). Their names in the manual differ in part. No statement traps errors (from the list of statements <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>).</p></div><table class="errors">
-  <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th></tr></thead>
+<p class="ev-summary"><span class="evm" data-ev="I">I</span> 17<span class="sep">|</span>verified 0 of 17 (0 %)</p>
+<div class="md"><p>The 17 messages of the ROM, printed as <code>*** text ERR</code> (STOPPED AT n and RETYPE LINE are not errors). Their names in the manual differ in part. No statement traps errors (from the list of statements <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>).</p></div><table class="errors" data-root="../">
+  <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th><th>Source</th></tr></thead>
   <tbody>
-  <tr id="err-GT_255"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;256</code></td><td>A value restricted to the range 0 to 255 was outside it <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>. In this version the message says &gt;256 (corrected to &gt;255 in D).</td>
+  <tr id="err-GT_255" class="errow" tabindex="0" data-erpop='{"d": "A value restricted to the range 0 to 255 was outside it [1] p. 14. In this version the message says \u003e256 (corrected to \u003e255 in D).", "e": "I", "more": 1, "n": "\u003e256", "rb": [{"c": "The value is outside 0-255, negative values included (tested on the emulator).", "e": "I", "n": "COLOR=", "u": "entries/COLOR-300048.html"}, {"c": "A string of size above 255 (tested on the emulator: \u003e256 ERR in C, \u003e255 ERR from D).", "e": "I", "n": "DIM", "u": "entries/DIM-300014.html"}, {"c": "A value above 255 (tested on the emulator: \u003e256 ERR in C).", "e": "I", "n": "HLIN...AT", "u": "entries/HLIN-AT-300050.html"}, {"e": "I", "n": "OUT", "u": "entries/OUT-300016.html"}, {"c": "A value outside 0-255, negative values included (tested on the emulator).", "e": "I", "n": "PLOT", "u": "entries/PLOT-300049.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;256</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>A value restricted to the range 0 to 255 was outside it <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>. In this version the message says &gt;256 (corrected to &gt;255 in D).</td>
       <td><details><summary>6 entries</summary><a href="../entries/COLOR-300048.html">COLOR=</a>, <a href="../entries/DIM-300014.html">DIM</a>, <a href="../entries/HLIN-AT-300050.html">HLIN...AT</a>, <a href="../entries/OUT-300016.html">OUT</a>, <a href="../entries/PLOT-300049.html">PLOT</a>, <a href="../entries/VLIN-AT-300051.html">VLIN...AT</a></details></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-GT_32767"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;32767</code></td><td>A value entered or calculated was less than -32767 or greater than 32767 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+  <tr id="err-GT_32767" class="errow" tabindex="0" data-erpop='{"d": "A value entered or calculated was less than -32767 or greater than 32767 [1] p. 14.", "e": "I", "more": 39, "n": "\u003e32767", "rb": [{"c": "A numeric expression whose value or intermediate result is outside -32767..32767.", "e": "I", "n": "#", "u": "entries/hash-300036.html"}, {"c": "A numeric expression whose value or intermediate result is outside -32767..32767.", "e": "I", "n": "( )", "u": "entries/lparen-rparen-300045.html"}, {"c": "The result of the operation is outside -32767..32767.", "e": "I", "n": "*", "u": "entries/star-300031.html"}, {"c": "The result of the operation is outside -32767..32767.", "e": "I", "n": "+", "u": "entries/plus-300029.html"}, {"c": "The result of the operation is outside -32767..32767.", "e": "I", "n": "-", "u": "entries/minus-300030.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;32767</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>A value entered or calculated was less than -32767 or greater than 32767 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
       <td><details><summary>44 entries</summary><a href="../entries/hash-300036.html">#</a>, <a href="../entries/lparen-rparen-300045.html">( )</a>, <a href="../entries/star-300031.html">*</a>, <a href="../entries/plus-300029.html">+</a>, <a href="../entries/minus-300030.html">-</a>, <a href="../entries/slash-300032.html">/</a>, <a href="../entries/lt-300038.html">&lt;</a>, <a href="../entries/lt-eq-300040.html">&lt;=</a>, <a href="../entries/lt-gt-300037.html">&lt;&gt;</a>, <a href="../entries/eq-300035.html">=</a>, <a href="../entries/gt-300039.html">&gt;</a>, <a href="../entries/gt-eq-300041.html">&gt;=</a>, <a href="../entries/ABS-300024.html">ABS</a>, <a href="../entries/AND-300042.html">AND</a>, <a href="../entries/AUTO-300006.html">AUTO</a>, <a href="../entries/CALL-300017.html">CALL</a>, <a href="../entries/COLOR-300048.html">COLOR=</a>, <a href="../entries/DEL-300003.html">DEL</a>, <a href="../entries/DIM-300014.html">DIM</a>, <a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a>, <a href="../entries/GOSUB-300020.html">GOSUB</a>, <a href="../entries/GOTO-300013.html">GOTO</a>, <a href="../entries/HIMEM-300007.html">HIMEM=</a>, <a href="../entries/HLIN-AT-300050.html">HLIN...AT</a>, <a href="../entries/IF-THEN-300012.html">IF...THEN</a>, <a href="../entries/INP-300026.html">INP</a>, <a href="../entries/LET-300009.html">LET</a>, <a href="../entries/LIST-300001.html">LIST</a>, <a href="../entries/LOMEM-300008.html">LOMEM=</a>, <a href="../entries/MOD-300033.html">MOD</a>, <a href="../entries/NOT-300044.html">NOT</a>, <a href="../entries/OR-300043.html">OR</a>, <a href="../entries/OUT-300016.html">OUT</a>, <a href="../entries/PLOT-300049.html">PLOT</a>, <a href="../entries/PRINT-300010.html">PRINT</a>, <a href="../entries/RND-300027.html">RND</a>, <a href="../entries/RUN-300002.html">RUN</a>, <a href="../entries/SIGN-300025.html">SIGN</a>, <a href="../entries/Substring-300046.html">Substring</a>, <a href="../entries/TAB-300011.html">TAB</a>, <a href="../entries/USR-300053.html">USR</a>, <a href="../entries/VLIN-AT-300051.html">VLIN...AT</a>, <a href="../entries/VTAB-300052.html">VTAB</a>, <a href="../entries/caret-300034.html">^</a></details></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-GT_8_FORS"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;8 FORS</code></td><td>More than 8 nested FOR loops <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+  <tr id="err-GT_8_FORS" class="errow" tabindex="0" data-erpop='{"d": "More than 8 nested FOR loops [1] p. 14.", "e": "I", "n": "\u003e8 FORS", "rb": [{"c": "A ninth loop is opened while 8 are open. A FOR on a variable whose loop is still open counts as a new loop (tested on the emulator).", "e": "I", "n": "FOR...TO...STEP", "u": "entries/FOR-TO-STEP-300018.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;8 FORS</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>More than 8 nested FOR loops <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
       <td><a href="../entries/FOR-TO-STEP-300018.html">FOR...TO...STEP</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-GT_8_GOSUBS"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;8 GOSUBS</code></td><td>More than 8 nested GOSUBs <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+  <tr id="err-GT_8_GOSUBS" class="errow" tabindex="0" data-erpop='{"d": "More than 8 nested GOSUBs [1] p. 14.", "e": "I", "n": "\u003e8 GOSUBS", "rb": [{"c": "A ninth subroutine is called while 8 are active.", "e": "I", "n": "GOSUB", "u": "entries/GOSUB-300020.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>&gt;8 GOSUBS</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>More than 8 nested GOSUBs <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
       <td><a href="../entries/GOSUB-300020.html">GOSUB</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-BAD_BRANCH"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BAD BRANCH</code></td><td>An attempt to branch to a non-existent line number <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+  <tr id="err-BAD_BRANCH" class="errow" tabindex="0" data-erpop='{"d": "An attempt to branch to a non-existent line number [1] p. 14.", "e": "I", "n": "BAD BRANCH", "rb": [{"c": "The line does not exist.", "e": "I", "n": "GOSUB", "u": "entries/GOSUB-300020.html"}, {"c": "The line does not exist.", "e": "I", "n": "GOTO", "u": "entries/GOTO-300013.html"}, {"c": "The line after THEN does not exist (tested on the emulator).", "e": "I", "n": "IF...THEN", "u": "entries/IF-THEN-300012.html"}, {"c": "The line does not exist (tested on the emulator).", "e": "I", "n": "RUN", "u": "entries/RUN-300002.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BAD BRANCH</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>An attempt to branch to a non-existent line number <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
       <td><a href="../entries/GOSUB-300020.html">GOSUB</a>, <a href="../entries/GOTO-300013.html">GOTO</a>, <a href="../entries/IF-THEN-300012.html">IF...THEN</a>, <a href="../entries/RUN-300002.html">RUN</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-BAD_NEXT"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BAD NEXT</code></td><td>A NEXT with no corresponding FOR <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+  <tr id="err-BAD_NEXT" class="errow" tabindex="0" data-erpop='{"d": "A NEXT with no corresponding FOR [1] p. 14.", "e": "I", "n": "BAD NEXT", "rb": [{"c": "The variable has no open loop: never opened, finished, or closed by the NEXT of an outer loop (tested on the emulator).", "e": "I", "n": "NEXT", "u": "entries/NEXT-300019.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BAD NEXT</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>A NEXT with no corresponding FOR <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
       <td><a href="../entries/NEXT-300019.html">NEXT</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-BAD_RETURN"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BAD RETURN</code></td><td>An attempt to execute more RETURNs than previously executed GOSUBs <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+  <tr id="err-BAD_RETURN" class="errow" tabindex="0" data-erpop='{"d": "An attempt to execute more RETURNs than previously executed GOSUBs [1] p. 14.", "e": "I", "n": "BAD RETURN", "rb": [{"c": "There is no GOSUB to return to.", "e": "I", "n": "RETURN", "u": "entries/RETURN-300021.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>BAD RETURN</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>An attempt to execute more RETURNs than previously executed GOSUBs <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
       <td><a href="../entries/RETURN-300021.html">RETURN</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-DIM"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>DIM</code></td><td>An attempt to dimension a string or array that has been previously dimensioned <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+  <tr id="err-DIM" class="errow" tabindex="0" data-erpop='{"d": "An attempt to dimension a string or array that has been previously dimensioned [1] p. 14.", "e": "I", "n": "DIM", "rb": [{"c": "The array or string already exists and is not the last variable created. The last one created can be dimensioned again, with no error, for an array and for a string (tested on the emulator).", "e": "I", "n": "DIM", "u": "entries/DIM-300014.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>DIM</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>An attempt to dimension a string or array that has been previously dimensioned <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
       <td><a href="../entries/DIM-300014.html">DIM</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-MEM_FULL"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>MEM FULL</code></td><td>The memory needed for the program has exceeded the memory allotted <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+  <tr id="err-MEM_FULL" class="errow" tabindex="0" data-erpop='{"d": "The memory needed for the program has exceeded the memory allotted [1] p. 14.", "e": "I", "n": "MEM FULL", "rb": [{"c": "The array or string would reach the program (tested: DIM D(2000) with the default memory).", "e": "I", "n": "DIM", "u": "entries/DIM-300014.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>MEM FULL</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>The memory needed for the program has exceeded the memory allotted <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
       <td><a href="../entries/DIM-300014.html">DIM</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-NO_END"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>NO END</code></td><td>The last statement executed was not an END <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>. Documented as END ERR; in this version the message is NO END ERR (LDY #$31 at $E89E, emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>); corrected to END ERR in D.</td>
+  <tr id="err-NO_END" class="errow" tabindex="0" data-erpop='{"d": "The last statement executed was not an END [1] p. 14. Documented as END ERR; in this version the message is NO END ERR (LDY #$31 at $E89E, emulator [8]); corrected to END ERR in D.", "e": "I", "n": "NO END", "rb": [{"c": "The program ran off its last line without executing an END.", "e": "I", "n": "END", "u": "entries/END-300023.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"], ["8", "Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026) \u00b7 chat \"Apple I\" \u00b7 2026"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>NO END</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>The last statement executed was not an END <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>. Documented as END ERR; in this version the message is NO END ERR (LDY #$31 at $E89E, emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>); corrected to END ERR in D.</td>
       <td><a href="../entries/END-300023.html">END</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span> <span class="ref" title="Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026) · chat &#34;Apple I&#34; · 2026">[8]</span></td>
 </tr>
-  <tr id="err-RANGE"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>RANGE</code></td><td>An array or string subscript larger than the dimensioned value or smaller than 1 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+  <tr id="err-RANGE" class="errow" tabindex="0" data-erpop='{"d": "An array or string subscript larger than the dimensioned value or smaller than 1 [1] p. 14.", "e": "I", "more": 1, "n": "RANGE", "rb": [{"c": "A numeric array of size 0 or negative, or too large to be computed (DIM A(32767) in the emulator).", "e": "I", "n": "DIM", "u": "entries/DIM-300014.html"}, {"c": "y is 48 or more (tested on the emulator).", "e": "I", "n": "HLIN...AT", "u": "entries/HLIN-AT-300050.html"}, {"c": "A subscript of 0, negative or larger than the dimensioned size; an array that was never dimensioned has one element (tested, in reading and in writing).", "e": "I", "n": "INPUT", "u": "entries/INPUT-300022.html"}, {"c": "The value is not below HIMEM (equal fails too); a negative value fails, because it is compared as unsigned (tested on the emulator in C, D and Huston).", "e": "I", "n": "LOMEM=", "u": "entries/LOMEM-300008.html"}, {"c": "y is 48 or more (tested on the emulator).", "e": "I", "n": "PLOT", "u": "entries/PLOT-300049.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>RANGE</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>An array or string subscript larger than the dimensioned value or smaller than 1 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
       <td><details><summary>6 entries</summary><a href="../entries/DIM-300014.html">DIM</a>, <a href="../entries/HLIN-AT-300050.html">HLIN...AT</a>, <a href="../entries/INPUT-300022.html">INPUT</a>, <a href="../entries/LOMEM-300008.html">LOMEM=</a>, <a href="../entries/PLOT-300049.html">PLOT</a>, <a href="../entries/VLIN-AT-300051.html">VLIN...AT</a></details></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-STOPPED"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>STOPPED AT n</code></td><td>Not an error: printed when a running program is interrupted by pressing a key; n is the line <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></a>. The program is interrupted only at the end of a line. GOTO n resumes it without clearing the variables.</td>
+  <tr id="err-STOPPED" class="errow" tabindex="0" data-erpop='{"d": "Not an error: printed when a running program is interrupted by pressing a key; n is the line [1] p. 2. The program is interrupted only at the end of a line. GOTO n resumes it without clearing the variables.", "e": "I", "n": "STOPPED AT n", "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 2"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>STOPPED AT n</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>Not an error: printed when a running program is interrupted by pressing a key; n is the line <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></a>. The program is interrupted only at the end of a line. GOTO n resumes it without clearing the variables.</td>
       <td><span class="gap">none recorded</span></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 2">[1]</span></td>
 </tr>
-  <tr id="err-STR_OVFL"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>STR OVFL</code></td><td>The number of characters assigned to a string exceeded the dimensioned value <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+  <tr id="err-STR_OVFL" class="errow" tabindex="0" data-erpop='{"d": "The number of characters assigned to a string exceeded the dimensioned value [1] p. 14.", "e": "I", "n": "STR OVFL", "rb": [{"c": "The source has more characters than the maximum length of the destination.", "e": "I", "n": "LET", "u": "entries/LET-300009.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>STR OVFL</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>The number of characters assigned to a string exceeded the dimensioned value <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
       <td><a href="../entries/LET-300009.html">LET</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-STRING"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>STRING</code></td><td>An illegal string operation <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> (e.g. A$(start) = ... with start beyond the length plus one: emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
+  <tr id="err-STRING" class="errow" tabindex="0" data-erpop='{"d": "An illegal string operation [1] p. 14 (e.g. A$(start) = ... with start beyond the length plus one: emulator [8]).", "e": "I", "n": "STRING", "rb": [{"c": "A string of size 0 (tested on the emulator).", "e": "I", "n": "DIM", "u": "entries/DIM-300014.html"}, {"c": "m is 0 or beyond the current length plus one (tested on the emulator).", "e": "I", "n": "LET", "u": "entries/LET-300009.html"}, {"c": "The first position is 0 or beyond the current length, or the last one is beyond the current length. A last position smaller than the first gives an empty string, with no error (tested).", "e": "I", "n": "Substring", "u": "entries/Substring-300046.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"], ["8", "Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026) \u00b7 chat \"Apple I\" \u00b7 2026"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>STRING</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>An illegal string operation <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> (e.g. A$(start) = ... with start beyond the length plus one: emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
       <td><a href="../entries/DIM-300014.html">DIM</a>, <a href="../entries/LET-300009.html">LET</a>, <a href="../entries/Substring-300046.html">Substring</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span> <span class="ref" title="Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026) · chat &#34;Apple I&#34; · 2026">[8]</span></td>
 </tr>
-  <tr id="err-SYNTAX"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>SYNTAX</code></td><td>A syntactic or typing error <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
-      <td><a href="../entries/AUTO-300006.html">AUTO</a>, <a href="../entries/DEL-300003.html">DEL</a>, <a href="../entries/INPUT-300022.html">INPUT</a>, <a href="../entries/LIST-300001.html">LIST</a>, <a href="../entries/RUN-300002.html">RUN</a></td>
+  <tr id="err-SYNTAX" class="errow" tabindex="0" data-erpop='{"d": "A syntactic or typing error [1] p. 14.", "e": "I", "more": 5, "n": "SYNTAX", "rb": [{"c": "A negative number (tested on the emulator).", "e": "I", "n": "AUTO", "u": "entries/AUTO-300006.html"}, {"c": "Followed by anything, or typed in a program line: direct mode only (emulator [8]).", "e": "I", "n": "CLR", "u": "entries/CLR-300005.html"}, {"c": "A negative number (tested on the emulator).", "e": "I", "n": "DEL", "u": "entries/DEL-300003.html"}, {"c": "Version D: bad data typed for a numeric item (followed by RETYPE LINE: emulator [8]).", "e": "I", "n": "INPUT", "u": "entries/INPUT-300022.html"}, {"c": "Every use is rejected (emulator [8]).", "e": "I", "n": "INPX", "u": "entries/INPX-300054.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>SYNTAX</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>A syntactic or typing error <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a>.</td>
+      <td><details><summary>10 entries</summary><a href="../entries/AUTO-300006.html">AUTO</a>, <a href="../entries/CLR-300005.html">CLR</a>, <a href="../entries/DEL-300003.html">DEL</a>, <a href="../entries/INPUT-300022.html">INPUT</a>, <a href="../entries/INPX-300054.html">INPX</a>, <a href="../entries/LEN-300028.html">LEN</a>, <a href="../entries/LIST-300001.html">LIST</a>, <a href="../entries/OFF-300047.html">OFF</a>, <a href="../entries/RUN-300002.html">RUN</a>, <a href="../entries/SCR-300004.html">SCR</a></details></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-TOO_LONG"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>TOO LONG</code></td><td>The manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> says: too many nested parentheses. The code has this message next to TOO MANY PARENS: which condition gives which was not tested.</td>
+  <tr id="err-TOO_LONG" class="errow" tabindex="0" data-erpop='{"d": "The manual [1] p. 14 says: too many nested parentheses. The code has this message next to TOO MANY PARENS: which condition gives which was not tested.", "e": "I", "n": "TOO LONG", "rb": [{"c": "Parentheses nested too deeply: in PRINT, 18 levels in C (17 accepted) and 14 in D and later (13 accepted). The limit comes from the syntax stack, so it depends on the rest of the expression (tested on the emulator).", "e": "I", "n": "( )", "u": "entries/lparen-rparen-300045.html"}], "src": [["1", "Preliminary Apple BASIC Users Manual \u00b7 Apple Computer Company \u00b7 1976 \u00b7 p. 14"]]}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>TOO LONG</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>The manual <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 14</span></a> says: too many nested parentheses. The code has this message next to TOO MANY PARENS: which condition gives which was not tested.</td>
       <td><a href="../entries/lparen-rparen-300045.html">( )</a></td>
+      <td><span class="ref" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 14">[1]</span></td>
 </tr>
-  <tr id="err-TOO_MANY_PARENS"><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>TOO MANY PARENS</code></td><td>In the code of every version, not in the manual. Assumed to be the nested-parentheses error (not tested).</td>
+  <tr id="err-TOO_MANY_PARENS" class="errow" tabindex="0" data-erpop='{"d": "In the code of every version, not in the manual. Assumed to be the nested-parentheses error (not tested).", "e": "I", "n": "TOO MANY PARENS"}'><td class="num"><span class="gap">&ndash;</span></td>      <td class="nowrap"><code>TOO MANY PARENS</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td><td>In the code of every version, not in the manual. Assumed to be the nested-parentheses error (not tested).</td>
+      <td><span class="gap">none recorded</span></td>
       <td><span class="gap">none recorded</span></td>
 </tr>
   </tbody>
@@ -1391,29 +1430,30 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">36 characteristics: 30 entered, 6 not entered. 22 to verify.</p>
+  <div class="panel-body"><p class="note">36 characteristics: 30 entered, 6 not entered.</p>
+<p class="ev-summary"><span class="evm" data-ev="M">M</span> 18<span class="sep">&middot;</span><span class="evm" data-ev="I">I</span> 12<span class="sep">|</span>verified 8 of 30 (27 %)</p>
 <table class="features">
   <thead><tr><th>Characteristic</th><th>Value</th><th>Notes</th></tr></thead>
   <tbody>
   <tr class="sec"><th colspan="3">Program lines and statements <small>(5 of 6 entered)</small></th></tr>
   <tr id="feature-LINE_NUMBERS"><td>Range of line numbers</td>
-      <td>0-32767 <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>0-32767 <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>On the emulator: 0, 1 and 32767 are accepted as line numbers and 32768 gives &gt;32767 ERR, in C, D, Huston and Nelson. No source states the range; not tested on a real machine.</td>
 </tr>
   <tr id="feature-MULTIPLE_STATEMENTS"><td>Multiple statements per line</td>
-      <td>Yes <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>Yes <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13</span></a>.</td>
 </tr>
   <tr id="feature-STATEMENT_SEPARATOR"><td>Statement separator</td>
-      <td>Colon (:) <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>Colon (:) <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13</span></a>.</td>
 </tr>
   <tr id="feature-LET"><td>LET keyword</td>
-      <td>Optional <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>Optional <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 10</span></a>.</td>
 </tr>
   <tr id="feature-LINE_MAX_CHARS"><td>Maximum length of a program line, in characters</td>
-      <td>127 characters <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>127 characters <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>The line number is counted; the line is cancelled when the 128th character is typed (listings <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>: same routine in the six listings; not tested).</td>
 </tr>
   <tr id="feature-LINE_MAX_TOKENS"><td>Maximum length of a program line, in tokens</td>
@@ -1424,22 +1464,22 @@
   <tbody>
   <tr class="sec"><th colspan="3">Truth values <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-TRUE_VALUE"><td>Value produced by a true comparison</td>
-      <td><code>1</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td><code>1</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>AND, OR and NOT give 0 or 1 (emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>). <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5</span></a>.</td>
 </tr>
   <tr id="feature-FALSE_VALUE"><td>Value produced by a false comparison</td>
-      <td><code>0</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td><code>0</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 5</span></a>.</td>
 </tr>
   <tr id="feature-TRUTH_TEST"><td>How a value used as a condition is read</td>
-      <td>Any number: true when not 0 <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>Any number: true when not 0 <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>The statement after THEN is executed if the value is one; zero stops it. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 12</span></a>.</td>
 </tr>
   </tbody>
   <tbody>
   <tr class="sec"><th colspan="3">Numbers <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-INTEGER_CONVERSION"><td>Conversion of non-integer values to integers</td>
-      <td>Not stated (to verify) <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>Not stated (to verify) <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>The only numeric type is the 16-bit integer <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></a>: no source states what happens to a value that is not an integer. The result of an integer division is not that case; its direction for negative results was not tested. To verify.</td>
 </tr>
   </tbody>
@@ -1481,40 +1521,40 @@
   <tbody>
   <tr class="sec"><th colspan="3">Keyboard <small>(1 of 1 entered)</small></th></tr>
   <tr id="feature-MODAL_KEYBOARD"><td>Modal keyboard for entering keywords</td>
-      <td>The keyword is typed letter by letter <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>The keyword is typed letter by letter <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>A plain ASCII keyboard: keywords are typed letter by letter.</td>
 </tr>
   </tbody>
   <tbody>
   <tr class="sec"><th colspan="3">Screen output <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-TAB_ZONE_WIDTH"><td>Width of the fixed tabulation zones</td>
-      <td>8 columns <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>8 columns <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>Five zones; the comma moves to the next one. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 11</span></a>.</td>
 </tr>
   <tr id="feature-VARIABLE_TAB_STOPS"><td>Variable tab stops</td>
-      <td>No <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>No <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>TAB n prints n spaces (modulo 256); it does not set tab stops.</td>
 </tr>
   </tbody>
   <tbody>
   <tr class="sec"><th colspan="3">Arrays <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-ARRAY_BASE"><td>Lowest array subscript</td>
-      <td><code>1</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td><code>1</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>Element 0 or a negative subscript is a RANGE ERR. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 5-6</span></a>.</td>
 </tr>
   <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
-      <td>Only above a size <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>Only above a size <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>A never dimensioned array has one element (emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>). <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 4-5</span></a>.</td>
 </tr>
   <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
-      <td><code>1</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td><code>1</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>DIM has one subscript. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>pp. 4-5</span></a>.</td>
 </tr>
   </tbody>
   <tbody>
   <tr class="sec"><th colspan="3">Strings <small>(1 of 3 entered)</small></th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
-      <td>Declared <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>Declared <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>The length varies up to the maximum (LEN). <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6</span></a>. Without DIM the maximum is 0 in the manual and 1 in the code (emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>); a longer string gives STR OVFL ERR. The code does not pad a shorter source with blanks, as documented <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976</span></a>.</td>
 </tr>
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
@@ -1540,30 +1580,30 @@
   <tbody>
   <tr class="sec"><th colspan="3">Operators <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
-      <td>One token each <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>One token each <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>Tokens $1A, $18 and $1B; the same in C, D, Huston and Nelson (listings <a class="ref" href="../machines/APPLE1.html#source-3">[3]<span class="ref-tip"><b>Disassemblies of Apple I BASIC (versions C, D, Huston, Pagetable/Nelson, Briel, Pom1) and a1basic.s</b><br>Eric Smith (2003), Jeff Tranter (a1basic.s), W. Gayler and others</span></a>).</td>
 </tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
-      <td>No <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>No <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>A space between the two characters of &lt;=, &gt;= and &lt;&gt; is accepted; a space inside the reversed forms does not help (emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>; not tested on a real machine).</td>
 </tr>
   </tbody>
   <tbody>
   <tr class="sec"><th colspan="3">Variable types <small>(4 of 4 entered)</small></th></tr>
   <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
-      <td>16-bit integer <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>16-bit integer <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></a>.</td>
 </tr>
   <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
-      <td>None <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>None <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>The suffix $ makes a string. <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></a> <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 6</span></a>. No keyword of the syntax table declares a type (emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</td>
 </tr>
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
-      <td>Not applicable <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>Not applicable <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td></td>
 </tr>
   <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
-      <td>Yes <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>Yes <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 4</span></a>.</td>
 </tr>
   </tbody>
@@ -2931,181 +2971,191 @@
 
 <dialog class="panel" id="procedures" aria-labelledby="procedures-title">
   <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
+  <div class="panel-body"><p class="note">Operations that are not a single statement. The circle after the title (and before each step) shows how it is known: M manual, I inferred, T tested; an empty circle means not yet verified.</p>
 <table class="proc-index">
-  <thead><tr><th>Procedure</th><th>On</th><th>Steps</th><th>Carries out</th></tr></thead>
+  <thead><tr><th>Procedure</th><th>On</th><th>Steps</th><th>Carries out</th><th>Ev.</th></tr></thead>
   <tbody><tr><td><a href="#proc-APPLE1_SAVE_BASIC">Copy BASIC to another tape</a></td>
     <td>Apple-1</td><td>3</td>
-    <td></td></tr><tr><td><a href="#proc-APPLE1_CALL_MONITOR">Enter the monitor from BASIC</a></td>
+    <td></td>
+    <td><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr><tr><td><a href="#proc-APPLE1_CALL_MONITOR">Enter the monitor from BASIC</a></td>
     <td>Apple-1</td><td>1</td>
-    <td><a href="../actions.html#SYS_MONITOR" class="action-code">SYS_MONITOR</a></td></tr><tr><td><a href="#proc-APPLE1_CONCAT_STRINGS">Join two strings</a></td>
+    <td><a href="../actions.html#SYS_MONITOR" class="action-code">SYS_MONITOR</a></td>
+    <td><span class="evm evm-v" data-ev="M" data-vf="1" role="button" tabindex="0" aria-label="Manual, verified: what this means">M</span></td></tr><tr><td><a href="#proc-APPLE1_CONCAT_STRINGS">Join two strings</a></td>
     <td>Apple-1</td><td>1</td>
-    <td><a href="../actions.html#STR_CONCAT" class="action-code">STR_CONCAT</a></td></tr><tr><td><a href="#proc-APPLE1_LOAD_PROGRAM">Load a BASIC program from tape</a></td>
+    <td><a href="../actions.html#STR_CONCAT" class="action-code">STR_CONCAT</a></td>
+    <td><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr><tr><td><a href="#proc-APPLE1_LOAD_PROGRAM">Load a BASIC program from tape</a></td>
     <td>Apple-1</td><td>4</td>
-    <td><a href="../actions.html#TAPE_MEMORY_LOAD" class="action-code">TAPE_MEMORY_LOAD</a></td></tr><tr><td><a href="#proc-APPLE1_LOAD_BASIC">Load BASIC from tape</a></td>
+    <td><a href="../actions.html#TAPE_MEMORY_LOAD" class="action-code">TAPE_MEMORY_LOAD</a></td>
+    <td><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr><tr><td><a href="#proc-APPLE1_LOAD_BASIC">Load BASIC from tape</a></td>
     <td>Apple-1</td><td>4</td>
-    <td></td></tr><tr><td><a href="#proc-APPLE1_PRINT_CODE">Print a character from its code</a></td>
+    <td></td>
+    <td><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr><tr><td><a href="#proc-APPLE1_PRINT_CODE">Print a character from its code</a></td>
     <td>Apple-1</td><td>2</td>
-    <td><a href="../actions.html#STR_CHR" class="action-code">STR_CHR</a> (partial), <a href="../actions.html#IO_PRINT" class="action-code">IO_PRINT</a> (partial)</td></tr><tr><td><a href="#proc-APPLE1_REENTER_BASIC">Re-enter BASIC without losing the program</a></td>
+    <td><a href="../actions.html#STR_CHR" class="action-code">STR_CHR</a> (partial), <a href="../actions.html#IO_PRINT" class="action-code">IO_PRINT</a> (partial)</td>
+    <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td><a href="#proc-APPLE1_REENTER_BASIC">Re-enter BASIC without losing the program</a></td>
     <td>Apple-1</td><td>1</td>
-    <td></td></tr><tr><td><a href="#proc-APPLE1_READ_KEY">Read a key without waiting</a></td>
+    <td></td>
+    <td><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr><tr><td><a href="#proc-APPLE1_READ_KEY">Read a key without waiting</a></td>
     <td>Apple-1</td><td>2</td>
-    <td><a href="../actions.html#IO_KEY" class="action-code">IO_KEY</a></td></tr><tr><td><a href="#proc-APPLE1_CONTINUE">Resume an interrupted program</a></td>
+    <td><a href="../actions.html#IO_KEY" class="action-code">IO_KEY</a></td>
+    <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td><a href="#proc-APPLE1_CONTINUE">Resume an interrupted program</a></td>
     <td>Apple-1</td><td>1</td>
-    <td><a href="../actions.html#FLOW_CONTINUE" class="action-code">FLOW_CONTINUE</a></td></tr><tr><td><a href="#proc-APPLE1_SAVE_PROGRAM">Save a BASIC program on tape</a></td>
+    <td><a href="../actions.html#FLOW_CONTINUE" class="action-code">FLOW_CONTINUE</a></td>
+    <td><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr><tr><td><a href="#proc-APPLE1_SAVE_PROGRAM">Save a BASIC program on tape</a></td>
     <td>Apple-1</td><td>4</td>
-    <td><a href="../actions.html#TAPE_MEMORY_SAVE" class="action-code">TAPE_MEMORY_SAVE</a></td></tr></tbody>
+    <td><a href="../actions.html#TAPE_MEMORY_SAVE" class="action-code">TAPE_MEMORY_SAVE</a></td>
+    <td><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr></tbody>
 </table>
 <div class="procedure" id="proc-APPLE1_SAVE_BASIC">
-  <h3>Copy BASIC to another tape <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <h3>Copy BASIC to another tape <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="ref" tabindex="0" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 2">[1]</span></h3>
   <p><small>On Apple-1</small></p>
 <div class="md"><p><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></a>: exit BASIC with RESET, then:</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>C100R</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>C100R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
-      <td>It starts the ACI firmware.<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">2</td>
-      <td><code>E000.EFFFW (do not press [[RETURN]] yet)</code></td>
+      <td>It starts the ACI firmware.</td></tr><tr><td class="n">2</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>E000.EFFFW (do not press [[RETURN]] yet)</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <small>(ACI)</small></td>
       <td></td></tr><tr><td class="n">3</td>
-      <td><code>Start the recording, then press [[RETURN]]. A backslash is printed when finished.</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>Start the recording, then press [[RETURN]]. A backslash is printed when finished.</code></td>
       <td></td>
-      <td>\ (back in the WozMon)<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
+      <td>\ (back in the WozMon)</td></tr></tbody>
   </table></div>
 <div class="procedure" id="proc-APPLE1_CALL_MONITOR">
-  <h3>Enter the monitor from BASIC</h3>
+  <h3>Enter the monitor from BASIC <span class="evm evm-v" data-ev="M" data-vf="1" role="button" tabindex="0" aria-label="Manual, verified: what this means">M</span> <span class="ref" tabindex="0" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 13">[1]</span> <span class="ref" tabindex="0" title="Statements of the editor of the project · editor of the project">[18]</span></h3>
   <p><small>On Apple-1 · Carries out <a href="../actions.html#SYS_MONITOR" class="action-code">SYS_MONITOR</a> (CALL -256 jumps to the monitor)</small></p>
 <div class="md"><p>From BASIC, <code>CALL -256</code> invokes the system monitor (WozMon) <a class="ref" href="../machines/APPLE1.html#source-18">[18]<span class="ref-tip"><b>Statements of the editor of the project</b><br>editor of the project</span></a>: the negative address counts from the top of memory <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13</span></a>, and -256 is $FF00, where the monitor starts. It works in every version of the BASIC (C, D, Huston, Nelson).</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>CALL -256</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>CALL -256</code></td>
       <td><a href="../entries/CALL-300017.html">CALL</a></td>
-      <td>\ (the monitor prompt)<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
+      <td>\ (the monitor prompt)</td></tr></tbody>
   </table><table class="eq-table entry-tables">
     <thead><tr><th>Table</th><th>Where</th></tr></thead>
     <tbody><tr><td>Monitor<br><small>action SYS_MONITOR</small></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Apple-1: System Monitor (WozMon)</a><br><small>section of the firmware of the machine (UI, Commands)</small></td></tr></tbody>
   </table></div>
 <div class="procedure" id="proc-APPLE1_CONCAT_STRINGS">
-  <h3>Join two strings <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <h3>Join two strings <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="ref" tabindex="0" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 8">[1]</span></h3>
   <p><small>On Apple-1 · Carries out <a href="../actions.html#STR_CONCAT" class="action-code">STR_CONCAT</a> (B$ receives the characters of A$ after its own)</small></p>
 <div class="md"><p>There is no concatenation operator: the characters of A$ are assigned to the positions that follow the last character of B$ <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 8</span></a>. B$ must have room for both.</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>B$(LEN(B$)+1) = A$</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>B$(LEN(B$)+1) = A$</code></td>
       <td><a href="../entries/LET-300009.html">LET</a></td>
       <td></td></tr></tbody>
   </table></div>
 <div class="procedure" id="proc-APPLE1_LOAD_PROGRAM">
-  <h3>Load a BASIC program from tape <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <h3>Load a BASIC program from tape <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="ref" tabindex="0" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 2">[1]</span></h3>
   <p><small>On Apple-1 · Carries out <a href="../actions.html#TAPE_MEMORY_LOAD" class="action-code">TAPE_MEMORY_LOAD</a> (the whole program and its variables)</small></p>
 <div class="md"><p>The same as saving, with R in place of each W and the tape playing; it can be done before loading BASIC or later, by exiting BASIC, loading and re-entering it at E2B3 <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></a>.</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>C100R</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>C100R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
-      <td>It starts the ACI firmware.<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">2</td>
-      <td><code>4A.00FFR 800.FFFR (do not press [[RETURN]] yet)</code></td>
+      <td>It starts the ACI firmware.</td></tr><tr><td class="n">2</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>4A.00FFR 800.FFFR (do not press [[RETURN]] yet)</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_ACI">Read a range from tape</a> <small>(ACI)</small></td>
       <td></td></tr><tr><td class="n">3</td>
-      <td><code>Start the tape, then press [[RETURN]]. A backslash is printed when finished.</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>Start the tape, then press [[RETURN]]. A backslash is printed when finished.</code></td>
       <td></td>
-      <td>\ (back in the WozMon)<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">4</td>
-      <td><code>E2B3R</code></td>
+      <td>\ (back in the WozMon)</td></tr><tr><td class="n">4</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>E2B3R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
       <td><blockquote>
 <p>(the program is loaded)</p>
-</blockquote><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
+</blockquote></td></tr></tbody>
   </table></div>
 <div class="procedure" id="proc-APPLE1_LOAD_BASIC">
-  <h3>Load BASIC from tape <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <h3>Load BASIC from tape <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="ref" tabindex="0" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 1">[1]</span></h3>
   <p><small>On Apple-1</small></p>
 <div class="md"><p>BASIC is read from a cassette into $E000-$EFFF in about 30 seconds <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 1</span></a>: press <kbd>CLEAR SCREEN</kbd> and <kbd>RESET</kbd>, put the tape in, then:</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>C100R</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>C100R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
-      <td>It starts the ACI firmware.<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">2</td>
-      <td><code>E000.EFFFR (do not press [[RETURN]] yet)</code></td>
+      <td>It starts the ACI firmware.</td></tr><tr><td class="n">2</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>E000.EFFFR (do not press [[RETURN]] yet)</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_ACI">Read a range from tape</a> <small>(ACI)</small></td>
       <td></td></tr><tr><td class="n">3</td>
-      <td><code>Start the tape, then press [[RETURN]]. A backslash is printed when BASIC is loaded.</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>Start the tape, then press [[RETURN]]. A backslash is printed when BASIC is loaded.</code></td>
       <td></td>
-      <td>\ (the backslash shows that the control is back in the WozMon)<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">4</td>
-      <td><code>E000R</code></td>
+      <td>\ (the backslash shows that the control is back in the WozMon)</td></tr><tr><td class="n">4</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>E000R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
       <td><blockquote>
 <p>(the BASIC prompt)</p>
-</blockquote><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
+</blockquote></td></tr></tbody>
   </table></div>
 <div class="procedure" id="proc-APPLE1_PRINT_CODE">
-  <h3>Print a character from its code <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <h3>Print a character from its code <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="ref" tabindex="0" title="Apple-1 monitor ROM (WozMon), commented disassembly">[14]</span> <span class="ref" tabindex="0" title="Statements of the editor of the project · editor of the project">[18]</span></h3>
   <p><small>On Apple-1 · Carries out <a href="../actions.html#STR_CHR" class="action-code">STR_CHR</a> (the character is printed, it cannot be stored in a string), <a href="../actions.html#IO_PRINT" class="action-code">IO_PRINT</a> (one character from its code)</small></p>
 <div class="md"><p>The BASIC has no CHR$: the code is written to the display port of the PIA, $D012 = -12270. Bit 7 of the port is 1 while the display is busy: the monitor routine ECHO waits for it to be 0 before writing <a class="ref" href="../machines/APPLE1.html#source-14">[14]<span class="ref-tip"><b>Apple-1 monitor ROM (WozMon), commented disassembly</b></span></a>. As on the Apple II, where a character in NORMAL mode has the code of its ASCII plus 128, the code is written with bit 7 set: 193 prints A, 141 goes to the next line (user decision, 2026-12-24). The display of the Apple I ignores bit 7, so 65 and 193 print the same A; the codes with bit 7 set are those that the keyboard gives, and the value read by the procedure Read a key without waiting can be written back as it is. Tried on our emulator only; the wait cannot be shown there, the display is always ready.</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>IF PEEK(-12270) &gt; 127 THEN GOTO the same line</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>IF PEEK(-12270) &gt; 127 THEN GOTO the same line</code></td>
       <td><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>
-      <td>the program goes on when the display is ready (bit 7 = 0)<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">2</td>
-      <td><code>POKE -12270, C</code></td>
+      <td>the program goes on when the display is ready (bit 7 = 0)</td></tr><tr><td class="n">2</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>POKE -12270, C</code></td>
       <td><a href="../entries/POKE-300063.html">POKE</a></td>
-      <td>the character of code C (128 to 255, e.g. 193) is printed<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
+      <td>the character of code C (128 to 255, e.g. 193) is printed</td></tr></tbody>
   </table></div>
 <div class="procedure" id="proc-APPLE1_REENTER_BASIC">
-  <h3>Re-enter BASIC without losing the program <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <h3>Re-enter BASIC without losing the program <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="ref" tabindex="0" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 1">[1]</span></h3>
   <p><small>On Apple-1</small></p>
 <div class="md"><p>After hitting RESET by mistake: enter BASIC at E2B3 instead of E000, which clears any previous program <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 1</span></a>.</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>E2B3R</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>E2B3R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
       <td><blockquote>
 <p>(the prompt: the program is intact)</p>
-</blockquote><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
+</blockquote></td></tr></tbody>
   </table></div>
 <div class="procedure" id="proc-APPLE1_READ_KEY">
-  <h3>Read a key without waiting <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <h3>Read a key without waiting <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="ref" tabindex="0" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 13">[1]</span> <span class="ref" tabindex="0" title="Apple-1 monitor ROM (WozMon), commented disassembly">[14]</span> <span class="ref" tabindex="0" title="Statements of the editor of the project · editor of the project">[18]</span></h3>
   <p><small>On Apple-1 · Carries out <a href="../actions.html#IO_KEY" class="action-code">IO_KEY</a> (the program goes on when no key was pressed)</small></p>
 <div class="md"><p>The BASIC has no INKEY$: the keyboard port of the PIA is read directly, as the monitor does <a class="ref" href="../machines/APPLE1.html#source-14">[14]<span class="ref-tip"><b>Apple-1 monitor ROM (WozMon), commented disassembly</b></span></a>. $D011 is -12271 and $D010 is -12272 (negative addresses count from the top of memory <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 13</span></a>). Bit 7 of $D011 is set when a key is waiting; the other bits are control bits of the PIA (the monitor writes $A7 to it), so the value is tested with <code>&gt; 127</code>, never against zero. As on the Apple II, where <code>PEEK(-16384)</code> is above 127 when a key was pressed, the code is kept as it is read, with bit 7 set: 193 for A, 141 for <kbd>RETURN</kbd>, and 0 means no key (user decision, 2026-12-24; the Integer BASIC of the Apple II is not in the encyclopedia yet and its behaviour is to be checked). Difference from the Apple II: there the program clears the strobe with <code>POKE -16368,0</code>; here reading $D010 clears the flag. The key <kbd>CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>P</kbd> gives 128, so it is told from <code>no key</code>. Tried on our emulator only.</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>K = 0</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>K = 0</code></td>
       <td><a href="../entries/LET-300009.html">LET</a></td>
-      <td>0 means no key<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">2</td>
-      <td><code>IF PEEK(-12271) &gt; 127 THEN K = PEEK(-12272)</code></td>
+      <td>0 means no key</td></tr><tr><td class="n">2</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>IF PEEK(-12271) &gt; 127 THEN K = PEEK(-12272)</code></td>
       <td><a href="../entries/IF-THEN-300012.html">IF...THEN</a></td>
-      <td>K is the code of the key with bit 7 set (128 to 255) if one was waiting, 0 if not; the key is consumed<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
+      <td>K is the code of the key with bit 7 set (128 to 255) if one was waiting, 0 if not; the key is consumed</td></tr></tbody>
   </table></div>
 <div class="procedure" id="proc-APPLE1_CONTINUE">
-  <h3>Resume an interrupted program <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <h3>Resume an interrupted program <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="ref" tabindex="0" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 3">[1]</span></h3>
   <p><small>On Apple-1 · Carries out <a href="../actions.html#FLOW_CONTINUE" class="action-code">FLOW_CONTINUE</a></small></p>
 <div class="md"><p>A running program can be interrupted by pressing any key, but only at the end of a line: BASIC prints STOPPED AT X. Variables can be examined or changed with immediate commands; to resume, type GOTO X (RUN would clear the variables) <a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 3</span></a>.</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>GOTO X</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>GOTO X</code></td>
       <td><a href="../entries/GOTO-300013.html">GOTO</a></td>
-      <td>execution goes on at line X, variables kept<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
+      <td>execution goes on at line X, variables kept</td></tr></tbody>
   </table></div>
 <div class="procedure" id="proc-APPLE1_SAVE_PROGRAM">
-  <h3>Save a BASIC program on tape <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <h3>Save a BASIC program on tape <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="ref" tabindex="0" title="Preliminary Apple BASIC Users Manual · Apple Computer Company · 1976 · p. 2">[1]</span></h3>
   <p><small>On Apple-1 · Carries out <a href="../actions.html#TAPE_MEMORY_SAVE" class="action-code">TAPE_MEMORY_SAVE</a> (the whole program and its variables)</small></p>
 <div class="md"><p><a class="ref" href="../machines/APPLE1.html#source-1">[1]<span class="ref-tip"><b>Preliminary Apple BASIC Users Manual</b><br>Apple Computer Company · Apple Computer Company · 1976<br>p. 2</span></a>: BASIC has no SAVE. The program lies between LOMEM-related pointers: the zero page range 4A-FF holds the BASIC pointers and 0800-0FFF the program and variables. Exit BASIC with RESET, then:</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>C100R</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>C100R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
-      <td>It starts the ACI firmware.<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">2</td>
-      <td><code>4A.00FFW 800.FFFW (do not press [[RETURN]] yet)</code></td>
+      <td>It starts the ACI firmware.</td></tr><tr><td class="n">2</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>4A.00FFW 800.FFFW (do not press [[RETURN]] yet)</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_ACI">Write a range to tape</a> <small>(ACI)</small></td>
       <td></td></tr><tr><td class="n">3</td>
-      <td><code>Start the recording, then press [[RETURN]]. A backslash is printed when finished.</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>Start the recording, then press [[RETURN]]. A backslash is printed when finished.</code></td>
       <td></td>
-      <td>\ (back in the WozMon)<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">4</td>
-      <td><code>E2B3R</code></td>
+      <td>\ (back in the WozMon)</td></tr><tr><td class="n">4</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>E2B3R</code></td>
       <td><a href="../machines/APPLE1.html#fw-APPLE1_WOZ_MONITOR">Run</a> <small>(WozMon)</small></td>
       <td><blockquote>
 <p>(back in BASIC, the program is kept)</p>
-</blockquote><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
+</blockquote></td></tr></tbody>
   </table></div>
 </div>
 </dialog>
@@ -3164,11 +3214,12 @@
 </div>
 </dialog>
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798539537"></script>
-<script src="../static/evidence.js?v=1798539537"></script>
-<script src="../static/search_index.js?v=1798539537"></script>
-<script src="../static/search.js?v=1798539537"></script>
-<script src="../static/dialect.js?v=1798539537"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a> · <a href="../progress.html">Progress</a></footer>
+<script src="../static/evidence_defs.js?v=1798672471"></script>
+<script src="../static/evidence.js?v=1798672471"></script>
+<script src="../static/search_index.js?v=1798672471"></script>
+<script src="../static/search.js?v=1798672471"></script>
+<script src="../static/dialect.js?v=1798672471"></script>
+<script src="../static/colpop.js?v=1798672471"></script>
 </body>
 </html>

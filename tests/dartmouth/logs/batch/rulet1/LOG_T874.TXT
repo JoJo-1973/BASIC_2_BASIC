@@ -1,0 +1,12 @@
+OLD T874
+RUN
+
+
+T874    03:04   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

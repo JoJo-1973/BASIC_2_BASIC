@@ -42,7 +42,7 @@ add("DOS CAT of drive 1", [CL, "DOS CAT"], "The catalogue of the disk in drive 1
 def main():
     cases = [c for c in CASES if c]
     old = json.load(open(PATH, encoding="utf-8"))
-    keep = [c for c in old if not c["id"].startswith("XS")]
+    keep = [c for c in old if c.get("block") != "B29-dos-seq"]
     print("%d cases" % len(cases))
     if "--dry" in sys.argv:
         return 0

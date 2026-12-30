@@ -1,0 +1,12 @@
+OLD T929
+RUN
+
+
+T929    03:19   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

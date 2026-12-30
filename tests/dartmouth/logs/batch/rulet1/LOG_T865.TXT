@@ -1,0 +1,12 @@
+OLD T865
+RUN
+
+
+T865    03:02   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

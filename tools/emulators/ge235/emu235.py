@@ -499,11 +499,11 @@ class Machine:
             self.AX = self.QX = 0
             return
         lim = 1 << 60
-        if not (-lim <= F < lim):
+        if not (-lim < F < lim):          # F == -lim (mantissa -1.0) is the illegal pattern: shift (TESTED on DTSS-Win, B10: -5-3 = -8)
             F >>= 1; E += 1
         if normalize:
             lo, hi = 1 << 59, 1 << 60
-            while not ((lo <= F < hi) or (-hi <= F <= -lo)):
+            while not ((lo <= F < hi) or (-hi < F <= -lo)):
                 F <<= 1; E -= 1
                 if E < -300: break
         if E > 255:
@@ -518,20 +518,21 @@ class Machine:
             self.unfa = True; self.unh = True
             self.AX = self.QX = 0
             return
-        self.AX = pack(E, F >> 30)
-        lowm = F & ((1 << 30) - 1)
-        sgn = (1 << 30) if F < 0 else 0
-        self.QX = pack(E - 30, sgn | lowm)
+        # sign-magnitude result: the high word truncates the magnitude (toward zero), the low word holds the signed rest
+        # (TESTED on DTSS-Win, B10: 1E-10-3 prints `-3.`, i.e. -(3-1E-10) is not an exact -3 in AX)
+        hi = F >> 30 if F >= 0 else -((-F) >> 30)
+        self.AX = pack(E, hi)
+        self.QX = pack(E - 30, F - (hi << 30)) if F != (hi << 30) else 0
 
     def nox(self):
         e, m = unpack(self.AX)
         eq, mq = unpack(self.QX)
-        F = (m << 30) | (self.QX_low())
+        F = (m << 30) + self.QX_low()
         self.finish(e, F, True)
 
     def QX_low(self):
         e, m = unpack(self.QX)
-        return m & ((1 << 30) - 1)
+        return m
 
     def fad(self, bx, sub=False):
         self.QX = 0
@@ -554,7 +555,16 @@ class Machine:
             Fa >>= (eb - ea_); E = eb
         else:
             Fb >>= (ea_ - eb); E = ea_
-        self.finish(E, Fa + Fb, norm)
+        F = Fa + Fb
+        # the high word is cut in the frame of the larger exponent (magnitude truncated toward zero) BEFORE the normalizing shift, so a bit
+        # that falls below its LSB is not recovered (TESTED on DTSS-Win, T1086, T1106..T1121: 2^30-1 prints ...822, 2^30-3 prints ...820)
+        Ft = F - (F & ((1 << 30) - 1)) if F >= 0 else -((-F) >> 30 << 30)
+        if Ft != 0 and norm and Ft != F:
+            self.finish(E, Ft, norm)
+            if not (self.AX == 0 and self.QX == 0):
+                self.QX = pack(E - 30, F - Ft)
+            return
+        self.finish(E, F, norm)
 
     def fsu(self, bx):
         self.fad(bx, True)
@@ -573,7 +583,7 @@ class Machine:
     def fdv(self, bx):
         ea_, ma = unpack(self.AX)
         eb, mb = unpack(bx)
-        F = (ma << 30) | self.QX_low() if ma >= 0 else -(((-ma) << 30) - self.QX_low()) if False else (ma << 30) | self.QX_low()
+        F = (ma << 30) + self.QX_low()
         if illegal(ma) or illegal(mb):
             self.unfa = self.unh = True; self.ill = True
             return

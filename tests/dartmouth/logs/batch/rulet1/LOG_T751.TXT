@@ -1,0 +1,13 @@
+OLD T751
+RUN
+
+
+T751    02:31   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+  
+  
+TIME   0 SECS.
+

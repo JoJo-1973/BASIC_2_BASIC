@@ -50,3 +50,8 @@ The sources of entries, syntax forms, examples, procedures, firmware commands, p
 The same chips (`fact_chips(table, id)`) follow the notes of the tables Variable types (`variable_kind`) and Parameter types (`parameter_kind`) of the dialect page; a table gets them when its rows have a `fact_source` table name of their own.
 
 Rules A58-A60 and A63-A64 (keyboards, card codes, syntax difference, hardware view, tokens) are in `docs/site/style-dialect-panels-codes-4.md`; A61-A62 (screen codes, primary and secondary codes) in `docs/site/style-dialect-panels-screen-codes.md`.
+
+## A74 — Marks of the links to the actions; long name in the popup (user decision 2026-12-29, mockup with PRINT, ACI, ASR-33)
+
+- Entry page, section of the equivalent actions: the circle of `form_action.evidence` (A54) follows the name of the action, before the tag "partial" and the note. The machine page, column Action of the firmware commands (also the statements listed there): the circle of `firmware_command_action.evidence` (or of `form_action`) follows each action code. It is the evidence of the link between the command and the action, apart from that of the command; NULL evidence: no mark.
+- Popup of a code of the Character codes grid: the row "Long name" (`character_code.full_name`) comes first in the list, only when it differs from the name shown under the title. Test `check_action_marks`.

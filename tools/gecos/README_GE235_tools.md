@@ -81,3 +81,4 @@ Restart hypothesis (2026-12-01, after T237..T240 on DTSS-Win): compile messages 
 T241..T243 (no END): the first character of the offending line is not shown in `IN` (IN 5 for `75 PRINT 7`, IN 0 for `10 PRINT ...`): same pattern as the DTSS-Win messages (IN 0, IN 01).
 No-END experiment (2026-12-01): delivering the last line without its first char after the source (padded, ten times, no EOM) does not reproduce DTSS-Win: T001 prints IN L,P,E,N,N...; 'N PRINT 7'-like lines are valid lines (no error). Kept as `Basic.noend_fill` (default False). Without padding every IN is empty. Programs without END remain a known difference.
 
+Update 2026-12-30: emulator rules added (sum/difference high word cut in the frame of the larger exponent; INPUT `?` stays on the PRINT label line). Logs v9 and v2 are in tests/dartmouth/emulator/. Details: docs/systems/ge235.md.

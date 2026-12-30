@@ -328,8 +328,8 @@ def generate():
     out.append(row("hardware_module", dict(
         id=MODULE_ESC, code="TELETYPE_ASR33_ESC", name="Teletype Model 33 ASR (keyboard of 1974)", kind="EXTERNAL_DEVICE",
         description="The later version of the terminal: same printer, tape reader and punch as TELETYPE_ASR33; the keyboard "
-                    "(Teletype 574-121-100TC, issue 4, June 1974) has an ESC key (code 27) where the original of 1963 has ALT "
-                    "MODE (code 125). The years in which each version was in use, and which computer used which, are not known.",
+                    "(Teletype 574-121-100TC, issue 4, June 1974) has an [[ESC]] key (code 27) where the original of 1963 has [[ALT "
+                    "MODE]] (code 125). The years in which each version was in use, and which computer used which, are not known.",
         evidence="MANUAL")))
     out.append(row("firmware", dict(
         id=FIRMWARE_ESC, machine_id=None, hardware_module_id=MODULE_ESC, code="TELETYPE_ASR33_ESC_CODES",

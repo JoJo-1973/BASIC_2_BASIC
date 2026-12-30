@@ -65,6 +65,8 @@ Before the first case of a block, survey what is already known, then design:
 2. The dossier of the system (`docs/systems/<system>.md`) and the reference files named in `PROJECT.md`.
 3. What the emulator can show or write: its help, presets and ini keys (windows, files, captures, dumps); the survey of the Emulatori chat is in `docs/systems/emulators-results-external.md`.
 4. The owner chats: ask them in advance for the syntax of every command and for what it produces and where the result can be read.
+5. Check the syntax of every command of every case against what is already recorded before the case is written: the manuals, the syntax drafts, the results already entered (`docs/systems/<system>-test-results.md`, `coverage_*.csv`) and the owner's answer (D-0495). Example: `DIM A$(2)` on the COMX-35 BASIC V1.00 gives error 3 and string elements need no `DIM`: the results file already said so.
+6. State preconditions of a command: list them before the cases are written (`docs/rules/test-state-preconditions.md`, D-0496).
 
 Then design the cases, choosing for each the most direct observation (a printed sheet or a memory dump instead of a guess from the screen). After every run, the new knowledge goes back to the owners in the report and the next requests and cases are refined with it.
 

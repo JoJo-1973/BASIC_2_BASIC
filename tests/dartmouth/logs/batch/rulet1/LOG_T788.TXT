@@ -1,0 +1,12 @@
+OLD T788
+RUN
+
+
+T788    02:41   DEC 30, 2026
+
+
+ILLEGAL  VARIABLE    IN 20 
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,12 @@
+OLD T763
+RUN
+
+
+T763    02:34   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Progress{% endblock %}
+{% macro bar(r) %}<span class="pbar" role="img" aria-label="Inferred {{ r.i }}, manual {{ r.m }}, tested {{ r.t }} of {{ r.n }} facts"><i class="pi" style="width:{{ r.wi }}%"></i><i class="pm" style="width:{{ r.wm }}%"></i><i class="pt" style="width:{{ r.wt }}%"></i></span>{% endmacro %}
+{% macro counts(r) %}Inferred {{ '{:,}'.format(r.i) }} · Manual {{ '{:,}'.format(r.m) }} · Tested {{ '{:,}'.format(r.t) }}{% endmacro %}
+{% macro ceiling_note(r) %}{% if r.can_i or r.can_m or r.t %}{{ '{:,}'.format(r.can_i) }} of {{ '{:,}'.format(r.i) }} inferred can reach tested; {{ '{:,}'.format(r.can_m) }} manual can be tested{% else %}No test means: the ceiling is manual{% endif %}{% endmacro %}
+{% macro system_rows(list) %}
+{% for r in list %}
+<details class="psys" id="{{ r.kind }}-{{ r.code }}">
+<summary><span class="pname"><a href="{{ root }}{{ r.url }}">{{ r.name }}</a> <span class="pn">{{ '{:,}'.format(r.n) }} facts</span></span>{{ bar(r) }}
+<span class="psmall">{{ counts(r) }}</span><span class="psmall">{{ ceiling_note(r) }}</span>{% if r.ready_n %}<span class="psmall">Ready for your verification: {{ '{:,}'.format(r.ready_n) }}</span>{% endif %}{% if r.above_n %}<span class="psmall pwarn">Above ceiling: {{ '{:,}'.format(r.above_n) }} to fix</span>{% endif %}</summary>
+{% if r.kind == 'D' %}<p class="psmall"><a href="{{ root }}dialects/{{ r.code }}-diagnostics.html">Gaps of this dialect</a>: what is missing, to verify or inconsistent{% if r.ready_n %}; <a href="{{ root }}dialects/{{ r.code }}-diagnostics.html#ready">ready for your verification</a>{% endif %}{% if r.above_n %}; <a href="{{ root }}dialects/{{ r.code }}-diagnostics.html#above">above ceiling</a>{% endif %}.</p>{% endif %}
+<table class="pareas"><tr><th>Area</th><th>Inferred</th><th>Manual</th><th>Tested</th><th>Verified</th></tr>
+{% for a in r.areas %}<tr><td>{{ a.area }}</td><td>{{ a.i }}</td><td>{{ a.m }}</td><td>{{ a.t }}</td><td>{{ a.v }}</td></tr>
+{% endfor %}</table>
+{% if r.queue %}<p class="psmall">{{ '{:,}'.format(r.queue_n) }} of {{ '{:,}'.format(r.entries_n) }} entries still have an inferred fact{% if r.queue_n > r.queue|length %} (first {{ r.queue|length }} shown){% endif %}:
+{% for q in r.queue %}<a href="{{ root }}{{ q.url }}">{{ q.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+</details>
+{% endfor %}
+{% endmacro %}
+{% block content %}
+<h1>Progress</h1>
+<p class="subtitle">How far the data are from the goal: every fact tested and verified. Where a test is not possible, the goal is a fact read on a source and verified. The bars count facts; the same fact is counted under every dialect that stacks its layer, so the rows of different dialects do not add up.</p>
+<p class="pcheck">{{ '{:,}'.format(total.n) }} facts in {{ '{:,}'.format(total.n - unattributed_n) }} attributed, {{ unattributed_n }} unattributed{% if unattributed_n %} (must be 0){% endif %}. Unregistered tables: {{ unregistered|length }}{% if unregistered %} ({{ unregistered|join(', ') }}){% endif %}.{% if means_missing %} Machines with no test means assessed: {{ means_missing|join(', ') }}.{% endif %}</p>
+{% if unattributed %}<p class="psmall">Not attributed: {% for t, n in unattributed %}{{ t }} {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+<p class="pleg"><span class="pi"></span>Inferred <span class="pm"></span>Manual <span class="pt"></span>Tested</p>
+<div class="ptabs" id="ptabs"><a href="#missing">What is missing</a> <a href="#done">What was done</a></div>
+<section id="missing">
+<h2>What is missing</h2>
+<h3>Dialects</h3>
+{{ system_rows(dialects) }}
+<h3>Machines</h3>
+{{ system_rows(machines) }}
+<p class="psmall">Entries (all dialects): {{ entries.n }}. The weakest fact is inferred in {{ entries.i }}, manual in {{ entries.m }}; tested and verified: {{ entries.done }}.</p>
+</section>
+<section id="done">
+<h2>What was done</h2>
+<h3>Verified by the editor</h3>
+<table class="pareas"><tr><th>System</th><th>Verified</th><th>Facts</th></tr>
+{% for r in dialects + machines %}<tr><td><a href="#{{ r.kind }}-{{ r.code }}">{{ r.name }}</a></td><td>{{ '{:,}'.format(r.v) }}</td><td>{{ '{:,}'.format(r.n) }}</td></tr>
+{% endfor %}</table>
+{% if total.above %}<p class="psmall pwarn">Above ceiling: {{ total.above }} facts have an evidence higher than their ceiling (an anomaly in the data, listed in the Gaps page of the dialect).</p>{% endif %}
+<h3>History</h3>
+{% if history|length > 1 %}<table class="pareas"><tr><th>Build</th><th>Inferred</th><th>Manual</th><th>Tested</th><th>Verified</th></tr>
+{% for h in history|reverse %}<tr><td>{{ h.date }}</td><td>{{ '{:,}'.format(h.i) }}</td><td>{{ '{:,}'.format(h.m) }}</td><td>{{ '{:,}'.format(h.t) }}</td><td>{{ '{:,}'.format(h.v) }}</td></tr>
+{% endfor %}</table>
+{% else %}<p class="psmall">One snapshot is saved for each build of the database ({% if history %}first: {{ history[0].date }}{% else %}none yet{% endif %}). The table of the changes appears from the second one.</p>{% endif %}
+</section>
+<script src="{{ root }}static/progress.js?v={{ asset_version }}"></script>
+{% endblock %}

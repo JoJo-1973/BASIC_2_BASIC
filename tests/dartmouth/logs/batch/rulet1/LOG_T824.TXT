@@ -1,0 +1,12 @@
+OLD T824
+RUN
+
+
+T824    02:51   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

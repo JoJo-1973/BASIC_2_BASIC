@@ -1,0 +1,12 @@
+OLD T803
+RUN
+
+
+T803    02:45   DEC 30, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -119,7 +119,7 @@
 {% if forms|length > 1 %}<h3 class="eq-form">{{ x.f.title or ("Form " ~ loop.index) }}</h3>{% endif %}
   {% for a in x.actions %}
   <div class="action">
-    <p>{% if a.action.code == 'SYS_NO_EFFECT' %}<span class="action-code">{{ a.action.code }}</span>{% else %}<a href="{{ root }}actions.html#{{ a.action.code }}" class="action-code">{{ a.action.code }}</a>{% endif %} {{ a.action.name }}
+    <p>{% if a.action.code == 'SYS_NO_EFFECT' %}<span class="action-code">{{ a.action.code }}</span>{% else %}<a href="{{ root }}actions.html#{{ a.action.code }}" class="action-code">{{ a.action.code }}</a>{% endif %} {{ a.action.name }}{% if a.evidence %} {{ ev_mark(a.evidence, a.verified) }}{% endif %}
       {% if a.coverage == 'PARTIAL' %}<span class="tag">partial</span>{% endif %}
       {% if a.notes %}<small>— {{ (a.notes)|mdi }}</small>{% endif %}</p>
     {% if a.dnotes %}<ul class="dnotes">{% for dia, n in a.dnotes %}<li><span class="dia">{{ dialect_name(dia) }}</span> {{ n|mdi }}</li>{% endfor %}</ul>{% endif %}

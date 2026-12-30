@@ -1,0 +1,12 @@
+OLD T921
+RUN
+
+
+T921    03:17   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 20 
+  
+  
+TIME   0 SECS.
+

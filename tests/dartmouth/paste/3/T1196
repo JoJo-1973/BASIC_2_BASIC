@@ -1,0 +1,6 @@
+10 READ A$, B$, N
+20 RESTORE$
+30 READ C$
+40 PRINT C$; N
+50 DATA "X", "Y", 5
+60 END

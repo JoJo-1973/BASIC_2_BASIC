@@ -36,8 +36,8 @@ import json
 import os
 import re
 
-NAME_RE = re.compile(r"^\s*OLD(?:\s+PROGRAM\s+NAME--\s*|\s+)(T\d{3})\s*$", re.I)    # "OLD PROGRAM NAME--T001" or "OLD T001"
-HEAD_RE = re.compile(r"^\s*(T\d{3})\s+\d{1,2}:\d\d\s+[A-Z]{3}\s+\d{1,2},\s*\d{4}\s*$", re.I)
+NAME_RE = re.compile(r"^\s*OLD(?:\s+PROGRAM\s+NAME--\s*|\s+)(T\d{3,4}|B\d{2})\s*$", re.I)    # "OLD PROGRAM NAME--T001" or "OLD T001"; B01-B14 = numeric battery
+HEAD_RE = re.compile(r"^\s*(T\d{3,4}|B\d{2})\s+\d{1,2}:\d\d\s+[A-Z]{3}\s+\d{1,2},\s*\d{4}\s*$", re.I)
 NO_END_SEEN = "[END MISSING: ILLEGAL NUMBER repeated]"
 END_RE = re.compile(r"^\s*TIME\s+\d+\s+SECS\.?\s*$", re.I)
 
@@ -87,6 +87,10 @@ class Backend:
         names, owners, seen = {}, [], set()
         for c in cases:
             if c.get("verified"):
+                continue
+            if c.get("file"):                      # a program with a fixed file name (the numeric battery B01-B14): no Tnnn is given
+                names[c["id"]] = c["file"]
+                owners.append(c)
                 continue
             key = self._key(c)
             if key not in known:
@@ -206,7 +210,7 @@ class Backend:
                     blocks[cur].append(l)
             got = {name: self._output(b) for name, b in blocks.items()}
             if not blocks:
-                stem = re.match(r"^(T\d{3})\b", fname.rsplit("/", 1)[-1].rsplit("\\", 1)[-1], re.I)
+                stem = re.match(r"^(T\d{3,4}|B\d{2})\b", fname.rsplit("/", 1)[-1].rsplit("\\", 1)[-1], re.I)
                 if stem:
                     got[stem.group(1).upper()] = [x.rstrip() for x in lines if x.strip() and not re.match(r"^\s*READY", x)]
             for name, out in got.items():

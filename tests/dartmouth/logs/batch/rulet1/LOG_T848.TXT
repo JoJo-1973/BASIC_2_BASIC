@@ -1,0 +1,12 @@
+OLD T848
+RUN
+
+
+T848    02:57   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

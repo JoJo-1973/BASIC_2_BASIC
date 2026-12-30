@@ -1,0 +1,12 @@
+OLD T935
+RUN
+
+
+T935    03:20   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

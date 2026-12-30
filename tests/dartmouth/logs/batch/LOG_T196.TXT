@@ -1,0 +1,12 @@
+old t196
+run
+
+
+T196    00:17   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

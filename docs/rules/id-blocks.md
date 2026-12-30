@@ -20,7 +20,7 @@ cap: 15 KB
 
 | Block | Dialect / generator | Notes |
 |---|---|---|
-| 1, 2, 3... | Sinclair ZX80 (`data/zx80.py`) | no offset |
+| 1, 2, 3... | Sinclair ZX80 (`data/zx80.py`) | no offset; the tables example, feature, entry_error and error_rule use the explicit range 90001-99999 (D-0532) |
 | 100000 | Casio FX-700P (`data/fx700p.py`) | `ID = 100000` is added to every id except those of the machine FX700P, its dialect and its layer, which are 2 (the other machines PB100 and TRS80_PC4 are 100002 and 100003) |
 | 200000 | Dartmouth BASIC (`data/dartmouth.py`) | `ID = 200000` |
 | 290000 | Teletype Model 33 ASR (`data/asr33.py`, shared by Dartmouth and Altair; loaded before the other data files) | `ID = 290000` |
@@ -64,3 +64,7 @@ A row of a table whose INSERT gives no id has an id that depends on the load ord
 - `docs/rules/data-generators.md` (how the data files are written and rebuilt).
 - `docs/schema/hardware-modules.md` (modules, dependencies, dialect families).
 - History: the collision between lineage and COMX (both started at 500000, found on 2026-12-04) is a line of `docs/DECISIONS.md`.
+
+## Block of the sources cited (D-0537)
+
+The column `source_block` of `machine` and `dialect` names the block of the ids of the sources that the rows of the system cite, only when it differs from the block of its own ids (NULL = the block of the id). It replaces the map SOURCE_BLOCKS of `build_site.py` and `tools/refs.py`.

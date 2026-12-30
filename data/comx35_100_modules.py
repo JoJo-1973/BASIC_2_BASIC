@@ -77,8 +77,8 @@ MODULES = [
     ("COMX35_FM_JOY_CARD", "F&M JOY-CARD", "CARD", None,
      "Joystick card of F&M with two joystick ports, read by the F&M BASIC words `J-ON`, `JOY1` and `JOY2`: `J-ON` switches the joysticks on and each of the two functions returns "
      "the direction (1 up, 2 down, 4 left, 8 right, and the sums for the diagonals) plus 16 when the button is pressed. F&M BASIC asks the person to buy the card when a joystick word "
-     "is used without it. No ROM of the card has been read.",
-     "MANUAL", SRC_FM_MAN, None, "The way it connects to the computer is not known, so it is not installed on the machine yet (no machine_hardware_module row)."),
+     "is used without it. The card has no firmware: the two joysticks plug into its two ports and `JOY1` or `JOY2` activates the port (statement of the project owner, written source not yet found). The image `f&m.joycard.bin` of the Emma 02 folder is 2 bytes (`0A 10`, md5 4a9f2c29b64b7c06375c41bc83c993e8) and is not a ROM: it only tells the emulator to listen on the card ports.",
+     "MANUAL", SRC_FM_MAN, None, "INFERRED: the meaning of the 2-byte image comes from the project owner, not from a source; the slot connection is assumed (see the machine link)."),
     ("COMX35_CASSETTE_INTERFACE", "COMX-35 Cassette Tape Interface", "EXTERNAL_DEVICE", None,
      "Tape interface of the main board for a cassette recorder: PSAVE, PLOAD, DSAVE, DLOAD.",
      "MANUAL", SRC_MAN2, None, "Part of the machine (BUILT_IN); the recorder is external."),
@@ -101,6 +101,7 @@ LINKS = [
     ("COMX35_RAM_CARD", "SLOT", None, None, "COMX35_EXPANSION_BOX", "Any of slots 1-4."),
     ("COMX35_SUPERBOARD", "SLOT", None, "4", "COMX35_EXPANSION_BOX", "Slot 4 (Superboard manual); the legacy cards stay in slots 1-3."),
     ("COMX35_FM_EPROM_SWITCHBOARD", "SLOT", None, None, "COMX35_EXPANSION_BOX", "Assumed to be a card of the box (da verificare): no manual says how it is connected."),
+    ("COMX35_FM_JOY_CARD", "SLOT", None, None, "COMX35_EXPANSION_BOX", "INFERRED: assumed to be a card of the box (da verificare); the F&M manual names a card but does not say how it is connected."),
     ("COMX35_CASSETTE_INTERFACE", "BUILT_IN", None, None, None, None),
 ]
 

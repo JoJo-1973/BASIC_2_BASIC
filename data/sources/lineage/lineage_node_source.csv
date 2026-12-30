@@ -556,3 +556,11 @@ CASIO_FX_730P_BASIC;S_MVCSYS_CASIOUTIL;OTHER;;;PB-100 series grouping
 CASIO_FX_700P_PB_100_BASIC;S_LEDUDU_TANDY_PC4;OTHER;;;TRS-80 PC-4 is called a PB-100F (with S+EXE and STR$): conflicts with the PC-4 manuals (reserve 28)
 CASIO_FX_700P_PB_100_BASIC;S_PBSIM;OTHER;;;"Group ""Pocket BASIC Ver 1.0"": PB-100, PB-200, PB-300, FX-700P, FX-802P (search snippet only)"
 CASIO_PB_100F_BASIC;S_PBSIM;OTHER;;;"Group ""Pocket BASIC Ver 2.x"" with PB-110, PB-120, PB-220, PB-400, PB-410, FX-710P, FX-720P (search snippet only)"
+ICL_1900_BASIC_JBAS;S_ICLCES_CESIL_BASIC_CARD;EXISTENCE;;;BASIC run in batch mode by #JBAS
+ICL_1900_BASIC_JBAS;S_ICLCES_NENE;OTHER;;;"Batch jobs by language on a 16K-word ICL 1900 with no disc; BASIC among the batch languages"
+ICL_1900_BASIC_JBAS;S_ICLCES_PROJECT;OTHER;;;"BASIC is the main language of Part Two of the ICL-CES Computer Studies course; dialect not named"
+ICL_2903_NSP_BASIC;S_ICLCES_2903_REFCARD;EXISTENCE;;;Interactive BASIC, up to sixteen users, differs from #JBAS in file I/O
+ICL_2903_NSP_BASIC;S_ICLCES_2903_REFCARD;AUTHOR;;;Developed by the North Staffordshire Polytechnic Computer Centre
+ICL_2903_NSP_BASIC;S_ICLCES_NENE;OTHER;;;"Name ""ICL 2903 NSP Basic System""; matrix support missing at first, new versions over following years; 300 baud dial-up"
+ICL_2903_NSP_BASIC;S_ICLCES_NENE;YEAR;;;"Reached by the author's school shortly after the June 1976 O-levels (reference card page); year approximate"
+ICL_2903_NSP_BASIC;S_ICLCES_2903_GUIDE;OTHER;;;First edition of the user guide shows a very early version

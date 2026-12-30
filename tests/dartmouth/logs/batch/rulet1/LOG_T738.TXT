@@ -1,0 +1,12 @@
+OLD T738
+RUN
+
+
+T738    02:28   DEC 30, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

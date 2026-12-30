@@ -208,3 +208,5 @@ istruzioni al secondo, un tick ogni sesto di secondo) è una stima.
 | `tools/emulators/ge235/numfmt.py`, `funcs235.py` | prove su singole routine (formato numeri, funzioni) |
 | `tools/gecos/README_GE235_tools.md` | note tecniche e storia dei risultati |
 | `data/sources/dartmouth/BASICCOMPILER.TRU` | l'oggetto del compilatore |
+
+Aggiornamento 2026-12-30: con --dtss-win il `?` di INPUT resta sulla riga dell'etichetta del PRINT precedente; somme e differenze vicine a 2^30 troncano la parola alta come DTSS-Win. Risultati minuscoli di EXP e divisione: ancora non modellati (vedi docs/systems/ge235.md).

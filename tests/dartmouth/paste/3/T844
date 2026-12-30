@@ -1,0 +1,3 @@
+10 LET A$ = "A"
+20 PRINT COS(A$)
+999 END

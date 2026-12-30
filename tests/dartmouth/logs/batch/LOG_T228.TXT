@@ -1,0 +1,12 @@
+old t228
+run
+
+
+T228    00:26   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+

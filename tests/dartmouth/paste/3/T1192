@@ -1,0 +1,2 @@
+10 PRINT "A"; TAB(10); "B"
+20 END

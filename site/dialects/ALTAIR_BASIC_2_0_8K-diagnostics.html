@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnostics · Altair BASIC 2.0 (8K) · BASIC 2 BASIC</title>
+<title>Gaps · Altair BASIC 2.0 (8K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798539537">
-<script src="../static/theme.js?v=1798539537"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798672471">
+<script src="../static/theme.js?v=1798672471"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -36,8 +36,8 @@
 </header>
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> › <a href="../dialects/ALTAIR_BASIC_2_0_8K.html">Altair BASIC 2.0 (8K)</a> ›</p>
-<h1>Diagnostics <span class="category">Altair BASIC 2.0 (8K)</span></h1>
-<p class="subtitle">What is still incomplete or not proven in this dialect.</p>
+<h1>Gaps <span class="category">Altair BASIC 2.0 (8K)</span></h1>
+<p class="subtitle">What is still missing, to verify or inconsistent in this dialect. How reliable the facts are: see <a href="../progress.html#D-ALTAIR_BASIC_2_0_8K">Progress</a>.</p>
 
 <table class="diag-summary">
   <thead><tr><th>Section</th><th class="num">To do</th></tr></thead>
@@ -47,11 +47,9 @@
   <tr class=""><td><a href="#examples">Examples</a></td>
       <td class="num">75</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">547</td></tr>
+      <td class="num">549</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">72</td></tr>
-  <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">260</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
       <td class="num">36</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
@@ -59,8 +57,9 @@
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">7</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">1004</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">746</th></tr></tfoot>
 </table>
+<p class="note"><a href="#ready">Ready for your verification</a>: 5 (not counted in the total).</p>
 
 <h2 id="open-questions">Open questions <small>5</small></h2>
 
@@ -386,12 +385,16 @@ PRINT -A</code></td></tr>
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>547</small></h2>
-<h3>Errors of the entries to verify <small>546</small></h3>
+<h2 id="errors">Errors <small>549</small></h2>
+<h3>Errors of the entries to verify <small>548</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
   <tbody>
+    <tr><td class="name" rowspan="1"><a href="../entries/CLEAR-400044.html">CLEAR</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>SN</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>Anything after the keyword.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/CONT-400047.html">CONT</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">32 <code>CN</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -692,6 +695,10 @@ PRINT -A</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>LINE_NUMBER · <code class="par">first</code></small></td>
         <td>The number is above 32759.</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/NEW-400042.html">NEW</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">2 <code>SN</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>Anything after the keyword.</td></tr>
     <tr><td class="name" rowspan="1"><a href="../entries/NEXT-400056.html">NEXT</a></td>        <td class="nowrap"><a href="../dialects/ALTAIR_BASIC_2_0_8K.html#errors">0 <code>NF</code></a></td>
         <td><small>manual</small></td>
         <td><small></small></td>
@@ -2672,295 +2679,6 @@ PRINT -A</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>260</small></h2>
-<p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
-
-<table class="diag-evidence">
-  <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
-  <tbody>
-  <tr><td><a href="#ev-parameter">Parameters</a></td>
-<td class="num"></td><td class="num hot">101</td><td class="num"></td><td class="num"></td>      <td class="num">101</td></tr>
-  <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
-<td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">0</td></tr>
-  <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
-<td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">0</td></tr>
-  <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
-<td class="num"></td><td class="num hot">72</td><td class="num"></td><td class="num"></td>      <td class="num">72</td></tr>
-  <tr><td><a href="#ev-character_code">Character codes</a></td>
-<td class="num"></td><td class="num hot">37</td><td class="num"></td><td class="num"></td>      <td class="num">37</td></tr>
-  <tr><td><a href="#ev-variable_layout_field">Variables in memory</a></td>
-<td class="num"></td><td class="num hot">25</td><td class="num"></td><td class="num"></td>      <td class="num">25</td></tr>
-  <tr><td><a href="#ev-program_layout_field">Program in memory</a></td>
-<td class="num"></td><td class="num hot">4</td><td class="num"></td><td class="num"></td>      <td class="num">4</td></tr>
-  <tr><td><a href="#ev-memory_area">Memory areas (before and after)</a></td>
-<td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
-  <tr><td><a href="#ev-memory_pointer">Memory pointers</a></td>
-<td class="num"></td><td class="num hot">16</td><td class="num"></td><td class="num"></td>      <td class="num">16</td></tr>
-  <tr><td><a href="#ev-control_structure">Loops and subroutines in memory</a></td>
-<td class="num"></td><td class="num hot">3</td><td class="num"></td><td class="num"></td>      <td class="num">3</td></tr>
-  </tbody>
-</table>
-<h3 id="ev-parameter">Parameters <small>101 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DATA-400059.html">DATA · value</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DEF-FN-400061.html">DEF FN · name</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DEF-FN-400061.html">DEF FN · argument</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DEF-FN-400061.html">DEF FN · expression</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DIM-400057.html">DIM · array</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DIM-400057.html">DIM · size</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP · var</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP · start</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP · limit</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP · incr</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/GOSUB-400010.html">GOSUB · line</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/GOTO-400009.html">GOTO · line</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/IF-THEN-400051.html">IF...THEN · condition</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/IF-THEN-400051.html">IF...THEN · line</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/IF-THEN-400051.html">IF...THEN · statement</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/INPUT-400050.html">INPUT · prompt</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/INPUT-400050.html">INPUT · variable</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LET-400048.html">LET · variable</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LET-400048.html">LET · expression</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LIST-400043.html">LIST · first</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/NEXT-400056.html">NEXT · var</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/NULL-400065.html">NULL · count</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ON-GOSUB-400054.html">ON...GOSUB · index</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ON-GOSUB-400054.html">ON...GOSUB · line_list</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ON-GOTO-400053.html">ON...GOTO · index</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ON-GOTO-400053.html">ON...GOTO · line_list</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/OUT-400063.html">OUT · port</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/OUT-400063.html">OUT · value</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/POKE-400062.html">POKE · address</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/POKE-400062.html">POKE · value</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PRINT-400049.html">PRINT · item</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PRINT-400049.html">PRINT · column</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PRINT-400049.html">PRINT · count</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/READ-400058.html">READ · variable</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/REM-400060.html">REM · text</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RUN-400001.html">RUN (From a line) · line</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/WAIT-400064.html">WAIT · port</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/WAIT-400064.html">WAIT · mask</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/WAIT-400064.html">WAIT · invert</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ABS-400024.html">ABS · expr</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ASC-400080.html">ASC · string</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ATN-400068.html">ATN · expr</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/CHRS-400081.html">CHR$ · code</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/COS-400066.html">COS · angle</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/EXP-400026.html">EXP · expr</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FN-400085.html">FN · name</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FN-400085.html">FN · argument</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FRE-400073.html">FRE · argument</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/INP-400075.html">INP · port</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/INT-400023.html">INT · expr</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LEFTS-400082.html">LEFT$ · string</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LEFTS-400082.html">LEFT$ · count</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LEN-400077.html">LEN · string</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LOG-400025.html">LOG · expr</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/MIDS-400084.html">MID$ · string</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/MIDS-400084.html">MID$ · start</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/MIDS-400084.html">MID$ · length</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PEEK-400076.html">PEEK · address</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/POS-400074.html">POS · argument</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RIGHTS-400083.html">RIGHT$ · string</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RIGHTS-400083.html">RIGHT$ · count</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RND-400071.html">RND · expr</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/SGN-400022.html">SGN · expr</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/SIN-400067.html">SIN · angle</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/SQR-400070.html">SQR · expr</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/STRS-400078.html">STR$ · number</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/TAN-400069.html">TAN · angle</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/USR-400072.html">USR · argument</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/VAL-400079.html">VAL · string</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lparen-rparen-400037.html">( ) · expression</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/star-400089.html">* · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/star-400089.html">* · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-400088.html">+ (Unary plus) · operand</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-400088.html">+ (Addition) · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-400088.html">+ (Addition) · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-400088.html">+ (Joining strings) · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-400088.html">+ (Joining strings) · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/minus-400087.html">- (Change of sign) · operand</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/minus-400087.html">- (Subtraction) · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/minus-400087.html">- (Subtraction) · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/slash-400090.html">/ · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/slash-400090.html">/ · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lt-400094.html">&lt; (Numbers) · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lt-400094.html">&lt; (Numbers) · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lt-400094.html">&lt; (Strings) · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lt-400094.html">&lt; (Strings) · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-400095.html">= (Numbers) · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-400095.html">= (Numbers) · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-400095.html">= (Strings) · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-400095.html">= (Strings) · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/gt-400096.html">&gt; (Numbers) · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/gt-400096.html">&gt; (Numbers) · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/gt-400096.html">&gt; (Strings) · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/gt-400096.html">&gt; (Strings) · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/AND-400092.html">AND · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/AND-400092.html">AND · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/NOT-400091.html">NOT · operand</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/OR-400093.html">OR · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/OR-400093.html">OR · right</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/caret-400086.html">^ · left</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/caret-400086.html">^ · right</a></li>
-</ul>
-<h3 id="ev-parameter_limit">Parameter limits <small>0 not tested</small></h3>
-<p class="nothing">Nothing left</p>
-<h3 id="ev-allowed_value">Allowed values <small>0 not tested</small></h3>
-<p class="nothing">Nothing left</p>
-<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>72 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/CLEAR-400044.html">CLEAR</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/CONT-400047.html">CONT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DATA-400059.html">DATA</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DEF-FN-400061.html">DEF FN</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/DIM-400057.html">DIM</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/END-400045.html">END</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FOR-TO-STEP-400055.html">FOR...TO...STEP</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/GOSUB-400010.html">GOSUB</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/GOTO-400009.html">GOTO</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/IF-THEN-400051.html">IF...THEN</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/INPUT-400050.html">INPUT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LET-400048.html">LET</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LIST-400043.html">LIST</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/NEW-400042.html">NEW</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/NEXT-400056.html">NEXT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/NULL-400065.html">NULL</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ON-GOSUB-400054.html">ON...GOSUB</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ON-GOTO-400053.html">ON...GOTO</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/OUT-400063.html">OUT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/POKE-400062.html">POKE</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PRINT-400049.html">PRINT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/READ-400058.html">READ</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/REM-400060.html">REM</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RESTORE-400020.html">RESTORE</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RETURN-400052.html">RETURN</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RUN-400001.html">RUN (From the start)</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RUN-400001.html">RUN (From a line)</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/STOP-400046.html">STOP</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/WAIT-400064.html">WAIT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ABS-400024.html">ABS</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ASC-400080.html">ASC → [0, 255]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/ATN-400068.html">ATN</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/CHRS-400081.html">CHR$</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/COS-400066.html">COS → [-1, 1]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/EXP-400026.html">EXP</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FN-400085.html">FN</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/FRE-400073.html">FRE</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/INP-400075.html">INP → [0, 255]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/INT-400023.html">INT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LEFTS-400082.html">LEFT$</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LEN-400077.html">LEN → [0, 255]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/LOG-400025.html">LOG</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/MIDS-400084.html">MID$</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/PEEK-400076.html">PEEK → [0, 255]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/POS-400074.html">POS → [0, 71]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RIGHTS-400083.html">RIGHT$</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/RND-400071.html">RND → [0, 1]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/SGN-400022.html">SGN → [-1, 1]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/SIN-400067.html">SIN → [-1, 1]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/SQR-400070.html">SQR</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/STRS-400078.html">STR$</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/TAN-400069.html">TAN</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/USR-400072.html">USR</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/VAL-400079.html">VAL</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lparen-rparen-400037.html">( )</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/star-400089.html">*</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-400088.html">+ (Unary plus)</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-400088.html">+ (Addition)</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/plus-400088.html">+ (Joining strings)</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/minus-400087.html">- (Change of sign)</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/minus-400087.html">- (Subtraction)</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/slash-400090.html">/</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lt-400094.html">&lt; (Numbers) → [-1, 0]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/lt-400094.html">&lt; (Strings) → [-1, 0]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-400095.html">= (Numbers) → [-1, 0]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/eq-400095.html">= (Strings) → [-1, 0]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/gt-400096.html">&gt; (Numbers) → [-1, 0]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/gt-400096.html">&gt; (Strings) → [-1, 0]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/AND-400092.html">AND</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/NOT-400091.html">NOT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/OR-400093.html">OR</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/caret-400086.html">^</a></li>
-</ul>
-<h3 id="ev-character_code">Character codes <small>37 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#characters">0-31, 64, 95, 125-127</a></li>
-</ul>
-<h3 id="ev-variable_layout_field">Variables in memory <small>25 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric variable · Second character</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric variable · First character</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric variable · Exponent</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric variable · Mantissa</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric array · Second character</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric array · First character</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric array · Size</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric array · Dimensions</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric array · Elements per dimension</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">Numeric array · Elements</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String variable · Second character</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String variable · First character</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String variable · Length</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String variable · Unused</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String variable · Address</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String array · Second character</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String array · First character</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String array · Size</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String array · Dimensions</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String array · Elements per dimension</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">String array · Elements</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">User function · Second character</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">User function · First character</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">User function · Expression</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">User function · Parameter</a></li>
-</ul>
-<h3 id="ev-program_layout_field">Program in memory <small>4 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">Link</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">Line number</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">Line text</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">Terminator</a></li>
-</ul>
-<h3 id="ev-memory_area">Memory areas (before and after) <small>2 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">program</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#variables">variables</a></li>
-</ul>
-<h3 id="ev-memory_pointer">Memory pointers <small>16 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">TXTTAB</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">VARTAB</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">CURLIN</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">DATPTR</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">VARTAB</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">ARYTAB</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">STREND</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">SAVTXT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">DATLIN</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">OLDLIN</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">OLDTXT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">STRBOT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">FRETOP</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">TEMPPT</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">MEMSIZ</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#program">STKTOP</a></li>
-</ul>
-<h3 id="ev-control_structure">Loops and subroutines in memory <small>3 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#control">Counted loop</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#control">Subroutine call</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#control">Single-line user function</a></li>
-</ul>
-
 <h2 id="features">Features <small>36</small></h2>
 <h3>Missing answers <small>1</small></h3>
 
@@ -2976,6 +2694,7 @@ PRINT -A</code></td></tr>
 </table>
 
 <h2 id="tables">Tables <small>2</small></h2>
+<p class="note">14 of 16 tables of this dialect are complete. <a href="../dialects/ALTAIR_BASIC_2_0_8K.html#tables">All tables with their state</a>.</p>
 <h3>To do or partial <small>2</small></h3>
 
 <table>
@@ -2987,7 +2706,7 @@ PRINT -A</code></td></tr>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>7</small></h2>
+<h2 id="gaps">Missing data <small>7</small></h2>
 <h3>Parameters without description <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Forms without actions <small>0</small></h3>
@@ -3046,11 +2765,21 @@ PRINT -A</code></td></tr>
       <td>No monitor: the boot loader is entered from the front panel (readme <a class="ref" href="../machines/ALTAIR_8800.html#source-2">[2]<span class="ref-tip"><b>Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)</b><br>Micro-Soft (software); image and readme by the archive&#39;s curator (name not stated) · deramp.com · 1975</span></a>).</td></tr>
   </tbody>
 </table>
+<h2 id="ready">Ready for your verification <small>5</small></h2>
+<p class="note">Facts that reached their ceiling (tested where a test is possible, read on a source where it is not) and are not verified yet. Nothing is left to do on them except your check; the circle becomes full when <code>verified</code> is 1. A manual fact is listed only if it has a source; an inferred one is never listed by itself.</p>
+
+<details class="ready-area"><summary>Editor <small>5</small></summary>
+<ul class="diag-list"><li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">editor config Line editor</a></li>
+<li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">editor row #408101</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">editor row #408102</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">editor row #408103</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/ALTAIR_BASIC_2_0_8K.html">editor row #408104</a> <span class="ref">[1]</span> <span class="ref">[6]</span></li>
+</ul></details>
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798539537"></script>
-<script src="../static/evidence.js?v=1798539537"></script>
-<script src="../static/search_index.js?v=1798539537"></script>
-<script src="../static/search.js?v=1798539537"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a> · <a href="../progress.html">Progress</a></footer>
+<script src="../static/evidence_defs.js?v=1798672471"></script>
+<script src="../static/evidence.js?v=1798672471"></script>
+<script src="../static/search_index.js?v=1798672471"></script>
+<script src="../static/search.js?v=1798672471"></script>
 </body>
 </html>

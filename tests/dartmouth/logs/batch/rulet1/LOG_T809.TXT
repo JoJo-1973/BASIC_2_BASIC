@@ -1,0 +1,12 @@
+OLD T809
+RUN
+
+
+T809    02:47   DEC 30, 2026
+
+
+RETURN BEFORE GOSUB IN  10     
+  
+  
+TIME   0 SECS.
+

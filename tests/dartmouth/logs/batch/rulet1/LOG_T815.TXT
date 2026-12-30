@@ -1,0 +1,13 @@
+OLD T815
+RUN
+
+
+T815    02:48   DEC 30, 2026
+
+ 1   
+
+RETURN BEFORE GOSUB IN  20     
+  
+  
+TIME   0 SECS.
+

@@ -44,13 +44,15 @@ OPERATOR_CLASS = {"ARITHMETIC": 1, "BITWISE": 2, "CONDITIONAL": 3, "LOGICAL": 4,
 # ---------------------------------------------------------------------
 # Dialect identity
 # ---------------------------------------------------------------------
-MACHINE = dict(id=1, source_block=0, code="ZX80", name="Sinclair ZX80", manufacturer="Science of Cambridge (Sinclair)",
+MACHINE = dict(id=1, source_block=0, test_means="EMULATOR", code="ZX80", name="Sinclair ZX80", manufacturer="Science of Cambridge (Sinclair)",
                char_encoding="PROPRIETARY",
                # Basic facts of the machine page. Graphics = pseudo-graphic text characters (blocks), as with the
                # SAA5050 or the MC6847 text modes: the display is text only (decision of the user, 2026-12-05).
                video_kind="TERMINAL_BW", video_graphics="TEXT_ONLY", video_provided="NATIVE", sound_kind="NONE",
                year=1980, cpu="Z80A (NEC µPD780C-1), 3.25 MHz",
                notes="1 KB of RAM as standard. The ZX81 8K ROM was available as an upgrade: it is a different dialect.")
+# Explicit ids of the rows that used to be autoincrement: block 0, range 90001-99999 (above the autoincrement rows of the other chats).
+ZX80_ID_BASE = 90000
 DIALECT = dict(id=1, source_block=0, code="SINCLAIR_ZX80_4K", name="Sinclair ZX80 BASIC", version="(4K)",
                author="John Grant (Nine Tiles)", year=1980,
                description="The 4K integer BASIC of the Sinclair ZX80, 1980: numbers are 16-bit integers, strings have one-letter names and whole keywords are typed with one key.",
@@ -920,7 +922,7 @@ ENTRIES += [
 
 # ---------------------------------------------------------------------
 # Usage examples. All of them are TO BE VERIFIED (verified = 0) until they
-# are tried on a ZX80 or an emulator: then the editor adds verified=True.
+# are tried on a ZX80 or an emulator. verified=True only marks the evidence; the column verified is always 0 (data/verified.csv sets 1).
 # manual=True: taken from the manual.
 # form = position of the form the example shows (None = the entry in general).
 # ---------------------------------------------------------------------
@@ -1251,6 +1253,10 @@ FS_TABLES = sorted({r[0] for r in FS})
 
 
 def generate():
+    ids = {t: ZX80_ID_BASE for t in ("error_rule", "feature", "entry_error", "example")}   # explicit ids of the tables that were autoincrement
+    def next_id(table):
+        ids[table] += 1
+        return ids[table]
     out = ["-- " + "=" * 69,
            "--  BASIC 2 BASIC - Sinclair ZX80 BASIC (4K)",
            "--  GENERATED FILE from data/zx80.py: edit that file and regenerate.",
@@ -1355,8 +1361,8 @@ def generate():
               f"JOIN control_structure_kind sk ON sk.id = cs.kind_id WHERE cs.layer_id = {layer_id} AND sk.code = {q(kcode)};")
     for code, value, verified, notes in FEATURES:
         for fvalue in FEATURE_CODE.get((code, value), [value]):
-            w(f"INSERT INTO feature (layer_id, feature_kind_id, value, evidence, verified, notes) "
-              f"SELECT {layer_id}, id, {q(fvalue)}, {q('MANUAL' if code in FEATURE_MANUAL else 'INFERRED')}, {1 if verified else 0}, {q(notes)} "
+            w(f"INSERT INTO feature (id, layer_id, feature_kind_id, value, evidence, verified, notes) "
+              f"SELECT {next_id('feature')}, {layer_id}, id, {q(fvalue)}, {q('MANUAL' if code in FEATURE_MANUAL else 'INFERRED')}, 0, {q(notes)} "
               f"FROM feature_kind WHERE code = {q(code)};")
     w("")
     for code, number, descr in ERRORS:
@@ -1364,8 +1370,8 @@ def generate():
     error_codes = {x[0] for x in ERRORS}
     for selector, value, code, cause, verified in ERROR_RULES:
         assert code in error_codes, code
-        w(row("error_rule", dict(layer_id=layer_id, selector=selector, selector_value=value, error_code=code,
-                                 cause=cause, verified=verified)))
+        w(row("error_rule", dict(id=next_id("error_rule"), layer_id=layer_id, selector=selector, selector_value=value, error_code=code,
+                                 cause=cause, verified=0)))
     w("")
     keyword_id = {}
     for i, (text, tok, notes) in enumerate(KEYWORDS, start=1):
@@ -1477,16 +1483,16 @@ def generate():
                        [(fk, pid) for (fk, name), pid in entry_par_ids.items() if name == x["par"]])
             assert targets, (e["name"], x)
             for fk, pid in targets:
-                w(row("entry_error", dict(entry_id=eid, form_id=form_ids[fk] if fk else None, parameter_id=pid,
+                w(row("entry_error", dict(id=next_id("entry_error"), entry_id=eid, form_id=form_ids[fk] if fk else None, parameter_id=pid,
                                           error_code=x["code"], operation="REMOVE" if x["remove"] else "ADD",
-                                          cause=x["cause"], verified=x["verified"], position=k)))
+                                          cause=x["cause"], verified=0, position=k)))
         for k, x in enumerate(EXAMPLES.get(e["name"], []), start=1):
             if not x["form"]:
                 assert len(e["forms"]) == 1, ("example without form on a multi-form entry", e["name"], x["title"])
                 x = dict(x, form=1)
-            w(row("example", dict(entry_id=eid, form_id=form_ids[x["form"]],
+            w(row("example", dict(id=next_id("example"), entry_id=eid, form_id=form_ids[x["form"]],
                                   position=k, title=x["title"], description=x["description"],
-                                  code=x["code"], expected_result=x["expected"], verified=1 if x["verified"] else 0,
+                                  code=x["code"], expected_result=x["expected"], verified=0,
                                   evidence="INFERRED" if x["verified"] else ("MANUAL" if x["manual"] else "INFERRED"))))
             if x["manual"]:
                 fact_source("example", "last_insert_rowid()", 1)
@@ -1577,6 +1583,22 @@ def generate():
         w(f"INSERT INTO syntax_difference (form_id, kind, description, evidence, verified) "
           f"SELECT f.id, 'NOTATION', {q(text)}, 'MANUAL', 0 FROM syntax_form f JOIN entry e ON e.id = f.entry_id "
           f"WHERE e.layer_id = {layer_id} AND e.name = {q(ename)} AND {cond};")
+    # what the reference means (emulators) cannot show (message of emulatori and organizzazione, 2026-12-29)
+    for tl_id, (ename, page, what) in enumerate([("LOAD", "112", "loading"), ("SAVE", "113", "saving")], 1):
+        w(f"INSERT INTO test_limit (id, machine_id, entry_id, ceiling, reason, evidence, verified) "
+          f"SELECT {tl_id}, {MACHINE['id']}, id, 'MANUAL', "
+          f"{q('The emulators used as reference (EightyOne, MAME) do not show the ' + what + ' of a cassette (the .o tape format). [1] p. ' + page)}, "
+          f"'INFERRED', 0 FROM entry WHERE layer_id = {layer_id} AND name = {q(ename)};")
+    for tl_id, (area, ceiling, reason) in enumerate([
+            ("Memory and hardware", "MANUAL",
+             "The emulators used as reference (EightyOne, MAME) do not show the timing and flicker of the display (the ZX80 builds the "
+             "picture only while the ROM waits for a key) or any difference from a real ZX80; the RAM size checks stop at the stack "
+             "values for 1K and 16K."),
+            ("Keyboard", "MANUAL",
+             "The keys are set by the test tool at the level of the keyboard matrix: bounce, held keys and the feel of a real "
+             "keyboard are not shown.")], 3):
+        w(f"INSERT INTO test_limit (id, machine_id, area, ceiling, reason, evidence, verified) "
+          f"VALUES ({tl_id}, {MACHINE['id']}, {q(area)}, {q(ceiling)}, {q(reason)}, 'INFERRED', 0);")
     w("DROP TABLE zx80_before;")
     w("COMMIT;")
     # parties of the layer: the table party is filled by data/lineage.sql, loaded last

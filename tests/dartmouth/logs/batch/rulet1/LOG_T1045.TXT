@@ -1,0 +1,12 @@
+OLD T1045
+RUN
+
+
+T1045   03:51   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   3 SECS.
+

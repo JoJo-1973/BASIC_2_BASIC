@@ -1,0 +1,12 @@
+OLD T1101
+RUN
+
+
+T1101   19:33   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

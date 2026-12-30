@@ -1,0 +1,198 @@
+old t188
+run
+
+
+T188    00:14   DEC 30, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      

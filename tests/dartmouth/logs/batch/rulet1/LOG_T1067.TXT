@@ -1,0 +1,12 @@
+OLD T1067
+RUN
+
+
+T1067   03:58   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

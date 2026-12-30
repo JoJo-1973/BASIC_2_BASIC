@@ -1,0 +1,12 @@
+old t175
+run
+
+
+T175    00:10   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

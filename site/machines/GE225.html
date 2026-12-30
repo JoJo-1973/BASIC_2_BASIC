@@ -6,8 +6,8 @@
 <title>General Electric GE-225 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798539537">
-<script src="../static/theme.js?v=1798539537"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798672471">
+<script src="../static/theme.js?v=1798672471"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -54,7 +54,7 @@
 <summary><span class="sec-title">Dialects</span> <small>1</small></summary>
 <div class="sec-body">
 <table>
-  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Diagnostics</th></tr></thead>
+  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Gaps</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/DARTMOUTH_BASIC_1.html">Dartmouth BASIC 1st Edition</a>
 <span class="tag solid">default</span></td>
@@ -99,23 +99,23 @@
 <samp class="answer">TYPE OR OLD--</samp><code class="typed">TYPE</code>
 <samp class="answer">READY.</samp></pre>
 <p>The problem name has up to 6 letters, digits or symbols.</p></td>
-<td><a href="../actions.html#SESSION_START" class="action-code" title="Start a session">SESSION_START</a><br><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a> <span class="tag">partial</span></td></tr>
+<td><a href="../actions.html#SESSION_START" class="action-code" title="Start a session">SESSION_START</a> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span><br><a href="../actions.html#DISK_PROG_LOAD" class="action-code" title="Load the program from disk">DISK_PROG_LOAD</a> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag">partial</span></td></tr>
   <tr id="fwcmd-200102"><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), p. 17">Run <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><code>RUN</code></td>
       <td>Compiles and runs the program.</td>
-<td><a href="../actions.html#PROG_RUN" class="action-code" title="Run the program">PROG_RUN</a></td></tr>
+<td><a href="../actions.html#PROG_RUN" class="action-code" title="Run the program">PROG_RUN</a> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr id="fwcmd-200103"><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), p. 18">List <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><code>LIST</code></td>
       <td>Types the current version of the program.</td>
-<td><a href="../actions.html#PROG_LIST" class="action-code" title="List the program">PROG_LIST</a></td></tr>
+<td><a href="../actions.html#PROG_LIST" class="action-code" title="List the program">PROG_LIST</a> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr id="fwcmd-200104"><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), p. 18">Save <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><code>SAVE</code></td>
       <td>Keeps the program on the disk, under its problem name. A saved program stays available for about a month; it is called back with <code>HELLO</code> and the answer <samp class="answer">OLD</samp>.</td>
-<td><a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a></td></tr>
+<td><a href="../actions.html#DISK_PROG_SAVE" class="action-code" title="Save the program on disk">DISK_PROG_SAVE</a> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   <tr id="fwcmd-200105"><td class="cmd-name" title="BASIC Instruction Manual, May 1964 (First Draft), p. 18">Stop <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><code>STOP</code></td>
       <td>Stops whatever is going on, even while the Teletype is typing at full speed. The letters do not show until the typing has stopped, but the command works.</td>
-<td><a href="../actions.html#PROG_BREAK" class="action-code" title="Interrupt the running program">PROG_BREAK</a></td></tr>
+<td><a href="../actions.html#PROG_BREAK" class="action-code" title="Interrupt the running program">PROG_BREAK</a> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td></tr>
   </tbody>
 </table></div>
 <p class="legend"><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> from the manual</p>
@@ -178,11 +178,12 @@
 </div>
 </details>
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798539537"></script>
-<script src="../static/evidence.js?v=1798539537"></script>
-<script src="../static/search_index.js?v=1798539537"></script>
-<script src="../static/search.js?v=1798539537"></script>
-<script src="../static/sections.js?v=1798539537"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a> · <a href="../progress.html">Progress</a></footer>
+<script src="../static/evidence_defs.js?v=1798672471"></script>
+<script src="../static/evidence.js?v=1798672471"></script>
+<script src="../static/search_index.js?v=1798672471"></script>
+<script src="../static/search.js?v=1798672471"></script>
+<script src="../static/sections.js?v=1798672471"></script>
+<script src="../static/colpop.js?v=1798672471"></script>
 </body>
 </html>

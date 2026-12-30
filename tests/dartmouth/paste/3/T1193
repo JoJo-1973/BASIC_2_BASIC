@@ -1,0 +1,3 @@
+10 LET N$ = "ANN"
+20 PRINT "HELLO" N$
+30 END

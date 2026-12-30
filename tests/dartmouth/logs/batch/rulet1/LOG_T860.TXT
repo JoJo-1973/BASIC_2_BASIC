@@ -1,0 +1,12 @@
+OLD T860
+RUN
+
+
+T860    03:00   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -338,7 +338,7 @@ def EE(code, cause=None, verified=False, form=None, par=None, remove=False):
 # Nothing is verified. ARGUMENT errors are inferred (the manual gives only the general rule).
 # Entries without argument whose cause is in no line of the error list of the PB-100 manual [12] (entry.no_errors):
 # inferred, not tested.
-NO_ERRORS = {"STOP", "END", "KEY", "RAN#", "π"}
+NO_ERRORS = {"STOP", "END", "KEY", "RAN#", "π", "CLEAR"}
 NO_ERRORS_NOTE = ("No error is known: it has no argument and the list of errors gives no cause "
                   "for it (inferred, not tested). [12] p. 61")
 
@@ -356,6 +356,8 @@ ENTRY_ERRORS = {
     "INPUT": [EE("SYNTAX", "Characters typed for a numeric variable (inferred: the manual only says that an "
                            "error occurs; [[AC]] returns to the question mark).")],
     "CSR": [EE("ARGUMENT", "Position outside 0-11 (inferred).")],
+    "RUN": [EE("ARGUMENT", "Line number outside 1-9999 (inferred).")],
+    "LIST": [EE("ARGUMENT", "Line number outside 1-9999 (inferred).", form=1)],
     "MID": [EE("ARGUMENT", "start or count outside 1-30, or start+count greater than the number of characters plus 1 (inferred).")],
     "SET": [EE("ARGUMENT", "digits outside 0-9 (inferred).")],
     "GOTO": [EE("ARGUMENT", "Program area outside 0-9 (inferred).", form=2)],
@@ -1418,7 +1420,7 @@ def clean(text):
 # a locator are derived by the build). [10] [11] are consulted only: no fact cites them.
 _FS = {}
 _REF_LOC = re.compile(r"\[(\d{1,2})\]\s*(?:p\.|pp\.|ch\.|sec\.|App\.|Tab\.|Fig\.|Pt\.|Sh\.|Col\.|Fn\.|Ex\.|Ln\.|@)")
-_REF_ANY = re.compile(r"\[(\d{1,2})\]")
+_REF_ANY = re.compile(r"(?<!\[)\[(\d{1,2})\](?!\])")
 
 
 def note_refs(table, rid, *texts):
@@ -1485,9 +1487,9 @@ def generate():
     w = out.append
     layer_id = LAYER["id"]
 
-    w(row("machine", dict(MACHINE, source_block=ID, evidence="MANUAL")))
+    w(row("machine", dict(MACHINE, source_block=ID, test_means="NONE", evidence="MANUAL")))
     for m in OTHER_MACHINES:
-        w(row("machine", dict(m, source_block=ID, evidence="MANUAL")))
+        w(row("machine", dict(m, source_block=ID, test_means="NONE", evidence="MANUAL")))
     # Peripherals of the FX-700P: the options named in the machine notes (the model of the printer is not in the sources).
     w(row("machine_peripheral", dict(machine_id=MACHINE["id"], kind="CASSETTE", provided="EXPANSION", evidence="MANUAL",
                                      notes="FA-3 cassette interface (option), selected by the CE2 line of the expansion port; a tape command "

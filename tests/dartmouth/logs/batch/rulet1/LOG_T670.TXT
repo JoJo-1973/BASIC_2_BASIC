@@ -1,0 +1,12 @@
+OLD T670
+RUN
+
+
+T670    02:10   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 30 
+  
+  
+TIME   0 SECS.
+

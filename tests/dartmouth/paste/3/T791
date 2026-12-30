@@ -1,0 +1,5 @@
+10 DATA 1, 2
+20 DATA 3, 4
+30 READ A, B, C, D
+40 PRINT A, B, C, D
+999 END

@@ -6,7 +6,7 @@
 PRAGMA foreign_keys = ON;
 BEGIN;
 
-INSERT INTO machine (id, code, name, manufacturer, year, cpu, char_encoding, video_kind, video_graphics, video_provided, notes, evidence) VALUES (400001, 'ALTAIR_8800', 'MITS Altair 8800', 'MITS', NULL, 'Intel 8080', 'ASCII', 'TELEPRINTER', 'TEXT_ONLY', 'EXPANSION', 'No video output of its own: input and output go through a Teletype ASR-33 (stated by the editor, 2026-11-29) on the 88-SIO serial board (88-2SIO in a patched copy of the tape). The tape is loaded with a boot loader entered from the front panel (readme [2]). Year of the machine not stated by the sources read (da verificare).', 'INFERRED');
+INSERT INTO machine (id, test_means, code, name, manufacturer, year, cpu, char_encoding, video_kind, video_graphics, video_provided, notes, evidence) VALUES (400001, 'EMULATOR', 'ALTAIR_8800', 'MITS Altair 8800', 'MITS', NULL, 'Intel 8080', 'ASCII', 'TELEPRINTER', 'TEXT_ONLY', 'EXPANSION', 'No video output of its own: input and output go through a Teletype ASR-33 (stated by the editor, 2026-11-29) on the 88-SIO serial board (88-2SIO in a patched copy of the tape). The tape is loaded with a boot loader entered from the front panel (readme [2]). Year of the machine not stated by the sources read (da verificare).', 'INFERRED');
 INSERT INTO key_read_method (id, machine_id, code, text, notes, evidence) VALUES (403900, 400001, 'INPUT', 'INPUT', 'No INKEY$ or GET in either version; INP(port) could read the serial port but no source presents it as a way to read a key (da verificare).', 'INFERRED');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (400001, 'Altair BASIC 1.0 - 8080 disassembly (BASIC_Ver_1-0.lst)', 'BASIC 2 BASIC, chat "Altair BASIC"', NULL, 2026, 'LISTING', NULL, 'Disassembly of the tape image [2], made with tools/8080/mklst.py (static trace, Intel mnemonics, hex and octal addresses). Label names are working names, not those of a MITS listing. Local copy: data/sources/altair/BASIC_Ver_1-0.lst.');
 INSERT INTO source (id, title, author, publisher, year, kind, url, notes) VALUES (400002, 'Altair BASIC 1.0 paper tape image (BASIC Ver 1-0.tap) and readme (BASIC Ver 1-0.pdf)', 'Micro-Soft (software); image and readme by the archive''s curator (name not stated)', 'deramp.com', 1975, 'OTHER', NULL, 'Memory dump of 4480 bytes loaded at 0000H, after 27 NUL bytes and the sync byte 6AH. The archive''s curator patched it: cold-start jump restored, console I/O for the 88-SIO rev 1 (the original expects rev 0), [[ESC]] after {{BYTES FREE}} replaced by NUL (readme). A second patched copy for the 88-2SIO differs in 24 bytes, all for the serial board. Local copies in data/sources/altair/ (amateur source). Year: that of the software; the dates of the image file and of the readme are not stated (the PDF metadata says 2018) (da verificare).');
@@ -1595,6 +1595,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 NEW
 LIST', 'OK
 OK', 'INFERRED', 0);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (400042, NULL, NULL, 'SN', 'ADD', 'Anything after the keyword.', 0, 1, 'INFERRED');
 
 -- LIST
 INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, operation, redefines_id, difference_notes, evidence) VALUES (400043, 400002, 'LIST', 1, 'Lists the program to the end, from the start or from a given line.', 'Tokens are printed as their reserved words. In a program it ends by returning to {{OK}}, so it stops the run.', 'BOTH', 'REPLACE', 400002, '[[CTRL]] + [[C]] stops the listing; at the end the prompt is {{OK}}.', 'INFERRED');
@@ -1623,6 +1624,7 @@ INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 4
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, evidence, verified) VALUES (400044, 400046, 1, 'CLEAR inside a program', 'The program goes on after CLEAR.', '10 A=5
 20 CLEAR
 30 PRINT A', ' 0 ', 'INFERRED', 0);
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (400044, NULL, NULL, 'SN', 'ADD', 'Anything after the keyword.', 0, 1, 'INFERRED');
 
 -- END
 INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, operation, redefines_id, difference_notes, no_errors, evidence) VALUES (400045, 400002, 'END', 1, 'Ends the program and returns to {{OK}}.', 'No message.', 'BOTH', 'REPLACE', 400015, 'Saves the line and the position for CONT; the prompt is {{OK}}.', 1, 'INFERRED');
@@ -2416,9 +2418,9 @@ PRINT -A', '-5 ', 'INFERRED', 0);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, evidence, verified) VALUES (400087, 400090, 2, 'Subtraction', 'Subtraction.', 'PRINT 10-4', ' 6 ', 'INFERRED', 0);
 
 -- +
-INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, operation, redefines_id, difference_notes, evidence) VALUES (400088, 400002, '+', 4, 'Unary plus, addition and joining of strings.', NULL, 'BOTH', 'REPLACE', 400034, 'Also joins strings (LS if the result is longer than 255).', 'INFERRED');
+INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, operation, redefines_id, difference_notes, evidence) VALUES (400088, 400002, '+', 4, 'Unary plus, addition and joining of strings.', 'Unary plus, precedence 7: no effect, the evaluator skips the sign token, so the level cannot be observed; the same as the unary minus by convention [6] @ $0A1F-$0A21.', 'BOTH', 'REPLACE', 400034, 'Also joins strings (LS if the result is longer than 255).', 'INFERRED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (430185, 'entry', 400088, 400006, NULL, NULL);
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (400091, 400088, 1, 'Unary plus', NULL, NULL, 400002, NULL, NULL, NULL, 'NONE', 9, 'INFERRED');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (400091, 400088, 1, 'Unary plus', NULL, NULL, 400002, NULL, NULL, 7, 'NONE', 9, 'INFERRED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (430186, 'syntax_form', 400091, 400006, NULL, NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (400122, 400091, 'operand', 'NONE', NULL, NULL, 'Operand of a unary operator.', 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (4000477, 400091, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -2628,6 +2630,7 @@ INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (400080, 400081,
 
 INSERT INTO fact_source (id, table_name, row_key, source_id) VALUES (408000, 'machine_dialect', '400001/400001', 400002);
 INSERT INTO fact_source (id, table_name, row_key, source_id) VALUES (408001, 'machine_dialect', '400001/400002', 400007);
+INSERT INTO test_limit (id, machine_id, area, ceiling, reason, evidence, verified) VALUES (408200, 400001, 'Editor', 'INFERRED', 'The runs of the reference emulator (Open SIMH AltairZ80) did not cover the editor codes of BASIC 1.0, so an editor fact of 1.0 cannot be shown by a test yet.', 'INFERRED', 0);
 COMMIT;
 
 -- AFTER_LINEAGE

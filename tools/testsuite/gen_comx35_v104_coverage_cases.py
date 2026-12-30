@@ -61,7 +61,7 @@ def serial_cases(n):
 def main():
     items = {i["key"] for i in json.load(open(REPORT, encoding="utf-8"))["items"]}
     old = json.load(open(PATH, encoding="utf-8"))
-    keep = [c for c in old if not c["id"].startswith("XR")]
+    keep = [c for c in old if not str(c.get("block", "")).startswith("B19-v104")]
     clones = []
     for c in keep:
         if c["id"].startswith(SKIP) or c.get("cassette_dir") or c.get("cassette") or c.get("serial_from") or c.get("rom") or c.get("base"):

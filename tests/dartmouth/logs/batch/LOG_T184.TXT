@@ -1,0 +1,13 @@
+old t184
+run
+
+
+T184    00:13   DEC 30, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+

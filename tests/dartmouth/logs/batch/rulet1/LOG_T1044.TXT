@@ -1,0 +1,12 @@
+OLD T1044
+RUN
+
+
+T1044   03:51   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   2 SECS.
+

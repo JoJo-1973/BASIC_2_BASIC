@@ -28,7 +28,7 @@ BLOCKS = [   # (block, title, example ids)
      list(range(250, 265)) + list(range(267, 275))),
     ("B02-operators", "Operators and comparisons", list(range(276, 296))),
     ("B03-programs", "Small programs: flow, DIM, DATA/READ, RUN forms, INPUT",
-     [218, 219, 220, 221, 222, 223, 236, 241, 243, 245, 246, 247, 348, 349, 350, 351, 352, 353, 354]),
+     [218, 219, 220, 221, 222, 223, 236, 241, 243, 245, 246, 247, 348, 349, 350, 351, 352, 353]),
     ("B04-commands", "Direct commands and syntax fragments (screen, mode, program editing)",
      [215, 216, 217, 224, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 244, 248, 249]),
     ("B05-hardware", "Memory, machine code, tape, sound, colour, timing (screen only; may hang or reset)",
@@ -167,7 +167,8 @@ def main():
     if dry:
         return 0
     old = json.load(open(PATH, encoding="utf-8"))
-    keep = [c for c in old if not c["id"].startswith("X") or c["id"].startswith(("XB", "XT", "XC", "XD", "XW", "XV", "XU", "XR", "XL", "XE", "XK", "XQ", "XJ", "XF", "XG"))]   # XB cases belong to gen_comx35_coverage_cases.py
+    OWN_BLOCKS = {b for b, _t, _i in BLOCKS} | {"B06-renumber", "B07-colour", "B09-mysteries"}   # a generator removes only the cases of its own blocks (rule D-0524)
+    keep = [c for c in old if c.get("block") not in OWN_BLOCKS]   # XB cases belong to gen_comx35_coverage_cases.py
     open(PATH + ".new", "w", encoding="utf-8", newline="\n").write(json.dumps(keep + cases, indent=1, ensure_ascii=False))
     os.replace(PATH + ".new", PATH)
     print("-> %s (%d cases)" % (PATH, len(keep) + len(cases)))

@@ -1,0 +1,12 @@
+OLD T892
+RUN
+
+
+T892    03:09   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

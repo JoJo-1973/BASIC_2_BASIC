@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnostics · Casio FX-700P BASIC · BASIC 2 BASIC</title>
+<title>Gaps · Casio FX-700P BASIC · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798539537">
-<script src="../static/theme.js?v=1798539537"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798672471">
+<script src="../static/theme.js?v=1798672471"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -36,8 +36,8 @@
 </header>
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> › <a href="../dialects/CASIO_FX700P.html">Casio FX-700P BASIC</a> ›</p>
-<h1>Diagnostics <span class="category">Casio FX-700P BASIC</span></h1>
-<p class="subtitle">What is still incomplete or not proven in this dialect.</p>
+<h1>Gaps <span class="category">Casio FX-700P BASIC</span></h1>
+<p class="subtitle">What is still missing, to verify or inconsistent in this dialect. How reliable the facts are: see <a href="../progress.html#D-CASIO_FX700P">Progress</a>.</p>
 
 <table class="diag-summary">
   <thead><tr><th>Section</th><th class="num">To do</th></tr></thead>
@@ -47,11 +47,9 @@
   <tr class=""><td><a href="#examples">Examples</a></td>
       <td class="num">88</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
-      <td class="num">183</td></tr>
+      <td class="num">185</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">64</td></tr>
-  <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">486</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
       <td class="num">36</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
@@ -59,8 +57,9 @@
   <tr class="done"><td><a href="#gaps">Gaps</a></td>
       <td class="num"><span class="nothing">Nothing left</span></td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">871</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">387</th></tr></tfoot>
 </table>
+<p class="note"><a href="#ready">Ready for your verification</a>: 860 (not counted in the total).</p>
 
 <h2 id="open-questions">Open questions <small>7</small></h2>
 
@@ -479,8 +478,8 @@ TAN 45</code></td></tr>
 <h3>Entries without examples <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="errors">Errors <small>183</small></h2>
-<h3>Errors of the entries to verify <small>183</small></h3>
+<h2 id="errors">Errors <small>185</small></h2>
+<h3>Errors of the entries to verify <small>185</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Error</th><th>Rule</th><th>Detail</th><th>Cause</th></tr></thead>
@@ -645,6 +644,10 @@ TAN 45</code></td></tr>
         <td><small>parameter_kind</small></td>
         <td><small>STR_VAR · <code class="par">variable</code></small></td>
         <td>The letter is in use as a numeric variable.</td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/LIST-100002.html">LIST</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">5 <code>ERR5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small> (Current area)</small></td>
+        <td>Line number outside 1-9999.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/LOAD-100006.html">LOAD</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
         <td><small>action</small></td>
         <td><small>TAPE_PROG_LOAD (Current area)</small></td>
@@ -729,6 +732,10 @@ TAN 45</code></td></tr>
         <td><small>manual</small></td>
         <td><small></small></td>
         <td>RETURN without GOSUB. <a class="ref" href="../machines/FX700P.html#source-1">[1]<span class="ref-tip"><b>FX-700P Instruction Manual</b><br>Casio</span></a> The PokecomGO2 simulator gives error 2. <a class="ref" href="../machines/FX700P.html#source-9">[9]<span class="ref-tip"><b>PokecomGO2 (pokecom2)</b><br>digihori (Horiuchi)<br>https://github.com/digihori/pokecom2</span></a> </td></tr>
+    <tr><td class="name" rowspan="1"><a href="../entries/RUN-100001.html">RUN</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">5 <code>ERR5</code></a></td>
+        <td><small>manual</small></td>
+        <td><small></small></td>
+        <td>Line number outside 1-9999.</td></tr>
     <tr><td class="name" rowspan="2"><a href="../entries/SAVE-100005.html">SAVE</a></td>        <td class="nowrap"><a href="../dialects/CASIO_FX700P.html#errors">9 <code>ERR9</code></a></td>
         <td><small>action</small></td>
         <td><small>TAPE_PROG_SAVE (Current area)</small></td>
@@ -1382,307 +1389,6 @@ TAN 45</code></td></tr>
   </tbody>
 </table>
 
-<h2 id="evidence">Evidence <small>486</small></h2>
-<p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
-
-<table class="diag-evidence">
-  <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
-  <tbody>
-  <tr><td><a href="#ev-parameter">Parameters</a></td>
-<td class="num">95</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">95</td></tr>
-  <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
-<td class="num">22</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">22</td></tr>
-  <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
-<td class="num">5</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">5</td></tr>
-  <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
-<td class="num">73</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">73</td></tr>
-  <tr><td><a href="#ev-character_code">Character codes</a></td>
-<td class="num">162</td><td class="num hot">94</td><td class="num"></td><td class="num"></td>      <td class="num">256</td></tr>
-  <tr><td><a href="#ev-variable_layout_field">Variables in memory</a></td>
-<td class="num">17</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">17</td></tr>
-  <tr><td><a href="#ev-program_layout_field">Program in memory</a></td>
-<td class="num">3</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">3</td></tr>
-  <tr><td><a href="#ev-memory_area">Memory areas (before and after)</a></td>
-<td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
-  <tr><td><a href="#ev-memory_pointer">Memory pointers</a></td>
-<td class="num"></td><td class="num hot">11</td><td class="num"></td><td class="num"></td>      <td class="num">11</td></tr>
-  <tr><td><a href="#ev-control_structure">Loops and subroutines in memory</a></td>
-<td class="num"></td><td class="num hot">2</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
-  </tbody>
-</table>
-<h3 id="ev-parameter">Parameters <small>95 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100008.html">= · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100008.html">= · expression</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFM-100004.html">DEFM · memories</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · var</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · start</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · limit</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP · incr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GET-100023.html">GET · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GET-100023.html">GET · first</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GET-100023.html">GET · last</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Line) · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Program area) · area</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Line) · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Program area) · area</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · condition</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · area</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Statement) · condition</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Statement) · statement</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-100009.html">INPUT · prompt</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-100009.html">INPUT · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-100002.html">LIST (Current area) · first</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-100006.html">LOAD (Current area) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-100006.html">LOAD (All areas) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · unit</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer) · printer</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-100016.html">NEXT · var</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-100010.html">PRINT · position</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-100010.html">PRINT · item</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PUT-100022.html">PUT · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PUT-100022.html">PUT · first</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PUT-100022.html">PUT · last</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-100001.html">RUN · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SAVE-100005.html">SAVE (Current area) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SAVE-100005.html">SAVE (All areas) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SET-100021.html">SET · digits</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VER-100007.html">VER · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-100041.html">ABS · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ACS-100033.html">ACS · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ASN-100032.html">ASN · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ATN-100034.html">ATN · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COS-100030.html">COS · angle</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CSR-100025.html">CSR · position</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FRAC-100040.html">FRAC · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INT-100039.html">INT · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-100026.html">LEN · string</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LN-100037.html">LN · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOG-100038.html">LOG · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · start</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · count</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-100043.html">RND · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-100043.html">RND · power</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SGN-100042.html">SGN · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-100029.html">SIN · angle</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SQR-100035.html">SQR · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TAN-100031.html">TAN · angle</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VAL-100028.html">VAL · string</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-100051.html">( ) · expression</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-100048.html">* · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-100048.html">* · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-100050.html">+ (Addition) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-100050.html">+ (Addition) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-100050.html">+ (Joining) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-100050.html">+ (Joining) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-100047.html">- (Change of sign) · operand</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-100047.html">- (Subtraction) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-100047.html">- (Subtraction) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-100049.html">/ · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-100049.html">/ · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-100056.html">&lt; (Between numbers) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-100056.html">&lt; (Between numbers) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-100056.html">&lt; (Between strings) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-100056.html">&lt; (Between strings) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100052.html">= (Between numbers) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100052.html">= (Between numbers) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100052.html">= (Between strings) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100052.html">= (Between strings) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-100054.html">&gt; (Between numbers) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-100054.html">&gt; (Between numbers) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-100054.html">&gt; (Between strings) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-100054.html">&gt; (Between strings) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100046.html">↑ · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100046.html">↑ · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100053.html">≠ (Between numbers) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100053.html">≠ (Between numbers) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100053.html">≠ (Between strings) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100053.html">≠ (Between strings) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100057.html">≤ (Between numbers) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100057.html">≤ (Between numbers) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100057.html">≤ (Between strings) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100057.html">≤ (Between strings) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100055.html">≥ (Between numbers) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100055.html">≥ (Between numbers) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100055.html">≥ (Between strings) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100055.html">≥ (Between strings) · right</a></li>
-</ul>
-<h3 id="ev-parameter_limit">Parameter limits <small>22 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFM-100004.html">DEFM · memories [0, 196]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Line) · line [1, 9999]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Program area) · area [0, 9]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Line) · line [1, 9999]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Program area) · area [0, 9]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · line [1, 9999]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump) · area [0, 9]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-100002.html">LIST (Current area) · first [1, 9999]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-100010.html">PRINT · position [0, 11]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-100001.html">RUN · line [1, 9999]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SET-100021.html">SET · digits [0, 9]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ACS-100033.html">ACS · expr [-1, 1]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ASN-100032.html">ASN · expr [-1, 1]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COS-100030.html">COS · angle (-1440, 1440)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CSR-100025.html">CSR · position [0, 11]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LN-100037.html">LN · expr (0, ∞)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOG-100038.html">LOG · expr (0, ∞)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · start [1, 30]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID · count [1, 30]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-100029.html">SIN · angle (-1440, 1440)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SQR-100035.html">SQR · expr [0, ∞)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TAN-100031.html">TAN · angle (-1440, 1440)</a></li>
-</ul>
-<h3 id="ev-allowed_value">Allowed values <small>5 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · unit = 4</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · unit = 5</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit) · unit = 6</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer) · printer = 7</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer) · printer = 8</a></li>
-</ul>
-<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>73 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100008.html">=</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CLEAR-100003.html">CLEAR (Current area)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CLEAR-100003.html">CLEAR (All areas)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFM-100004.html">DEFM</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/END-100018.html">END</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-100015.html">FOR...TO...STEP</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GET-100023.html">GET</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Line)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-100013.html">GOSUB (Program area)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Line)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-100011.html">GOTO (Program area)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Jump)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-100012.html">IF (Statement)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-100009.html">INPUT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-100002.html">LIST (Current area)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-100002.html">LIST (All areas)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-100006.html">LOAD (Current area)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOAD-100006.html">LOAD (All areas)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Angle unit)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MODE-100020.html">MODE (Printer)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-100016.html">NEXT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-100010.html">PRINT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PUT-100022.html">PUT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RETURN-100014.html">RETURN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-100001.html">RUN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SAVE-100005.html">SAVE (Current area)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SAVE-100005.html">SAVE (All areas)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SET-100021.html">SET</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/STOP-100017.html">STOP</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VAC-100019.html">VAC</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VER-100007.html">VER</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-100041.html">ABS → [0, ∞)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ACS-100033.html">ACS</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ASN-100032.html">ASN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ATN-100034.html">ATN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COS-100030.html">COS → [-1, 1]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CSR-100025.html">CSR</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EXP-100036.html">EXP</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FRAC-100040.html">FRAC</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INT-100039.html">INT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/KEY-100024.html">KEY</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-100026.html">LEN → [0, 30]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LN-100037.html">LN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOG-100038.html">LOG</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MID-100027.html">MID</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RAN-100044.html">RAN# → (0, 1)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-100043.html">RND</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SGN-100042.html">SGN → [-1, 1]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-100029.html">SIN → [-1, 1]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SQR-100035.html">SQR → [0, ∞)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TAN-100031.html">TAN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VAL-100028.html">VAL</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100045.html">π</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-100051.html">( )</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-100048.html">*</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-100050.html">+ (Addition)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-100050.html">+ (Joining)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-100047.html">- (Change of sign)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-100047.html">- (Subtraction)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-100049.html">/</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-100056.html">&lt; (Between numbers)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-100056.html">&lt; (Between strings)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100052.html">= (Between numbers)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-100052.html">= (Between strings)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-100054.html">&gt; (Between numbers)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-100054.html">&gt; (Between strings)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100046.html">↑</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100053.html">≠ (Between numbers)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100053.html">≠ (Between strings)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100057.html">≤ (Between numbers)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100057.html">≤ (Between strings)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100055.html">≥ (Between numbers)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/x-100055.html">≥ (Between strings)</a></li>
-</ul>
-<h3 id="ev-character_code">Character codes <small>256 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#characters">58-63, 90-91, 122-127, 152-159, 171-175, 180-191, 199-253</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#characters">0-57, 64-89, 92-121, 128-151, 160-170, 176-179, 192-198, 254-255</a></li>
-</ul>
-<h3 id="ev-variable_layout_field">Variables in memory <small>17 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Numeric variable · Exponent</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Numeric variable · Sign and first exponent digit</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Numeric variable · Mantissa</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Numeric variable · Type</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Character variable · Characters</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Character variable · Separator</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Character variable · Length</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Exclusive character variable · Length</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Exclusive character variable · Characters</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Exclusive character variable · End</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Numeric array · Exponent</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Numeric array · Sign and first exponent digit</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Numeric array · Mantissa</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Numeric array · Type</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Character array · Characters</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Character array · Separator</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#variables">Character array · Length</a></li>
-</ul>
-<h3 id="ev-program_layout_field">Program in memory <small>3 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#program">Line number</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#program">Line text</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/CASIO_FX700P.html#program">End of line</a></li>
-</ul>
-<h3 id="ev-memory_area">Memory areas (before and after) <small>2 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">program</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#variables">variables</a></li>
-</ul>
-<h3 id="ev-memory_pointer">Memory pointers <small>11 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">PROGRAM_START</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">PROGRAM_END</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">STRING_START</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">STRING_END</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">MEMORY_Z</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">MEMORY_A</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">BUFFER</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">ANS</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">RAN_SEED</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">MID_POSITION</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#program">PRINTER_DATA</a></li>
-</ul>
-<h3 id="ev-control_structure">Loops and subroutines in memory <small>2 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#control">Counted loop</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/CASIO_FX700P.html#control">Subroutine call</a></li>
-</ul>
-
 <h2 id="features">Features <small>36</small></h2>
 <h3>Missing answers <small>5</small></h3>
 
@@ -1698,6 +1404,7 @@ TAN 45</code></td></tr>
 </table>
 
 <h2 id="tables">Tables <small>7</small></h2>
+<p class="note">7 of 14 tables of this dialect are complete. <a href="../dialects/CASIO_FX700P.html#tables">All tables with their state</a>.</p>
 <h3>To do or partial <small>7</small></h3>
 
 <table>
@@ -1714,7 +1421,7 @@ TAN 45</code></td></tr>
 <h3>Tables without any state <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 
-<h2 id="gaps">Gaps <small>0</small></h2>
+<h2 id="gaps">Missing data <small>0</small></h2>
 <h3>Parameters without description <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Forms without actions <small>0</small></h3>
@@ -1835,11 +1542,342 @@ TAN 45</code></td></tr>
       <td>No monitor: the machine runs BASIC only.</td></tr>
   </tbody>
 </table>
+<h2 id="ready">Ready for your verification <small>860</small></h2>
+<p class="note">Facts that reached their ceiling (tested where a test is possible, read on a source where it is not) and are not verified yet. Nothing is left to do on them except your check; the circle becomes full when <code>verified</code> is 1. A manual fact is listed only if it has a source; an inferred one is never listed by itself.</p>
+
+<details class="ready-area"><summary>Character codes <small>162</small></summary>
+<ul class="diag-list"><li><a href="../dialects/CASIO_FX700P.html">character code 0</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 1</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 2</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 3</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 4</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 5</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 6</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 7</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 8</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 9</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 10</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 11</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 12</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 13</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 14</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 15</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 16</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 17</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 18</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 19</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 20</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 21</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 22</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 23</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 24</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 25</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 26</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 27</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 28</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 29</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 30</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 31</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 32</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 33</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 34</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 35</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 36</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 37</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 38</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 39</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 40</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 41</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 42</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 43</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 44</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 45</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 46</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 47</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 48</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 49</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 50</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 51</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 52</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 53</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 54</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 55</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 56</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 57</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 64</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">character code 65</a> <span class="ref">[6]</span></li>
+</ul><p class="psmall">and 102 more</p></details>
+<details class="ready-area"><summary>Control structures and constructs <small>6</small></summary>
+<ul class="diag-list"><li><a href="../dialects/CASIO_FX700P.html">block structure FOR...NEXT</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">block structure GOSUB...RETURN</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/FOR-TO-STEP-100015.html">block structure part #100001 · FOR...TO...STEP</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/NEXT-100016.html">block structure part #100002 · NEXT</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/GOSUB-100013.html">block structure part #100003 · GOSUB</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/RETURN-100014.html">block structure part #100004 · RETURN</a> <span class="ref">[1]</span></li>
+</ul></details>
+<details class="ready-area"><summary>Data and variables <small>28</small></summary>
+<ul class="diag-list"><li><a href="../dialects/CASIO_FX700P.html">data type Real number</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[5]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">data type Character string</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">data type Exclusive character string</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">program layout field Line number</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">program layout field Line text</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">program layout field End of line</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable kind Numeric variable</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable kind Character variable</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable kind Exclusive character variable</a> <span class="ref">[1]</span> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable kind Numeric array</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable kind Character array</a> <span class="ref">[1]</span> <span class="ref">[8]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Exponent</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Sign and first exponent digit</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Mantissa</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Type</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Exponent</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Sign and first exponent digit</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Mantissa</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Type</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Characters</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Separator</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Length</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Characters</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Separator</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Length</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Length</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field Characters</a> <span class="ref">[7]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">variable layout field End</a> <span class="ref">[7]</span></li>
+</ul></details>
+<details class="ready-area"><summary>Editor <small>5</small></summary>
+<ul class="diag-list"><li><a href="../entries/LIST-100002.html">editor row #100005 · LIST</a> <span class="ref">[12]</span></li>
+<li><a href="../entries/LIST-100002.html">editor row #100006 · LIST</a> <span class="ref">[12]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">editor row #100009</a> <span class="ref">[12]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">editor row #100010</a> <span class="ref">[12]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">editor row #100015</a> <span class="ref">[12]</span></li>
+</ul></details>
+<details class="ready-area"><summary>Errors <small>8</small></summary>
+<ul class="diag-list"><li><a href="../dialects/CASIO_FX700P.html">error MEMORY_OVERFLOW</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">error SYNTAX</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">error MATHEMATICAL</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">error UNDEFINED_LINE</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">error ARGUMENT</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">error VARIABLE</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">error NESTING</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">error OPTION</a> <span class="ref">[1]</span></li>
+</ul></details>
+<details class="ready-area"><summary>Keyboard <small>139</small></summary>
+<ul class="diag-list"><li><a href="../dialects/CASIO_FX700P.html">key code #3730248</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730249</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730250</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730251</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730252</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730253</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730254</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730255</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730256</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730257</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730258</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730259</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730260</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730261</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730262</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730263</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730264</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730265</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730266</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730267</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730268</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730269</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730270</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730271</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730272</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730273</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730274</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730275</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730276</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730277</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730278</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730279</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730280</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730281</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730282</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730283</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730284</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730285</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730286</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730287</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730288</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730289</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730290</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730291</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730292</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730293</a> <span class="ref">[12]</span> <span class="ref">[17]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730294</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730295</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730296</a> <span class="ref">[8]</span> <span class="ref">[18]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730297</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730298</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730299</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730300</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730301</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730302</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730303</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730304</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730305</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730306</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">key code #3730307</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[16]</span></li>
+</ul><p class="psmall">and 79 more</p></details>
+<details class="ready-area"><summary>Keywords and tokens <small>116</small></summary>
+<ul class="diag-list"><li><a href="../dialects/CASIO_FX700P.html">keyword #100001</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100002</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100003</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100004</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100005</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100006</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100007</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100008</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100009</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100010</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100011</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100012</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100013</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100014</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100015</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100016</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100017</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100018</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100019</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100020</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100021</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100022</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100023</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100024</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100025</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100026</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100027</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100028</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100029</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100030</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100031</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100032</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100033</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100034</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100035</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100036</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100037</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100038</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100039</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100040</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100041</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100042</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100043</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100044</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100045</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100046</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100047</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100048</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100049</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100050</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100051</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100052</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100053</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100054</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100055</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100056</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100057</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">keyword #100058</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">token #590045</a> <span class="ref">[5]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">token #590046</a> <span class="ref">[5]</span></li>
+</ul><p class="psmall">and 56 more</p></details>
+<details class="ready-area"><summary>Memory and hardware <small>23</small></summary>
+<ul class="diag-list"><li><a href="../dialects/CASIO_FX700P.html">feature #167</a> <span class="ref">[1]</span> <span class="ref">[12]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #168</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #169</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #170</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #173</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #174</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #175</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #176</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #177</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #178</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #181</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #182</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #185</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #186</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #187</a> <span class="ref">[1]</span> <span class="ref">[12]</span> <span class="ref">[12]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #188</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #189</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #190</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #191</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #192</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #194</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #196</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/CASIO_FX700P.html">feature #197</a> <span class="ref">[1]</span></li>
+</ul></details>
+<details class="ready-area"><summary>Statements <small>373</small></summary>
+<ul class="diag-list"><li><a href="../entries/MODE-100020.html">allowed value #19 · MODE</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/MODE-100020.html">allowed value #20 · MODE</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/MODE-100020.html">allowed value #21 · MODE</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/MODE-100020.html">allowed value #22 · MODE</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/MODE-100020.html">allowed value #23 · MODE</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/RUN-100001.html">entry RUN</a> <span class="ref">[1]</span> <span class="ref">[9]</span></li>
+<li><a href="../entries/LIST-100002.html">entry LIST</a> <span class="ref">[1]</span> <span class="ref">[5]</span> <span class="ref">[9]</span></li>
+<li><a href="../entries/CLEAR-100003.html">entry CLEAR</a> <span class="ref">[1]</span> <span class="ref">[5]</span> <span class="ref">[9]</span></li>
+<li><a href="../entries/DEFM-100004.html">entry DEFM</a> <span class="ref">[1]</span> <span class="ref">[2]</span> <span class="ref">[9]</span></li>
+<li><a href="../entries/SAVE-100005.html">entry SAVE</a> <span class="ref">[1]</span> <span class="ref">[5]</span> <span class="ref">[5]</span></li>
+<li><a href="../entries/LOAD-100006.html">entry LOAD</a> <span class="ref">[1]</span> <span class="ref">[5]</span></li>
+<li><a href="../entries/VER-100007.html">entry VER</a> <span class="ref">[1]</span> <span class="ref">[9]</span></li>
+<li><a href="../entries/eq-100008.html">entry =</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/INPUT-100009.html">entry INPUT</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/PRINT-100010.html">entry PRINT</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/GOTO-100011.html">entry GOTO</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/IF-100012.html">entry IF</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/GOSUB-100013.html">entry GOSUB</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/RETURN-100014.html">entry RETURN</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/FOR-TO-STEP-100015.html">entry FOR...TO...STEP</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/NEXT-100016.html">entry NEXT</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/STOP-100017.html">entry STOP</a> <span class="ref">[1]</span> <span class="ref">[12]</span></li>
+<li><a href="../entries/END-100018.html">entry END</a> <span class="ref">[1]</span> <span class="ref">[12]</span></li>
+<li><a href="../entries/VAC-100019.html">entry VAC</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/MODE-100020.html">entry MODE</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/SET-100021.html">entry SET</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/PUT-100022.html">entry PUT</a> <span class="ref">[1]</span> <span class="ref">[7]</span></li>
+<li><a href="../entries/GET-100023.html">entry GET</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/KEY-100024.html">entry KEY</a> <span class="ref">[1]</span> <span class="ref">[12]</span></li>
+<li><a href="../entries/CSR-100025.html">entry CSR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/LEN-100026.html">entry LEN</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/MID-100027.html">entry MID</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/VAL-100028.html">entry VAL</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/SIN-100029.html">entry SIN</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COS-100030.html">entry COS</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/TAN-100031.html">entry TAN</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/ASN-100032.html">entry ASN</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/ACS-100033.html">entry ACS</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/ATN-100034.html">entry ATN</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/SQR-100035.html">entry SQR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/EXP-100036.html">entry EXP</a> <span class="ref">[1]</span> <span class="ref">[1]</span></li>
+<li><a href="../entries/LN-100037.html">entry LN</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/LOG-100038.html">entry LOG</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/INT-100039.html">entry INT</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/FRAC-100040.html">entry FRAC</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/ABS-100041.html">entry ABS</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/SGN-100042.html">entry SGN</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/RND-100043.html">entry RND</a> <span class="ref">[1]</span> <span class="ref">[1]</span></li>
+<li><a href="../entries/RAN-100044.html">entry RAN#</a> <span class="ref">[1]</span> <span class="ref">[12]</span></li>
+<li><a href="../entries/x-100045.html">entry π</a> <span class="ref">[1]</span> <span class="ref">[12]</span></li>
+<li><a href="../entries/x-100046.html">entry ↑</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/minus-100047.html">entry -</a> <span class="ref">[1]</span> <span class="ref">[1]</span> <span class="ref">[9]</span></li>
+<li><a href="../entries/star-100048.html">entry *</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/slash-100049.html">entry /</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/plus-100050.html">entry +</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/lparen-rparen-100051.html">entry ( )</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/eq-100052.html">entry =</a> <span class="ref">[1]</span> <span class="ref">[1]</span></li>
+<li><a href="../entries/x-100053.html">entry ≠</a> <span class="ref">[1]</span> <span class="ref">[1]</span></li>
+<li><a href="../entries/gt-100054.html">entry &gt;</a> <span class="ref">[1]</span> <span class="ref">[1]</span></li>
+<li><a href="../entries/x-100055.html">entry ≥</a> <span class="ref">[1]</span> <span class="ref">[1]</span></li>
+</ul><p class="psmall">and 313 more</p></details>
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798539537"></script>
-<script src="../static/evidence.js?v=1798539537"></script>
-<script src="../static/search_index.js?v=1798539537"></script>
-<script src="../static/search.js?v=1798539537"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a> · <a href="../progress.html">Progress</a></footer>
+<script src="../static/evidence_defs.js?v=1798672471"></script>
+<script src="../static/evidence.js?v=1798672471"></script>
+<script src="../static/search_index.js?v=1798672471"></script>
+<script src="../static/search.js?v=1798672471"></script>
 </body>
 </html>

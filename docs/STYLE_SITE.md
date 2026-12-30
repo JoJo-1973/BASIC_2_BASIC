@@ -47,6 +47,8 @@ The explanations are in `docs/site/` (machine-page, generator-status, design-rul
 - G8 The name of a key is the one the machine's keyboard and the dialect's descriptions use (RETURN, CNTL, ALT MODE), taken from
   `key_code`; the standard ASCII name (CR, ESC) is only the fallback when the machine has no such key. Everywhere a key is
   shown it is a key cap, in the Key column of the UI table too (2026-12-06).
+  A key is written as it is on its key cap (user, 2026-12-30): the letter key alone is `S` (capital, even when the machine reads the lower-case
+  code), the shifted one is `SHIFT + S`; the code that the program reads ($73, $53) goes in the text, not in the case of the letter.
 
 - G9 Key | Effect table: the Key column lists every name of the key, one per line (← and SHIFT + O are two lines); the Effect
   never repeats the key name that the Key column has (2026-12-06). The check G7 looks in the running text for commands and key

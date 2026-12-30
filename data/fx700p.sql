@@ -6,9 +6,9 @@
 PRAGMA foreign_keys = ON;
 BEGIN;
 
-INSERT INTO machine (id, code, name, manufacturer, year, char_encoding, video_kind, video_graphics, video_provided, sound_kind, cpu, notes, source_block, evidence) VALUES (2, 'FX700P', 'Casio FX-700P', 'Casio', NULL, 'PROPRIETARY', 'TERMINAL_BW', 'TEXT_ONLY', 'NATIVE', 'NONE', 'Hitachi HD61913A01 (4-bit, internal ROM). [4]', 'Programmable calculator: 12-position 5x7 dot matrix LCD, 1568 program steps with 26 memories (up to 222), 10 program areas P0-P9. Two HD61914A RAM chips at $0000-$07FF and $0800-$0FFF. [4] Options: FA-3 cassette interface, mini printer.', 100000, 'MANUAL');
-INSERT INTO machine (id, code, name, manufacturer, year, char_encoding, video_kind, video_graphics, video_provided, sound_kind, cpu, notes, source_block, evidence) VALUES (100002, 'PB100', 'Casio PB-100', 'Casio', 1982, 'PROPRIETARY', 'TERMINAL_BW', 'TEXT_ONLY', 'NATIVE', 'NONE', 'Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)', 'The FX-700P with less memory: 544 steps, 26 memories expandable to 94; with the OR-1 RAM pack as much as the FX-700P (222 memories, 1,568 steps: PB-100 manual, section on memory, and PC-4 service manual; the specifications page of the PB-100 manual reads 1,668 in its text layer). Keys with one or two operations ([[S]]); the functions have no [[F]] key and are typed letter by letter.', 100000, 'MANUAL');
-INSERT INTO machine (id, code, name, manufacturer, char_encoding, video_kind, video_graphics, video_provided, sound_kind, year, cpu, notes, source_block, evidence) VALUES (100003, 'TRS80_PC4', 'Tandy Radio Shack TRS-80 PC-4', 'Tandy Radio Shack', 'PROPRIETARY', 'TERMINAL_BW', 'TEXT_ONLY', 'NATIVE', 'NONE', 1983, 'Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)', 'The Casio PB-100 sold under the Radio Shack name.', 100000, 'MANUAL');
+INSERT INTO machine (id, code, name, manufacturer, year, char_encoding, video_kind, video_graphics, video_provided, sound_kind, cpu, notes, source_block, test_means, evidence) VALUES (2, 'FX700P', 'Casio FX-700P', 'Casio', NULL, 'PROPRIETARY', 'TERMINAL_BW', 'TEXT_ONLY', 'NATIVE', 'NONE', 'Hitachi HD61913A01 (4-bit, internal ROM). [4]', 'Programmable calculator: 12-position 5x7 dot matrix LCD, 1568 program steps with 26 memories (up to 222), 10 program areas P0-P9. Two HD61914A RAM chips at $0000-$07FF and $0800-$0FFF. [4] Options: FA-3 cassette interface, mini printer.', 100000, 'NONE', 'MANUAL');
+INSERT INTO machine (id, code, name, manufacturer, year, char_encoding, video_kind, video_graphics, video_provided, sound_kind, cpu, notes, source_block, test_means, evidence) VALUES (100002, 'PB100', 'Casio PB-100', 'Casio', 1982, 'PROPRIETARY', 'TERMINAL_BW', 'TEXT_ONLY', 'NATIVE', 'NONE', 'Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)', 'The FX-700P with less memory: 544 steps, 26 memories expandable to 94; with the OR-1 RAM pack as much as the FX-700P (222 memories, 1,568 steps: PB-100 manual, section on memory, and PC-4 service manual; the specifications page of the PB-100 manual reads 1,668 in its text layer). Keys with one or two operations ([[S]]); the functions have no [[F]] key and are typed letter by letter.', 100000, 'NONE', 'MANUAL');
+INSERT INTO machine (id, code, name, manufacturer, char_encoding, video_kind, video_graphics, video_provided, sound_kind, year, cpu, notes, source_block, test_means, evidence) VALUES (100003, 'TRS80_PC4', 'Tandy Radio Shack TRS-80 PC-4', 'Tandy Radio Shack', 'PROPRIETARY', 'TERMINAL_BW', 'TEXT_ONLY', 'NATIVE', 'NONE', 1983, 'Hitachi HD61913A01, as in the FX-700P (service manual, checked by the editor)', 'The Casio PB-100 sold under the Radio Shack name.', 100000, 'NONE', 'MANUAL');
 INSERT INTO machine_peripheral (machine_id, kind, provided, evidence, notes) VALUES (2, 'CASSETTE', 'EXPANSION', 'MANUAL', 'FA-3 cassette interface (option), selected by the CE2 line of the expansion port; a tape command that gets no answer gives ERR 9. [4]');
 INSERT INTO machine_peripheral (machine_id, kind, provided, evidence, notes) VALUES (2, 'PRINTER', 'EXPANSION', 'MANUAL', 'Mini printer (option); MODE 7 switches printing on. The data to print pass through the RAM locations $0132-$0133. [4]');
 INSERT INTO machine_peripheral (machine_id, kind, provided, evidence, notes) VALUES (100002, 'CASSETTE', 'EXPANSION', 'MANUAL', 'FA-3 cassette interface (option), as in the PB-100 manual. [12]');
@@ -1497,6 +1497,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000003, 100001, 1000001, 2, 'OPTIONAL', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (1000004, 100001, 1000003, 1, 'PARAMETER', 0, NULL, 100001, 100014);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 100001, id, 'FULL', NULL, 'INFERRED' FROM action WHERE code = 'PROG_RUN';
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (100001, NULL, NULL, 'ARGUMENT', 'ADD', 'Line number outside 1-9999.', 0, 1, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (100001, 100001, 1, 'Run from a line', 'Runs the program of the current area from line 30.', 'RUN 30', NULL, 0, 'INFERRED');
 
 -- LIST (COMMAND)
@@ -1516,13 +1517,16 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (1000010, 100003, 1000009, 1, 'KEYWORD', 0, NULL, 100016);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (1000011, 100003, 1000009, 2, 'LITERAL', 0, 'All program areas P0-P9', 'A');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 100003, id, 'FULL', 'All areas, and the variables too', 'INFERRED' FROM action WHERE code = 'PROG_LIST';
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (100002, 100002, NULL, 'ARGUMENT', 'ADD', 'Line number outside 1-9999.', 0, 1, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (100002, 100002, 1, 'List from a line', 'Lists the current program one line at a time, starting from line 20.', 'LIST 20', NULL, 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (100002, 100003, 2, 'List everything', 'Lists all programs P0-P9 and the contents of the memories.', 'LIST A', NULL, 0, 'INFERRED');
 
 -- CLEAR (COMMAND)
 INSERT INTO entry (id, layer_id, name, category_id, description, notes, usage_mode, no_errors, evidence) VALUES (100003, 2, 'CLEAR', 1, 'Erases the program of the current area, or (CLEAR A) the programs of all areas P0-P9.', 'The `A` of the "all areas" form is the letter A, not a keyword: it has no token of its own (the token tables of bas2fx70 have only LIST, CLEAR, SAVE and LOAD). [5] Ln. 35-77
 
-In a program: not known on the real machine. In the PokecomGO2 simulator CLEAR in a program clears the variables like VAC (a comment of its author in the source). [9]', 'DIRECT', 0, 'MANUAL');
+In a program: not known on the real machine. In the PokecomGO2 simulator (source [9]) CLEAR in a program clears the variables like VAC (a comment of its author in the source).
+
+No error is known: it has no argument and the list of errors gives no cause for it. [12] p. 61', 'DIRECT', 1, 'MANUAL');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (100004, 100003, 1, 'Current area', NULL, 'CLEAR', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (1000012, 100004, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (1000013, 100004, 1000012, 1, 'KEYWORD', 0, NULL, 100018);
@@ -2750,9 +2754,6 @@ INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('entry
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('entry', 100004, 100009);
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('entry', 100005, 100007);
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('entry', 100007, 100009);
-INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('entry', 100020, 100001);
-INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('entry', 100020, 100002);
-INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('entry', 100020, 100003);
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('entry', 100022, 100007);
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('entry', 100047, 100009);
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('machine', 2, 100004);

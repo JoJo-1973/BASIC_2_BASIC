@@ -1,0 +1,12 @@
+old t174
+run
+
+
+T174    00:10   DEC 30, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

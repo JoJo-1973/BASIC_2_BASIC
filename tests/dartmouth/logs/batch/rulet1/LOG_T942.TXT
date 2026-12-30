@@ -1,0 +1,13 @@
+OLD T942
+RUN
+
+
+T942    03:22   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+  
+  
+TIME   0 SECS.
+

@@ -69,6 +69,10 @@ Outside `data/` because `rebuild_all.py` runs every `data/*.py`.
 
 | Folder / file | Contents | Owner |
 |---|---|---|
+| `tools/music_table.py` | table of the best approximations of the equal temperament (A4 = 440 Hz) from `musical_note_rule`, and check of the stored rows; owner Organizzazione |
+| `tools/verify.py`, `data/verified.csv` | applies at build the rows verified by the user (`add TABLE KEY...`, `list`, `check`); stale rows reported, not applied; owner Organizzazione (D-0528) |
+| `tools/ceiling.py` | creates at build the views of the ceiling of the evidence (`v_fact_ceiling`, `v_above_ceiling`, per dialect `v_fact_ceiling_dialect`, `v_above_ceiling_dialect`); owner Organizzazione (`docs/schema/evidence-ceiling.md`) |
+| `progress.py`, `history/progress_history.csv` | counts of the Progress page (rule A75) and the snapshot appended at every build of the real database (flag `--no-snapshot`); owner Interfaccia |
 | `tools/gap_by_owner.py`, `tools/tested_check.py` | rows of `v_fact_source_gap` by owner; monitor of the evidence TESTED and verified (nothing TESTED for machines without a reference emulator); owner Organizzazione |
 | `tools/sources_check.py` | read-only check of the register `source` (no title, kind NULL, WEB with no url, sources no row points to); owner Organizzazione |
 | `tools/unicode/` | `unicode_tables.py` (names and tables, read by the generators), `x_tables.py`, `pua_registry.py`, `classify_<machine>.py` (classification of the glyphs) | chat Unicode |

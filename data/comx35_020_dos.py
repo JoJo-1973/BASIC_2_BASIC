@@ -126,7 +126,7 @@ ARRAYS = R(C(P("string_array", "DOS_STR_ARRAY"), P("numeric_array", "DOS_NUM_ARR
 PAR = dict(
     drive=dict(descr="1 or 2; default 1 (the drive that holds the system disk at boot)."),
     filename=dict(descr="Name of the file or program."),
-    work=dict(descr="Work number of the text file, 1 to 6 (the manual's text says six files can be open)."),
+    work=dict(descr="Work number of the text file, 1 to 6; the manual's text says six files can be open."),
     sadr=dict(descr="Starting address of the program or block (hexadecimal, `@hhhh`)."),
     eadr=dict(descr="Ending address of the program or block (hexadecimal, `@hhhh`)."),
     old_name=dict(descr="Name the file has now."), new_name=dict(descr="New name of the file."),

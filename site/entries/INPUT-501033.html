@@ -6,8 +6,8 @@
 <title>INPUT · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798539537">
-<script src="../static/theme.js?v=1798539537"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798672471">
+<script src="../static/theme.js?v=1798672471"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -132,8 +132,7 @@
 
 <h2>Equivalents in other dialects</h2>
 <h3 class="eq-form">Numeric variables</h3>  <div class="action">
-    <p><a href="../actions.html#IO_INPUT" class="action-code">IO_INPUT</a> Read values from the keyboard
-</p>
+    <p><a href="../actions.html#IO_INPUT" class="action-code">IO_INPUT</a> Read values from the keyboard <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></p>
     <table class="eq-table">
       <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
       <tbody>
@@ -153,8 +152,7 @@
     </table>
   </div>
 <h3 class="eq-form">String variable</h3>  <div class="action">
-    <p><a href="../actions.html#IO_INPUT" class="action-code">IO_INPUT</a> Read values from the keyboard
-</p>
+    <p><a href="../actions.html#IO_INPUT" class="action-code">IO_INPUT</a> Read values from the keyboard <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></p>
     <table class="eq-table">
       <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
       <tbody>
@@ -194,16 +192,16 @@
       <td><span class="tag">Numeric variables</span> INPUT executed directly. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>19</td>
       <td><code>ERR CODE 19</code></td>
-      <td><span class="tag">Numeric variables</span> Syntax error in INPUT. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric variables</span> Syntax error in READ or INPUT <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>19</td>
       <td><code>ERR CODE 19</code></td>
-      <td><span class="tag">Numeric variables</span> Syntax error in READ or INPUT <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
-  <tr><td>33</td>
-      <td><code>ERR CODE 33</code></td>
-      <td><span class="tag">String variable</span> No such string found in the INPUT statement. Not raised by an empty answer to <code>INPUT A$</code>: it is accepted and LEN gives 0 (on Emma 02). <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+      <td><span class="tag">Numeric variables</span> Syntax error in INPUT. <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   <tr><td>33</td>
       <td><code>ERR CODE 33</code></td>
       <td><span class="tag">String variable</span> No such STRING found in INPUT statement <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
+  <tr><td>33</td>
+      <td><code>ERR CODE 33</code></td>
+      <td><span class="tag">String variable</span> No such string found in the INPUT statement. Not raised by an empty answer to <code>INPUT A$</code>: it is accepted and LEN gives 0 (on Emma 02). <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td></tr>
   </tbody>
 </table>
 <h2>Tables</h2>
@@ -228,7 +226,16 @@
 <pre class="dialogue"><code class="typed">RUN</code>
 <samp class="answer">prints the prompt ? and waits for input Case C1419.</samp></pre><figcaption>Waits for a number and prints it back; on the Emma 02 the answer 7 shows ?7 and then 7.</figcaption>
 </figure>
-<h3 class="ex-form">String variable</h3><p><span class="tag warning">no example</span></p>
+<h3 class="ex-form">String variable</h3><figure class="example">
+  <h4>Input a string <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing">10 <b class="kw">INPUT</b> &quot;NAME&quot; A$
+20 <b class="kw">PRINT</b> A$
+<b class="kw">RUN</b></pre>
+<pre class="dialogue"><code class="typed">RUN</code>
+<samp class="answer">The name typed is printed back.</samp></pre><figcaption>Input a string.</figcaption>
+</figure>
+
 
 <h2>Sources</h2>
 <table class="eq-table entry-sources">
@@ -275,11 +282,11 @@
 </nav>
 
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798539537"></script>
-<script src="../static/evidence.js?v=1798539537"></script>
-<script src="../static/search_index.js?v=1798539537"></script>
-<script src="../static/search.js?v=1798539537"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a> · <a href="../progress.html">Progress</a></footer>
+<script src="../static/evidence_defs.js?v=1798672471"></script>
+<script src="../static/evidence.js?v=1798672471"></script>
+<script src="../static/search_index.js?v=1798672471"></script>
+<script src="../static/search.js?v=1798672471"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

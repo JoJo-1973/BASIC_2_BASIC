@@ -1,0 +1,19 @@
+main window: 48300206 class=XPWindowClass text=[DTSS (1965)] rect=-8,-31,769,469 visible=True
+menu:
+[0] File: (10002) Print | (10003) Quit |
+
+  child: 6301232 class=Static text=[User Yellow Teletype Paper] rect=200,30,600,50 visible=True
+  child: 5448898 class=XPWindowClass text=[] rect=59,59,705,452 visible=True
+  child: 10691958 class=ScrollBar text=[] rect=704,60,720,450 visible=True
+Print command posted: True
+window after Print: 6039032 class=#32770 text=[True BASIC Gold Edition] rect=140,144,626,365 visible=True
+    child: 13641238 class=Static text=[File name:] rect=159,192,607,214 visible=True
+    child: 8922704 class=Button text=[Printer] rect=259,312,331,338 visible=True
+    child: 7480768 class=Button text=[File] rect=347,312,419,338 visible=True
+    child: 8267372 class=Button text=[Cancel] rect=435,312,507,338 visible=True
+    child: 16131722 class=Static text=[ ] rect=159,240,263,262 visible=True
+    child: 20784802 class=Edit text=[] rect=279,238,607,266 visible=True
+window after Print: 48300206 class=XPWindowClass text=[DTSS (1965)] rect=-8,-31,769,469 visible=True
+    child: 6301232 class=Static text=[User Yellow Teletype Paper] rect=200,30,600,50 visible=True
+    child: 5448898 class=XPWindowClass text=[] rect=59,59,705,452 visible=True
+    child: 10691958 class=ScrollBar text=[] rect=704,60,720,450 visible=True

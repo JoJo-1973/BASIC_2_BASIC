@@ -1,0 +1,4170 @@
+old t131
+run
+
+
+T131    23:50   DEC 29, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+
+old t132
+run
+
+
+T132    23:53   DEC 29, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t133
+run
+
+
+T133    23:55   DEC 29, 2026
+
+
+UNDEFINED NUMBER  30
+  
+  
+TIME   0 SECS.
+
+
+old t134
+run
+
+
+T134    23:56   DEC 29, 2026
+
+
+UNDEFINED NUMBER  30
+  
+  
+TIME   0 SECS.
+
+
+old t135
+run
+
+
+T135    23:56   DEC 29, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t136
+run
+
+
+T136    23:56   DEC 29, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t137
+run
+
+
+T137    23:56   DEC 29, 2026
+
+ 75    20    5     93    6     23    87    7     59    94    35  
+ 84    27    31    51    36    25    55    65    96     
+  
+TIME   0 SECS.
+
+
+old t138
+run
+
+
+T138    23:57   DEC 29, 2026
+
+ .746478
+ .196324
+ 4.12519 E-2  
+ .92387 
+ 5.02632 E-2  
+  
+  
+TIME   0 SECS.
+
+
+old t139
+run
+
+
+T139    23:57   DEC 29, 2026
+
+ .746478
+ .196324
+  
+  
+TIME   0 SECS.
+
+
+old t140
+run
+
+
+T140    23:57   DEC 29, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+old t141
+run
+
+
+T141    23:58   DEC 29, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+old t142
+run
+
+
+T142    23:58   DEC 29, 2026
+
+ .000001
+ 9.99999 E-2  
+  
+  
+TIME   0 SECS.
+
+
+old t143
+run
+
+
+T143    23:58   DEC 29, 2026
+
+ 1.00000 E-7  
+  
+  
+TIME   0 SECS.
+
+
+old t144
+run
+
+
+T144    23:58   DEC 29, 2026
+
+ .333333
+ 3.14286
+ 3.14159
+  
+  
+TIME   0 SECS.
+
+
+old t145
+run
+
+
+T145    23:59   DEC 29, 2026
+
+ 1.00000 E 6  
+ 999999.
+  
+  
+TIME   0 SECS.
+
+
+old t146
+run
+
+
+T146    23:59   DEC 29, 2026
+
+ 123457.
+ 100000.
+  
+  
+TIME   0 SECS.
+
+
+old t147
+run
+
+
+T147    23:59   DEC 29, 2026
+
+ 9.99999 E-2  
+  
+  
+TIME   0 SECS.
+
+
+old t148
+run
+
+
+T148    00:00   DEC 30, 2026
+
+-45.    
+ 0   
+-.5     
+  
+  
+TIME   0 SECS.
+
+
+old t149
+run
+
+
+T149    00:00   DEC 30, 2026
+
+ 1000000   
+  
+  
+TIME   0 SECS.
+
+
+old t150
+run
+
+
+T150    00:00   DEC 30, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+old t151
+run
+
+
+T151    00:01   DEC 30, 2026
+
+ 1              2              3              4              5   
+ 6   
+  
+  
+TIME   0 SECS.
+
+
+old t152
+run
+
+
+T152    00:01   DEC 30, 2026
+
+
+SQUARE ROOT OF NEGATIVE NUMBER IN  10     
+ 2   
+ 2   
+  
+  
+TIME   0 SECS.
+
+
+old t153
+run
+
+
+T153    00:01   DEC 30, 2026
+
+
+LOG OF NEGATIVE NUMBER IN  10     
+ .693147
+ .693147
+  
+  
+TIME   0 SECS.
+
+
+old t154
+run
+
+
+T154    00:01   DEC 30, 2026
+
+-7   
+ 7   
+ 0   
+  
+  
+TIME   0 SECS.
+
+
+old t155
+run
+
+
+T155    00:02   DEC 30, 2026
+
+ 1   
+ 0   
+  
+  
+TIME   0 SECS.
+
+
+old t156
+run
+
+
+T156    00:02   DEC 30, 2026
+
+
+ZERO TO A NEGATIVE POWER IN  30     
+ 5.78960 E 76 
+ 2   
+  
+  
+TIME   0 SECS.
+
+
+old t157
+run
+
+
+T157    00:02   DEC 30, 2026
+
+-8   
+ 4   
+  
+  
+TIME   0 SECS.
+
+
+old t158
+run
+
+
+T158    00:03   DEC 30, 2026
+
+
+ABSOLUTE VALUE RAISED TO POWER IN  30     
+ 1.41421
+ 1.41421
+  
+  
+TIME   0 SECS.
+
+
+old t159
+run
+
+
+T159    00:03   DEC 30, 2026
+
+ .25    
+  
+  
+TIME   0 SECS.
+
+
+old t160
+run
+
+
+T160    00:03   DEC 30, 2026
+
+ 1   
+ 0   
+ 5   
+ 2   
+  
+  
+TIME   0 SECS.
+
+
+old t161
+run
+
+
+T161    00:03   DEC 30, 2026
+
+ 0   
+ 1.65164 E 38 
+ 4.48961 E 38 
+ 8.19401 E-40 
+  
+  
+TIME   0 SECS.
+
+
+old t162
+run
+
+
+T162    00:04   DEC 30, 2026
+
+ 1.73205
+  
+  
+TIME   0 SECS.
+
+
+old t163
+run
+
+
+T163    00:04   DEC 30, 2026
+
+ 3.14159
+ .841471
+ .540302
+ 1.     
+  
+  
+TIME   0 SECS.
+
+
+old t164
+run
+
+
+T164    00:04   DEC 30, 2026
+
+ 1.00000 E 38 
+ 1.00000 E 39 
+ 1.00000 E 40 
+  
+  
+TIME   0 SECS.
+
+
+old t165
+run
+
+
+T165    00:05   DEC 30, 2026
+
+ 1.00000 E 39 
+  
+  
+TIME   0 SECS.
+
+
+old t166
+run
+
+
+T166    00:05   DEC 30, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t167
+run
+
+
+T167    00:05   DEC 30, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t168
+run
+
+
+T168    00:08   DEC 30, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t169
+run
+
+
+T169    00:09   DEC 30, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t170
+run
+
+
+T170    00:09   DEC 30, 2026
+
+FINE  
+  
+  
+TIME   0 SECS.
+
+
+old t171
+run
+
+
+T171    00:09   DEC 30, 2026
+
+  
+  
+TIME   0 SECS.
+
+
+old t172
+run
+
+
+T172    00:10   DEC 30, 2026
+
+
+TOO  MANY  LOOPS     IN 530
+NOT MATCHED WITH FOR IN 540
+  
+  
+TIME   0 SECS.
+
+
+old t173
+run
+
+
+T173    00:10   DEC 30, 2026
+
+
+ILLEGAL CONSTANT     IN 30 
+NO DATA             
+  
+  
+TIME   0 SECS.
+
+
+old t174
+run
+
+
+T174    00:10   DEC 30, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+
+old t175
+run
+
+
+T175    00:10   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+
+
+old t176
+run
+
+
+T176    00:11   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   0 SECS.
+
+
+old t177
+run
+
+
+T177    00:11   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+
+
+old t178
+run
+
+
+T178    00:11   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+
+
+old t179
+run
+
+
+T179    00:12   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+
+
+old t180
+run
+
+
+T180    00:12   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t181
+run
+
+
+T181    00:12   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t182
+run
+
+
+T182    00:12   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t183
+run
+
+
+T183    00:13   DEC 30, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+
+old t184
+run
+
+
+T184    00:13   DEC 30, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+
+old t185
+run
+
+
+T185    00:13   DEC 30, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+
+
+old t186
+run
+
+
+T186    00:13   DEC 30, 2026
+
+ 999999999 
+  
+  
+TIME   0 SECS.
+
+
+old t187
+run
+
+
+T187    00:14   DEC 30, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+old t188
+run
+
+
+T188    00:14   DEC 30, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+old t189
+run
+
+
+T189    00:15   DEC 30, 2026
+
+ 1   
+ 2   
+ 3   
+ 4   
+ 5   
+ 6   
+ 7   
+ 8   
+ 9   
+ 10  
+ 11  
+ 12  
+ 13  
+ 14  
+ 15  
+ 16  
+ 17  
+ 18  
+ 19  
+ 20  
+ 21  
+ 22  
+ 23  
+ 24  
+ 25  
+ 26  
+ 27  
+ 28  
+ 29  
+ 30  
+  
+  
+TIME   0 SECS.
+
+
+old t190
+run
+
+
+T190    00:15   DEC 30, 2026
+
+ 1   
+ 2   
+ 3   
+ 4   
+ 5   
+ 6   
+ 7   
+ 8   
+ 9   
+ 10  
+ 11  
+ 12  
+ 13  
+ 14  
+ 15  
+ 16  
+ 17  
+ 18  
+ 19  
+ 20  
+ 21  
+ 22  
+ 23  
+ 24  
+ 25  
+ 26  
+ 27  
+ 28  
+ 29  
+ 30  
+ 31  
+ 32  
+ 33  
+ 34  
+ 35  
+ 36  
+ 37  
+ 38  
+ 39  
+ 40  
+ 41  
+ 42  
+ 43  
+ 44  
+ 45  
+ 46  
+ 47  
+ 48  
+ 49  
+ 50  
+  
+  
+TIME   0 SECS.
+
+
+old t191
+run
+
+
+T191    00:15   DEC 30, 2026
+
+ 1   
+ 2   
+ 3   
+ 4   
+ 5   
+ 6   
+ 7   
+ 8   
+ 9   
+ 10  
+ 11  
+ 12  
+ 13  
+ 14  
+ 15  
+ 16  
+ 17  
+ 18  
+ 19  
+ 20  
+ 21  
+ 22  
+ 23  
+ 24  
+ 25  
+ 26  
+ 27  
+ 28  
+ 29  
+ 30  
+ 31  
+ 32  
+ 33  
+ 34  
+ 35  
+ 36  
+ 37  
+ 38  
+ 39  
+ 40  
+ 41  
+ 42  
+ 43  
+ 44  
+ 45  
+ 46  
+ 47  
+ 48  
+ 49  
+ 50  
+ 51  
+ 52  
+ 53  
+ 54  
+ 55  
+ 56  
+ 57  
+ 58  
+ 59  
+ 60  
+  
+  
+TIME   1 SECS.
+
+
+old t192
+run
+
+
+T192    00:16   DEC 30, 2026
+
+ 1   
+ 2   
+ 3   
+ 4   
+ 5   
+ 6   
+ 7   
+ 8   
+ 9   
+ 10  
+ 11  
+ 12  
+ 13  
+ 14  
+ 15  
+ 16  
+ 17  
+ 18  
+ 19  
+ 20  
+ 21  
+ 22  
+ 23  
+ 24  
+ 25  
+ 26  
+ 27  
+ 28  
+ 29  
+ 30  
+ 31  
+ 32  
+ 33  
+ 34  
+ 35  
+ 36  
+ 37  
+ 38  
+ 39  
+ 40  
+ 41  
+ 42  
+ 43  
+ 44  
+ 45  
+ 46  
+ 47  
+ 48  
+ 49  
+ 50  
+ 51  
+ 52  
+ 53  
+ 54  
+ 55  
+ 56  
+ 57  
+ 58  
+ 59  
+ 60  
+ 61  
+ 62  
+ 63  
+ 64  
+ 65  
+ 66  
+ 67  
+ 68  
+ 69  
+ 70  
+  
+  
+TIME   1 SECS.
+
+
+old t193
+run
+
+
+T193    00:16   DEC 30, 2026
+
+ 1   
+ 2   
+ 3   
+ 4   
+ 5   
+ 6   
+ 7   
+ 8   
+ 9   
+ 10  
+ 11  
+ 12  
+ 13  
+ 14  
+ 15  
+ 16  
+ 17  
+ 18  
+ 19  
+ 20  
+ 21  
+ 22  
+ 23  
+ 24  
+ 25  
+ 26  
+ 27  
+ 28  
+ 29  
+ 30  
+ 31  
+ 32  
+ 33  
+ 34  
+ 35  
+ 36  
+ 37  
+ 38  
+ 39  
+ 40  
+ 41  
+ 42  
+ 43  
+ 44  
+ 45  
+ 46  
+ 47  
+ 48  
+ 49  
+ 50  
+ 51  
+ 52  
+ 53  
+ 54  
+ 55  
+ 56  
+ 57  
+ 58  
+ 59  
+ 60  
+ 61  
+ 62  
+ 63  
+ 64  
+ 65  
+ 66  
+ 67  
+ 68  
+ 69  
+ 70  
+ 71  
+ 72  
+ 73  
+ 74  
+ 75  
+  
+  
+TIME   1 SECS.
+
+
+old t194
+run
+
+
+T194    00:16   DEC 30, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t195
+run
+
+
+T195    00:16   DEC 30, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t196
+run
+
+
+T196    00:17   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+
+
+old t197
+run
+
+
+T197    00:17   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+
+
+old t198
+
+PROGRAM NOT SAVED--T198
+run
+
+
+T198    00:17   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+
+
+old t199
+run
+
+
+T199    00:17   DEC 30, 2026
+
+ 0   
+  
+  
+TIME   0 SECS.
+
+
+old t200
+run
+
+
+T200    00:18   DEC 30, 2026
+
+ 0   
+  
+  
+TIME   0 SECS.
+
+
+old t201
+run
+
+
+T201    00:18   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t202
+run
+
+
+T202    00:18   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t203
+run
+
+
+T203    00:19   DEC 30, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t204
+run
+
+
+T204    00:19   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t205
+run
+
+
+T205    00:19   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t206
+run
+
+
+T206    00:19   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t207
+run
+
+
+T207    00:20   DEC 30, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t208
+run
+
+
+T208    00:20   DEC 30, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   1 SECS.
+
+
+old t209
+run
+
+
+T209    00:20   DEC 30, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   1 SECS.
+
+
+old t210
+run
+
+
+T210    00:21   DEC 30, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   1 SECS.
+
+
+old t211
+run
+
+
+T211    00:21   DEC 30, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   1 SECS.
+
+
+old t212
+run
+
+
+T212    00:21   DEC 30, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   1 SECS.
+
+
+old t213
+run
+
+
+T213    00:22   DEC 30, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   1 SECS.
+
+
+old t214
+run
+
+
+T214    00:22   DEC 30, 2026
+
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+ 1   
+  
+  
+TIME   1 SECS.
+
+
+old t215
+run
+
+
+T215    00:22   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   0 SECS.
+
+
+old t216
+run
+
+
+T216    00:23   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   0 SECS.
+
+
+old t217
+run
+
+
+T217    00:23   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t218
+run
+
+
+T218    00:23   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t219
+run
+
+
+T219    00:23   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t220
+run
+
+
+T220    00:24   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t221
+run
+
+
+T221    00:24   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t222
+run
+
+
+T222    00:24   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t223
+run
+
+
+T223    00:24   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t224
+run
+
+
+T224    00:25   DEC 30, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t225
+run
+
+
+T225    00:25   DEC 30, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t226
+run
+
+
+T226    00:25   DEC 30, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t227
+run
+
+
+T227    00:26   DEC 30, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+
+old t228
+run
+
+
+T228    00:26   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t229
+run
+
+
+T229    00:26   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t230
+run
+
+
+T230    00:26   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t231
+run
+
+
+T231    00:27   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t232
+run
+
+
+T232    00:27   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+
+
+old t233
+run
+
+
+T233    00:27   DEC 30, 2026
+
+ 0   
+  
+  
+TIME   0 SECS.
+
+
+old t234
+run
+
+
+T234    00:27   DEC 30, 2026
+
+ 0   
+  
+  
+TIME   0 SECS.
+
+
+old t235
+run
+
+
+T235    00:28   DEC 30, 2026
+
+ 0   
+  
+  
+TIME   0 SECS.
+
+
+old t236
+run
+
+
+T236    00:28   DEC 30, 2026
+
+ 0   
+  
+  
+TIME   0 SECS.
+
+

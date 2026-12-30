@@ -1,0 +1,5 @@
+10 DIM A(10)
+20 LET A$ = "A"
+30 CHANGE A$ TO A
+40 PRINT A(0); A(1)
+50 END

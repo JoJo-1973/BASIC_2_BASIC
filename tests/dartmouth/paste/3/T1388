@@ -1,0 +1,4 @@
+10 LET X = 5
+20 DEF FNB(Y) = Y + X
+30 PRINT FNB(1)
+40 END

@@ -1,0 +1,23 @@
+OLD T917
+RUN
+
+
+T917    03:16   DEC 30, 2026
+
+ 0   
+ .693147
+
+LOG OF ZERO IN  60     
+-5.78960 E 76 
+
+LOG OF NEGATIVE NUMBER IN  80     
+ 0   
+ 87.4982
+-87.4982
+-89.8008
+ 89.8008
+-.693147
+  
+  
+TIME   0 SECS.
+

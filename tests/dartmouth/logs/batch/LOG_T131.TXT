@@ -1,0 +1,13 @@
+old t131
+run
+
+
+T131    23:50   DEC 29, 2026
+
+
+DIMENSION TOO LARGE  IN 10 
+CUT PROGRAM OR DIMS.
+  
+  
+TIME   0 SECS.
+

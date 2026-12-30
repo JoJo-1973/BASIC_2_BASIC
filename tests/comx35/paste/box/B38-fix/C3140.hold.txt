@@ -1,0 +1,1 @@
+The script loads pl80.bin and types RUN. Close any window over the desktop first (for example Windows Security). If RUN arrived as UN, type RUN and Enter. The control is yours: take the screenshot of the plotter result yourself (A, B, reverse line feed, C), then press Enter here.

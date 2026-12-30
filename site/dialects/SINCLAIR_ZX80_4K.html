@@ -6,8 +6,8 @@
 <title>Sinclair ZX80 BASIC (4K) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798539537">
-<script src="../static/theme.js?v=1798539537"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798672471">
+<script src="../static/theme.js?v=1798672471"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -54,8 +54,8 @@
 <div class="bar-group"><span class="bar-label">Codes</span><a href="#characters" data-panel>Character codes</a><a href="#screens" data-panel>Screen codes</a><a href="#keys" data-panel>Keyboard codes</a><a href="#tokens" data-panel>Token codes</a></div>
 <div class="bar-group"><span class="bar-label">Memory</span><a href="#program" data-panel>Program in memory</a><a href="#varmem" data-panel>Variables in memory</a><a href="#control" data-panel>Structures in memory</a></div>
 <div class="bar-group"><span class="bar-label">Optional</span>
-<a class="optional" href="#procedures" data-panel>Procedures <small>1</small></a></div>  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="../dialects/SINCLAIR_ZX80_4K-diagnostics.html" title="What is incomplete or not proven">Diagnostics <small>463</small></a></div>
+<a class="optional" href="#procedures" data-panel>Procedures <small>1</small></a></div>  <div class="bar-group">
+  <a class="diagnostics" href="../dialects/SINCLAIR_ZX80_4K-diagnostics.html" title="What is missing, to verify or inconsistent">Gaps <small>70</small></a></div>
 </nav>
 
 <section class="lineage-block">
@@ -377,7 +377,7 @@
 <table class="layer-table">
   <thead><tr><th></th><th>Layer</th><th>Presence</th><th>Producer</th><th>Developers</th><th>Year</th><th>Entries</th><th>Notes</th></tr></thead>
   <tbody><tr><td class="n">1</td>
-    <td>Sinclair ZX80 BASIC (4K) <small>core</small><br><code>ZX80_4K_core</code></td>
+    <td>Sinclair ZX80 BASIC (4K) <small>core</small> <br><code>ZX80_4K_core</code></td>
     <td>Always</td>
 <td><a href="../lineage/party-O-SCIENCE-OF-CAMBRIDGE-LTD.html">Science of Cambridge Ltd</a></td><td><a href="../lineage/party-P-JOHN-GRANT.html">John Grant</a>, <a href="../lineage/party-O-NINE-TILES.html">Nine Tiles</a></td>
     <td>1980</td>
@@ -390,151 +390,152 @@
 <dialog class="panel" id="keywords" aria-labelledby="keywords-title">
   <header><h2 id="keywords-title">Keywords</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">48 keywords, 8 without a token.</p>
-<table class="keywords">
+<p class="ev-summary"><span class="evm" data-ev="M">M</span> 47<span class="sep">&middot;</span><span class="evm" data-ev="I">I</span> 1<span class="sep">|</span>verified 0 of 48 (0 %)</p>
+<table class="keywords" data-root="../">
   <thead><tr><th>Keyword</th><th>Typed as</th><th>Token</th>    <th>Used in</th><th>Notes</th></tr></thead>
   <tbody>
-  <tr><td><span class="kw">&#34;</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "I", "k": "\"", "l": "Sinclair ZX80 BASIC (4K)", "n": "String delimiter. A typed quote is stored in the program as $01 (on an emulator: 10 PRINT \"ABC\" is stored as $00 $0A $F4 $01 $26 $27 $28 $01 $76), although the token table of the manual lists $D4. $01 is not printable; the printable quote is code $D4.", "t": ["$01"]}'><td><span class="kw">&#34;</span> <span class="evm" data-ev="I">I</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>Y</kbd></a></td><td class="tokens"><code>$01</code></td><td></td>
 <td>String delimiter. A typed quote is stored in the program as $01 (on an emulator: 10 PRINT "ABC" is stored as $00 $0A $F4 $01 $26 $27 $28 $01 $76), although the token table of the manual lists $D4. $01 is not printable; the printable quote is code $D4.</td></tr>
-  <tr><td><span class="kw">(</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "(", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$DA"], "u": [{"n": "DIM", "r": "", "u": "entries/DIM-17.html"}, {"n": "ABS", "r": "", "u": "entries/ABS-23.html"}, {"n": "CHR$", "r": "", "u": "entries/CHRS-24.html"}, {"n": "CODE", "r": "", "u": "entries/CODE-25.html"}, {"n": "PEEK", "r": "", "u": "entries/PEEK-26.html"}, {"n": "RND", "r": "", "u": "entries/RND-27.html"}, {"n": "STR$", "r": "", "u": "entries/STRS-28.html"}, {"n": "TL$", "r": "", "u": "entries/TLS-29.html"}, {"n": "USR", "r": "", "u": "entries/USR-30.html"}]}'><td><span class="kw">(</span> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>I</kbd></a></td><td class="tokens"><code>$DA</code></td><td><a href="../entries/DIM-17.html">DIM</a><br><a href="../entries/ABS-23.html">ABS</a><br><a href="../entries/CHRS-24.html">CHR$</a><br><a href="../entries/CODE-25.html">CODE</a><br><a href="../entries/PEEK-26.html">PEEK</a><br><a href="../entries/RND-27.html">RND</a><br><a href="../entries/STRS-28.html">STR$</a><br><a href="../entries/TLS-29.html">TL$</a><br><a href="../entries/USR-30.html">USR</a></td>
 <td></td></tr>
-  <tr><td><span class="kw">)</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": ")", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$D9"], "u": [{"n": "DIM", "r": "", "u": "entries/DIM-17.html"}, {"n": "ABS", "r": "", "u": "entries/ABS-23.html"}, {"n": "CHR$", "r": "", "u": "entries/CHRS-24.html"}, {"n": "CODE", "r": "", "u": "entries/CODE-25.html"}, {"n": "PEEK", "r": "", "u": "entries/PEEK-26.html"}, {"n": "RND", "r": "", "u": "entries/RND-27.html"}, {"n": "STR$", "r": "", "u": "entries/STRS-28.html"}, {"n": "TL$", "r": "", "u": "entries/TLS-29.html"}, {"n": "USR", "r": "", "u": "entries/USR-30.html"}]}'><td><span class="kw">)</span> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>O</kbd></a></td><td class="tokens"><code>$D9</code></td><td><a href="../entries/DIM-17.html">DIM</a><br><a href="../entries/ABS-23.html">ABS</a><br><a href="../entries/CHRS-24.html">CHR$</a><br><a href="../entries/CODE-25.html">CODE</a><br><a href="../entries/PEEK-26.html">PEEK</a><br><a href="../entries/RND-27.html">RND</a><br><a href="../entries/STRS-28.html">STR$</a><br><a href="../entries/TLS-29.html">TL$</a><br><a href="../entries/USR-30.html">USR</a></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/star-33.html">*</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "*", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$DE"]}'><td><a class="kw" href="../entries/star-33.html">*</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>P</kbd></a></td><td class="tokens"><code>$DE</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/star-star-31.html">**</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "**", "l": "Sinclair ZX80 BASIC (4K)", "n": "Multi-character operator reduced to a single code.", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$E2"]}'><td><a class="kw" href="../entries/star-star-31.html">**</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>H</kbd></a></td><td class="tokens"><code>$E2</code></td><td></td>
 <td>Multi-character operator reduced to a single code.</td></tr>
-  <tr><td><a class="kw" href="../entries/plus-35.html">+</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "+", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$DD"]}'><td><a class="kw" href="../entries/plus-35.html">+</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>K</kbd></a></td><td class="tokens"><code>$DD</code></td><td></td>
 <td></td></tr>
-  <tr><td><span class="kw">,</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": ",", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$D8"], "u": [{"n": "POKE", "r": "", "u": "entries/POKE-20.html"}, {"n": "PRINT", "r": "", "u": "entries/PRINT-8.html"}]}'><td><span class="kw">,</span> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>.</kbd></a></td><td class="tokens"><code>$D8</code></td><td><a href="../entries/POKE-20.html">POKE</a><br><a href="../entries/PRINT-8.html">PRINT</a></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/minus-32.html">-</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "-", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$DC"]}'><td><a class="kw" href="../entries/minus-32.html">-</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>J</kbd></a></td><td class="tokens"><code>$DC</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/slash-34.html">/</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "/", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$DF"]}'><td><a class="kw" href="../entries/slash-34.html">/</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>V</kbd></a></td><td class="tokens"><code>$DF</code></td><td></td>
 <td></td></tr>
-  <tr><td><span class="kw">;</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": ";", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$D7"], "u": [{"n": "PRINT", "r": "", "u": "entries/PRINT-8.html"}]}'><td><span class="kw">;</span> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>X</kbd></a></td><td class="tokens"><code>$D7</code></td><td><a href="../entries/PRINT-8.html">PRINT</a></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/lt-38.html">&lt;</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "\u003c", "l": "Sinclair ZX80 BASIC (4K)", "n": "The printed table lists the two codes swapped. [1] App. II", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$E5"]}'><td><a class="kw" href="../entries/lt-38.html">&lt;</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>N</kbd></a></td><td class="tokens"><code>$E5</code></td><td></td>
 <td>The printed table lists the two codes swapped. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>App. II</span></a></td></tr>
-  <tr><td><a class="kw" href="../entries/eq-36.html">=</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "=", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$E3"], "u": [{"n": "FOR...TO", "r": "FOR...NEXT loop: open", "u": "entries/FOR-TO-14.html"}, {"n": "LET", "r": "", "u": "entries/LET-7.html"}]}'><td><a class="kw" href="../entries/eq-36.html">=</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>L</kbd></a></td><td class="tokens"><code>$E3</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small><br><a href="../entries/LET-7.html">LET</a></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/gt-37.html">&gt;</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "\u003e", "l": "Sinclair ZX80 BASIC (4K)", "n": "The printed table lists the two codes swapped. [1] App. II", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$E4"]}'><td><a class="kw" href="../entries/gt-37.html">&gt;</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>M</kbd></a></td><td class="tokens"><code>$E4</code></td><td></td>
 <td>The printed table lists the two codes swapped. <a class="ref" href="../machines/ZX80.html#source-1">[1]<span class="ref-tip"><b>Sinclair ZX80 Operating Manual - A Course in BASIC Programming</b><br>Hugo Davenport · Science of Cambridge Ltd · 1980<br>App. II</span></a></td></tr>
-  <tr><td><a class="kw" href="../entries/ABS-23.html">ABS</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "ABS", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}'><td><a class="kw" href="../entries/ABS-23.html">ABS</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/AND-40.html">AND</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "AND", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$E0"]}'><td><a class="kw" href="../entries/AND-40.html">AND</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>2</kbd></a></td><td class="tokens"><code>$E0</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/CHRS-24.html">CHR$</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "CHR$", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}'><td><a class="kw" href="../entries/CHRS-24.html">CHR$</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/CLEAR-18.html">CLEAR</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "CLEAR", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$FD"]}'><td><a class="kw" href="../entries/CLEAR-18.html">CLEAR</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>X</kbd></a></td><td class="tokens"><code>$FD</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/CLS-19.html">CLS</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "CLS", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$E8"]}'><td><a class="kw" href="../entries/CLS-19.html">CLS</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>C</kbd></a></td><td class="tokens"><code>$E8</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/CODE-25.html">CODE</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "CODE", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}'><td><a class="kw" href="../entries/CODE-25.html">CODE</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/CONTINUE-4.html">CONTINUE</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "CONTINUE", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$F9"]}'><td><a class="kw" href="../entries/CONTINUE-4.html">CONTINUE</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>T</kbd></a></td><td class="tokens"><code>$F9</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/DIM-17.html">DIM</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "DIM", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$E9"]}'><td><a class="kw" href="../entries/DIM-17.html">DIM</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>D</kbd></a></td><td class="tokens"><code>$E9</code></td><td></td>
 <td></td></tr>
-  <tr><td><span class="kw">FOR</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "FOR", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$EB"], "u": [{"n": "FOR...TO", "r": "FOR...NEXT loop: open", "u": "entries/FOR-TO-14.html"}]}'><td><span class="kw">FOR</span> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>F</kbd></a></td><td class="tokens"><code>$EB</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/GO-SUB-12.html">GO SUB</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "GO SUB", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$FB"], "u": [{"n": "GO SUB...RETURN subroutine call", "r": "open"}]}'><td><a class="kw" href="../entries/GO-SUB-12.html">GO SUB</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>V</kbd></a></td><td class="tokens"><code>$FB</code></td><td>GO SUB...RETURN subroutine call <small>(open)</small></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/GO-TO-11.html">GO TO</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "GO TO", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$EC"]}'><td><a class="kw" href="../entries/GO-TO-11.html">GO TO</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>G</kbd></a></td><td class="tokens"><code>$EC</code></td><td></td>
 <td></td></tr>
-  <tr><td><span class="kw">IF</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "IF", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$FA"], "u": [{"n": "IF...THEN", "r": "", "u": "entries/IF-THEN-10.html"}]}'><td><span class="kw">IF</span> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>U</kbd></a></td><td class="tokens"><code>$FA</code></td><td><a href="../entries/IF-THEN-10.html">IF...THEN</a></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/INPUT-9.html">INPUT</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "INPUT", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$EE"]}'><td><a class="kw" href="../entries/INPUT-9.html">INPUT</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>I</kbd></a></td><td class="tokens"><code>$EE</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/LET-7.html">LET</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "LET", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$F0"]}'><td><a class="kw" href="../entries/LET-7.html">LET</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>K</kbd></a></td><td class="tokens"><code>$F0</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/LIST-1.html">LIST</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "LIST", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$E6"]}'><td><a class="kw" href="../entries/LIST-1.html">LIST</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>A</kbd></a></td><td class="tokens"><code>$E6</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/LOAD-6.html">LOAD</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "LOAD", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$FC"]}'><td><a class="kw" href="../entries/LOAD-6.html">LOAD</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>W</kbd></a></td><td class="tokens"><code>$FC</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/NEW-3.html">NEW</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "NEW", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$F6"]}'><td><a class="kw" href="../entries/NEW-3.html">NEW</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>Q</kbd></a></td><td class="tokens"><code>$F6</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/NEXT-15.html">NEXT</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "NEXT", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$F3"], "u": [{"n": "FOR...NEXT loop", "r": "close"}]}'><td><a class="kw" href="../entries/NEXT-15.html">NEXT</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>N</kbd></a></td><td class="tokens"><code>$F3</code></td><td>FOR...NEXT loop <small>(close)</small></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/NOT-39.html">NOT</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "NOT", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$DB"]}'><td><a class="kw" href="../entries/NOT-39.html">NOT</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>1</kbd></a></td><td class="tokens"><code>$DB</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/OR-41.html">OR</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "OR", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$E1"]}'><td><a class="kw" href="../entries/OR-41.html">OR</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>B</kbd></a></td><td class="tokens"><code>$E1</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/PEEK-26.html">PEEK</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "PEEK", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}'><td><a class="kw" href="../entries/PEEK-26.html">PEEK</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/POKE-20.html">POKE</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "POKE", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$ED"]}'><td><a class="kw" href="../entries/POKE-20.html">POKE</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>H</kbd></a></td><td class="tokens"><code>$ED</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/PRINT-8.html">PRINT</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "PRINT", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$F4"]}'><td><a class="kw" href="../entries/PRINT-8.html">PRINT</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>O</kbd></a></td><td class="tokens"><code>$F4</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/RANDOMISE-21.html">RANDOMISE</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "RANDOMISE", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$EF"]}'><td><a class="kw" href="../entries/RANDOMISE-21.html">RANDOMISE</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>J</kbd></a></td><td class="tokens"><code>$EF</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/REM-22.html">REM</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "REM", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$FE"]}'><td><a class="kw" href="../entries/REM-22.html">REM</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>Y</kbd></a></td><td class="tokens"><code>$FE</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/RETURN-13.html">RETURN</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "RETURN", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$E7"], "u": [{"n": "GO SUB...RETURN subroutine call", "r": "close"}]}'><td><a class="kw" href="../entries/RETURN-13.html">RETURN</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>B</kbd></a></td><td class="tokens"><code>$E7</code></td><td>GO SUB...RETURN subroutine call <small>(close)</small></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/RND-27.html">RND</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "RND", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}'><td><a class="kw" href="../entries/RND-27.html">RND</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/RUN-2.html">RUN</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "RUN", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$F7"]}'><td><a class="kw" href="../entries/RUN-2.html">RUN</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>R</kbd></a></td><td class="tokens"><code>$F7</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/SAVE-5.html">SAVE</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "SAVE", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$EA"]}'><td><a class="kw" href="../entries/SAVE-5.html">SAVE</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>E</kbd></a></td><td class="tokens"><code>$EA</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/STOP-16.html">STOP</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "STOP", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$F8"]}'><td><a class="kw" href="../entries/STOP-16.html">STOP</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>S</kbd></a></td><td class="tokens"><code>$F8</code></td><td></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/STRS-28.html">STR$</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "STR$", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}'><td><a class="kw" href="../entries/STRS-28.html">STR$</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
 <td></td></tr>
-  <tr><td><span class="kw">THEN</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "THEN", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$D5"], "u": [{"n": "IF...THEN", "r": "", "u": "entries/IF-THEN-10.html"}]}'><td><span class="kw">THEN</span> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>3</kbd></a></td><td class="tokens"><code>$D5</code></td><td><a href="../entries/IF-THEN-10.html">IF...THEN</a></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/TLS-29.html">TL$</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "TL$", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}'><td><a class="kw" href="../entries/TLS-29.html">TL$</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
 <td></td></tr>
-  <tr><td><span class="kw">TO</span></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "TO", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": ["$D6"], "u": [{"n": "FOR...TO", "r": "FOR...NEXT loop: open", "u": "entries/FOR-TO-14.html"}]}'><td><span class="kw">TO</span> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td><a href="#keys" data-panel><kbd>SHIFT</kbd> + <kbd>4</kbd></a></td><td class="tokens"><code>$D6</code></td><td><a href="../entries/FOR-TO-14.html">FOR...TO</a> <small>(FOR...NEXT loop: open)</small></td>
 <td></td></tr>
-  <tr><td><a class="kw" href="../entries/USR-30.html">USR</a></td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{"e": "M", "k": "USR", "l": "Sinclair ZX80 BASIC (4K)", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}'><td><a class="kw" href="../entries/USR-30.html">USR</a> <span class="evm" data-ev="M">M</span> <span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td>
 <td></td><td class="tokens"><span class="gap">no token</span></td><td></td>
 <td></td></tr>
   </tbody>
@@ -762,61 +763,75 @@
 <dialog class="panel" id="operators" aria-labelledby="operators-title">
   <header><h2 id="operators-title">Operator precedence</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">The operators at the top are evaluated first. The precedence is the number used by the manual.</p>
-<table class="operators">
-  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th></tr></thead>
+<p class="ev-summary"><span class="evm" data-ev="M">M</span> 9<span class="sep">&middot;</span><span class="evm" data-ev="I">I</span> 6<span class="sep">|</span>verified 0 of 15 (0 %)</p>
+<table class="operators" data-root="../">
+  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th><th>Source</th></tr></thead>
   <tbody>
-  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+  <tr class="gap-row "><td class="num"><span class="gap">not recorded</span></td>
       <td>Function call</td>
       <td><span class="gap"><code>intrinsic function, SIN(x)</code></span></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td></td></tr>
+  <tr class="gap-row "><td class="num"><span class="gap">not recorded</span></td>
       <td>Function call</td>
       <td><span class="gap"><code>function defined by the user</code></span></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td></td></tr>
+  <tr class="gap-row "><td class="num"><span class="gap">not recorded</span></td>
       <td>Grouping</td>
       <td><span class="gap"><code>( )</code></span></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">10</td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "left to right", "e": "M", "o": "**", "p": 10, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}]'><td class="num">10</td>
       <td>Arithmetic</td>
-      <td><a class="op" href="../entries/star-star-31.html">**</a></td>
-      <td>left to right</td></tr>
-  <tr><td class="num">9</td>
+      <td><a class="op" href="../entries/star-star-31.html">**</a><span class="evm" data-ev="M">M</span></td>
+      <td>associativity left to right</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not applicable", "e": "M", "o": "-", "p": 9, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": "Change of sign"}]'><td class="num">9</td>
       <td>Unary arithmetic</td>
-      <td><a class="op" href="../entries/minus-32.html">-</a> <small>change of sign</small></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr class="gap-row"><td class="num"><span class="gap">not recorded</span></td>
+      <td><a class="op" href="../entries/minus-32.html">-</a> <small>change of sign</small><span class="evm" data-ev="M">M</span></td>
+      <td>associativity not applicable</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td></tr>
+  <tr class="gap-row "><td class="num"><span class="gap">not recorded</span></td>
       <td>Unary arithmetic</td>
       <td><span class="gap"><code>+</code> <small>unary plus</small></span></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">8</td>
+      <td><span class="gap">associativity not recorded</span></td>
+      <td></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "left to right", "e": "M", "o": "*", "p": 8, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}]'><td class="num">8</td>
       <td>Arithmetic</td>
-      <td><a class="op" href="../entries/star-33.html">*</a></td>
-      <td>left to right</td></tr>
-  <tr><td class="num">7</td>
+      <td><a class="op" href="../entries/star-33.html">*</a><span class="evm" data-ev="M">M</span></td>
+      <td>associativity left to right</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "left to right", "e": "M", "o": "/", "p": 7, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}]'><td class="num">7</td>
       <td>Arithmetic</td>
-      <td><a class="op" href="../entries/slash-34.html">/</a></td>
-      <td>left to right</td></tr>
-  <tr><td class="num">6</td>
+      <td><a class="op" href="../entries/slash-34.html">/</a><span class="evm" data-ev="M">M</span></td>
+      <td>associativity left to right</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "left to right", "e": "M", "o": "-", "p": 6, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": "Subtraction"}, {"a": "left to right", "e": "M", "o": "+", "p": 6, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}]'><td class="num">6</td>
       <td>Arithmetic</td>
-      <td><a class="op" href="../entries/minus-32.html">-</a> <small>subtraction</small><span class="sep"> </span><a class="op" href="../entries/plus-35.html">+</a></td>
-      <td>left to right</td></tr>
-  <tr><td class="num">5</td>
+      <td><a class="op" href="../entries/minus-32.html">-</a> <small>subtraction</small><span class="evm" data-ev="M">M</span><span class="sep"> </span><a class="op" href="../entries/plus-35.html">+</a><span class="evm" data-ev="M">M</span></td>
+      <td>associativity left to right</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "left to right", "e": "I", "o": "=", "p": 5, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": "Between numbers"}, {"a": "left to right", "e": "I", "o": "=", "p": 5, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": "Between strings"}, {"a": "left to right", "e": "I", "o": "\u003e", "p": 5, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": "Between numbers"}, {"a": "left to right", "e": "I", "o": "\u003e", "p": 5, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": "Between strings"}, {"a": "left to right", "e": "I", "o": "\u003c", "p": 5, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": "Between numbers"}, {"a": "left to right", "e": "I", "o": "\u003c", "p": 5, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]], "t": "Between strings"}]'><td class="num">5</td>
       <td>Relational</td>
-      <td><a class="op" href="../entries/eq-36.html">=</a><span class="sep"> </span><a class="op" href="../entries/gt-37.html">&gt;</a><span class="sep"> </span><a class="op" href="../entries/lt-38.html">&lt;</a></td>
-      <td>left to right</td></tr>
-  <tr><td class="num">4</td>
+      <td><a class="op" href="../entries/eq-36.html">=</a><span class="evm" data-ev="I">I</span><span class="sep"> </span><a class="op" href="../entries/gt-37.html">&gt;</a><span class="evm" data-ev="I">I</span><span class="sep"> </span><a class="op" href="../entries/lt-38.html">&lt;</a><span class="evm" data-ev="I">I</span></td>
+      <td>associativity left to right</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "not applicable", "e": "M", "o": "NOT", "p": 4, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}]'><td class="num">4</td>
       <td>Bitwise</td>
-      <td><a class="op" href="../entries/NOT-39.html">NOT</a></td>
-      <td><span class="gap">not recorded</span></td></tr>
-  <tr><td class="num">3</td>
+      <td><a class="op" href="../entries/NOT-39.html">NOT</a><span class="evm" data-ev="M">M</span></td>
+      <td>associativity not applicable</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "left to right", "e": "M", "o": "AND", "p": 3, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}]'><td class="num">3</td>
       <td>Bitwise</td>
-      <td><a class="op" href="../entries/AND-40.html">AND</a></td>
-      <td>left to right</td></tr>
-  <tr><td class="num">2</td>
+      <td><a class="op" href="../entries/AND-40.html">AND</a><span class="evm" data-ev="M">M</span></td>
+      <td>associativity left to right</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td></tr>
+  <tr class="oprow" tabindex="0" data-oppop='[{"a": "left to right", "e": "M", "o": "OR", "p": 2, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 App. II"]]}]'><td class="num">2</td>
       <td>Bitwise</td>
-      <td><a class="op" href="../entries/OR-41.html">OR</a></td>
-      <td>left to right</td></tr>
+      <td><a class="op" href="../entries/OR-41.html">OR</a><span class="evm" data-ev="M">M</span></td>
+      <td>associativity left to right</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · App. II">[1]</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -824,10 +839,11 @@
 
 <dialog class="panel" id="types" aria-labelledby="types-title">
   <header><h2 id="types-title">Data types</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><table>
-  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th></tr></thead>
+  <div class="panel-body"><p class="ev-summary"><span class="evm" data-ev="M">M</span> 2<span class="sep">|</span>verified 0 of 2 (0 %)</p>
+<table class="datatypes" data-root="../">
+  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th><th>Source</th></tr></thead>
   <tbody>
-  <tr><td>Integer</td>
+  <tr class="dtrow" tabindex="0" data-dtpop='{"e": "M", "fm": "binary", "n": "Integer", "nt": "The only numeric type.", "rg": "-32768 to 32767", "sg": "yes", "sge": "M", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980"]], "sz": "2 bytes", "vu": "scalar and indexed"}'><td>Integer <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>Integer</td>
       <td></td>
       <td class="num">16</td>
@@ -836,8 +852,9 @@
       <td></td>
       <td>binary</td>
       <td>yes</td>
-      <td>The only numeric type.</td></tr>
-  <tr><td>String of dynamic length</td>
+      <td>The only numeric type.</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980">[1]</span></td></tr>
+  <tr class="dtrow" tabindex="0" data-dtpop='{"e": "M", "n": "String", "nt": "Any length, including empty, limited only by memory. The character with code 1 acts as terminator.", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980"]], "vu": "scalar only"}'><td>String of dynamic length <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>Character string</td>
       <td><code>$</code></td>
       <td class="num"></td>
@@ -846,7 +863,8 @@
       <td></td>
       <td></td>
       <td></td>
-      <td>Any length, including empty, limited only by memory. The character with code 1 acts as terminator.</td></tr>
+      <td>Any length, including empty, limited only by memory. The character with code 1 acts as terminator.</td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980">[1]</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -1016,38 +1034,49 @@
 <dialog class="panel" id="errors" aria-labelledby="errors-title">
   <header><h2 id="errors-title">Error messages</h2><button type="button" class="close" aria-label="Close">✕</button></header>
   <div class="panel-body"><p class="note">10 errors, 1 not raised by any recorded entry.</p>
-<div class="md"><p>Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command). No statement traps errors.</p></div><table class="errors">
-  <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th></tr></thead>
+<p class="ev-summary"><span class="evm" data-ev="M">M</span> 10<span class="sep">|</span>verified 0 of 10 (0 %)</p>
+<div class="md"><p>Reports are shown as n/m: n = error code (0 = no error), m = line number (-1 or -2 for a direct command). No statement traps errors.</p></div><table class="errors" data-root="../">
+  <thead><tr><th class="num">No.</th><th>Message</th><th>Meaning</th><th>Raised by</th><th>Source</th></tr></thead>
   <tbody>
-  <tr id="err-OK"><td class="num">0</td>      <td class="nowrap"><code>0/m</code></td><td>No error: command executed, end of program, <kbd>BREAK</kbd> pressed, or GO TO a line beyond the end of the program.</td>
+  <tr id="err-OK" class="errow" tabindex="0" data-erpop='{"d": "No error: command executed, end of program, [[BREAK]] pressed, or GO TO a line beyond the end of the program.", "e": "M", "n": "0/m", "no": 0, "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 99"]]}'><td class="num">0</td>      <td class="nowrap"><code>0/m</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td><td>No error: command executed, end of program, <kbd>BREAK</kbd> pressed, or GO TO a line beyond the end of the program.</td>
       <td><span class="gap">none recorded</span></td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · p. 99">[1]</span></td>
 </tr>
-  <tr id="err-NEXT_WITHOUT_FOR"><td class="num">1</td>      <td class="nowrap"><code>1/m</code></td><td>NEXT with a variable that is not the counter of an active FOR loop.</td>
+  <tr id="err-NEXT_WITHOUT_FOR" class="errow" tabindex="0" data-erpop='{"d": "NEXT with a variable that is not the counter of an active FOR loop.", "e": "M", "n": "1/m", "no": 1, "rb": [{"e": "M", "n": "NEXT", "u": "entries/NEXT-15.html"}], "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 99"]]}'><td class="num">1</td>      <td class="nowrap"><code>1/m</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td><td>NEXT with a variable that is not the counter of an active FOR loop.</td>
       <td><a href="../entries/NEXT-15.html">NEXT</a></td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · p. 99">[1]</span></td>
 </tr>
-  <tr id="err-VARIABLE_NOT_FOUND"><td class="num">2</td>      <td class="nowrap"><code>2/m</code></td><td>Undefined variable (also an array that has not been dimensioned).</td>
+  <tr id="err-VARIABLE_NOT_FOUND" class="errow" tabindex="0" data-erpop='{"d": "Undefined variable (also an array that has not been dimensioned).", "e": "M", "more": 27, "n": "2/m", "no": 2, "rb": [{"c": "A variable in the expression is not defined.", "e": "I", "n": "( )", "u": "entries/lparen-rparen-42.html"}, {"c": "A variable in the expression is not defined.", "e": "I", "n": "*", "u": "entries/star-33.html"}, {"c": "A variable in the expression is not defined.", "e": "I", "n": "**", "u": "entries/star-star-31.html"}, {"c": "A variable in the expression is not defined.", "e": "I", "n": "+", "u": "entries/plus-35.html"}, {"c": "A variable in the expression is not defined.", "e": "I", "n": "-", "u": "entries/minus-32.html"}], "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 99"]]}'><td class="num">2</td>      <td class="nowrap"><code>2/m</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td><td>Undefined variable (also an array that has not been dimensioned).</td>
       <td><details><summary>32 entries</summary><a href="../entries/lparen-rparen-42.html">( )</a>, <a href="../entries/star-33.html">*</a>, <a href="../entries/star-star-31.html">**</a>, <a href="../entries/plus-35.html">+</a>, <a href="../entries/minus-32.html">-</a>, <a href="../entries/slash-34.html">/</a>, <a href="../entries/lt-38.html">&lt;</a>, <a href="../entries/eq-36.html">=</a>, <a href="../entries/gt-37.html">&gt;</a>, <a href="../entries/ABS-23.html">ABS</a>, <a href="../entries/AND-40.html">AND</a>, <a href="../entries/CHRS-24.html">CHR$</a>, <a href="../entries/CODE-25.html">CODE</a>, <a href="../entries/DIM-17.html">DIM</a>, <a href="../entries/FOR-TO-14.html">FOR...TO</a>, <a href="../entries/GO-SUB-12.html">GO SUB</a>, <a href="../entries/GO-TO-11.html">GO TO</a>, <a href="../entries/IF-THEN-10.html">IF...THEN</a>, <a href="../entries/INPUT-9.html">INPUT</a>, <a href="../entries/LET-7.html">LET</a>, <a href="../entries/NEXT-15.html">NEXT</a>, <a href="../entries/NOT-39.html">NOT</a>, <a href="../entries/OR-41.html">OR</a>, <a href="../entries/PEEK-26.html">PEEK</a>, <a href="../entries/POKE-20.html">POKE</a>, <a href="../entries/PRINT-8.html">PRINT</a>, <a href="../entries/RANDOMISE-21.html">RANDOMISE</a>, <a href="../entries/RND-27.html">RND</a>, <a href="../entries/RUN-2.html">RUN</a>, <a href="../entries/STRS-28.html">STR$</a>, <a href="../entries/TLS-29.html">TL$</a>, <a href="../entries/USR-30.html">USR</a></details></td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · p. 99">[1]</span></td>
 </tr>
-  <tr id="err-SUBSCRIPT_OUT_OF_RANGE"><td class="num">3</td>      <td class="nowrap"><code>3/m</code></td><td>Array subscript out of range, or error while computing the subscript.</td>
+  <tr id="err-SUBSCRIPT_OUT_OF_RANGE" class="errow" tabindex="0" data-erpop='{"d": "Array subscript out of range, or error while computing the subscript.", "e": "M", "more": 26, "n": "3/m", "no": 3, "rb": [{"c": "An array element in the expression has a subscript out of range.", "e": "I", "n": "( )", "u": "entries/lparen-rparen-42.html"}, {"c": "An array element in the expression has a subscript out of range.", "e": "I", "n": "*", "u": "entries/star-33.html"}, {"c": "An array element in the expression has a subscript out of range.", "e": "I", "n": "**", "u": "entries/star-star-31.html"}, {"c": "An array element in the expression has a subscript out of range.", "e": "I", "n": "+", "u": "entries/plus-35.html"}, {"c": "An array element in the expression has a subscript out of range.", "e": "I", "n": "-", "u": "entries/minus-32.html"}], "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 99"]]}'><td class="num">3</td>      <td class="nowrap"><code>3/m</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td><td>Array subscript out of range, or error while computing the subscript.</td>
       <td><details><summary>31 entries</summary><a href="../entries/lparen-rparen-42.html">( )</a>, <a href="../entries/star-33.html">*</a>, <a href="../entries/star-star-31.html">**</a>, <a href="../entries/plus-35.html">+</a>, <a href="../entries/minus-32.html">-</a>, <a href="../entries/slash-34.html">/</a>, <a href="../entries/lt-38.html">&lt;</a>, <a href="../entries/eq-36.html">=</a>, <a href="../entries/gt-37.html">&gt;</a>, <a href="../entries/ABS-23.html">ABS</a>, <a href="../entries/AND-40.html">AND</a>, <a href="../entries/CHRS-24.html">CHR$</a>, <a href="../entries/CODE-25.html">CODE</a>, <a href="../entries/DIM-17.html">DIM</a>, <a href="../entries/FOR-TO-14.html">FOR...TO</a>, <a href="../entries/GO-SUB-12.html">GO SUB</a>, <a href="../entries/GO-TO-11.html">GO TO</a>, <a href="../entries/IF-THEN-10.html">IF...THEN</a>, <a href="../entries/INPUT-9.html">INPUT</a>, <a href="../entries/LET-7.html">LET</a>, <a href="../entries/NOT-39.html">NOT</a>, <a href="../entries/OR-41.html">OR</a>, <a href="../entries/PEEK-26.html">PEEK</a>, <a href="../entries/POKE-20.html">POKE</a>, <a href="../entries/PRINT-8.html">PRINT</a>, <a href="../entries/RANDOMISE-21.html">RANDOMISE</a>, <a href="../entries/RND-27.html">RND</a>, <a href="../entries/RUN-2.html">RUN</a>, <a href="../entries/STRS-28.html">STR$</a>, <a href="../entries/TLS-29.html">TL$</a>, <a href="../entries/USR-30.html">USR</a></details></td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · p. 99">[1]</span></td>
 </tr>
-  <tr id="err-OUT_OF_MEMORY"><td class="num">4</td>      <td class="nowrap"><code>4/m</code></td><td>Out of memory for a new variable, a longer string or the screen.</td>
+  <tr id="err-OUT_OF_MEMORY" class="errow" tabindex="0" data-erpop='{"d": "Out of memory for a new variable, a longer string or the screen.", "e": "M", "more": 4, "n": "4/m", "no": 4, "rb": [{"c": "No room in the workspace for the result: the function returns the empty string and the report is given when the statement ends.", "e": "I", "n": "CHR$", "u": "entries/CHRS-24.html"}, {"c": "No room for the array.", "e": "I", "n": "DIM", "u": "entries/DIM-17.html"}, {"c": "No room for a new control variable (done by LET). The 4 bytes added to a variable that already exists are not covered.", "e": "I", "n": "FOR...TO", "u": "entries/FOR-TO-14.html"}, {"c": "Fewer than 6 bytes free after the return address is stacked.", "e": "I", "n": "GO SUB", "u": "entries/GO-SUB-12.html"}, {"c": "No room for the input line, or for a new variable or a longer string.", "e": "I", "n": "INPUT", "u": "entries/INPUT-9.html"}], "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 99"]]}'><td class="num">4</td>      <td class="nowrap"><code>4/m</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td><td>Out of memory for a new variable, a longer string or the screen.</td>
       <td><details><summary>9 entries</summary><a href="../entries/CHRS-24.html">CHR$</a>, <a href="../entries/DIM-17.html">DIM</a>, <a href="../entries/FOR-TO-14.html">FOR...TO</a>, <a href="../entries/GO-SUB-12.html">GO SUB</a>, <a href="../entries/INPUT-9.html">INPUT</a>, <a href="../entries/LET-7.html">LET</a>, <a href="../entries/LIST-1.html">LIST</a>, <a href="../entries/PRINT-8.html">PRINT</a>, <a href="../entries/STRS-28.html">STR$</a></details></td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · p. 99">[1]</span></td>
 </tr>
-  <tr id="err-SCREEN_FULL"><td class="num">5</td>      <td class="nowrap"><code>5/m</code></td><td>No more room on the screen (PRINT).</td>
+  <tr id="err-SCREEN_FULL" class="errow" tabindex="0" data-erpop='{"d": "No more room on the screen (PRINT).", "e": "M", "n": "5/m", "no": 5, "rb": [{"c": "No more room on the upper part of the screen.", "e": "I", "n": "PRINT", "u": "entries/PRINT-8.html"}], "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 99"]]}'><td class="num">5</td>      <td class="nowrap"><code>5/m</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td><td>No more room on the screen (PRINT).</td>
       <td><a href="../entries/PRINT-8.html">PRINT</a></td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · p. 99">[1]</span></td>
 </tr>
-  <tr id="err-OVERFLOW"><td class="num">6</td>      <td class="nowrap"><code>6/m</code></td><td>Result outside the range from -32768 to 32767.</td>
+  <tr id="err-OVERFLOW" class="errow" tabindex="0" data-erpop='{"d": "Result outside the range from -32768 to 32767.", "e": "M", "more": 25, "n": "6/m", "no": 6, "rb": [{"c": "A calculation in the expression goes outside the range from -32768 to 32767.", "e": "I", "n": "( )", "u": "entries/lparen-rparen-42.html"}, {"c": "The result is outside the range from -32768 to 32767.", "e": "I", "n": "*", "u": "entries/star-33.html"}, {"c": "Negative exponent (even 1 ** -1), or a partial product outside the range.", "e": "I", "n": "**", "u": "entries/star-star-31.html"}, {"c": "The result is outside the range from -32768 to 32767.", "e": "I", "n": "+", "u": "entries/plus-35.html"}, {"c": "The result is outside the range from -32768 to 32767.", "e": "I", "n": "-", "u": "entries/minus-32.html"}], "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 99"]]}'><td class="num">6</td>      <td class="nowrap"><code>6/m</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td><td>Result outside the range from -32768 to 32767.</td>
       <td><details><summary>30 entries</summary><a href="../entries/lparen-rparen-42.html">( )</a>, <a href="../entries/star-33.html">*</a>, <a href="../entries/star-star-31.html">**</a>, <a href="../entries/plus-35.html">+</a>, <a href="../entries/minus-32.html">-</a>, <a href="../entries/slash-34.html">/</a>, <a href="../entries/lt-38.html">&lt;</a>, <a href="../entries/eq-36.html">=</a>, <a href="../entries/gt-37.html">&gt;</a>, <a href="../entries/ABS-23.html">ABS</a>, <a href="../entries/AND-40.html">AND</a>, <a href="../entries/CHRS-24.html">CHR$</a>, <a href="../entries/CODE-25.html">CODE</a>, <a href="../entries/DIM-17.html">DIM</a>, <a href="../entries/FOR-TO-14.html">FOR...TO</a>, <a href="../entries/GO-SUB-12.html">GO SUB</a>, <a href="../entries/GO-TO-11.html">GO TO</a>, <a href="../entries/IF-THEN-10.html">IF...THEN</a>, <a href="../entries/LET-7.html">LET</a>, <a href="../entries/NOT-39.html">NOT</a>, <a href="../entries/OR-41.html">OR</a>, <a href="../entries/PEEK-26.html">PEEK</a>, <a href="../entries/POKE-20.html">POKE</a>, <a href="../entries/PRINT-8.html">PRINT</a>, <a href="../entries/RANDOMISE-21.html">RANDOMISE</a>, <a href="../entries/RND-27.html">RND</a>, <a href="../entries/RUN-2.html">RUN</a>, <a href="../entries/STRS-28.html">STR$</a>, <a href="../entries/TLS-29.html">TL$</a>, <a href="../entries/USR-30.html">USR</a></details></td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · p. 99">[1]</span></td>
 </tr>
-  <tr id="err-RETURN_WITHOUT_GOSUB"><td class="num">7</td>      <td class="nowrap"><code>7/m</code></td><td>RETURN without a matching GO SUB.</td>
+  <tr id="err-RETURN_WITHOUT_GOSUB" class="errow" tabindex="0" data-erpop='{"d": "RETURN without a matching GO SUB.", "e": "M", "n": "7/m", "no": 7, "rb": [{"c": "No GO SUB to go back to.", "e": "I", "n": "RETURN", "u": "entries/RETURN-13.html"}], "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 99"]]}'><td class="num">7</td>      <td class="nowrap"><code>7/m</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td><td>RETURN without a matching GO SUB.</td>
       <td><a href="../entries/RETURN-13.html">RETURN</a></td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · p. 99">[1]</span></td>
 </tr>
-  <tr id="err-INPUT_AS_COMMAND"><td class="num">8</td>      <td class="nowrap"><code>8/m</code></td><td>INPUT can only be used in a program.</td>
+  <tr id="err-INPUT_AS_COMMAND" class="errow" tabindex="0" data-erpop='{"d": "INPUT can only be used in a program.", "e": "M", "n": "8/m", "no": 8, "rb": [{"c": "Used as a command, outside a program.", "e": "I", "n": "INPUT", "u": "entries/INPUT-9.html"}], "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 99"]]}'><td class="num">8</td>      <td class="nowrap"><code>8/m</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td><td>INPUT can only be used in a program.</td>
       <td><a href="../entries/INPUT-9.html">INPUT</a></td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · p. 99">[1]</span></td>
 </tr>
-  <tr id="err-STOP"><td class="num">9</td>      <td class="nowrap"><code>9/m</code></td><td>STOP statement executed; CONTINUE resumes from the next line.</td>
+  <tr id="err-STOP" class="errow" tabindex="0" data-erpop='{"d": "STOP statement executed; CONTINUE resumes from the next line.", "e": "M", "n": "9/m", "no": 9, "rb": [{"c": "Always: it is the report STOP gives.", "e": "I", "n": "STOP", "u": "entries/STOP-16.html"}], "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 99"]]}'><td class="num">9</td>      <td class="nowrap"><code>9/m</code> <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td><td>STOP statement executed; CONTINUE resumes from the next line.</td>
       <td><a href="../entries/STOP-16.html">STOP</a></td>
+      <td><span class="ref" title="Sinclair ZX80 Operating Manual - A Course in BASIC Programming · Hugo Davenport · 1980 · p. 99">[1]</span></td>
 </tr>
   </tbody>
 </table>
@@ -1056,7 +1085,8 @@
 
 <dialog class="panel" id="features" aria-labelledby="features-title">
   <header><h2 id="features-title">Features</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">36 characteristics: 33 entered, 3 not entered. 11 to verify.</p>
+  <div class="panel-body"><p class="note">36 characteristics: 33 entered, 3 not entered.</p>
+<p class="ev-summary"><span class="evm" data-ev="M">M</span> 9<span class="sep">&middot;</span><span class="evm" data-ev="I">I</span> 24<span class="sep">|</span>verified 22 of 33 (67 %)</p>
 <table class="features">
   <thead><tr><th>Characteristic</th><th>Value</th><th>Notes</th></tr></thead>
   <tbody>
@@ -1168,26 +1198,26 @@
       <td></td>
 </tr>
   <tr id="feature-DIM_REQUIREMENT"><td>DIM requirement of arrays</td>
-      <td>Always <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>Always <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td></td>
 </tr>
   <tr id="feature-MAX_ARRAY_DIMENSIONS"><td>Maximum array dimensions</td>
-      <td><code>1</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td><code>1</code> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td></td>
 </tr>
   </tbody>
   <tbody>
   <tr class="sec"><th colspan="3">Strings <small>(3 of 3 entered)</small></th></tr>
   <tr id="feature-STRING_STORAGE"><td>How string variables are stored</td>
-      <td>Dynamic <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>Dynamic <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>The empty string is allowed; there is no DIM for strings.</td>
 </tr>
   <tr id="feature-STRING_TERMINATOR"><td>String terminator character</td>
-      <td>Code 1 <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>Code 1 <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>The empty string is just the terminator.</td>
 </tr>
   <tr id="feature-STRINGS_AS_ARRAYS"><td>Strings as arrays of characters</td>
-      <td>No <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>No <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td></td>
 </tr>
   </tbody>
@@ -1205,30 +1235,30 @@
   <tbody>
   <tr class="sec"><th colspan="3">Operators <small>(2 of 2 entered)</small></th></tr>
   <tr id="feature-RELATIONAL_COMPOUND"><td>How &lt;=, &gt;= and &lt;&gt; are written</td>
-      <td>None <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>None <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td>Only <code>=</code>, <code>&gt;</code> and <code>&lt;</code> exist.</td>
 </tr>
   <tr id="feature-RELATIONAL_REVERSED"><td>Reversed forms are accepted (=&lt;, =&gt;, &gt;&lt;)</td>
-      <td>Not applicable <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>Not applicable <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td></td>
 </tr>
   </tbody>
   <tbody>
   <tr class="sec"><th colspan="3">Variable types <small>(4 of 4 entered)</small></th></tr>
   <tr id="feature-DEFAULT_NUMERIC_TYPE"><td>Type of a simple numeric variable at start</td>
-      <td>16-bit integer <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>16-bit integer <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td></td>
 </tr>
   <tr id="feature-TYPE_DECLARATION"><td>Declaring the type of the variables</td>
-      <td>None <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>None <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td></td>
 </tr>
   <tr id="feature-MIXED_NUMERIC_MODES"><td>Operations between different numeric types</td>
-      <td>Not applicable <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> <span class="tag warning">to verify</span></td>
+      <td>Not applicable <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td></td>
 </tr>
   <tr id="feature-SHARED_NAME_SPACE"><td>Scalars, arrays and user functions share the name space</td>
-      <td>No <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td>
+      <td>No <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td>
       <td>An array can have the same name as a variable: they are different variables.</td>
 </tr>
   </tbody>
@@ -1492,13 +1522,13 @@
 <canvas data-b="003E410608000800"></canvas>      <span class="code-num">111</span><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span>    </td>
   </tr>
   <tr><th>7_</th>
-    <td class="g-control typed kb act ev-manual" data-pop='{"attrs": [], "c": 112, "ctl": [{"a": "Line editor: chooses the preceding line", "m": ""}], "cur": 1, "ev": "m", "k": "Control code", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 103-105"]], "t": "\u2191", "typed": ["SHIFT + 7"]}'>
+    <td class="g-control typed kb act ev-manual" data-pop='{"attrs": [], "c": 112, "ctl": [{"a": "Line editor: chooses the preceding line", "m": ""}], "cur": 1, "ev": "m", "k": "Control code", "ln": "Cursor up", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 103-105"]], "t": "\u2191", "typed": ["SHIFT + 7"]}'>
 <span class="token">↑</span>      <span class="code-num">112</span><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span>    </td>
-    <td class="g-control typed kb act ev-manual" data-pop='{"attrs": [], "c": 113, "ctl": [{"a": "Line editor: chooses the next line", "m": ""}], "cur": 1, "ev": "m", "k": "Control code", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 103-105"]], "t": "\u2193", "typed": ["SHIFT + 6"]}'>
+    <td class="g-control typed kb act ev-manual" data-pop='{"attrs": [], "c": 113, "ctl": [{"a": "Line editor: chooses the next line", "m": ""}], "cur": 1, "ev": "m", "k": "Control code", "ln": "Cursor down", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 103-105"]], "t": "\u2193", "typed": ["SHIFT + 6"]}'>
 <span class="token">↓</span>      <span class="code-num">113</span><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span>    </td>
-    <td class="g-control typed kb act ev-manual" data-pop='{"attrs": [], "c": 114, "ctl": [{"a": "Line editor: moves the cursor left", "m": ""}], "cur": 1, "ev": "m", "k": "Control code", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 103-105"]], "t": "\u2190", "typed": ["SHIFT + 5"]}'>
+    <td class="g-control typed kb act ev-manual" data-pop='{"attrs": [], "c": 114, "ctl": [{"a": "Line editor: moves the cursor left", "m": ""}], "cur": 1, "ev": "m", "k": "Control code", "ln": "Cursor left", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 103-105"]], "t": "\u2190", "typed": ["SHIFT + 5"]}'>
 <span class="token">←</span>      <span class="code-num">114</span><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span>    </td>
-    <td class="g-control typed kb act ev-manual" data-pop='{"attrs": [], "c": 115, "ctl": [{"a": "Line editor: moves the cursor right", "m": ""}], "cur": 1, "ev": "m", "k": "Control code", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 103-105"]], "t": "\u2192", "typed": ["SHIFT + 8"]}'>
+    <td class="g-control typed kb act ev-manual" data-pop='{"attrs": [], "c": 115, "ctl": [{"a": "Line editor: moves the cursor right", "m": ""}], "cur": 1, "ev": "m", "k": "Control code", "ln": "Cursor right", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 103-105"]], "t": "\u2192", "typed": ["SHIFT + 8"]}'>
 <span class="token">→</span>      <span class="code-num">115</span><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span>    </td>
     <td class="g-control typed kb act ev-manual" data-pop='{"attrs": [], "c": 116, "ctl": [{"a": "Line editor: chooses no line (line 0)", "m": ""}], "cur": 1, "ev": "m", "k": "Control code", "src": [["1", "Sinclair ZX80 Operating Manual - A Course in BASIC Programming \u00b7 Hugo Davenport \u00b7 1980 \u00b7 p. 103-105"]], "t": "HOME", "typed": ["SHIFT + 9"]}'>
 <span class="token">HOME</span>      <span class="code-num">116</span><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span>    </td>
@@ -2715,25 +2745,26 @@
 
 <dialog class="panel" id="procedures" aria-labelledby="procedures-title">
   <header><h2 id="procedures-title">Procedures</h2><button type="button" class="close" aria-label="Close">✕</button></header>
-  <div class="panel-body"><p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
+  <div class="panel-body"><p class="note">Operations that are not a single statement. The circle after the title (and before each step) shows how it is known: M manual, I inferred, T tested; an empty circle means not yet verified.</p>
 <table class="proc-index">
-  <thead><tr><th>Procedure</th><th>On</th><th>Steps</th><th>Carries out</th></tr></thead>
+  <thead><tr><th>Procedure</th><th>On</th><th>Steps</th><th>Carries out</th><th>Ev.</th></tr></thead>
   <tbody><tr><td><a href="#proc-ZX80_INKEY">INKEY$ emulation (read one key without waiting)</a></td>
     <td>Sinclair ZX80 BASIC (4K)</td><td>4</td>
-    <td><a href="../actions.html#IO_KEY" class="action-code">IO_KEY</a> (partial)</td></tr></tbody>
+    <td><a href="../actions.html#IO_KEY" class="action-code">IO_KEY</a> (partial)</td>
+    <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
 </table>
 <div class="procedure" id="proc-ZX80_INKEY">
-  <h3>INKEY$ emulation (read one key without waiting) <span class="tag warning" title="Not yet verified">to verify</span></h3>
+  <h3>INKEY$ emulation (read one key without waiting) <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></h3>
   <p><small>On Sinclair ZX80 BASIC (4K) · Carries out <a href="../actions.html#IO_KEY" class="action-code">IO_KEY</a> (Returns a number (-1 = no key), not a string; the screen is blank while a loop runs.)</small></p>
 <div class="md"><p>The ZX80 has no INKEY$: the keyboard is read only by the editor, which waits for a key. This routine of 80 bytes scans the keyboard <strong>once</strong> and returns at once, so a BASIC loop can poll the keys (games, menus). It is hidden in a REM line (the program text is never moved, so the address is fixed) and called with <code>USR</code>.</p>
 <p><strong>Result</strong> (a number, the ZX80 takes the result of USR from the HL register): the code of the key as in the ROM key table (L mode, with the SHIFT plane if <kbd>SHIFT</kbd> is held: letters 38-63, digits 28-37, and so on); <strong>-1</strong> = no key; <strong>-2</strong> = more than one key. <kbd>SHIFT</kbd> alone counts as no key. The code is the same that <code>CODE</code> gives for the character.</p>
 <p><strong>Caveats.</strong> (1) While the BASIC loops, the screen goes blank: the ZX80 builds the picture only inside the keyboard routine and the editor; a game must accept this or show the picture another way. A variant that waits for a key and keeps the display (calling the ROM keyboard routine at $013F, result also in HL) is possible but is not INKEY$. (2) The routine uses no system variable and preserves IY, as USR requires. (3) Line 1 must stay: if the REM line is edited, deleted, or the program is moved, the address changes.</p></div><table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody><tr><td class="n">1</td>
-      <td><code>1 REM X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X</code></td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>1 REM X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X</code></td>
       <td><a href="../entries/REM-22.html">REM</a></td>
-      <td>The line is listed with the 80 characters.<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">2</td>
-      <td>Type the 80 POKE commands, one by one as direct commands (the ZX80 has no DATA and no multi-statement line):
+      <td>The line is listed with the 80 characters.</td></tr><tr><td class="n">2</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> Type the 80 POKE commands, one by one as direct commands (the ZX80 has no DATA and no multi-statement line):
 POKE 16427,33
 POKE 16428,255
 POKE 16429,255
@@ -2816,13 +2847,13 @@ POKE 16505,255
 POKE 16506,201
 This writes the machine code over the REM text.</td>
       <td></td>
-      <td>No report is printed for POKE; line 1 now lists as garbage (the bytes are shown as characters), which is normal.<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">3</td>
-      <td><code>LET K=USR(16427)</code></td>
+      <td>No report is printed for POKE; line 1 now lists as garbage (the bytes are shown as characters), which is normal.</td></tr><tr><td class="n">3</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>LET K=USR(16427)</code></td>
       <td><a href="../entries/USR-30.html">USR</a></td>
-      <td>K = -1 with no key pressed (take care to release every key), the key code otherwise. In a program, repeat this line in a loop: <code>20 LET K=USR(16427)</code> / <code>30 IF K=-1 THEN GOTO 20</code>.<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr><tr><td class="n">4</td>
-      <td><code>PRINT K</code></td>
+      <td>K = -1 with no key pressed (take care to release every key), the key code otherwise. In a program, repeat this line in a loop: <code>20 LET K=USR(16427)</code> / <code>30 IF K=-1 THEN GOTO 20</code>.</td></tr><tr><td class="n">4</td>
+      <td><span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <code>PRINT K</code></td>
       <td><a href="../entries/PRINT-8.html">PRINT</a></td>
-      <td>Shows the value: with the key <kbd>A</kbd> held while the line runs (from a program), K = 38, the character code of A; with no key, -1.<span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr></tbody>
+      <td>Shows the value: with the key <kbd>A</kbd> held while the line runs (from a program), K = 38, the character code of A; with no key, -1.</td></tr></tbody>
   </table></div>
 </div>
 </dialog>
@@ -2881,11 +2912,12 @@ This writes the machine code over the REM text.</td>
 </div>
 </dialog>
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798539537"></script>
-<script src="../static/evidence.js?v=1798539537"></script>
-<script src="../static/search_index.js?v=1798539537"></script>
-<script src="../static/search.js?v=1798539537"></script>
-<script src="../static/dialect.js?v=1798539537"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a> · <a href="../progress.html">Progress</a></footer>
+<script src="../static/evidence_defs.js?v=1798672471"></script>
+<script src="../static/evidence.js?v=1798672471"></script>
+<script src="../static/search_index.js?v=1798672471"></script>
+<script src="../static/search.js?v=1798672471"></script>
+<script src="../static/dialect.js?v=1798672471"></script>
+<script src="../static/colpop.js?v=1798672471"></script>
 </body>
 </html>

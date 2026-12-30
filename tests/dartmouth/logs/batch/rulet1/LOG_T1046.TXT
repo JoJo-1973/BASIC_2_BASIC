@@ -1,0 +1,12 @@
+OLD T1046
+RUN
+
+
+T1046   03:52   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   2 SECS.
+

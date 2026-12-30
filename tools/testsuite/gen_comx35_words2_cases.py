@@ -76,7 +76,7 @@ def main():
     if "--dry" in sys.argv:
         return 0
     old = json.load(open(PATH, encoding="utf-8"))
-    keep = [c for c in old if not c["id"].startswith("XV")]
+    keep = [c for c in old if c.get("block") != BLOCK]
     open(PATH + ".new", "w", encoding="utf-8", newline="\n").write(json.dumps(keep + cases, indent=1, ensure_ascii=False))
     os.replace(PATH + ".new", PATH)
     print("-> %s (%d cases)" % (PATH, len(keep) + len(cases)))

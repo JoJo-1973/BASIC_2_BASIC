@@ -1,0 +1,12 @@
+OLD T957
+RUN
+
+
+T957    03:26   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,12 @@
+OLD T1048
+RUN
+
+
+T1048   03:52   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

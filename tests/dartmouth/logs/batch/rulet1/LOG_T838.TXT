@@ -1,0 +1,12 @@
+OLD T838
+RUN
+
+
+T838    02:54   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

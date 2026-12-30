@@ -30,7 +30,7 @@ STATEMENTS = [
     "WHEN EXISTS (SELECT 1 FROM syntax_form f WHERE f.entry_id = entry.id AND f.evidence = 'INFERRED') THEN 'INFERRED' "
     "WHEN NOT EXISTS (SELECT 1 FROM syntax_form f WHERE f.entry_id = entry.id AND f.evidence <> 'TESTED') THEN 'TESTED' "
     "ELSE 'MANUAL' END WHERE evidence IS NULL AND id %s;" % R,
-    "UPDATE keyword SET evidence = COALESCE((SELECT e.evidence FROM entry e WHERE e.layer_id = keyword.layer_id "
+    "UPDATE keyword SET evidence = COALESCE((SELECT CASE e.evidence WHEN 'TESTED' THEN 'MANUAL' ELSE e.evidence END FROM entry e WHERE e.layer_id = keyword.layer_id "
     "AND e.name = keyword.text COLLATE NOCASE LIMIT 1), 'INFERRED') WHERE evidence IS NULL AND id %s;" % R,
     "UPDATE token SET evidence = 'INFERRED' WHERE evidence IS NULL AND id %s;" % R,
     "UPDATE error SET evidence = CASE WHEN layer_id IN (SELECT id FROM layer WHERE code IN "
@@ -126,13 +126,16 @@ def csv_statements():
             if (r.get("emma_result") or "").strip() and ev.upper().startswith("TESTED"):
                 out.append("UPDATE syntax_form SET evidence = 'TESTED' WHERE id = %d;" % int(r["form_id"]))
     # Messages seen on Emma: ERR CODE 130 (DOS, many runs C1497 etc.) and ERR CODE 5 (core, `CALL 49152`, C1704 family)
-    out.append("UPDATE error SET evidence = 'TESTED' WHERE number IN (130, 5) AND layer_id IN "
+    # the table error is STATIC: its ceiling is MANUAL (user decision 2026-12-30), the messages seen on Emma stay in the notes
+    out.append("UPDATE error SET evidence = 'MANUAL' WHERE number IN (130, 5) AND layer_id IN "
                "(SELECT id FROM layer WHERE code IN ('COMX35_DOS_layer', 'COMX35_V100_core')) AND id BETWEEN 500000 AND 599999;")
     return out
 
 
 def generate():
-    out = ["BEGIN;"] + csv_statements() + STATEMENTS + ["COMMIT;"]
+    # ceiling of the evidence (user decision 2026-12-30): firmware is a DOCUMENT table, at most MANUAL (after the statements that set it from the notes)
+    cap = ["UPDATE firmware SET evidence = 'MANUAL' WHERE evidence = 'TESTED' AND id BETWEEN 500000 AND 599999;"]
+    out = ["BEGIN;"] + csv_statements() + STATEMENTS + cap + ["COMMIT;"]
     return "\n".join(out) + "\n"
 
 

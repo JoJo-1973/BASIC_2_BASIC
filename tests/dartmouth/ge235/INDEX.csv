@@ -1,0 +1,4 @@
+file,purpose,expected_from_emulator,status,tnnn
+G01-exp-low-steps.bas,EXP(-168..-172) step -.25 printed with X: where EXP goes to 0.00000 E-nn and 0.,emulator prints 0 from -169 (known wrong),queued for DTSS-Win,T1145
+G02-tiny-division.bas,"five tiny divisions and products, each in its own PRINT: the E-30 limit of the division",emulator prints 0.00000 E-76 for the first and 0 for the others,queued for DTSS-Win,T1146
+G03-input-label-forms.bas,"PRINT with comma then INPUT, then PRINT label with and without semicolon then INPUT, answers 5 and 7",not known to match (comma form not observed),queued for DTSS-Win,T1147

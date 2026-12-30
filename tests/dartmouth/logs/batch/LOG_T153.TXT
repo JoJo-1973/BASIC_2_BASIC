@@ -1,0 +1,14 @@
+old t153
+run
+
+
+T153    00:01   DEC 30, 2026
+
+
+LOG OF NEGATIVE NUMBER IN  10     
+ .693147
+ .693147
+  
+  
+TIME   0 SECS.
+

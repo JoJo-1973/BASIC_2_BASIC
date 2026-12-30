@@ -90,7 +90,24 @@ def build():
         for pre, ent in tag.items():
             if c["id"].startswith(pre):
                 c["covers"] = ["no_errors:%s:candidate" % ent]
-    return out + build_db_groups() + build_error_groups() + build_noend_groups() + build_type_groups()
+    return out + build_db_groups() + build_error_groups() + build_noend_groups() + build_type_groups() + build_battery_groups()
+
+
+def build_battery_groups():
+    """B01..B14, the numeric battery (request of the chat Emulatori 2026-12-26-0300, run 2026-12-30 by tests/dartmouth/RUN_DTSS.ps1; log
+    tests/dartmouth/logs/LOG_B01_B14.TXT). The programs are the files B01..B14 of tools/emulators/external/DTSS-Win/ (the name typed after OLD is
+    the field `file`, so --export does not give them a Tnnn). Every case is an observation: expected = what DTSS-Win prints. The emulator
+    predictions (tools/emulators/_battery/predictions/B*.out) are INFERRED and are compared by the chat Emulatori."""
+    titles = {1: "SIN", 2: "COS", 3: "TAN", 4: "ATN", 5: "EXP", 6: "LOG", 7: "SQR", 8: "number printing around .1 and 10^6", 9: "INT and ABS",
+              10: "+ - * /", 11: "powers", 12: "a DATA line of 75 characters", 13: "a DATA line of 76 characters", 14: "SGN probe"}
+    src = "request of the chat Emulatori, 2026-12-26-0300 (numeric battery B01-B14); expected = OBSERVED on DTSS-Win, predictions INFERRED"
+    out = []
+    for n in range(1, 15):
+        path = os.path.join(ROOT, "tests", "dartmouth", "paste", "3", "B%02d" % n)   # archived with the T programs (the copy in the DTSS-Win folder is no longer kept)
+        lines = [l.rstrip("\r\n") for l in open(path, encoding="latin-1") if l.strip()]
+        out.append(case("B%02d %s" % (n, titles[n]), "3", lines, "Numeric battery B%02d: %s" % (n, titles[n]),
+                        "Run the program B%02d and report every output line." % n, src, covers=[], file="B%02d" % n))
+    return out
 
 
 def build_db_groups():
@@ -328,7 +345,9 @@ def build_type_groups():
 def main(argv):
     cases = json.load(open(PATH, encoding="utf-8"))
     old = len(cases)
-    cases = [c for c in cases if c["id"][:1] not in ("S", "U", "V", "W", "X")]       # groups S1..S9 and U1..U3 V1..V4, W1..W11 and X1..X6 are rebuilt (they are all at the end)
+    cases = [c for c in cases if c["id"][:1] not in ("B", "S", "U", "V", "W", "X")]       # groups S1..S9 and U1..U3 V1..V4, W1..W11 and X1..X6 are rebuilt (they are all at the end)
+    z_cases = [c for c in cases if c.get("block") in ("Z-rulet", "Z-ge235", "Z-obs2", "Z-obs3", "Z-seqj", "Z-seqjerr", "Z-seqjfeat")]                             # the Rule T battery has its own generator (gen_dartmouth_rulet_cases.py): kept as it is, at the end
+    cases = [c for c in cases if c.get("block") not in ("Z-rulet", "Z-ge235", "Z-obs2", "Z-obs3", "Z-seqj", "Z-seqjerr", "Z-seqjfeat")]
     assert len(cases) == 277, len(cases)
     have = {c["id"] for c in cases}
     new = [c for c in build() if c["id"] not in have]
@@ -337,7 +356,7 @@ def main(argv):
     print("%d cases in the file, %d to add" % (len(cases), len(new)))
     if "--dry" in argv:
         return 0
-    text = json.dumps(cases + new, indent=1, ensure_ascii=False) + "\n"
+    text = json.dumps(cases + new + z_cases, indent=1, ensure_ascii=False) + "\n"
     open(PATH + ".new", "w", encoding="utf-8", newline="\n").write(text)
     os.replace(PATH + ".new", PATH)
     return 0

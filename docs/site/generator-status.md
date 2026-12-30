@@ -1,6 +1,6 @@
 ---
 owner: chat "Interfaccia web"
-scope: the site generator: what build_site.py produces, the pages, the dialect-page bar, diagnostics, evidence marks, Markdown fields; not the machine page (machine-page.md) nor the colour and theme rules (design-rules.md)
+scope: the site generator: what build_site.py produces, the pages, the dialect-page bar, diagnostics, evidence marks, Markdown fields (the notes by rule are in generator-rules-status.md); not the machine page (machine-page.md) nor the colour and theme rules (design-rules.md)
 status: draft
 last_review: 2026-12-06
 cap: 15 KB
@@ -51,12 +51,4 @@ Macro `ev_mark` (`templates/_evidence.html`): `I` full red = INFERRED, `M` outli
 
 ## Other site rules
 
-- A token that exists but does nothing (`SYS_NO_EFFECT`) is never an equivalence: it is left out of the action cover, of "No equivalent in" and of the translator; the entry shows its note under "Effect"; the dialect page has the panel "Tokens with no effect".
-- The ASCII control names (`ascii_control`, on `code & $7F`) appear as the label of control cells and as a small label under other codes only for machines whose `char_encoding` is ASCII or ASCII_BIT7.
-- Every table is optional: without the table or column in the database the page is as before.
-- Screen codes (A61) draw the phases of flashing in the popup, the COLOR attribute as the colour of the glyph and the circle of `glyph.verified` (read when the column exists); the popups of double height and width (normal and doubled), of contiguous and separated mosaics, and the mosaic and colour drawing of the MC6847 semigraphics are not drawn yet: the schema has no data for them (no variant attribute, no colour of the code).
-- Primary and secondary codes (A62): `screen_code.primary_character_code` when set, else the rule of A62 applied to the key rows (`pick_primary` in `build_site.py`); the Diagnostics table lists the codes to settle.
-- Not drawn yet, until the rows exist: the glyphs of a `charset` of variant kind ATTRIBUTE (SAA5050 mosaics), side by side with the base glyph in the popup, and the printing in a STATE mode (PETSCII RVS ON) in the line Printed by.
-- Keyboard codes (rule A63): View menu with the hardware view first (scan code large, matrix X,Y small, "no code" style), circles in the cells and the popup lines, drawing line (`layout_evidence`/`layout_notes`), Keys-without-a-drawing table with Hardware and Ev. columns. Reads the table `keyboard_no_key`, `keyboard.hw_code_format` and `keyboard.hw_xy_notes` (schema of 2026-12-29; rebuild needed). Release and repeat events are not described (user decision). Not tested in a browser; scratch build of Apple-1 and ZX80 pages passes `check_keyboard_hardware`.
-- Token codes (rule A64): popup per cell (one block per use, Also, notes, sources), reliability circles, x n top right, no tooltip. Scratch build of Apple-1 C and COMX-35 V1.04 passes `check_token_popups`; not tested in a browser.
-- Memory panels (rule A65): map of the areas from the pointers (open limits, gaps, unknown position), pointer addresses in hex and decimal, source chips on pointers, layout fields and structures. Scratch build of ZX80, Apple-1 C, Altair 2.0 and FX-700P passes `check_memory_map`; not tested in a browser.
+The notes by rule (A-numbers, panels, checks) are in `docs/site/generator-rules-status.md`.

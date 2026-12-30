@@ -1,0 +1,7 @@
+10 LET A$ = "A"
+20 LET B$ = "B"
+30 IF A$ < B$ THEN 60
+40 PRINT "NO"
+50 GO TO 99
+60 PRINT "YES"
+99 END

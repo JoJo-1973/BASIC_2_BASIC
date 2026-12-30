@@ -1,0 +1,12 @@
+OLD T821
+RUN
+
+
+T821    02:50   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

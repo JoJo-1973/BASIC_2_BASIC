@@ -1,0 +1,25 @@
+OLD T1095
+RUN
+
+
+T1095   10:12   DEC 30, 2026
+
+ 7   
+  
+  
+TIME   0 SECS.
+
+OLD T1051
+
+PROGRAM NOT SAVED--T1051
+RUN
+
+
+T1051   10:12   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

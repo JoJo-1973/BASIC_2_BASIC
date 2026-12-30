@@ -1,0 +1,12 @@
+OLD T750
+RUN
+
+
+T750    02:31   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,6 @@
+10 DIM A(5)
+20 LET A(5)=1
+30 LET A(6)=2
+40 LET I=5.7
+50 PRINT A(I);A(5.2);A(5.5)
+60 END

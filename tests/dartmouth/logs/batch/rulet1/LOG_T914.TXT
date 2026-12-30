@@ -1,0 +1,23 @@
+OLD T914
+RUN
+
+
+T914    03:15   DEC 30, 2026
+
+ 0   
+ .693147
+
+LOG OF ZERO IN  30     
+-5.78960 E 76 
+
+LOG OF NEGATIVE NUMBER IN  40     
+ 0   
+ 87.4982
+-87.4982
+-89.8008
+ 89.8008
+-.693147
+  
+  
+TIME   0 SECS.
+

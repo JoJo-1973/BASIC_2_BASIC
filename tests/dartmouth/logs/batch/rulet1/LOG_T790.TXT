@@ -1,0 +1,12 @@
+OLD T790
+RUN
+
+
+T790    02:42   DEC 30, 2026
+
+
+ILLEGAL  VARIABLE    IN 20 
+  
+  
+TIME   0 SECS.
+

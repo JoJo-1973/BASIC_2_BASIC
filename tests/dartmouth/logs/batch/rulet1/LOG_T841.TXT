@@ -1,0 +1,12 @@
+OLD T841
+RUN
+
+
+T841    02:55   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

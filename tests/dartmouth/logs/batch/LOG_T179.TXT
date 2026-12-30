@@ -1,0 +1,12 @@
+old t179
+run
+
+
+T179    00:12   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

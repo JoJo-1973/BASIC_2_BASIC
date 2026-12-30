@@ -1,0 +1,12 @@
+OLD T1085
+RUN
+
+
+T1085   04:02   DEC 30, 2026
+
+ 2     3    
+SUBSCRIPT ERROR IN  50     
+  
+  
+TIME   0 SECS.
+

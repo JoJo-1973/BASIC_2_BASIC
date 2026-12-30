@@ -6,9 +6,12 @@
 PRAGMA foreign_keys = ON;
 BEGIN;
 
-INSERT INTO machine (id, code, name, manufacturer, year, cpu, char_encoding, notes, video_kind, video_graphics, video_provided, evidence) VALUES (200001, 'GE225', 'General Electric GE-225', 'General Electric', NULL, 'GE-225 (20-bit words)', 'ASCII', 'With a Datanet-30 communications computer handling the Teletype terminals (Model 33 and 35), the first Dartmouth Time-Sharing System: the first BASIC programs ran on it on 1 May 1964. Replaced by the faster GE-235 around June 1964. [5]', 'TELEPRINTER', 'TEXT_ONLY', 'EXPANSION', 'MANUAL');
-INSERT INTO machine (id, code, name, manufacturer, year, cpu, char_encoding, notes, video_kind, video_graphics, video_provided, evidence) VALUES (200002, 'GE235', 'General Electric GE-235', 'General Electric', NULL, 'GE-235 (20-bit words: three 6-bit characters)', 'ASCII', 'The faster GE-225, with the Datanet-30: the Dartmouth Time-Sharing System from mid-1964 to 1967 (Phase I). Floating point of about 30 bits of mantissa (nine to ten digits), binary exponent from -256 to 255. [6] The DTSS-Win simulator [8] emulates this machine. GE sold the GE-235 with the Datanet-30 as the GE-265, with a copy of the Dartmouth system, from early 1965 [9].', 'TELEPRINTER', 'TEXT_ONLY', 'EXPANSION', 'MANUAL');
-INSERT INTO machine (id, code, name, manufacturer, year, cpu, char_encoding, notes, video_kind, video_graphics, video_provided, evidence) VALUES (200003, 'GE635', 'General Electric GE-635', 'General Electric', NULL, 'GE-635 (36-bit words)', 'ASCII', 'Installed at Dartmouth in late 1966 and early 1967; GE''s Phase I operating system ran on it from September 1967. Dartmouth wrote the compilers: the 4th edition, first an experimental version of spring 1967, was the BASIC of this machine [9]. The 3rd edition stayed on the GE-235.', 'TELEPRINTER', 'TEXT_ONLY', 'EXPANSION', 'MANUAL');
+INSERT INTO machine (id, code, name, manufacturer, year, test_means, cpu, char_encoding, notes, video_kind, video_graphics, video_provided, evidence) VALUES (200001, 'GE225', 'General Electric GE-225', 'General Electric', NULL, 'EMULATOR', 'GE-225 (20-bit words)', 'ASCII', 'With a Datanet-30 communications computer handling the Teletype terminals (Model 33 and 35), the first Dartmouth Time-Sharing System: the first BASIC programs ran on it on 1 May 1964. Replaced by the faster GE-235 around June 1964. [5]', 'TELEPRINTER', 'TEXT_ONLY', 'EXPANSION', 'MANUAL');
+INSERT INTO machine (id, code, name, manufacturer, year, test_means, cpu, char_encoding, notes, video_kind, video_graphics, video_provided, evidence) VALUES (200002, 'GE235', 'General Electric GE-235', 'General Electric', NULL, 'EMULATOR', 'GE-235 (20-bit words: three 6-bit characters)', 'ASCII', 'The faster GE-225, with the Datanet-30: the Dartmouth Time-Sharing System from mid-1964 to 1967 (Phase I). Floating point of about 30 bits of mantissa (nine to ten digits), binary exponent from -256 to 255. [6] The DTSS-Win simulator [8] emulates this machine. GE sold the GE-235 with the Datanet-30 as the GE-265, with a copy of the Dartmouth system, from early 1965 [9].', 'TELEPRINTER', 'TEXT_ONLY', 'EXPANSION', 'MANUAL');
+INSERT INTO machine (id, code, name, manufacturer, year, test_means, cpu, char_encoding, notes, video_kind, video_graphics, video_provided, evidence) VALUES (200003, 'GE635', 'General Electric GE-635', 'General Electric', NULL, 'EMULATOR', 'GE-635 (36-bit words)', 'ASCII', 'Installed at Dartmouth in late 1966 and early 1967; GE''s Phase I operating system ran on it from September 1967. Dartmouth wrote the compilers: the 4th edition, first an experimental version of spring 1967, was the BASIC of this machine [9]. The 3rd edition stayed on the GE-235.', 'TELEPRINTER', 'TEXT_ONLY', 'EXPANSION', 'MANUAL');
+INSERT INTO test_limit (id, machine_id, table_name, ceiling, evidence, reason) VALUES (285001, 200002, 'memory_area', 'MANUAL', 'INFERRED', 'DTSS-Win runs the Dartmouth BASIC dialect; it does not show hardware facts of the GE-235 such as the word format or the timing of the instructions.');
+INSERT INTO test_limit (id, machine_id, table_name, ceiling, evidence, reason) VALUES (285002, 200002, 'memory_pointer', 'MANUAL', 'INFERRED', 'DTSS-Win runs the Dartmouth BASIC dialect; it does not show hardware facts of the GE-235 such as the word format or the timing of the instructions.');
+INSERT INTO test_limit (id, machine_id, table_name, ceiling, evidence, reason) VALUES (285003, 200002, 'device_code', 'MANUAL', 'INFERRED', 'DTSS-Win runs the Dartmouth BASIC dialect; it does not show hardware facts of the GE-235 such as the word format or the timing of the instructions.');
 INSERT INTO machine_peripheral (machine_id, kind, provided, notes, evidence) VALUES (200002, 'PRINTER', 'EXPANSION', 'High-speed printer: the output of Card BASIC, the batch version run from punched cards [2] p. 50. The Teletype terminals are the video of the machine, not a peripheral. Disk, paper tape and card reader: not checked.', 'MANUAL');
 INSERT INTO layer (id, code, name, kind, year, notes, control_name_fallback) VALUES (200001, 'DARTMOUTH_1ED_core', 'Dartmouth BASIC, 1st edition', 'CORE', 1964, 'May 1964 [1]: the first edition; Part II (arrays, GOSUB, DIM, REM) is taken from [2].', 'ASCII_ABBREVIATION');
 INSERT INTO layer (id, code, name, kind, year, notes, control_name_fallback) VALUES (200002, 'DARTMOUTH_2ED_layer', 'Dartmouth BASIC, 2nd edition', 'LAYER', 1964, 'October 1964 [2]: STOP, the semicolon in PRINT, subscripts from 0.', 'ASCII_ABBREVIATION');
@@ -705,7 +708,7 @@ INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, var
 INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, variable_kind_id, data_type_id, notes, evidence, is_line_number, minimum, maximum, condition_value, operation, redefines_id) VALUES (200012, 200001, 'ARRAY_NAME', 'List or table name', 'ARRAY_NAME', NULL, NULL, NULL, 'One letter.', 'MANUAL', 0, NULL, NULL, NULL, 'ADD', NULL);
 INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, variable_kind_id, data_type_id, notes, evidence, is_line_number, minimum, maximum, condition_value, operation, redefines_id) VALUES (200013, 200001, 'CONDITION', 'Relation', 'CONDITION', 1, NULL, NULL, 'Two formulas joined by one relation: = < <= > >= <>. Only after IF; it produces no value.', 'MANUAL', 0, NULL, NULL, 'BOOLEAN', 'ADD', NULL);
 INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, variable_kind_id, data_type_id, notes, evidence, is_line_number, minimum, maximum, condition_value, operation, redefines_id) VALUES (200014, 200001, 'FREE_TEXT', 'Remark', 'FREE_TEXT', NULL, NULL, NULL, 'Any text up to the end of the line.', 'MANUAL', 0, NULL, NULL, NULL, 'ADD', NULL);
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200001, id, '1-99999', 0, 'Called instruction numbers; the statements run in the order of their numbers, whatever the order they were typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10000 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604, T605-T612; the same for 99999 and 100000), while the targets 100, 999, 1000, 2000, 5000, 9000 and 9999 are accepted: the largest jump target is 9999. Stored lines go higher: a last line numbered 11000, 20000, 32767 and 99999 is accepted and the program runs (T613-T616). A jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391). All on DTSS-Win, 2026-12-24; the limit of 9999 for the target is shown for the compiler of February 1965 only and is not entered as a limit of the parameter. Long lines: the source text of a line is stored whole (LIST shows it, the terminal wraps at 80 characters), but when the program is run (compiled) the characters 83 and 84 of the line, line number included, are replaced by `''0`: a PRINT label whose closing quote falls there never closes (72 or 73 letters after `10 PRINT "`: INCORRECT FORMAT IN 10), a pair after the closing quote gives ILLEGAL FORMULA (71 letters), otherwise the pair is printed in the text (T617-T638, T651-T655, T652 by hand; seen on DTSS-Win, the rule is deduced; whether it belongs to the original compiler of 1965 and to the other editions is not known; a REM line of 200 letters is unaffected).', 'ADD', NULL, 'MANUAL' FROM feature_kind WHERE code = 'LINE_NUMBERS';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200001, id, '1-99999', 0, 'Called instruction numbers; the statements run in the order of their numbers, whatever the order they were typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10000 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604, T605-T612; the same for 99999 and 100000), while the targets 100, 999, 1000, 2000, 5000, 9000 and 9999 are accepted: the largest jump target is 9999. Stored lines go higher: a last line numbered 11000, 20000, 32767 and 99999 is accepted and the program runs (T613-T616). A jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391). Lines of a file loaded with OLD (2026-12-30, T1014-T1021): a line numbered 0 or 1 or `00010` is accepted and runs, `10.5` gives ILLEGAL INSTRUCTION, a number of 100000 gives ILLEGAL NUMBER, a repeated number runs both lines, lines out of order run in the order of the file, not sorted. All on DTSS-Win, 2026-12-24; the limit of 9999 for the target is shown for the compiler of February 1965 only and is not entered as a limit of the parameter. Long lines: the source text of a line is stored whole (LIST shows it, the terminal wraps at 80 characters), but when the program is run (compiled) the characters 83 and 84 of the line, line number included, are replaced by `''0`: a PRINT label whose closing quote falls there never closes (72 or 73 letters after `10 PRINT "`: INCORRECT FORMAT IN 10), a pair after the closing quote gives ILLEGAL FORMULA (71 letters), otherwise the pair is printed in the text (T617-T638, T651-T655, T652 by hand; seen on DTSS-Win, the rule is deduced; whether it belongs to the original compiler of 1965 and to the other editions is not known; a REM line of 200 letters is unaffected).', 'ADD', NULL, 'MANUAL' FROM feature_kind WHERE code = 'LINE_NUMBERS';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200001, id, 'NO', 0, NULL, 'ADD', NULL, 'INFERRED' FROM feature_kind WHERE code = 'MULTIPLE_STATEMENTS';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200001, id, 'NONE', 0, NULL, 'ADD', NULL, 'INFERRED' FROM feature_kind WHERE code = 'STATEMENT_SEPARATOR';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200001, id, 'MANDATORY', 0, '`10 A=5*5` is not a statement. [5]', 'ADD', NULL, 'MANUAL' FROM feature_kind WHERE code = 'LET';
@@ -780,12 +783,12 @@ INSERT INTO error (id, layer_id, code, message, operation, redefines_id, descrip
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200020, 200001, 'CUT_PROGRAM_OR_DIMS', 'CUT PROGRAM OR DIMS', 'ADD', NULL, 'The program and the arrays do not fit together. From [2] (the same message in [3] and [4]).', 'ERROR', NULL, NULL, 'MANUAL');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200021, 200001, 'SUBSCRIPT_ERROR', 'SUBSCRIPT ERROR', 'ADD', NULL, 'A subscript outside the range given by DIM, or outside the default range without DIM. From [2].', 'ERROR', NULL, NULL, 'MANUAL');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200022, 200001, 'ILLEGAL_RETURN', 'ILLEGAL RETURN', 'ADD', NULL, 'RETURN before any GOSUB. From [2].', 'ERROR', NULL, NULL, 'MANUAL');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'NUM_EXPR', 'ILLEGAL_FORMULA', 'The formula is not written correctly.', 1, 'INFERRED');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'NUM_EXPR', 'UNDEFINED_FUNCTION', 'The formula uses an FN function that is never defined.', 1, 'INFERRED');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'CONDITION', 'ILLEGAL_RELATION', 'The relation is not one of = < <= > >= <>.', 1, 'INFERRED');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'LIST_ELEMENT', 'SUBSCRIPT_ERROR', 'The subscript is outside the range of the list.', 1, 'INFERRED');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'TABLE_ELEMENT', 'SUBSCRIPT_ERROR', 'A subscript is outside the range of the table.', 1, 'INFERRED');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'NUM_LITERAL', 'ILLEGAL_CONSTANT', 'More than nine digits, or a number of the wrong form.', 1, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'NUM_EXPR', 'ILLEGAL_FORMULA', 'The formula is not written correctly.', 0, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'NUM_EXPR', 'UNDEFINED_FUNCTION', 'The formula uses an FN function that is never defined.', 0, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'CONDITION', 'ILLEGAL_RELATION', 'The relation is not one of = < <= > >= <>.', 0, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'LIST_ELEMENT', 'SUBSCRIPT_ERROR', 'The subscript is outside the range of the list.', 0, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'TABLE_ELEMENT', 'SUBSCRIPT_ERROR', 'A subscript is outside the range of the table.', 0, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200001, 'PARAMETER_KIND', 'NUM_LITERAL', 'ILLEGAL_CONSTANT', 'More than nine digits, or a number of the wrong form.', 0, 'INFERRED');
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200001, 200001, 'LET', NULL, 'MANUAL');
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200002, 200001, 'PRINT', NULL, 'MANUAL');
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200003, 200001, 'END', NULL, 'MANUAL');
@@ -829,6 +832,7 @@ INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200039, 200001
 -- LET (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200001, 200001, 'LET', 1, 'ADD', NULL, 'Computes the value of a formula and gives it to a variable.', NULL, '`LET X = X + 2` increases X by 2: LET computes the formula and *calls the answer* V [1] p. 7.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280078, 'entry', 200001, 200001, '7', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286001, 200001, 200001, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200001, 200001, 1, NULL, NULL, 'LET V = F', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280079, 'syntax_form', 200001, 200001, '7', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200001, 'NOTATION', 'The manual prints a typical statement (`LET V = F`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -843,20 +847,21 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000007, 200001, 2000001, 3, 'KEYWORD', 0, NULL, 200034);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000008, 200001, 2000001, 4, 'PARAMETER', 0, NULL, 200002, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200001, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'VAR_LET';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200001, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'The name on the left is not a variable.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200001, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'The name on the left is not a variable.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280080, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200001, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200001, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280081, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200001, 200001, 1, 'Increase a variable', 'Adds 2 to X and prints the new value, 4.', '10 LET X = 2
 20 LET X = X + 2
 30 PRINT X
-40 END', '4', 1, 'INFERRED');
+40 END', '4', 0, 'INFERRED');
 
 -- PRINT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200002, 200001, 'PRINT', 1, 'ADD', NULL, 'Types the values of formulas and labels on a line.', NULL, 'Five values fit on a line, in zones of 15 characters (from [2]); the May manual [1] shows the rule only by examples. Whether a final comma keeps the next PRINT on the same line is stated only in [2].
 
 DTSS-Win (compiler of February 1965) prints the round brackets of a label as square ones: `PRINT "()"` and `PRINT "[]"` both print `[]`. The compiler listing of February 1965 [7] explains it (deduced): its translation table s2 (BA-3 lines 1284-1360) turns the codes of the round brackets into 61 and 62, the codes of the square brackets, so the label keeps square brackets and the Teletype prints them.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280082, 'entry', 200002, 200001, '7-8', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286002, 200001, 200002, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200002, 200002, 1, 'Items', 'Commas separate the items. PRINT alone skips a line.', 'PRINT', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280083, 'syntax_form', 200002, 200001, '7-8', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200003, 200002, 'item', 'NONE', NULL, NULL, 'Value or text to print; repeatable.', 'MANUAL');
@@ -886,21 +891,21 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000026, 200003, 2000024, 2, 'PARAMETER', 0, NULL, 200004, 200003);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000027, 200003, 2000024, 3, 'PARAMETER', 0, NULL, 200005, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200003, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_PRINT';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200002, NULL, NULL, 'TOO_MANY_LABELS', 'ADD', 'The labels of the program are too long altogether (from [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200002, NULL, NULL, 'TOO_MANY_LABELS', 'ADD', 'The labels of the program are too long altogether (from [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280085, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200002, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200002, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280086, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200002, 200002, 1, 'Values and a label', 'Prints a label, then three sines; the commas put each value in its own zone.', '5 PRINT "SINE OF 30, 60, 90 DEGREES."
 10 LET P = 3.14159265
 20 PRINT SIN(P/6), SIN(P/3), SIN(P/2)
 30 END', 'SINE OF 30, 60, 90 DEGREES.
- .5            .866025       1.', 1, 'MANUAL');
+ .5            .866025       1.', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280087, 'example', last_insert_rowid(), 200001, '8', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200002, 200003, 2, 'Label followed by a value', 'No separator is needed between a label and a formula: the program prints ROOTS = 3.', '10 LET S = 3
 20 PRINT "ROOTS =" S
-30 END', 'ROOTS = 3', 1, 'INFERRED');
+30 END', 'ROOTS = 3', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200002, 200002, 3, 'Print an integer', 'Prints one integer constant; the number is preceded by a space for its sign.', '10 PRINT 3
-20 END', ' 3', 1, 'TESTED');
+20 END', ' 3', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280088, 'example', last_insert_rowid(), 200008, 'BASPRT', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200002, 200002, 4, 'Quadratic equation', 'SQR(D) with D = -8 prints the message and goes on with the root of the absolute value: the imaginary part is 1.41421.', '5 PRINT "QUADRATIC EQUATION"
 6 PRINT
@@ -935,20 +940,21 @@ SQUARE ROOT OF NEGATIVE NUMBER IN  40
 REAL PART= 0                  IMAGINARY PART= 1.41421
 
 
-OUT OF DATA IN  10', 1, 'TESTED');
+OUT OF DATA IN  10', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280089, 'example', last_insert_rowid(), 200008, 'LIB/QUAD', NULL);
 
 -- END (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200003, 200001, 'END', 1, 'ADD', NULL, 'Last statement of every program: it must have the highest number.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280090, 'entry', 200003, 200001, '4', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286003, 200001, 200003, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200004, 200003, 1, NULL, NULL, 'END', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280091, 'syntax_form', 200004, 200001, '4', NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000028, 200004, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000029, 200004, 2000028, 1, 'KEYWORD', 0, NULL, 200003);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200004, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_END';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200003, NULL, NULL, 'END_NOT_LAST', 'ADD', 'A statement has a higher number ([1] p. 19).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200003, NULL, NULL, 'END_NOT_LAST', 'ADD', 'A statement has a higher number ([1] p. 19).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280092, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200003, NULL, NULL, 'NO_END', 'ADD', 'The program has no END (from [2]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200003, NULL, NULL, 'NO_END', 'ADD', 'The program has no END (from [2]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280093, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200003, 200004, 1, 'The shortest program', 'The program has no line numbers, so DTSS-Win rejects it with ILLEGAL NUMBER.', 'LET X = (7+8)/3
 PRINT X
@@ -956,11 +962,12 @@ END', '5', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280094, 'example', last_insert_rowid(), 200001, '1', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200003, 200004, 2, 'The same with line numbers', 'The program of the previous example with the line numbers the compiler needs; it prints 5.', '10 LET X = (7+8)/3
 20 PRINT X
-30 END', '5', 1, 'INFERRED');
+30 END', '5', 0, 'INFERRED');
 
 -- FOR...TO...STEP (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200004, 200001, 'FOR...TO...STEP', 1, 'ADD', NULL, 'Starts a loop: the variable goes from the first value to the second in steps of 1 or of the STEP value.', NULL, 'The loop is closed by NEXT with the same variable. Steps that are not integers worked because the GE-225 truncated its binary results: .1 was slightly less, so `FOR X = 1 TO 10 STEP .1` reached 10, while `FOR X = 10 TO 1 STEP -.1` did not reach 1 [9].', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280095, 'entry', 200004, 200001, '9-10', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286004, 200001, 200004, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200005, 200004, 1, NULL, NULL, 'FOR V = F1 TO F2', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280096, 'syntax_form', 200005, 200001, '9-10', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200005, 'NOTATION', 'The manual prints a typical statement (`FOR V = F1 TO F2`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -980,11 +987,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000039, 200005, 2000038, 1, 'KEYWORD', 0, NULL, 200006);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000040, 200005, 2000038, 2, 'PARAMETER', 0, NULL, 200009, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200005, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_FOR';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200004, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The FOR is not written in its form ([1] p. 19, [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200004, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The FOR is not written in its form ([1] p. 19, [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280097, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200004, NULL, NULL, 'TOO_MANY_LOOPS', 'ADD', 'More than 26 FOR statements (from [2]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200004, NULL, NULL, 'TOO_MANY_LOOPS', 'ADD', 'More than 26 FOR statements (from [2]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280098, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200004, NULL, NULL, 'FOR_WITHOUT_NEXT', 'ADD', 'No NEXT closes the loop (from [2]).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200004, NULL, NULL, 'FOR_WITHOUT_NEXT', 'ADD', 'No NEXT closes the loop (from [2]).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280099, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200004, 200005, 1, 'Sum of 100 fifth powers', 'Adds the fifth powers of 1 to 100 in a loop and prints the sum.', '10 PRINT "SUM OF 100 FIFTH POWERS."
 20 LET S = 0
@@ -1006,7 +1013,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 NEXT I
 40 END', ' 1
  2
- 3', 1, 'TESTED');
+ 3', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280102, 'example', last_insert_rowid(), 200008, 'BASFOR', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200004, 200005, 4, 'Approximate pi', 'Approximates pi with polygons whose sides are halved at every pass of the loop.', '100 REM PIE
 110 READ D
@@ -1030,12 +1037,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  7              3.14158
  8              3.14159
  9              3.14159
- 10             3.14159', 1, 'TESTED');
+ 10             3.14159', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280103, 'example', last_insert_rowid(), 200008, 'LIB/PIE', NULL);
 
 -- NEXT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200005, 200001, 'NEXT', 1, 'ADD', NULL, 'Ends the loop of the FOR with the same variable.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280104, 'entry', 200005, 200001, '9', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286005, 200001, 200005, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200006, 200005, 1, NULL, NULL, 'NEXT V', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280105, 'syntax_form', 200006, 200001, '9', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200006, 'NOTATION', 'The manual prints a typical statement (`NEXT V`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1044,9 +1052,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000042, 200006, 2000041, 1, 'KEYWORD', 0, NULL, 200007);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000043, 200006, 2000041, 2, 'PARAMETER', 0, NULL, 200010, 200007);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200006, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_NEXT';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200005, NULL, NULL, 'NOT_MATCH_WITH_FOR', 'ADD', 'Another variable than the FOR''s, or loops crossed (from [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200005, NULL, NULL, 'NOT_MATCH_WITH_FOR', 'ADD', 'Another variable than the FOR''s, or loops crossed (from [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280106, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200005, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200005, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280107, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200005, 200006, 1, 'Table of exponentials', 'Prints a table of X and EXP(X) for X from 0 to 20.', '10 PRINT "X", "EXP(X)"
 20 FOR X = 0 TO 20
@@ -1063,12 +1071,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  4              1
  4              2
  4              3
- 4              4', 1, 'TESTED');
+ 4              4', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280109, 'example', last_insert_rowid(), 200008, 'BASLOP', NULL);
 
 -- GO TO (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200006, 200001, 'GO TO', 1, 'ADD', NULL, 'Jumps to a line.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280110, 'entry', 200006, 200001, '11', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286006, 200001, 200006, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200007, 200006, 1, NULL, NULL, 'GO TO N', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280111, 'syntax_form', 200007, 200001, '11', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200007, 'NOTATION', 'The manual prints a typical statement (`GO TO N`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1079,11 +1088,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000045, 200007, 2000044, 1, 'KEYWORD', 0, NULL, 200008);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000046, 200007, 2000044, 2, 'PARAMETER', 0, NULL, 200011, 200002);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200007, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_GOTO';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200006, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200006, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280113, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200006, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number has the wrong form or more than five digits (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200006, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number has the wrong form or more than five digits (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280114, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200006, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line does not exist ([1] p. 19).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200006, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line does not exist ([1] p. 19).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280115, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200006, 200007, 1, 'Back to an earlier line', 'The program stops when the data are used up; the compiler of February 1965 also prints OUT OF DATA IN 10.', '10 READ X
 20 PRINT X, X↑2
@@ -1092,11 +1101,12 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 99 END', '1             1
 2             4
 3             9
-OUT OF DATA IN 10', 1, 'INFERRED');
+OUT OF DATA IN 10', 0, 'INFERRED');
 
 -- IF...THEN (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200007, 200001, 'IF...THEN', 1, 'ADD', NULL, 'Jumps to a line if a relation between two formulas is true.', NULL, 'If the relation is false the program goes on with the next statement. GO TO and IF...THEN may transfer control to a REM or DATA line, which does nothing [2] p. 45.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280116, 'entry', 200007, 200001, '11-12', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286007, 200001, 200007, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200008, 200007, 1, NULL, NULL, 'IF F1 α F2 THEN N', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280117, 'syntax_form', 200008, 200001, '11-12', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200008, 'NOTATION', 'The manual prints a typical statement (`IF F1 α F2 THEN N`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1110,11 +1120,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000050, 200008, 2000047, 3, 'KEYWORD', 0, NULL, 200010);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000051, 200008, 2000047, 4, 'PARAMETER', 0, NULL, 200013, 200002);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200008, id, 'PARTIAL', 'Only a jump, no ELSE', 'MANUAL' FROM action WHERE code = 'FLOW_IF';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200007, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The IF...THEN is not written in its form ([1] p. 19).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200007, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The IF...THEN is not written in its form ([1] p. 19).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280119, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200007, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number after THEN has the wrong form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200007, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number after THEN has the wrong form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280120, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200007, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line after THEN does not exist ([1] p. 19).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200007, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line after THEN does not exist ([1] p. 19).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280121, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200007, 200008, 1, 'Largest value of the sine', 'Looks for the largest sine by keeping the larger value found at each step of the loop.', '10 LET X0 = 0
 20 LET M = SIN(0)
@@ -1134,12 +1144,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 50 PRINT "ONE"
 60 NEXT I
 70 END', 'ONE
-TWO', 1, 'TESTED');
+TWO', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280123, 'example', last_insert_rowid(), 200008, 'BASNFO', NULL);
 
 -- DEF (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200008, 200001, 'DEF', 1, 'ADD', NULL, 'Defines a function FNA to FNZ with one argument.', NULL, 'DEF may be anywhere in the program. `DEF FNS(Z) = SIN(Z*P/180)` gives a sine in degrees, `DEF FNL(Z) = LOG(Z)/LOG(10)` a common logarithm [1] p. 13.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280124, 'entry', 200008, 200001, '13', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286008, 200001, 200008, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200009, 200008, 1, NULL, NULL, 'DEF FNC(Z) = Z↑3 + 2.7*Z', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280125, 'syntax_form', 200009, 200001, '13', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200009, 'EXAMPLE', 'The manual prints a worked example (`DEF FNC(Z) = Z↑3 + 2.7*Z`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -1156,20 +1167,21 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000059, 200009, 2000052, 7, 'KEYWORD', 0, NULL, 200034);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000060, 200009, 2000052, 8, 'PARAMETER', 0, NULL, 200016, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200009, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FN_DEFINE';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200008, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200008, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280126, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200008, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'A name is not a variable (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200008, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'A name is not a variable (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280127, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200008, 200009, 1, 'Sine in degrees and common logarithm', 'Defines the sine of an angle in degrees and the common logarithm, then calls both.', '10 LET P = 3.14159265
 20 DEF FNS(Z) = SIN(Z*P/180)
 30 DEF FNL(Z) = LOG(Z)/LOG(10)
 40 PRINT FNS(30), FNL(100)
-50 END', '.5            2', 1, 'MANUAL');
+50 END', '.5            2', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280128, 'example', last_insert_rowid(), 200001, '13', NULL);
 
 -- READ (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200009, 200001, 'READ', 1, 'ADD', NULL, 'Gives the variables the next numbers of the DATA statements.', NULL, 'When there is no data left, the program stops, with no message [1] p. 15. The compiler of February 1965 (DTSS-Win) already prints `OUT OF DATA IN n` and stops.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280129, 'entry', 200009, 200001, '14-15', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286009, 200001, 200009, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200010, 200009, 1, NULL, NULL, 'READ A, B, C', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280130, 'syntax_form', 200010, 200001, '14-15', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200010, 'EXAMPLE', 'The manual prints a worked example (`READ A, B, C`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -1179,9 +1191,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, separator, min_occ, max_occ) VALUES (2000063, 200010, 2000061, 2, 'REPEAT', 0, NULL, ',', 1, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000064, 200010, 2000063, 1, 'PARAMETER', 0, NULL, 200017, 200011);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200010, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'DATA_READ';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200009, NULL, NULL, 'NO_DATA', 'ADD', 'The program has no DATA statement ([1] p. 19).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200009, NULL, NULL, 'NO_DATA', 'ADD', 'The program has no DATA statement ([1] p. 19).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280131, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200009, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'An item of the list is not a variable.', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200009, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'An item of the list is not a variable.', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280132, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200009, 200010, 1, 'Data for several runs', 'Stops after the fifth value, with no message.', '10 READ X
 20 LET Y = X↑3 + X↑2 - X
@@ -1194,6 +1206,7 @@ INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALU
 -- DATA (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200010, 200001, 'DATA', 1, 'ADD', NULL, 'Numbers for READ, taken in the order of the DATA statements.', NULL, 'Never executed: it can be anywhere, usually just before END. Up to 200 numbers in all [1] p. 14.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280134, 'entry', 200010, 200001, '14', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286010, 200001, 200010, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200011, 200010, 1, NULL, NULL, 'DATA 1, 2, 3', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280135, 'syntax_form', 200011, 200001, '14', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200011, 'EXAMPLE', 'The manual prints a worked example (`DATA 1, 2, 3`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -1203,14 +1216,14 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, separator, min_occ, max_occ) VALUES (2000067, 200011, 2000065, 2, 'REPEAT', 0, NULL, ',', 1, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000068, 200011, 2000067, 1, 'PARAMETER', 0, NULL, 200018, 200001);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200011, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'DATA_DEFINE';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200010, NULL, NULL, 'TOO_MUCH_DATA', 'ADD', 'More numbers than the limit (200 in [1] p. 14).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200010, NULL, NULL, 'TOO_MUCH_DATA', 'ADD', 'More numbers than the limit (200 in [1] p. 14).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280136, 'entry_error', last_insert_rowid(), 200001, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200010, 200011, 1, 'Order of the data', 'A = 1, B = 2, C = 3, D1 = 4, ..., D4 = 7.', '10 READ A, B, C
 20 READ D1, D2, D3, D4
 30 PRINT A, D4
 80 DATA 1, 2, 3, 4, 5, 6
 90 DATA 7, 8, 9, 10
-99 END', '1             7', 1, 'MANUAL');
+99 END', '1             7', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280137, 'example', last_insert_rowid(), 200001, '14', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200010, 200011, 2, 'Life of a mortgage', 'DATA lines interleaved with REM lines; the typing slip COMOPUTER is in the original. The run prints 291 lines (to 1988): only the first and last lines are shown, the dots stand for the rest.', '1 REM MORTGAGE COMOPUTER
 2 REM YEARLY INTEREST RATE
@@ -1257,12 +1270,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
                 401
                 233
  1988           64
-                0', 1, 'TESTED');
+                0', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280138, 'example', last_insert_rowid(), 200008, 'LIB/MORT', NULL);
 
 -- GOSUB (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200011, 200001, 'GOSUB', 1, 'ADD', NULL, 'Calls a subroutine: RETURN goes back to the statement after the GOSUB.', NULL, 'Part II of the May manual [1] is missing: taken from the 2nd edition manual [2] pp. 42-43, which says that a GOSUB inside a subroutine "just won''t work": no nesting. The compiler of February 1965 (DTSS-Win) already runs nested GOSUBs correctly. Kurtz [9] writes that GOSUB "used a stack for the return address", which does not agree with [2].', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280139, 'entry', 200011, 200002, '42-43', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286011, 200001, 200011, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200012, 200011, 1, NULL, NULL, 'GOSUB N', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280140, 'syntax_form', 200012, 200002, '42-43', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200012, 'NOTATION', 'The manual prints a typical statement (`GOSUB N`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1272,11 +1286,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000070, 200012, 2000069, 1, 'KEYWORD', 0, NULL, 200015);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000071, 200012, 2000069, 2, 'PARAMETER', 0, NULL, 200019, 200002);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200012, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_GOSUB';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200011, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200011, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280141, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200011, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number has the wrong form or more than five digits (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200011, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number has the wrong form or more than five digits (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280142, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200011, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line does not exist (compiler listing [7]).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200011, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line does not exist (compiler listing [7]).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280143, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200011, 200012, 1, 'Call a subroutine', 'STOP comes with the 2nd edition: in the 1st write `40 GO TO 120`.', '10 LET X = 3
 20 GOSUB 100
@@ -1284,7 +1298,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 40 STOP
 100 LET Y = X*X
 110 RETURN
-120 END', '9', 1, 'INFERRED');
+120 END', '9', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200011, 200012, 2, 'Greatest common divisor', 'GCD 30 for 60 and 90, 8 for 38456 and 64872; it stops when the data run out.', '10 PRINT "A", "B", "GCD"
 20 READ A, B
 30 LET X = A
@@ -1306,18 +1320,19 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  60             90             30
  38456          64872          8
 
-OUT OF DATA IN  20', 1, 'TESTED');
+OUT OF DATA IN  20', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280144, 'example', last_insert_rowid(), 200008, 'LIB/GCD', NULL);
 
 -- RETURN (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200012, 200001, 'RETURN', 1, 'ADD', NULL, 'Goes back to the statement after the last GOSUB.', NULL, 'Taken from the 2nd edition manual [2] (Part II of [1] is missing).', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280145, 'entry', 200012, 200002, '42-43', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286012, 200001, 200012, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200013, 200012, 1, NULL, NULL, 'RETURN', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280146, 'syntax_form', 200013, 200002, '42-43', NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000072, 200013, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000073, 200013, 2000072, 1, 'KEYWORD', 0, NULL, 200016);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200013, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_RETURN';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200012, NULL, NULL, 'ILLEGAL_RETURN', 'ADD', 'RETURN before any GOSUB (from [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200012, NULL, NULL, 'ILLEGAL_RETURN', 'ADD', 'RETURN before any GOSUB (from [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280147, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200012, 200013, 1, 'Two calls', 'The same subroutine is called twice; each RETURN goes back to the line after its own GOSUB.', '10 GOSUB 100
 20 GOSUB 100
@@ -1325,7 +1340,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 100 PRINT "HELLO"
 110 RETURN
 999 END', 'HELLO
-HELLO', 1, 'INFERRED');
+HELLO', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200012, 200013, 2, 'GCD of three numbers', 'The same subroutine called twice: GCD 30, then 1.', '10 PRINT "A", "B", "C", "GCD"
 20 READ A, B, C
 30 LET X = A
@@ -1350,12 +1365,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  60             90             120            30
  38456          64872          98765          1
 
-OUT OF DATA IN  20', 1, 'TESTED');
+OUT OF DATA IN  20', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280148, 'example', last_insert_rowid(), 200008, 'LIB/GCD3NO', NULL);
 
 -- DIM (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200013, 200001, 'DIM', 1, 'ADD', NULL, 'Gives lists and tables more elements than the default.', NULL, 'Taken from the 2nd edition manual [2] p. 38 (Part II of [1] is missing). According to source [5] the 1st edition needed DIM only for more than 10 elements, numbered from 1.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280149, 'entry', 200013, 200002, '38', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286013, 200001, 200013, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200014, 200013, 1, NULL, NULL, 'DIM A(17), B(15,20)', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280150, 'syntax_form', 200014, 200002, '38', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200014, 'EXAMPLE', 'The manual prints a worked example (`DIM A(17), B(15,20)`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -1375,26 +1391,27 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000084, 200014, 2000082, 2, 'PARAMETER', 1, NULL, 200022, 200001);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000085, 200014, 2000077, 5, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200014, id, 'PARTIAL', 'Numeric arrays of one or two dimensions', 'MANUAL' FROM action WHERE code = 'VAR_DIM';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200013, NULL, NULL, 'DIMENSION_TOO_LARGE', 'ADD', 'From [2].', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200013, NULL, NULL, 'DIMENSION_TOO_LARGE', 'ADD', 'From [2].', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280151, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200013, NULL, NULL, 'CUT_PROGRAM_OR_DIMS', 'ADD', 'The arrays take too much room (from [2]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200013, NULL, NULL, 'CUT_PROGRAM_OR_DIMS', 'ADD', 'The arrays take too much room (from [2]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280152, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200013, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200013, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280153, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200013, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'The name of an array is not a letter (compiler listing [7]).', 1, 4, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200013, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'The name of an array is not a letter (compiler listing [7]).', 0, 4, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280154, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200013, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'A size of the wrong form: the compiler reads it with the routine of the line numbers, so the message is ILLEGAL NUMBER (compiler listing [7]).', 1, 5, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200013, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'A size of the wrong form: the compiler reads it with the routine of the line numbers, so the message is ILLEGAL NUMBER (compiler listing [7]).', 0, 5, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280155, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200013, 200014, 1, 'A longer list', 'DIM A(20) makes a list of 20 elements; the program fills it with squares and prints the last, 400.', '10 DIM A(20)
 20 FOR I = 1 TO 20
 30 LET A(I) = I*I
 40 NEXT I
 50 PRINT A(20)
-60 END', '400', 1, 'INFERRED');
+60 END', '400', 0, 'INFERRED');
 
 -- REM (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200014, 200001, 'REM', 1, 'ADD', NULL, 'Remark: does nothing.', NULL, 'Taken from the 2nd edition manual [2] p. 45 (Part II of [1] is missing). It takes any text up to the end of the line and cannot fail: DTSS-Win (compiler of February 1965) ran it as line 1, with no text, just before END, with 70 characters and as the target of a GO TO with no message (tests T354-T358).', 1, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280156, 'entry', 200014, 200002, '45', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286014, 200001, 200014, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200015, 200014, 1, NULL, NULL, 'REM', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280157, 'syntax_form', 200015, 200002, '45', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200023, 200015, 'text', 'NONE', NULL, NULL, 'Comment ignored by the interpreter.', 'MANUAL');
@@ -1405,11 +1422,12 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200015, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'PROG_REM';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200014, 200015, 1, 'A remark', 'The REM line is ignored: the program prints 9.', '10 REM SQUARES
 20 PRINT 3↑2
-30 END', '9', 1, 'INFERRED');
+30 END', '9', 0, 'INFERRED');
 
 -- SIN (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200015, 200001, 'SIN', 3, 'ADD', NULL, 'Sine; the argument is in radians.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280158, 'entry', 200015, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286015, 200001, 200015, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200016, 200015, 1, NULL, NULL, 'SIN(X)', 200002, -1, 1, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280159, 'syntax_form', 200016, 200001, '5', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200016, 'NOTATION', 'The manual prints a typical statement (`SIN(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1421,7 +1439,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000094, 200016, 2000090, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200016, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MATH_SIN';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200015, 200016, 1, 'Sine of 30 degrees', 'The sine of an angle of pi/6 radians is .5.', '10 PRINT SIN(3.14159265/6)
-20 END', '.5', 1, 'INFERRED');
+20 END', '.5', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200015, 200016, 2, 'Table of sines', 'Prints the sine of every 10 degrees from 0 to 180.', '10 LET P = 3.14159265
 20 FOR D = 0 TO 180 STEP 10
 30 PRINT D, SIN(D*P/180)
@@ -1444,12 +1462,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  150            .5
  160            .34202
  170            .173648
- 180            8.73115 E-9', 1, 'TESTED');
+ 180            8.73115 E-9', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280160, 'example', last_insert_rowid(), 200008, 'BASSIN', NULL);
 
 -- COS (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200016, 200001, 'COS', 3, 'ADD', NULL, 'Cosine; the argument is in radians.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280161, 'entry', 200016, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286016, 200001, 200016, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200017, 200016, 1, NULL, NULL, 'COS(X)', 200002, -1, 1, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280162, 'syntax_form', 200017, 200001, '5', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200017, 'NOTATION', 'The manual prints a typical statement (`COS(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1461,7 +1480,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000099, 200017, 2000095, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200017, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MATH_COS';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200016, 200017, 1, 'Cosine of 0', 'The cosine of 0 is 1.', '10 PRINT COS(0)
-20 END', '1', 1, 'INFERRED');
+20 END', '1', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200016, 200017, 2, 'Table of cosines', 'Prints the cosine of every 10 degrees from 0 to 180.', '10 LET P = 3.14159265
 20 FOR D = 0 TO 180 STEP 10
 30 PRINT D, COS(D*P/180)
@@ -1484,12 +1503,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  150           -.866025
  160           -.939693
  170           -.984808
- 180           -1.', 1, 'TESTED');
+ 180           -1.', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280163, 'example', last_insert_rowid(), 200008, 'BASCOS', NULL);
 
 -- TAN (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200017, 200001, 'TAN', 3, 'ADD', NULL, 'Tangent; the argument is in radians.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280164, 'entry', 200017, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286017, 200001, 200017, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200018, 200017, 1, NULL, NULL, 'TAN(X)', 200002, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280165, 'syntax_form', 200018, 200001, '5', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200018, 'NOTATION', 'The manual prints a typical statement (`TAN(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1501,7 +1521,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000104, 200018, 2000100, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200018, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MATH_TAN';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200017, 200018, 1, 'Tangent', 'The value is just under 1, so it is printed as 1.', '10 PRINT TAN(.785398)
-20 END', '1.', 1, 'INFERRED');
+20 END', '1.', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200017, 200018, 2, 'Table of tangents', 'Prints the tangent of every 10 degrees from 0 to 180.', '10 LET P = 3.14159265
 20 FOR D = 0 TO 180 STEP 10
 30 PRINT D, TAN(D*P/180)
@@ -1524,12 +1544,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  150           -.57735
  160           -.36397
  170           -.176327
- 180           -8.73115 E-9', 1, 'TESTED');
+ 180           -8.73115 E-9', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280166, 'example', last_insert_rowid(), 200008, 'BASTAN', NULL);
 
 -- ATN (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200018, 200001, 'ATN', 3, 'ADD', NULL, 'Arc tangent, in radians.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280167, 'entry', 200018, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286018, 200001, 200018, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200019, 200018, 1, NULL, NULL, 'ATN(X)', 200002, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280168, 'syntax_form', 200019, 200001, '5', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200019, 'NOTATION', 'The manual prints a typical statement (`ATN(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1541,7 +1562,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000109, 200019, 2000105, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200019, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MATH_ATN';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200018, 200019, 1, 'Arc tangent', 'Four times the arc tangent of 1 gives pi, printed as 3.14159.', '10 PRINT 4*ATN(1)
-20 END', '3.14159', 1, 'INFERRED');
+20 END', '3.14159', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200018, 200019, 2, 'Arc tangent in degrees', 'Prints the arc tangent of the numbers from -5 to 5, converted to degrees.', '10 LET P1 = 3.14159265
 20 FOR T = -5 TO 5
 30 PRINT ATN(T)*180/P1
@@ -1556,12 +1577,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  63.4349
  71.5651
  75.9638
- 78.6901', 1, 'TESTED');
+ 78.6901', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280169, 'example', last_insert_rowid(), 200008, 'BASATN', NULL);
 
 -- EXP (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200019, 200001, 'EXP', 3, 'ADD', NULL, 'e raised to the argument.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280170, 'entry', 200019, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286019, 200001, 200019, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200020, 200019, 1, NULL, NULL, 'EXP(A)', 200002, 0, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280171, 'syntax_form', 200020, 200001, '5', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200020, 'NOTATION', 'The manual prints a typical statement (`EXP(A)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1573,7 +1595,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000114, 200020, 2000110, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200020, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MATH_EXP';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200019, 200020, 1, 'The number e', 'EXP(1) is the number e, 2.71828.', '10 PRINT EXP(1)
-20 END', '2.71828', 1, 'INFERRED');
+20 END', '2.71828', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200019, 200020, 2, 'Table of exponentials', 'Prints EXP(X) for X from -1 to 1 in steps of .5.', '10 FOR X = -1 TO 1 STEP .5
 20 PRINT X, EXP(X)
 30 NEXT X
@@ -1581,12 +1603,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -.5             .606531
  0              1
  .5             1.64872
- 1              2.71828', 1, 'TESTED');
+ 1              2.71828', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280172, 'example', last_insert_rowid(), 200008, 'BASEXP', NULL);
 
 -- LOG (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200020, 200001, 'LOG', 3, 'ADD', NULL, 'Natural logarithm.', NULL, 'The 2nd edition manual [2] says that the logarithm is taken of the absolute value of the argument, with no message.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280173, 'entry', 200020, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286020, 200001, 200020, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200021, 200020, 1, NULL, NULL, 'LOG(A)', 200002, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280174, 'syntax_form', 200021, 200001, '5', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200021, 'NOTATION', 'The manual prints a typical statement (`LOG(A)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1606,7 +1629,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 70 PRINT S
 80 DEF FNL(Z) = LOG(Z)/LOG(10)
 99 END', 'AVERAGE OF 100 LOGS
-1.5797', 1, 'MANUAL');
+1.5797', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280175, 'example', last_insert_rowid(), 200001, '21', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200020, 200021, 2, 'Natural and common logarithms', 'Prints the natural and the common logarithm of the numbers from 1 to 10.', '10 FOR X = 1 TO 10
 20 PRINT X, LOG(X), LOG(X)/LOG(10)
@@ -1620,12 +1643,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  7              1.94591        .845098
  8              2.07944        .90309
  9              2.19722        .954243
- 10             2.30259        1', 1, 'TESTED');
+ 10             2.30259        1', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280176, 'example', last_insert_rowid(), 200008, 'BASLOG', NULL);
 
 -- SQR (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200021, 200001, 'SQR', 3, 'ADD', NULL, 'Square root of the absolute value of the argument.', NULL, 'The square root is always taken of the absolute value: `SQR(-4)` = 2, with no message [1] p. 5. The compiler of February 1965 (DTSS-Win) prints `SQUARE ROOT OF NEGATIVE NUMBER IN n`, then goes on with the root of the absolute value.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280177, 'entry', 200021, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286021, 200001, 200021, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200022, 200021, 1, NULL, NULL, 'SQR(A)', 200002, 0, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280178, 'syntax_form', 200022, 200001, '5', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200022, 'NOTATION', 'The manual prints a typical statement (`SQR(A)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1638,7 +1662,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200022, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MATH_SQR';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200021, 200022, 1, 'Root of a negative number', 'The square root of -4 uses the absolute value: DTSS-Win prints SQUARE ROOT OF NEGATIVE NUMBER IN 10 and then 2.', '10 PRINT SQR(-4)
 20 END', 'SQUARE ROOT OF NEGATIVE NUMBER IN 10
-2', 1, 'INFERRED');
+2', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200021, 200022, 2, 'Table of square roots', 'Prints the square root of the numbers from 0 to 10.', '10 FOR X = 0 TO 10
 20 PRINT X, SQR(X)
 30 NEXT X
@@ -1652,12 +1676,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  7              2.64575
  8              2.82843
  9              3
- 10             3.16228', 1, 'TESTED');
+ 10             3.16228', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280179, 'example', last_insert_rowid(), 200008, 'BASSQR', NULL);
 
 -- ABS (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200022, 200001, 'ABS', 3, 'ADD', NULL, 'Absolute value.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280180, 'entry', 200022, 200001, '6', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286022, 200001, 200022, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200023, 200022, 1, NULL, NULL, 'ABS(X)', 200002, 0, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280181, 'syntax_form', 200023, 200001, '6', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200023, 'NOTATION', 'The manual prints a typical statement (`ABS(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1669,7 +1694,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000129, 200023, 2000125, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200023, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MATH_ABS';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200022, 200023, 1, 'Absolute value', 'ABS drops the sign: the absolute value of -3.5 is 3.5.', '10 PRINT ABS(-3.5)
-20 END', '3.5', 1, 'INFERRED');
+20 END', '3.5', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200022, 200023, 2, 'Absolute values', 'Prints the thirds from -3.33333 to 3.33333 with their absolute values.', '10 FOR N = -10 TO 10 STEP 2
 15 LET X = N/3
 20 PRINT X, ABS(X)
@@ -1684,12 +1709,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  1.33333        1.33333
  2              2
  2.66667        2.66667
- 3.33333        3.33333', 1, 'TESTED');
+ 3.33333        3.33333', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280182, 'example', last_insert_rowid(), 200008, 'BASABS', NULL);
 
 -- RND (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200023, 200001, 'RND', 3, 'ADD', NULL, 'Random number between 0 and 1.', NULL, 'The May manual only names it ("see Part II"): taken from the 2nd edition manual [2] pp. 39-40. Every run gives the same sequence. DTSS-Win (compiler of February 1965) confirms it: in LIB/GUESS, `INT(100*RND(0)+1)` gives 75 at the start of every RUN, then 20. Kurtz [9] confirms the dummy argument in the 1st edition ("no doubt we were merely being lazy").', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280183, 'entry', 200023, 200002, '39-40', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286023, 200001, 200023, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200024, 200023, 1, NULL, NULL, 'RND(X)', 200002, 0, 1, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280184, 'syntax_form', 200024, 200002, '39-40', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200024, 'NOTATION', 'The manual prints a typical statement (`RND(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1710,12 +1736,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 NEXT N
 40 END', ' .746478
  .196324
- 4.12519 E-2', 1, 'TESTED');
+ 4.12519 E-2', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280185, 'example', last_insert_rowid(), 200008, 'BASRND', NULL);
 
 -- INT (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200024, 200001, 'INT', 3, 'ADD', NULL, 'Integer part, truncated towards zero.', NULL, 'The May manual only names it: taken from the 2nd edition manual [2] p. 39, where `INT(-7.8)` = -7. Rounding: `INT(X+.5)` for positive X, `INT(X-.5)` for negative X. Kurtz [9] quotes the complete 1st edition manual (June 1964, p. 31): `INT(3.45)` = 3, `INT(-34.567)` = -34.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280186, 'entry', 200024, 200002, '39', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286024, 200001, 200024, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200025, 200024, 1, NULL, NULL, 'INT(X)', 200002, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280187, 'syntax_form', 200025, 200002, '39', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200025, 'NOTATION', 'The manual prints a typical statement (`INT(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1729,7 +1756,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000139, 200025, 2000135, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200025, id, 'PARTIAL', 'Truncation towards zero, not the floor', 'MANUAL' FROM action WHERE code = 'MATH_INT';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200024, 200025, 1, 'Truncation', 'INT cuts off the decimals in the first two editions: 7.8 gives 7 and -7.8 gives -7.', '10 PRINT INT(7.8), INT(-7.8)
-20 END', '7            -7', 1, 'MANUAL');
+20 END', '7            -7', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280189, 'example', last_insert_rowid(), 200002, '39', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200024, 200025, 2, 'Integer part of thirds', 'Prints the thirds from -3.33333 to 3.33333 with their integer parts.', '10 FOR N = -10 TO 10 STEP 2
 15 LET X = N/3
@@ -1745,12 +1772,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  1.33333        1
  2              2
  2.66667        2
- 3.33333        3', 1, 'TESTED');
+ 3.33333        3', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280190, 'example', last_insert_rowid(), 200008, 'BASINT', NULL);
 
 -- FN (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200025, 200001, 'FN', 3, 'ADD', NULL, 'Calls a function defined with DEF.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280191, 'entry', 200025, 200001, '13', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286025, 200001, 200025, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200026, 200025, 1, NULL, NULL, 'FNC(X)', 200002, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280192, 'syntax_form', 200026, 200001, '13', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200026, 'NOTATION', 'The manual prints a typical statement (`FNC(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -1778,12 +1806,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 180 GO TO 60
 200 PRINT "ROOT =" X
 999 END', 'ROOT OF FUNCTION.
-ROOT = .837585', 1, 'MANUAL');
+ROOT = .837585', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280193, 'example', last_insert_rowid(), 200001, '22', NULL);
 
 -- ↑ (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200026, 200001, '↑', 4, 'ADD', NULL, 'Raise to a power, of the absolute value of the base.', NULL, '`A↑B` is computed as |A|↑B: for a negative X write `X*X*X`, not `X↑3` [1] p. 5 (also [2] p. 9). `A↑B↑C` is `(A↑B)↑C` [2] p. 10. The DTSS-Win simulator, which runs a compiler of February 1965, gives `(-2)↑3` = -8: the sign was already kept by then.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280194, 'entry', 200026, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286026, 200001, 200026, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200027, 200026, 1, NULL, NULL, 'X↑2', 200002, 0, NULL, 1, 1, 4, 'LEFT', 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280195, 'syntax_form', 200027, 200001, '5', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200027, 'EXAMPLE', 'The manual prints a worked example (`X↑2`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -1800,6 +1829,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- - (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200027, 200001, '-', 4, 'ADD', NULL, 'Change of sign and subtraction.', NULL, 'A leading minus sign comes **before** the power: `-X↑2` is `(-X)↑2`. [6] Corrected in the 3rd edition.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280196, 'entry', 200027, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286027, 200001, 200027, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200028, 200027, 1, 'Change of sign', NULL, NULL, 200002, NULL, NULL, 1, 1, 5, 'NONE', 9, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280197, 'syntax_form', 200028, 200001, '5', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200038, 200028, 'operand', 'NONE', NULL, NULL, 'Operand of a unary operator.', 'MANUAL');
@@ -1818,15 +1848,16 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200029, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'OP_SUB';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200027, 200028, 1, 'Minus before the power', 'In the first two editions the minus sign is applied before the power: -X↑2 with X = 3 is (-X)↑2, 9.', '10 LET X = 3
 20 PRINT -X↑2
-30 END', '9', 1, 'INFERRED');
+30 END', '9', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200027, 200029, 2, 'Subtraction', 'Subtracts 5 from 2 and prints -3.', '10 LET S = 2 - 5
 20 PRINT S
-30 END', '-3', 1, 'TESTED');
+30 END', '-3', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280199, 'example', last_insert_rowid(), 200008, 'BASSUB', NULL);
 
 -- * (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200028, 200001, '*', 4, 'ADD', NULL, 'Multiplication; it must always be written.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280200, 'entry', 200028, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286028, 200001, 200028, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200030, 200028, 1, NULL, NULL, NULL, 200002, NULL, NULL, 1, 1, 3, 'LEFT', 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280201, 'syntax_form', 200030, 200001, '5', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200041, 200030, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -1837,11 +1868,12 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000160, 200030, 2000157, 3, 'PARAMETER', 0, NULL, 200042, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200030, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'OP_MUL';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200028, 200030, 1, 'Product', 'Multiplies 6 by 7 and prints 42.', '10 PRINT 6*7
-20 END', '42', 1, 'INFERRED');
+20 END', '42', 0, 'INFERRED');
 
 -- / (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200029, 200001, '/', 4, 'ADD', NULL, 'Division.', NULL, '`A/B/C` is `(A/B)/C` [2] p. 10. Division by zero is not described in [1] or [2]; the compiler of February 1965 (DTSS-Win) prints 1 for `1/0`, with no message. The GE manual [3] p. 36 describes another behaviour: DIVISION BY ZERO is printed, the largest positive number is the result and the program goes on; DTSS-Win shows none of the trap messages (DIVISION BY ZERO, OVERFLOW, UNDERFLOW). The cause of the 1 is in the dossier docs/systems/ge235-compiler-analysis.md (2026-12-01).', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280202, 'entry', 200029, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286029, 200001, 200029, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200031, 200029, 1, NULL, NULL, NULL, 200002, NULL, NULL, 1, 1, 3, 'LEFT', 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280203, 'syntax_form', 200031, 200001, '5', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200043, 200031, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -1852,11 +1884,12 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000164, 200031, 2000161, 3, 'PARAMETER', 0, NULL, 200044, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200031, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'OP_DIV';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200029, 200031, 1, 'Division from the left', 'Divisions are done from the left: 24/4/2 is 3.', '10 PRINT 24/4/2
-20 END', '3', 1, 'INFERRED');
+20 END', '3', 0, 'INFERRED');
 
 -- + (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200030, 200001, '+', 4, 'ADD', NULL, 'Addition.', NULL, 'Unary plus on DTSS-Win (compiler of February 1965, 2026-12-24, T639-T650): accepted at the start of an expression (`PRINT +5` prints 5, `PRINT +2^2` prints 4, `LET A=+5`, `+(2+3)`, `+A`, `IF +1<2`); refused with ILLEGAL FORMULA after an operator or another sign (`3*+2`, `3++2`, `3-+2`, `-+2`, `+-2`, `-+2^2`) and before a string. The unary minus is refused after an operator too (`3*-2`, `3--2`). The manuals do not describe a unary plus, so it is not entered as a form.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280204, 'entry', 200030, 200001, '5', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286030, 200001, 200030, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200032, 200030, 1, NULL, NULL, NULL, 200002, NULL, NULL, 1, 1, 2, 'LEFT', 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280205, 'syntax_form', 200032, 200001, '5', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200045, 200032, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -1867,11 +1900,12 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000168, 200032, 2000165, 3, 'PARAMETER', 0, NULL, 200046, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200032, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'OP_ADD';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200030, 200032, 1, 'Sum', 'Adds two numbers and prints 1593.', '10 PRINT 741+852
-20 END', '1593', 1, 'INFERRED');
+20 END', '1593', 0, 'INFERRED');
 
 -- ( ) (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200031, 200001, '( )', 4, 'ADD', NULL, 'Parentheses: the formula inside is computed first.', NULL, 'The compiler of February 1965 [7] translates round and square brackets to the same codes (table s2), so square brackets work in formulas too: `LET X = [2+3]*2` gives 10 (checked on DTSS-Win); round brackets in a label are printed square.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280206, 'entry', 200031, 200001, '6', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286031, 200001, 200031, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200033, 200031, 1, NULL, NULL, NULL, 200002, NULL, NULL, 1, 1, NULL, 'NONE', 8, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280207, 'syntax_form', 200033, 200001, '6', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200047, 200033, 'operand', 'NONE', NULL, NULL, 'Operand of a unary operator.', 'MANUAL');
@@ -1882,15 +1916,16 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200033, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'OP_GROUP';
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200031, 200033, 1, 'Parentheses', 'Parentheses force the addition before the division: (7+8)/3 is 5.', '10 LET X = (7+8)/3
 20 PRINT X
-30 END', '5', 1, 'MANUAL');
+30 END', '5', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280208, 'example', last_insert_rowid(), 200001, '1', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200031, 200033, 2, 'Square brackets', 'The compiler treats [ ] as ( ).', '10 LET X = [2+3]*2
 20 PRINT X
-30 END', '10', 1, 'INFERRED');
+30 END', '10', 0, 'INFERRED');
 
 -- = (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200032, 200001, '=', 4, 'ADD', NULL, 'Equal: only in the relation of IF...THEN.', NULL, 'Numbers only: strings came with the 4th edition.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280209, 'entry', 200032, 200001, '12', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286032, 200001, 200032, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200034, 200032, 1, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280210, 'syntax_form', 200034, 200001, '12', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200048, 200034, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -1905,11 +1940,12 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 PRINT "NO"
 40 GO TO 99
 50 PRINT "YES"
-99 END', 'YES', 1, 'INFERRED');
+99 END', 'YES', 0, 'INFERRED');
 
 -- <> (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200033, 200001, '<>', 4, 'ADD', NULL, 'Not equal: only in the relation of IF...THEN.', NULL, 'Numbers only: strings came with the 4th edition. In the compiler of February 1965 the reversed form `><` gives ILLEGAL FORMULA (emulator).', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280211, 'entry', 200033, 200001, '12', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286033, 200001, 200033, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200035, 200033, 1, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280212, 'syntax_form', 200035, 200001, '12', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200050, 200035, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -1923,11 +1959,12 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT "NO"
 30 GO TO 99
 40 PRINT "YES"
-99 END', 'YES', 1, 'INFERRED');
+99 END', 'YES', 0, 'INFERRED');
 
 -- > (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200034, 200001, '>', 4, 'ADD', NULL, 'Greater than: only in the relation of IF...THEN.', NULL, 'Numbers only: strings came with the 4th edition.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280213, 'entry', 200034, 200001, '12', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286034, 200001, 200034, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200036, 200034, 1, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280214, 'syntax_form', 200036, 200001, '12', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200052, 200036, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -1941,11 +1978,12 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT "NO"
 30 GO TO 99
 40 PRINT "YES"
-99 END', 'YES', 1, 'INFERRED');
+99 END', 'YES', 0, 'INFERRED');
 
 -- >= (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200035, 200001, '>=', 4, 'ADD', NULL, 'Greater than or equal: only in the relation of IF...THEN.', NULL, 'Numbers only: strings came with the 4th edition. In the compiler of February 1965 the reversed form `=>` gives ILLEGAL FORMULA (emulator).', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280215, 'entry', 200035, 200001, '12', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286035, 200001, 200035, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200037, 200035, 1, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280216, 'syntax_form', 200037, 200001, '12', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200054, 200037, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -1959,11 +1997,12 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT "NO"
 30 GO TO 99
 40 PRINT "YES"
-99 END', 'YES', 1, 'INFERRED');
+99 END', 'YES', 0, 'INFERRED');
 
 -- < (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200036, 200001, '<', 4, 'ADD', NULL, 'Less than: only in the relation of IF...THEN.', NULL, 'Numbers only: strings came with the 4th edition.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280217, 'entry', 200036, 200001, '12', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286036, 200001, 200036, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200038, 200036, 1, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280218, 'syntax_form', 200038, 200001, '12', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200056, 200038, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -1977,11 +2016,12 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT "NO"
 30 GO TO 99
 40 PRINT "YES"
-99 END', 'YES', 1, 'INFERRED');
+99 END', 'YES', 0, 'INFERRED');
 
 -- <= (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200037, 200001, '<=', 4, 'ADD', NULL, 'Less than or equal: only in the relation of IF...THEN.', NULL, 'Numbers only: strings came with the 4th edition. In the compiler of February 1965 the reversed form `=<` gives ILLEGAL FORMULA (emulator).', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280219, 'entry', 200037, 200001, '12', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286037, 200001, 200037, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it is among the sources): the entry can be tested only through its identity with the 2nd edition.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200039, 200037, 1, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280220, 'syntax_form', 200039, 200001, '12', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200058, 200039, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -1995,7 +2035,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 20 PRINT "NO"
 30 GO TO 99
 40 PRINT "YES"
-99 END', 'YES', 1, 'INFERRED');
+99 END', 'YES', 0, 'INFERRED');
 
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (200009, 200010, 'SEE_ALSO');
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (200008, 200025, 'SEE_ALSO');
@@ -2029,7 +2069,7 @@ INSERT INTO control_structure_field (control_structure_id, position, name, offse
 INSERT INTO control_structure_field (control_structure_id, position, name, offset, size, description, evidence) VALUES (204051, 2, 'Step', 2, 2, 'Value after STEP (1 when omitted), two words, computed once by FOR.', 'INFERRED');
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'COMPLETE', 'As in the 1st edition.' FROM table_kind WHERE code = 'CHARACTER_CODES';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'COMPLETE', 'The same Teletype keyboard as the 1st edition: no rows of its own. No statement reads single keys.' FROM table_kind WHERE code = 'KEYBOARD_CODES';
-INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'COMPLETE', 'Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with `ILLEGAL FORMULA IN 20`); printed with the line number: `INCORRECT FORMAT IN 5` [2] p. 24. No statement traps errors. The compiler of February 1965 (DTSS-Win) also has run-time messages that do **not** stop the program: `SQUARE ROOT OF NEGATIVE NUMBER IN 20` is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Checked on DTSS-Win with the test suite of 2026-11-30 (tests/dartmouth/CHECKLIST.md): `UNDEFINED NUMBER 99` prints the missing number, with no `IN line`; NO DATA and FOR WITHOUT NEXT print no line number; a RETURN before any GOSUB prints `RETURN BEFORE GOSUB IN 10`; `GO TO A` and `GOSUB A` give ILLEGAL NUMBER IN 10; `NEXT 5` gives ILLEGAL VARIABLE; `DIM 5(3)` gives INCORRECT FORMAT; INPUT with no list gives ILLEGAL VARIABLE; `PRINT 1 2` prints 12 (the blank is deleted); a line after END gives no END IS NOT LAST; `EXP(1000)` prints 0 with no message; 21 DATA lines of ten numbers give NO END INSTRUCTION; DIM up to 2000 elements gives no message, DIM 5000 gives DIMENSION TOO LARGE and "CUT PROGRAM OR DIMS."; 230 PRINT labels give no TOO MANY LABELS; RESTORE and MAT give ILLEGAL INSTRUCTION; SGN is not a function (the program prints square roots); INT truncates. So the examples of the 3rd edition that use these cannot run on this compiler. Read in the listing [7] and in the object code run by DTSS-Win (file BASICCOMPILER.TRU, 2026-12-01; not verified by a test unless stated): the object contains all the message texts of the listing as fields of 20 characters; a statement is recognised from its first letter through the q-jump table (BA-1) and then only the letters that tell it apart are compared (DATA, DEF, DIM, FOR, GO TO, IF, INPUT, LET, NEXT, PRINT, READ, REM, STOP in full; END, RETURN and the B of GOSUB are not followed beyond their first letters, so ENDXYZ, RETXYZ and GOSUX may be accepted); limits found in the object code and the listing (2026-12-01, disassembly in tools/gecos/; the code from 20000 octal is word for word the listing): GOSUB: 162 words of stack (`rst` to `exl`, one word per level, `push` tests K = -162 with bxh; no test for a subroutine already active, so recursion runs); on DTSS-Win 161 nested GOSUB were accepted and the 162nd gave the error (word 0 of the stack holds the address of the RETURN BEFORE GOSUB routine, see CONTROL_STRUCTURES_3); FOR: 13 open loops (compile time, table n of 42 words, 3 per loop, bxh 39), the 14th FOR gives TOO MANY LOOPS (agrees with TESTF6/TESTF7); at run time 26 slots (irn grows by 4 for each FOR, refused above 100), so the 27th FOR statement is refused; numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241, not measured); DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers (NOT CONFIRMED, and not the limit in values: a later reading of the object by the disassembler chat gives 20 buffers of 64 values = 1280 values, TOO MUCH DATA with 1281; the 65th value fills the first buffer and causes the first call of the executive for the disk, which is where DTSS-Win stops at 64; NOT CONFIRMED: on DTSS-Win 64 values run and from 65 the answer is NO END INSTRUCTION, see the paragraph Final tests of 2026-12-01 below); a constant has at most 16 characters (ILLEGAL CONSTANT); DIM: each element takes 2 words and the arrays grow down from 8188 (vinit, octal 17774) until they meet the end of the program (ploc, at least 4052), so the limit is about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win (tests T244-T290, 2026-12-06): a short program accepts up to 2063 elements and refuses from 2064 (also 2500, 3000, 3500, 4000 and 5000), a program with 40 more lines of PRINT 1 accepts up to 1946, so the formula agrees; DTSS-Win (tests T308-T338 and T472-T495, 2026-12-18): the refused size falls by 3 elements for each extra line of PRINT 1 (up to A(2033) with 10 extra lines, A(1823) with 80, A(1583) with 160); a table is accepted up to (rows+1)(columns+1) = 2064 elements (A(42,47) runs, A(34,58) and A(43,46) are refused); the refusal prints CUT PROGRAM OR DIMS. alone up to 2068 and DIMENSION TOO LARGE IN 10 before it from 2069; A(30,60) runs, A(44,45) and A(40,50) are refused; the limits of each single dimension are a separate matter, not studied. Each statement tests only the letters it needs (END = E, N, D) and the rest of the word is not read. Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (2026-12-01; tools/gecos/emu235.py, which agrees with what DTSS-Win shows: RND 75 then 20, 5.82077 E-9, 1.71799 E 8, TAN(.785398) = 1., -44.9999997 = -45., EXP(1000) = 0, INT(-7.8) = -7): RND is x = (33 * x + 604042784) mod 2^30 with the value x / 2^30 in [0,1), period 2^25, and the seed of the object (the listing would give another one): INT(100*RND(1))+1 gives 75, 20, 5, 93, 6, 23, 87, 7, 59, 94 and the first values are .746478 .196324 4.12519 E-2 .92387 5.02632 E-2 (as printed by DTSS-Win). Printing: an integer below 2^30 prints with all its digits and no point; any other number is rounded to 6 significant digits, plain form from 0.1 to 10^6 (DTSS-Win prints values below 0.1 in E form, e.g. 4.12519 E-2) without trailing zeros, otherwise the E form `d.ddddd E sn` (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that rounds to an integer keeps the point (1., -45., 123457.); 999999.5 prints 1.00000 E 6; the zones of PRINT are 15 characters wide, 5 per line. Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives its message and a very large negative number (DTSS-Win: -5.78960 E 76); INT truncates toward zero; there is no SGN (SGN(-3), SGN(0) and SGN(5) print the message of SQR and 1.73205, 0 and 2.23607: the compiler reads SGN as SQR, tests T011 and T404); 0^0 = 1, 0^(-1) gives its message and a very large number (DTSS-Win: 5.78960 E 76), (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator (DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message (1E-38 squared prints 0 although 1E-76 is above 4.3E-78: not understood, test T352); OVERFLOW: see the final tests. DIM: the first bound is packed as (rows+1)*512 + (columns+1), so a bound above 511 does not fit; a repeated DIM is not checked (new allocation, the old one is lost). Map of the messages (listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): OUT OF DATA (ends), SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER and LOG OF ZERO (go on), PROGRAM OVER TIME LIMIT (64 seconds, TEACH, ends), RETURN BEFORE GOSUB (ends), SUBSCRIPT ERROR (the subscript is truncated, 0 is allowed, negative or above the declared limit is an error, ends), DIVISION BY ZERO, OVERFLOW and UNDERFLOW (trap, go on; not shown by DTSS-Win), ZERO TO A NEGATIVE POWER and ABSOLUTE VALUE RAISED TO POWER (go on), GOSUBS NESTED TOO DEEPLY (ends), INPUT DATA NOT IN CORRECT FORMAT (no IN, the statement starts again; NOT seen on DTSS-Win: an answer with letters, ABC, is read as a number and prints 1.12271 E-5 with no message, so another kind of wrong answer is needed to trigger it). Compile time (printed with IN nnn, at most 10, the run does not start if there is one): ILLEGAL INSTRUCTION (a word not in the q table), ILLEGAL CONSTANT (DATA), ILLEGAL NUMBER (line numbers), ILLEGAL VARIABLE, DIMENSION TOO LARGE, INCORRECT FORMAT (LET), ILLEGAL RELATION (IF), ILLEGAL FORMULA, TOO MANY LOOPS, NOT MATCHED WITH FOR, END IS NOT LAST, NO END INSTRUCTION (printed at the end of the message, EOM), UNDEFINED NUMBER, UNDEFINED FUNCTION; without IN and ending the run: NO DATA, FOR WITHOUT NEXT, PROGRAM TOO LONG (DTSS-Win: 240 lines with one constant, 75 lines with different constants), TOO MUCH DATA, CUT PROGRAM OR DIMS (when the program meets the variables). Seen on DTSS-Win and explained by the code: the limit of 10 messages (counter er, cab ten); the carriage return at the start of the message (err20 and rmess write it into the first word of the buffer); no END gives ILLEGAL NUMBER again and again because DTSS-Win does not send the end-of-message code (-45) that the object waits for; no IN for the messages that end the run; lower case letters: table s2 has no entry for them, blanks and tabs are deleted (-48), the quote is copied (-12), so the deletion of lower case letters seen on DTSS-Win comes from the front end of the simulator. Differences between the object and the listing that change the behaviour: BA-3 line 400 stores the blank in the output buffer (exo) and not in exc, `bxh exl-rst,1` has K = -162, one more pair in table mstab; every other routine and constant of the zone 1400-3667 behaves as in the listing. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG. Final tests of 2026-12-01 (on DTSS-Win, tests T001-T267: 83 PASS, 2 FAIL, 8 NOT TESTABLE, 174 observed; not verified by the user): PROGRAM TOO LONG at the 240th PRINT of the same constant (the table-f reading, 240 lines, holds; the reading with 81 lines and 150 constants does not) and at the 76th line with different constants; DATA: 64 values run, 65 or more give NO END INSTRUCTION (cause not understood; the 5120 inferred from the object is wrong or is not the limit reached first); TOO MANY LOOPS at the 14th nested FOR and at the 27th FOR in sequence (as inferred); GOSUB: the counter test prints 1 to 162 and then the error, so 161 nested GOSUB succeeded and the 162nd failed, as inferred (162 is the main level plus 161); DIM 2000 runs, from 2500 DIMENSION TOO LARGE and CUT PROGRAM OR DIMS; TOO MANY LABELS at about 175 labels in PRINT; 0^-1 gives ZERO TO A NEGATIVE POWER and 5.78960 E 76, LOG(0) gives LOG OF ZERO and -5.78960 E 76 (the largest number of the machine, not infinity); EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38, EXP(-90) = 8.19401 E-40; LET X=1.2.3 gives no ILLEGAL CONSTANT, it loops on OVERFLOW IN 0 (96 times); a program without END gives ten ILLEGAL NUMBER; with more than 64 DATA values only NO END INSTRUCTION is printed, even if other lines have errors (the compile messages, at most 10, are collected and printed after END; what DTSS-Win does with that call is unknown); a program without END prints ten ILLEGAL NUMBER whose number after IN is the line number of the text without its first character (75 PRINT 7 gives 5, 10 PRINT gives 0), mechanism unknown (emulator comparison of 2026-12-01); under TEST a loop ends with PROGRAM OVER TIME LIMIT. TEST ABORTED IN 10 after 1 MINS. 4 SECS. (64 s), and a correct library program prints CONGRATULATIONS. YOUR PROGRAM WORKS.' FROM table_kind WHERE code = 'ERRORS';
+INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'COMPLETE', 'Appendix A of [2] pp. 53-54 (22 messages, found while compiling: the program does not run, checked on DTSS-Win with `ILLEGAL FORMULA IN 20`); printed with the line number: `INCORRECT FORMAT IN 5` [2] p. 24. No statement traps errors. The compiler of February 1965 (DTSS-Win) also has run-time messages that do **not** stop the program: `SQUARE ROOT OF NEGATIVE NUMBER IN 20` is printed and the run goes on. The compiler of February 1965 prints at most 10 compile-time messages per run: the routine error counts them and stops the list at 10 (BA-2, label error; checked on DTSS-Win, log of 2026-11-29: two lines with ILLEGAL INSTRUCTION gave 2 messages and 8 ILLEGAL NUMBER, 10 in all; the number of the line in the repeated messages is the start of the text after the last line, not a line of the program). Checked on DTSS-Win with the test suite of 2026-11-30 (tests/dartmouth/CHECKLIST.md): `UNDEFINED NUMBER 99` prints the missing number, with no `IN line`; NO DATA and FOR WITHOUT NEXT print no line number; a RETURN before any GOSUB prints `RETURN BEFORE GOSUB IN 10`; `GO TO A` and `GOSUB A` give ILLEGAL NUMBER IN 10; `NEXT 5` gives ILLEGAL VARIABLE; `DIM 5(3)` gives INCORRECT FORMAT; INPUT with no list gives ILLEGAL VARIABLE; `PRINT 1 2` prints 12 (the blank is deleted); a line after END gives no END IS NOT LAST; `EXP(1000)` prints 0 with no message; 21 DATA lines of ten numbers give NO END INSTRUCTION; DIM up to 2000 elements gives no message, DIM 5000 gives DIMENSION TOO LARGE and "CUT PROGRAM OR DIMS."; 230 PRINT labels give no TOO MANY LABELS; RESTORE and MAT give ILLEGAL INSTRUCTION; SGN is not a function (the program prints square roots); INT truncates. So the examples of the 3rd edition that use these cannot run on this compiler. Read in the listing [7] and in the object code run by DTSS-Win (file BASICCOMPILER.TRU, 2026-12-01; not verified by a test unless stated): the object contains all the message texts of the listing as fields of 20 characters; a statement is recognised from its first letter through the q-jump table (BA-1) and then only the letters that tell it apart are compared (DATA, DEF, DIM, FOR, GO TO, IF, INPUT, LET, NEXT, PRINT, READ, REM, STOP in full; END, RETURN and the B of GOSUB are not followed beyond their first letters, so ENDXYZ, RETXYZ and GOSUX may be accepted); limits found in the object code and the listing (2026-12-01, disassembly in tools/gecos/; the code from 20000 octal is word for word the listing): GOSUB: 162 words of stack (`rst` to `exl`, one word per level, `push` tests K = -162 with bxh; no test for a subroutine already active, so recursion runs); on DTSS-Win 161 nested GOSUB were accepted and the 162nd gave the error (word 0 of the stack holds the address of the RETURN BEFORE GOSUB routine, see CONTROL_STRUCTURES_3); FOR: 13 open loops (compile time, table n of 42 words, 3 per loop, bxh 39), the 14th FOR gives TOO MANY LOOPS (agrees with TESTF6/TESTF7); at run time 26 slots (irn grows by 4 for each FOR, refused above 100), so the 27th FOR statement is refused; numbered lines 240 (table f of 480 words, 2 per line; the comment of BA-1 says 241, not measured); DATA: at most 40 records (bxh 40 on dpnt), each of 128 numbers of 2 words, so 5120 numbers (NOT CONFIRMED, and not the limit in values: a later reading of the object by the disassembler chat gives 20 buffers of 64 values = 1280 values, TOO MUCH DATA with 1281; the 65th value fills the first buffer and causes the first call of the executive for the disk, which is where DTSS-Win stops at 64; NOT CONFIRMED: on DTSS-Win 64 values run and from 65 the answer is NO END INSTRUCTION, see the paragraph Final tests of 2026-12-01 below); a constant has at most 16 characters (ILLEGAL CONSTANT); DIM: each element takes 2 words and the arrays grow down from 8188 (vinit, octal 17774) until they meet the end of the program (ploc, at least 4052), so the limit is about (8190 - ploc) / 2 elements, at most about 2060 elements (4000 would be words, not elements); DTSS-Win (tests T244-T290, 2026-12-06): a short program accepts up to 2063 elements and refuses from 2064 (also 2500, 3000, 3500, 4000 and 5000), a program with 40 more lines of PRINT 1 accepts up to 1946, so the formula agrees; DTSS-Win (tests T308-T338 and T472-T495, 2026-12-18): the refused size falls by 3 elements for each extra line of PRINT 1 (up to A(2033) with 10 extra lines, A(1823) with 80, A(1583) with 160); a table is accepted up to (rows+1)(columns+1) = 2064 elements (A(42,47) runs, A(34,58) and A(43,46) are refused); the refusal prints CUT PROGRAM OR DIMS. alone up to 2068 and DIMENSION TOO LARGE IN 10 before it from 2069; A(30,60) runs, A(44,45) and A(40,50) are refused; the limits of each single dimension are a separate matter, not studied. Each statement tests only the letters it needs (END = E, N, D) and the rest of the word is not read. Run-time behaviour obtained by running the routines of the object on an emulator of the GE-235 and its floating-point unit (2026-12-01; tools/gecos/emu235.py, which agrees with what DTSS-Win shows: RND 75 then 20, 5.82077 E-9, 1.71799 E 8, TAN(.785398) = 1., -44.9999997 = -45., EXP(1000) = 0, INT(-7.8) = -7): RND is x = (33 * x + 604042784) mod 2^30 with the value x / 2^30 in [0,1), period 2^25, and the seed of the object (the listing would give another one): INT(100*RND(1))+1 gives 75, 20, 5, 93, 6, 23, 87, 7, 59, 94 and the first values are .746478 .196324 4.12519 E-2 .92387 5.02632 E-2 (as printed by DTSS-Win). Printing: an integer below 2^30 prints with all its digits and no point; any other number is rounded to 6 significant digits, plain form from 0.1 to 10^6 (below 0.1 the plain form is kept while the value fits in six decimal places: .000001, .099999; 4.12519 E-2 does not fit and prints in E form on DTSS-Win, tests T142, B08) without trailing zeros, otherwise the E form `d.ddddd E sn` (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that rounds to an integer keeps the point (1., -45., 123457.); 999999.5 prints 1.00000 E 6; the zones of PRINT are 15 characters wide, 5 per line. Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives its message and a very large negative number (DTSS-Win: -5.78960 E 76); INT truncates toward zero; there is no SGN (SGN(-3), SGN(0) and SGN(5) print the message of SQR and 1.73205, 0 and 2.23607: the compiler reads SGN as SQR, tests T011 and T404); 0^0 = 1, 0^(-1) gives its message and a very large number (DTSS-Win: 5.78960 E 76), (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator (DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message (1E-38 squared prints 0 although 1E-76 is above 4.3E-78: not understood, test T352); OVERFLOW: see the final tests. DIM: the first bound is packed as (rows+1)*512 + (columns+1), so a bound above 511 does not fit the packing, yet DTSS-Win accepts DIM A(512,1) with no message (test T168); a repeated DIM is not checked (new allocation, the old one is lost). Map of the messages (listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): OUT OF DATA (ends), SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER and LOG OF ZERO (go on), PROGRAM OVER TIME LIMIT (64 seconds, TEACH, ends), RETURN BEFORE GOSUB (ends), SUBSCRIPT ERROR (the subscript is truncated, 0 is allowed, negative or above the declared limit is an error, ends), DIVISION BY ZERO, OVERFLOW and UNDERFLOW (trap, go on; not shown by DTSS-Win), ZERO TO A NEGATIVE POWER and ABSOLUTE VALUE RAISED TO POWER (go on), GOSUBS NESTED TOO DEEPLY (ends), INPUT DATA NOT IN CORRECT FORMAT (no IN, the statement starts again; seen on DTSS-Win in its form `INPUT DATA NOT IN CORRECT FORMAT. RETYPE IT.` and a new question mark, for an empty answer, too few or too many numbers and a number per line for two targets, tests T998-T1002; an answer with letters, ABC, is not an error there: it is read as a number and prints 1.12271 E-5). Compile time (printed with IN nnn, at most 10, the run does not start if there is one): ILLEGAL INSTRUCTION (a word not in the q table), ILLEGAL CONSTANT (DATA), ILLEGAL NUMBER (line numbers), ILLEGAL VARIABLE, DIMENSION TOO LARGE, INCORRECT FORMAT (LET), ILLEGAL RELATION (IF), ILLEGAL FORMULA, TOO MANY LOOPS, NOT MATCHED WITH FOR, END IS NOT LAST, NO END INSTRUCTION (printed at the end of the message, EOM), UNDEFINED NUMBER, UNDEFINED FUNCTION; without IN and ending the run: NO DATA, FOR WITHOUT NEXT, PROGRAM TOO LONG (DTSS-Win: 240 lines with one constant, 75 lines with different constants), TOO MUCH DATA, CUT PROGRAM OR DIMS (when the program meets the variables). Seen on DTSS-Win and explained by the code: the limit of 10 messages (counter er, cab ten); the carriage return at the start of the message (err20 and rmess write it into the first word of the buffer); no END gives ILLEGAL NUMBER again and again because DTSS-Win does not send the end-of-message code (-45) that the object waits for; no IN for the messages that end the run; lower case letters: table s2 has no entry for them, blanks and tabs are deleted (-48), the quote is copied (-12), so the deletion of lower case letters seen on DTSS-Win comes from the front end of the simulator. Differences between the object and the listing that change the behaviour: BA-3 line 400 stores the blank in the output buffer (exo) and not in exc, `bxh exl-rst,1` has K = -162, one more pair in table mstab; every other routine and constant of the zone 1400-3667 behaves as in the listing. Limits behind them, appendix B p. 55: about two feet of Teletype paper of program, 175 constants and printed labels, 300 data numbers, printed labels slightly under 600 characters in all, 26 FOR, 80 GO TO and IF-THEN, 1500 list and table elements. Messages about the whole program or line, not tied to one statement: ILLEGAL INSTRUCTION (checked on DTSS-Win: a statement typed in lower case), ILLEGAL LINE NUMBER, PROGRAM TOO LONG. Final tests of 2026-12-01 (on DTSS-Win, tests T001-T267: 83 PASS, 2 FAIL, 8 NOT TESTABLE, 174 observed; not verified by the user): PROGRAM TOO LONG at the 240th PRINT of the same constant (the table-f reading, 240 lines, holds; the reading with 81 lines and 150 constants does not) and at the 76th line with different constants; DATA: 64 values run, 65 or more give NO END INSTRUCTION (cause not understood; the 5120 inferred from the object is wrong or is not the limit reached first); TOO MANY LOOPS at the 14th nested FOR and at the 27th FOR in sequence (as inferred); GOSUB: the counter test prints 1 to 162 and then the error, so 161 nested GOSUB succeeded and the 162nd failed, as inferred (162 is the main level plus 161); DIM 2000 runs, from 2500 DIMENSION TOO LARGE and CUT PROGRAM OR DIMS; TOO MANY LABELS at about 175 labels in PRINT; 0^-1 gives ZERO TO A NEGATIVE POWER and 5.78960 E 76, LOG(0) gives LOG OF ZERO and -5.78960 E 76 (the largest number of the machine, not infinity); EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38, EXP(-90) = 8.19401 E-40; LET X=1.2.3 gives no ILLEGAL CONSTANT, it loops on OVERFLOW IN 0 (96 times); a program without END gives ten ILLEGAL NUMBER; with more than 64 DATA values only NO END INSTRUCTION is printed, even if other lines have errors (the compile messages, at most 10, are collected and printed after END; what DTSS-Win does with that call is unknown); a program without END prints ten ILLEGAL NUMBER whose number after IN is the line number of the text without its first character (75 PRINT 7 gives 5, 10 PRINT gives 0), mechanism unknown (emulator comparison of 2026-12-01); under TEST a loop ends with PROGRAM OVER TIME LIMIT. TEST ABORTED IN 10 after 1 MINS. 4 SECS. (64 s), and a correct library program prints CONGRATULATIONS. YOUR PROGRAM WORKS.' FROM table_kind WHERE code = 'ERRORS';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'COMPLETE', 'As in the 1st edition [2] p. 10.' FROM table_kind WHERE code = 'OPERATOR_PRECEDENCE';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'PARTIAL', 'From the compiler listing of February 1965 [7] (BA-1 pp. 0-1, 17-18, 45; deduced): every number takes 2 words (floating point); variables are allocated downward from 17774 octal; a list without DIM takes 11 elements (22 words), a table 11 by 11 (242 words), subscripts from 0; the dimension table dimx holds, for each array letter, the location of the first element and the numbers of columns and rows. A number is two 20-bit words in the floating-point format of the GE-235: the exponent in the 9 high bits of the first word (bits 19-11, signed: -256 to 255; the mask mexp is 3774000 octal, BA-3 line 1045), the mantissa in the other 11 bits of the first word and the whole second word (31 bits with its sign; numbers are kept normalized); from the routines intchk (BA-2 lines 1470-1500: a negative exponent means not an integer, an exponent over 30 too) and con (BA-1 line 2219). The rows are not entered: the size of the fields of variable_layout_field is in bytes, and the GE-235 has 20-bit words. Pointers: see memory_pointer.' FROM table_kind WHERE code = 'VARIABLE_LAYOUT';
 INSERT INTO table_status (table_kind_id, layer_id, status, notes) SELECT id, 200002, 'PARTIAL', 'From the compiler listing of February 1965 [7] (BA-1 pp. 0-7): the source is kept as text, three 6-bit characters of the GE-235 per word, each line ending with a carriage return; at most 240 lines and five-digit line numbers. The compiler deletes the blanks, translates the characters through its table s2 and compiles each line into object code that starts with 3 words (SPB, the binary line number, STX) followed by the code of the statement. The fields of a line are not entered as rows. The table s2 (BA-3 lines 1284-1360) gives the internal 6-bit codes: digits 0-9, letters A-I 17-25, J-R 33-41, S-Z 50-57; the blank and the tab are deleted (outside quotes, which are copied exactly), carriage return ends the line and starts the compilation, the round brackets become 61 and 62, the codes of the square brackets; question mark, bell, line feed and fill are marked -63 and deleted from the line (bell and line feed "never input"); checked on the scan, where positions 18 and 44 are B and * (the transcription has "a" and "+").' FROM table_kind WHERE code = 'PROGRAM_LAYOUT';
@@ -2045,12 +2085,13 @@ INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280223, 'editor_row', 2070013, 200002, '16', NULL);
 INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes, operation, role, redefines_id, evidence) VALUES (200007, 200002, 'LIST', 'List', 200002, 1, 'one letter followed by a subscript in parentheses', '^[A-Z]$', 1, 0, 'A(5), B(I+1)', 'Subscripts from **0**. Up to 1500 elements in all lists and tables [2] pp. 36-38.', 'REPLACE', 'GENERAL', 200005, 'MANUAL');
 INSERT INTO variable_kind (id, layer_id, code, name, data_type_id, dimensions, name_rule, name_pattern, max_name_length, significant_chars, examples, notes, operation, role, redefines_id, evidence) VALUES (200008, 200002, 'TABLE', 'Table', 200002, 2, 'one letter followed by two subscripts in parentheses', '^[A-Z]$', 1, 0, 'B(0,0), M(I,J)', 'Subscripts from 0 [2] p. 37.', 'REPLACE', 'GENERAL', 200006, 'MANUAL');
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, 'NO', 1, 'The variable is left at the first value minus one step: after `FOR Z = 2 TO -2` Z is 1. [2] p. 30 Checked on DTSS-Win (compiler of February 1965).', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'FOR_RUNS_ONCE'), 'TESTED' FROM feature_kind WHERE code = 'FOR_RUNS_ONCE';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, 'NO', 0, 'The variable is left at the first value minus one step: after `FOR Z = 2 TO -2` Z is 1. [2] p. 30 Checked on DTSS-Win (compiler of February 1965).', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'FOR_RUNS_ONCE'), 'TESTED' FROM feature_kind WHERE code = 'FOR_RUNS_ONCE';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, '15 columns', 0, 'Five zones on a 75-character line. [2] p. 31', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'TAB_ZONE_WIDTH'), 'MANUAL' FROM feature_kind WHERE code = 'TAB_ZONE_WIDTH';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, '0', 1, 'Subscripts go up to 10 without DIM. [2] pp. 36-37 Checked on DTSS-Win (compiler of February 1965): `LET A(0) = 1` works.', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'ARRAY_BASE'), 'TESTED' FROM feature_kind WHERE code = 'ARRAY_BASE';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, 'LAST_PASSAGE', 1, '9.25 after `FOR X4 = 6 TO 9.486 STEP 1/4`, 3 after `FOR X = 8 TO 3 STEP -1`; a loop that is not run leaves the first value minus the step. [2] p. 30 Checked on DTSS-Win (compiler of February 1965): 2 after `FOR X = 1 TO 2 STEP .5`, 3 after `FOR I = 1 TO 3` (TESTF1). [3] and [4] do not say.', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'FOR_VALUE_AFTER_LOOP'), 'TESTED' FROM feature_kind WHERE code = 'FOR_VALUE_AFTER_LOOP';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, 'ONCE_AT_FOR', 1, '[2] does not say. Checked on DTSS-Win (compiler of February 1965): changing N inside `FOR I = 1 TO N` does not change the number of passages (TESTF2).', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'FOR_LIMIT_EVALUATED'), 'TESTED' FROM feature_kind WHERE code = 'FOR_LIMIT_EVALUATED';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, 'NESTED', 1, 'Checked on DTSS-Win (compiler of February 1965): `FOR I = 1 TO 2` with `FOR I = 1 TO 3` inside it is accepted, with no error; the inner loop shares the variable, so the outer one ends after one passage (TESTF3). The manuals do not say.', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'FOR_REENTRY'), 'TESTED' FROM feature_kind WHERE code = 'FOR_REENTRY';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, '0', 0, 'Subscripts go up to 10 without DIM. [2] pp. 36-37 Checked on DTSS-Win (compiler of February 1965): `LET A(0) = 1` works.', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'ARRAY_BASE'), 'TESTED' FROM feature_kind WHERE code = 'ARRAY_BASE';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, 'LAST_PASSAGE', 0, '9.25 after `FOR X4 = 6 TO 9.486 STEP 1/4`, 3 after `FOR X = 8 TO 3 STEP -1`; a loop that is not run leaves the first value minus the step. [2] p. 30 Checked on DTSS-Win (compiler of February 1965): 2 after `FOR X = 1 TO 2 STEP .5`, 3 after `FOR I = 1 TO 3` (TESTF1). [3] and [4] do not say.', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'FOR_VALUE_AFTER_LOOP'), 'TESTED' FROM feature_kind WHERE code = 'FOR_VALUE_AFTER_LOOP';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, 'ONCE_AT_FOR', 0, '[2] does not say. Checked on DTSS-Win (compiler of February 1965): changing N inside `FOR I = 1 TO N` does not change the number of passages (TESTF2).', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'FOR_LIMIT_EVALUATED'), 'TESTED' FROM feature_kind WHERE code = 'FOR_LIMIT_EVALUATED';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, 'Not applicable', 0, 'The compiler of February 1965 reads the line one character per word into a line buffer (blanks outside quotes are deleted, the characters go through a translation table) and decodes the statement from its first letters with a jump table: no token is made, so no limit in tokens applies ([7] Ln. 195-215, 335-470 of BA-1). The source text of the line is kept whole: LIST shows it as typed. Checked on DTSS-Win (compiler of February 1965): T617-T638.', 'ADD', NULL, 'TESTED' FROM feature_kind WHERE code = 'LINE_MAX_TOKENS';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200002, id, 'NESTED', 0, 'Checked on DTSS-Win (compiler of February 1965): `FOR I = 1 TO 2` with `FOR I = 1 TO 3` inside it is accepted, with no error; the inner loop shares the variable, so the outer one ends after one passage (TESTF3). The manuals do not say.', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'FOR_REENTRY'), 'TESTED' FROM feature_kind WHERE code = 'FOR_REENTRY';
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200040, 200002, 'STOP', NULL, 'MANUAL');
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200041, 200002, ';', 'Packed output in PRINT.', 'MANUAL');
 
@@ -2076,21 +2117,21 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000206, 200040, 2000205, 1, 'KEYWORD', 0, NULL, 200006);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000207, 200040, 2000205, 2, 'PARAMETER', 0, NULL, 200063, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200040, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_FOR';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200038, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The FOR is not written in its form ([1] p. 19, [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200038, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The FOR is not written in its form ([1] p. 19, [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280226, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200038, NULL, NULL, 'TOO_MANY_LOOPS', 'ADD', 'More than 26 FOR statements (from [2]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200038, NULL, NULL, 'TOO_MANY_LOOPS', 'ADD', 'More than 26 FOR statements (from [2]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280227, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200038, NULL, NULL, 'FOR_WITHOUT_NEXT', 'ADD', 'No NEXT closes the loop (from [2]).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200038, NULL, NULL, 'FOR_WITHOUT_NEXT', 'ADD', 'No NEXT closes the loop (from [2]).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280228, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200038, 200040, 1, 'A loop run zero times', 'The loop body never runs; afterwards Z holds the first value minus the step, 1.', '10 FOR Z = 2 TO -2
 20 NEXT Z
 30 PRINT Z
-40 END', '1', 1, 'INFERRED');
+40 END', '1', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200038, 200040, 2, 'Loop variable with a digit', 'From the 2nd edition the loop variable can be a letter followed by a digit, like X1.', '10 FOR X1 = 1 TO 2
 20 PRINT X1
 30 NEXT X1
 40 END', '1
-2', 1, 'INFERRED');
+2', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200038, 200040, 3, 'Value after the loop', 'After the loop the variable keeps the value of its last pass.', '10 FOR X = 1 TO 2 STEP .5
 20 PRINT X
 30 NEXT X
@@ -2102,7 +2143,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  1.5
  2
 AFTER           2
-AFTER           3', 1, 'INFERRED');
+AFTER           3', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200038, 200040, 4, 'Fourteen nested loops', 'The 14th open loop is refused while compiling, and the program does not run; 13 open loops are accepted.', '10 FOR A = 1 TO 1
 20 FOR B = 1 TO 1
 30 FOR C = 1 TO 1
@@ -2133,7 +2174,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 280 NEXT B
 290 NEXT A
 300 END', 'TOO  MANY  LOOPS     IN 140
-NOT MATCHED WITH FOR IN 160', 1, 'INFERRED');
+NOT MATCHED WITH FOR IN 160', 0, 'INFERRED');
 
 -- NEXT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200039, 200002, 'NEXT', 1, 'REPLACE', 200005, 'Ends the loop of the FOR with the same variable.', 'Any unsubscripted variable.', NULL, 0, 'PROGRAM', 'MANUAL');
@@ -2146,9 +2187,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000209, 200041, 2000208, 1, 'KEYWORD', 0, NULL, 200007);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000210, 200041, 2000208, 2, 'PARAMETER', 0, NULL, 200064, 200007);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200041, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_NEXT';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200039, NULL, NULL, 'NOT_MATCH_WITH_FOR', 'ADD', 'Another variable than the FOR''s, or loops crossed (from [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200039, NULL, NULL, 'NOT_MATCH_WITH_FOR', 'ADD', 'Another variable than the FOR''s, or loops crossed (from [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280231, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200039, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200039, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280232, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200039, 200041, 1, 'Table of exponentials', 'Prints a table of X and EXP(X) for X from 0 to 20.', '10 PRINT "X", "EXP(X)"
 20 FOR X = 0 TO 20
@@ -2165,7 +2206,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  4              1
  4              2
  4              3
- 4              4', 1, 'TESTED');
+ 4              4', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280234, 'example', last_insert_rowid(), 200008, 'BASLOP', NULL);
 
 -- DATA (STATEMENT)
@@ -2180,14 +2221,14 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, separator, min_occ, max_occ) VALUES (2000213, 200042, 2000211, 2, 'REPEAT', 0, NULL, ',', 1, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000214, 200042, 2000213, 1, 'PARAMETER', 0, NULL, 200065, 200001);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200042, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'DATA_DEFINE';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200040, NULL, NULL, 'TOO_MUCH_DATA', 'ADD', 'More numbers than the limit (200 in [1] p. 14).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200040, NULL, NULL, 'TOO_MUCH_DATA', 'ADD', 'More numbers than the limit (200 in [1] p. 14).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280237, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200040, 200042, 1, 'Order of the data', 'A = 1, B = 2, C = 3, D1 = 4, ..., D4 = 7.', '10 READ A, B, C
 20 READ D1, D2, D3, D4
 30 PRINT A, D4
 80 DATA 1, 2, 3, 4, 5, 6
 90 DATA 7, 8, 9, 10
-99 END', '1             7', 1, 'MANUAL');
+99 END', '1             7', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280238, 'example', last_insert_rowid(), 200001, '14', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200040, 200042, 2, 'Life of a mortgage', 'DATA lines interleaved with REM lines; the typing slip COMOPUTER is in the original. The run prints 291 lines (to 1988): only the first and last lines are shown, the dots stand for the rest.', '1 REM MORTGAGE COMOPUTER
 2 REM YEARLY INTEREST RATE
@@ -2234,7 +2275,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
                 401
                 233
  1988           64
-                0', 1, 'TESTED');
+                0', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280239, 'example', last_insert_rowid(), 200008, 'LIB/MORT', NULL);
 
 -- STOP (STATEMENT)
@@ -2251,13 +2292,13 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 40 STOP
 50 PRINT "NEGATIVE"
 60 DATA 16
-99 END', '4', 1, 'INFERRED');
+99 END', '4', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200041, 200043, 2, 'Compiling long expressions', 'A test of the compiler: STOP ends the run before the long LETs, which are only compiled. Output checked on DTSS-Win (compiler of February 1965): it prints nothing.', '005 STOP
 010 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X
 020 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X
 030 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X
 040 LET X = X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X
-999 END', NULL, 1, 'TESTED');
+999 END', NULL, 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280242, 'example', last_insert_rowid(), 200008, 'BASTIM', NULL);
 
 -- PRINT (STATEMENT)
@@ -2286,7 +2327,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000234, 200044, 2000233, 1, 'LITERAL', 0, NULL, ',');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000235, 200044, 2000233, 2, 'LITERAL', 0, NULL, ';');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200044, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_PRINT';
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200045, 200042, 2, 'Label and value', 'The separator is optional between a literal string and an expression only.', 'PRINT "TEXT" X', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200045, 200042, 2, 'Label and value', 'The separator is optional between a literal string and an expression, and DTSS-Win also accepts two literals with none: `PRINT "A" "B"` prints AB (T671); `PRINT "A"+1` prints A 1 (T681).', 'PRINT "TEXT" X', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280245, 'syntax_form', 200045, 200002, '31-35', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200045, 'EXAMPLE', 'The manual prints a worked example (`PRINT "TEXT" X`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200067, 200045, 'text', 'NONE', NULL, NULL, 'Literal string printed before the value.', 'MANUAL');
@@ -2296,20 +2337,20 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000238, 200045, 2000236, 2, 'PARAMETER', 0, NULL, 200067, 200003);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000239, 200045, 2000236, 3, 'PARAMETER', 0, NULL, 200068, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200045, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_PRINT';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200042, NULL, NULL, 'TOO_MANY_LABELS', 'ADD', 'The labels of the program are too long altogether (from [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200042, NULL, NULL, 'TOO_MANY_LABELS', 'ADD', 'The labels of the program are too long altogether (from [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280246, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200042, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200042, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280247, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200042, 200044, 1, 'Zones and packed output', 'Comma: zones of 15; semicolon: multiples of 3.', '10 PRINT 1, 2, 3
 20 PRINT 1; 2; 3
 30 END', ' 1             2             3
- 1    2    3', 1, 'INFERRED');
+ 1    2    3', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200042, 200044, 2, 'Element 0 of a list', 'Subscripts start at 0 from the 2nd edition.', '10 DIM A(5)
 20 LET A(0) = 1
 30 PRINT A(0)
-40 END', '1', 1, 'INFERRED');
+40 END', '1', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200042, 200044, 3, 'Semicolon', 'A semicolon prints the two values close together.', '10 PRINT 2; 3
-20 END', ' 2     3', 1, 'TESTED');
+20 END', ' 2     3', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280248, 'example', last_insert_rowid(), 200008, 'BASSEM', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200042, 200044, 4, 'Plot of the normal curve', 'Plots the normal curve with one asterisk for each value of X, using a function defined by DEF.', '100 REM PLOT A NORMAL DISTRIBUTION CURVE
 110
@@ -2362,7 +2403,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
            *
          *
        *
-      *', 1, 'TESTED');
+      *', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280249, 'example', last_insert_rowid(), 200008, 'LIB/NORMAL', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200042, 200045, 5, 'Label and value', 'A label followed directly by a variable needs no separator.', '10 LET T = 7
 20 PRINT "TOTAL =" T
@@ -2394,10 +2435,11 @@ INSERT INTO editor_row (id, config_id, part, operation_id, position, key_code_id
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280252, 'editor_row', 2070023, 200003, '39', NULL);
 INSERT INTO parameter_kind (id, layer_id, code, name, nature, type_class_id, variable_kind_id, data_type_id, notes, evidence, is_line_number, minimum, maximum, condition_value, operation, redefines_id) VALUES (200015, 200003, 'MATRIX_NAME', 'Matrix name', 'ARRAY_NAME', NULL, NULL, NULL, 'A list (vector) or table (matrix): one letter.', 'MANUAL', 0, NULL, NULL, NULL, 'ADD', NULL);
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200003, id, 'NOT_STATED', 0, 'INT now gives the largest integer not greater than the argument. [3] p. 25', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'INTEGER_CONVERSION'), 'INFERRED' FROM feature_kind WHERE code = 'INTEGER_CONVERSION';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200003, id, 'ONCE_AT_FOR', 1, 'The formulas are "evaluated once and for all upon entering the FOR statement". [3] p. 21 [4] p. 37 Also checked on DTSS-Win (TESTF2).', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200002 AND k.code = 'FOR_LIMIT_EVALUATED'), 'TESTED' FROM feature_kind WHERE code = 'FOR_LIMIT_EVALUATED';
-INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200003, id, 'YES', 1, 'A subroutine may call another. [3] p. 28 [4] p. 49 Checked on DTSS-Win (compiler of February 1965).', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'GOSUB_NESTING'), 'TESTED' FROM feature_kind WHERE code = 'GOSUB_NESTING';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200003, id, 'ONCE_AT_FOR', 0, 'The formulas are "evaluated once and for all upon entering the FOR statement". [3] p. 21 [4] p. 37 Also checked on DTSS-Win (TESTF2).', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200002 AND k.code = 'FOR_LIMIT_EVALUATED'), 'TESTED' FROM feature_kind WHERE code = 'FOR_LIMIT_EVALUATED';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200003, id, 'YES', 0, 'A subroutine may call another. [3] p. 28 [4] p. 49 Checked on DTSS-Win (compiler of February 1965).', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'GOSUB_NESTING'), 'TESTED' FROM feature_kind WHERE code = 'GOSUB_NESTING';
 INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200003, id, 'NO', 0, 'A GOSUB inside a subroutine must not call a subroutine already entered: "Recursion is not allowed!" [3] p. 28 (read by the editor on the scan). [4] does not address it. The compiler of February 1965 (DTSS-Win) runs a recursive subroutine all the same (TESTF4: 3 2 1 DONE).', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200001 AND k.code = 'GOSUB_RECURSION'), 'MANUAL' FROM feature_kind WHERE code = 'GOSUB_RECURSION';
 INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT 280253, 'feature', f.id, 200004 FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200003 AND k.code = 'GOSUB_RECURSION';
+INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) SELECT 200003, id, 'Not applicable', 0, 'The compiler of February 1965 reads the line one character per word into a line buffer (blanks outside quotes are deleted, the characters go through a translation table) and decodes the statement from its first letters with a jump table: no token is made, so no limit in tokens applies ([7] Ln. 195-215, 335-470 of BA-1). The source text of the line is kept whole: LIST shows it as typed. Checked on DTSS-Win (compiler of February 1965): T617-T638.', 'REPLACE', (SELECT f.id FROM feature f JOIN feature_kind k ON k.id = f.feature_kind_id WHERE f.layer_id = 200002 AND k.code = 'LINE_MAX_TOKENS'), 'TESTED' FROM feature_kind WHERE code = 'LINE_MAX_TOKENS';
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200023, 200003, 'OUT_OF_DATA', 'OUT OF DATA', 'ADD', NULL, 'READ finds no data left: the program stops [3] p. 36.', 'ERROR', NULL, NULL, 'MANUAL');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200024, 200003, 'RETURN_BEFORE_GOSUB', 'RETURN BEFORE GOSUB', 'ADD', NULL, 'RETURN with no GOSUB to go back to [3] p. 36.', 'ERROR', NULL, NULL, 'MANUAL');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, trappable, evidence) VALUES (200025, 200003, 'ILLEGAL_RETURN', 'ILLEGAL RETURN', 'REMOVE', 200022, NULL, 'INFERRED');
@@ -2414,8 +2456,8 @@ INSERT INTO error (id, layer_id, code, message, operation, redefines_id, descrip
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200036, 200003, 'LOG_NEGATIVE', 'LOG OF NEGATIVE NUMBER', 'ADD', NULL, 'The logarithm of the absolute value is used [3] p. 37.', 'ERROR', NULL, NULL, 'MANUAL');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200037, 200003, 'LOG_ZERO', 'LOG OF ZERO', 'ADD', NULL, '[3] p. 37.', 'ERROR', NULL, NULL, 'MANUAL');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200038, 200003, 'SQR_NEGATIVE', 'SQUARE ROOT OF A NEGATIVE NUMBER', 'ADD', NULL, 'The root of the absolute value is used [3] p. 37.', 'ERROR', NULL, NULL, 'MANUAL');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200003, 'OPERATOR_CLASS', 'ARITHMETIC', 'OVERFLOW', 'The result is too large. The compiler of February 1965 (DTSS-Win) prints no message and a wrong value, probably an inexactness of the simulator: see the error OVERFLOW.', 1, 'TESTED');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200003, 'OPERATOR_CLASS', 'ARITHMETIC', 'UNDERFLOW', 'The result is too small: it becomes 0.', 1, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200003, 'OPERATOR_CLASS', 'ARITHMETIC', 'OVERFLOW', 'The result is too large. The compiler of February 1965 (DTSS-Win) prints no message and a wrong value, probably an inexactness of the simulator: see the error OVERFLOW.', 0, 'TESTED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200003, 'OPERATOR_CLASS', 'ARITHMETIC', 'UNDERFLOW', 'The result is too small: it becomes 0.', 0, 'INFERRED');
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200042, 200003, 'INPUT', NULL, 'MANUAL');
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200043, 200003, 'RESTORE', NULL, 'MANUAL');
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200044, 200003, 'SGN', NULL, 'MANUAL');
@@ -2438,9 +2480,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, separator, min_occ, max_occ) VALUES (2000242, 200046, 2000240, 2, 'REPEAT', 0, NULL, ',', 1, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000243, 200046, 2000242, 1, 'PARAMETER', 0, NULL, 200069, 200011);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200046, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_INPUT';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200043, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'An item of the list is not a variable.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200043, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'An item of the list is not a variable.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280256, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200043, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200043, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280257, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200043, 200046, 1, 'Ask for two numbers', 'Type 2, 3 and RETURN: 5 is printed.', '10 INPUT A, B
 20 PRINT A+B
@@ -2450,7 +2492,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 30 PRINT N
 40 END', 'YOUR MOVE? 42
 
- 42', 1, 'TESTED');
+ 42', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280258, 'example', last_insert_rowid(), 200008, 'BASINP', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200043, 200046, 3, 'Guess a number', 'A guessing game: the computer picks a number and answers TOO SMALL or TOO LARGE; the run shown stops at the last INPUT.', '100 REM GUESSING GAME
 110
@@ -2481,12 +2523,13 @@ TOO SMALL, GUESS AGAIN
 YOUR GUESS? 75
 
 YOU GUESSED IT, IN 2    TRIES
-ANOTHER GAME [YES = 1, NO = 0]?', 1, 'TESTED');
+ANOTHER GAME [YES = 1, NO = 0]?', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280259, 'example', last_insert_rowid(), 200008, 'LIB/GUESS', NULL);
 
 -- RESTORE (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200044, 200003, 'RESTORE', 1, 'ADD', NULL, 'Starts the data list again: the next READ takes the first number.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280260, 'entry', 200044, 200003, '30', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286038, 200002, 200044, 'MANUAL', 'TESTED', 'DTSS-Win (compiler of February 1965) rejects RESTORE with ILLEGAL INSTRUCTION (tests of 2026-12-30, T1054-T1094 and the Rule T battery): the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200047, 200044, 1, NULL, NULL, 'RESTORE', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280261, 'syntax_form', 200047, 200003, '30', NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000244, 200047, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -2502,6 +2545,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- SGN (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200045, 200003, 'SGN', 3, 'ADD', NULL, 'Sign of the argument: 1, 0 or -1.', NULL, 'Added in the 3rd edition according to source [5]; the GE manual [3] does not list it.', 0, 'PROGRAM', 'INFERRED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280262, 'entry', 200045, 200005, NULL, NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286039, 200002, 200045, 'MANUAL', 'TESTED', 'DTSS-Win (compiler of February 1965) has no SGN: it reads SGN as SQR (SGN(3) prints 1.73205, test T162): the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200048, 200045, 1, NULL, NULL, 'SGN(X)', 200002, -1, 1, 1, 1, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280263, 'syntax_form', 200048, 200005, NULL, NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200048, 'NOTATION', 'The manual prints a typical statement (`SGN(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -2518,6 +2562,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- MAT READ (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200046, 200003, 'MAT READ', 1, 'ADD', NULL, 'Reads matrices from the data list, row by row.', NULL, 'The matrices must have a DIM. Their subscript 0 can be used [5]. Eleven MAT statements in [3] pp. 31-34 (from Card BASIC of the 2nd edition). According to Kurtz [9], in the 3rd edition MAT counts from row and column 0, so `CON(3,4)` is 4 × 5; `MAT A = B` is not allowed (write `MAT A = (1)*B`); in MAT PRINT the semicolon packs and the comma uses the zones.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280264, 'entry', 200046, 200003, '31', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286040, 200002, 200046, 'MANUAL', 'TESTED', 'DTSS-Win (compiler of February 1965) rejects MAT READ with ILLEGAL INSTRUCTION (tests of 2026-12-30, T1054-T1094 and the Rule T battery): the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200049, 200046, 1, NULL, NULL, 'MAT READ A, B', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280265, 'syntax_form', 200049, 200003, '31', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200049, 'EXAMPLE', 'The manual prints a worked example (`MAT READ A, B`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -2528,7 +2573,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, separator, min_occ, max_occ) VALUES (2000254, 200049, 2000251, 3, 'REPEAT', 0, NULL, ',', 1, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000255, 200049, 2000254, 1, 'PARAMETER', 0, NULL, 200071, 200015);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200049, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MAT_READ';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200046, NULL, NULL, 'OUT_OF_DATA', 'ADD', 'No data left.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200046, NULL, NULL, 'OUT_OF_DATA', 'ADD', 'No data left.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280266, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200046, 200049, 1, 'Read and print a matrix', 'Reads six numbers into a matrix of 2 rows and 3 columns and prints it.', '10 DIM A(2,3)
 20 MAT READ A
@@ -2541,6 +2586,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- MAT PRINT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200047, 200003, 'MAT PRINT', 1, 'ADD', NULL, 'Prints matrices, one row per line; a list is printed as a column.', NULL, 'The matrices must have a DIM. Their subscript 0 can be used [5]. Eleven MAT statements in [3] pp. 31-34 (from Card BASIC of the 2nd edition). According to Kurtz [9], in the 3rd edition MAT counts from row and column 0, so `CON(3,4)` is 4 × 5; `MAT A = B` is not allowed (write `MAT A = (1)*B`); in MAT PRINT the semicolon packs and the comma uses the zones.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280267, 'entry', 200047, 200003, '31', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286041, 200002, 200047, 'MANUAL', 'TESTED', 'DTSS-Win (compiler of February 1965) rejects MAT PRINT with ILLEGAL INSTRUCTION (tests of 2026-12-30, T1054-T1094 and the Rule T battery): the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200050, 200047, 1, NULL, NULL, 'MAT PRINT A', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280268, 'syntax_form', 200050, 200003, '31', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200050, 'EXAMPLE', 'The manual prints a worked example (`MAT PRINT A`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -2568,6 +2614,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- MAT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200048, 200003, 'MAT', 1, 'ADD', NULL, 'Matrix arithmetic: sum, difference, product, multiple, zero, ones, identity, transpose, inverse.', NULL, 'The matrices must have a DIM. Their subscript 0 can be used [5]. Eleven MAT statements in [3] pp. 31-34 (from Card BASIC of the 2nd edition). According to Kurtz [9], in the 3rd edition MAT counts from row and column 0, so `CON(3,4)` is 4 × 5; `MAT A = B` is not allowed (write `MAT A = (1)*B`); in MAT PRINT the semicolon packs and the comma uses the zones. One operation per statement. Dimensions can be given in parentheses after ZER, CON and IDN.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280269, 'entry', 200048, 200003, '32-34', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286042, 200002, 200048, 'MANUAL', 'TESTED', 'DTSS-Win (compiler of February 1965) rejects the MAT statements with ILLEGAL INSTRUCTION (tests of 2026-12-30, T1054-T1094 and the Rule T battery): the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200051, 200048, 1, 'Sum', NULL, 'MAT C = A + B', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280270, 'syntax_form', 200051, 200003, '32-34', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200073, 200051, 'c', 'NONE', NULL, NULL, 'Matrix that receives the result.', 'MANUAL');
@@ -2706,9 +2753,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000352, 200059, 2000346, 6, 'PARAMETER', 1, NULL, 200096, 200015);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000353, 200059, 2000346, 7, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200059, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MAT_INVERSE';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200048, NULL, NULL, 'DIMENSION_ERROR', 'ADD', 'The dimensions of the matrices do not agree.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200048, NULL, NULL, 'DIMENSION_ERROR', 'ADD', 'The dimensions of the matrices do not agree.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280279, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200048, 200059, NULL, 'NEARLY_SINGULAR', 'ADD', 'The matrix has no inverse.', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200048, 200059, NULL, 'NEARLY_SINGULAR', 'ADD', 'The matrix has no inverse.', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280280, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200048, 200053, 1, 'Product', 'Multiplies two 2 by 2 matrices read from DATA and prints the product.', '10 DIM A(2,2), B(2,2), C(2,2)
 20 MAT READ A, B
@@ -2784,6 +2831,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- INT (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200049, 200003, 'INT', 3, 'REPLACE', 200024, 'Largest integer not greater than the argument.', 'Floor instead of truncation: INT(-2.35) = -3.', '`INT(-2.35)` = -3 [3] p. 25; rounding can now be written `INT(X+.5)` for every X.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280281, 'entry', 200049, 200003, '25', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286043, 200002, 200049, 'MANUAL', 'TESTED', 'DTSS-Win (compiler of February 1965) truncates toward zero (INT(-2.5) = -2, tests T154, B09), the 2nd-edition behaviour: the floor of the 3rd edition cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200060, 200049, 1, NULL, NULL, 'INT(X)', 200002, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280282, 'syntax_form', 200060, 200003, '25', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200060, 'NOTATION', 'The manual prints a typical statement (`INT(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -2839,12 +2887,12 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000368, 200063, 2000366, 2, 'KEYWORD', 0, NULL, 200033);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000369, 200063, 2000366, 3, 'PARAMETER', 0, NULL, 200102, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200063, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'OP_POWER';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200051, NULL, NULL, 'ZERO_NEGATIVE_POWER', 'ADD', '0 raised to a negative power.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200051, NULL, NULL, 'ZERO_NEGATIVE_POWER', 'ADD', '0 raised to a negative power.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280290, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200051, NULL, NULL, 'ABS_RAISED_TO_POWER', 'ADD', 'A negative base with a non-integer exponent.', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200051, NULL, NULL, 'ABS_RAISED_TO_POWER', 'ADD', 'A negative base with a non-integer exponent.', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280291, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200051, 200063, 1, 'Negative base, integer exponent', 'A negative base with an integer exponent keeps the sign: (-3)↑3 is -27.', '10 PRINT (-3)↑3
-20 END', '-27', 1, 'MANUAL');
+20 END', '-27', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280292, 'example', last_insert_rowid(), 200003, '37', NULL);
 
 -- / (OPERATOR)
@@ -2859,7 +2907,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000372, 200064, 2000370, 2, 'KEYWORD', 0, NULL, 200032);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000373, 200064, 2000370, 3, 'PARAMETER', 0, NULL, 200104, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200064, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'OP_DIV';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200052, NULL, NULL, 'DIVISION_BY_ZERO', 'ADD', 'The divisor is 0: the program goes on with the largest number.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200052, NULL, NULL, 'DIVISION_BY_ZERO', 'ADD', 'The divisor is 0: the program goes on with the largest number.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280295, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200052, 200064, 1, 'Division by zero', 'Then the largest number is printed.', '10 PRINT 1/0
 20 END', 'DIVISION BY ZERO IN 10', 0, 'INFERRED');
@@ -2877,11 +2925,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000377, 200065, 2000374, 3, 'PARAMETER', 1, NULL, 200105, 200005);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000378, 200065, 2000374, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200065, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MATH_SQR';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200053, NULL, NULL, 'SQR_NEGATIVE', 'ADD', 'The argument is negative: the root of its absolute value is used.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200053, NULL, NULL, 'SQR_NEGATIVE', 'ADD', 'The argument is negative: the root of its absolute value is used.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280298, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200053, 200065, 1, 'Root of a negative number', 'The square root of -4 uses the absolute value: DTSS-Win prints SQUARE ROOT OF NEGATIVE NUMBER IN 10 and then 2.', '10 PRINT SQR(-4)
 20 END', 'SQUARE ROOT OF NEGATIVE NUMBER IN 10
-2', 1, 'INFERRED');
+2', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200053, 200065, 2, 'Table of square roots', 'Prints the square root of the numbers from 0 to 10.', '10 FOR X = 0 TO 10
 20 PRINT X, SQR(X)
 30 NEXT X
@@ -2895,7 +2943,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  7              2.64575
  8              2.82843
  9              3
- 10             3.16228', 1, 'TESTED');
+ 10             3.16228', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280299, 'example', last_insert_rowid(), 200008, 'BASSQR', NULL);
 
 -- LOG (FUNCTION)
@@ -2911,9 +2959,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000382, 200066, 2000379, 3, 'PARAMETER', 1, NULL, 200106, 200005);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000383, 200066, 2000379, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200066, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MATH_LN';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200054, NULL, NULL, 'LOG_NEGATIVE', 'ADD', 'The argument is negative: the logarithm of its absolute value is used.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200054, NULL, NULL, 'LOG_NEGATIVE', 'ADD', 'The argument is negative: the logarithm of its absolute value is used.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280302, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200054, NULL, NULL, 'LOG_ZERO', 'ADD', 'The argument is 0.', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200054, NULL, NULL, 'LOG_ZERO', 'ADD', 'The argument is 0.', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280303, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200054, 200066, 1, 'Average of 100 logarithms', 'Averages the common logarithms of the integers 1 to 100 with a DEF function; the result is 1.5797.', '10 PRINT "AVERAGE OF 100 LOGS"
 20 LET S = 0
@@ -2924,11 +2972,11 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 70 PRINT S
 80 DEF FNL(Z) = LOG(Z)/LOG(10)
 99 END', 'AVERAGE OF 100 LOGS
-1.5797', 1, 'MANUAL');
+1.5797', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280304, 'example', last_insert_rowid(), 200003, '21', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200054, 200066, 2, 'Logarithm of a negative number', 'The logarithm of the absolute value is printed and the program goes on.', '10 PRINT LOG(-1)
 20 END', 'LOG OF NEGATIVE NUMBER IN 10
- 0', 1, 'INFERRED');
+ 0', 0, 'INFERRED');
 
 -- EXP (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200055, 200003, 'EXP', 3, 'REPLACE', 200019, 'e raised to the argument.', 'A result too large gives a message.', 'EXP TOO LARGE when the result is out of range [3] p. 37.', 0, 'PROGRAM', 'MANUAL');
@@ -2943,10 +2991,10 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000387, 200067, 2000384, 3, 'PARAMETER', 1, NULL, 200107, 200005);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000388, 200067, 2000384, 4, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200067, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MATH_EXP';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200055, NULL, NULL, 'EXP_TOO_LARGE', 'ADD', 'The result is out of range.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200055, NULL, NULL, 'EXP_TOO_LARGE', 'ADD', 'The result is out of range.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280307, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200055, 200067, 1, 'The number e', 'EXP(1) is the number e, 2.71828.', '10 PRINT EXP(1)
-20 END', '2.71828', 1, 'INFERRED');
+20 END', '2.71828', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200055, 200067, 2, 'Table of exponentials', 'Prints EXP(X) for X from -1 to 1 in steps of .5.', '10 FOR X = -1 TO 1 STEP .5
 20 PRINT X, EXP(X)
 30 NEXT X
@@ -2954,7 +3002,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -.5             .606531
  0              1
  .5             1.64872
- 1              2.71828', 1, 'TESTED');
+ 1              2.71828', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280308, 'example', last_insert_rowid(), 200008, 'BASEXP', NULL);
 
 -- READ (STATEMENT)
@@ -2969,9 +3017,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, separator, min_occ, max_occ) VALUES (2000391, 200068, 2000389, 2, 'REPEAT', 0, NULL, ',', 1, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000392, 200068, 2000391, 1, 'PARAMETER', 0, NULL, 200108, 200011);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200068, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'DATA_READ';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200056, NULL, NULL, 'OUT_OF_DATA', 'ADD', 'No data left: the program stops.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200056, NULL, NULL, 'OUT_OF_DATA', 'ADD', 'No data left: the program stops.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280311, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200056, NULL, NULL, 'NO_DATA', 'ADD', 'The program has no DATA statement.', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200056, NULL, NULL, 'NO_DATA', 'ADD', 'The program has no DATA statement.', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280312, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200056, 200068, 1, 'Out of data', 'The program stops: AFTER is not printed. Checked on DTSS-Win (compiler of February 1965), with the same lines numbered 50-90.', '10 READ A
 20 PRINT A
@@ -2980,7 +3028,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 50 DATA 5
 99 END', '5
 
-OUT OF DATA IN 30', 1, 'INFERRED');
+OUT OF DATA IN 30', 0, 'INFERRED');
 
 -- GOSUB (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200057, 200003, 'GOSUB', 1, 'REPLACE', 200011, 'Calls a subroutine: RETURN goes back to the statement after the GOSUB.', 'Subroutines can call other subroutines.', 'GOSUB can be nested; the depth limit is not given (GOSUB NESTED TOO DEEPLY). A subroutine should be left only with RETURN [3] p. 28.', 0, 'PROGRAM', 'MANUAL');
@@ -2995,7 +3043,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000394, 200069, 2000393, 1, 'KEYWORD', 0, NULL, 200015);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000395, 200069, 2000393, 2, 'PARAMETER', 0, NULL, 200109, 200002);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200069, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_GOSUB';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200057, NULL, NULL, 'GOSUB_TOO_DEEP', 'ADD', 'Too many nested GOSUB.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200057, NULL, NULL, 'GOSUB_TOO_DEEP', 'ADD', 'Too many nested GOSUB.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280316, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200057, 200069, 1, 'Nested subroutines', 'One subroutine calls another; the program prints DEEP.', '10 GOSUB 100
 20 STOP
@@ -3003,7 +3051,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 110 RETURN
 200 PRINT "DEEP"
 210 RETURN
-999 END', 'DEEP', 1, 'INFERRED');
+999 END', 'DEEP', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200057, 200069, 2, 'Nested subroutines, checked', 'The outer subroutine calls the inner one; each prints a line and the returns go back in order to the main program.', '10 GOSUB 100
 20 PRINT "BACK IN MAIN"
 30 STOP
@@ -3016,7 +3064,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 220 END', 'OUTER
 INNER
 BACK IN OUTER
-BACK IN MAIN', 1, 'INFERRED');
+BACK IN MAIN', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200057, 200069, 3, 'A recursive subroutine', 'The compiler runs a subroutine that calls itself, counting down 3, 2, 1.', '10 LET N = 3
 20 GOSUB 100
 30 PRINT "DONE"
@@ -3026,7 +3074,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 120 IF N = 0 THEN 140
 130 GOSUB 100
 140 RETURN
-150 END', ' 3     2     1    DONE', 1, 'INFERRED');
+150 END', ' 3     2     1    DONE', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200057, 200069, 4, 'Depth of GOSUB', 'A subroutine that calls itself without end stops with an error after 161 levels; only the start of the output is shown.', '10 LET N = 0
 20 GOSUB 100
 30 STOP
@@ -3037,7 +3085,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 140 END', ' 1     2     3     4     5     6     7     8     9     10    11
 ...
  155   156   157   158   159   160   161
-GOSUBS NESTED TOO DEEPLY IN  120', 1, 'INFERRED');
+GOSUBS NESTED TOO DEEPLY IN  120', 0, 'INFERRED');
 
 -- RETURN (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200058, 200003, 'RETURN', 1, 'REPLACE', 200012, 'Goes back to the statement after the last GOSUB.', 'The error is now RETURN BEFORE GOSUB, at run time.', NULL, 0, 'PROGRAM', 'MANUAL');
@@ -3047,7 +3095,7 @@ INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALU
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000396, 200070, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000397, 200070, 2000396, 1, 'KEYWORD', 0, NULL, 200016);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200070, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_RETURN';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200058, NULL, NULL, 'RETURN_BEFORE_GOSUB', 'ADD', 'RETURN with no GOSUB to go back to.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200058, NULL, NULL, 'RETURN_BEFORE_GOSUB', 'ADD', 'RETURN with no GOSUB to go back to.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280319, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200058, 200070, 1, 'Two calls', 'The same subroutine is called twice; each RETURN goes back to the line after its own GOSUB.', '10 GOSUB 100
 20 GOSUB 100
@@ -3055,7 +3103,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 100 PRINT "HELLO"
 110 RETURN
 999 END', 'HELLO
-HELLO', 1, 'INFERRED');
+HELLO', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200058, 200070, 2, 'GCD of three numbers', 'The same subroutine called twice: GCD 30, then 1.', '10 PRINT "A", "B", "C", "GCD"
 20 READ A, B, C
 30 LET X = A
@@ -3080,7 +3128,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
  60             90             120            30
  38456          64872          98765          1
 
-OUT OF DATA IN  20', 1, 'TESTED');
+OUT OF DATA IN  20', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280320, 'example', last_insert_rowid(), 200008, 'LIB/GCD3NO', NULL);
 
 -- PRINT (STATEMENT)
@@ -3109,7 +3157,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000415, 200071, 2000414, 1, 'LITERAL', 0, NULL, ',');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000416, 200071, 2000414, 2, 'LITERAL', 0, NULL, ';');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200071, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_PRINT';
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200072, 200059, 2, 'Label and value', 'The separator is optional between a literal string and an expression only.', 'PRINT "TEXT" X', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200072, 200059, 2, 'Label and value', 'The separator is optional between a literal string and an expression, and DTSS-Win also accepts two literals with none: `PRINT "A" "B"` prints AB (T671); `PRINT "A"+1` prints A 1 (T681).', 'PRINT "TEXT" X', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280323, 'syntax_form', 200072, 200003, '23-24', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200072, 'EXAMPLE', 'The manual prints a worked example (`PRINT "TEXT" X`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200111, 200072, 'text', 'NONE', NULL, NULL, 'Literal string printed before the value.', 'MANUAL');
@@ -3119,18 +3167,18 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000419, 200072, 2000417, 2, 'PARAMETER', 0, NULL, 200111, 200003);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000420, 200072, 2000417, 3, 'PARAMETER', 0, NULL, 200112, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200072, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_PRINT';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200059, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200059, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280324, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200059, 200071, 1, 'Zones and packed output', 'Comma: zones of 15; semicolon: multiples of 3.', '10 PRINT 1, 2, 3
 20 PRINT 1; 2; 3
 30 END', ' 1             2             3
- 1    2    3', 1, 'INFERRED');
+ 1    2    3', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200059, 200071, 2, 'Element 0 of a list', 'Subscripts start at 0 from the 2nd edition.', '10 DIM A(5)
 20 LET A(0) = 1
 30 PRINT A(0)
-40 END', '1', 1, 'INFERRED');
+40 END', '1', 0, 'INFERRED');
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200059, 200071, 3, 'Semicolon', 'A semicolon prints the two values close together.', '10 PRINT 2; 3
-20 END', ' 2     3', 1, 'TESTED');
+20 END', ' 2     3', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280325, 'example', last_insert_rowid(), 200008, 'BASSEM', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200059, 200071, 4, 'Plot of the normal curve', 'Plots the normal curve with one asterisk for each value of X, using a function defined by DEF.', '100 REM PLOT A NORMAL DISTRIBUTION CURVE
 110
@@ -3183,7 +3231,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
            *
          *
        *
-      *', 1, 'TESTED');
+      *', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280326, 'example', last_insert_rowid(), 200008, 'LIB/NORMAL', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200059, 200072, 5, 'Label and value', 'A label followed directly by a variable needs no separator.', '10 LET T = 7
 20 PRINT "TOTAL =" T
@@ -3201,14 +3249,14 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, separator, min_occ, max_occ) VALUES (2000423, 200073, 2000421, 2, 'REPEAT', 0, NULL, ',', 1, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000424, 200073, 2000423, 1, 'PARAMETER', 0, NULL, 200113, 200001);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200073, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'DATA_DEFINE';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200060, NULL, NULL, 'TOO_MUCH_DATA', 'ADD', 'More numbers than the limit (200 in [1] p. 14).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200060, NULL, NULL, 'TOO_MUCH_DATA', 'ADD', 'More numbers than the limit (200 in [1] p. 14).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280329, 'entry_error', last_insert_rowid(), 200003, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200060, 200073, 1, 'Order of the data', 'A = 1, B = 2, C = 3, D1 = 4, ..., D4 = 7.', '10 READ A, B, C
 20 READ D1, D2, D3, D4
 30 PRINT A, D4
 80 DATA 1, 2, 3, 4, 5, 6
 90 DATA 7, 8, 9, 10
-99 END', '1             7', 1, 'MANUAL');
+99 END', '1             7', 0, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280330, 'example', last_insert_rowid(), 200001, '14', NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200060, 200073, 2, 'Life of a mortgage', 'DATA lines interleaved with REM lines; the typing slip COMOPUTER is in the original. The run prints 291 lines (to 1988): only the first and last lines are shown, the dots stand for the rest.', '1 REM MORTGAGE COMOPUTER
 2 REM YEARLY INTEREST RATE
@@ -3255,7 +3303,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
                 401
                 233
  1988           64
-                0', 1, 'TESTED');
+                0', 0, 'TESTED');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280331, 'example', last_insert_rowid(), 200008, 'LIB/MORT', NULL);
 
 INSERT INTO reference (entry_id, related_entry_id, kind) VALUES (200056, 200044, 'SEE_ALSO');
@@ -3342,14 +3390,14 @@ INSERT INTO error (id, layer_id, code, message, operation, redefines_id, descrip
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200069, 200004, 'INPUT_FORMAT', 'INPUT DATA NOT IN CORRECT FORMAT--RETYPE IT', 'ADD', NULL, '[4] p. 73.', 'ERROR', NULL, NULL, 'MANUAL');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200070, 200004, 'NOT_ENOUGH_INPUT', 'NOT ENOUGH INPUT--ADD MORE', 'ADD', NULL, '[4] p. 73.', 'ERROR', NULL, NULL, 'MANUAL');
 INSERT INTO error (id, layer_id, code, message, operation, redefines_id, description, severity, behaviour, trappable, evidence) VALUES (200071, 200004, 'TOO_MUCH_INPUT', 'TOO MUCH INPUT--EXCESS IGNORED', 'ADD', NULL, 'Printed when a line typed for INPUT holds more values than the statement has variables: the extra values are ignored and the program goes on. [4] p. 73.', 'WARNING', 'ONCE', NULL, 'MANUAL');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'STR_EXPR', 'MISMATCHED_STRING', 'A number where a string is wanted.', 1, 'INFERRED');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'NUM_EXPR', 'MISMATCHED_STRING', 'A string where a number is wanted.', 1, 'INFERRED');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'LIST_ELEMENT', 'WRONG_SUBSCRIPTS', 'Two subscripts for a list.', 1, 'INFERRED');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'TABLE_ELEMENT', 'WRONG_SUBSCRIPTS', 'One subscript for a table.', 1, 'INFERRED');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'ACTION', 'FLOW_FOR', 'FORS_TOO_DEEP', 'Too many FOR statements before the necessary NEXT statements [4] p. 71.', 1, 'MANUAL');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'LINE_NUMBER', 'ILLEGAL_LINE_REFERENCE', 'Some character other than a number where the line number of a transfer (e.g. GO TO) should be [4] p. 71.', 1, 'MANUAL');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'ACTION', 'FN_CALL', 'WRONG_ARGUMENTS', 'The function is called with another number of arguments than in its DEF [4] p. 71.', 1, 'MANUAL');
-INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'NUM_EXPR', 'TOO_COMPLICATED', 'Probably too many parentheses: use two statements instead of one [4] p. 72.', 1, 'MANUAL');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'STR_EXPR', 'MISMATCHED_STRING', 'A number where a string is wanted.', 0, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'NUM_EXPR', 'MISMATCHED_STRING', 'A string where a number is wanted.', 0, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'LIST_ELEMENT', 'WRONG_SUBSCRIPTS', 'Two subscripts for a list.', 0, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'TABLE_ELEMENT', 'WRONG_SUBSCRIPTS', 'One subscript for a table.', 0, 'INFERRED');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'ACTION', 'FLOW_FOR', 'FORS_TOO_DEEP', 'Too many FOR statements before the necessary NEXT statements [4] p. 71.', 0, 'MANUAL');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'LINE_NUMBER', 'ILLEGAL_LINE_REFERENCE', 'Some character other than a number where the line number of a transfer (e.g. GO TO) should be [4] p. 71.', 0, 'MANUAL');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'ACTION', 'FN_CALL', 'WRONG_ARGUMENTS', 'The function is called with another number of arguments than in its DEF [4] p. 71.', 0, 'MANUAL');
+INSERT INTO error_rule (layer_id, selector, selector_value, error_code, cause, verified, evidence) VALUES (200004, 'PARAMETER_KIND', 'NUM_EXPR', 'TOO_COMPLICATED', 'Probably too many parentheses: use two statements instead of one [4] p. 72.', 0, 'MANUAL');
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200051, 200004, 'ON', NULL, 'MANUAL');
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200052, 200004, 'TAB', NULL, 'MANUAL');
 INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200053, 200004, 'RANDOMIZE', 'RANDOM also accepted [4] p. 45.', 'MANUAL');
@@ -3365,6 +3413,7 @@ INSERT INTO keyword (id, layer_id, text, notes, evidence) VALUES (200061, 200004
 -- LET (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200061, 200004, 'LET', 1, 'REPLACE', 200001, 'Computes the value of a formula and gives it to a variable.', 'Strings, and several variables in one LET.', '`LET X = Y = A(3,1) = 1` gives all three the value 1 [4] p. 33.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280333, 'entry', 200061, 200004, '32-33', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286044, 200003, 200061, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200074, 200061, 1, NULL, NULL, 'LET X = Y = A(3,1) = 1', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280334, 'syntax_form', 200074, 200004, '32-33', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200074, 'EXAMPLE', 'The manual prints a worked example (`LET X = Y = A(3,1) = 1`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -3391,9 +3440,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000443, 200074, 2000439, 2, 'KEYWORD', 0, NULL, 200034);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000444, 200074, 2000436, 3, 'PARAMETER', 0, NULL, 200115, 200017);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200074, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'VAR_LET';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200061, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'The name on the left is not a variable.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200061, NULL, NULL, 'ILLEGAL_VARIABLE', 'ADD', 'The name on the left is not a variable.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280335, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200061, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200061, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280336, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200061, 200074, 1, 'Several at once', 'One LET gives the same value to X and Y; the string variable A$ takes a quoted text.', '10 LET X = Y = 1
 20 LET A$ = "YES"
@@ -3403,6 +3452,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- PRINT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200062, 200004, 'PRINT', 1, 'REPLACE', 200059, 'Types the values of formulas and labels on a line.', 'Strings and TAB(n).', 'Integers of more than eight digits are printed as `1.34218 E+8`; other numbers with up to six significant digits, below 0.1 in E form unless they fit in six decimal places [4] p. 41.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280337, 'entry', 200062, 200004, '34, 38-42', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286045, 200003, 200062, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200075, 200062, 1, 'Items', ''','' moves to the next of five zones of 15 columns; '';'' packs: a number is printed as its sign (minus or space), the digits and one space. A final '','' or '';'' keeps the line open.', 'PRINT', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280338, 'syntax_form', 200075, 200004, '34, 38-42', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200116, 200075, 'item', 'NONE', NULL, NULL, 'Value or text to print; repeatable.', 'MANUAL');
@@ -3440,7 +3490,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000475, 200075, 2000473, 2, 'LITERAL', 0, NULL, ';');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200075, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_PRINT';
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200075, id, 'FULL', 'TAB(n)', 'MANUAL' FROM action WHERE code = 'IO_POSITION';
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200076, 200062, 2, 'Label and value', 'The separator is optional between a literal string and an expression only.', 'PRINT "TEXT" X', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200076, 200062, 2, 'Label and value', 'The separator is optional between a literal string and an expression, and DTSS-Win also accepts two literals with none: `PRINT "A" "B"` prints AB (T671).', 'PRINT "TEXT" X', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280339, 'syntax_form', 200076, 200004, '34, 38-42', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200076, 'EXAMPLE', 'The manual prints a worked example (`PRINT "TEXT" X`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200118, 200076, 'text', 'NONE', NULL, NULL, 'Literal string printed before the value.', 'MANUAL');
@@ -3452,7 +3502,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000480, 200076, 2000479, 1, 'PARAMETER', 0, NULL, 200119, 200005);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000481, 200076, 2000479, 2, 'PARAMETER', 0, NULL, 200119, 200017);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200076, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_PRINT';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200062, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200062, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280340, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200062, 200075, 1, 'Columns', 'B in column 10.', '10 PRINT "A"; TAB(10); "B"
 20 END', 'A         B', 0, 'INFERRED');
@@ -3463,6 +3513,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- INPUT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200063, 200004, 'INPUT', 1, 'REPLACE', 200043, 'Types a question mark and waits for values typed at the Teletype.', 'Strings, and messages for wrong input.', 'Types `?`; the values are separated by commas. A PRINT ending with '';'' keeps the question mark on its line. Strings can be typed without quotes if they start with a letter [4] pp. 50-51, 64.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280341, 'entry', 200063, 200004, '50-51', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286046, 200003, 200063, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200077, 200063, 1, NULL, NULL, 'INPUT X, Y', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280342, 'syntax_form', 200077, 200004, '50-51', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200077, 'EXAMPLE', 'The manual prints a worked example (`INPUT X, Y`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -3472,11 +3523,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, separator, min_occ, max_occ) VALUES (2000484, 200077, 2000482, 2, 'REPEAT', 0, NULL, ',', 1, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000485, 200077, 2000484, 1, 'PARAMETER', 0, NULL, 200120, 200020);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200077, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_INPUT';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200063, NULL, NULL, 'INPUT_FORMAT', 'ADD', 'The values typed are not in the right form.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200063, NULL, NULL, 'INPUT_FORMAT', 'ADD', 'The values typed are not in the right form.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280343, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200063, NULL, NULL, 'NOT_ENOUGH_INPUT', 'ADD', 'Fewer values than variables.', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200063, NULL, NULL, 'NOT_ENOUGH_INPUT', 'ADD', 'Fewer values than variables.', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280344, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200063, NULL, NULL, 'TOO_MUCH_INPUT', 'ADD', 'More values than variables.', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200063, NULL, NULL, 'TOO_MUCH_INPUT', 'ADD', 'More values than variables.', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280345, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200063, 200077, 1, 'A name', 'A string variable asks for text: the program greets the name typed by the user.', '10 PRINT "NAME";
 20 INPUT N$
@@ -3486,6 +3537,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- READ (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200064, 200004, 'READ', 1, 'REPLACE', 200056, 'Gives the variables the next numbers of the DATA statements.', 'Strings; the data are two separate lists.', 'Numbers and strings of the DATA statements form two separate lists: a numeric READ takes the next number, a string READ the next string [4] p. 66. When the data run out: OUT OF DATA [4] p. 33.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280346, 'entry', 200064, 200004, '33, 66', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286047, 200003, 200064, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200078, 200064, 1, NULL, NULL, 'READ A, B, C', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280347, 'syntax_form', 200078, 200004, '33, 66', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200078, 'EXAMPLE', 'The manual prints a worked example (`READ A, B, C`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -3495,11 +3547,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, separator, min_occ, max_occ) VALUES (2000488, 200078, 2000486, 2, 'REPEAT', 0, NULL, ',', 1, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000489, 200078, 2000488, 1, 'PARAMETER', 0, NULL, 200121, 200020);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200078, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'DATA_READ';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200064, NULL, NULL, 'OUT_OF_DATA', 'ADD', 'No data left.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200064, NULL, NULL, 'OUT_OF_DATA', 'ADD', 'No data left.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280348, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200064, NULL, NULL, 'NO_NUMERIC_DATA', 'ADD', 'A number is read but DATA holds none.', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200064, NULL, NULL, 'NO_NUMERIC_DATA', 'ADD', 'A number is read but DATA holds none.', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280349, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200064, NULL, NULL, 'NO_STRING_DATA', 'ADD', 'A string is read but DATA holds none.', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200064, NULL, NULL, 'NO_STRING_DATA', 'ADD', 'A string is read but DATA holds none.', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280350, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200064, 200078, 1, 'Numbers and strings', 'READ takes a string and a number from the same DATA line.', '10 READ A$, N
 20 PRINT A$; N
@@ -3509,6 +3561,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- DATA (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200065, 200004, 'DATA', 1, 'REPLACE', 200060, 'Numbers for READ, taken in the order of the DATA statements.', 'Strings too.', 'Never executed; all DATA statements form one list, in the order of their numbers [4] p. 33-34.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280351, 'entry', 200065, 200004, '33-34', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286048, 200003, 200065, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200079, 200065, 1, NULL, NULL, 'DATA', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280352, 'syntax_form', 200079, 200004, '33-34', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200122, 200079, 'value', 'NONE', NULL, NULL, 'Constant stored for READ.', 'MANUAL');
@@ -3527,6 +3580,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- RESTORE (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200066, 200004, 'RESTORE', 1, 'REPLACE', 200044, 'Starts the data list again: the next READ takes the first number.', 'RESTORE* and RESTORE$ restart only one of the two data lists.', NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280353, 'entry', 200066, 200004, '52, 66', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286049, 200003, 200066, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200080, 200066, 1, 'Both lists', NULL, 'RESTORE', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280354, 'syntax_form', 200080, 200004, '52, 66', NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000496, 200080, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -3564,6 +3618,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- IF...THEN (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200067, 200004, 'IF...THEN', 1, 'REPLACE', 200007, 'Jumps to a line if a relation between two formulas is true.', 'Strings can be compared; GO TO can replace THEN.', 'If the relation is false the program goes on with the next statement. GO TO and IF...THEN may transfer control to a REM or DATA line, which does nothing [2] p. 45.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280357, 'entry', 200067, 200004, '35-36', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286050, 200003, 200067, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200083, 200067, 1, NULL, NULL, 'IF ... THEN line', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280358, 'syntax_form', 200083, 200004, '35-36', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200123, 200083, 'condition', 'NONE', NULL, NULL, 'Expression tested.', 'MANUAL');
@@ -3578,11 +3633,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000507, 200083, 2000505, 2, 'KEYWORD', 0, NULL, 200008);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000508, 200083, 2000502, 4, 'PARAMETER', 0, NULL, 200124, 200002);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200083, id, 'PARTIAL', 'Only a jump, no ELSE', 'MANUAL' FROM action WHERE code = 'FLOW_IF';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200067, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The IF...THEN is not written in its form ([1] p. 19).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200067, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The IF...THEN is not written in its form ([1] p. 19).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280360, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200067, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number after THEN has the wrong form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200067, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number after THEN has the wrong form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280361, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200067, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line after THEN does not exist ([1] p. 19).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200067, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line after THEN does not exist ([1] p. 19).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280362, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200067, 200083, 1, 'Strings', 'Trailing blanks do not count: "YES " = "YES".', '10 INPUT A$
 20 IF A$ = "YES" THEN 50
@@ -3594,6 +3649,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- ON...GO TO (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200068, 200004, 'ON...GO TO', 1, 'ADD', NULL, 'Jumps to the first, second, ... line of the list, according to the value of a formula.', NULL, 'THEN can be written instead of GO TO [4] p. 36.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280363, 'entry', 200068, 200004, '36', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286051, 200003, 200068, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200084, 200068, 1, NULL, NULL, 'ON expr GO TO l1, l2, ...', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280364, 'syntax_form', 200084, 200004, '36', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200084, 'NOTATION', 'The manual prints a typical statement (`ON expr GO TO l1, l2, ...`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -3607,7 +3663,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000514, 200084, 2000512, 2, 'KEYWORD', 0, NULL, 200010);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000515, 200084, 2000509, 4, 'PARAMETER', 0, NULL, 200126, 200022);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200084, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_ON_GOTO';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200068, NULL, NULL, 'ON_OUT_OF_RANGE', 'ADD', 'The integer part is below 1 or beyond the number of lines.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200068, NULL, NULL, 'ON_OUT_OF_RANGE', 'ADD', 'The integer part is below 1 or beyond the number of lines.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280365, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200068, 200084, 1, 'Three ways', 'Type 2: TWO is printed.', '10 INPUT K
 20 ON K GO TO 100, 200, 300
@@ -3621,6 +3677,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- RANDOMIZE (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200069, 200004, 'RANDOMIZE', 1, 'ADD', NULL, 'Starts RND from an unpredictable point.', NULL, 'Without it RND gives the same numbers at every run: leave it out while debugging [4] p. 45.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280366, 'entry', 200069, 200004, '45', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286052, 200003, 200069, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200085, 200069, 1, NULL, NULL, 'RANDOMIZE', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280367, 'syntax_form', 200085, 200004, '45', NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000516, 200085, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -3635,6 +3692,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- CHANGE...TO (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200070, 200004, 'CHANGE...TO', 1, 'ADD', NULL, 'Turns a string into a list of character codes, or a list of codes into a string.', NULL, 'The codes are those of the table of [4] pp. 67-68 (ASCII: A = 65).', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280368, 'entry', 200070, 200004, '67-69', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286053, 200003, 200070, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200086, 200070, 1, 'String to codes', NULL, 'CHANGE A$ TO A', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280369, 'syntax_form', 200086, 200004, '67-69', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200086, 'EXAMPLE', 'The manual prints a worked example (`CHANGE A$ TO A`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
@@ -3677,6 +3735,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- DEF (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200071, 200004, 'DEF', 1, 'REPLACE', 200008, 'Defines a function FNA to FNZ with one argument.', 'Functions without argument, and functions of several lines ended by FNEND.', 'Multi-line DEFs cannot be nested, and no jump may enter or leave them [4] p. 48. Whether a function can have more than one argument is to be checked in the manual.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280373, 'entry', 200071, 200004, '46-48', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286054, 200003, 200071, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200088, 200071, 1, 'One line', NULL, 'DEF FNA(X) = formula', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280374, 'syntax_form', 200088, 200004, '46-48', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200088, 'NOTATION', 'The manual prints a typical statement (`DEF FNA(X) = formula`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -3710,9 +3769,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000546, 200089, 2000544, 2, 'PARAMETER', 1, NULL, 200135, 200008);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000547, 200089, 2000544, 3, 'LITERAL', 1, NULL, ')');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200089, id, 'FULL', 'Several lines, ended by FNEND', 'MANUAL' FROM action WHERE code = 'FN_DEFINE';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200071, 200089, NULL, 'NESTED_DEF', 'ADD', 'A DEF inside a function of several lines.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200071, 200089, NULL, 'NESTED_DEF', 'ADD', 'A DEF inside a function of several lines.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280376, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200071, 200089, NULL, 'UNFINISHED_DEF', 'ADD', 'No FNEND.', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200071, 200089, NULL, 'UNFINISHED_DEF', 'ADD', 'No FNEND.', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280377, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200071, 200089, 1, 'Several lines', 'A function of several lines ends with FNEND and returns the value given to its name: ABS of -4 is 4.', '10 DEF FNM(X)
 20 LET FNM = X
@@ -3729,6 +3788,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- FNEND (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200072, 200004, 'FNEND', 1, 'ADD', NULL, 'Ends a function of several lines.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280378, 'entry', 200072, 200004, '47', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286055, 200003, 200072, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200090, 200072, 1, NULL, NULL, 'FNEND', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280379, 'syntax_form', 200090, 200004, '47', NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000548, 200090, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -3743,6 +3803,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- ' (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200073, 200004, '''', 1, 'ADD', NULL, 'Remark after an apostrophe, also at the end of a statement.', NULL, 'It does not work on a line ending with a string in quotes [4] p. 52.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280380, 'entry', 200073, 200004, '52', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286056, 200003, 200073, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200091, 200073, 1, NULL, NULL, '''', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280381, 'syntax_form', 200091, 200004, '52', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200136, 200091, 'text', 'NONE', NULL, NULL, 'Comment ignored by the interpreter.', 'MANUAL');
@@ -3758,6 +3819,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- RND (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200074, 200004, 'RND', 3, 'REPLACE', 200023, 'Random number between 0 and 1.', 'No argument.', '`INT(A*RND+B)` gives integers from B to A+B-1 [4] p. 44. The same sequence at every run unless RANDOMIZE is used.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280382, 'entry', 200074, 200004, '43-44', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286057, 200003, 200074, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200092, 200074, 1, NULL, NULL, 'RND', 200003, 0, 1, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280383, 'syntax_form', 200092, 200004, '43-44', NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000554, 200092, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -3769,6 +3831,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- COT (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200075, 200004, 'COT', 3, 'ADD', NULL, 'Cotangent; the argument is in radians.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280384, 'entry', 200075, 200004, '13', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286058, 200003, 200075, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200093, 200075, 1, NULL, NULL, 'COT(X)', 200003, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280385, 'syntax_form', 200093, 200004, '13', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200093, 'NOTATION', 'The manual prints a typical statement (`COT(X)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -3785,6 +3848,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- TAB (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200076, 200004, 'TAB', 3, 'ADD', NULL, 'In PRINT: moves to a column.', NULL, 'Ignored if the print position has already passed the column [4] pp. 40-41.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280386, 'entry', 200076, 200004, '40-41', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286059, 200003, 200076, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200094, 200076, 1, NULL, NULL, 'TAB(N)', NULL, NULL, NULL, 1, 1, NULL, NULL, 0, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280387, 'syntax_form', 200094, 200004, '40-41', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200094, 'NOTATION', 'The manual prints a typical statement (`TAB(N)`) instead of a general form: its letters, numbers or words stand for the parts that the rebuilt syntax names. Same statement, another notation; no behaviour differs.', 'INFERRED');
@@ -3801,6 +3865,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- NUM (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200077, 200004, 'NUM', 3, 'ADD', NULL, 'Number of values read by the last MAT INPUT.', NULL, NULL, 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280388, 'entry', 200077, 200004, '57', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286060, 200003, 200077, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200095, 200077, 1, NULL, NULL, 'NUM', 200003, 0, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280389, 'syntax_form', 200095, 200004, '57', NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000566, 200095, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -3820,6 +3885,7 @@ INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALU
 -- DET (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200078, 200004, 'DET', 3, 'ADD', NULL, 'Determinant of the matrix inverted by the last MAT INV.', NULL, '0 if the matrix had no inverse: the program goes on [4] pp. 59-60.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280391, 'entry', 200078, 200004, '59-61', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286061, 200003, 200078, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200096, 200078, 1, NULL, NULL, 'DET', 200003, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280392, 'syntax_form', 200096, 200004, '59-61', NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000568, 200096, NULL, 1, 'SEQUENCE', 0, NULL);
@@ -3835,6 +3901,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- MAT INPUT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200079, 200004, 'MAT INPUT', 1, 'ADD', NULL, 'Reads a list from the Teletype; its length need not be given.', NULL, 'NUM gives the number of values typed; `&` before RETURN continues on the next line [4] p. 57.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280393, 'entry', 200079, 200004, '57-58', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286062, 200003, 200079, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200097, 200079, 1, NULL, NULL, 'MAT INPUT V', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280394, 'syntax_form', 200097, 200004, '57-58', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200139, 200097, 'v', 'NONE', NULL, NULL, 'A list.', 'MANUAL');
@@ -3852,6 +3919,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- MAT (STATEMENT)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200080, 200004, 'MAT', 1, 'REPLACE', 200048, 'Matrix arithmetic: sum, difference, product, multiple, zero, ones, identity, transpose, inverse.', 'Copy of a matrix (MAT B = A); INV sets DET.', 'Default dimensions: 10 for a list, 10 × 10 for a table; row and column 0 are ignored by MAT but take room. `MAT A = A * B` and `MAT A = TRN(A)` are not allowed. A matrix with no inverse does not stop the program: DET is 0 [4] pp. 53-61.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280396, 'entry', 200080, 200004, '53-61', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286063, 200003, 200080, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200098, 200080, 1, 'Sum', NULL, 'MAT C = A + B', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280397, 'syntax_form', 200098, 200004, '53-61', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200140, 200098, 'c', 'NONE', NULL, NULL, 'Matrix that receives the result.', 'MANUAL');
@@ -4000,13 +4068,13 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000661, 200107, 2000658, 3, 'KEYWORD', 0, NULL, 200034);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000662, 200107, 2000658, 4, 'PARAMETER', 0, NULL, 200165, 200015);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200107, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'MAT_COPY';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200080, NULL, NULL, 'DIMENSION_ERROR', 'ADD', 'The dimensions of the matrices do not agree.', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200080, NULL, NULL, 'DIMENSION_ERROR', 'ADD', 'The dimensions of the matrices do not agree.', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280407, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200080, 200100, NULL, 'ILLEGAL_MAT_MULTIPLE', 'ADD', 'The result is also a factor: MAT A = A * B.', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200080, 200100, NULL, 'ILLEGAL_MAT_MULTIPLE', 'ADD', 'The result is also a factor: MAT A = A * B.', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280408, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200080, 200105, NULL, 'ILLEGAL_MAT_TRANSPOSE', 'ADD', 'MAT A = TRN(A).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200080, 200105, NULL, 'ILLEGAL_MAT_TRANSPOSE', 'ADD', 'MAT A = TRN(A).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280409, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200080, NULL, NULL, 'ILLEGAL_MAT_FUNCTION', 'ADD', 'A MAT function other than the legal ones. [4] p. 72; ch. 2', 1, 4, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200080, NULL, NULL, 'ILLEGAL_MAT_FUNCTION', 'ADD', 'A MAT function other than the legal ones. [4] p. 72; ch. 2', 0, 4, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280410, 'entry_error', last_insert_rowid(), 200004, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200080, 200100, 1, 'Product', 'Multiplies two 2 by 2 matrices read from DATA and prints the product.', '10 DIM A(2,2), B(2,2), C(2,2)
 20 MAT READ A, B
@@ -4090,6 +4158,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- = (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200081, 200004, '=', 4, 'REPLACE', 200032, 'Equal: only in the relation of IF...THEN.', 'Also between two strings.', 'Strings are compared in alphabetical order, trailing blanks ignored [4] p. 65.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280411, 'entry', 200081, 200004, '12, 65', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286064, 200003, 200081, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200108, 200081, 1, 'Between numbers', NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280412, 'syntax_form', 200108, 200004, '12, 65', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200166, 200108, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -4124,6 +4193,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- <> (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200082, 200004, '<>', 4, 'REPLACE', 200033, 'Not equal: only in the relation of IF...THEN.', 'Also between two strings.', 'Strings are compared in alphabetical order, trailing blanks ignored [4] p. 65.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280414, 'entry', 200082, 200004, '12, 65', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286065, 200003, 200082, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200110, 200082, 1, 'Between numbers', NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280415, 'syntax_form', 200110, 200004, '12, 65', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200170, 200110, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -4158,6 +4228,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- > (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200083, 200004, '>', 4, 'REPLACE', 200034, 'Greater than: only in the relation of IF...THEN.', 'Also between two strings.', 'Strings are compared in alphabetical order, trailing blanks ignored [4] p. 65.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280417, 'entry', 200083, 200004, '12, 65', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286066, 200003, 200083, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200112, 200083, 1, 'Between numbers', NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280418, 'syntax_form', 200112, 200004, '12, 65', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200174, 200112, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -4192,6 +4263,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- >= (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200084, 200004, '>=', 4, 'REPLACE', 200035, 'Greater than or equal: only in the relation of IF...THEN.', 'Also between two strings.', 'Strings are compared in alphabetical order, trailing blanks ignored [4] p. 65.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280420, 'entry', 200084, 200004, '12, 65', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286067, 200003, 200084, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200114, 200084, 1, 'Between numbers', NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280421, 'syntax_form', 200114, 200004, '12, 65', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200178, 200114, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -4226,6 +4298,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- < (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200085, 200004, '<', 4, 'REPLACE', 200036, 'Less than: only in the relation of IF...THEN.', 'Also between two strings.', 'Strings are compared in alphabetical order, trailing blanks ignored [4] p. 65.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280423, 'entry', 200085, 200004, '12, 65', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286068, 200003, 200085, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200116, 200085, 1, 'Between numbers', NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280424, 'syntax_form', 200116, 200004, '12, 65', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200182, 200116, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -4260,6 +4333,7 @@ INSERT INTO example (entry_id, form_id, position, title, description, code, expe
 -- <= (OPERATOR)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, no_errors, usage_mode, evidence) VALUES (200086, 200004, '<=', 4, 'REPLACE', 200037, 'Less than or equal: only in the relation of IF...THEN.', 'Also between two strings.', 'Strings are compared in alphabetical order, trailing blanks ignored [4] p. 65.', 0, 'PROGRAM', 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280426, 'entry', 200086, 200004, '12, 65', NULL);
+INSERT INTO test_limit (id, machine_id, entry_id, ceiling, evidence, reason) VALUES (286069, 200003, 200086, 'MANUAL', 'INFERRED', 'DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the entry cannot be tested on it.');
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, returns_value, operator_class_id, evidence) VALUES (200118, 200086, 1, 'Between numbers', NULL, NULL, NULL, NULL, NULL, 1, 1, 1, NULL, 0, 6, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280427, 'syntax_form', 200118, 200004, '12, 65', NULL);
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200186, 200118, 'left', 'NONE', NULL, NULL, 'Left operand.', 'MANUAL');
@@ -4710,7 +4784,7 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000752, 200126, 2000751, 1, 'LITERAL', 0, NULL, ',');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, text) VALUES (2000753, 200126, 2000751, 2, 'LITERAL', 0, NULL, ';');
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200126, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_PRINT';
-INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200127, 200099, 2, 'Label and value', 'The separator is optional between a literal string and an expression only.', 'PRINT "TEXT" X', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
+INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, return_min_inclusive, return_max_inclusive, precedence, associativity, operator_class_id, evidence) VALUES (200127, 200099, 2, 'Label and value', 'The separator is optional between a literal string and an expression, and DTSS-Win also accepts two literals with none: `PRINT "A" "B"` prints AB (T671); `PRINT "A"+1` prints A 1 (T681).', 'PRINT "TEXT" X', NULL, NULL, NULL, 1, 1, NULL, NULL, NULL, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280502, 'syntax_form', 200127, 200002, '50', NULL);
 INSERT INTO syntax_difference (form_id, kind, description, evidence) VALUES (200127, 'EXAMPLE', 'The manual prints a worked example (`PRINT "TEXT" X`) instead of a general form; the rebuilt syntax names the parts of the statement. Same statement, no behaviour differs.', 'INFERRED');
 INSERT INTO parameter (id, form_id, name, conversion, error_code, missing_line, description, evidence) VALUES (200203, 200127, 'text', 'NONE', NULL, NULL, 'Literal string printed before the value.', 'MANUAL');
@@ -4720,9 +4794,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000756, 200127, 2000754, 2, 'PARAMETER', 0, NULL, 200203, 200024);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000757, 200127, 2000754, 3, 'PARAMETER', 0, NULL, 200204, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200127, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'IO_PRINT';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200099, NULL, NULL, 'TOO_MANY_LABELS', 'ADD', 'The labels of the program are too long altogether (from [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200099, NULL, NULL, 'TOO_MANY_LABELS', 'ADD', 'The labels of the program are too long altogether (from [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280503, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200099, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200099, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280504, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200099, 200126, 1, 'Items on a card', 'A comma moves the second number to the next zone of 15 columns.', '10 PRINT 1, 2
 20 END', ' 1             2', 0, 'INFERRED');
@@ -5037,11 +5111,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000866, 200141, 2000865, 1, 'KEYWORD', 0, NULL, 200008);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000867, 200141, 2000865, 2, 'PARAMETER', 0, NULL, 200234, 200002);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200141, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_GOTO';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200106, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200106, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280530, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200106, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number has the wrong form or more than five digits (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200106, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number has the wrong form or more than five digits (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280531, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200106, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line does not exist ([1] p. 19).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200106, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line does not exist ([1] p. 19).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280532, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200106, 200141, 1, 'Back to an earlier line', 'In card form: The program stops when the data are used up; the compiler of February 1965 also prints OUT OF DATA IN 10.', '10 READ X
 20 PRINT X, X↑2
@@ -5065,11 +5139,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000871, 200142, 2000868, 3, 'KEYWORD', 0, NULL, 200010);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000872, 200142, 2000868, 4, 'PARAMETER', 0, NULL, 200236, 200002);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200142, id, 'PARTIAL', 'Only a jump, no ELSE', 'MANUAL' FROM action WHERE code = 'FLOW_IF';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200107, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The IF...THEN is not written in its form ([1] p. 19).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200107, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The IF...THEN is not written in its form ([1] p. 19).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280536, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200107, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number after THEN has the wrong form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200107, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number after THEN has the wrong form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280537, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200107, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line after THEN does not exist ([1] p. 19).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200107, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line after THEN does not exist ([1] p. 19).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280538, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200107, 200142, 1, 'Largest value of the sine', 'In card form: Looks for the largest sine by keeping the larger value found at each step of the loop.', '10 LET X0 = 0
 20 LET M = SIN(0)
@@ -5102,11 +5176,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000874, 200143, 2000873, 1, 'KEYWORD', 0, NULL, 200015);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000875, 200143, 2000873, 2, 'PARAMETER', 0, NULL, 200237, 200002);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200143, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_GOSUB';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200108, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200108, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280541, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200108, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number has the wrong form or more than five digits (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200108, NULL, NULL, 'ILLEGAL_LINE_NUMBER', 'ADD', 'The line number has the wrong form or more than five digits (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280542, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200108, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line does not exist (compiler listing [7]).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200108, NULL, NULL, 'UNDEFINED_NUMBER', 'ADD', 'The line does not exist (compiler listing [7]).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280543, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200108, 200143, 1, 'Call a subroutine', 'In card form: STOP comes with the 2nd edition: in the 1st write `40 GO TO 120`.', '10 LET X = 3
 20 GOSUB 100
@@ -5142,7 +5216,7 @@ INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALU
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (2000876, 200144, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000877, 200144, 2000876, 1, 'KEYWORD', 0, NULL, 200016);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200144, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_RETURN';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200109, NULL, NULL, 'ILLEGAL_RETURN', 'ADD', 'RETURN before any GOSUB (from [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200109, NULL, NULL, 'ILLEGAL_RETURN', 'ADD', 'RETURN before any GOSUB (from [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280546, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200109, 200144, 1, 'Two calls', 'In card form: The same subroutine is called twice; each RETURN goes back to the line after its own GOSUB.', '10 GOSUB 100
 20 GOSUB 100
@@ -5255,11 +5329,11 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000898, 200147, 2000897, 1, 'KEYWORD', 0, NULL, 200006);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000899, 200147, 2000897, 2, 'PARAMETER', 0, NULL, 200244, 200005);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200147, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_FOR';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200112, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The FOR is not written in its form ([1] p. 19, [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200112, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The FOR is not written in its form ([1] p. 19, [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280553, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200112, NULL, NULL, 'TOO_MANY_LOOPS', 'ADD', 'More than 26 FOR statements (from [2]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200112, NULL, NULL, 'TOO_MANY_LOOPS', 'ADD', 'More than 26 FOR statements (from [2]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280554, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200112, NULL, NULL, 'FOR_WITHOUT_NEXT', 'ADD', 'No NEXT closes the loop (from [2]).', 1, 3, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200112, NULL, NULL, 'FOR_WITHOUT_NEXT', 'ADD', 'No NEXT closes the loop (from [2]).', 0, 3, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280555, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200112, 200147, 1, 'A loop run zero times', 'In card form: The loop body never runs; afterwards Z holds the first value minus the step, 1.', '10 FOR Z = 2 TO -2
 20 NEXT Z
@@ -5296,9 +5370,9 @@ INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meani
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id) VALUES (2000901, 200148, 2000900, 1, 'KEYWORD', 0, NULL, 200007);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, parameter_id, parameter_kind_id) VALUES (2000902, 200148, 2000900, 2, 'PARAMETER', 0, NULL, 200245, 200007);
 INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 200148, id, 'FULL', NULL, 'MANUAL' FROM action WHERE code = 'FLOW_NEXT';
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200113, NULL, NULL, 'NOT_MATCH_WITH_FOR', 'ADD', 'Another variable than the FOR''s, or loops crossed (from [2]).', 1, 1, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200113, NULL, NULL, 'NOT_MATCH_WITH_FOR', 'ADD', 'Another variable than the FOR''s, or loops crossed (from [2]).', 0, 1, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280558, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
-INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200113, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 1, 2, 'MANUAL');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (200113, NULL, NULL, 'INCORRECT_FORMAT', 'ADD', 'The statement is not written in its form (compiler listing [7]).', 0, 2, 'MANUAL');
 INSERT INTO fact_source (id, table_name, row_id, source_id, page, location) VALUES (280559, 'entry_error', last_insert_rowid(), 200002, NULL, NULL);
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (200113, 200148, 1, 'Table of exponentials', 'In card form: Prints a table of X and EXP(X) for X from 0 to 20.', '10 PRINT ''X'', ''EXP(X)''
 20 FOR X = 0 TO 20
@@ -5390,6 +5464,86 @@ INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT 279500 + ROW_
 INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT 279600 + ROW_NUMBER() OVER (ORDER BY id), 'key_code', id, 200016 FROM key_code WHERE id BETWEEN 200000 AND 299999 AND notes LIKE '%[16]%';
 INSERT INTO fact_source (id, table_name, row_id, source_id) SELECT 279700 + ROW_NUMBER() OVER (ORDER BY id), 'firmware', id, 200013 FROM firmware WHERE id BETWEEN 200000 AND 299999 AND notes LIKE '%[13]%';
 INSERT INTO fact_source (id, table_name, row_id, source_id, page) SELECT 278000 + ROW_NUMBER() OVER (ORDER BY id), 'character_code', id, CASE WHEN id < 292000 THEN 200017 ELSE 200018 END, CASE WHEN id < 292000 THEN '5-6' ELSE '7' END FROM character_code WHERE id BETWEEN 291000 AND 292999 AND evidence = 'MANUAL' AND name IS NOT NULL;
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287001, id, 'SYNTAX', 'CONFIRMED', '2026-12-30', NULL, 'Cases T730-T740.' FROM entry WHERE layer_id = 200002 AND name = 'NEXT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287002, id, 'LIMITS', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200002 AND name = 'NEXT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287003, id, 'PARAMETER_TYPES', 'CONFIRMED', '2026-12-30', NULL, 'A literal, a number or no variable gives ILLEGAL VARIABLE; two variables or a formula give INCORRECT FORMAT.' FROM entry WHERE layer_id = 200002 AND name = 'NEXT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287004, id, 'VARIABLE_TYPES', 'CONFIRMED', '2026-12-30', NULL, 'The variable keeps the last value of the loop (T734).' FROM entry WHERE layer_id = 200002 AND name = 'NEXT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287005, id, 'RETURN_TYPE', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200002 AND name = 'NEXT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287006, id, 'ERRORS', 'CONFIRMED', '2026-12-30', NULL, 'NEXT before FOR gives NOT MATCHED WITH FOR (T730).' FROM entry WHERE layer_id = 200002 AND name = 'NEXT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287007, id, 'EFFECT', 'CONFIRMED', '2026-12-30', NULL, 'Cases T731-T740.' FROM entry WHERE layer_id = 200002 AND name = 'NEXT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287008, id, 'VERSION_DIFFERENCES', 'NOT_COVERED', '2026-12-30', NULL, 'Only the compiler of February 1965 was run.' FROM entry WHERE layer_id = 200002 AND name = 'NEXT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287009, id, 'SYNTAX', 'CONFIRMED', '2026-12-30', NULL, 'Cases T766-T773: empty fields and leading or trailing commas accepted.' FROM entry WHERE layer_id = 200002 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287010, id, 'LIMITS', 'CONFIRMED', '2026-12-30', NULL, 'Cases T779-T782: 16-digit constants loop, 17 digits ILLEGAL CONSTANT; 64 values.' FROM entry WHERE layer_id = 200002 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287011, id, 'PARAMETER_TYPES', 'CONFIRMED', '2026-12-30', NULL, 'A label or a formula loops on OVERFLOW IN 0 (T771, T773); DATA A reads 0 (T772).' FROM entry WHERE layer_id = 200002 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287012, id, 'VARIABLE_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200002 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287013, id, 'RETURN_TYPE', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200002 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287014, id, 'ERRORS', 'CONFIRMED', '2026-12-30', NULL, 'No DATA value gives NO DATA at READ (T766); DATA after END is ignored (T783).' FROM entry WHERE layer_id = 200002 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287015, id, 'EFFECT', 'CONFIRMED', '2026-12-30', NULL, 'Cases T767-T770.' FROM entry WHERE layer_id = 200002 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287016, id, 'VERSION_DIFFERENCES', 'NOT_COVERED', '2026-12-30', NULL, 'Only the compiler of February 1965 was run.' FROM entry WHERE layer_id = 200002 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287017, id, 'SYNTAX', 'CONFIRMED', '2026-12-30', NULL, 'STOP 1 and STOP, are accepted and the argument is ignored (T816, T817).' FROM entry WHERE layer_id = 200002 AND name = 'STOP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287018, id, 'LIMITS', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200002 AND name = 'STOP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287019, id, 'PARAMETER_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200002 AND name = 'STOP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287020, id, 'VARIABLE_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200002 AND name = 'STOP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287021, id, 'RETURN_TYPE', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200002 AND name = 'STOP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287022, id, 'ERRORS', 'CONFIRMED', '2026-12-30', NULL, 'A program with STOP and no END prints a series of ILLEGAL NUMBER lines (T819).' FROM entry WHERE layer_id = 200002 AND name = 'STOP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287023, id, 'EFFECT', 'CONFIRMED', '2026-12-30', NULL, 'Cases T815-T819.' FROM entry WHERE layer_id = 200002 AND name = 'STOP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287024, id, 'VERSION_DIFFERENCES', 'NOT_COVERED', '2026-12-30', NULL, 'Only the compiler of February 1965 was run.' FROM entry WHERE layer_id = 200002 AND name = 'STOP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287025, id, 'SYNTAX', 'CORRECTED', '2026-12-30', NULL, 'The label form also accepts two literals with no separator (T671) and a literal plus a formula (T681); the description of the form says so now.' FROM entry WHERE layer_id = 200002 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287026, id, 'LIMITS', 'CONFIRMED', '2026-12-30', NULL, 'Five zones per line (T686, T687); a label of 100 characters is garbled at characters 83-84 (known).' FROM entry WHERE layer_id = 200002 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287027, id, 'PARAMETER_TYPES', 'CONFIRMED', '2026-12-30', NULL, 'A$, 1+"A", (1,2) and A B give ILLEGAL FORMULA; blanks inside a number are ignored (T669).' FROM entry WHERE layer_id = 200002 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287028, id, 'VARIABLE_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200002 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287029, id, 'RETURN_TYPE', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200002 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287030, id, 'ERRORS', 'CONFIRMED', '2026-12-30', NULL, 'An unclosed label gives INCORRECT FORMAT.' FROM entry WHERE layer_id = 200002 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287031, id, 'EFFECT', 'CONFIRMED', '2026-12-30', NULL, 'Cases T669-T687: leading and double commas accepted (T676, T677), a trailing comma or semicolon keeps the line (T674, T675).' FROM entry WHERE layer_id = 200002 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287032, id, 'VERSION_DIFFERENCES', 'NOT_COVERED', '2026-12-30', NULL, 'Only the compiler of February 1965 was run.' FROM entry WHERE layer_id = 200002 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287033, id, 'SYNTAX', 'CONFIRMED', '2026-12-30', NULL, 'Cases T995-T1013: a trailing comma is accepted, two targets with no comma give INCORRECT FORMAT.' FROM entry WHERE layer_id = 200003 AND name = 'INPUT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287034, id, 'LIMITS', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'INPUT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287035, id, 'PARAMETER_TYPES', 'CONFIRMED', '2026-12-30', NULL, 'INPUT A$ gives INCORRECT FORMAT, then ILLEGAL FORMULA.' FROM entry WHERE layer_id = 200003 AND name = 'INPUT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287036, id, 'VARIABLE_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'INPUT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287037, id, 'RETURN_TYPE', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'INPUT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287038, id, 'ERRORS', 'CONFIRMED', '2026-12-30', NULL, 'INPUT alone gives ILLEGAL VARIABLE; INPUT DATA NOT IN CORRECT FORMAT. RETYPE IT. for an empty answer or the wrong number of values (T998-T1002).' FROM entry WHERE layer_id = 200003 AND name = 'INPUT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287039, id, 'EFFECT', 'CONFIRMED', '2026-12-30', NULL, 'The prompt is `? ` (T995-T997).' FROM entry WHERE layer_id = 200003 AND name = 'INPUT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287040, id, 'VERSION_DIFFERENCES', 'NOT_COVERED', '2026-12-30', NULL, 'Only the compiler of February 1965 was run.' FROM entry WHERE layer_id = 200003 AND name = 'INPUT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287041, id, 'SYNTAX', 'CONFIRMED', '2026-12-30', NULL, 'SQR (1) with a space is accepted.' FROM entry WHERE layer_id = 200003 AND name = 'SQR' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287042, id, 'LIMITS', 'CONFIRMED', '2026-12-30', NULL, 'SQR(1E-39) prints 3.16228 E-20.' FROM entry WHERE layer_id = 200003 AND name = 'SQR' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287043, id, 'PARAMETER_TYPES', 'CONFIRMED', '2026-12-30', NULL, 'Every malformed call gives ILLEGAL FORMULA IN n.' FROM entry WHERE layer_id = 200003 AND name = 'SQR' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287044, id, 'VARIABLE_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'SQR' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287045, id, 'RETURN_TYPE', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'SQR' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287046, id, 'ERRORS', 'CONFIRMED', '2026-12-30', NULL, 'SQR(-1) prints SQUARE ROOT OF NEGATIVE NUMBER IN n (the manual [3] words it with A) and goes on with the root of the absolute value.' FROM entry WHERE layer_id = 200003 AND name = 'SQR' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287047, id, 'EFFECT', 'CONFIRMED', '2026-12-30', NULL, 'Root of the absolute value.' FROM entry WHERE layer_id = 200003 AND name = 'SQR' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287048, id, 'VERSION_DIFFERENCES', 'NOT_COVERED', '2026-12-30', NULL, 'Only the compiler of February 1965 was run.' FROM entry WHERE layer_id = 200003 AND name = 'SQR' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287049, id, 'SYNTAX', 'CONFIRMED', '2026-12-30', NULL, 'EXP (1) with a space is accepted.' FROM entry WHERE layer_id = 200003 AND name = 'EXP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287050, id, 'LIMITS', 'CONFIRMED', '2026-12-30', NULL, 'EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38; EXP(176.7) is 5.49332 E 76 and EXP(176.8) to EXP(177.4) print small wrong numbers (.524306 to .955348; T1123, T1130), EXP(177.5) to EXP(178) print 0; EXP(-169) = 4.02006 E-74, EXP(-170) prints 0.00000 E-74, below -169.5 a bare 0. (T1131): observations, no EXP TOO LARGE message was seen.' FROM entry WHERE layer_id = 200003 AND name = 'EXP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287051, id, 'PARAMETER_TYPES', 'CONFIRMED', '2026-12-30', NULL, 'Malformed calls give ILLEGAL FORMULA.' FROM entry WHERE layer_id = 200003 AND name = 'EXP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287052, id, 'VARIABLE_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'EXP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287053, id, 'RETURN_TYPE', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'EXP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287054, id, 'ERRORS', 'NOT_COVERED', '2026-12-30', NULL, 'EXP TOO LARGE (from [3]) was not seen on DTSS-Win.' FROM entry WHERE layer_id = 200003 AND name = 'EXP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287055, id, 'EFFECT', 'CONFIRMED', '2026-12-30', NULL, 'Values of the battery agree.' FROM entry WHERE layer_id = 200003 AND name = 'EXP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287056, id, 'VERSION_DIFFERENCES', 'NOT_COVERED', '2026-12-30', NULL, 'Only the compiler of February 1965 was run.' FROM entry WHERE layer_id = 200003 AND name = 'EXP' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287057, id, 'SYNTAX', 'CONFIRMED', '2026-12-30', NULL, 'RETURN 20 and RETURN, are accepted silently (T810, T811).' FROM entry WHERE layer_id = 200003 AND name = 'RETURN' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287058, id, 'LIMITS', 'CONFIRMED', '2026-12-30', NULL, 'A GOSUB to its own line gives GOSUBS NESTED TOO DEEPLY IN 10 (T807).' FROM entry WHERE layer_id = 200003 AND name = 'RETURN' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287059, id, 'PARAMETER_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'RETURN' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287060, id, 'VARIABLE_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'RETURN' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287061, id, 'RETURN_TYPE', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'RETURN' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287062, id, 'ERRORS', 'CONFIRMED', '2026-12-30', NULL, 'RETURN first gives RETURN BEFORE GOSUB IN 10 (T809, T814).' FROM entry WHERE layer_id = 200003 AND name = 'RETURN' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287063, id, 'EFFECT', 'CONFIRMED', '2026-12-30', NULL, 'Cases T793-T814.' FROM entry WHERE layer_id = 200003 AND name = 'RETURN' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287064, id, 'VERSION_DIFFERENCES', 'NOT_COVERED', '2026-12-30', NULL, 'Only the compiler of February 1965 was run.' FROM entry WHERE layer_id = 200003 AND name = 'RETURN' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287065, id, 'SYNTAX', 'CORRECTED', '2026-12-30', NULL, 'As in the 2nd edition: two literals with no separator are accepted (T671); the description of the form says so now.' FROM entry WHERE layer_id = 200003 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287066, id, 'LIMITS', 'CONFIRMED', '2026-12-30', NULL, 'Five zones per line (T686, T687).' FROM entry WHERE layer_id = 200003 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287067, id, 'PARAMETER_TYPES', 'CONFIRMED', '2026-12-30', NULL, '1+"A", A$ and (1,2) give ILLEGAL FORMULA.' FROM entry WHERE layer_id = 200003 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287068, id, 'VARIABLE_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287069, id, 'RETURN_TYPE', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287070, id, 'ERRORS', 'CONFIRMED', '2026-12-30', NULL, 'An unclosed label gives INCORRECT FORMAT.' FROM entry WHERE layer_id = 200003 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287071, id, 'EFFECT', 'CONFIRMED', '2026-12-30', NULL, 'Cases T669-T687.' FROM entry WHERE layer_id = 200003 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287072, id, 'VERSION_DIFFERENCES', 'NOT_COVERED', '2026-12-30', NULL, 'Only the compiler of February 1965 was run.' FROM entry WHERE layer_id = 200003 AND name = 'PRINT' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287073, id, 'SYNTAX', 'CONFIRMED', '2026-12-30', NULL, 'Cases T766-T773.' FROM entry WHERE layer_id = 200003 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287074, id, 'LIMITS', 'CONFIRMED', '2026-12-30', NULL, '64 values run, 65 give NO END INSTRUCTION; 17-digit constants ILLEGAL CONSTANT (T779-T782).' FROM entry WHERE layer_id = 200003 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287075, id, 'PARAMETER_TYPES', 'CONFIRMED', '2026-12-30', NULL, 'A label or a formula loops on OVERFLOW IN 0 (T771, T773).' FROM entry WHERE layer_id = 200003 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287076, id, 'VARIABLE_TYPES', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287077, id, 'RETURN_TYPE', 'NOT_COVERED', '2026-12-30', NULL, 'No case of the battery covers it.' FROM entry WHERE layer_id = 200003 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287078, id, 'ERRORS', 'CONFIRMED', '2026-12-30', NULL, 'NO DATA at READ (T766); DATA after END is ignored (T783).' FROM entry WHERE layer_id = 200003 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287079, id, 'EFFECT', 'CONFIRMED', '2026-12-30', NULL, 'Cases T767-T770.' FROM entry WHERE layer_id = 200003 AND name = 'DATA' AND operation != 'REMOVE';
+INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) SELECT 287080, id, 'VERSION_DIFFERENCES', 'NOT_COVERED', '2026-12-30', NULL, 'Only the compiler of February 1965 was run.' FROM entry WHERE layer_id = 200003 AND name = 'DATA' AND operation != 'REMOVE';
 -- AFTER_LINEAGE
 INSERT INTO layer_party (layer_id, party_id, role, position) SELECT 200001, id, 'DEVELOPER', 1 FROM party WHERE code = 'P_JOHN_G_KEMENY';
 INSERT INTO layer_party (layer_id, party_id, role, position) SELECT 200001, id, 'DEVELOPER', 2 FROM party WHERE code = 'P_THOMAS_E_KURTZ';

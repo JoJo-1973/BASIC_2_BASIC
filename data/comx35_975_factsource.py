@@ -43,7 +43,10 @@ out.append("INSERT OR IGNORE INTO fact_source (id, table_name, row_id, source_id
            "FROM keyword t WHERE t.layer_id = 590001 AND t.evidence = 'MANUAL' AND t.id BETWEEN 500000 AND 599999;")
 out.append("INSERT OR IGNORE INTO fact_source (id, table_name, row_id, source_id, page, location) SELECT 595500 + ROW_NUMBER() OVER (ORDER BY t.id), 'error', t.id, 590002, '4', NULL "
            "FROM error t WHERE t.layer_id = 590001 AND t.evidence = 'MANUAL' AND t.id BETWEEN 500000 AND 599999;")
-FWSRC = {530001: 530101, 540001: 580003, 540002: 540101, 540003: 540102, 540007: 570003, 540009: 530103, 540011: 570003}
+# Keywords of the V1.04 ROM (BAUD) and of the box ROM (CARD): the word table of the ROM image; MANUAL since the ceiling of the table keyword is MANUAL (2026-12-30).
+out.append("INSERT OR IGNORE INTO fact_source (id, table_name, row_id, source_id) SELECT 596200, 'keyword', t.id, 510101 FROM keyword t WHERE t.id = 510010 AND t.evidence = 'MANUAL';")
+out.append("INSERT OR IGNORE INTO fact_source (id, table_name, row_id, source_id) SELECT 596201, 'keyword', t.id, 570003 FROM keyword t WHERE t.id = 570010 AND t.evidence = 'MANUAL';")
+FWSRC = {530001: 530101, 540001: 580003, 540002: 540101, 540003: 540102, 540007: 570003, 540009: 530103, 540011: 570003, 530002: 530102, 540008: 530103}
 for k, (fw, src) in enumerate(FWSRC.items()):
     out.append("INSERT OR IGNORE INTO fact_source (id, table_name, row_id, source_id) SELECT %d, 'firmware', f.id, %d FROM firmware f WHERE f.id = %d AND f.evidence = 'MANUAL';" % (596000 + k, src, fw))
 out.append("INSERT OR IGNORE INTO fact_source (id, table_name, row_id, source_id, page, location) SELECT 596100 + ROW_NUMBER() OVER (ORDER BY t.id), 'color', t.id, 500005, NULL, 'Tab. 5' "

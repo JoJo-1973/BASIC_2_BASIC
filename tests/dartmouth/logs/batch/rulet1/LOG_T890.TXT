@@ -1,0 +1,12 @@
+OLD T890
+RUN
+
+
+T890    03:08   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

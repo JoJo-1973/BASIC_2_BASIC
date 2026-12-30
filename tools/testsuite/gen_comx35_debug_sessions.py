@@ -12,15 +12,23 @@ SESSIONS = {
     "D02": ["CARD S4", SP + "POKE(@D320,65)"],
     "D03": ["CARD S4", SP + "0"],
     "D04": ["GOTO 999"],
+    "D07": [],   # 29/12/2026: PC and the last 256 instructions while DOS CAT waits for the key after the 16th entry (key_input address for the suite); base: the XML of case C3079 (box with the disks)
+    "D08": [],   # 29/12/2026: the same for the menu of USB MON; base: the XML of case C3121 (Superboard preset)
+    "D09": [],   # 29/12/2026: the same for the menu of USB DMON; base: the XML of case C3121
+    "D06": ["CARD P1"],   # 29/12/2026: R8 at CALL (@C040) (open question R8 of comx35-open.md; breakpoint 2C06 = GHI R8 of the CALL handler): the keys are typed by hand (-Hand)
     "D05": ["DOS"],   # 26/12/2026: the ports during DOS on the box (request of Emulatori 2026-12-26-1100): from the key to ERR CODE 126
     # K01/K02 (25/12/2026): not debugger sessions; the key file types a KEY loop, then the user presses keys by hand (no -Hand). K01 core 40 columns, K02 with the 80-column board.
     "K01": ["NEW", "10 K=KEY:IF K=0 THEN GOTO 10", "20 PRINT K", "30 GOTO 10", "RUN"],
     "K02": ["CARD S4"] + [SP + l for l in ["NEW", "10 K=KEY:IF K=0 THEN GOTO 10", "20 PRINT K", "30 GOTO 10", "RUN"]],
 }
 xml = open(SRC, encoding="utf-8").read()
+BOX = os.path.join(ROOT, "tests", "comx35", "paste", "box", "B37-redo")
+OTHER = {"D07": ("b2b_C3079.xml", "C3079"), "D08": ("b2b_C3121.xml", "C3121"), "D09": ("b2b_C3121.xml", "C3121")}   # sessions with another base XML (file of the exported block, id to replace)
 os.makedirs(OUT, exist_ok=True)
 for sid, lines in SESSIONS.items():
     x = xml.replace("C1246", sid)
+    if sid in OTHER:
+        x = open(os.path.join(BOX, OTHER[sid][0]), encoding="utf-8", newline="").read().replace(OTHER[sid][1], sid)
     open(os.path.join(OUT, f"b2b_{sid}.xml"), "w", encoding="utf-8", newline="").write(x)
     # hand variant: no <keyfile> block, the keys are typed by the user in the Emma window (Emma cannot be paused before the first key is fed)
     open(os.path.join(OUT, f"b2b_{sid}_hand.xml"), "w", encoding="utf-8", newline="").write(re.sub(r"\s*<keyfile>.*?</keyfile>", "", x, flags=re.S))

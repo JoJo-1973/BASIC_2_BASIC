@@ -1,0 +1,12 @@
+old t180
+run
+
+
+T180    00:12   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+

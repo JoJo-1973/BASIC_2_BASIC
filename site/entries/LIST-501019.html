@@ -6,8 +6,8 @@
 <title>LIST · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798539537">
-<script src="../static/theme.js?v=1798539537"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798672471">
+<script src="../static/theme.js?v=1798672471"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -152,8 +152,7 @@
 
 <h2>Equivalents in other dialects</h2>
 <h3 class="eq-form">Whole program</h3>  <div class="action">
-    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program
-</p>
+    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></p>
     <table class="eq-table">
       <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
       <tbody>
@@ -213,8 +212,7 @@
     </table>
   </div>
 <h3 class="eq-form">From a line</h3>  <div class="action">
-    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program
-</p>
+    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></p>
     <table class="eq-table">
       <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
       <tbody>
@@ -274,8 +272,7 @@
     </table>
   </div>
 <h3 class="eq-form">Between two lines</h3>  <div class="action">
-    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program
-</p>
+    <p><a href="../actions.html#PROG_LIST" class="action-code">PROG_LIST</a> List the program <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></p>
     <table class="eq-table">
       <thead><tr><th>Equivalent</th><th>Dialects</th></tr></thead>
       <tbody>
@@ -372,7 +369,7 @@
 <h2>Notes</h2>
 <ol class="form-notes"><li>A first line that does not exist starts the listing at the next existing line. Line numbers: 0, 1 and 65534 are accepted and run; 65536 wraps to line 0; -1 gives error 27 and nothing is stored; 1.5 resets the machine (the COMX logo and copyright screen appear); line 65535 fills the screen with dotted garbage and the machine hangs when it is listed or reached by GOTO (on Emma 02). <code>GOTO 0</code> with no line 0 gives error 46 (on Emma 02).</li></ol>
 <h2>Examples</h2>
-<h3 class="ex-form">Whole program</h3><p><span class="tag warning">no example</span></p><h3 class="ex-form">From a line</h3><figure class="example">
+<h3 class="ex-form">Whole program</h3><figure class="example">
   <h4>List the whole program <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing">10 <b class="kw">PRINT</b> &quot;A&quot;
@@ -381,14 +378,7 @@
 <pre class="dialogue"><code class="typed">RUN</code>
 <samp class="answer">The two program lines.</samp></pre><figcaption>List the whole program.</figcaption>
 </figure>
-<h3 class="ex-form">Between two lines</h3><figure class="example">
-  <h4>List a range <span class="tag warning">to verify</span></h4>
-  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
-  <pre class="listing"><b class="kw">LIST</b> 10,30</pre>
-<pre class="dialogue"><code class="typed">LIST 10,30</code>
-<samp class="answer">no output (no program), READY Case C1405.</samp></pre><figcaption>Lists the lines from 10 to 30.</figcaption>
-</figure>
-<figure class="example">
+<h3 class="ex-form">From a line</h3><figure class="example">
   <h4>List from line 20 <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
   <pre class="listing">10 <b class="kw">PRINT</b> &quot;A&quot;
@@ -396,6 +386,13 @@
 <b class="kw">LIST</b> 20</pre>
 <pre class="dialogue"><code class="typed">RUN</code>
 <samp class="answer">Line 20 only.</samp></pre><figcaption>List from line 20.</figcaption>
+</figure>
+<h3 class="ex-form">Between two lines</h3><figure class="example">
+  <h4>List a range <span class="tag warning">to verify</span></h4>
+  <p class="works-in"><small>Works in: all the dialects of the entry</small></p>
+  <pre class="listing"><b class="kw">LIST</b> 10,30</pre>
+<pre class="dialogue"><code class="typed">LIST 10,30</code>
+<samp class="answer">no output (no program), READY Case C1405.</samp></pre><figcaption>Lists the lines from 10 to 30.</figcaption>
 </figure>
 
 
@@ -438,11 +435,11 @@
 </nav>
 
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798539537"></script>
-<script src="../static/evidence.js?v=1798539537"></script>
-<script src="../static/search_index.js?v=1798539537"></script>
-<script src="../static/search.js?v=1798539537"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a> · <a href="../progress.html">Progress</a></footer>
+<script src="../static/evidence_defs.js?v=1798672471"></script>
+<script src="../static/evidence.js?v=1798672471"></script>
+<script src="../static/search_index.js?v=1798672471"></script>
+<script src="../static/search.js?v=1798672471"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

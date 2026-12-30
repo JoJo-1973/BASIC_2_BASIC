@@ -1,0 +1,12 @@
+OLD T690
+RUN
+
+
+T690    02:15   DEC 30, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

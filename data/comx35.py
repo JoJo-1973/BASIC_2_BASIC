@@ -35,7 +35,7 @@ PERIPHERALS = [  # kind, name, provided, notes
     ("OTHER", "RAM card", "EXPANSION", "Bank-switched RAM card of the expansion box."),
 ]
 MACHINES = [
-    dict(id=COMX35, code="COMX35", name="COMX-35", manufacturer="COMX World Operations", year=1983,
+    dict(id=COMX35, test_means="EMULATOR", code="COMX35", name="COMX-35", manufacturer="COMX World Operations", year=1983,
          char_encoding="PROPRIETARY", cpu="RCA CDP1802",
          video_kind="TERMINAL_COLOR", video_graphics="TEXT_ONLY", video_provided="NATIVE", sound_kind="NATIVE",
          notes="One machine for the PAL and NTSC versions (the difference is a note: the NTSC machine uses 8 glyph rows "
@@ -257,7 +257,7 @@ INTERNAL_TOKENS = [   # hex, name, role, payload, notes
 INTERNAL_ID = {t[0]: ID + 550 + n for n, t in enumerate(INTERNAL_TOKENS, start=1)}
 # Marks of the numeric constants inside a numeric expression (parameter_kind_base_mark on NUM_EXPR, radix 10 unmarked).
 BASE_MARKS = [   # mark, radix, end_mark, value_bits, internal token, error, notes
-    ("#", 16, None, 8, "E2", None, "Manual 5.2-5.3: #F8. Exactly 2 digits: #F and #0 give error 27, #FF is 255, #100 prints 16 and then gives error 30, #G gives error 14 (TESTED on the Emma 02, V1.00 and V1.04). Letter case not tested."),
+    ("#", 16, None, 8, "E2", None, "[2] sec. 5.2-5.3: #F8. Exactly 2 digits: #F and #0 give error 27, #FF is 255, #100 prints 16 and then gives error 30, #G gives error 14 (TESTED on the Emma 02, V1.00 and V1.04). Letter case not tested."),
     ("@", 16, None, 16, "D0", None, "Manual: @1F3, @1F23. Exactly 4 digits: @1F3 gives error 27, @FFFF is 65535, @10000 prints 4096 and then gives error 30 (TESTED on the Emma 02, V1.00 and V1.04). Letter case not tested."),
     ("\\", 2, "\\", 8, "E6", "E38", "Manual: \\10011010\\. Exactly 8 digits: any other count gives error 38 (TESTED on the Emma 02, V1.00 and V1.04)."),
 ]
@@ -1029,7 +1029,7 @@ ENTRIES += [
       "Plays a note until replaced: note 1-7 (DO to TI; 0 = off), octave 1-8, amplitude 0-15. MUSIC (0,0,0) stops it.",
       [F(S(K("MUSIC"), *paren(P("note", "NUM_EXPR", att=True), P("octave", "NUM_EXPR"), P("amplitude", "NUM_EXPR"))),
          par=dict(note=dict(descr="Note 1-7, 0 = off.", error="E72"), octave=dict(descr="Octave 1-8."),
-                  amplitude=dict(descr="Amplitude 0-15 (one program text of the manual says 0-9).")),
+                  amplitude=dict(descr="Amplitude 0-15; one program text of the manual says 0-9.")),
          orig="MUSIC (X, Y, Z)")], errors=[EE(72, "The number of arguments must be 3.", par="note")], usage=None),
     E("TONE", "STATEMENT", "Plays a continuous tone: frequency step (128 steps), octave 1-8, amplitude.",
       [F(S(K("TONE"), *paren(P("frequency", "NUM_EXPR", att=True), P("octave", "NUM_EXPR"), P("amplitude", "NUM_EXPR"))),
@@ -1694,8 +1694,8 @@ VARIABLE_LAYOUT = [
      "A string is chosen by a numeric index (maximum 255); `A$` has index 0. Record format as for simple strings with the index in the second byte (INFERRED, not dumped).", "INFERRED"),
 ]
 
-CPU_CLOCK_NTSC = 2835000   # Hz, CDP1869 datasheet Table 1 and Technical Manual
-CPU_CLOCK_PAL = 2813000    # Hz, PAL machine (Technical Manual)
+CPU_CLOCK_NTSC = 2835000   # Hz, nominal: CDP1869 datasheet Table 1 (CPUCLK = 2.835 MHz = DOT 5.67 MHz / 2) and Technical Manual p. 3
+CPU_CLOCK_PAL = 2813000    # Hz, nominal: datasheet (CPUCLK 2.813 MHz PAL = DOT 5.626 MHz / 2) and Technical Manual p. 3; the colour crystals do not enter
 NOTE_NAMES = {1: "C", 2: "D", 3: "E", 4: "F", 5: "G", 6: "A", 7: "B"}
 MUSIC_DIVISOR = {1: 0x56, 2: 0x4C, 3: 0x45, 4: 0x40, 5: 0x39, 6: 0x33, 7: 0x2E}   # ROM $0B4D-$0B53
 
@@ -2042,7 +2042,8 @@ def generate():
     for area, nm, kind, addr, size, fixed, pto, nt, ev in MEMORY_POINTERS:
         w(row("memory_pointer", dict(layer_id=L_CORE, area=area, name=nm, kind=kind, address=addr, size=size,
                                      byte_order="BIG" if addr else None, fixed_value=fixed, points_to=pto, variable_kind_id=None,
-                                     notes=nt, evidence=ev, operation="ADD", redefines_id=None)))
+                                     notes=nt, evidence="INFERRED" if ev == "TESTED" else ev,   # table STATIC: ceiling MANUAL; a value seen in a run has no document (2026-12-30)
+                                     operation="ADD", redefines_id=None)))
     for k, (nm, off, size, order, descr, ev) in enumerate(PROGRAM_LAYOUT, 1):
         w(row("program_layout_field", dict(layer_id=L_CORE, position=k, name=nm, offset=off, size=size, byte_order=order,
                                            description=descr, evidence=ev, operation="ADD", redefines_id=None)))
@@ -2065,14 +2066,21 @@ def generate():
                                        frequency_hz=None, frequency_pal_hz=round(CPU_CLOCK_PAL / _div, 2),
                                        frequency_ntsc_hz=round(CPU_CLOCK_NTSC / _div, 2),
                                        notes="MUSIC (%d, %d, amplitude): note %d, octave %d. ROM divisor $%02X (table at $0B4D, divisor = N + 1 of the CDP1869 OUT 4 byte), "
-                                             "tone range %d. Computed from the datasheet, not measured." % (note, octave, note, octave, MUSIC_DIVISOR[note], octave - 1),
+                                             "tone range %d. Computed from the datasheet [5] Table 1 with the nominal CPU clock, not measured." % (note, octave, note, octave, MUSIC_DIVISOR[note], octave - 1),
                                        operation="ADD", redefines_id=None)))
-    w(row("musical_note_rule", dict(layer_id=L_CORE, machine_id=COMX35,
+    w(row("musical_note_rule", dict(id=599950, layer_id=L_CORE, machine_id=COMX35, value_kind="PAIR", value_labels="note, octave",
+          clock_pal_hz=CPU_CLOCK_PAL, clock_ntsc_hz=CPU_CLOCK_NTSC, freq_expression="clock / (512 / 2 ** (o - 1) * tab(v) * 2)",
+          value_min=1, value_max=7, octave_min=1, octave_max=8, evidence="MANUAL", verified=0,
           formula="`MUSIC (n, o, a)` plays note n (1-7) in octave o (1-8). The CDP1869 divides its clock by the divisor of the note times the "
                   "octave factor: **f = clock / ((512 >> (o - 1)) x divisor(n) x 2)**, with the divisor taken from the ROM table at `$0B4D` "
                   "(`$56 $4C $45 $40 $39 $33 $2E` for n = 1 to 7; divisor = N + 1 of the CDP1869 OUT 4 byte). The clock is the processor clock "
                   "of the video standard: 2.835 MHz NTSC, 2.813 MHz PAL (the PAL machine is 0.8 % lower). Only the seven natural notes exist.",
-          notes="From the CDP1869 datasheet (Table 1) and the ROM; frequencies are computed, not measured.")))
+          notes="Tone input = CPUCLK / 512 down to / 4 by range, then divided by N + 1 and by 2 [5] p. 381; Tab. 1. The clock is the nominal CPU clock: 2.835 MHz NTSC and 2.813 MHz PAL, half of the DOT crystal of 5.67 and 5.626 MHz; the colour crystals are not involved. Divisors from the ROM table. Frequencies are computed, not measured.")))
+    w(_fact_source_row("musical_note_rule", "599950", 500005, "381", "Tab. 1"))
+    w(_fact_source_row("musical_note_rule", "599950", 500001, None, "@ $0B4D"))
+    for _pos in range(1, 8):
+        w(row("musical_note_divisor", dict(id=599950 + _pos, rule_id=599950, position=_pos, divisor=float(MUSIC_DIVISOR[_pos]), evidence="MANUAL", verified=0)))
+        w(_fact_source_row("musical_note_divisor", str(599950 + _pos), 500001, None, "@ $%04X" % (0x0B4D + _pos - 1)))
     for k, qtext in enumerate(OPEN_QUESTIONS, 1):
         w(row("open_question", dict(layer_id=L_CORE, machine_id=None, position=k, question=qtext, resolved=0, notes=None)))
     KEY_IDS = iter(range(599100, 599600))   # explicit ids of the core key rows (the key files use 599601-599899)
@@ -2093,7 +2101,7 @@ def generate():
                            hw_code=None, hw_x=None, hw_y=None, is_modifier=0,
                            notes="INFERRED from the keyboard drawing 7-001 of the Technical Manual [4] and the ROM input conversion table run on the internal emulator: the encoder gives the raw code 32 (hex 20) and the ROM converts it to the character 64, which KEY returns (IF KEY = 64). Not pressed on a machine.",
                            operation="ADD", redefines_id=None)))
-    KEY_EMU = {0x80: "TESTED in Emma: KEY returns 128 for CNTL + I. Not in the manual.",
+    KEY_EMU = {0x80: "TESTED in Emma: KEY returns 128 for [[CNTL]] + [[I]]. Not in the manual.",
                0x81: "TESTED in Emma: KEY returns 129 for CNTL + K. Not in the manual.",
                0x82: "TESTED in Emma: KEY returns 130 for CNTL + M. Not in the manual.",
                0x83: "TESTED in Emma: KEY returns 131 for CNTL + J. Not in the manual.",
@@ -2115,7 +2123,7 @@ def generate():
             ("MUSICAL_NOTES", "PARTIAL", "layer", "56 notes with PAL and NTSC frequencies computed from the datasheet and the ROM divisors (rule in musical_note_rule); not measured."),
             ("CONTROL_STRUCTURES", "PARTIAL", "layer", "FOR and GOSUB on the machine stack; field order not fully traced."),
             ("ERRORS", "COMPLETE", "layer", "Printed as ERR CODE n; errors 0-84 of the manual's appendix. No statement traps errors. INFERRED from the list of statements [2]."),
-            ("OPERATOR_PRECEDENCE", "COMPLETE", "layer", "Manual 5.3; relational operators INFERRED; AND/OR above them seen in Emma."),
+            ("OPERATOR_PRECEDENCE", "COMPLETE", "layer", "[2] sec. 5.3; relational operators INFERRED; AND/OR above them seen in Emma."),
             ("FIRMWARE_COMMANDS", "PARTIAL", "machine", "The commands of the card ROMs are listed (CARD and CALL routines of the printer, 80-column, disk, RAM and EPROM cards and the USB words of the Superboard). The monitors started by USB MON and USB DMON are menu programs operated with keys, so they have no command rows (see the notes of the two words)."),
             ("COLORS", "COMPLETE", "machine", "Eight hardware colours, palettes of COLOR and SCREEN, CTONE palettes and the CFC attribute."),
             ("GLYPHS", "COMPLETE", "machine", "Five glyph tables (40-column V1.00, V1.01-V1.03, V1.04; 80-column v1.0 and v1.1).")):
@@ -2200,7 +2208,7 @@ def generate():
             fid = counter["form"]
             form_ids[k] = fid
             w(row("syntax_form", dict(id=fid, entry_id=eid, position=k, title=f["title"], description=f["descr"],
-                                      original_syntax=f["orig"], source_id=None if e["name"] in NO_MANUAL else SRC_MAN2,
+                                      original_syntax=None if e["name"] in NO_MANUAL else f["orig"], source_id=None if e["name"] in NO_MANUAL else SRC_MAN2,
                                       page=None if e["name"] in NO_MANUAL else (f["page"] or e["page"] or MANUAL_PAGES.get(e["name"])),
                                       return_type_id=DATA_TYPE_ID[f["ret"][0]] if f["ret"] else None,
                                       return_min=f["ret"][1] if f["ret"] else None,
@@ -2227,7 +2235,7 @@ def generate():
             fk = x["form"] or 1
             w(row("entry_error", dict(entry_id=eid, form_id=form_ids[fk], parameter_id=par_by.get((fk, x["par"])),
                                       error_code=x["code"], operation="ADD", cause=x["cause"],
-                                      verified=1 if x["verified"] else 0, position=pos)))
+                                      verified=0, position=pos)))   # verified = 1 only through data/verified.csv (Organizzazione)
         for pos, x in enumerate(e["examples"], start=1):
             w(row("example", dict(entry_id=eid, form_id=form_ids[x["form"] or 1], machine_id=None, position=pos,
                                   title=x["title"], description=x["description"] or x["title"].rstrip(".") + ".", code=x["code"],

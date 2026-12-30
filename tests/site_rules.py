@@ -309,7 +309,7 @@ def check_titles():
         m = re.search(r"<h1[^>]*>(.*?)</h1>", path.read_text(encoding="utf-8"), re.S)
         if m:
             m = re.search(r"(.*)", re.sub(r'<span class="category".*?</span>', "", m.group(1), flags=re.S), re.S)      # the kind label (A25) is not part of the name
-            b = bad_title(re.sub(r"^Diagnostics ", "", re.sub(r"<small.*", "", m.group(1), flags=re.S)))
+            b = bad_title(re.sub(r"^(?:Diagnostics|Gaps) ", "", re.sub(r"<small.*", "", m.group(1), flags=re.S)))
             if b:
                 fail("M20", "dialects/" + path.name, "dialect title '%s': capital letter missing on %s" % (re.sub(r"<[^>]+>", "", m.group(1))[:60], ", ".join(b)))
 
@@ -356,12 +356,14 @@ def check_text_everywhere():
     for path in sorted(SITE.rglob("*.html")):
         text = path.read_text(encoding="utf-8")
         text = re.sub(r'<(?:span|a) class="ref"[^>]*>\[\d+\]<span class="ref-tip">.*?</span>(?:</span>|</a>)', " ", text, flags=re.S)
+        text = re.sub(r'<button[^>]*class="cc[^"]*"[^>]*>.*?</button>', " ", text, flags=re.S)          # the cells of the code grids show the character itself (a backtick, a bracket)
+        text = re.sub(r'<span class="ref"[^>]*>\[\d+\]</span>', " ", text)          # source chips of the panels (A54): the tip is in the title
         text = re.sub(r'<table class="small sources">.*?</table>', " ", text, flags=re.S)
         text = re.sub(r"<script.*?</script>|<style.*?</style>|<pre.*?</pre>|<code[^>]*>.*?</code>|<kbd[^>]*>.*?</kbd>|<[^>]+>", " ", text, flags=re.S)
         rel = str(path.relative_to(SITE))
         for rule, rx, msg in (("G6", r"\[\d{1,6}\]", "reference left as text"),
                               ("G7", r"\[\[[^\]]{1,24}\]\]", "key not turned into a key cap"),
-                              ("G7", r"`", "Markdown backtick left in the text"),
+                              ("G7", r"`[^`\s][^`]{0,40}`", "Markdown backtick left in the text"),          # a pair: a lone grave accent is a character of a grid (Apple-1 keyboard)
                               ("G10", r"\{\{[^{}]{1,80}\}\}", "answer {{...}} not turned into a mark")):
             ms = [m for m in re.finditer(rx, text)]
             if ms:
@@ -476,7 +478,7 @@ def check_syntax_section():
                 cells = re.findall(r"<td>(.*?)</td>", row, flags=re.S)
                 if len(cells) != 4:
                     continue
-                clean = [html_mod.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip() for c in cells]
+                clean = [html_mod.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r'<a class="ref"[^>]*>.*?</a>', "", c, flags=re.S)))).strip() for c in cells]     # the source chip [n] and its popup are not text of the description
                 name, typ, allowed, desc = clean
                 mn = re.search(r'<code class="par">([^<]*)</code>', cells[0])
                 name = html_mod.unescape(mn.group(1)).strip() if mn else name
@@ -488,7 +490,7 @@ def check_syntax_section():
                     fail("A8", rel, "parameter '%s' without type" % name)
                 if not allowed or "missing" in allowed:
                     fail("A8", rel, "parameter '%s' without allowed values" % name)
-                elif re.search(r"otherwise|error|ERR|truncat|rounded|\.\.|<=|>=", allowed):
+                elif re.search(r"otherwise|error|ERR|truncat|rounded|\.\.|<=|>=", re.sub(r"Only a comparison \([^)]*\)", "Only a comparison", allowed)):   # feature TRUTH_TEST (rule A49): its text is not a value list
                     fail("A8", rel, "allowed values of '%s' hold something else than values: '%s'" % (name, allowed[:60]))
                 if re.search(r"[\[(]-?[\d\u221e\u2212][^\]) ]*, ?-?[\d\u221e]", allowed):
                     fail("A8", rel, "allowed values of '%s' written as a mathematical interval: '%s' (use 0-9 or with the signs)" % (name, allowed[:60]))
@@ -558,9 +560,9 @@ def check_table_bar():
 def check_type_panels():
     """A30: the panels Data types, Variable types and Parameter types of the dialect page have the approved columns; the role Other
     and a type name of the dialect instead of a standard type do not appear as a column."""
-    want = {"types": ["Standard type", "Class", "Suffix", "Bits", "Range", "Mantissa", "Exponent", "Format", "Signed", "Notes"],
-            "variables": ["Standard type", "Form", "Role", "Name", "Maximum length", "Significant characters", "Examples", "Notes"],
-            "parameters": ["Parameter type", "Accepts", "Limits", "Notes"]}
+    want = {"types": ["Standard type", "Class", "Suffix", "Bits", "Range", "Mantissa", "Exponent", "Format", "Signed", "Notes", "Source"],
+            "variables": ["Standard type", "Form", "Role", "Name", "Maximum length", "Significant characters", "Examples", "Notes", "Ev."],
+            "parameters": ["Parameter type", "Accepts", "Limits", "Notes", "Ev."]}
     for path in sorted((SITE / "dialects").glob("*.html")):
         if path.name.endswith("-diagnostics.html"):
             continue
@@ -663,7 +665,7 @@ def check_character_panel():
         if sp:
             for tb in re.findall(r'<table class="control-codes special-screen">(.*?)</table>', sp.group(0), re.S):
                 head = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", tb, re.S)]
-                order = ["Code", "Mode", "Effect", "Set", "Attributes", "Printed by", "Notes"]
+                order = ["Code", "Name", "Mode", "Effect", "Set", "Attributes", "Printed by", "Notes", "Ev."]
                 if "Code" not in head or "Effect" not in head or head != [h for h in order if h in head]:
                     fail("A41", rel, "Special codes columns %s" % head)
                 codes, left = [], 0
@@ -686,7 +688,7 @@ def check_character_panel():
         if not m:
             continue
         head = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", m.group(0), re.S)]
-        order = ["Code", "Name", "Mode", "Action", "Typed as", "Notes", "Layer", "Ev."]
+        order = ["Code", "Name", "Short name", "Long name", "Mode", "Action", "Typed as", "Notes", "Layer", "Ev."]
         if "Code" not in head or "Action" not in head or head != [h for h in order if h in head]:
             fail("A39", rel, "Control codes columns %s" % head)
         codes, i = [], 0
@@ -725,7 +727,7 @@ def check_procedures_panel():
             fail("A32", rel, "Procedures without the index")
             continue
         head = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", idx.group(1), re.S)]
-        if head != ["Procedure", "On", "Steps", "Carries out"]:
+        if head != ["Procedure", "On", "Steps", "Carries out", "Ev."]:
             fail("A32", rel, "index columns %s" % head)
         rows = len(re.findall(r"<tr>", idx.group(1))) - 1
         blocks = len(re.findall(r'<div class="procedure" id="proc-', panel))
@@ -770,7 +772,7 @@ def check_editing_panel():
 
 
 def check_layers_panel():
-    """A33: the panel Layers of the dialect page is a table (Layer, Presence, Author, Year, Entries, Notes) from the topmost layer to the
+    """A33: the panel Layers of the dialect page is a table (Layer, Presence, Producer, Developers, Year, Entries, Notes) from the topmost layer to the
     core; the note of a layer is short (one sentence, up to 120 characters): a longer one is a data gap of the owner."""
     for path in sorted((SITE / "dialects").glob("*.html")):
         if path.name.endswith("-diagnostics.html"):
@@ -786,7 +788,7 @@ def check_layers_panel():
             fail("A33", rel, "Layers is not a table")
             continue
         cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", t.group(1), re.S)]
-        if cols != ["", "Layer", "Presence", "Author", "Year", "Entries", "Notes"]:
+        if cols != ["", "Layer", "Presence", "Producer", "Developers", "Year", "Entries", "Notes"]:
             fail("A33", rel, "layer columns %s" % cols)
         nums = [int(x) for x in re.findall(r'<td class="n">(\d+)</td>', t.group(1))]
         if nums != sorted(nums, reverse=True):
@@ -843,14 +845,15 @@ def check_operators_panel():
         panel = m.group(0)
         head = re.search(r"<thead>(.*?)</thead>", panel, re.S)
         cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
-        if cols != ["Precedence", "Class", "Operators", "Associativity"]:
+        if cols != ["Precedence", "Class", "Operators", "Associativity", "Source"]:
             fail("A35", rel, "operator columns %s" % cols)
         rows = re.findall(r"<tr[^>]*>(.*?)</tr>", re.search(r"<tbody>(.*?)</tbody>", panel, re.S).group(1), re.S)
         cells = [[html_mod.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)] for r in rows]
         seen = []
         for c in cells:
-            if len(c) != 4:
+            if len(c) not in (4, 5):
                 continue
+            c = c[:4]                              # the fifth cell is the Source (A70)
             if c[1] not in classes:
                 fail("A35", rel, "class of operators not in the vocabulary: %s" % c[1])
             seen.append(c)
@@ -1027,14 +1030,14 @@ def check_keywords_panel():
             continue
         if "abbreviations are key sequences" in panel:
             fail("A38", rel, "keywords: abbreviations that are key sequences (data gap: they belong to the keyboard codes)")
-        if "[[" in panel:
+        if "[[" in re.sub(r"data-\w+='[^']*'", "", panel):          # the popup data (JSON) holds nested lists
             fail("A38", rel, "keywords: unrendered key marks [[ ]]")
-        tb = re.search(r'<table class="keywords">(.*?)</table>', panel, re.S)
+        tb = re.search(r'<table class="keywords"[^>]*>(.*?)</table>', panel, re.S)
         head = re.search(r"<thead>(.*?)</thead>", tb.group(1), re.S) if tb else None
         cols = [html_mod.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", head.group(1), re.S)] if head else []
         if not cols or cols[0] != "Keyword" or "Used in" not in cols or not all(c.startswith("Token") or c in ("Keyword", "Abbreviation", "Typed as", "Used in", "Notes", "Layer") for c in cols):
             fail("A38", rel, "keywords columns %s" % cols)
-        rows = re.findall(r"<tr><td>.*?</tr>", tb.group(1), re.S) if tb else []
+        rows = re.findall(r"<tr(?: [^>]*)?><td>.*?</tr>", tb.group(1), re.S) if tb else []
         if int(note.group(1)) != len(rows):
             fail("A38", rel, "keywords count %s but %d rows" % (note.group(1), len(rows)))
         no_tok = sum(1 for r in rows if not re.search(r'<td class="tokens">[^<]*(<code>|<span class="gap">no token)', r) or all('no token' in c for c in re.findall(r'<td class="tokens">(.*?)</td>', r, re.S)))
@@ -1150,7 +1153,9 @@ def check_dialect_header():
                 fail("A25", rel, "the notes of the dialect are not informative: '%s'" % plain_n[:50])
         facts = re.search(r'<dl class="facts">(.*?)</dl>', text, flags=re.S)
         facts = facts.group(1) if facts else ""
-        for label in ("Machines", "Year", "Author", "Based on", "Contents", "Code"):
+        if not any(re.search(r"<dt>%s</dt><dd>(.*?)</dd>" % x, facts, flags=re.S) for x in ("Producer", "Developers")):
+            fail("A25", rel, "neither Producer nor Developers in the header (they replace the old Author; data of the genealogy)")
+        for label in ("Machines", "Year", "Based on", "Contents", "Code"):
             row = re.search(r"<dt>%s</dt><dd>(.*?)</dd>" % label, facts, flags=re.S)
             if label == "Based on" and not row and "<dt>Predecessors</dt>" in facts:
                 continue                    # only revisions of the same dialect: the row Predecessors replaces it
@@ -1177,7 +1182,7 @@ def check_errors_section():
             fail("A11", rel, "errors not recorded (no error in entry_error and entry.no_errors = 0)")
         for m in re.finditer(r"<thead>(.*?)</thead>", sec, flags=re.S):
             cols = re.findall(r"<th[^>]*>([^<]*)</th>", m.group(1))
-            if cols != ["Code", "Error message", "When"]:
+            if cols not in (["Code", "Error message", "When"], ["Warning message", "Behaviour", "When"]):
                 fail("A11", rel, "columns of the errors table: %s" % cols)
         if re.search(r"Parameters?:|>automatic<|Form: ", sec):
             fail("A11", rel, "information that is not in the rule (parameter, automatic, Form:) in the errors table")
@@ -1569,12 +1574,12 @@ def check_keyboard_hardware():
                     fail("A63", rel, "keyboard with hardware cells whose first and open view is not 'Hardware code'")
                 if any(n == "Hardware code (keycap)" for _, n in opts):
                     fail("A63", rel, "the hardware view is marked as the keycap view")
-            for cm in re.finditer(r'<div class="kd [^"]*"[^>]*data-kpop=\'([^\']*)\'[^>]*>(.*?)</div>', body, re.S):
-                if "None" in cm.group(2):
+            for cm in re.finditer(r'<div class="kd ([^"]*)"[^>]*data-kpop=\'([^\']*)\'[^>]*>(.*?)</div>', body, re.S):
+                if "None" in cm.group(3):
                     fail("A63", rel, "key cell with the text None")
-                if 'class="hwv"' in cm.group(2):
+                if 'class="hwv"' in cm.group(3) and "k-nocode" not in cm.group(1):          # a key with no code ("no code") has no hardware lines
                     try:
-                        data = _j.loads(_h.unescape(cm.group(1)))
+                        data = _j.loads(_h.unescape(cm.group(2)))
                     except ValueError:
                         fail("A63", rel, "key popup that is not JSON")
                         continue
@@ -1609,6 +1614,362 @@ def check_token_popups():
                     fail("A64", rel, "byte %s: %d uses and the mark x n %s" % (data.get("c"), n, "present" if has_x else "missing"))
                 if any(u.get("e") for u in data.get("u", [])) and 'class="evm' not in m.group(3):
                     fail("A64", rel, "byte %s: evidence without a circle in the cell" % data.get("c"))
+
+
+def check_colour_grids():
+    """A66: the colours and palettes are grids of cells (button.cc), not tables: every cell has a popup (data-colpop, JSON, with the name,
+    the colour code and the RGB), no tooltip, a circle exactly when the popup has evidence; a palette row has one line with its statement
+    and no video-chip text after a semicolon; in the panel Procedures the title has the circle and no tag 'to verify', and every step has
+    the circle when it has evidence."""
+    import html as _h
+    import json as _j
+    pages = sorted(SITE.glob("dialects/*.html")) + sorted(SITE.glob("machines/*.html"))
+    for path in pages:
+        if path.name.endswith("-diagnostics.html"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        if re.search(r'<table class="small palette">', text):
+            fail("A66", rel, "palette drawn as a table")
+        for m in re.finditer(r'<button type="button" class="cc" data-colpop=\'([^\']*)\'([^>]*)>(.*?)</button>', text, re.S):
+            if " title=" in m.group(2):
+                fail("A66", rel, "colour cell with a tooltip")
+            try:
+                data = _j.loads(_h.unescape(m.group(1)))
+            except ValueError:
+                fail("A66", rel, "colour popup that is not JSON")
+                continue
+            for k in ("n", "c", "rgb"):
+                if k not in data:
+                    fail("A66", rel, "colour popup without '%s'" % k)
+            if bool(data.get("e")) != ('class="evm' in m.group(3)):
+                fail("A66", rel, "colour %s: evidence and circle disagree" % data.get("n"))
+            if ";" in (data.get("p") or "") or "COLB" in (data.get("p") or ""):
+                fail("A66", rel, "palette statement with the video-chip text: %s" % data.get("p"))
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = str(path.relative_to(SITE))
+        pm = re.search(r'<dialog class="panel" id="procedures".*?</dialog>', text, re.S)
+        if not pm:
+            continue
+        for h in re.findall(r'<div class="procedure" id="proc-[^"]*">\s*<h3>(.*?)</h3>', pm.group(0), re.S):
+            if "to verify" in h:
+                fail("A66", rel, "procedure title with the tag 'to verify'")
+        for t in re.findall(r'<table class="proc-steps">(.*?)</table>', pm.group(0), re.S):
+            for tr in re.findall(r"<tr><td class=\"n\">.*?</tr>", t, re.S):
+                if "to verify" in tr:
+                    fail("A66", rel, "step with the tag 'to verify'")
+
+
+def check_layers_gaps():
+    """A67: in the panel Layers a value that is not entered (year, developers of a layer that is not the core) is the gap 'missing', never 'to verify'."""
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        m = re.search(r'<table class="layer-table">.*?</table>', text, re.S)
+        if m and "to verify" in m.group(0):
+            fail("A67", "dialects/" + path.name, "panel Layers with the gap 'to verify' (it is 'missing')")
+
+
+def check_ev_summary():
+    """A68: the panel Features opens with the summary line (p.ev-summary): the circles M, T, I with their counts that are not zero, then
+    'verified n of m (p %)'; n is the number of filled circles of the rows of the table, and the old '... to verify' count is gone."""
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        m = re.search(r'<dialog class="panel" id="features".*?</dialog>', text, re.S)
+        if not m:
+            continue
+        panel = m.group(0)
+        sm = re.search(r'<p class="ev-summary">(.*?)</p>', panel, re.S)
+        if not sm:
+            fail("A68", rel, "panel Features without the summary line")
+            continue
+        vm = re.search(r"verified (\d+) of (\d+) \((\d+) %\)", sm.group(1))
+        if not vm:
+            fail("A68", rel, "summary line without 'verified n of m (p %)'")
+            continue
+        rows = re.findall(r'<tr id="feature-[^"]*">(.*?)</tr>', panel, re.S)
+        entered = [r for r in rows if 'class="gap">not entered' not in r]
+        filled = sum(1 for r in entered if 'class="evm evm-v"' in r)
+        if (int(vm.group(1)), int(vm.group(2))) != (filled, len(entered)):
+            fail("A68", rel, "summary %s of %s, the table has %d of %d" % (vm.group(1), vm.group(2), filled, len(entered)))
+        if 'class="tag warning">to verify' in panel:
+            fail("A68", rel, "a value of the panel Features with the tag 'to verify' beside its circle")
+        if re.search(r"\d+ to verify\.", panel.split("<table", 1)[0]):
+            fail("A68", rel, "panel Features still counts 'to verify' in its introduction")
+
+
+def check_keyword_rows():
+    """A69: every row of the panel Keywords has a popup (data-kwpop, JSON, with the keyword), no tooltip on the row, the circle exactly
+    when the popup has evidence, and the summary line agrees with the table (the filled circles and the rows)."""
+    import html as _h
+    import json as _j
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        pm = re.search(r'<dialog class="panel" id="keywords".*?</dialog>', text, re.S)
+        if not pm:
+            continue
+        rows = re.findall(r"<tr class=\"kwrow\"[^>]*data-kwpop='([^']*)'[^>]*>(.*?)</tr>", pm.group(0), re.S)
+        for raw, body in rows:
+            try:
+                data = _j.loads(_h.unescape(raw))
+            except ValueError:
+                fail("A69", rel, "keyword popup that is not JSON")
+                continue
+            if "k" not in data:
+                fail("A69", rel, "keyword popup without the keyword")
+            if bool(data.get("e")) != ('class="evm' in body):
+                fail("A69", rel, "keyword %s: evidence and circle disagree" % data.get("k"))
+        sm = re.search(r"verified (\d+) of (\d+) \((\d+) %\)", pm.group(0))
+        if rows and not sm:
+            fail("A69", rel, "panel Keywords without the summary line")
+        elif sm and (int(sm.group(1)), int(sm.group(2))) != (sum(1 for _, b in rows if 'class="evm evm-v"' in b), len(rows)):
+            fail("A69", rel, "summary line %s of %s and %d rows" % (sm.group(1), sm.group(2), len(rows)))
+
+
+def check_operator_rows():
+    """A70: the panel Operator precedence has the summary line, the column Source, a popup on every row that has an operator (data-oppop,
+    JSON), the circle exactly for the operators that have evidence, and the associativity written in full (never a bare 'not applicable'
+    or 'left to right')."""
+    import html as _h
+    import json as _j
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        pm = re.search(r'<dialog class="panel" id="operators".*?</dialog>', text, re.S)
+        if not pm:
+            continue
+        panel = pm.group(0)
+        if not re.search(r'<p class="ev-summary">', panel):
+            fail("A70", rel, "panel Operator precedence without the summary line")
+        heads = [re.sub(r"<[^>]+>", "", x).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", panel, re.S)]
+        if heads != ["Precedence", "Class", "Operators", "Associativity", "Source"]:
+            fail("A70", rel, "operator columns %s" % heads)
+        for raw in re.findall(r"data-oppop='([^']*)'", panel):
+            try:
+                blocks = _j.loads(_h.unescape(raw))
+            except ValueError:
+                fail("A70", rel, "operator popup that is not JSON")
+                continue
+            if not blocks or any("o" not in b or "a" not in b for b in blocks):
+                fail("A70", rel, "operator popup without operator or associativity")
+        if re.search(r"<td>(left to right|right to left|not applicable)</td>", panel):
+            fail("A70", rel, "associativity without the word 'associativity'")
+
+
+def check_datatype_rows():
+    """A71: the panel Data types has the summary line, the column Source, a popup on every row (data-dtpop, JSON with the name),
+    the circle after the standard type and no 'to verify' tag."""
+    import html as _h
+    import json as _j
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        pm = re.search(r'<dialog class="panel" id="types".*?</dialog>', text, re.S)
+        if not pm:
+            continue
+        panel = pm.group(0)
+        tm = re.search(r'<table class="datatypes".*?</table>', panel, re.S)
+        if not tm:
+            continue
+        if not re.search(r'<p class="ev-summary">', panel):
+            fail("A71", rel, "panel Data types without the summary line")
+        heads = [re.sub(r"<[^>]+>", "", x).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", tm.group(0), re.S)]
+        if not heads or heads[0] != "Standard type" or heads[-1] != "Source":
+            fail("A71", rel, "data type columns %s" % heads)
+        rows = re.findall(r"<tr class=\"dtrow\"[^>]*data-dtpop='([^']*)'", tm.group(0))
+        if len(rows) != len(re.findall(r"<tr", tm.group(0))) - 1:
+            fail("A71", rel, "data type row without popup")
+        for raw in rows:
+            try:
+                if "n" not in _j.loads(_h.unescape(raw)):
+                    fail("A71", rel, "data type popup without name")
+            except ValueError:
+                fail("A71", rel, "data type popup that is not JSON")
+        if "to verify" in tm.group(0):
+            fail("A71", rel, "tag 'to verify' in the Data types table")
+
+
+def check_error_rows():
+    """A72: the panel Error messages has the summary line, the column Source before Layer, the circle after every message and a popup on
+    every row (data-erpop, JSON with the message)."""
+    import html as _h
+    import json as _j
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        pm = re.search(r'<dialog class="panel" id="errors".*?</dialog>', text, re.S)
+        if not pm:
+            continue
+        panel = pm.group(0)
+        if not re.search(r'<p class="ev-summary">', panel):
+            fail("A72", rel, "panel Error messages without the summary line")
+        for tm in re.findall(r'<table class="errors[^"]*".*?</table>', panel, re.S):
+            heads = [re.sub(r"<[^>]+>", "", x).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", tm, re.S)]
+            if "Source" not in heads or heads.index("Source") != heads.index("Raised by") + 1:
+                fail("A72", rel, "error columns %s" % heads)
+            raws = re.findall(r"data-erpop='([^']*)'", tm)
+            if len(raws) != len(re.findall(r"<tr", tm)) - 1:
+                fail("A72", rel, "error row without popup")
+            for raw in raws:
+                try:
+                    if "n" not in _j.loads(_h.unescape(raw)):
+                        fail("A72", rel, "error popup without message")
+                except ValueError:
+                    fail("A72", rel, "error popup that is not JSON")
+
+
+def check_music_notes():
+    """A73: every table of musical notes has Note, a column of generating values, Equal (Hz), the frequencies (one column or PAL and NTSC),
+    Notes and Ev.; the percentage beside a frequency agrees with the equal-tempered frequency of the row (A4 = 440 Hz)."""
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        pm = re.search(r'<dialog class="panel" id="notes".*?</dialog>', text, re.S)
+        if not pm:
+            continue
+        for tm in re.findall(r'<table class="notes".*?</table>', pm.group(0), re.S):
+            heads = [re.sub(r"<[^>]+>", "", x).strip() for x in re.findall(r"<th[^>]*>(.*?)</th>", tm, re.S)]
+            freq = heads[3:-2]
+            if heads[0] != "Note" or heads[2] != "Equal (Hz)" or freq not in (["Frequency (Hz)"], ["PAL (Hz)", "NTSC (Hz)"]) or heads[-2:] != ["Notes", "Ev."]:
+                fail("A73", rel, "musical notes columns %s" % heads)
+                continue
+            for tr in re.findall(r"<tr>.*?</tr>", tm.split("<tbody>", 1)[1], re.S):
+                cells = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+                try:
+                    eq = float(re.sub(r"<[^>]+>", "", cells[2]))
+                except ValueError:
+                    continue
+                for c in cells[3:3 + len(freq)]:
+                    m = re.match(r"\s*([0-9.eE+-]+)\s*<small class=\"delta\">([+\u2212]?)([0-9.]+) %</small>", c)
+                    if not m:
+                        continue
+                    pct = (float(m.group(1)) / eq - 1) * 100
+                    shown = float(m.group(3)) * (-1 if m.group(2) == "\u2212" else 1)
+                    if abs(pct - shown) > 0.06:
+                        fail("A73", rel, "difference %s %% of %s Hz against %.2f Hz is %.2f %%" % (shown, m.group(1), eq, pct))
+
+
+def check_ready_section():
+    """A77: every Gaps page has the section "Ready for your verification" (its number is the sum of the counts of its areas, not part of the
+    total); the Progress page shows the same number in the row of the dialect."""
+    prog = (SITE / "progress.html").read_text(encoding="utf-8") if (SITE / "progress.html").exists() else ""
+    for path in sorted((SITE / "dialects").glob("*-diagnostics.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        m = re.search(r'<h2 id="ready">Ready for your verification <small>(\d+)</small></h2>(.*?)(?=<h2|</main>)', text, re.S)
+        if not m:
+            fail("A77", rel, "section Ready for your verification missing")
+            continue
+        areas = [int(x) for x in re.findall(r"<details class=\"ready-area\"><summary>[^<]*<small>(\d+)</small>", m.group(2))]
+        if sum(areas) != int(m.group(1)):
+            fail("A77", rel, "the areas add up to %d, the section says %s" % (sum(areas), m.group(1)))
+        code = path.name[:-len("-diagnostics.html")]
+        row = re.search(r'<details class="psys" id="D-%s">(.*?)</details>' % re.escape(code), prog, re.S)
+        if row:
+            pm = re.search(r"Ready for your verification: ([\d,]+)", row.group(1))
+            if int(m.group(1)) and (not pm or int(pm.group(1).replace(",", "")) != int(m.group(1))):
+                fail("A77", rel, "Progress shows %s, the Gaps page %s" % (pm.group(1) if pm else "nothing", m.group(1)))
+        tot = re.search(r"<th>Total</th><th class=\"num\">(\d+)</th>", text)
+        if tot and re.search(r"<td><a href=\"#ready\">", text):
+            fail("A77", rel, "Ready for your verification must not be a row of the summary table (it is not part of the total)")
+
+
+def check_above_section():
+    """A78: a Gaps page that has the section "Above ceiling" shows its number as the sum of the areas, not as a row of the summary table;
+    the Progress row shows the same number (a dialect without facts above the ceiling has neither)."""
+    prog = (SITE / "progress.html").read_text(encoding="utf-8") if (SITE / "progress.html").exists() else ""
+    for path in sorted((SITE / "dialects").glob("*-diagnostics.html")):
+        text = path.read_text(encoding="utf-8")
+        rel = "dialects/" + path.name
+        m = re.search(r'<h2 id="above">Above ceiling <small>(\d+)</small></h2>(.*?)(?=<h2|</main>)', text, re.S)
+        code = path.name[:-len("-diagnostics.html")]
+        row = re.search(r'<details class="psys" id="D-%s">(.*?)</details>' % re.escape(code), prog, re.S)
+        pm = re.search(r"Above ceiling: ([\d,]+) to fix", row.group(1)) if row else None
+        if not m:
+            if pm:
+                fail("A78", rel, "Progress shows facts above the ceiling, the Gaps page has no section")
+            continue
+        areas = [int(x) for x in re.findall(r"<details class=\"ready-area\"><summary>[^<]*<small>(\d+)</small>", m.group(2))]
+        if sum(areas) != int(m.group(1)):
+            fail("A78", rel, "the areas add up to %d, the section says %s" % (sum(areas), m.group(1)))
+        if row and (not pm or int(pm.group(1).replace(",", "")) != int(m.group(1))):
+            fail("A78", rel, "Progress shows %s, the Gaps page %s" % (pm.group(1) if pm else "nothing", m.group(1)))
+
+
+def check_progress_page():
+    """A75: the Progress page has both views, a row with a bar for every system, the quadratura line, and its links point to pages that exist."""
+    f = SITE / "progress.html"
+    if not f.exists():
+        fail("A75", "progress.html", "page missing")
+        return
+    h = f.read_text(encoding="utf-8")
+    for need in ('id="missing"', 'id="done"', 'id="ptabs"', "static/progress.js"):
+        if need not in h:
+            fail("A75", "progress.html", "missing " + need)
+    m = re.search(r"([\d,]+) facts in ([\d,]+) attributed, (\d+) unattributed", h)
+    if not m:
+        fail("A75", "progress.html", "the line with the facts, the attributed and the unattributed is missing")
+    elif int(m.group(1).replace(",", "")) - int(m.group(2).replace(",", "")) != int(m.group(3)):
+        fail("A75", "progress.html", "facts - attributed is not the unattributed")
+    if "Unregistered tables:" not in h:
+        fail("A75", "progress.html", "the line Unregistered tables is missing")
+    systems = re.findall(r'<details class="psys" id="([DM]-[^"]+)">(.*?)</details>', h, re.S)
+    if not systems:
+        fail("A75", "progress.html", "no system row")
+    for ident, body in systems:
+        if 'class="pbar"' not in body or "<table" not in body:
+            fail("A75", "progress.html", "row %s has no bar or no table of the areas" % ident)
+        w = [float(x) for x in re.findall(r'<i class="p[imt]" style="width:([\d.]+)%"', body)]
+        if len(w) != 3 or sum(w) > 100.05:
+            fail("A75", "progress.html", "row %s: the three widths of the bar are %s" % (ident, w))
+    if (SITE / "entries").exists():
+        for href in set(re.findall(r'href="((?:\.\./)*(?:entries|dialects|machines)/[^"#]+)"', h)):
+            if not (SITE / href).exists():
+                fail("A75", "progress.html", "link to a page that does not exist: " + href)
+
+
+def check_fact_tables():
+    """A75: every table with `evidence` and `verified` is registered in progress.AREA_OF and reaches a dialect or a machine; the counts of the
+    Progress page add up (every fact is counted once). Prints the tables to register; reads the database, not the site."""
+    import sqlite3
+    sys.path.insert(0, str(ROOT))
+    import progress
+    db = ROOT / "basic2basic.db"
+    if not db.exists():
+        return
+    conn = sqlite3.connect(db)
+    res = progress.compute(conn)
+    for t in res["unregistered"]:
+        fail("A75", "progress", "Unregistered tables: the table %s has evidence and verified but no area in progress.AREA_OF" % t)
+    total = sum(res["total"].values())
+    expected = sum(conn.execute("SELECT COUNT(*) FROM %s" % t).fetchone()[0] for t in progress.fact_tables(conn))
+    if total != expected:
+        fail("A75", "progress", "facts counted %d, rows in the tables %d" % (total, expected))
+    for t, n in sorted(res["unattributed"].items()):
+        print("Progress: %d facts of %s reach no dialect or machine" % (n, t))
+
+
+def check_action_marks():
+    """A74: on an entry page the circle of the link to the action stands after the name of the action and before the tag 'partial'; the
+    popup of a code of the Character codes grid shows the long name only when it differs from the name."""
+    import html as _h
+    import json as _j
+    for path in sorted(SITE.glob("entries/*.html")):
+        text = path.read_text(encoding="utf-8")
+        for p in re.findall(r'<div class="action">\s*<p>(.*?)</p>', text, re.S):
+            if 'class="evm' in p and 'class="tag">partial' in p and p.index('class="evm') > p.index('class="tag">partial'):
+                fail("A74", "entries/" + path.name, "circle of the action after the tag partial")
+    for path in sorted(SITE.glob("dialects/*.html")):
+        text = path.read_text(encoding="utf-8")
+        for raw in re.findall(r"data-pop='([^']*)'", text):
+            try:
+                d = _j.loads(_h.unescape(raw))
+            except ValueError:
+                continue
+            if d.get("ln") and d["ln"] == d.get("t"):
+                fail("A74", "dialects/" + path.name, "long name equal to the name in the popup of code %s" % d.get("c"))
 
 
 def check_memory_map():
@@ -1815,6 +2176,19 @@ def main():
     check_keyboard_hardware()
     check_token_popups()
     check_memory_map()
+    check_colour_grids()
+    check_layers_gaps()
+    check_ev_summary()
+    check_keyword_rows()
+    check_operator_rows()
+    check_datatype_rows()
+    check_error_rows()
+    check_music_notes()
+    check_action_marks()
+    check_progress_page()
+    check_ready_section()
+    check_above_section()
+    check_fact_tables()
     check_place_and_features()
     for f in FAILS:
         print(f)

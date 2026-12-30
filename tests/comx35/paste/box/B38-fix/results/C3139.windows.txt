@@ -1,0 +1,32 @@
+862018 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+9312496 vis=False class=Auto-Suggest Dropdown title=[] rect=288,486,505,726
+337570 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+330218 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+403114 vis=False class=Auto-Suggest Dropdown title=[] rect=0,0,100,240
+2369034 vis=False class=tooltips_class32 title=[] rect=92,66,250,86
+18745520 vis=True class=wxWindowNR title=[COMX-35 - VIS 1870] rect=0,0,496,494
+8398348 vis=True class=wxWindowNR title=[COMX-35 - MC6845] rect=520,0,1188,483
+468558 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+861670 vis=False class=_SearchEditBoxFakeWindow title=[] rect=0,0,0,0
+13699506 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+730416 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+271750 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+9315698 vis=True class=#32770 title=[Select the PL80 ROM file to load] rect=86,31,750,541
+14750794 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+6097414 vis=True class=wxWindowNR title=[Plotter Output] rect=300,0,1300,920
+9119630 vis=False class=ExplorerBrowserNavigation title=[ExplorerBrowserNavigation] rect=0,0,0,0
+665374 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+468716 vis=False class=ComboLBox title=[] rect=201,90,475,318
+337288 vis=False class=tooltips_class32 title=[] rect=0,0,0,0
+402908 vis=False class=ComboLBox title=[] rect=0,23,188,55
+5966300 vis=False class=ComboLBox title=[] rect=0,24,241,283
+7546390 vis=False class=WorkerW title=[] rect=0,0,136,39
+29107970 vis=False class=ComboLBox title=[] rect=0,23,120,70
+26879894 vis=False class=ComboLBox title=[] rect=0,23,100,55
+2237888 vis=False class=wxWindowNR title=[COMX-35] rect=30,552,166,591
+5179908 vis=False class=wxWindowNR title=[COMX-35] rect=52,52,452,302
+2106818 vis=False class=wxTimerHiddenWindow title=[] rect=0,0,136,39
+6367182 vis=False class=wxWindowNR title=[Emma 02] rect=30,59,430,309
+1975824 vis=False class=wxDisplayHiddenWindow title=[] rect=0,0,136,39
+24713502 vis=False class=MSCTFIME UI title=[MSCTFIME UI] rect=0,0,0,0
+1640968 vis=False class=IME title=[Default IME] rect=0,0,0,0

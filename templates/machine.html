@@ -29,7 +29,7 @@
 <summary><span class="sec-title">Dialects</span> <small>{{ dialects|length }}</small></summary>
 <div class="sec-body">
 <table>
-  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Diagnostics</th></tr></thead>
+  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Gaps</th></tr></thead>
   <tbody>
   {% for x in dialects %}
   <tr><td><a href="{{ root }}{{ dialect_url(x.d) }}">{{ dialect_name(x.d) }}</a>
@@ -126,7 +126,7 @@
   <tr id="fwcmd-{{ c.id }}"><td class="cmd-name"{% if c.source %} title="{{ c.source.title }}{% if c.page %}, {{ c.page }}{% endif %}"{% endif %}>{% if c.entry %}<a href="{{ root }}{{ entry_url(c.entry) }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %} {{ ev_mark(c.evidence, c.verified) }}</td>
       <td>{% for sx in c.syntaxes %}<code>{{ sx }}</code>{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
       <td>{% if c.lead %}{{ c.lead|mdi }}{% endif %}</td>
-      {% if sec.show_actions %}<td>{% for a, r in c.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code" title="{{ a.name }}">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>{% endif %}</tr>
+      {% if sec.show_actions %}<td>{% for a, r in c.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code" title="{{ a.name }}">{{ a.code }}</a>{% if r.evidence %} {{ ev_mark(r.evidence, r.verified) }}{% endif %}{% if r.coverage == 'PARTIAL' %} <span class="tag">partial</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>{% endif %}</tr>
   {% endfor %}
   {% for r in noruns %}
   <tr class="no-run"><td class="cmd-name">{{ r.name }}</td><td>{% for sx in r.syntaxes %}<code>{{ sx }}</code>{% endfor %}</td><td>{% if r.lead %}{{ r.lead|mdi }}{% endif %}</td>{% if sec.show_actions %}<td></td>{% endif %}</tr>
@@ -209,4 +209,5 @@
 {% endblock %}
 {% block script %}
 <script src="{{ root }}static/sections.js?v={{ asset_version }}"></script>
+<script src="{{ root }}static/colpop.js?v={{ asset_version }}"></script>
 {% endblock %}

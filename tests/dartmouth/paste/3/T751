@@ -1,0 +1,5 @@
+10 LET A$ = "X"
+20 IF A$ = "X" THEN 40
+30 PRINT 1
+40 PRINT 2
+999 END

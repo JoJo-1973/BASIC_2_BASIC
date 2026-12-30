@@ -178,6 +178,7 @@
     if (data.t) { var sb = document.createElement("p"); sb.className = "gp-sub"; sb.textContent = data.t; tt.appendChild(sb); }
     hd.appendChild(gl); hd.appendChild(tt); pop.appendChild(hd);
     var dl = document.createElement("dl");
+    if (data.ln) pf(dl, "Long name", data.ln);
     if (data.k) pf(dl, "Kind", data.k);
     if (data.sc !== null && data.sc !== undefined) pf(dl, "Screen code", String(data.sc) + (data.prim !== null && data.prim !== undefined ? " (primary: code " + data.prim + ")" : ""));
     if (data.g !== undefined && data.g !== "") pf(dl, "Glyph", data.g + " of the set");
@@ -443,6 +444,147 @@
   document.querySelectorAll("table.tokgrid td[data-tpop]").forEach(function (td) {
     td.addEventListener("click", function (e) { if (e.target.closest("a")) return; e.stopPropagation(); popToggle(td, tpopOpen); });
     td.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); popToggle(td, tpopOpen); } });
+  });
+  // ---------------------------------------------------------------- keyword popup (rule A69)
+  function kwpopOpen(tr) {
+    var data;
+    try { data = JSON.parse(tr.dataset.kwpop); } catch (e) { return; }
+    popClose();
+    var table = tr.closest("table"), rootp = table ? (table.dataset.root || "") : "";
+    var host = tr.closest("dialog") || document.body;
+    pop = document.createElement("div"); pop.className = "gpop";
+    var hd = document.createElement("div"); hd.className = "gp-head";
+    var tt = document.createElement("div"), h = document.createElement("p"); h.className = "gp-title";
+    h.textContent = data.k + " ";
+    if (data.e) { var m = document.createElement("span"); m.className = "evm" + (data.f ? " evm-v" : ""); m.textContent = data.e; h.appendChild(m); }
+    tt.appendChild(h); hd.appendChild(tt); pop.appendChild(hd);
+    var dl = document.createElement("dl");
+    if (data.ni) pf(dl, "State", "not implemented: the interpreter recognizes the token but the command does nothing useful");
+    if (data.t) pf(dl, data.t.length > 1 ? "Tokens" : "Token", data.t.join(", "));
+    if (data.ab) pf(dl, "Abbreviation", data.ab.join(", "));
+    if (data.l) pf(dl, "Layer", data.l);
+    (data.al || []).forEach(function (a) { pf(dl, "Also", a); });
+    (data.u || []).forEach(function (u) {
+      var box = document.createElement("span");
+      if (u.u) { var a = document.createElement("a"); a.href = rootp + u.u; a.textContent = u.n; box.appendChild(a); } else { box.appendChild(document.createTextNode(u.n)); }
+      if (u.r) box.appendChild(document.createTextNode(" (" + u.r + ")"));
+      pf(dl, "Used in", box);
+    });
+    if (data.n) pf(dl, "Notes", data.n);
+    if (data.src && data.src.length) pf(dl, "Source", srcSpan(data.src));
+    else pf(dl, "Source", "none recorded");
+    pop.appendChild(dl); host.appendChild(pop);
+    var r = tr.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+    var x = Math.min(r.left + 40, window.innerWidth - pr.width - 8), y = Math.min(r.bottom + 4, window.innerHeight - pr.height - 8);
+    if (y < 8) y = 8;
+    pop.style.left = Math.max(8, x) + "px"; pop.style.top = y + "px";
+  }
+  document.querySelectorAll("table.keywords tr.kwrow[data-kwpop]").forEach(function (tr) {
+    tr.addEventListener("click", function (e) { if (e.target.closest("a")) return; e.stopPropagation(); popToggle(tr, kwpopOpen); });
+    tr.addEventListener("keydown", function (e) { if (e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); popToggle(tr, kwpopOpen); } });
+  });
+  // ---------------------------------------------------------------- operator popup (rule A70)
+  function oppopOpen(tr) {
+    var data;
+    try { data = JSON.parse(tr.dataset.oppop); } catch (e) { return; }
+    popClose();
+    var host = tr.closest("dialog") || document.body;
+    pop = document.createElement("div"); pop.className = "gpop";
+    function evm(e, f) { var m = document.createElement("span"); m.className = "evm" + (f ? " evm-v" : ""); m.textContent = e; return m; }
+    data.forEach(function (o) {
+      var hd = document.createElement("div"); hd.className = "gp-head";
+      var tt = document.createElement("div"), h = document.createElement("p"); h.className = "gp-title";
+      h.textContent = o.o + (o.t ? " " + o.t.toLowerCase() : "") + " ";
+      if (o.e) h.appendChild(evm(o.e, o.f));
+      tt.appendChild(h); hd.appendChild(tt); pop.appendChild(hd);
+      var dl = document.createElement("dl");
+      if (o.p !== undefined) pf(dl, "Precedence", String(o.p));
+      pf(dl, "Associativity", o.a);
+      pf(dl, "Source", o.src && o.src.length ? srcSpan(o.src) : "none recorded");
+      pop.appendChild(dl);
+    });
+    host.appendChild(pop);
+    var r = tr.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+    var x = Math.min(r.left + 40, window.innerWidth - pr.width - 8), y = Math.min(r.bottom + 4, window.innerHeight - pr.height - 8);
+    if (y < 8) y = 8;
+    pop.style.left = Math.max(8, x) + "px"; pop.style.top = y + "px";
+  }
+  document.querySelectorAll("table.operators tr.oprow[data-oppop]").forEach(function (tr) {
+    tr.addEventListener("click", function (e) { if (e.target.closest("a")) return; e.stopPropagation(); popToggle(tr, oppopOpen); });
+    tr.addEventListener("keydown", function (e) { if (e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); popToggle(tr, oppopOpen); } });
+  });
+  // ---------------------------------------------------------------- data type popup (rule A71)
+  function dtpopOpen(tr) {
+    var data;
+    try { data = JSON.parse(tr.dataset.dtpop); } catch (e) { return; }
+    popClose();
+    var host = tr.closest("dialog") || document.body;
+    pop = document.createElement("div"); pop.className = "gpop";
+    function evm(e, f) { var m = document.createElement("span"); m.className = "evm" + (f ? " evm-v" : ""); m.textContent = e; return m; }
+    var hd = document.createElement("div"); hd.className = "gp-head";
+    var tt = document.createElement("div"), h = document.createElement("p"); h.className = "gp-title";
+    h.textContent = data.n + " ";
+    if (data.e) h.appendChild(evm(data.e, data.f));
+    tt.appendChild(h); hd.appendChild(tt); pop.appendChild(hd);
+    var dl = document.createElement("dl");
+    if (data.sz) pf(dl, "Size", data.sz);
+    if (data.rg) pf(dl, "Range", data.rg);
+    if (data.ma) pf(dl, "Mantissa", data.ma);
+    if (data.ex) pf(dl, "Exponent", data.ex);
+    if (data.fm) pf(dl, "Format", data.fm);
+    if (data.sg) { var sb = document.createElement("span"); sb.appendChild(document.createTextNode(data.sg + " ")); if (data.sge) sb.appendChild(evm(data.sge, 0)); pf(dl, "Signed", sb); }
+    if (data.vu) pf(dl, "Variables", data.vu);
+    if (data.nt) pf(dl, "Notes", data.nt);
+    pf(dl, "Source", data.src && data.src.length ? srcSpan(data.src) : "none recorded");
+    pop.appendChild(dl); host.appendChild(pop);
+    var r = tr.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+    var x = Math.min(r.left + 40, window.innerWidth - pr.width - 8), y = Math.min(r.bottom + 4, window.innerHeight - pr.height - 8);
+    if (y < 8) y = 8;
+    pop.style.left = Math.max(8, x) + "px"; pop.style.top = y + "px";
+  }
+  document.querySelectorAll("table.datatypes tr.dtrow[data-dtpop]").forEach(function (tr) {
+    tr.addEventListener("click", function (e) { if (e.target.closest("a")) return; e.stopPropagation(); popToggle(tr, dtpopOpen); });
+    tr.addEventListener("keydown", function (e) { if (e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); popToggle(tr, dtpopOpen); } });
+  });
+  // ---------------------------------------------------------------- error popup (rule A72)
+  function erpopOpen(tr) {
+    var data;
+    try { data = JSON.parse(tr.dataset.erpop); } catch (e) { return; }
+    popClose();
+    var table = tr.closest("table"), rootp = table ? (table.dataset.root || "") : "";
+    var host = tr.closest("dialog") || document.body;
+    pop = document.createElement("div"); pop.className = "gpop";
+    function evm(e, f) { var m = document.createElement("span"); m.className = "evm" + (f ? " evm-v" : ""); m.textContent = e; return m; }
+    var hd = document.createElement("div"); hd.className = "gp-head";
+    var tt = document.createElement("div"), h = document.createElement("p"); h.className = "gp-title";
+    h.textContent = data.n + " ";
+    if (data.e) h.appendChild(evm(data.e, data.f));
+    tt.appendChild(h); hd.appendChild(tt); pop.appendChild(hd);
+    var dl = document.createElement("dl");
+    if (data.no !== undefined) pf(dl, "Number", String(data.no));
+    if (data.d) pf(dl, "Meaning", data.d);
+    pf(dl, "Source", data.src && data.src.length ? srcSpan(data.src) : "none recorded");
+    if (data.rb && data.rb.length) {
+      var box = document.createElement("span");
+      data.rb.forEach(function (r) {
+        var p = document.createElement("p"); p.className = "gp-rb";
+        var a = document.createElement("a"); a.href = rootp + r.u; a.textContent = r.n; p.appendChild(a);
+        if (r.e) { p.appendChild(document.createTextNode(" ")); p.appendChild(evm(r.e, 0)); }
+        if (r.c) { p.appendChild(document.createElement("br")); p.appendChild(document.createTextNode(r.c)); }
+        box.appendChild(p);
+      });
+      if (data.more) { var mo = document.createElement("p"); mo.className = "gp-rb gap"; mo.textContent = "and " + data.more + " more (see the column Raised by)"; box.appendChild(mo); }
+      pf(dl, "Raised by", box);
+    }
+    pop.appendChild(dl); host.appendChild(pop);
+    var r = tr.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+    var x = Math.min(r.left + 40, window.innerWidth - pr.width - 8), y = Math.min(r.bottom + 4, window.innerHeight - pr.height - 8);
+    if (y < 8) y = 8;
+    pop.style.left = Math.max(8, x) + "px"; pop.style.top = y + "px";
+  }
+  document.querySelectorAll("table.errors tr.errow[data-erpop]").forEach(function (tr) {
+    tr.addEventListener("click", function (e) { if (e.target.closest("a, summary, details")) return; e.stopPropagation(); popToggle(tr, erpopOpen); });
+    tr.addEventListener("keydown", function (e) { if (e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); popToggle(tr, erpopOpen); } });
   });
   document.querySelectorAll(".keydraw .kd[data-kpop]").forEach(function (td) {
     td.addEventListener("click", function (e) { e.stopPropagation(); popToggle(td, kpopOpen); });

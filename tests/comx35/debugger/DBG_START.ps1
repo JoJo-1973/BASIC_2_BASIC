@@ -2,7 +2,7 @@
 # Usage (PowerShell, from this folder):  .\DBG_START.ps1 -Id D01 -Emma "C:\...\Emma_02" -Hand
 # Uses the same private copy of Emma as RUN_ALL.ps1 (default %LOCALAPPDATA%\B2B_comx35_emma, created from -Emma if missing); the original is not touched.
 # Emma is NOT stopped by this script: close it yourself when the session is done. Debugger steps: tests/PROCEDURE.md, section "Emma debugger sessions".
-param([Parameter(Mandatory=$true)][ValidateSet("D01","D02","D03","D04","D05","K01","K02")][string]$Id, [Parameter(Mandatory=$true)][string]$Emma, [string]$Work = "$env:LOCALAPPDATA\B2B_comx35_emma", [switch]$Hand, [switch]$Gui)   # -Hand: no key file, you type the keys of the session yourself (recommended: the debugger can be armed before the first key)
+param([Parameter(Mandatory=$true)][ValidateSet("D01","D02","D03","D04","D05","D06","D07","D08","D09","K01","K02")][string]$Id, [Parameter(Mandatory=$true)][string]$Emma, [string]$Work = "$env:LOCALAPPDATA\B2B_comx35_emma", [switch]$Hand, [switch]$Gui)   # -Hand: no key file, you type the keys of the session yourself (recommended: the debugger can be armed before the first key)
 $app = Join-Path $Work "emma"
 if (-not (Test-Path $app)) { Copy-Item $Emma $app -Recurse }
 $vt = Join-Path $app "data\Comx\vt100.bin"; if (-not (Test-Path $vt)) { Copy-Item (Join-Path $app "data\Elf\vt100.bin") $vt }

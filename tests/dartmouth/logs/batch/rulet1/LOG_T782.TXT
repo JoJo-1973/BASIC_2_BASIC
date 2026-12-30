@@ -1,0 +1,13 @@
+OLD T782
+RUN
+
+
+T782    02:40   DEC 30, 2026
+
+
+ILLEGAL CONSTANT     IN 10 
+NO DATA             
+  
+  
+TIME   0 SECS.
+

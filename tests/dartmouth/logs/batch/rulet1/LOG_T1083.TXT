@@ -1,0 +1,12 @@
+OLD T1083
+RUN
+
+
+T1083   04:02   DEC 30, 2026
+
+
+SUBSCRIPT ERROR IN  30     
+  
+  
+TIME   0 SECS.
+

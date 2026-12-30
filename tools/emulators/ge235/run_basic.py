@@ -22,7 +22,7 @@ import numfmt as N
 from dis235 import CHARS
 
 CODE = {c: k for k, c in CHARS.items() if c not in ('?', '·')}
-CODE.update({'"': 28, "'": 28, '?': 29, '↑': 47, '^': 47, '[': 61, ']': 62, '(': 12, ')': 60, ' ': 48, '\t': 48})
+CODE.update({'"': 28, "'": 10, '?': 29, '↑': 47, '^': 47, '[': 61, ']': 62, '(': 12, ')': 60, ' ': 48, '\t': 48})
 CR, EOM, FILL, BLANK = 31, 45, 63, 48
 TOP = 0o17777
 SRC_MAX_BLOCKS = 75                        # source area 0o6000..0o17331 = 4825 words: 75 blocks of 64
@@ -192,6 +192,10 @@ class Basic:
                     continue
                 if code == 2:                           # real-time input (INPUT): one line into exo, 3 chars/word, CR=31
                     self.flush()
+                    if self.dtss_win and self.out and self.out[-1].rstrip(' \n').endswith('RETYPE IT.') and self.out[-1].endswith('\n'):
+                        self.out[-1] = self.out[-1][:-1]      # TESTED (T998, T1002): the prompt follows the message on the same line
+                    elif self.dtss_win and self.out and self.out[-1].endswith('\n') and self.out[-1].strip():
+                        self.out[-1] = self.out[-1].rstrip(' \n') + '  '   # TESTED (G4, T1112): after a PRINT label the prompt stays on its line, two spaces before the ?
                     self.out.append('? ')
                     if self.echo:
                         self.echo(''.join(self.out)); self.out = []

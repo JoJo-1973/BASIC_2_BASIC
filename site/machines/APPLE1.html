@@ -6,8 +6,8 @@
 <title>Apple-1 · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798539537">
-<script src="../static/theme.js?v=1798539537"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798672471">
+<script src="../static/theme.js?v=1798672471"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -54,7 +54,7 @@
 <summary><span class="sec-title">Dialects</span> <small>4</small></summary>
 <div class="sec-body">
 <table>
-  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Diagnostics</th></tr></thead>
+  <thead><tr><th>Dialect</th><th>Medium</th><th class="num">Entries</th><th>Notes</th><th>Gaps</th></tr></thead>
   <tbody>
   <tr><td><a href="../dialects/APPLE1_BASIC_C.html">Apple I BASIC</a>
 <span class="tag solid">default</span></td>
@@ -185,11 +185,11 @@
   <tr id="fwcmd-300006"><td class="cmd-name" title="Preliminary Apple BASIC Users Manual, p. 1">Read a range from tape <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><code>start.endR</code></td>
       <td>Reads a memory range, not a named program: the line is entered (nothing happens before <kbd>RETURN</kbd>), the tape is played, and the interface waits for the header of the tape.</td>
-<td><a href="../actions.html#TAPE_MEMORY_LOAD" class="action-code" title="Load the memory from tape">TAPE_MEMORY_LOAD</a> <span class="tag">partial</span></td></tr>
+<td><a href="../actions.html#TAPE_MEMORY_LOAD" class="action-code" title="Load the memory from tape">TAPE_MEMORY_LOAD</a> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag">partial</span></td></tr>
   <tr id="fwcmd-300007"><td class="cmd-name" title="Preliminary Apple BASIC Users Manual, p. 2">Write a range to tape <span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span></td>
       <td><code>start.endW</code></td>
       <td>Writes a memory range: start the recording, then press <kbd>RETURN</kbd>. A backslash is printed when finished (the control is back in the monitor).</td>
-<td><a href="../actions.html#TAPE_MEMORY_SAVE" class="action-code" title="Save the memory on tape">TAPE_MEMORY_SAVE</a> <span class="tag">partial</span></td></tr>
+<td><a href="../actions.html#TAPE_MEMORY_SAVE" class="action-code" title="Save the memory on tape">TAPE_MEMORY_SAVE</a> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag">partial</span></td></tr>
   </tbody>
 </table></div>
 <p class="legend"><span class="evm" data-ev="M" role="button" tabindex="0" aria-label="Manual: what this means">M</span> from the manual</p>
@@ -235,16 +235,18 @@
 <tr id="source-29" data-nd="1"><td class="num">[29]</td><td>The Apple 1 Video Terminal (sbprojects.net)</td><td></td><td>sbprojects.net</td><td class="num">n.d.</td><td>https://sbprojects.net/projects/apple1/terminal.php</td></tr>
 <tr id="source-30"><td class="num">[30]</td><td>Inside the Apple-1&#39;s shift-register memory (Ken Shirriff)</td><td>K. Shirriff</td><td>righto.com</td><td class="num">2022</td><td>https://www.righto.com/2022/04/inside-apple-1s-shift-register-memory.html</td></tr>
 <tr id="source-31" data-nd="1"><td class="num">[31]</td><td>PS/2 Keyboard (OSDev Wiki), table Scan Code Set 2</td><td></td><td>wiki.osdev.org</td><td class="num">n.d.</td><td>https://wiki.osdev.org/PS/2_Keyboard</td></tr>
+<tr id="source-32"><td class="num">[32]</td><td>POM1 1.9.8, Apple-1 emulator (documentation of the Windows package)</td><td>A. Verhille</td><td>github.com/habib256/POM1</td><td class="num">2026</td><td>https://github.com/habib256/POM1</td></tr>
 </tbody>
 </table>
 </div>
 </details>
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798539537"></script>
-<script src="../static/evidence.js?v=1798539537"></script>
-<script src="../static/search_index.js?v=1798539537"></script>
-<script src="../static/search.js?v=1798539537"></script>
-<script src="../static/sections.js?v=1798539537"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a> · <a href="../progress.html">Progress</a></footer>
+<script src="../static/evidence_defs.js?v=1798672471"></script>
+<script src="../static/evidence.js?v=1798672471"></script>
+<script src="../static/search_index.js?v=1798672471"></script>
+<script src="../static/search.js?v=1798672471"></script>
+<script src="../static/sections.js?v=1798672471"></script>
+<script src="../static/colpop.js?v=1798672471"></script>
 </body>
 </html>

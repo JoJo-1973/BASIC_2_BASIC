@@ -14,11 +14,11 @@ C3019,USB card V1.0,ENTRY,"CALL (@C040,11)",box,the COMX logo screen (animated c
 C3020,USB card V1.0,ENTRY,"CALL (@C040,21)",box,the COMX logo screen (animated colours),
 C3021,USB card V1.0,ENTRY,"CALL (@C040,22)",box,the COMX logo screen (animated colours),
 C3022,USB card V1.0,ENTRY,FOR I=0 TO 12:PRINT CHR$(PEEK(@C00A+I));:NEXT,box,direct-mode FOR loop is refused,11
-C3023,CALL (@C040),R8,"CALL (@C040,11) / CALL (@C040)",box,"the BASIC V1.00 banner is shown again, then the second call gives an error",21
-C3024,CALL (@C040),R8,"CALL (@C040,1) / CALL (@C040)",box,"the BASIC V1.00 banner is shown again, then the second call gives an error",21
-C3025,CALL (@C040),R8,"CALL (@C040,2) / CALL (@C040)",box,"the BASIC V1.00 banner is shown again, then the second call gives an error",21
+C3023,CALL (@C040),R8,"CALL (@C040,11) / CALL (@C040)",box,"the BASIC V1.00 banner is shown again (BASIC restarts) and the next typed line loses its first character, which gives ERR CODE 21 (same as C3111 and C3114)",21
+C3024,CALL (@C040),R8,"CALL (@C040,1) / CALL (@C040)",box,"the BASIC V1.00 banner is shown again (BASIC restarts) and the next typed line loses its first character, which gives ERR CODE 21 (same as C3111 and C3114)",21
+C3025,CALL (@C040),R8,"CALL (@C040,2) / CALL (@C040)",box,"the BASIC V1.00 banner is shown again (BASIC restarts) and the next typed line loses its first character, which gives ERR CODE 21 (same as C3111 and C3114)",21
 C3026,CALL (@C040),R8,CALL (@C040),box,the COMX logo screen (animated colours),
-C3027,CALL (@C040),R8,"CALL (@C040,2,3) / CALL (@C040)",box,"the BASIC V1.00 banner is shown again, then the second call gives an error",21
+C3027,CALL (@C040),R8,"CALL (@C040,2,3) / CALL (@C040)",box,"the BASIC V1.00 banner is shown again (BASIC restarts) and the next typed line loses its first character, which gives ERR CODE 21 (same as C3111 and C3114)",21
 C3028,CALL (@C040),R8,"CALL (@C040,11) / CALL (@C040) / CALL (@C040)",box,the COMX logo screen (animated colours),
 C3029,CARD B,ENTRY,CARD B15,box,SYNTAX ERROR (text),
 C3030,CARD B,ENTRY,CARD B16,box,SYNTAX ERROR (text),

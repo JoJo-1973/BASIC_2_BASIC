@@ -1,0 +1,14 @@
+old t158
+run
+
+
+T158    00:03   DEC 30, 2026
+
+
+ABSOLUTE VALUE RAISED TO POWER IN  30     
+ 1.41421
+ 1.41421
+  
+  
+TIME   0 SECS.
+

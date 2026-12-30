@@ -1,0 +1,12 @@
+OLD T679
+RUN
+
+
+T679    02:12   DEC 30, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

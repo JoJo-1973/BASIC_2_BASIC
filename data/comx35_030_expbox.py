@@ -110,7 +110,7 @@ OPEN_QUESTIONS = [
     "Does the box ROM change anything else of the BASIC at `$1600-$17FF`? The comparison with the core ROM shows only the 8 changed bytes, so the lower half is a plain copy; the manual says the range overwrites the BASIC ROM only while a program runs in it.",
     ("BANK: the manual says `$EA5D`, the dispatch of `$E817` jumps to `$EA6D`. Which one is the entry of the handler?", 1,
      "`$EA5D` holds the text `R CARD` and a zero byte, not code; the code starts at `$EA6D`, so the entry is `$EA6D` and the manual's address is a misprint or points to a message (INFERRED from the ROM bytes)."),
-    "The slot pin-out and hardware description (manual 3.2, p. 8-11) were OCR'd but not entered (the OCR of the pin table is scrambled): to be read on the page images if the hardware is wanted.",
+    "The slot pin-out and hardware description were OCR'd but not entered (the OCR of the pin table is scrambled): to be read on the page images if the hardware is wanted. [70002] sec. 3.2; pp. 8-11.",
     "How do the keys [[CNTL]] + [[Q]] and [[CNTL]] + [[T]] of the 80-column card reach the output routine while CARD hooks are installed (the box's own INPUT and OUTPUT at `$EC3E` and `$EC6D`)?",
     ("CARD P: the manual says m is 1 to 11, but the table has P0-P6, P8 and P10. Are P7, P9 and P11 used?", 1,
      "Solved with the printer interface manual and the card ROM printer.bin (layer COMX35_PRINTER_layer): `CARD Pm` is `CALL (@C040, m-1)`, "

@@ -1,0 +1,3 @@
+10 DIM A(2,2), B(2,2)
+20 MAT B = SIN(A)
+30 END

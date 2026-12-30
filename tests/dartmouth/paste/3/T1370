@@ -1,0 +1,2 @@
+10 PRINT INT(2.7); INT(-2.7); INT(-.5); INT(.5)
+20 END

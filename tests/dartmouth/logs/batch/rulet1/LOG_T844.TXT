@@ -1,0 +1,13 @@
+OLD T844
+RUN
+
+
+T844    02:56   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+  
+  
+TIME   0 SECS.
+

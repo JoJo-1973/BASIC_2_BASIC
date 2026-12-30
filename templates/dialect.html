@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_evidence.html" import ev_mark %}
+{% from "_evidence.html" import ev_mark, ev_summary %}
 {% from "_cover.html" import steps with context %}
 {% from "_lineage.html" import st_mark, legend, node_link, rev_node with context %}
 {% from "_colors.html" import colour_tables, palette_tables with context %}
@@ -109,8 +109,8 @@
     {% if card_codes %}<a class="optional" href="#cards" data-panel>Card codes</a>{% endif %}
     {% if constructs %}<a class="optional" href="#constructs" data-panel>Constructs <small>{{ constructs|length }}</small></a>{% endif %}
     {% if procedures %}<a class="optional" href="#procedures" data-panel>Procedures <small>{{ procedures|length }}</small></a>{% endif %}</div>{% endif %}
-  <div class="bar-group"><a href="#tables" data-panel>All tables</a>
-  <a class="diagnostics" href="{{ root }}{{ diagnostics_url(dia) }}" title="What is incomplete or not proven">Diagnostics{% if diag_total is defined %} <small>{{ diag_total }}</small>{% endif %}</a></div>
+  <div class="bar-group">
+  <a class="diagnostics" href="{{ root }}{{ diagnostics_url(dia) }}" title="What is missing, to verify or inconsistent">Gaps{% if diag_total is defined %} <small>{{ diag_total }}</small>{% endif %}</a></div>
 </nav>
 
 {% if lineage %}
@@ -191,11 +191,11 @@
 <table class="layer-table">
   <thead><tr><th></th><th>Layer</th><th>Presence</th><th>Producer</th><th>Developers</th><th>Year</th><th>Entries</th><th>Notes</th></tr></thead>
   <tbody>{% for x in layer_rows %}<tr><td class="n">{{ x.position }}</td>
-    <td>{{ x.layer.name }}{% if x.layer.kind == 'CORE' %} <small>core</small>{% endif %}<br><code>{{ x.layer.code }}</code></td>
+    <td>{{ x.layer.name }}{% if x.layer.kind == 'CORE' %} <small>core</small>{% endif %} {{ ev_mark(x.layer.evidence, x.layer.verified) }}{{ fact_chips("layer", x.layer.id) }}<br><code>{{ x.layer.code }}</code></td>
     <td>{% if x.presence == 'OPTIONAL' %}With {% if x.module_link %}<a href="{{ root }}{{ x.module_link }}">{{ x.module }}</a>{% elif x.module %}{{ x.module }}{% else %}<span class="gap">module not recorded</span>{% endif %}{% else %}Always{% endif %}</td>
     {% if x.parties %}<td>{{ party_list(x.parties.PRODUCER) }}</td><td>{{ party_list(x.parties.DEVELOPER) }}</td>
-    {% else %}<td></td><td>{{ x.layer.author if x.layer.author else '' }}{% if not x.layer.author and x.layer.kind != 'CORE' %}<span class="gap">to verify</span>{% endif %}</td>{% endif %}
-    <td>{% if x.layer.year %}{{ x.layer.year }}{% else %}<span class="gap">to verify</span>{% endif %}</td>
+    {% else %}<td></td><td>{{ x.layer.author if x.layer.author else '' }}{% if not x.layer.author and x.layer.kind != 'CORE' %}<span class="gap">missing</span>{% endif %}</td>{% endif %}
+    <td>{% if x.layer.year %}{{ x.layer.year }}{% else %}<span class="gap">missing</span>{% endif %}</td>
     <td>{{ x.entries if x.entries else '' }}{% if not x.entries %}<span class="gap">none</span>{% endif %}</td>
     <td>{% if x.note %}{{ x.note|mdi }}{% elif x.note_too_long %}<span class="gap">note too long</span>{% endif %}</td></tr>{% endfor %}</tbody>
 </table>
@@ -204,17 +204,18 @@
 {% call panel("keywords", "Keywords") %}
 {% set has_abbr = keywords|selectattr("abbr_groups")|list|length > 0 %}{% set has_typed = keywords|selectattr("typed")|list|length > 0 %}{% set has_notes = keywords|selectattr("k.notes")|list|length > 0 %}
 <p class="note">{{ keywords|length }} keywords{% if keywords_no_token %}, {{ keywords_no_token }} without a token{% endif %}.{% if keys_as_abbr %} <span class="gap">{{ keys_as_abbr }} abbreviations are key sequences: to move to the keyboard codes.</span>{% endif %}</p>
-<table class="keywords">
+{{ ev_summary(keywords_ev) }}
+<table class="keywords" data-root="{{ root }}">
   <thead><tr><th>Keyword</th>{% if has_abbr %}<th>Abbreviation</th>{% endif %}{% if has_typed %}<th>Typed as</th>{% endif %}
     {% for x in machines %}<th>Token{% if machines|length > 1 %} {{ x.m.name }}{% endif %}</th>{% endfor %}
     <th>Used in</th>{% if has_notes %}<th>Notes</th>{% endif %}{% if stack|length > 1 %}<th>Layer</th>{% endif %}</tr></thead>
   <tbody>
   {% for k in keywords %}
-  <tr><td>{% set ku = keyword_url(k.k, None, None, dia) %}{% if ku %}<a class="kw" href="{{ root }}{{ ku }}">{{ k.k.text }}</a>{% else %}<span class="kw">{{ k.k.text }}</span>{% endif %}{% if k.unimpl %} <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span>{% endif %}</td>
+  <tr class="kwrow" tabindex="0" data-kwpop='{{ k.kp|tojson }}'><td>{% set ku = keyword_url(k.k, None, None, dia) %}{% if ku %}<a class="kw" href="{{ root }}{{ ku }}">{{ k.k.text }}</a>{% else %}<span class="kw">{{ k.k.text }}</span>{% endif %}{% if k.unimpl %} <span class="tag unimpl" title="The interpreter recognizes the token but the command does nothing useful">not implemented</span>{% endif %}{% if k.ev %} <span class="evm{% if k.vf %} evm-v{% endif %}" data-ev="{{ k.ev }}">{{ k.ev }}</span>{% endif %}{% for s in k.src %} <span class="ref" title="{{ s[1] }}">[{{ s[0] }}]</span>{% endfor %}</td>
       {% if has_abbr %}<td>{% for g in k.abbr_groups %}<code>{{ g.item.text }}</code>{% if g.machines %} <small>({{ g.machines|map(attribute="name")|join(", ") }})</small>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>{% endif %}
       {% if has_typed %}<td>{% for g in k.typed %}<a href="#keys" data-panel>{% if g.item.mod %}<kbd>{{ g.item.mod }}</kbd> + {% endif %}<kbd>{{ g.item.key }}</kbd></a>{% if g.machines %} <small>({{ g.machines|map(attribute="name")|join(", ") }})</small>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>{% endif %}
       {% for toks in k.tokens %}<td class="tokens">{% if not toks %}<span class="gap">no token</span>{% endif %}{% for t in toks %}<code>${{ t.hex }}</code>{% if t.context %} <small>{{ t.context }}</small>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>{% endfor %}
-      {% set ku2 = keyword_uses(k.k, dia) %}<td>{% for name, role in ku2.own_roles %}{{ name }} <small>({{ role }})</small>{% if not loop.last or ku2.used %}<br>{% endif %}{% endfor %}{% for x, rl in ku2.used %}<a href="{{ root }}{{ entry_url(x) }}">{{ x.name }}</a>{% for name, role in rl %} <small>({{ name }}: {{ role }})</small>{% endfor %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+      {% set ku2 = k.ku %}<td>{% for name, role in ku2.own_roles %}{{ name }} <small>({{ role }})</small>{% if not loop.last or ku2.used %}<br>{% endif %}{% endfor %}{% for x, rl in ku2.used %}<a href="{{ root }}{{ entry_url(x) }}">{{ x.name }}</a>{% for name, role in rl %} <small>({{ name }}: {{ role }})</small>{% endfor %}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
       {% if has_notes %}<td>{{ (k.k.notes)|mdi }}</td>{% endif %}
       {% if stack|length > 1 %}<td class="layer"><code>{{ k.layer.code }}</code></td>{% endif %}</tr>
   {% endfor %}
@@ -265,14 +266,16 @@
 {% if operators %}
 {% call panel("operators", "Operator precedence") %}
 <p class="note">The operators at the top are evaluated first. The precedence is the number used by the manual.</p>
-<table class="operators">
-  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th></tr></thead>
+{{ ev_summary(operators_ev) }}
+<table class="operators" data-root="{{ root }}">
+  <thead><tr><th class="num">Precedence</th><th>Class</th><th>Operators</th><th>Associativity</th><th>Source</th></tr></thead>
   <tbody>
   {% for r in operators %}
-  <tr{% if r.gap %} class="gap-row"{% endif %}><td class="num">{% if r.precedence is none %}<span class="gap">not recorded</span>{% else %}{{ r.precedence }}{% endif %}</td>
+  <tr class="{{ 'gap-row ' if r.gap }}{{ 'oprow' if r.pp }}"{% if r.pp %} tabindex="0" data-oppop='{{ r.pp|tojson }}'{% endif %}><td class="num">{% if r.precedence is none %}<span class="gap">not recorded</span>{% else %}{{ r.precedence }}{% endif %}</td>
       <td>{{ r.class_name }}</td>
-      <td>{% for o in r['items'] %}{% if o.e %}<a class="op" href="{{ root }}{{ entry_url(o.e) }}">{{ o.e.name }}</a>{% if o.title %} <small>{{ o.title|lower }}</small>{% endif %}{% else %}<span class="gap"><code>{{ o.text }}</code>{% if o.title %} <small>{{ o.title }}</small>{% endif %}</span>{% endif %}{% if not loop.last %}<span class="sep"> </span>{% endif %}{% endfor %}</td>
-      <td>{% if r.assoc == 'LEFT' %}left to right{% elif r.assoc == 'RIGHT' %}right to left{% else %}<span class="gap">not recorded</span>{% endif %}</td></tr>
+      <td>{% for o in r['items'] %}{% if o.e %}<a class="op" href="{{ root }}{{ entry_url(o.e) }}">{{ o.e.name }}</a>{% if o.title %} <small>{{ o.title|lower }}</small>{% endif %}{% else %}<span class="gap"><code>{{ o.text }}</code>{% if o.title %} <small>{{ o.title }}</small>{% endif %}</span>{% endif %}{% for e in o.ev or [] %}<span class="evm{% if e[1] %} evm-v{% endif %}" data-ev="{{ e[0] }}">{{ e[0] }}</span>{% endfor %}{% if not loop.last %}<span class="sep"> </span>{% endif %}{% endfor %}</td>
+      <td>{% if r.assoc == 'LEFT' %}associativity left to right{% elif r.assoc == 'RIGHT' %}associativity right to left{% elif r.assoc == 'NONE' %}associativity not applicable{% else %}<span class="gap">associativity not recorded</span>{% endif %}</td>
+      <td>{% for s in r.src or [] %}<span class="ref" title="{{ s[1] }}">[{{ s[0] }}]</span>{% if not loop.last %} {% endif %}{% endfor %}</td></tr>
   {% endfor %}
   </tbody>
 </table>
@@ -281,20 +284,22 @@
 
 {% if types or base_constants %}
 {% call panel("types", "Data types") %}
-{% if types %}<table>
-  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th></tr></thead>
+{% if types %}{{ ev_summary(types_ev) }}
+<table class="datatypes" data-root="{{ root }}">
+  <thead><tr><th>Standard type</th><th>Class</th><th>Suffix</th><th class="num">Bits</th><th>Range</th><th>Mantissa</th><th>Exponent</th><th>Format</th><th>Signed</th><th>Notes</th><th>Source</th></tr></thead>
   <tbody>
   {% for x in types %}
-  <tr><td>{% if x.std %}{{ x.std.name }}{% else %}<span class="gap" title="This type has no standard type yet">&ndash;</span>{% endif %}</td>
+  <tr class="dtrow" tabindex="0" data-dtpop='{{ x.dp|tojson }}'><td>{% if x.std %}{{ x.std.name }}{% else %}<span class="gap" title="This type has no standard type yet">&ndash;</span>{% endif %} {{ ev_mark(x.t.evidence, x.t.verified) }}</td>
       <td>{{ x.class }}</td>
       <td>{% if x.t.suffix %}<code>{{ x.t.suffix }}</code>{% endif %}</td>
       <td class="num">{{ x.bits or '' }}</td>
       <td class="nowrap">{% if x.is_string %}{% if x.t.max_length %}up to {{ x.t.max_length }} characters{% endif %}{% else %}{{ x.interval or '' }}{% endif %}</td>
       <td>{% if x.mantissa %}{{ x.mantissa }}{% elif x.is_real %}<span class="gap">not recorded</span>{% endif %}</td>
       <td>{% if x.exponent %}{{ x.exponent }}{% elif x.is_real %}<span class="gap">not recorded</span>{% endif %}</td>
-      <td>{% if x.format %}{{ x.format }}{% elif not x.is_string %}<span class="gap">to verify</span>{% endif %}</td>
-      <td>{% if x.signed %}{{ x.signed }}{% elif not x.is_string %}<span class="gap">to verify</span>{% endif %}</td>
-      <td>{{ (x.t.notes)|mdi }}</td></tr>
+      <td>{% if x.format %}{{ x.format }}{% elif not x.is_string %}<span class="gap">not recorded</span>{% endif %}</td>
+      <td>{% if x.signed %}{{ x.signed }}{% elif not x.is_string %}<span class="gap">not recorded</span>{% endif %}</td>
+      <td>{{ (x.t.notes)|mdi }}</td>
+      <td>{% for s in x.src %}<span class="ref" title="{{ s[1] }}">[{{ s[0] }}]</span>{% if not loop.last %} {% endif %}{% else %}<span class="gap">none recorded</span>{% endfor %}</td></tr>
   {% endfor %}
   </tbody>
 </table>
@@ -377,29 +382,32 @@
 
 {% if errors %}
 {% macro error_table(rows, with_number) %}
-<table class="errors">
-  <thead><tr>{% if with_number %}<th class="num">No.</th>{% endif %}<th>Message</th><th>Meaning</th><th>Raised by</th>{% if stack|length > 1 %}<th>Layer</th>{% endif %}</tr></thead>
+<table class="errors" data-root="{{ root }}">
+  <thead><tr>{% if with_number %}<th class="num">No.</th>{% endif %}<th>Message</th><th>Meaning</th><th>Raised by</th><th>Source</th>{% if stack|length > 1 %}<th>Layer</th>{% endif %}</tr></thead>
   <tbody>
   {% for e in rows %}
-  <tr id="err-{{ e.code }}">{% if with_number %}<td class="num">{% if e.number is not none %}{{ e.number }}{% else %}<span class="gap">&ndash;</span>{% endif %}</td>{% endif %}
-      <td class="nowrap"><code>{{ e.message }}</code></td><td>{{ (e.description)|mdi }}</td>
+  <tr id="err-{{ e.code }}" class="errow" tabindex="0" data-erpop='{{ e.dp|tojson }}'>{% if with_number %}<td class="num">{% if e.number is not none %}{{ e.number }}{% else %}<span class="gap">&ndash;</span>{% endif %}</td>{% endif %}
+      <td class="nowrap"><code>{{ e.message }}</code> {{ ev_mark(e.evidence, e.verified) }}</td><td>{{ (e.description)|mdi }}</td>
       <td>{{ raised_by(e) }}</td>
+      <td>{{ err_src(e) }}</td>
       {% if stack|length > 1 %}<td class="layer"><code>{% if e.layer %}{{ e.layer.code }}{% endif %}</code></td>{% endif %}</tr>
   {% endfor %}
   </tbody>
 </table>
 {% endmacro %}
 {% macro raised_by(e) %}{% if not e.raised_by %}<span class="gap">none recorded</span>{% elif e.raised_by|length > 5 %}<details><summary>{{ e.raised_by|length }} entries</summary>{% for x in e.raised_by %}<a href="{{ root }}{{ entry_url(x) }}">{{ x.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</details>{% else %}{% for x in e.raised_by %}<a href="{{ root }}{{ entry_url(x) }}">{{ x.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% endmacro %}
+{% macro err_src(e) %}{% for s in e.src %}<span class="ref" title="{{ s[1] }}">[{{ s[0] }}]</span>{% if not loop.last %} {% endif %}{% else %}<span class="gap">none recorded</span>{% endfor %}{% endmacro %}
 {% macro warning_table(rows) %}
-<table class="errors warnings">
-  <thead><tr><th>Message</th><th>Behaviour</th><th>Meaning</th><th>Raised by</th>{% if stack|length > 1 %}<th>Layer</th>{% endif %}</tr></thead>
+<table class="errors warnings" data-root="{{ root }}">
+  <thead><tr><th>Message</th><th>Behaviour</th><th>Meaning</th><th>Raised by</th><th>Source</th>{% if stack|length > 1 %}<th>Layer</th>{% endif %}</tr></thead>
   <tbody>
   {% for e in rows %}
-  <tr id="err-{{ e.code }}">
-      <td class="nowrap"><code>{{ e.message }}</code></td>
+  <tr id="err-{{ e.code }}" class="errow" tabindex="0" data-erpop='{{ e.dp|tojson }}'>
+      <td class="nowrap"><code>{{ e.message }}</code> {{ ev_mark(e.evidence, e.verified) }}</td>
       <td class="nowrap">{% if e.behaviour == "ONCE" %}once{% elif e.behaviour == "REPEATS" %}repeats{% elif e.escalates %}becomes <a href="#err-{{ e.escalates.code }}">{% if e.escalates.number is not none %}error {{ e.escalates.number }}{% else %}<code>{{ e.escalates.message }}</code>{% endif %}</a>{% else %}<span class="gap">becomes an error</span>{% endif %}</td>
       <td>{{ (e.description)|mdi }}</td>
       <td>{{ raised_by(e) }}</td>
+      <td>{{ err_src(e) }}</td>
       {% if stack|length > 1 %}<td class="layer"><code>{% if e.layer %}{{ e.layer.code }}{% endif %}</code></td>{% endif %}</tr>
   {% endfor %}
   </tbody>
@@ -411,6 +419,7 @@
 {% set trap = errs|selectattr("trappable")|list %}
 {% set notrap = errs|rejectattr("trappable")|list %}
 <p class="note">{{ errs|length }} errors{% set none_n = errs|rejectattr("raised_by")|list|length %}{% if none_n %}, {{ none_n }} not raised by any recorded entry{% endif %}.</p>
+{{ ev_summary(errors_ev) }}
 {% for n in errors_notes %}<div class="md">{{ n|md }}</div>{% endfor %}
 {% if trap %}{{ error_table(trap, true) }}{% endif %}
 {% if notrap %}<h3>Errors that cannot be trapped</h3>
@@ -423,7 +432,8 @@
 
 {% if features %}
 {% call panel("features", "Features") %}
-<p class="note">{{ features_total }} characteristics: {{ features_total - features_missing }} entered{% if features_missing %}, {{ features_missing }} not entered{% endif %}.{% if features_to_verify %} {{ features_to_verify }} to verify.{% endif %}</p>
+<p class="note">{{ features_total }} characteristics: {{ features_total - features_missing }} entered{% if features_missing %}, {{ features_missing }} not entered{% endif %}.</p>
+{{ ev_summary(features_ev) }}
 <table class="features">
   <thead><tr><th>Characteristic</th><th>Value</th><th>Notes</th>{% if stack|length > 1 %}<th>Layer</th>{% endif %}</tr></thead>
   {% for s in features %}
@@ -431,7 +441,7 @@
   <tr class="sec"><th colspan="{{ 4 if stack|length > 1 else 3 }}">{{ s.section }} <small>({{ s.entered }} of {{ s.total }} entered)</small></th></tr>
   {% for f in s["items"] %}
   <tr id="feature-{{ f.code }}"><td>{{ f.name }}</td>
-      <td>{% if f.feature_id is none %}<span class="gap">not entered</span>{% else %}{% if f.value_code %}<code>{{ f.value }}</code>{% else %}{{ f.value }}{% endif %}{% if f.evidence %} {{ ev_mark(f.evidence, f.verified) }}{% endif %}{% if not f.verified %} <span class="tag warning">to verify</span>{% endif %}{% endif %}</td>
+      <td>{% if f.feature_id is none %}<span class="gap">not entered</span>{% else %}{% if f.value_code %}<code>{{ f.value }}</code>{% else %}{{ f.value }}{% endif %}{% if f.evidence or f.verified %} {{ ev_mark(f.evidence, f.verified) }}{% endif %}{% endif %}</td>
       <td>{{ (f.notes)|mdi }}</td>
       {% if stack|length > 1 %}<td class="layer">{% if f.layer %}<code>{{ f.layer.code }}</code>{% endif %}</td>{% endif %}</tr>
   {% endfor %}
@@ -446,7 +456,7 @@
 <p class="note">Reusable pieces of syntax that the statements use as a parameter.</p>
 <table class="constructs">
   <thead><tr><th>Construct</th><th>Syntax</th><th>Notes</th><th>Used by</th></tr></thead>
-  <tbody>{% for x in constructs %}<tr id="construct-{{ x.c.code }}"><td>{{ x.c.name }}<br><code>{{ x.c.code }}</code></td>
+  <tbody>{% for x in constructs %}<tr id="construct-{{ x.c.code }}"><td>{{ x.c.name }} {{ ev_mark(x.c.evidence, x.c.verified) }}{{ fact_chips("construct", x.c.id) }}<br><code>{{ x.c.code }}</code></td>
     <td><pre class="syntax">{{ x.syntax }}</pre></td>
     <td>{% if x.c.description %}{{ x.c.description|mdi }}{% endif %}</td>
     <td>{% for e in x.used_by %}<a href="{{ root }}{{ entry_url(e) }}">{{ e.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if not x.used_by %}<span class="gap">none</span>{% endif %}</td></tr>{% endfor %}</tbody>
@@ -482,6 +492,7 @@
     <td class="g-{{ c.kind|lower }}{% if c.own %} own{% endif %}{% if c.typed %} typed{% endif %}{% if fmt2 %}{% if c.typed %} kb{% endif %}{% if acts %} act{% endif %}{% endif %}{% if c.evidence and c.evidence != 'TESTED' %} ev-{{ c.evidence|lower }}{% endif %}" data-pop='{{ {
    "c": c.code,
    "t": c.code_name or c.name or "",
+   "ln": (c.code_full_name if c.code_full_name and c.code_full_name != c.code_name else ""),
    "k": {"PRINTABLE": "Printable", "UNUSED": "Not used", "TOKEN": "Token", "CONTROL": "Control code"}.get(c.kind, ""),
    "sc": (c.screen_code|default(none)) if c.kind in ("PRINTABLE", "UNUSED") else none,
    "u": (c.unicode|codepoint ~ (" " ~ c.unicode_name if c.unicode_name else "")) if c.unicode else "",
@@ -773,15 +784,29 @@
 
 {% if musical_notes %}
 {% call panel("notes", "Musical notes") %}
-<table>
-  <thead><tr><th>Note</th><th class="num">Octave</th><th class="num">Value</th><th class="num">Frequency (Hz)</th><th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
+{% for g in musical_notes %}
+<div class="notes-group">
+{% if musical_notes|length > 1 and g.m %}<h3>{{ g.m.name }}</h3>{% endif %}
+{% if g.rule %}<div class="note-rule">
+<div class="md">{{ g.rule.formula|md }}</div>
+{% if g.rule.clock_hz %}<p class="note">Clock {{ '{:,.0f}'.format(g.rule.clock_hz) }} Hz.</p>{% elif g.rule.clock_pal_hz %}<p class="note">Clock {{ '{:,.0f}'.format(g.rule.clock_pal_hz) }} Hz (PAL), {{ '{:,.0f}'.format(g.rule.clock_ntsc_hz) }} Hz (NTSC).</p>{% endif %}
+{% if g.rule.value_min is not none %}<p class="note">Values {{ g.rule.value_min }} to {{ g.rule.value_max }}{% if g.rule.octave_min is not none %}; octaves {{ g.rule.octave_min }} to {{ g.rule.octave_max }}{% endif %}.</p>{% endif %}
+{% if g.rule.evidence or g.src %}<p class="note">{{ ev_mark(g.rule.evidence, g.rule.verified) }}{% for s in g.src %} <span class="ref" title="{{ s[1] }}">[{{ s[0] }}]</span>{% endfor %}</p>{% endif %}
+{% if g.rule.notes %}<p class="note">{{ g.rule.notes|mdi }}</p>{% endif %}
+</div>{% endif %}
+<table class="notes">
+  <thead><tr><th>Note</th><th>{{ g.label }}</th><th class="num">Equal (Hz)</th>{% if g.dual %}<th class="num">PAL (Hz)</th><th class="num">NTSC (Hz)</th>{% else %}<th class="num">Frequency (Hz)</th>{% endif %}<th>Notes</th><th class="ev-col" title="Evidence">Ev.</th></tr></thead>
   <tbody>
-  {% for n in musical_notes %}
-  <tr><td>{{ n.note }}</td><td class="num">{{ n.octave if n.octave is not none else '' }}</td><td class="num">{{ '%g'|format(n.value) if n.value is not none else '' }}</td>
-      <td class="num">{{ '%g'|format(n.frequency_hz) if n.frequency_hz is not none else '' }}</td><td>{{ (n.notes)|mdi }}</td><td class="ev-col">{{ ev_mark(n.evidence, n.verified) }}</td></tr>
+  {% for r in g.rows %}
+  <tr><td class="nowrap">{% if r.name %}{{ r.name }} <small>MIDI {{ r.midi }}</small>{% endif %}</td><td>{{ r.gv }}</td>
+      <td class="num">{{ '%.2f'|format(r.equal) if r.equal else '' }}</td>
+      {% for i in ([0, 1] if g.dual else [0]) %}<td class="num">{% if r.f[i] is not none %}{{ '%g'|format(r.f[i]) }}{% if r.d[i] %} <small class="delta">{{ r.d[i] }}</small>{% endif %}{% endif %}</td>{% endfor %}
+      <td>{{ (r.n.notes)|mdi }}</td><td class="ev-col">{{ ev_mark(r.n.evidence, r.n.verified) }}{% for s in r.src %} <span class="ref" title="{{ s[1] }}">[{{ s[0] }}]</span>{% endfor %}</td></tr>
   {% endfor %}
   </tbody>
 </table>
+</div>
+{% endfor %}
 {% endcall %}
 {% endif %}
 
@@ -826,24 +851,26 @@
 
 {% if procedures %}
 {% call panel("procedures", "Procedures") %}
-<p class="note">Operations that are not a single statement. <span class="tag warning">to verify</span> means not yet checked against a source or a machine.</p>
+<p class="note">Operations that are not a single statement. The circle after the title (and before each step) shows how it is known: M manual, I inferred, T tested; an empty circle means not yet verified.</p>
 <table class="proc-index">
-  <thead><tr><th>Procedure</th><th>On</th><th>Steps</th><th>Carries out</th></tr></thead>
+  <thead><tr><th>Procedure</th><th>On</th><th>Steps</th><th>Carries out</th><th>Ev.</th></tr></thead>
   <tbody>{% for x in procedures %}<tr><td><a href="#proc-{{ x.p.code }}">{{ x.p.name }}</a></td>
     <td>{{ x.machine.name if x.machine else dialect_name(dia) }}</td><td>{{ x.step_rows|length or '' }}</td>
-    <td>{% for a, r in x.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} (partial){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}</tbody>
+    <td>{% for a, r in x.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code">{{ a.code }}</a>{% if r.coverage == 'PARTIAL' %} (partial){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+    <td>{{ ev_mark(x.p.evidence, x.p.verified) }}</td></tr>{% endfor %}</tbody>
 </table>
 {% for x in procedures %}
 <div class="procedure" id="proc-{{ x.p.code }}">
-  <h3>{{ x.p.name }}{% if not x.p.verified %} <span class="tag warning" title="Not yet verified">to verify</span>{% endif %}</h3>
-  <p><small>{% if x.machine %}On {{ x.machine.name }}{% else %}On {{ dialect_name(dia) }}{% endif %}{% if x.actions %} · Carries out {% for a, r in x.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code">{{ a.code }}</a>{% if r.notes %} ({{ r.notes|mdi }}){% elif r.coverage == 'PARTIAL' %} (partial){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% if x.source and not x.own_ref %} · Source: {{ source_mark(x.source, x.p.page) }}{% endif %}</small></p>
+  {% set chips = fact_chips("procedure", x.p.id) %}
+  <h3>{{ x.p.name }} {{ ev_mark(x.p.evidence, x.p.verified) }}{{ chips }}</h3>
+  <p><small>{% if x.machine %}On {{ x.machine.name }}{% else %}On {{ dialect_name(dia) }}{% endif %}{% if x.actions %} · Carries out {% for a, r in x.actions %}<a href="{{ root }}actions.html#{{ a.code }}" class="action-code">{{ a.code }}</a>{% if r.notes %} ({{ r.notes|mdi }}){% elif r.coverage == 'PARTIAL' %} (partial){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}{% if x.source and not x.own_ref and not chips %} · Source: {{ source_mark(x.source, x.p.page) }}{% endif %}</small></p>
   {% if x.p.description %}<div class="md">{{ x.p.description|md }}</div>{% endif %}
   {% if x.p.detail == 'STEPS' and x.step_rows %}<table class="proc-steps">
     <thead><tr><th></th><th>Step</th><th>Where</th><th>Result</th></tr></thead>
     <tbody>{% for s in x.step_rows %}<tr><td class="n">{{ s.n }}</td>
-      <td>{% if s.kind == 'TEXT' %}{{ s.text|mdi }}{% else %}<code>{{ s.text }}</code>{% endif %}</td>
+      <td>{{ ev_mark(s.evidence, s.verified) }} {% if s.kind == 'TEXT' %}{{ s.text|mdi }}{% else %}<code>{{ s.text }}</code>{% endif %}</td>
       <td>{% if s.where and s.where.command is defined %}{% if s.where.machine and s.where.anchor %}<a href="{{ root }}{{ machine_url(s.where.machine) }}#{{ s.where.anchor }}">{{ s.where.command }}</a>{% else %}{{ s.where.command }}{% endif %}{% if s.where.firmware %} <small>({{ s.where.firmware }})</small>{% endif %}{% elif s.where and s.where.entry is defined %}<a href="{{ root }}{{ entry_url(s.where.entry) }}">{{ s.where.entry.name }}</a>{% endif %}</td>
-      <td>{{ s.result|mdi if s.result else '' }}{% if s.result %}{{ ev_mark(s.evidence, s.verified) }}{% endif %}</td></tr>{% endfor %}</tbody>
+      <td>{{ s.result|mdi if s.result else '' }}</td></tr>{% endfor %}</tbody>
   </table>{% endif %}
   {% if x.tables %}<table class="eq-table entry-tables">
     <thead><tr><th>Table</th><th>Where</th></tr></thead>
@@ -876,4 +903,5 @@
 
 {% block script %}
 <script src="{{ root }}static/dialect.js?v={{ asset_version }}"></script>
+<script src="{{ root }}static/colpop.js?v={{ asset_version }}"></script>
 {% endblock %}

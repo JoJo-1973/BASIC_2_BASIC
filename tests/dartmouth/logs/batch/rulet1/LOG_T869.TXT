@@ -1,0 +1,12 @@
+OLD T869
+RUN
+
+
+T869    03:03   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

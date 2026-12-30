@@ -16,12 +16,12 @@ from comx35 import q  # noqa: E402
 
 # (form id, title, code, expected)
 EX = [
-    (502020, "List the whole program", '10 PRINT "A"\n20 PRINT "B"\nLIST', "The two program lines."),
-    (502021, "List from line 20", '10 PRINT "A"\n20 PRINT "B"\nLIST 20', "Line 20 only."),
-    (502026, "Run from line 20", '10 PRINT "A"\n20 PRINT "B"\nRUN 20', "B"),
-    (502027, "Run with converted branches", '10 GOTO 30\n20 PRINT "A"\n30 PRINT "B"\nRUN +', "B"),
-    (502039, "Input a string", '10 INPUT "NAME" A$\n20 PRINT A$\nRUN', "The name typed is printed back."),
-    (502041, "Assign a string", '10 LET A$="HELLO"\n20 PRINT A$\nRUN', "HELLO"),
+    (502019, "List the whole program", '10 PRINT "A"\n20 PRINT "B"\nLIST', "The two program lines."),
+    (502020, "List from line 20", '10 PRINT "A"\n20 PRINT "B"\nLIST 20', "Line 20 only."),
+    (502025, "Run from line 20", '10 PRINT "A"\n20 PRINT "B"\nRUN 20', "B"),
+    (502026, "Run with converted branches", '10 GOTO 30\n20 PRINT "A"\n30 PRINT "B"\nRUN +', "B"),
+    (502038, "Input a string", '10 INPUT "NAME" A$\n20 PRINT A$\nRUN', "The name typed is printed back."),
+    (502040, "Assign a string", '10 LET A$="HELLO"\n20 PRINT A$\nRUN', "HELLO"),
     (512001, "Save a program through the serial line", "PSAVE", None),
     (512002, "Load a program through the serial line", "PLOAD", None),
     (512003, "Save the data through the serial line", "DSAVE", None),

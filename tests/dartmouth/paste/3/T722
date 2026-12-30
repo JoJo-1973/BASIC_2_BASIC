@@ -1,0 +1,4 @@
+10 FOR I = 1 TO 2
+20 FOR J = 1 TO 2
+30 NEXT J I
+999 END

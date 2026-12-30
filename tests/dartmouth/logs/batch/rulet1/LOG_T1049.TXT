@@ -1,0 +1,12 @@
+OLD T1049
+RUN
+
+
+T1049   03:52   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

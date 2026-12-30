@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnostics · COMX BASIC V1.00 (Expansion Box) · BASIC 2 BASIC</title>
+<title>Gaps · COMX BASIC V1.00 (Expansion Box) · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798539537">
-<script src="../static/theme.js?v=1798539537"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798672471">
+<script src="../static/theme.js?v=1798672471"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -36,8 +36,8 @@
 </header>
 <main class="">
 <p class="breadcrumbs"><a href="../index.html">Machines</a> › <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">COMX BASIC V1.00 (Expansion Box)</a> ›</p>
-<h1>Diagnostics <span class="category">COMX BASIC V1.00 (Expansion Box)</span></h1>
-<p class="subtitle">What is still incomplete or not proven in this dialect.</p>
+<h1>Gaps <span class="category">COMX BASIC V1.00 (Expansion Box)</span></h1>
+<p class="subtitle">What is still missing, to verify or inconsistent in this dialect. How reliable the facts are: see <a href="../progress.html#D-COMX35_BASIC_V100_EXPBOX">Progress</a>.</p>
 
 <table class="diag-summary">
   <thead><tr><th>Section</th><th class="num">To do</th></tr></thead>
@@ -45,13 +45,11 @@
   <tr class=""><td><a href="#open-questions">Open questions</a></td>
       <td class="num">15</td></tr>
   <tr class=""><td><a href="#examples">Examples</a></td>
-      <td class="num">140</td></tr>
+      <td class="num">142</td></tr>
   <tr class=""><td><a href="#errors">Errors</a></td>
       <td class="num">475</td></tr>
   <tr class=""><td><a href="#syntax">Syntax</a></td>
       <td class="num">100</td></tr>
-  <tr class=""><td><a href="#evidence">Evidence</a></td>
-      <td class="num">934</td></tr>
   <tr class=""><td><a href="#features">Features</a></td>
       <td class="num">28</td></tr>
   <tr class=""><td><a href="#tables">Tables</a></td>
@@ -59,8 +57,9 @@
   <tr class=""><td><a href="#gaps">Gaps</a></td>
       <td class="num">20</td></tr>
   </tbody>
-  <tfoot><tr><th>Total</th><th class="num">1718</th></tr></tfoot>
+  <tfoot><tr><th>Total</th><th class="num">786</th></tr></tfoot>
 </table>
+<p class="note"><a href="#ready">Ready for your verification</a>: 644 (not counted in the total).</p>
 
 <h2 id="open-questions">Open questions <small>15</small></h2>
 
@@ -85,7 +84,7 @@
   <p class="note">COMX-35 printer interface card</p>
 </div>
 <div class="diag-item">
-  <div class="md"><p>The slot pin-out and hardware description (manual 3.2, p. 8-11) were OCR'd but not entered (the OCR of the pin table is scrambled): to be read on the page images if the hardware is wanted.</p></div>
+  <div class="md"><p>The slot pin-out and hardware description were OCR'd but not entered (the OCR of the pin table is scrambled): to be read on the page images if the hardware is wanted. <a class="ref" href="../machines/COMX35.html#source-26">[26]<span class="ref-tip"><b>COMX Expansion Box Manual</b><br>COMX World Operations · COMX World Operations<br>sec. 3.2; pp. 8-11</span></a>.</p></div>
   <p class="note">COMX-35 expansion box</p>
 </div>
 <div class="diag-item">
@@ -125,8 +124,8 @@
   <p class="note">COMX-35 printer interface card</p>
 </div>
 
-<h2 id="examples">Examples <small>140</small></h2>
-<h3>Examples to verify <small>139</small></h3>
+<h2 id="examples">Examples <small>142</small></h2>
+<h3>Examples to verify <small>141</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Example</th><th>Code</th></tr></thead>
@@ -365,24 +364,29 @@ PRINT 12</code></td></tr>
       <td>Read a number <small>(Numeric variables)</small></td>
       <td><code class="diag-code">10 INPUT A
 20 PRINT A</code></td></tr>
+  <tr><td class="name"><a href="../entries/INPUT-501033.html">INPUT</a></td>
+      <td>Input a string <small>(String variable)</small></td>
+      <td><code class="diag-code">10 INPUT &#34;NAME&#34; A$
+20 PRINT A$
+RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/LET-501034.html">LET</a></td>
       <td>Hexadecimal and decimal values <small>(Numeric)</small></td>
       <td><code class="diag-code">LET B=#F8: C=@1F3</code></td></tr>
   <tr><td class="name"><a href="../entries/LET-501034.html">LET</a></td>
-      <td>Input a string <small>(Numeric)</small></td>
-      <td><code class="diag-code">10 INPUT &#34;NAME&#34; A$
+      <td>Assign a string <small>(String)</small></td>
+      <td><code class="diag-code">10 LET A$=&#34;HELLO&#34;
 20 PRINT A$
 RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a></td>
       <td>List a range <small>(Between two lines)</small></td>
       <td><code class="diag-code">LIST 10,30</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a></td>
-      <td>List the whole program <small>(From a line)</small></td>
+      <td>List the whole program <small>(Whole program)</small></td>
       <td><code class="diag-code">10 PRINT &#34;A&#34;
 20 PRINT &#34;B&#34;
 LIST</code></td></tr>
   <tr><td class="name"><a href="../entries/LIST-501019.html">LIST</a></td>
-      <td>List from line 20 <small>(Between two lines)</small></td>
+      <td>List from line 20 <small>(From a line)</small></td>
       <td><code class="diag-code">10 PRINT &#34;A&#34;
 20 PRINT &#34;B&#34;
 LIST 20</code></td></tr>
@@ -406,11 +410,6 @@ LIST 20</code></td></tr>
   <tr><td class="name"><a href="../entries/POKE-501035.html">POKE</a></td>
       <td>With hexadecimal values</td>
       <td><code class="diag-code">POKE (@1F23, #FF)</code></td></tr>
-  <tr><td class="name"><a href="../entries/POKE-501035.html">POKE</a></td>
-      <td>Assign a string</td>
-      <td><code class="diag-code">10 LET A$=&#34;HELLO&#34;
-20 PRINT A$
-RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/POUT-501086.html">POUT</a></td>
       <td>Without the card</td>
       <td><code class="diag-code">POUT</code></td></tr>
@@ -454,10 +453,16 @@ PRINT SIN(0)</code></td></tr>
       <td><code class="diag-code">10 PRINT 1
 RUN</code></td></tr>
   <tr><td class="name"><a href="../entries/RUN-501022.html">RUN</a></td>
-      <td>Run from line 20 <small>(With converted branches)</small></td>
+      <td>Run from line 20 <small>(From a line)</small></td>
       <td><code class="diag-code">10 PRINT &#34;A&#34;
 20 PRINT &#34;B&#34;
 RUN 20</code></td></tr>
+  <tr><td class="name"><a href="../entries/RUN-501022.html">RUN</a></td>
+      <td>Run with converted branches <small>(With converted branches)</small></td>
+      <td><code class="diag-code">10 GOTO 30
+20 PRINT &#34;A&#34;
+30 PRINT &#34;B&#34;
+RUN +</code></td></tr>
   <tr><td class="name"><a href="../entries/SCREEN-501092.html">SCREEN</a></td>
       <td>Select the background</td>
       <td><code class="diag-code">SCREEN(2)</code></td></tr>
@@ -479,12 +484,6 @@ RUN 20</code></td></tr>
   <tr><td class="name"><a href="../entries/TRACE-501023.html">TRACE</a></td>
       <td>Trace on</td>
       <td><code class="diag-code">TRACE 1</code></td></tr>
-  <tr><td class="name"><a href="../entries/TRACE-501023.html">TRACE</a></td>
-      <td>Run with converted branches</td>
-      <td><code class="diag-code">10 GOTO 30
-20 PRINT &#34;A&#34;
-30 PRINT &#34;B&#34;
-RUN +</code></td></tr>
   <tr><td class="name"><a href="../entries/VOLUME-501087.html">VOLUME</a></td>
       <td>Volume 10</td>
       <td><code class="diag-code">VOLUME(10)</code></td></tr>
@@ -586,6 +585,12 @@ PRINT MID$(A$,2,3)</code></td></tr>
       <td>Joining strings <small>(Addition)</small></td>
       <td><code class="diag-code">LET A$=&#34;AB&#34;+&#34;CD&#34;
 PRINT A$</code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-501061.html">+</a></td>
+      <td>Join two strings <small>(String concatenation)</small></td>
+      <td><code class="diag-code">PRINT &#34;AB&#34;+&#34;CD&#34;</code></td></tr>
+  <tr><td class="name"><a href="../entries/plus-501061.html">+</a></td>
+      <td>Unary plus <small>(Unary plus)</small></td>
+      <td><code class="diag-code">PRINT +5</code></td></tr>
   <tr><td class="name"><a href="../entries/minus-501062.html">-</a></td>
       <td>Subtraction <small>(Subtraction)</small></td>
       <td><code class="diag-code">PRINT 7-2</code></td></tr>
@@ -2529,7 +2534,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 </table>
 
 <h2 id="syntax">Syntax <small>100</small></h2>
-<h3>Manual syntax different from the rebuilt one <small>98</small></h3>
+<h3>Manual syntax different from the rebuilt one <small>97</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th><th>Manual</th><th>Why</th></tr></thead>
@@ -2756,9 +2761,6 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td class="name"><a href="../entries/SIN-501038.html">SIN</a></td>
       <td><code class="syntax"><span class="kw">SIN</span><span class="kw">(</span><span class="par">angle</span><span class="kw">)</span></code></td><td><code>SIN (expr)</code></td>
       <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
-  <tr><td class="name"><a href="../entries/STRS-501057.html">STR$</a></td>
-      <td><code class="syntax"><span class="kw">STR$</span><span class="kw">(</span><span class="par">number</span><span class="kw">)</span></code></td><td><code>STR$ (expr)</code></td>
-      <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   <tr><td class="name"><a href="../entries/TAB-501058.html">TAB</a></td>
       <td><code class="syntax"><span class="kw">TAB</span><span class="kw">(</span><span class="par">column</span><span class="kw">)</span></code></td><td><code>TAB (expr)</code></td>
       <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
@@ -2830,515 +2832,16 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
       <td><span class="tag">Notation</span> <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span></td></tr>
   </tbody>
 </table>
-<h3>Forms without the manual's syntax <small>2</small></h3>
+<h3>Forms without the manual's syntax <small>3</small></h3>
 
 <table>
   <thead><tr><th>Entry</th><th>Rebuilt</th></tr></thead>
   <tbody>
   <tr><td class="name"><a href="../entries/POUT-501086.html">POUT</a></td><td><code class="syntax"><span class="kw">POUT</span></code></td></tr>
   <tr><td class="name"><a href="../entries/TOUT-501084.html">TOUT</a></td><td><code class="syntax"><span class="kw">TOUT</span></code></td></tr>
+  <tr><td class="name"><a href="../entries/STRS-501057.html">STR$</a></td><td><code class="syntax"><span class="kw">STR$</span><span class="kw">(</span><span class="par">number</span><span class="kw">)</span></code></td></tr>
   </tbody>
 </table>
-
-<h2 id="evidence">Evidence <small>934</small></h2>
-<p class="note"><span class="ev ev-inferred">INFERRED</span> deduced, neither stated nor tested · <span class="ev ev-manual">MANUAL</span> stated by a source, not tested · <span class="ev ev-null">NULL</span> not assessed · <span class="ev ev-tested">TESTED</span> checked on the machine or an emulator.</p>
-
-<table class="diag-evidence">
-  <thead><tr><th>Table</th><th class="num"><span class="ev ev-manual">MANUAL</span></th><th class="num"><span class="ev ev-inferred">INFERRED</span></th><th class="num"><span class="ev ev-null">NULL</span></th><th class="num"><span class="ev ev-tested">TESTED</span></th><th class="num">Rows</th></tr></thead>
-  <tbody>
-  <tr><td><a href="#ev-parameter">Parameters</a></td>
-<td class="num">188</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">188</td></tr>
-  <tr><td><a href="#ev-parameter_limit">Parameter limits</a></td>
-<td class="num">46</td><td class="num hot">5</td><td class="num"></td><td class="num"></td>      <td class="num">51</td></tr>
-  <tr><td><a href="#ev-allowed_value">Allowed values</a></td>
-<td class="num">18</td><td class="num"></td><td class="num"></td><td class="num"></td>      <td class="num">18</td></tr>
-  <tr><td><a href="#ev-syntax_form">Syntax forms (returned range and description)</a></td>
-<td class="num">120</td><td class="num"></td><td class="num"></td><td class="num">16</td>      <td class="num">136</td></tr>
-  <tr><td><a href="#ev-character_code">Character codes</a></td>
-<td class="num">242</td><td class="num hot">261</td><td class="num"></td><td class="num">9</td>      <td class="num">512</td></tr>
-  <tr><td><a href="#ev-variable_layout_field">Variables in memory</a></td>
-<td class="num"></td><td class="num hot">1</td><td class="num"></td><td class="num">11</td>      <td class="num">12</td></tr>
-  <tr><td><a href="#ev-program_layout_field">Program in memory</a></td>
-<td class="num">3</td><td class="num hot">1</td><td class="num"></td><td class="num"></td>      <td class="num">4</td></tr>
-  <tr><td><a href="#ev-memory_area">Memory areas (before and after)</a></td>
-<td class="num">1</td><td class="num hot">1</td><td class="num"></td><td class="num"></td>      <td class="num">2</td></tr>
-  <tr><td><a href="#ev-memory_pointer">Memory pointers</a></td>
-<td class="num">28</td><td class="num hot">19</td><td class="num"></td><td class="num">5</td>      <td class="num">52</td></tr>
-  <tr><td><a href="#ev-control_structure">Loops and subroutines in memory</a></td>
-<td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2</td>      <td class="num">2</td></tr>
-  </tbody>
-</table>
-<h3 id="ev-parameter">Parameters <small>188 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CALL-501077.html">CALL · address</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CALL-501077.html">CALL · argument1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CALL-501077.html">CALL · argument2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Select a slot) · slot</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Run a function of the thermal printer card) · function</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Run a function of the standard printer card) · function</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Select a bank of the RAM card) · bank</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COLOR-501091.html">COLOR · color</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CPOS-501014.html">CPOS · row</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CPOS-501014.html">CPOS · column</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CTONE-501093.html">CTONE · flag</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DATA-501030.html">DATA · value</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFINT-501003.html">DEFINT · last</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFUS-501024.html">DEFUS · address</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · array</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · size_1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · size_2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CAT-551001.html">DOS CAT · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CLOSE-551011.html">DOS CLOSE · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · record_length</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-DEL-551006.html">DOS DEL · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-DEL-551006.html">DOS DEL · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETRD-551018.html">DOS GETRD · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETRD-551018.html">DOS GETRD · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETWR-551020.html">DOS GETWR · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETWR-551020.html">DOS GETWR · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-LOAD-551003.html">DOS LOAD · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-LOAD-551003.html">DOS LOAD · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTRD-551017.html">DOS PUTRD · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTRD-551017.html">DOS PUTRD · pointer</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTWR-551019.html">DOS PUTWR · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTWR-551019.html">DOS PUTWR · pointer</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RDALT-551015.html">DOS RDALT · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RDALT-551015.html">DOS RDALT · string_array</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RDALT-551015.html">DOS RDALT · numeric_array</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-READ-551014.html">DOS READ · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-READ-551014.html">DOS READ · string_array</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-READ-551014.html">DOS READ · numeric_array</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-REN-551007.html">DOS REN · old_name</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-REN-551007.html">DOS REN · new_name</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-REN-551007.html">DOS REN · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RUN-551004.html">DOS RUN · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RUN-551004.html">DOS RUN · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a BASIC program) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a BASIC program) · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · sadr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · eadr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a Forth program) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a Forth program) · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler and BASIC program) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler and BASIC program) · sadr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler and BASIC program) · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · sadr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · eadr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-URUN-551005.html">DOS URUN · filename</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-URUN-551005.html">DOS URUN · drive</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRALT-551013.html">DOS WRALT · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRALT-551013.html">DOS WRALT · string_array</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRALT-551013.html">DOS WRALT · numeric_array</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRITE-551012.html">DOS WRITE · work</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRITE-551012.html">DOS WRITE · string_array</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRITE-551012.html">DOS WRITE · numeric_array</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EDIT-501015.html">EDIT · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EXIT-501005.html">EXIT · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FIXED-501028.html">FIXED · digits</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP · var</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP · start</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP · limit</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP · incr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FORMAT-501018.html">FORMAT · size</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-501008.html">GOSUB · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-501002.html">GOTO · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN · condition</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN · statement</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (Numeric variables) · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable) · prompt</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable) · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · subscript_1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · subscript_2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric) · expression</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · subscript</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · expression</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-501019.html">LIST (From a line) · first</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-501019.html">LIST (Between two lines) · first</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-501019.html">LIST (Between two lines) · last</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · octave</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · amplitude</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-501007.html">NEXT · var</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOISE-501090.html">NOISE · range</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOISE-501090.html">NOISE · amplitude</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-501035.html">POKE · address</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-501035.html">POKE · value</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-501001.html">PRINT · item</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/READ-501031.html">READ · variable</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/REM-501029.html">REM · text</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RENUMBER-501021.html">RENUMBER · step</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-501022.html">RUN (From a line) · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SHAPE-501094.html">SHAPE · code</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SHAPE-501094.html">SHAPE · rows</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TIME-501078.html">TIME · units</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TIMOUT-501079.html">TIMOUT · line</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TONE-501089.html">TONE · frequency</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TONE-501089.html">TONE · octave</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TONE-501089.html">TONE · amplitude</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TRACE-501023.html">TRACE · flag</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VOLUME-501087.html">VOLUME · level</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/WAIT-501011.html">WAIT · time</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-501036.html">ABS · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ASC-501052.html">ASC · string</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ATN-501040.html">ATN · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CHRS-501053.html">CHR$ · code</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COS-501039.html">COS · angle</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EXP-501041.html">EXP · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FNUM-501046.html">FNUM · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FVAL-501054.html">FVAL · string</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INT-501044.html">INT · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INUM-501045.html">INUM · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-501055.html">LEN · string</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOG-501042.html">LOG · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MIDS-501056.html">MID$ · string</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MIDS-501056.html">MID$ · start</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MIDS-501056.html">MID$ · length</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-501047.html">MOD · expr_1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-501047.html">MOD · expr_2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-501050.html">PEEK · address</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-501049.html">RND (Random integer) · limit</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SGN-501037.html">SGN · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-501038.html">SIN · angle</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SQR-501043.html">SQR · expr</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/STRS-501057.html">STR$ · number</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TAB-501058.html">TAB · column</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/USR-501051.html">USR · address</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/USR-501051.html">USR · argument</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-501076.html">( ) · operand</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-501063.html">* · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-501063.html">* · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ (Addition) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ (Addition) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ (String concatenation) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ (String concatenation) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ (Unary plus) · operand</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Subtraction) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Subtraction) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Unary minus) · operand</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-501064.html">/ · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-501064.html">/ · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-501073.html">&lt; · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-501073.html">&lt; · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-eq-501075.html">&lt;= · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-eq-501075.html">&lt;= · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Numbers) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Numbers) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Strings) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lt-gt-501071.html">&lt;&gt; (Strings) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Numbers) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Numbers) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Strings) · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/eq-501070.html">= (Strings) · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-501072.html">&gt; · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-501072.html">&gt; · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-eq-501074.html">&gt;= · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/gt-eq-501074.html">&gt;= · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-501066.html">AND · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-501066.html">AND · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOT-501069.html">NOT · operand</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-501067.html">OR · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-501067.html">OR · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/XOR-501068.html">XOR · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/XOR-501068.html">XOR · right</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-501065.html">^ · left</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-501065.html">^ · right</a></li>
-</ul>
-<h3 id="ev-parameter_limit">Parameter limits <small>51 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/POKE-501035.html">POKE · address [0, 65535]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/TONE-501089.html">TONE · frequency [1, 128]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/VOLUME-501087.html">VOLUME · level [0, 15]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/CHRS-501053.html">CHR$ · code [0, 255]</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../entries/TAB-501058.html">TAB · column [0, 39]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Select a bank of the RAM card) · bank [8, 14]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COLOR-501091.html">COLOR · color [1, 12]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CPOS-501014.html">CPOS · row [0, 23]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CPOS-501014.html">CPOS · column [0, 39]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CTONE-501093.html">CTONE · flag [1, 4]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · size_1 [1, 255]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM · size_2 [1, 255]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CAT-551001.html">DOS CAT · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CLOSE-551011.html">DOS CLOSE · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-DEL-551006.html">DOS DEL · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETRD-551018.html">DOS GETRD · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETWR-551020.html">DOS GETWR · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-LOAD-551003.html">DOS LOAD · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTRD-551017.html">DOS PUTRD · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTWR-551019.html">DOS PUTWR · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RDALT-551015.html">DOS RDALT · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-READ-551014.html">DOS READ · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-REN-551007.html">DOS REN · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RUN-551004.html">DOS RUN · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a BASIC program) · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program) · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a Forth program) · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler and BASIC program) · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file) · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-URUN-551005.html">DOS URUN · drive [1, 2]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRALT-551013.html">DOS WRALT · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRITE-551012.html">DOS WRITE · work [1, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FIXED-501028.html">FIXED · digits [0, 6]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FORMAT-501018.html">FORMAT · size [0, 15]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String) · subscript [0, 255]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note [0, 7]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · octave [1, 8]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · amplitude [0, 15]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOISE-501090.html">NOISE · range [0, 8]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOISE-501090.html">NOISE · amplitude [0, 15]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-501035.html">POKE · value [0, 255]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour [1, 8]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TONE-501089.html">TONE · octave [1, 8]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TONE-501089.html">TONE · amplitude [0, 15]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TRACE-501023.html">TRACE · flag [1, 4]</a></li>
-</ul>
-<h3 id="ev-allowed_value">Allowed values <small>18 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CTONE-501093.html">CTONE · flag = 0</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CTONE-501093.html">CTONE · flag = non-zero</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note = 0</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note = 1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note = 2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note = 3</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note = 4</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note = 5</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note = 6</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC · note = 7</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 3</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 4</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 5</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 6</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 7</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN · colour = 8</a></li>
-</ul>
-<h3 id="ev-syntax_form">Syntax forms (returned range and description) <small>120 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Select a slot)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Run a function of the thermal printer card)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Run a function of the standard printer card)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Select a bank of the RAM card)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Quit the 80-column display)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Move a block of memory)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CARD-571000.html">CARD (Compare two blocks of memory)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CLD-501012.html">CLD</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CLS-501013.html">CLS</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COLOR-501091.html">COLOR</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CPOS-501014.html">CPOS</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CTONE-501093.html">CTONE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DATA-501030.html">DATA</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFINT-501003.html">DEFINT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEFUS-501024.html">DEFUS</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DEG-501025.html">DEG</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DIM-501027.html">DIM</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DLOAD-501083.html">DLOAD</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-APPF-551016.html">DOS APPF</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CAT-551001.html">DOS CAT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CLOSE-551011.html">DOS CLOSE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-CREATE-551009.html">DOS CREATE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-DEL-551006.html">DOS DEL</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETRD-551018.html">DOS GETRD</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-GETWR-551020.html">DOS GETWR</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-LOAD-551003.html">DOS LOAD</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-NEW-551008.html">DOS NEW</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-OPEN-551010.html">DOS OPEN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTRD-551017.html">DOS PUTRD</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-PUTWR-551019.html">DOS PUTWR</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RDALT-551015.html">DOS RDALT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-READ-551014.html">DOS READ</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-REN-551007.html">DOS REN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-RUN-551004.html">DOS RUN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a BASIC program)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler program)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a Forth program)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE an assembler and BASIC program)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-SAVE-551002.html">DOS SAVE (SAVE a binary file)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-URUN-551005.html">DOS URUN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRALT-551013.html">DOS WRALT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DOS-WRITE-551012.html">DOS WRITE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/DSAVE-501082.html">DSAVE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EDIT-501015.html">EDIT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/END-501004.html">END</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EOD-501016.html">EOD</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EOP-501017.html">EOP</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EXIT-501005.html">EXIT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FIXED-501028.html">FIXED</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FOR-TO-STEP-501006.html">FOR...TO...STEP</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOSUB-501008.html">GOSUB</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/GOTO-501002.html">GOTO</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/IF-THEN-501010.html">IF...THEN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (Numeric variables)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INPUT-501033.html">INPUT (String variable)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (Numeric)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LET-501034.html">LET (String)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-501019.html">LIST (Whole program)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-501019.html">LIST (From a line)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LIST-501019.html">LIST (Between two lines)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MUSIC-501088.html">MUSIC</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEW-501020.html">NEW</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NEXT-501007.html">NEXT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOISE-501090.html">NOISE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PLOAD-501081.html">PLOAD</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/POKE-501035.html">POKE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PRINT-501001.html">PRINT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PSAVE-501080.html">PSAVE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RAD-501026.html">RAD</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/READ-501031.html">READ</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/REM-501029.html">REM</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RENUMBER-501021.html">RENUMBER</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RESTORE-501032.html">RESTORE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RETURN-501009.html">RETURN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-501022.html">RUN (From the start)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-501022.html">RUN (From a line)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RUN-501022.html">RUN (With converted branches)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SCREEN-501092.html">SCREEN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SHAPE-501094.html">SHAPE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TIME-501078.html">TIME</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TIMOUT-501079.html">TIMOUT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TONE-501089.html">TONE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TRACE-501023.html">TRACE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/VOLUME-501087.html">VOLUME</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/WAIT-501011.html">WAIT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ABS-501036.html">ABS</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ASC-501052.html">ASC</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/ATN-501040.html">ATN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/CHRS-501053.html">CHR$</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/COS-501039.html">COS</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/EXP-501041.html">EXP</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FNUM-501046.html">FNUM</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/FVAL-501054.html">FVAL</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INT-501044.html">INT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/INUM-501045.html">INUM</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/KEY-501060.html">KEY</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LEN-501055.html">LEN → [0, 127]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/LOG-501042.html">LOG</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MIDS-501056.html">MID$</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/MOD-501047.html">MOD</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PEEK-501050.html">PEEK → [0, 255]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/PI-501048.html">PI</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-501049.html">RND (Random fraction)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/RND-501049.html">RND (Random integer)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SGN-501037.html">SGN → [-1, 1]</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SIN-501038.html">SIN</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/SQR-501043.html">SQR</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/TAB-501058.html">TAB</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/lparen-rparen-501076.html">( )</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/star-501063.html">*</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ (Addition)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/plus-501061.html">+ (String concatenation)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Subtraction)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/minus-501062.html">- (Unary minus)</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/slash-501064.html">/</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/AND-501066.html">AND</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/NOT-501069.html">NOT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/OR-501067.html">OR</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/XOR-501068.html">XOR</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../entries/caret-501065.html">^</a></li>
-</ul>
-<h3 id="ev-character_code">Character codes <small>503 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#characters">0-1, 3-7, 9-16, 18-19, 21-128, 130, 132-255</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#characters">0-9, 11-12, 14-128, 130, 132-133, 144-255</a></li>
-</ul>
-<h3 id="ev-variable_layout_field">Variables in memory <small>1 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#variables">String array (String array A$-Z$) · Strings</a></li>
-</ul>
-<h3 id="ev-program_layout_field">Program in memory <small>4 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">Tokenised text</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">Line number</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">Byte count</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">End of line</a></li>
-</ul>
-<h3 id="ev-memory_area">Memory areas (before and after) <small>2 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#variables">variables</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">program</a></li>
-</ul>
-<h3 id="ev-memory_pointer">Memory pointers <small>47 not tested</small></h3>
-
-<ul class="diag-ev-list">
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">PSEL</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">SETTINGS_41B0</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">SETTINGS_41B1</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">SETTINGS_41B2</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">SETTINGS_41B3</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">ROM_DEFAULTS</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">INPUT_HOOK</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">OUTPUT_HOOK</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">SCREEN_HOME</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CURSOR_COLUMN</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CURSOR_ROW</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CURSOR_OFFSET</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">REVERSE_MASK</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">KEYWORD_MODE</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CASE_MASK</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">KEY_CODE</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">INIT_ENTRY</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CRTC_TABLE</a></li>
-  <li class="ev-row-inferred"><span class="ev ev-inferred">INFERRED</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">KEYWORD_TABLE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">USER_SPACE_START</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">EOP</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">DEFAULT_USER_SPACE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">STACK_TOP</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CARD_ID</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CARD_CURRENT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CARD_DOSID</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CARD_ID80</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CARD_SOURCE</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CARD_TARGET</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CARD_LENGTH</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">DOS_HANDLER2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">DOS_HANDLER</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">DOS_DRIVER</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">DOS_FILE_DESCRIPTORS</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">DOS_HANDLER_BLOCK</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">DOS_SYSTEM_PARAMETER_1</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">DOS_DIRECTORY_BUFFER</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">DOS_SYSTEM_PARAMETER_2</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">DOS_DRIVER_BLOCK</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">INIT_FLAG</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">MEMORY_DUMP</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">MEMORY_COPY</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">MEMORY_MODIFY</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">FONT</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">SCREEN_MEMORY</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CRTC_ADDRESS</a></li>
-  <li class="ev-row-manual"><span class="ev ev-manual">MANUAL</span> <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#program">CRTC_DATA</a></li>
-</ul>
-<h3 id="ev-control_structure">Loops and subroutines in memory <small>0 not tested</small></h3>
-<p class="nothing">Nothing left</p>
 
 <h2 id="features">Features <small>28</small></h2>
 <h3>Missing answers <small>2</small></h3>
@@ -3355,6 +2858,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 </table>
 
 <h2 id="tables">Tables <small>6</small></h2>
+<p class="note">12 of 17 tables of this dialect are complete. <a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#tables">All tables with their state</a>.</p>
 <h3>To do or partial <small>5</small></h3>
 
 <table>
@@ -3369,7 +2873,7 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
 <h3>Tables without any state <small>1</small></h3>
 
 <p class="diag-list"><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html#tables">Editing</a></p>
-<h2 id="gaps">Gaps <small>20</small></h2>
+<h2 id="gaps">Missing data <small>20</small></h2>
 <h3>Parameters without description <small>0</small></h3>
 <p class="nothing">Nothing left</p>
 <h3>Forms without actions <small>0</small></h3>
@@ -3448,11 +2952,357 @@ IF A$=&#34;X&#34; THEN PRINT 1</code></td></tr>
   <tr><td>CFC (CTONE)</td><td><code>3</code></td><td>Colour format control of the CDP1869/70. 0: background and dots have their own colours (the colours of the palettes). 1: the hue of the dots is the hue of the background, only the luminance of each dot changes ('tone' mode).</td><td>On Emma 02 emulator (2026-12-04, 16 screenshots, data/sources/comx35/ctone_s<em>_t</em>.png, notes in COMX_CTONE_test_results.md): the luminance of a dot with CFC = 1 is that of the hardware colour with R = CCB0, B = CCB1, G = PCB (levels of the datasheet, the emulator draws one of them at 76 % instead of 70 %). Not seen on a real machine. With COLOR (1) and COLOR (5) (other COLB bits) the emulator draws the same levels per displayed colour, which is a different index-to-level assignment (see COMX_CTONE_test_results.md).</td></tr>
   </tbody>
 </table>
+<h2 id="ready">Ready for your verification <small>644</small></h2>
+<p class="note">Facts that reached their ceiling (tested where a test is possible, read on a source where it is not) and are not verified yet. Nothing is left to do on them except your check; the circle becomes full when <code>verified</code> is 1. A manual fact is listed only if it has a source; an inferred one is never listed by itself.</p>
+
+<details class="ready-area"><summary>Character codes <small>15</small></summary>
+<ul class="diag-list"><li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">character code Cursor right</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">character code Cursor left</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">character code 2</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">character code 8</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">character code 17</a> <span class="ref">[24]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">character code 20</a> <span class="ref">[24]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">character code Cursor right</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">character code Cursor left</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">character code 134</a></li>
+<li><a href="../entries/COLOR-501091.html">charset display #1 · COLOR</a></li>
+<li><a href="../entries/COLOR-501091.html">charset display #2 · COLOR</a></li>
+<li><a href="../entries/COLOR-501091.html">charset display #3 · COLOR</a></li>
+<li><a href="../entries/COLOR-501091.html">charset display #4 · COLOR</a></li>
+<li><a href="../entries/COLOR-501091.html">charset display #5 · COLOR</a></li>
+<li><a href="../entries/COLOR-501091.html">charset display #6 · COLOR</a></li>
+</ul></details>
+<details class="ready-area"><summary>Colours <small>10</small></summary>
+<ul class="diag-list"><li><a href="../entries/CTONE-501093.html">palette CTONE (1), black background, computer ou · CTONE</a> <span class="ref">[5]</span></li>
+<li><a href="../entries/CTONE-501093.html">palette CTONE (1), black background, keyboard ec · CTONE</a> <span class="ref">[5]</span></li>
+<li><a href="../entries/CTONE-501093.html">palette entry #89 · CTONE</a></li>
+<li><a href="../entries/CTONE-501093.html">palette entry #90 · CTONE</a></li>
+<li><a href="../entries/CTONE-501093.html">palette entry #91 · CTONE</a></li>
+<li><a href="../entries/CTONE-501093.html">palette entry #92 · CTONE</a></li>
+<li><a href="../entries/CTONE-501093.html">palette entry #93 · CTONE</a></li>
+<li><a href="../entries/CTONE-501093.html">palette entry #94 · CTONE</a></li>
+<li><a href="../entries/CTONE-501093.html">palette entry #95 · CTONE</a></li>
+<li><a href="../entries/CTONE-501093.html">palette entry #96 · CTONE</a></li>
+</ul></details>
+<details class="ready-area"><summary>Control structures and constructs <small>11</small></summary>
+<ul class="diag-list"><li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure #504901</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure #504902</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure field Variable address</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure field Text pointer</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure field Step sign</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure field Mode flags</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure field Step</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure field Limit</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure field Saved links</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure field Return pointer</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">control structure field Saved links</a></li>
+</ul></details>
+<details class="ready-area"><summary>Data and variables <small>11</small></summary>
+<ul class="diag-list"><li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Exponent</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Sign and mantissa</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Value</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Header</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Elements</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Header</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Elements</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Name</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Index</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Length</a></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">variable layout field Characters</a> <span class="ref">[2]</span></li>
+</ul></details>
+<details class="ready-area"><summary>Errors <small>108</small></summary>
+<ul class="diag-list"><li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E00</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E01</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E02</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E03</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E04</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E05</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E06</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E07</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E08</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E09</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E10</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E11</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E12</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E13</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E14</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E15</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E16</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E17</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E18</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E19</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E20</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E21</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E22</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E23</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E24</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E25</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E26</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E27</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E28</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E29</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E30</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E31</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E32</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E33</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E34</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E35</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E36</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E37</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E38</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E39</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E40</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E41</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E42</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E43</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E44</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E45</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E46</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E47</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E48</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E49</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E50</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E51</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E52</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E53</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E54</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E55</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E56</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E57</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E58</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">error E59</a> <span class="ref">[2]</span></li>
+</ul><p class="psmall">and 48 more</p></details>
+<details class="ready-area"><summary>Glyphs <small>131</small></summary>
+<ul class="diag-list"><li><a href="../entries/COLOR-501091.html">glyph 0 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 1 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 2 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 3 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 4 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 5 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 6 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 7 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 8 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 9 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 10 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 11 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 12 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 13 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 14 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 15 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 16 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 17 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 18 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 19 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 20 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 21 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 22 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 23 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 24 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 25 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 26 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 27 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 28 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 29 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 30 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 31 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 32 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 33 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 34 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 35 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 36 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 37 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 38 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 39 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 40 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 41 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 42 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 43 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 44 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 45 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 46 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 47 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 48 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 49 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 50 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 51 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 52 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 53 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 54 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 55 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 56 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 57 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 58 · COLOR</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/COLOR-501091.html">glyph 59 · COLOR</a> <span class="ref">[1]</span></li>
+</ul><p class="psmall">and 71 more</p></details>
+<details class="ready-area"><summary>Keywords and tokens <small>94</small></summary>
+<ul class="diag-list"><li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">abbreviation #500001</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">abbreviation #500002</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500401</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500402</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500403</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500404</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500405</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500406</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500407</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500408</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500410</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500411</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500412</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500413</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500414</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500415</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500417</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500418</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500419</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500420</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500421</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500422</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500423</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500424</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500425</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500426</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500427</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500428</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500429</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500430</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500431</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500432</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500433</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500434</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500435</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500436</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500437</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500438</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500439</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500440</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500441</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500442</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500443</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500444</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500445</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500446</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500447</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500448</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500449</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500450</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500451</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500452</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500453</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500454</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500455</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500456</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500457</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500458</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500459</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">keyword #500460</a> <span class="ref">[2]</span></li>
+</ul><p class="psmall">and 34 more</p></details>
+<details class="ready-area"><summary>Memory and hardware <small>29</small></summary>
+<ul class="diag-list"><li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">feature #96</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory area #7</a> <span class="ref">[4]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer USER_SPACE_START</a> <span class="ref">[4]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer EOP</a> <span class="ref">[4]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer DEFAULT_USER_SPACE</a> <span class="ref">[2]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer FONT</a> <span class="ref">[24]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer SCREEN_MEMORY</a> <span class="ref">[24]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer CRTC_ADDRESS</a> <span class="ref">[24]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer CRTC_DATA</a> <span class="ref">[24]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer DOS_HANDLER2</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer DOS_HANDLER</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer DOS_DRIVER</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer DOS_FILE_DESCRIPTORS</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer DOS_HANDLER_BLOCK</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer DOS_SYSTEM_PARAMETER_1</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer DOS_DIRECTORY_BUFFER</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer DOS_SYSTEM_PARAMETER_2</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer DOS_DRIVER_BLOCK</a> <span class="ref">[6]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer CARD_ID</a> <span class="ref">[26]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer CARD_CURRENT</a> <span class="ref">[26]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer CARD_DOSID</a> <span class="ref">[26]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer CARD_ID80</a> <span class="ref">[26]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer CARD_SOURCE</a> <span class="ref">[26]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer CARD_TARGET</a> <span class="ref">[26]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer CARD_LENGTH</a> <span class="ref">[26]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer INIT_FLAG</a> <span class="ref">[29]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer MEMORY_DUMP</a> <span class="ref">[28]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer MEMORY_COPY</a> <span class="ref">[28]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">memory pointer MEMORY_MODIFY</a> <span class="ref">[28]</span></li>
+</ul></details>
+<details class="ready-area"><summary>Sound <small>7</small></summary>
+<ul class="diag-list"><li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">musical note divisor #599951</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">musical note divisor #599952</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">musical note divisor #599953</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">musical note divisor #599954</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">musical note divisor #599955</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">musical note divisor #599956</a> <span class="ref">[1]</span></li>
+<li><a href="../dialects/COMX35_BASIC_V100_EXPBOX.html">musical note divisor #599957</a> <span class="ref">[1]</span></li>
+</ul></details>
+<details class="ready-area"><summary>Statements <small>228</small></summary>
+<ul class="diag-list"><li><a href="../entries/FORMAT-501018.html">entry FORMAT</a> <span class="ref">[2]</span></li>
+<li><a href="../entries/USR-501051.html">entry USR</a> <span class="ref">[2]</span></li>
+<li><a href="../entries/STRS-501057.html">entry STR$</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/MEM-501059.html">entry MEM</a> <span class="ref">[2]</span></li>
+<li><a href="../entries/eq-501070.html">entry =</a> <span class="ref">[2]</span></li>
+<li><a href="../entries/lt-gt-501071.html">entry &lt;&gt;</a> <span class="ref">[2]</span></li>
+<li><a href="../entries/gt-501072.html">entry &gt;</a> <span class="ref">[2]</span></li>
+<li><a href="../entries/lt-501073.html">entry &lt;</a> <span class="ref">[2]</span></li>
+<li><a href="../entries/gt-eq-501074.html">entry &gt;=</a> <span class="ref">[2]</span></li>
+<li><a href="../entries/lt-eq-501075.html">entry &lt;=</a> <span class="ref">[2]</span></li>
+<li><a href="../entries/CALL-501077.html">entry CALL</a> <span class="ref">[2]</span></li>
+<li><a href="../entries/TOUT-501084.html">entry TOUT</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/DOS-501085.html">entry DOS</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/POUT-501086.html">entry POUT</a> <span class="ref">[1]</span></li>
+<li><a href="../entries/DOS-CAT-551001.html">entry error #210 · DOS CAT</a></li>
+<li><a href="../entries/DOS-CAT-551001.html">entry error #211 · DOS CAT</a></li>
+<li><a href="../entries/DOS-CAT-551001.html">entry error #212 · DOS CAT</a></li>
+<li><a href="../entries/DOS-CAT-551001.html">entry error #216 · DOS CAT</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #217 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #218 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #219 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #220 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #221 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #224 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #225 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #226 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #227 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #228 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #229 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #230 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #231 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #234 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #235 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #236 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #237 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #238 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #239 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #240 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #243 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #244 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #245 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #246 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #247 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #248 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #249 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #250 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #253 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #254 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #255 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #256 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #257 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #258 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #259 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #260 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #263 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-SAVE-551002.html">entry error #264 · DOS SAVE</a></li>
+<li><a href="../entries/DOS-LOAD-551003.html">entry error #265 · DOS LOAD</a></li>
+<li><a href="../entries/DOS-LOAD-551003.html">entry error #266 · DOS LOAD</a></li>
+<li><a href="../entries/DOS-LOAD-551003.html">entry error #267 · DOS LOAD</a></li>
+<li><a href="../entries/DOS-LOAD-551003.html">entry error #270 · DOS LOAD</a></li>
+</ul><p class="psmall">and 168 more</p></details>
 </main>
-<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a></footer>
-<script src="../static/evidence_defs.js?v=1798539537"></script>
-<script src="../static/evidence.js?v=1798539537"></script>
-<script src="../static/search_index.js?v=1798539537"></script>
-<script src="../static/search.js?v=1798539537"></script>
+<footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a> · <a href="../progress.html">Progress</a></footer>
+<script src="../static/evidence_defs.js?v=1798672471"></script>
+<script src="../static/evidence.js?v=1798672471"></script>
+<script src="../static/search_index.js?v=1798672471"></script>
+<script src="../static/search.js?v=1798672471"></script>
 </body>
 </html>

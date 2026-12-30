@@ -188,18 +188,18 @@ SOURCES = [
 # ---------------------------------------------------------------------
 GE225, GE235, GE635 = ID + 1, ID + 2, ID + 3
 MACHINES = [
-    dict(id=GE225, code="GE225", name="General Electric GE-225", manufacturer="General Electric", year=None,
+    dict(id=GE225, code="GE225", name="General Electric GE-225", manufacturer="General Electric", year=None, test_means="EMULATOR",
          cpu="GE-225 (20-bit words)", char_encoding="ASCII",
          notes="With a Datanet-30 communications computer handling the Teletype terminals (Model 33 and 35), the first "
                "Dartmouth Time-Sharing System: the first BASIC programs ran on it on 1 May 1964. Replaced by the "
                "faster GE-235 around June 1964. [5]"),
-    dict(id=GE235, code="GE235", name="General Electric GE-235", manufacturer="General Electric", year=None,
+    dict(id=GE235, code="GE235", name="General Electric GE-235", manufacturer="General Electric", year=None, test_means="EMULATOR",
          cpu="GE-235 (20-bit words: three 6-bit characters)", char_encoding="ASCII",
          notes="The faster GE-225, with the Datanet-30: the Dartmouth Time-Sharing System from mid-1964 to 1967 "
                "(Phase I). Floating point of about 30 bits of mantissa (nine to ten digits), binary exponent from "
                "-256 to 255. [6] The DTSS-Win simulator [8] emulates this machine. GE sold the GE-235 with the "
                "Datanet-30 as the GE-265, with a copy of the Dartmouth system, from early 1965 [9]."),
-    dict(id=GE635, code="GE635", name="General Electric GE-635", manufacturer="General Electric", year=None,
+    dict(id=GE635, code="GE635", name="General Electric GE-635", manufacturer="General Electric", year=None, test_means="EMULATOR",
          cpu="GE-635 (36-bit words)", char_encoding="ASCII",
          notes="Installed at Dartmouth in late 1966 and early 1967; GE's Phase I operating system ran on it from "
                "September 1967. Dartmouth wrote the compilers: the 4th edition, first an experimental version of "
@@ -462,7 +462,7 @@ FEATURES_1 = [
     # code, value, verified, notes
     ("LINE_NUMBERS", "1-99999", False,
      "Called instruction numbers; the statements run in the order of their numbers, whatever the order they were "
-     "typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10000 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604, T605-T612; the same for 99999 and 100000), while the targets 100, 999, 1000, 2000, 5000, 9000 and 9999 are accepted: the largest jump target is 9999. Stored lines go higher: a last line numbered 11000, 20000, 32767 and 99999 is accepted and the program runs (T613-T616). A jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391). All on DTSS-Win, 2026-12-24; the limit of 9999 for the target is shown for the compiler of February 1965 only and is not entered as a limit of the parameter. Long lines: the source text of a line is stored whole (LIST shows it, the terminal wraps at 80 characters), but when the program is run (compiled) the characters 83 and 84 of the line, line number included, are replaced by `'0`: a PRINT label whose closing quote falls there never closes (72 or 73 letters after `10 PRINT \"`: INCORRECT FORMAT IN 10), a pair after the closing quote gives ILLEGAL FORMULA (71 letters), otherwise the pair is printed in the text (T617-T638, T651-T655, T652 by hand; seen on DTSS-Win, the rule is deduced; whether it belongs to the original compiler of 1965 and to the other editions is not known; a REM line of 200 letters is unaffected)."),
+     "typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10000 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604, T605-T612; the same for 99999 and 100000), while the targets 100, 999, 1000, 2000, 5000, 9000 and 9999 are accepted: the largest jump target is 9999. Stored lines go higher: a last line numbered 11000, 20000, 32767 and 99999 is accepted and the program runs (T613-T616). A jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391). Lines of a file loaded with OLD (2026-12-30, T1014-T1021): a line numbered 0 or 1 or `00010` is accepted and runs, `10.5` gives ILLEGAL INSTRUCTION, a number of 100000 gives ILLEGAL NUMBER, a repeated number runs both lines, lines out of order run in the order of the file, not sorted. All on DTSS-Win, 2026-12-24; the limit of 9999 for the target is shown for the compiler of February 1965 only and is not entered as a limit of the parameter. Long lines: the source text of a line is stored whole (LIST shows it, the terminal wraps at 80 characters), but when the program is run (compiled) the characters 83 and 84 of the line, line number included, are replaced by `'0`: a PRINT label whose closing quote falls there never closes (72 or 73 letters after `10 PRINT \"`: INCORRECT FORMAT IN 10), a pair after the closing quote gives ILLEGAL FORMULA (71 letters), otherwise the pair is printed in the text (T617-T638, T651-T655, T652 by hand; seen on DTSS-Win, the rule is deduced; whether it belongs to the original compiler of 1965 and to the other editions is not known; a REM line of 200 letters is unaffected)."),
     ("MULTIPLE_STATEMENTS", "No", False, None),
     ("STATEMENT_SEPARATOR", "None", False, None),
     ("LET", "Mandatory", False, '`10 A=5*5` is not a statement. [5]'),
@@ -1321,6 +1321,8 @@ FEATURES_2 = [
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", True,
      "[2] does not say. Checked on DTSS-Win (compiler of February 1965): changing N inside `FOR I = 1 TO N` does not "
      "change the number of passages (TESTF2)."),
+    ("LINE_MAX_TOKENS", "Not applicable", False,
+     'The compiler of February 1965 reads the line one character per word into a line buffer (blanks outside quotes are deleted, the characters go through a translation table) and decodes the statement from its first letters with a jump table: no token is made, so no limit in tokens applies ([7] Ln. 195-215, 335-470 of BA-1). The source text of the line is kept whole: LIST shows it as typed. Checked on DTSS-Win (compiler of February 1965): T617-T638.'),
     ("FOR_REENTRY", "Opens a nested loop", True,
      "Checked on DTSS-Win (compiler of February 1965): `FOR I = 1 TO 2` with `FOR I = 1 TO 3` inside it is accepted, "
      "with no error; the inner loop shares the variable, so the outer one ends after one passage (TESTF3). The "
@@ -1364,7 +1366,7 @@ ENTRIES_2 = [
                   descr="',' moves to the next zone of 15 characters (after the fifth, to the next line); ';' moves "
                         "to the next multiple of three characters, at least six per number. A PRINT ending with a "
                         "comma or semicolon does not end the line; PRINT alone skips a line."),
-                print_label_form()],
+                print_label_form(descr="The separator is optional between a literal string and an expression, and DTSS-Win also accepts two literals with none: `PRINT \"A\" \"B\"` prints AB (T671); `PRINT \"A\"+1` prints A 1 (T681).")],
          notes="Numbers: up to six significant digits, integers in full up to nine digits, no trailing zeros, "
                "numbers below 0.1 as `X.XXXXXE-Y` unless they fit in six decimal places; integers without a "
                "decimal point [2] pp. 31-35. On DTSS-Win (compiler of February 1965) the exponent is printed after a "
@@ -1449,17 +1451,17 @@ TABLES_2 = [
                            "RND is x = (33 * x + 604042784) mod 2^30 with the value x / 2^30 in [0,1), period 2^25, and the seed of the object (the listing would give another one): "
                            "INT(100*RND(1))+1 gives 75, 20, 5, 93, 6, 23, 87, 7, 59, 94 and the first values are .746478 .196324 4.12519 E-2 .92387 5.02632 E-2 (as printed by DTSS-Win). "
                            "Printing: an integer below 2^30 prints with all its digits and no point; any other number is rounded to 6 significant digits, plain form from 0.1 to 10^6 "
-                           "(DTSS-Win prints values below 0.1 in E form, e.g. 4.12519 E-2) without trailing zeros, otherwise the E form `d.ddddd E sn` (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that "
+                           "(below 0.1 the plain form is kept while the value fits in six decimal places: .000001, .099999; 4.12519 E-2 does not fit and prints in E form on DTSS-Win, tests T142, B08) without trailing zeros, otherwise the E form `d.ddddd E sn` (1.00000 E 6, 9.99999 E-2, 5.82077 E-9); a non-integer that "
                            "rounds to an integer keeps the point (1., -45., 123457.); 999999.5 prints 1.00000 E 6; the zones of PRINT are 15 characters wide, 5 per line. "
                            "Functions: SQR and LOG of a negative number print their message and go on with the absolute value; LOG(0) gives its message and a very large negative number (DTSS-Win: -5.78960 E 76); INT truncates toward zero; there is no SGN (SGN(-3), SGN(0) and SGN(5) print the message of SQR and 1.73205, 0 and 2.23607: the compiler reads SGN as SQR, tests T011 and T404); "
                            "0^0 = 1, 0^(-1) gives its message and a very large number (DTSS-Win: 5.78960 E 76), (-2)^3 = -8, (-2)^.5 gives its message and continues with 2^.5; 1/0 leaves the dividend in the accumulator "
                            "(DTSS-Win prints 1 with no message; the trap that would print DIVISION BY ZERO seems not active there); underflow gives 0 with no message (1E-38 squared prints 0 although 1E-76 is above 4.3E-78: not understood, test T352); OVERFLOW: see the final tests. "
-                           "DIM: the first bound is packed as (rows+1)*512 + (columns+1), so a bound above 511 does not fit; a repeated DIM is not checked (new allocation, the old one is lost). "
+                           "DIM: the first bound is packed as (rows+1)*512 + (columns+1), so a bound above 511 does not fit the packing, yet DTSS-Win accepts DIM A(512,1) with no message (test T168); a repeated DIM is not checked (new allocation, the old one is lost). "
                            "Map of the messages (listing + object, emulator): run time (routine rmess, flag Q: below 0 ends the run, above 0 goes on, 0 prints no IN): "
                            "OUT OF DATA (ends), SQUARE ROOT OF NEGATIVE NUMBER, LOG OF NEGATIVE NUMBER and LOG OF ZERO (go on), PROGRAM OVER TIME LIMIT (64 seconds, TEACH, ends), "
                            "RETURN BEFORE GOSUB (ends), SUBSCRIPT ERROR (the subscript is truncated, 0 is allowed, negative or above the declared limit is an error, ends), "
                            "DIVISION BY ZERO, OVERFLOW and UNDERFLOW (trap, go on; not shown by DTSS-Win), ZERO TO A NEGATIVE POWER and ABSOLUTE VALUE RAISED TO POWER (go on), "
-                           "GOSUBS NESTED TOO DEEPLY (ends), INPUT DATA NOT IN CORRECT FORMAT (no IN, the statement starts again; NOT seen on DTSS-Win: an answer with letters, ABC, is read as a number and prints 1.12271 E-5 with no message, so another kind of wrong answer is needed to trigger it). Compile time (printed with IN nnn, at most 10, "
+                           "GOSUBS NESTED TOO DEEPLY (ends), INPUT DATA NOT IN CORRECT FORMAT (no IN, the statement starts again; seen on DTSS-Win in its form `INPUT DATA NOT IN CORRECT FORMAT. RETYPE IT.` and a new question mark, for an empty answer, too few or too many numbers and a number per line for two targets, tests T998-T1002; an answer with letters, ABC, is not an error there: it is read as a number and prints 1.12271 E-5). Compile time (printed with IN nnn, at most 10, "
                            "the run does not start if there is one): ILLEGAL INSTRUCTION (a word not in the q table), ILLEGAL CONSTANT (DATA), ILLEGAL NUMBER (line numbers), ILLEGAL VARIABLE, "
                            "DIMENSION TOO LARGE, INCORRECT FORMAT (LET), ILLEGAL RELATION (IF), ILLEGAL FORMULA, TOO MANY LOOPS, NOT MATCHED WITH FOR, END IS NOT LAST, NO END INSTRUCTION "
                            "(printed at the end of the message, EOM), UNDEFINED NUMBER, UNDEFINED FUNCTION; without IN and ending the run: NO DATA, FOR WITHOUT NEXT, PROGRAM TOO LONG "
@@ -1522,6 +1524,8 @@ FEATURES_3 = [
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", True, 'The formulas are "evaluated once and for all upon entering the FOR statement". [3] p. 21 [4] p. 37 Also checked on DTSS-Win (TESTF2).'),
     ("GOSUB_NESTING", "Yes", True, 'A subroutine may call another. [3] p. 28 [4] p. 49 Checked on DTSS-Win (compiler of February 1965).'),
     ("GOSUB_RECURSION", "No", False, 'A GOSUB inside a subroutine must not call a subroutine already entered: "Recursion is not allowed!" [3] p. 28 (read by the editor on the scan). [4] does not address it. The compiler of February 1965 (DTSS-Win) runs a recursive subroutine all the same (TESTF4: 3 2 1 DONE).'),
+    ("LINE_MAX_TOKENS", "Not applicable", False,
+     'The compiler of February 1965 reads the line one character per word into a line buffer (blanks outside quotes are deleted, the characters go through a translation table) and decodes the statement from its first letters with a jump table: no token is made, so no limit in tokens applies ([7] Ln. 195-215, 335-470 of BA-1). The source text of the line is kept whole: LIST shows it as typed. Checked on DTSS-Win (compiler of February 1965): T617-T638.'),
 ]
 ERRORS_3 = [
     ("OUT_OF_DATA", "OUT OF DATA", "READ finds no data left: the program stops [3] p. 36.", None),
@@ -1869,7 +1873,7 @@ ENTRIES_4 = [
                   [("IO_PRINT", "FULL", None), ("IO_POSITION", "FULL", "TAB(n)")], orig="PRINT", title="Items",
                   descr="',' moves to the next of five zones of 15 columns; ';' packs: a number is printed as its sign "
                         "(minus or space), the digits and one space. A final ',' or ';' keeps the line open."),
-                print_label_form(C(P("item"), P("item", "STR_EXPR")))],
+                print_label_form(C(P("item"), P("item", "STR_EXPR")), descr="The separator is optional between a literal string and an expression, and DTSS-Win also accepts two literals with none: `PRINT \"A\" \"B\"` prints AB (T671).")],
          notes="Integers of more than eight digits are printed as `1.34218 E+8`; other numbers with up to six "
                "significant digits, below 0.1 in E form unless they fit in six decimal places [4] p. 41.",
          page="34, 38-42", src=None),
@@ -2704,6 +2708,24 @@ SYNTAX_EXAMPLE = {"DATA 1, 2, 3", "DEF FNC(Z) = Z↑3 + 2.7*Z", "DIM A(17), B(15
                   "CHANGE A TO A$", 'PRINT "TEXT" X', "LET X = Y = A(3,1) = 1", "X↑2"}
 
 
+_TL = [0]
+_REJ = ("DTSS-Win (compiler of February 1965) rejects %s with ILLEGAL INSTRUCTION (tests of 2026-12-30, T1054-T1094 and the "
+        "Rule T battery): the entry cannot be tested on it.")
+ENTRY_TEST_LIMIT_L3 = {
+    "RESTORE": _REJ % "RESTORE", "MAT READ": _REJ % "MAT READ", "MAT PRINT": _REJ % "MAT PRINT", "MAT": _REJ % "the MAT statements",
+    "SGN": "DTSS-Win (compiler of February 1965) has no SGN: it reads SGN as SQR (SGN(3) prints 1.73205, test T162): the entry "
+           "cannot be tested on it.",
+    "INT": "DTSS-Win (compiler of February 1965) truncates toward zero (INT(-2.5) = -2, tests T154, B09), the 2nd-edition "
+           "behaviour: the floor of the 3rd edition cannot be tested on it.",
+}
+ENTRY_TEST_LIMIT = {
+    L1: (GE225, "DTSS-Win runs the compiler of February 1965 for the GE-235, not the 1964 compiler of the GE-225 (no copy of it "
+                "is among the sources): the entry can be tested only through its identity with the 2nd edition."),
+    L4: (GE635, "DTSS-Win runs the compiler of February 1965, older than the 4th edition (January 1968) of the GE-635: the "
+                "entry cannot be tested on it."),
+}
+
+
 def syntax_difference_note(orig):
     if orig in SYNTAX_EXAMPLE:
         return ("The manual prints a worked example (`%s`) instead of a general form; the rebuilt syntax names the parts of the "
@@ -2855,6 +2877,9 @@ def fact_source_stmt(table, row_id, source_id, page=None, location=None, row_key
 
 
 def row(table, values):
+    # The user's verifications live in data/verified.csv (rule of 2026-12-30): a generator never writes verified = 1.
+    if values.get("verified"):
+        values = dict(values, verified=0)
     if table == "entry_source":
         if values.get("source_id") is None:
             return ""
@@ -2968,6 +2993,11 @@ def generate():
 
     for m in MACHINES:
         w(row("machine", dict(m, evidence="MANUAL")))
+    # What the reference means (the DTSS-Win simulator of the GE-235) cannot show; limits found by the chat Emulatori in its survey runs.
+    for _k, _tb in enumerate(("memory_area", "memory_pointer", "device_code"), start=1):
+        w(row("test_limit", dict(id=ID + 85000 + _k, machine_id=GE235, table_name=_tb, ceiling="MANUAL", evidence="INFERRED",
+                                 reason="DTSS-Win runs the Dartmouth BASIC dialect; it does not show hardware facts of the GE-235 "
+                                        "such as the word format or the timing of the instructions.")))
     for mid, kind, provided, notes in MACHINE_PERIPHERALS:
         w(row("machine_peripheral", dict(machine_id=mid, kind=kind, provided=provided, notes=notes,
                                                 evidence="MANUAL")))
@@ -3198,7 +3228,7 @@ def generate():
         for code, value, verified, notes in ld["features"]:
             old = feature_id.get(code)
             w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) "
-              f"SELECT {lid}, id, {q(feature_code(code, value))}, {1 if verified else 0}, {q(notes)}, {q('REMOVE' if value == REMOVED else 'REPLACE' if old else 'ADD')}, "
+              f"SELECT {lid}, id, {q(feature_code(code, value))}, 0, {q(notes)}, {q('REMOVE' if value == REMOVED else 'REPLACE' if old else 'ADD')}, "
               f"{old or 'NULL'}, {q(feature_evidence(code, value, notes))} FROM feature_kind WHERE code = {q(code)};")
             if feature_evidence(code, value, notes) == "MANUAL":
                 # the sources cited in the notes with no locator: the row is tied to each of them (no page read)
@@ -3272,6 +3302,18 @@ def generate():
                                 usage_mode=usage_mode(e),
                                 evidence=source_evidence(src))))
             w(row("entry_source", dict(entry_id=eid, source_id=src, page=e["page"])))
+            if lid == L3 and e["name"] in ENTRY_TEST_LIMIT_L3:
+                # DTSS-Win (compiler of February 1965, GE-235) rejects these statements or computes them as the 2nd edition does.
+                _TL[0] += 1
+                w(row("test_limit", dict(id=ID + 86000 + _TL[0], machine_id=GE235, entry_id=eid, ceiling="MANUAL",
+                                         evidence="TESTED", reason=ENTRY_TEST_LIMIT_L3[e["name"]])))
+            if lid in ENTRY_TEST_LIMIT:
+                # User decision 2026-12-29: DTSS-Win (compiler of February 1965, GE-235) stands for the machines of the 1st and 4th
+                # edition only with a limit on each entry: the ceiling is MANUAL, no test can show these entries on their own compiler.
+                _mid, _why = ENTRY_TEST_LIMIT[lid]
+                _TL[0] += 1
+                w(row("test_limit", dict(id=ID + 86000 + _TL[0], machine_id=_mid, entry_id=eid, ceiling="MANUAL",
+                                         evidence="INFERRED", reason=_why)))
             entry_par_ids, form_ids = {}, {}
             for k, f in enumerate(e["forms"], start=1):
                 counter["form"] += 1
@@ -3447,6 +3489,39 @@ def generate():
     w(f"INSERT INTO fact_source (id, table_name, row_id, source_id, page) SELECT {ID + 78000} + ROW_NUMBER() OVER (ORDER BY id), 'character_code', id, "
       f"CASE WHEN id < 292000 THEN {SRC_ASCII63} ELSE {SRC_ASCII68} END, CASE WHEN id < 292000 THEN '5-6' ELSE '7' END "
       f"FROM character_code WHERE id BETWEEN 291000 AND 292999 AND evidence = 'MANUAL' AND name IS NOT NULL;")
+    # Rule T review of the entries of the 2nd and 3rd edition run on DTSS-Win (battery Z-rulet, 2026-12-30, tests/dartmouth/logs/LOG_T668_T1094.TXT)
+    _RV = "2026-12-30"
+    _NC = "No case of the battery covers it."
+    _R = {
+        (ID + 2, "NEXT"): dict(SYNTAX=("CONFIRMED", "Cases T730-T740."), LIMITS=("NOT_COVERED", _NC), PARAMETER_TYPES=("CONFIRMED", "A literal, a number or no variable gives ILLEGAL VARIABLE; two variables or a formula give INCORRECT FORMAT."),
+            VARIABLE_TYPES=("CONFIRMED", "The variable keeps the last value of the loop (T734)."), RETURN_TYPE=("NOT_COVERED", _NC), ERRORS=("CONFIRMED", "NEXT before FOR gives NOT MATCHED WITH FOR (T730)."), EFFECT=("CONFIRMED", "Cases T731-T740."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
+        (ID + 2, "DATA"): dict(SYNTAX=("CONFIRMED", "Cases T766-T773: empty fields and leading or trailing commas accepted."), LIMITS=("CONFIRMED", "Cases T779-T782: 16-digit constants loop, 17 digits ILLEGAL CONSTANT; 64 values."), PARAMETER_TYPES=("CONFIRMED", "A label or a formula loops on OVERFLOW IN 0 (T771, T773); DATA A reads 0 (T772)."),
+            VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC), ERRORS=("CONFIRMED", "No DATA value gives NO DATA at READ (T766); DATA after END is ignored (T783)."), EFFECT=("CONFIRMED", "Cases T767-T770."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
+        (ID + 2, "STOP"): dict(SYNTAX=("CONFIRMED", "STOP 1 and STOP, are accepted and the argument is ignored (T816, T817)."), LIMITS=("NOT_COVERED", _NC), PARAMETER_TYPES=("NOT_COVERED", _NC), VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC),
+            ERRORS=("CONFIRMED", "A program with STOP and no END prints a series of ILLEGAL NUMBER lines (T819)."), EFFECT=("CONFIRMED", "Cases T815-T819."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
+        (ID + 2, "PRINT"): dict(SYNTAX=("CORRECTED", "The label form also accepts two literals with no separator (T671) and a literal plus a formula (T681); the description of the form says so now."), LIMITS=("CONFIRMED", "Five zones per line (T686, T687); a label of 100 characters is garbled at characters 83-84 (known)."),
+            PARAMETER_TYPES=("CONFIRMED", "A$, 1+\"A\", (1,2) and A B give ILLEGAL FORMULA; blanks inside a number are ignored (T669)."), VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC), ERRORS=("CONFIRMED", "An unclosed label gives INCORRECT FORMAT."),
+            EFFECT=("CONFIRMED", "Cases T669-T687: leading and double commas accepted (T676, T677), a trailing comma or semicolon keeps the line (T674, T675)."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
+        (ID + 3, "INPUT"): dict(SYNTAX=("CONFIRMED", "Cases T995-T1013: a trailing comma is accepted, two targets with no comma give INCORRECT FORMAT."), LIMITS=("NOT_COVERED", _NC), PARAMETER_TYPES=("CONFIRMED", "INPUT A$ gives INCORRECT FORMAT, then ILLEGAL FORMULA."), VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC),
+            ERRORS=("CONFIRMED", "INPUT alone gives ILLEGAL VARIABLE; INPUT DATA NOT IN CORRECT FORMAT. RETYPE IT. for an empty answer or the wrong number of values (T998-T1002)."), EFFECT=("CONFIRMED", "The prompt is `? ` (T995-T997)."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
+        (ID + 3, "SQR"): dict(SYNTAX=("CONFIRMED", "SQR (1) with a space is accepted."), LIMITS=("CONFIRMED", "SQR(1E-39) prints 3.16228 E-20."), PARAMETER_TYPES=("CONFIRMED", "Every malformed call gives ILLEGAL FORMULA IN n."), VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC),
+            ERRORS=("CONFIRMED", "SQR(-1) prints SQUARE ROOT OF NEGATIVE NUMBER IN n (the manual [3] words it with A) and goes on with the root of the absolute value."), EFFECT=("CONFIRMED", "Root of the absolute value."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
+        (ID + 3, "EXP"): dict(SYNTAX=("CONFIRMED", "EXP (1) with a space is accepted."), LIMITS=("CONFIRMED", "EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38; EXP(176.7) is 5.49332 E 76 and EXP(176.8) to EXP(177.4) print small wrong numbers (.524306 to .955348; T1123, T1130), EXP(177.5) to EXP(178) print 0; EXP(-169) = 4.02006 E-74, EXP(-170) prints 0.00000 E-74, below -169.5 a bare 0. (T1131): observations, no EXP TOO LARGE message was seen."), PARAMETER_TYPES=("CONFIRMED", "Malformed calls give ILLEGAL FORMULA."),
+            VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC), ERRORS=("NOT_COVERED", "EXP TOO LARGE (from [3]) was not seen on DTSS-Win."), EFFECT=("CONFIRMED", "Values of the battery agree."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
+        (ID + 3, "RETURN"): dict(SYNTAX=("CONFIRMED", "RETURN 20 and RETURN, are accepted silently (T810, T811)."), LIMITS=("CONFIRMED", "A GOSUB to its own line gives GOSUBS NESTED TOO DEEPLY IN 10 (T807)."), PARAMETER_TYPES=("NOT_COVERED", _NC), VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC),
+            ERRORS=("CONFIRMED", "RETURN first gives RETURN BEFORE GOSUB IN 10 (T809, T814)."), EFFECT=("CONFIRMED", "Cases T793-T814."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
+        (ID + 3, "PRINT"): dict(SYNTAX=("CORRECTED", "As in the 2nd edition: two literals with no separator are accepted (T671); the description of the form says so now."), LIMITS=("CONFIRMED", "Five zones per line (T686, T687)."), PARAMETER_TYPES=("CONFIRMED", "1+\"A\", A$ and (1,2) give ILLEGAL FORMULA."), VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC),
+            ERRORS=("CONFIRMED", "An unclosed label gives INCORRECT FORMAT."), EFFECT=("CONFIRMED", "Cases T669-T687."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
+        (ID + 3, "DATA"): dict(SYNTAX=("CONFIRMED", "Cases T766-T773."), LIMITS=("CONFIRMED", "64 values run, 65 give NO END INSTRUCTION; 17-digit constants ILLEGAL CONSTANT (T779-T782)."), PARAMETER_TYPES=("CONFIRMED", "A label or a formula loops on OVERFLOW IN 0 (T771, T773)."), VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC),
+            ERRORS=("CONFIRMED", "NO DATA at READ (T766); DATA after END is ignored (T783)."), EFFECT=("CONFIRMED", "Cases T767-T770."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
+    }
+    _rid = ID + 87000
+    for (_lay, _nm), _props in _R.items():
+        assert len(_props) == 8, _nm
+        for _pr, (_oc, _tx) in _props.items():
+            _rid += 1
+            w(f"INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) "
+              f"SELECT {_rid}, id, {q(_pr)}, {q(_oc)}, {q(_RV)}, NULL, {q(_tx)} FROM entry WHERE layer_id = {_lay} AND name = {q(_nm)} AND operation != 'REMOVE';")
     out.append("-- AFTER_LINEAGE")
     out.extend(late)
     return "\n".join(out) + "\n"

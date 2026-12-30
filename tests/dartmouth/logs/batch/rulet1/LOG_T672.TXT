@@ -1,0 +1,11 @@
+OLD T672
+RUN
+
+
+T672    02:10   DEC 30, 2026
+
+A 1   
+  
+  
+TIME   0 SECS.
+

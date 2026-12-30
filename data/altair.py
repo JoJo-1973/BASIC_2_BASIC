@@ -72,7 +72,7 @@ SOURCES = [
 # ---------------------------------------------------------------------
 # Machine, dialect, layer
 # ---------------------------------------------------------------------
-MACHINE = dict(id=ID + 1, code="ALTAIR_8800", name="MITS Altair 8800", manufacturer="MITS", year=None,
+MACHINE = dict(id=ID + 1, test_means="EMULATOR", code="ALTAIR_8800", name="MITS Altair 8800", manufacturer="MITS", year=None,
                cpu="Intel 8080", char_encoding="ASCII",
                video_kind="TELEPRINTER", video_graphics="TEXT_ONLY", video_provided="EXPANSION",
                notes="No video output of its own: input and output go through a Teletype ASR-33 (stated by the editor, "
@@ -1234,6 +1234,12 @@ def generate():
         src = SRC_TAPE if d["code"] == "ALTAIR_BASIC_1_0" else SRC_TAPE2
         w(f"INSERT INTO fact_source (id, table_name, row_key, source_id) VALUES ({ID + 8000 + k}, 'machine_dialect', "
           f"{q(str(MACHINE['id']) + '/' + str(d['id']))}, {src});")
+    # What the reference emulator (Open SIMH AltairZ80, D-0451) cannot show: the editor codes of 1.0 were not covered by its runs
+    # (docs/systems/emulators-results-external.md). INFERRED ceiling: 1.0 has no manual. Not proved by a test: verified = 0.
+    w(row("test_limit", dict(id=ID + 8200, machine_id=MACHINE["id"], area="Editor", ceiling="INFERRED",
+                             reason="The runs of the reference emulator (Open SIMH AltairZ80) did not cover the editor codes of "
+                                    "BASIC 1.0, so an editor fact of 1.0 cannot be shown by a test yet.",
+                             evidence="INFERRED", verified=0)))
     w("COMMIT;")
     # The table party is filled by data/lineage.sql, loaded last: the rows that read it go after this marker (build_database.py).
     w("")
@@ -2066,11 +2072,12 @@ ENTRIES2 = [
       diff="The change of sign has precedence 7DH: below the power, above * and /.",
       notes="Precedence bytes: change of sign 7DH, subtraction 79H."),
     E("+", "OPERATOR", "Unary plus, addition and joining of strings.", [
-        F(S(K("+"), P("a", att=True)), {}, [("OP_POS", "FULL", None)], assoc="NONE", op="UNARY_ARITHMETIC", title="Unary plus", ret=FLOAT),
+        F(S(K("+"), P("a", att=True)), {}, [("OP_POS", "FULL", None)], prec=7, assoc="NONE", op="UNARY_ARITHMETIC", title="Unary plus", ret=FLOAT),
         F(binary("+"), {}, [("OP_ADD", "FULL", None)], assoc=LEFT, prec=5, op="ARITHMETIC", title="Addition", ret=FLOAT),
         F(S(P("a", "STR_EXPR"), K("+"), P("b", "STR_EXPR")), {}, [("STR_CONCAT", "FULL", None)], assoc=LEFT, prec=5,
           op="STRING", title="Joining strings", ret=STRF)],
-      diff="Also joins strings (LS if the result is longer than 255)."),
+      diff="Also joins strings (LS if the result is longer than 255).",
+      notes="Unary plus, precedence 7: no effect, the evaluator skips the sign token, so the level cannot be observed; the same as the unary minus by convention [6] @ $0A1F-$0A21."),
     E("*", "OPERATOR", "Multiplication.", [
         F(binary("*"), {}, [("OP_MUL", "FULL", None)], assoc=LEFT, prec=6, op="ARITHMETIC", ret=FLOAT)],
       diff="Same operation; precedence renumbered for the new operators (byte 7BH).", notes="Precedence byte 7BH."),
@@ -2142,6 +2149,8 @@ ENTRY_ERRORS2 = {
     "STR$": [EE("TM", "The argument is a string.")],
     "STOP": [], "END": [],
 }
+ENTRY_ERRORS2["NEW"] = [EE("SN", "Anything after the keyword.")]
+ENTRY_ERRORS2["CLEAR"] = [EE("SN", "Anything after the keyword.")]
 ENTRY_ERRORS2["/"] = [EE("/0", "The divisor is 0."), EE("OV", "The quotient is too large.")]
 ENTRY_ERRORS2["*"] = [EE("OV", "The product is too large.")]
 ENTRY_ERRORS2 = {k: v for k, v in ENTRY_ERRORS2.items() if v}

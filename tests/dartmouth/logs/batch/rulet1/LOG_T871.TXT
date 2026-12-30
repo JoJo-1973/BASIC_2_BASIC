@@ -1,0 +1,12 @@
+OLD T871
+RUN
+
+
+T871    03:03   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

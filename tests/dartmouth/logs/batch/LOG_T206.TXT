@@ -1,0 +1,12 @@
+old t206
+run
+
+
+T206    00:19   DEC 30, 2026
+
+
+NO END INSTRUCTION  
+  
+  
+TIME   0 SECS.
+

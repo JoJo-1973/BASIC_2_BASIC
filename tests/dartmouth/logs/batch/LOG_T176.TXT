@@ -1,0 +1,12 @@
+old t176
+run
+
+
+T176    00:11   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,14 @@
+old t198
+
+PROGRAM NOT SAVED--T198
+run
+
+
+T198    00:17   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

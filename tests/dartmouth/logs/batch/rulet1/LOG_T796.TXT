@@ -1,0 +1,12 @@
+OLD T796
+RUN
+
+
+T796    02:43   DEC 30, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,12 @@
+OLD T980
+RUN
+
+
+T980    03:32   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

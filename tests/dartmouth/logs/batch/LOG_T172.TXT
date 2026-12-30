@@ -1,0 +1,13 @@
+old t172
+run
+
+
+T172    00:10   DEC 30, 2026
+
+
+TOO  MANY  LOOPS     IN 530
+NOT MATCHED WITH FOR IN 540
+  
+  
+TIME   0 SECS.
+

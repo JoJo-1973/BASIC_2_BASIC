@@ -53,7 +53,7 @@ def usage_mode(e):
 # Sources
 # ---------------------------------------------------------------------
 (SRC_MANUAL, SRC_OPMAN, SRC_DISASM, SRC_SANDER, SRC_HOWELL, SRC_HUSTON, SRC_FORUM, SRC_ANALYSIS,
- SRC_WILLEGAL, SRC_MM5740, SRC_CHARSET, SRC_2513, SRC_PAGETABLE, SRC_WOZ, SRC_ACI, SRC_REPLICA_WIKI, SRC_BRIEL, SRC_EDITOR, SRC_REPLICA_KBD, SRC_REVB_PHOTO, SRC_BUILD_GUIDE, SRC_REVB_GERBER, SRC_MM5740_DS, SRC_REPLICA_REVC, SRC_REPLICA_SE, SRC_APPLE2_REF, SRC_APPLE2_PHOTO, SRC_R1_FIRMWARE, SRC_SBPROJECTS, SRC_RIGHTO, SRC_PS2) = (ID + k for k in range(1, 32))
+ SRC_WILLEGAL, SRC_MM5740, SRC_CHARSET, SRC_2513, SRC_PAGETABLE, SRC_WOZ, SRC_ACI, SRC_REPLICA_WIKI, SRC_BRIEL, SRC_EDITOR, SRC_REPLICA_KBD, SRC_REVB_PHOTO, SRC_BUILD_GUIDE, SRC_REVB_GERBER, SRC_MM5740_DS, SRC_REPLICA_REVC, SRC_REPLICA_SE, SRC_APPLE2_REF, SRC_APPLE2_PHOTO, SRC_R1_FIRMWARE, SRC_SBPROJECTS, SRC_RIGHTO, SRC_PS2, SRC_POM1) = (ID + k for k in range(1, 33))
 SOURCES = [
     (SRC_MANUAL, "Preliminary Apple BASIC Users Manual", "Apple Computer Company", "Apple Computer Company", 1976,
      "MANUAL", None,
@@ -194,6 +194,11 @@ SOURCES = [
      "https://wiki.osdev.org/PS/2_Keyboard",
      "Read through a summary of the page, not in full: the table Scan Code Set 2 (make codes; the break code has the prefix F0, the extended keys the prefix E0). Used only to name the key of each scan code "
      "that the keyboard encoder of the Replica 1 translates [28]; the firmware does not name the keys."),
+    (SRC_POM1, "POM1 1.9.8, Apple-1 emulator (documentation of the Windows package)", "A. Verhille", "github.com/habib256/POM1", 2026, "MANUAL",
+     "https://github.com/habib256/POM1",
+     "README.txt, roms/README.md, sketchs/doc/APPLE1DEV.md and the texts of POM1.exe (tools/emulators/external/POM1/, local), read in December 2026; the emulator is not run for these statements. "
+     "It states: the 13 presets (two of them Replica 1 with 8 KB of RAM), the Apple-1 glyph set charmap.rom (2513) or the host font, optional noise in RAM at power-on (default zeroed), "
+     "optional out-of-range RAM (reads $FF), optional DRAM refresh stall, an emulated cassette interface; it does not say that it reproduces the 6x8 video or the PS/2 keyboard of the Replica 1."),
     (SRC_RIGHTO, "Inside the Apple-1's shift-register memory (Ken Shirriff)", "K. Shirriff", "righto.com", 2022, "WEB",
      "https://www.righto.com/2022/04/inside-apple-1s-shift-register-memory.html",
      "Read through a search extract, not in full. The Apple-1 stores characters, not pixels, in 1024-bit shift registers (six for the 6-bit characters, "
@@ -212,7 +217,7 @@ SOURCES = [
 # ---------------------------------------------------------------------
 APPLE1, REPLICA1 = ID + 1, ID + 2
 MACHINES = [
-    dict(id=APPLE1, code="APPLE1", name="Apple-1", manufacturer="Apple Computer Company", year=1976,
+    dict(id=APPLE1, code="APPLE1", name="Apple-1", test_means="EMULATOR", manufacturer="Apple Computer Company", year=1976,
          char_encoding="ASCII_BIT7",
          # Basic facts for the machine page: the video terminal is on the board (composite video, 40 x 24, hardware manual [2]);
          # no chrominance in that signal, so black and white (deduced from the signal; the manual does not say it);
@@ -223,7 +228,7 @@ MACHINES = [
                "characters on the video output [2]. BASIC is not in ROM: it is loaded from a cassette tape with the "
                "cassette interface (ACI) into $E000-$EFFF (4 KB) and started with E000R from the monitor (WozMon, "
                "$FF00) [1]."),
-    dict(id=REPLICA1, code="REPLICA1", name="Replica 1", manufacturer="Briel Computers", year=2003,
+    dict(id=REPLICA1, code="REPLICA1", name="Replica 1", test_means="EMULATOR", manufacturer="Briel Computers", year=2003,
          char_encoding="ASCII_BIT7",
          cpu="MOS Technology 6502",
          keyboard_description="Apple II / II plus ASCII keyboard. [26] p. 7; Tab. 2. Or a PS/2 keyboard, whose scan codes the firmware of the keyboard controller "
@@ -299,10 +304,10 @@ def fn(name, arg="expr", kind="NUM_EXPR"):
     return S(K(name), K("(", ctx="after a function name", att=True), P(arg, kind, att=True), K(")", att=True))
 
 
-def E(name, cat, descr, forms, notes=None, page=None, diff=None, usage="BOTH", implemented=1, where=None, source=None):
+def E(name, cat, descr, forms, notes=None, page=None, diff=None, usage="BOTH", implemented=1, where=None, source=None, no_errors=0):
     """implemented = 0: the keyword has a token but the entry does nothing useful (no effect, error, crash...)."""
     return dict(name=name, cat=cat, descr=descr, forms=forms, notes=notes, page=page, diff=diff, usage=usage,
-                remove=False, implemented=implemented, where=where, source=source)
+                remove=False, implemented=implemented, where=where, source=source, no_errors=no_errors)
 
 
 def REMOVE(name, cat, diff, where=None, source=None):
@@ -851,7 +856,8 @@ ENTRIES_C = [
       "Lets the user insert comments in a program without affecting its execution. The text follows immediately and is kept "
       "literally, spaces included; it is printed by LIST.",
       [F(S(K("REM"), P("text", "FREE_TEXT")), par=dict(text=dict(descr="Comment ignored by the interpreter.")), actions=[("PROG_REM", "FULL", None)],
-         orig="REM text")], page="12"),
+         orig="REM text")], page="12", no_errors=1,
+      notes="It cannot cause an error: the text after REM is skipped whatever it holds (run on the four versions, emulator [8])."),
     E("OUT", "STATEMENT",
       "Version C only: puts a value in a memory location, written OUT value TO address (POKE address,value in D).",
       [F(S(K("OUT"), P("value", "NUM_EXPR"), K("TO", ctx="in OUT"), P("address", "NUM_EXPR")),
@@ -1011,16 +1017,17 @@ ENTRIES_C += [
       "Any numeric expression may be a subscript; start must not be greater than end. Without a subscript the whole string is meant.",
       [F(S(P("string", "STR_VAR"), K("(", ctx="substring source", att=True), P("start", "NUM_EXPR", att=True), K(")", att=True)),
          par=dict(string=dict(descr="A string variable."), start=dict(descr="Position of the first character, counted from 1.")),
-         actions=[("STR_SUBSTRING", "FULL", None)], title="From a position", ev="MANUAL", op="STRING", ret=("STRING", None, 255),
+         actions=[("STR_SUBSTRING", "FULL", None)], title="From a position", ev="MANUAL", op="STRING", prec=7, ret=("STRING", None, 255),
          orig="A$(5), with A$=\"ABCDEFG\": EFG ([1] p. 7)"),
        F(S(P("string", "STR_VAR"), K("(", ctx="substring source", att=True), P("start", "NUM_EXPR", att=True),
            K(",", ctx="between the substring limits"), P("end", "NUM_EXPR"), K(")", att=True)),
          par=dict(string=dict(descr="A string variable."), start=dict(descr="Position of the first character, counted from 1."),
                   end=dict(descr="Position of the last character.")),
-         actions=[("STR_SUBSTRING", "FULL", None)], title="Between two positions", ev="MANUAL", op="STRING", ret=("STRING", None, 255),
+         actions=[("STR_SUBSTRING", "FULL", None)], title="Between two positions", ev="MANUAL", op="STRING", prec=7, ret=("STRING", None, 255),
          orig="A$(2,6), with A$=\"ABCDEFG\": BCDEF ([1] p. 7)")],
       notes="The destination of an assignment is different: only A$(start) = ... is allowed (see LET). The string concatenation is a "
-            "procedure, not an operator.", page="7"),
+            "procedure, not an operator. Precedence 7, the highest of the table: the subscript binds tighter than any operator, it applies to the string variable "
+            "before an operator sees it (deduced from the behaviour, not stated by a source).", page="7"),
 ]
 
 # Layer D: the words that change, numeric INPUT that works, the message >255
@@ -1053,12 +1060,12 @@ COLOR_PAR = dict(color=dict(descr="Color code from the color table of the machin
 VTAB_PAR = dict(row=dict(descr="Row of the text cursor position."))
 
 
-def _undoc(name, cat, descr, tree, effect, par=None, forms_title=None, implemented=0, ret=None, actions=None):
+def _undoc(name, cat, descr, tree, effect, par=None, forms_title=None, implemented=0, ret=None, actions=None, no_errors=0):
     if actions is None:
         actions = [("SYS_NO_EFFECT", "FULL", effect)]
     return E(name, cat, descr,
              [F(tree, par=par or {}, actions=actions, orig=None, ev="INFERRED", title=forms_title, ret=ret)],
-             notes="Not in the manual [1]. " + effect + " (emulator [8]).", usage="BOTH", implemented=implemented, where="section 9", source=SRC_ANALYSIS)
+             notes="Not in the manual [1]. " + effect + " (emulator [8]).", usage="BOTH", implemented=implemented, where="section 9", source=SRC_ANALYSIS, no_errors=no_errors)
 
 
 ENTRIES_C += [
@@ -1092,13 +1099,13 @@ ENTRIES_C += [
                                "(RNDX in D: same token).",
            S(K("INPX")), "Version C: rejected", ret=(INT16, None, None)),
     _undoc("COLOR", "FUNCTION", "COLOR without an argument (token $3C) as a function: the value is garbage.",
-           S(K("COLOR")), "Version C: a garbage value", ret=(INT16, None, None)),
+           S(K("COLOR")), "Version C: a garbage value (the code reaches no error but the noun stack overflow common to every function; code read)", ret=(INT16, None, None), no_errors=1),
     _undoc("HIMEM", "FUNCTION", "The current high memory limit (4096 at start-up). It works only in version C.",
            S(K("HIMEM")), "Version C: works and returns the value of HIMEM", implemented=1, ret=(INT16, None, None),
-           actions=[("MEM_GET_HIMEM", "FULL", None)]),
+           actions=[("MEM_GET_HIMEM", "FULL", None)], no_errors=1),
     _undoc("LOMEM", "FUNCTION", "The current low memory limit (2048 at start-up). It works only in version C.",
            S(K("LOMEM")), "Version C: works and returns the value of LOMEM", implemented=1, ret=(INT16, None, None),
-           actions=[("MEM_GET_LOMEM", "FULL", None)]),
+           actions=[("MEM_GET_LOMEM", "FULL", None)], no_errors=1),
 ]
 
 ENTRIES_D = [
@@ -1124,7 +1131,7 @@ ENTRIES_D += [
          descr="HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, then RANGE ERR, >255 ERR or a crash.",
          notes="Version D: in direct mode HLIN 1,5 AT 5 gives RANGE ERR and a value above 255 gives >255 ERR; some arguments and every program line with HLIN crash (emulator [8])."),
     redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "The program crashes instead of giving a garbage value.",
-         descr="COLOR without an argument (token $3C) as a function: the program crashes.",
+         descr="COLOR without an argument (token $3C) as a function: the program crashes.", no_errors=0,
          notes="Version D: the program crashes (emulator [8])."),
     redo(find(ENTRIES_C, "HIMEM", "FUNCTION"), "No longer works: it returns a value read from RAM that nothing has set.", implemented=0,
          descr="HIMEM without an argument (token $3D) as a function: it no longer returns the limit but a value that "
@@ -1161,7 +1168,7 @@ ENTRIES_H += [
          notes="Huston copy: the program crashes (emulator [8])."),
     redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "It returns 0 instead of crashing.",
          descr="COLOR without an argument (token $3C) as a function: it returns 0.",
-         notes="Huston copy: returns 0 (emulator [8])."),
+         notes="Huston copy: returns 0 (emulator [8]). The code reaches no error but the noun stack overflow common to every function (code read)."),
     redo(find(ENTRIES_C, "LOMEM", "FUNCTION"), "A garbage value instead of garbage or a crash.", implemented=0,
          descr="LOMEM without an argument (token $3E) as a function: a garbage value.",
          notes="Huston copy: a garbage value (emulator [8])."),
@@ -1191,7 +1198,7 @@ ENTRIES_N += [
     redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "Corrupts the program pointers.",
          descr="COLOR (token $3C) as a function: the patch overwrites its dead handler and using it corrupts the "
                        "program pointers.",
-         notes=_PTR + " (emulator [8]; Nelson's patch, C. Howell [5])."),
+         notes=_PTR + " (emulator [8]; Nelson's patch, C. Howell [5]). The code reaches no error at all (code read)."),
     redo(find(ENTRIES_C, "HIMEM", "FUNCTION"), "Corrupts the program pointers.", implemented=0,
          descr="HIMEM (token $3D) as a function: the patch overwrites its dead handler and using it corrupts the "
                        "program pointers.",
@@ -1259,6 +1266,11 @@ ENTRY_ERRORS_C = {
     "LIST": [EE("SYNTAX", "Typed in a program line: direct mode only (emulator [8])."),
              EE("SYNTAX", "A negative number (tested on the emulator).", form=2)],
     "DEL": [EE("SYNTAX", "A negative number (tested on the emulator).")],
+    "CLR": [EE("SYNTAX", "Followed by anything, or typed in a program line: direct mode only (emulator [8]).")],
+    "SCR": [EE("SYNTAX", "Followed by anything, or typed in a program line: direct mode only (emulator [8]).")],
+    "LEN": [EE("SYNTAX", "The argument is not a string variable (a number, for instance), or the parenthesis is missing (emulator [8]).")],
+    "INPX": [EE("SYNTAX", "Every use is rejected (emulator [8]).")],
+    "OFF": [EE("SYNTAX", "Typed in a program line (emulator [8]).")],
     "AUTO": [EE("SYNTAX", "A negative number (tested on the emulator).")],
     "LOMEM=": [EE("RANGE", "The value is not below HIMEM (equal fails too); a negative value fails, because it is compared "
                            "as unsigned (tested on the emulator in C, D and Huston).", par="address")],
@@ -1296,6 +1308,7 @@ ENTRY_ERRORS_C = {
     "OUT": [],
 }
 ENTRY_ERRORS_D = {
+    "RNDX": [EE("SYNTAX", "Every use is rejected (emulator [8]).")],
     "INPUT": [EE("RETYPE_LINE", "Illegal data typed for a numeric item.")],
     "HLIN...AT": [EE("RANGE", "Erratic: raised in direct mode even with small values, whatever the arguments; some arguments and "
                               "program lines crash (tested on the emulator).", par="y"),
@@ -2602,6 +2615,8 @@ def _fs_tables():
 
 FS_TABLES = _fs_tables()
 FS_PENDING = []          # (table, row id, source id, page, location)
+DEFER_ERR = []
+DEFER_ERR_NAMES = {"CLR", "SCR", "LEN", "INPX", "RNDX", "OFF"}
 FS_LATE = []             # statements for rows with no explicit id, written after the sources
 
 
@@ -2622,7 +2637,7 @@ def _refs_of(texts):
         if isinstance(t, str):
             for m in _REF.finditer(t):
                 n = int(m.group(1))
-                if 1 <= n < 32:
+                if 1 <= n < 33:
                     page, loc = _split_locator(m.group(2))
                     yield 300000 + n, page, loc
 
@@ -2662,11 +2677,11 @@ SYNTAX_DIFFERENCE = {
     300022: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (CALL expr); the tree names the role of each parameter (CALL address).'),
     300025: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (GOSUB expr); the tree names the role of each parameter (GOSUB line).'),
     300068: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (PEEK (expr)); the tree names the role of each parameter (PEEK(address)).'),
-    300069: ('NOTATION', 'Same syntax: the manual writes a space before the parenthesis (SGN (expr)), the tree does not (SGN(expr)).'),
+    300069: ('NOTATION', 'Same syntax: the original syntax has a space before the parenthesis (SGN (expr)), the tree does not (SGN(expr)).'),
     300070: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (POKE expr1, expr2); the tree names the role of each parameter (POKE address, value).'),
-    300032: ('NOTATION', 'Same syntax: the manual writes a space before the parenthesis (RND (expr)), the tree does not (RND(expr)).'),
+    300032: ('NOTATION', 'Same syntax: the original syntax has a space before the parenthesis (RND (expr)), the tree does not (RND(expr)).'),
     300033: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (LEN (var$)); the tree names the role of each parameter (LEN(string)).'),
-    300029: ('NOTATION', 'Same syntax: the manual writes a space before the parenthesis (ABS (expr)), the tree does not (ABS(expr)).'),
+    300029: ('NOTATION', 'Same syntax: the original syntax has a space before the parenthesis (ABS (expr)), the tree does not (ABS(expr)).'),
     300034: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (expr + expr); the tree names the role of each parameter (left + right).'),
     300036: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (expr - expr); the tree names the role of each parameter (left - right).'),
     300037: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (-expr); the tree names the role of each parameter (- operand).'),
@@ -2683,12 +2698,27 @@ SYNTAX_DIFFERENCE = {
     300051: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (expr AND expr); the tree names the role of each parameter (left AND right).'),
     300052: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (expr OR expr); the tree names the role of each parameter (left OR right).'),
     300053: ('NOTATION', 'Same syntax: the manual uses the generic placeholders of its notation (NOT expr); the tree names the role of each parameter (NOT operand).'),
-    300013: ('EXAMPLE', 'The manual gives a worked example here (A$(5) = B$), not a general syntax; the tree holds the general form ([LET] variable(start) = expression).'),
-    300043: ('EXAMPLE', 'The manual gives a worked example here (IF A$(3,7) = B$(4,8) THEN ...), not a general syntax; the tree holds the general form (left = right).'),
-    300045: ('EXAMPLE', 'The manual gives a worked example here (IF A$(3,7) = B$(4,8) THEN ...), not a general syntax; the tree holds the general form (left # right).'),
-    300055: ('EXAMPLE', 'The manual gives a worked example here (A$(5), with A$="ABCDEFG": EFG), not a general syntax; the tree holds the general form (string(start)).'),
-    300056: ('EXAMPLE', 'The manual gives a worked example here (A$(2,6), with A$="ABCDEFG": BCDEF), not a general syntax; the tree holds the general form (string(start, end)).'),
+    300013: ('EXAMPLE', 'The original syntax of the form is a worked example (A$(5) = B$), not a general syntax; the tree holds the general form ([LET] variable(start) = expression).'),
+    300043: ('EXAMPLE', 'The original syntax of the form is a worked example (IF A$(3,7) = B$(4,8) THEN ...), not a general syntax; the tree holds the general form (left = right).'),
+    300045: ('EXAMPLE', 'The original syntax of the form is a worked example (IF A$(3,7) = B$(4,8) THEN ...), not a general syntax; the tree holds the general form (left # right).'),
+    300055: ('EXAMPLE', 'The original syntax of the form is a worked example (A$(5), with A$="ABCDEFG": EFG), not a general syntax; the tree holds the general form (string(start)).'),
+    300056: ('EXAMPLE', 'The original syntax of the form is a worked example (A$(2,6), with A$="ABCDEFG": BCDEF), not a general syntax; the tree holds the general form (string(start, end)).'),
 }
+
+# (machine, table, area, reason): the ceiling is MANUAL for all of them (what the sources say is the most that can be known)
+TEST_LIMITS = [
+    (REPLICA1, None, "Glyphs", "POM1 draws the text with the glyphs of the Apple-1 character generator (charmap.rom) or with the font of the host [32]; it does not draw the 6 x 8 cells of the "
+                              "video firmware of the Replica 1 [28], so the glyphs of this machine cannot be tested on it."),
+    (REPLICA1, None, "Character codes", "The screen codes of the Replica 1 (128 codes; $01 clears the screen, $02 homes the cursor, $6D and other codes have a shape) come from its video firmware [28]; "
+                                        "POM1 has the video of the Apple-1, so the effect of these codes on the screen cannot be tested on it [32]."),
+    (REPLICA1, None, "Keyboard", "POM1 documents no keyboard encoder of the Replica 1 and no PS/2 keyboard [32]; the codes that the PS/2 keys give come from the firmware of the encoder [28], "
+                                 "so they cannot be tested on it."),
+    (APPLE1, "glyph", None, "The bitmaps of the glyphs are not tested on POM1: its charmap.rom differs from the 2513 character ROM of MAME [12] (the bitmaps come from the datasheet and from that ROM)."),
+    (APPLE1, "screen_code", None, "What the display shows for a code is not tested on POM1: it shows nothing for $7F, which the hardware prints as the underscore [29][30]; the screenshot [11] is used "
+                                  "only for the codes written to the port [32]."),
+]
+TEST_LIMIT_SOURCES = [(ID + 32, ID + 28), (ID + 32, ID + 28), (ID + 32, ID + 28), (ID + 32, ID + 12), (ID + 32, ID + 11, ID + 29, ID + 30)]
+
 
 def row(table, values):
     values = clean_row_values(table, values)
@@ -2757,6 +2787,11 @@ def generate():
             w(row("glyph", dict(g, evidence="MANUAL")))
         for sc in apple1_screen_codes(mid):
             w(row("screen_code", dict({"evidence": "MANUAL"}, **sc)))
+    # what POM1 (the reference means of both machines) cannot show: rows of test_limit (user decision 2026-12-29); the source of each row is in TEST_LIMIT_SOURCES
+    for k_, (mach_, tab_, area_, why_) in enumerate(TEST_LIMITS, start=1):
+        w(row("test_limit", dict(id=ID + k_, machine_id=mach_, table_name=tab_, area=area_, ceiling="MANUAL", reason=why_, evidence="MANUAL")))
+        for src_ in TEST_LIMIT_SOURCES[k_ - 1]:
+            FS_LATE.append(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('test_limit', {ID + k_}, {src_});")
     for s in SOURCES:
         w(row("source", dict(zip(("id", "title", "author", "publisher", "year", "kind", "url", "notes"), s))))
     w("")
@@ -2875,7 +2910,7 @@ def generate():
             value = FEATURE_CODES.get((code, value), value)
             fev = "MANUAL" if (notes and re.search(r"\[1\] pp?\.", notes) and "INFERRED" not in notes) else "INFERRED"
             w(f"INSERT INTO feature (layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) "
-              f"SELECT {lid}, id, {q(value)}, {1 if verified else 0}, {q(clean_text(notes))}, {q('REPLACE' if old else 'ADD')}, "
+              f"SELECT {lid}, id, {q(value)}, 0, {q(clean_text(notes))}, {q('REPLACE' if old else 'ADD')}, "
               f"{old or 'NULL'}, {q(fev)} FROM feature_kind WHERE code = {q(code)};")
             for sid_, page_, loc_ in _refs_of([notes]):
                 FS_LATE.append(f"INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) "
@@ -2895,7 +2930,7 @@ def generate():
         for selector, value, code, cause, verified in ld["error_rules"]:
             assert code in error_id, code
             w(row("error_rule", dict(layer_id=lid, selector=selector, selector_value=value, error_code=code, cause=cause,
-                                     verified=verified)))
+                                     verified=0)))
         for kw in ld["keywords"]:
             counter["kw"] += 1
             text, op = kw["text"], kw["op"]
@@ -2942,7 +2977,7 @@ def generate():
             w(row("entry", dict(id=eid, layer_id=lid, name=e["name"], category_id=category_id(e["cat"]),
                                 operation="REPLACE" if prev else "ADD", redefines_id=prev["id"] if prev else None,
                                 description=e["descr"], difference_notes=e["diff"], notes=e["notes"],
-                                usage_mode=usage_mode(e), implemented=e.get("implemented", 1),
+                                usage_mode=usage_mode(e), implemented=e.get("implemented", 1), no_errors=e.get("no_errors", 0),
                                 evidence="MANUAL" if e["page"] else "INFERRED")))
             w(row("entry_source", dict(entry_id=eid, source_id=SRC_MANUAL if e["page"] else (e.get("source") or src),
                                       **({"page": e["page"]} if e["page"] else split_place(e.get("where"))))))
@@ -3003,13 +3038,16 @@ def generate():
                 for fk, pid in targets:
                     if fk and fk not in form_ids:
                         continue
-                    w(row("entry_error", dict(entry_id=eid, form_id=form_ids[fk] if fk else None, parameter_id=pid,
-                                              error_code=x["code"], operation="REMOVE" if x["remove"] else "ADD",
-                                              cause=x["cause"], verified=x["verified"], position=k)))
+                    # The error rows added on 2026-12-30 (check A11) go last: the ids of the rows verified before are kept
+                    # (verified.csv is keyed by id).
+                    (DEFER_ERR.append if e["name"] in DEFER_ERR_NAMES else w)(
+                        row("entry_error", dict(entry_id=eid, form_id=form_ids[fk] if fk else None, parameter_id=pid,
+                                                error_code=x["code"], operation="REMOVE" if x["remove"] else "ADD",
+                                                cause=x["cause"], verified=0, position=k)))
             for k, x in enumerate(examples, start=1):
                 w(row("example", dict(entry_id=eid, form_id=form_ids.get(x["form"]) if x["form"] else (form_ids[1] if len(e["forms"]) == 1 else None), position=k,
                                       title=x["title"], description=x["description"], code=x["code"],
-                                      expected_result=x["expected"], verified=1 if x["verified"] else 0,
+                                      expected_result=x["expected"], verified=0,
                                       source_id=SRC_MANUAL if x["manual"] else None, page=x["page"] if x["manual"] else None,
                                       evidence="MANUAL" if x["manual"] else "INFERRED")))
             entry_latest[key] = dict(id=eid, errors=errors, examples=examples)
@@ -3201,7 +3239,7 @@ def generate():
     for k, p in enumerate(PROCEDURES, start=1):
         pid = ID + k
         w(row("procedure", dict(id=pid, code=p["code"], name=p["name"], dialect_id=None, machine_id=p["machine"],
-                                detail="STEPS", description=p["description"], verified=p.get("verified", 0), source_id=p["source"], page=p["page"])))
+                                detail="STEPS", description=p["description"], verified=0, source_id=p["source"], page=p["page"])))
         for pos, (kind, text, fw, entry, expected) in enumerate(p["steps"], start=1):
             w(row("procedure_step", dict(procedure_id=pid, position=pos, kind=kind, text=text,
                                          firmware_command_id=command_id[fw] if fw else None,
@@ -3228,6 +3266,8 @@ def generate():
     # Source of the rows that carry no text with a reference (the others were collected by row() / the feature and editor_row sites).
     for table_, rid_, sid_, page_, loc_ in sorted(set(FS_PENDING), key=lambda r: (r[0], str(r[1]), r[2], r[3] or "", r[4] or "")):
         w(fs_insert(table_, rid_, sid_, page_, loc_))
+    for st_ in DEFER_ERR:
+        w(st_)
     for st_ in FS_LATE:
         w(st_)
     S = 300000
@@ -3268,6 +3308,11 @@ def generate():
         w(f"INSERT OR IGNORE INTO fact_source (table_name, row_key, source_id) VALUES ({q(table_)}, {q(key_)}, {sid_});")
     w("INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) SELECT 'machine', id, " + str(S + 2) + f" FROM machine WHERE id = {APPLE1};")
     w("INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) SELECT 'machine', id, " + str(S + 16) + f" FROM machine WHERE id = {REPLICA1};")
+    # the manual with no page is a placeholder of the layer, not a reading: an entry that has another source (the manual with a page, or the analysis and the
+    # disassembly for what the manual does not describe) does not keep it, and the site would show "page missing"
+    w("DELETE FROM fact_source WHERE table_name = 'entry' AND row_id BETWEEN %d AND %d AND page IS NULL AND location IS NULL AND source_id = %d "
+      "AND EXISTS (SELECT 1 FROM fact_source g WHERE g.table_name = fact_source.table_name AND g.row_id = fact_source.row_id "
+      "AND (g.source_id <> fact_source.source_id OR g.page IS NOT NULL));" % (ID + 1, ID + 99999, SRC_MANUAL))
     w("")
     w("COMMIT;")
     w("-- AFTER_LINEAGE")      # the table party is filled by data/lineage.sql, loaded last (build_database.py)

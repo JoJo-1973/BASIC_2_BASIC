@@ -1,0 +1,4 @@
+10 READ A$, N
+20 PRINT A$; N
+30 DATA "TEN", 10
+40 END

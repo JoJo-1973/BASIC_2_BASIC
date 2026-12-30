@@ -1,0 +1,13 @@
+OLD T925
+RUN
+
+
+T925    03:18   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+  
+  
+TIME   0 SECS.
+

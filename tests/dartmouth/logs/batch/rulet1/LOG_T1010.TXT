@@ -1,0 +1,13 @@
+OLD T1010
+RUN
+
+
+T1010   03:41   DEC 30, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+
+1,2

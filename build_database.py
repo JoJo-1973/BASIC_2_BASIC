@@ -92,11 +92,20 @@ def main():
         import refs                      # references '[N] locator' in the free texts become fact_source rows
         seen, new = refs.derive_fact_source(conn)
         print(f"fact_source from the texts: {seen} references, {new} new rows")
+        import verify                    # data/verified.csv: verified = 1, written only by Organizzazione at the user's request
+        verify.apply(conn)
+        import ceiling                   # views of the ceiling of the evidence, made from fact_table (v_above_ceiling must be fixed, not hidden)
+        ceiling.create_views(conn, verbose=True)
 
     errors = conn.execute("PRAGMA foreign_key_check").fetchall()
     if errors:
         print("Invalid foreign keys:", errors, file=sys.stderr)
         return 1
+    for view in ("v_evidence_verified_gap", "v_fact_table_gap"):    # every evidence has its verified; every table of evidence is in fact_table
+        gap = conn.execute(f"SELECT * FROM {view}").fetchall()
+        if gap:
+            print(f"{view} is not empty:", gap, file=sys.stderr)
+            return 1
     conn.close()
     print(f"created {args.file}")
     return 0

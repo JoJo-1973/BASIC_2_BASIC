@@ -1,0 +1,13 @@
+OLD T995
+RUN
+
+
+T995    03:36   DEC 30, 2026
+
+
+ILLEGAL  VARIABLE    IN 10 
+  
+  
+TIME   0 SECS.
+
+1

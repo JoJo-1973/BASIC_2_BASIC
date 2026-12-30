@@ -1,0 +1,14 @@
+old t152
+run
+
+
+T152    00:01   DEC 30, 2026
+
+
+SQUARE ROOT OF NEGATIVE NUMBER IN  10     
+ 2   
+ 2   
+  
+  
+TIME   0 SECS.
+

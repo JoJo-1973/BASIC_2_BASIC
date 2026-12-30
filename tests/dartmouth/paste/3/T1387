@@ -1,0 +1,4 @@
+10 DEF FNA(X) = X * 2
+20 LET X = 5
+30 PRINT FNA(3); X
+40 END

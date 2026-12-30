@@ -43,6 +43,10 @@ CREATE TABLE machine (
     -- NULL = not entered. Only for ASCII and ASCII_BIT7 the site shows the standard control names
     -- (table ascii_control), computed on code & $7F.
     char_encoding TEXT CHECK (char_encoding IN ('ASCII','ASCII_BIT7','PROPRIETARY')),
+    -- How the behaviour of the machine can be tested (user decision 2026-12-29, decided with the chat Emulatori; it sets the ceiling of
+    -- the evidence on the progress page): REAL_MACHINE, EMULATOR (a reference emulator, Rule T), BOTH, NONE (nothing: the ceiling of
+    -- every fact of the machine is MANUAL). NULL = not assessed (a gap).
+    test_means    TEXT CHECK (test_means IN ('REAL_MACHINE','EMULATOR','BOTH','NONE')),
     -- Basic facts of the machine for the reader of the site (NULL = not entered).
     -- video_kind: NONE no video; TELEPRINTER a printing terminal (Teletype); TERMINAL_BW a black-and-white screen
     -- (terminal, TV, LCD); TERMINAL_COLOR a colour screen. video_graphics: TEXT_ONLY or GRAPHICS (only when there is a
@@ -178,7 +182,11 @@ CREATE TABLE layer (
     -- ASCII_ABBREVIATION on machines with an ASCII encoding, as NONE otherwise. For a dialect the value of the topmost layer of
     -- its stack that states one holds.
     control_name_fallback TEXT CHECK (control_name_fallback IN ('ASCII_ABBREVIATION','CONTROL_LETTER','NONE')),
-    notes       TEXT
+    notes       TEXT,
+    -- What a layer row states (year, kind, note) is a fact about an edition of the BASIC (user decision 2026-12-29).
+    -- NULL = not assessed (the panel shows the gap "missing"). Source: fact_source ('layer', id).
+    evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified    INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1))   -- 0 = to be verified; only the user sets 1
 ) STRICT;
 
 -- A dialect is an ordered stack of layers (position 1 = core). A dialect is a family, not a combination of modules:
@@ -334,6 +342,7 @@ CREATE TABLE data_type (
     -- user marks it verified.
     is_signed      INTEGER CHECK (is_signed IN (0,1)),
     signed_evidence TEXT   CHECK (signed_evidence IN ('MANUAL','TESTED','INFERRED')),
+    signed_verified INTEGER NOT NULL DEFAULT 0 CHECK (signed_verified IN (0,1)),   -- verified of the sign alone (the type has its own verified); only the user sets 1
     -- Floating point: bits of the mantissa (23 for SINGLE, 52 for DOUBLE), a second width when the program can choose at
     -- initialization (17-bit mantissa), or decimal digits of the mantissa (decimal floating point).
     mantissa_bits  INTEGER CHECK (mantissa_bits > 0),
@@ -967,7 +976,7 @@ CREATE TABLE musical_note (
     id            INTEGER PRIMARY KEY,
     layer_id      INTEGER NOT NULL REFERENCES layer(id),
     machine_id    INTEGER REFERENCES machine(id),     -- NULL = all machines
-    note          TEXT    NOT NULL,                   -- 'C', 'C#', 'D', ...
+    note          TEXT,                       -- 'C', 'C#', 'D', ...; NULL only for a DIVISOR rule (value is a divisor or a period, not a note)
     octave        INTEGER,                            -- always entered when the note has a frequency (CHECK)
     value         REAL,                               -- value used by the statement
     -- frequency_hz: one frequency for every video standard. When the machine plays different frequencies on PAL and
@@ -985,7 +994,9 @@ CREATE TABLE musical_note (
     CHECK (note NOT GLOB '?b*'),                      -- sharps only (C#): the flats (Db) are derived by the site
     CHECK ((frequency_pal_hz IS NULL) = (frequency_ntsc_hz IS NULL)),
     CHECK (frequency_hz IS NULL OR frequency_pal_hz IS NULL),
-    CHECK (octave IS NOT NULL OR (frequency_hz IS NULL AND frequency_pal_hz IS NULL))
+    CHECK (octave IS NOT NULL OR note IS NULL OR (frequency_hz IS NULL AND frequency_pal_hz IS NULL)),
+    CHECK (note IS NOT NULL OR octave IS NULL),
+    CHECK (note IS NOT NULL OR value IS NOT NULL)      -- a row without note is identified by its generating value
 ) STRICT;
 
 -- Relation between the value of the sound statement and the frequency, for the reader (Markdown: formula and
@@ -995,7 +1006,39 @@ CREATE TABLE musical_note_rule (
     layer_id    INTEGER NOT NULL REFERENCES layer(id),
     machine_id  INTEGER REFERENCES machine(id),
     formula     TEXT    NOT NULL,
-    notes       TEXT
+    -- What the generating value(s) of the statement are (user decision 2026-12-29, Musical notes table):
+    -- PAIR = note and octave (COMX-35 MUSIC: musical_note.value = the note number, octave = the octave);
+    -- SINGLE = one number that encodes note and octave (ZX Spectrum BEEP: semitones from middle C; note and octave are the identity of the row);
+    -- DIVISOR = one number that is a divisor or a period, not a note (Atari SOUND; note and octave may be NULL, the frequency is stored).
+    value_kind  TEXT    NOT NULL DEFAULT 'PAIR' CHECK (value_kind IN ('PAIR','SINGLE','DIVISOR')),
+    value_labels TEXT,        -- header of the column "values that generate the note", e.g. 'note, octave' / 'pitch' / 'period'; NULL = the site's default for the kind
+    notes       TEXT,
+    -- Machine-readable form of the relation (user decision 2026-12-29), so that tables of notes can be produced with the
+    -- highest accuracy by tools/music_table.py. `formula` stays the text for the reader.
+    -- clock_hz: the frequency that feeds the sound generator (not always the CPU clock); when it differs between PAL and
+    -- NTSC, clock_hz stays NULL and clock_pal_hz and clock_ntsc_hz are both entered.
+    clock_hz       REAL,
+    clock_pal_hz   REAL,
+    clock_ntsc_hz  REAL,
+    -- freq_expression: the sound frequency in Hz as an arithmetic expression of `clock` (the clock above) and `v` (the
+    -- generating value, an integer in the range below), optionally of `o` (octave, range below) and of tab(i) (the i-th number of
+    -- musical_note_divisor of the rule); only numbers, clock, v, o, + - * / ** ( ) and floor(), ceil(), round(), tab().
+    freq_expression TEXT,
+    value_min      INTEGER,    -- admissible values of v (inclusive)
+    value_max      INTEGER,
+    -- Second variable `o` of freq_expression = the octave of the row (COMX-35: octave 1..8); both NULL when the expression has no `o`.
+    octave_min     INTEGER,
+    octave_max     INTEGER,
+    evidence TEXT CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the relation is known (NULL = not assessed); source: fact_source ('musical_note_rule', id)
+    verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
+    CHECK ((clock_pal_hz IS NULL) = (clock_ntsc_hz IS NULL)),
+    CHECK (clock_hz IS NULL OR clock_pal_hz IS NULL),
+    CHECK (freq_expression IS NULL OR clock_hz IS NOT NULL OR clock_pal_hz IS NOT NULL),
+    CHECK ((value_min IS NULL) = (value_max IS NULL)),
+    CHECK (value_min IS NULL OR value_min <= value_max),
+    CHECK ((octave_min IS NULL) = (octave_max IS NULL)),
+    CHECK (octave_min IS NULL OR octave_min <= octave_max),
+    CHECK (freq_expression IS NULL OR value_min IS NOT NULL)
 ) STRICT;
 CREATE UNIQUE INDEX ux_musical_note_rule ON musical_note_rule(layer_id, COALESCE(machine_id, 0));
 
@@ -1150,6 +1193,7 @@ CREATE TABLE glyph (
     unicode     TEXT,                                   -- Unicode equivalent of the shape, if any
     unicode_name TEXT,                                  -- official Unicode name of that code point
     unicode_evidence TEXT CHECK (unicode_evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the match glyph / code point is known (verified: only the user)
+    unicode_verified INTEGER NOT NULL DEFAULT 0 CHECK (unicode_verified IN (0,1)),   -- verified of the Unicode match alone (the glyph has its own verified); only the user sets 1
     no_unicode  INTEGER NOT NULL DEFAULT 0 CHECK (no_unicode IN (0, 1)),
                                                         -- 1 = reviewed: no standard Unicode code point has the shape of this glyph
     unicode_pua TEXT,                                   -- project private-use code point for such a glyph (U+F0000-U+FFFFD), one character
@@ -1502,6 +1546,154 @@ CREATE TABLE syntax_difference (
     verified    INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1))   -- 0 = to be verified; only the user sets 1
 ) STRICT;
 
+-- Table of numbers read by the function tab(i) of freq_expression (COMX-35: the divisors of the seven notes in the ROM table),
+-- position 1-based. Each number has its own evidence and source ('musical_note_divisor', id: ROM address in the location).
+CREATE TABLE musical_note_divisor (
+    id          INTEGER PRIMARY KEY,
+    rule_id     INTEGER NOT NULL REFERENCES musical_note_rule(id) ON DELETE CASCADE,
+    position    INTEGER NOT NULL CHECK (position >= 1),
+    divisor     REAL    NOT NULL,
+    evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified    INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),
+    UNIQUE (rule_id, position)
+) STRICT;
+
+-- Macro languages (DIALECT scope; user decision 2026-12-29): statements whose string parameter holds a program in a small
+-- language of its own (DRAW and PLAY of the Dragon / Tandy Color BASIC). kind GRAPHICS or MUSIC. The syntax of the whole string
+-- is a syntax_node tree owned by macro_language_id (typically REPEAT of MACRO_COMMAND nodes; an optional separator is a
+-- SEQUENCE of the command and an OPTIONAL LITERAL ';'); the syntax of each command is a tree owned by macro_command_id
+-- (single letters in alternatives: a CHOICE of LITERAL nodes). Ranges of the parameters go in the text of the effect.
+-- The statements that take the string: macro_language_entry; the parameter points to its language (parameter.macro_language_id).
+CREATE TABLE macro_language (
+    id            INTEGER PRIMARY KEY,
+    layer_id      INTEGER NOT NULL REFERENCES layer(id),
+    code          TEXT    NOT NULL,               -- 'DRAW', 'PLAY'
+    name          TEXT    NOT NULL,
+    kind          TEXT    NOT NULL CHECK (kind IN ('GRAPHICS','MUSIC')),
+    description   TEXT,                           -- Markdown: what the string means, case, separators
+    example       TEXT,                           -- one line, e.g. DRAW "BM10,10;R20D20L20U20"
+    operation     TEXT    NOT NULL DEFAULT 'ADD' CHECK (operation IN ('ADD','REPLACE','REMOVE')),
+    redefines_id  INTEGER REFERENCES macro_language(id),
+    evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified      INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
+    UNIQUE (layer_id, code)
+) STRICT;
+
+-- The statements (entries) that take a string in this language.
+CREATE TABLE macro_language_entry (
+    macro_language_id INTEGER NOT NULL REFERENCES macro_language(id) ON DELETE CASCADE,
+    entry_id          INTEGER NOT NULL REFERENCES entry(id),
+    PRIMARY KEY (macro_language_id, entry_id)
+) STRICT, WITHOUT ROWID;
+
+CREATE TABLE macro_command (
+    id                INTEGER PRIMARY KEY,
+    macro_language_id INTEGER NOT NULL REFERENCES macro_language(id) ON DELETE CASCADE,
+    position          INTEGER NOT NULL CHECK (position >= 1),
+    code              TEXT    NOT NULL,           -- the letters as written: 'R', 'M', 'BM'
+    name              TEXT    NOT NULL,
+    description       TEXT,                       -- the effect, with the ranges ("n from 0 to 3")
+    musical_note_rule_id INTEGER REFERENCES musical_note_rule(id),   -- MUSIC: the command names a note of the Musical notes of the layer (optional)
+    evidence          TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
+    verified          INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),
+    UNIQUE (macro_language_id, position)
+) STRICT;
+
+-- Macro languages of a dialect, rebuilt from its layers.
+CREATE VIEW v_dialect_macro_language AS
+WITH candidates AS (
+    SELECT dl.dialect_id, m.id AS macro_language_id, m.layer_id, m.code, m.operation,
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, m.code ORDER BY dl.position DESC) AS rn
+    FROM dialect_layer dl
+    JOIN macro_language m ON m.layer_id = dl.layer_id
+)
+SELECT dialect_id, macro_language_id, layer_id, code
+FROM candidates WHERE rn = 1 AND operation <> 'REMOVE';
+
+-- Nature of each table of facts, for the ceiling of the evidence (user decision 2026-12-29; Rule T, D-0449: tests are for
+-- behaviour, static facts of a dump stay MANUAL). One row for each table that has `evidence`; v_fact_table_gap must be empty.
+-- BEHAVIOUR: what the machine does (a test can reach TESTED); STATIC: a fact written in a dump or a datasheet (ceiling MANUAL);
+-- DOCUMENT: a fact no test can reach (years, producers, sources, layout of a document). Ceiling of a fact: TESTED when the
+-- nature is BEHAVIOUR and the machine has test_means other than NONE, MANUAL otherwise. `area` = group shown on the progress page.
+CREATE TABLE fact_table (
+    table_name TEXT PRIMARY KEY,
+    area       TEXT NOT NULL,
+    nature     TEXT NOT NULL CHECK (nature IN ('BEHAVIOUR','STATIC','DOCUMENT')),
+    -- How a row of the table reaches a dialect, a machine or a firmware (the progress page counts every fact once):
+    -- LAYER (layer_id, then the dialects that stack the layer), ENTRY, FORM, MACHINE, FIRMWARE, CHARSET (through the charset, which
+    -- has machine_id), OTHER. For a table with its own layer_id / machine_id / firmware_id / entry_id / form_id parent_table and
+    -- parent_column are NULL; otherwise they name the foreign key to follow (column of this table, except where `notes` says the
+    -- link goes the other way). When a table has several direct columns, `reaches` names the main one.
+    reaches    TEXT NOT NULL CHECK (reaches IN ('LAYER','ENTRY','FORM','MACHINE','FIRMWARE','CHARSET','OTHER')),
+    parent_table  TEXT,
+    parent_column TEXT,
+    notes      TEXT,
+    CHECK ((parent_table IS NULL) = (parent_column IS NULL))
+) STRICT, WITHOUT ROWID;
+
+-- Tables with an `evidence` column that have no row in fact_table, and rows of fact_table naming no such table. Must be empty.
+CREATE VIEW v_fact_table_gap AS
+SELECT m.name AS table_name, 'has evidence, no fact_table row' AS problem
+FROM sqlite_master m, pragma_table_info(m.name) p
+WHERE m.type = 'table' AND p.name = 'evidence' AND m.name NOT IN (SELECT table_name FROM fact_table)
+UNION ALL
+SELECT f.table_name, 'parent_table of fact_table names no table'
+FROM fact_table f
+WHERE f.parent_table IS NOT NULL AND NOT EXISTS (SELECT 1 FROM sqlite_master m WHERE m.type = 'table' AND m.name = f.parent_table)
+UNION ALL
+SELECT f.table_name, 'fact_table row names no table with evidence'
+FROM fact_table f
+WHERE NOT EXISTS (SELECT 1 FROM sqlite_master m, pragma_table_info(m.name) p WHERE m.type = 'table' AND m.name = f.table_name AND p.name = 'evidence');
+
+-- Must be empty: a column `evidence` (or `<x>_evidence`) with no `verified` (`<x>_verified`) beside it, or a `verified` with no
+-- `evidence`. layout_evidence of keyboard is the kind of source of the drawing, not a reliability: it has no verified.
+-- The build stops when this view or v_fact_table_gap has rows.
+CREATE VIEW v_evidence_verified_gap AS
+SELECT m.name AS table_name, p.name AS column_name, 'evidence without verified' AS problem
+FROM sqlite_master m, pragma_table_info(m.name) p
+WHERE m.type = 'table' AND (p.name = 'evidence' OR p.name GLOB '*_evidence') AND p.name <> 'layout_evidence'
+  AND NOT EXISTS (SELECT 1 FROM pragma_table_info(m.name) q WHERE q.name = replace(p.name, 'evidence', 'verified'))
+UNION ALL
+SELECT m.name, p.name, 'verified without evidence'
+FROM sqlite_master m, pragma_table_info(m.name) p
+WHERE m.type = 'table' AND (p.name = 'verified' OR p.name GLOB '*_verified')
+  AND NOT EXISTS (SELECT 1 FROM pragma_table_info(m.name) q WHERE q.name = replace(p.name, 'verified', 'evidence'));
+
+-- What the reference means of a machine cannot show (user decision 2026-12-29, after the limits of POM1 reported by Apple I): a
+-- ceiling lower than TESTED for the facts of a table or of an area (fact_table.area) of a machine whose test_means is EMULATOR
+-- (or REAL_MACHINE). Ceiling of a fact = the lowest of the ceiling of its table nature, machine.test_means and the rows below.
+-- Exactly one of table_name, area and entry_id (entry_id: the limit concerns one statement or function and the facts that hang on
+-- it: its forms, parameters, errors, examples; user decision 2026-12-29). Example (to be entered by the owner, not loaded here): the RAM content at power-on.
+-- Source: fact_source ('test_limit', id); the owner of the machine writes the rows (id block of its system).
+CREATE TABLE test_limit (
+    id          INTEGER PRIMARY KEY,
+    machine_id  INTEGER NOT NULL REFERENCES machine(id),
+    table_name  TEXT    REFERENCES fact_table(table_name),
+    area        TEXT,                                   -- a value of fact_table.area (v_test_limit_problem checks it)
+    entry_id    INTEGER REFERENCES entry(id),           -- one statement or function
+    ceiling     TEXT    NOT NULL CHECK (ceiling IN ('MANUAL','INFERRED')),
+    reason      TEXT    NOT NULL,                       -- English, plain words: what the means cannot show [N] locator
+    evidence    TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the limit is known
+    verified    INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
+    CHECK ((table_name IS NOT NULL) + (area IS NOT NULL) + (entry_id IS NOT NULL) = 1)
+) STRICT;
+CREATE UNIQUE INDEX ux_test_limit ON test_limit(machine_id, COALESCE(table_name, ''), COALESCE(area, ''), COALESCE(entry_id, 0));
+
+-- Must be empty: a test_limit whose area is not an area of fact_table, or on a machine with test_means NONE or not assessed.
+CREATE VIEW v_test_limit_problem AS
+SELECT t.id, 'area is not an area of fact_table' AS problem FROM test_limit t
+WHERE t.area IS NOT NULL AND NOT EXISTS (SELECT 1 FROM fact_table f WHERE f.area = t.area)
+UNION ALL
+SELECT t.id, 'machine has no means of test (test_means NONE or NULL)' FROM test_limit t
+JOIN machine m ON m.id = t.machine_id WHERE m.test_means IS NULL OR m.test_means = 'NONE';
+
+-- Must be empty: a musical_note row with no note (a divisor or period row) in a layer whose rule is not DIVISOR.
+CREATE VIEW v_musical_note_problem AS
+SELECT n.id, 'no note but the rule of the layer is not DIVISOR' AS problem
+FROM musical_note n
+WHERE n.note IS NULL
+  AND NOT EXISTS (SELECT 1 FROM musical_note_rule r WHERE r.layer_id = n.layer_id AND r.value_kind = 'DIVISOR');
+
 -- Reusable sub-grammars (e.g. the coordinate pair of BASIC 7.0).
 CREATE TABLE construct (
     id            INTEGER PRIMARY KEY,
@@ -1512,6 +1704,8 @@ CREATE TABLE construct (
     operation     TEXT    NOT NULL DEFAULT 'ADD'
                   CHECK (operation IN ('ADD','REPLACE','REMOVE')),
     redefines_id  INTEGER REFERENCES construct(id),
+    evidence      TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),   -- how the fact is known (NULL = not assessed)
+    verified      INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0,1)),   -- 0 = to be verified; only the user sets 1
     UNIQUE (layer_id, code)
 ) STRICT;
 
@@ -1720,6 +1914,8 @@ CREATE TABLE parameter (
     form_id            INTEGER REFERENCES syntax_form(id) ON DELETE CASCADE,
     construct_id       INTEGER REFERENCES construct(id) ON DELETE CASCADE,
     firmware_command_id INTEGER REFERENCES firmware_command(id) ON DELETE CASCADE,   -- a command of a firmware (monitor)
+    macro_command_id   INTEGER REFERENCES macro_command(id) ON DELETE CASCADE,   -- a command of a macro language (the n of DRAW's R n)
+    macro_language_id  INTEGER REFERENCES macro_language(id),   -- the parameter is a string that holds a program in this macro language (DRAW, PLAY)
     name               TEXT    NOT NULL,          -- as shown in the syntax
     construct_type_id  INTEGER REFERENCES construct(id),    -- the parameter is a construct
     conversion         TEXT    NOT NULL DEFAULT 'NONE'
@@ -1735,8 +1931,8 @@ CREATE TABLE parameter (
     is_line_number     INTEGER NOT NULL DEFAULT 0 CHECK (is_line_number IN (0,1)),
     description        TEXT,
     evidence           TEXT    CHECK (evidence IN ('MANUAL','TESTED','INFERRED')),
-    -- exactly one owner: a syntax form, a construct or a firmware command
-    CHECK ((form_id IS NOT NULL) + (construct_id IS NOT NULL) + (firmware_command_id IS NOT NULL) = 1)
+    -- exactly one owner: a syntax form, a construct, a firmware command or a macro command
+    CHECK ((form_id IS NOT NULL) + (construct_id IS NOT NULL) + (firmware_command_id IS NOT NULL) + (macro_command_id IS NOT NULL) = 1)
 ) STRICT;
 
 CREATE TABLE parameter_limit (
@@ -1785,16 +1981,19 @@ CREATE TABLE syntax_node (
     form_id           INTEGER REFERENCES syntax_form(id) ON DELETE CASCADE,
     construct_id      INTEGER REFERENCES construct(id) ON DELETE CASCADE,
     firmware_command_id INTEGER REFERENCES firmware_command(id) ON DELETE CASCADE,   -- tree of a firmware command
+    macro_language_id INTEGER REFERENCES macro_language(id) ON DELETE CASCADE,   -- tree of the whole string of a macro language (a REPEAT of commands)
+    macro_command_id  INTEGER REFERENCES macro_command(id) ON DELETE CASCADE,    -- tree of one command of a macro language
     parent_id         INTEGER REFERENCES syntax_node(id) ON DELETE CASCADE,
     position          INTEGER NOT NULL DEFAULT 1,
     kind              TEXT    NOT NULL CHECK (kind IN
                       ('SEQUENCE','CHOICE','OPTIONAL','REPEAT','LIST',
-                       'LITERAL','KEYWORD','PARAMETER','CONSTRUCT','COMMAND')),
+                       'LITERAL','KEYWORD','PARAMETER','CONSTRUCT','COMMAND','MACRO_COMMAND')),
     text              TEXT,
     keyword_id        INTEGER REFERENCES keyword(id),
     parameter_id      INTEGER REFERENCES parameter(id),
     construct_ref_id  INTEGER REFERENCES construct(id),
     command_ref_id    INTEGER REFERENCES firmware_command(id),   -- COMMAND nodes: a command of the same firmware (a line = REPEAT of commands)
+    macro_command_ref_id INTEGER REFERENCES macro_command(id),   -- MACRO_COMMAND nodes: 'a command of this language' in the tree of the whole string
     parameter_kind_id INTEGER REFERENCES parameter_kind(id),
     token_id          INTEGER REFERENCES token(id),   -- KEYWORD nodes: the token used here (optional)
     attached          INTEGER NOT NULL DEFAULT 0 CHECK (attached IN (0,1)),
@@ -1804,7 +2003,9 @@ CREATE TABLE syntax_node (
     max_occ           INTEGER,                    -- NULL = unlimited
     meaning           TEXT,                       -- e.g. '+' = relative position
     notes             TEXT,
-    CHECK ((form_id IS NOT NULL) + (construct_id IS NOT NULL) + (firmware_command_id IS NOT NULL) = 1),
+    CHECK ((form_id IS NOT NULL) + (construct_id IS NOT NULL) + (firmware_command_id IS NOT NULL) + (macro_language_id IS NOT NULL) + (macro_command_id IS NOT NULL) = 1),
+    CHECK (kind <> 'MACRO_COMMAND' OR (macro_command_ref_id IS NOT NULL AND macro_language_id IS NOT NULL)),
+    CHECK (kind = 'MACRO_COMMAND'  OR macro_command_ref_id IS NULL),
     CHECK (kind <> 'COMMAND'   OR command_ref_id   IS NOT NULL),
     CHECK (kind <> 'COMMAND'   OR firmware_command_id IS NOT NULL),
     CHECK (kind = 'COMMAND'    OR command_ref_id   IS NULL),
@@ -1833,6 +2034,8 @@ BEGIN
 END;
 CREATE UNIQUE INDEX ux_root_form      ON syntax_node(form_id)      WHERE parent_id IS NULL AND form_id IS NOT NULL;
 CREATE UNIQUE INDEX ux_root_construct ON syntax_node(construct_id) WHERE parent_id IS NULL AND construct_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_root_macro_language ON syntax_node(macro_language_id) WHERE parent_id IS NULL AND macro_language_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_root_macro_command ON syntax_node(macro_command_id) WHERE parent_id IS NULL AND macro_command_id IS NOT NULL;
 CREATE UNIQUE INDEX ux_root_firmware_command ON syntax_node(firmware_command_id) WHERE parent_id IS NULL AND firmware_command_id IS NOT NULL;
 CREATE INDEX ix_node_parent ON syntax_node(parent_id);
 
@@ -1955,17 +2158,17 @@ CREATE TABLE fact_source (
     'abbreviation','allowed_value','attribute','block_structure',
     'block_structure_part','card_code','character_code','character_mode',
     'charset_display','code_attribute','color','color_space',
-    'control_structure','control_structure_field','data_type','device_code',
+    'construct','control_structure','control_structure_field','data_type','device_code',
     'editor_config','editor_config_switch','editor_row','entry',
     'entry_error','error','error_rule','example',
     'feature','firmware','firmware_access','firmware_command',
     'firmware_language_command','firmware_rom_area','firmware_state','form_conversion',
     'function_call_precedence','glyph','hardware_module','internal_token',
-    'key_code','keyboard','keyboard_no_key','key_read_method','keyword','machine',
+    'key_code','keyboard','keyboard_no_key','key_read_method','layer','keyword','machine',
     'machine_market','machine_peripheral','memory_area','memory_pointer',
-    'musical_note','palette','parameter','parameter_kind',
+    'macro_command','macro_language','musical_note','musical_note_divisor','musical_note_rule','palette','parameter','parameter_kind',
     'parameter_limit','procedure','program_layout_field','screen_code',
-    'syntax_difference','syntax_form','token','type_declaration','variable_kind',
+    'syntax_difference','syntax_form','test_limit','token','type_declaration','variable_kind',
     'variable_layout_field','firmware_command_action','firmware_command_state','firmware_error_command',
     'firmware_ignored_code','firmware_input_key','form_action','key_position_evidence',
     'machine_dialect','machine_hardware_module','palette_entry','palette_selector',
@@ -2867,7 +3070,7 @@ SELECT dialect_id, key_code_id, layer_id FROM candidates WHERE rn = 1 AND operat
 CREATE VIEW v_dialect_musical_note AS
 WITH candidates AS (
     SELECT dl.dialect_id, n.id AS musical_note_id, n.layer_id, n.operation,
-           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, n.note, n.octave, n.machine_id
+           ROW_NUMBER() OVER (PARTITION BY dl.dialect_id, n.note, n.octave, n.machine_id, CASE WHEN n.note IS NULL THEN n.value END
                               ORDER BY dl.position DESC) AS rn
     FROM dialect_layer dl
     JOIN musical_note n ON n.layer_id = dl.layer_id
@@ -3893,13 +4096,27 @@ WHERE part <> '' AND part NOT GLOB 'ch. ?*' AND part NOT GLOB 'sec. ?*' AND part
 CREATE VIEW v_fact_source_problem AS
 SELECT f.id, f.table_name, f.row_id, f.row_key
 FROM fact_source f
-WHERE (f.table_name = 'keyboard_no_key' AND NOT EXISTS (SELECT 1 FROM keyboard_no_key t WHERE t.id = f.row_id)) OR (f.table_name = 'syntax_difference' AND NOT EXISTS (SELECT 1 FROM syntax_difference t WHERE t.id = f.row_id)) OR (f.table_name = 'keyboard' AND NOT EXISTS (SELECT 1 FROM keyboard t WHERE t.id = f.row_id)) OR (f.table_name = 'abbreviation' AND NOT EXISTS (SELECT 1 FROM abbreviation t WHERE t.id = f.row_id)) OR (f.table_name = 'allowed_value' AND NOT EXISTS (SELECT 1 FROM allowed_value t WHERE t.id = f.row_id)) OR (f.table_name = 'attribute' AND NOT EXISTS (SELECT 1 FROM attribute t WHERE t.id = f.row_id)) OR (f.table_name = 'block_structure' AND NOT EXISTS (SELECT 1 FROM block_structure t WHERE t.id = f.row_id)) OR (f.table_name = 'block_structure_part' AND NOT EXISTS (SELECT 1 FROM block_structure_part t WHERE t.id = f.row_id)) OR (f.table_name = 'card_code' AND NOT EXISTS (SELECT 1 FROM card_code t WHERE t.id = f.row_id)) OR (f.table_name = 'character_code' AND NOT EXISTS (SELECT 1 FROM character_code t WHERE t.id = f.row_id)) OR (f.table_name = 'character_mode' AND NOT EXISTS (SELECT 1 FROM character_mode t WHERE t.id = f.row_id)) OR (f.table_name = 'charset_display' AND NOT EXISTS (SELECT 1 FROM charset_display t WHERE t.id = f.row_id)) OR (f.table_name = 'code_attribute' AND NOT EXISTS (SELECT 1 FROM code_attribute t WHERE t.id = f.row_id)) OR (f.table_name = 'color' AND NOT EXISTS (SELECT 1 FROM color t WHERE t.id = f.row_id)) OR (f.table_name = 'color_space' AND NOT EXISTS (SELECT 1 FROM color_space t WHERE t.id = f.row_id)) OR (f.table_name = 'control_structure' AND NOT EXISTS (SELECT 1 FROM control_structure t WHERE t.id = f.row_id)) OR (f.table_name = 'control_structure_field' AND NOT EXISTS (SELECT 1 FROM control_structure_field t WHERE t.id = f.row_id)) OR (f.table_name = 'data_type' AND NOT EXISTS (SELECT 1 FROM data_type t WHERE t.id = f.row_id)) OR (f.table_name = 'device_code' AND NOT EXISTS (SELECT 1 FROM device_code t WHERE t.id = f.row_id)) OR (f.table_name = 'editor_config' AND NOT EXISTS (SELECT 1 FROM editor_config t WHERE t.id = f.row_id)) OR (f.table_name = 'editor_config_switch' AND NOT EXISTS (SELECT 1 FROM editor_config_switch t WHERE t.id = f.row_id)) OR (f.table_name = 'editor_row' AND NOT EXISTS (SELECT 1 FROM editor_row t WHERE t.id = f.row_id)) OR (f.table_name = 'entry' AND NOT EXISTS (SELECT 1 FROM entry t WHERE t.id = f.row_id)) OR (f.table_name = 'entry_error' AND NOT EXISTS (SELECT 1 FROM entry_error t WHERE t.id = f.row_id)) OR (f.table_name = 'error' AND NOT EXISTS (SELECT 1 FROM error t WHERE t.id = f.row_id)) OR (f.table_name = 'error_rule' AND NOT EXISTS (SELECT 1 FROM error_rule t WHERE t.id = f.row_id)) OR (f.table_name = 'example' AND NOT EXISTS (SELECT 1 FROM example t WHERE t.id = f.row_id)) OR (f.table_name = 'feature' AND NOT EXISTS (SELECT 1 FROM feature t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware' AND NOT EXISTS (SELECT 1 FROM firmware t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_access' AND NOT EXISTS (SELECT 1 FROM firmware_access t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_command' AND NOT EXISTS (SELECT 1 FROM firmware_command t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_language_command' AND NOT EXISTS (SELECT 1 FROM firmware_language_command t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_rom_area' AND NOT EXISTS (SELECT 1 FROM firmware_rom_area t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_state' AND NOT EXISTS (SELECT 1 FROM firmware_state t WHERE t.id = f.row_id)) OR (f.table_name = 'form_conversion' AND NOT EXISTS (SELECT 1 FROM form_conversion t WHERE t.id = f.row_id)) OR (f.table_name = 'function_call_precedence' AND NOT EXISTS (SELECT 1 FROM function_call_precedence t WHERE t.id = f.row_id)) OR (f.table_name = 'glyph' AND NOT EXISTS (SELECT 1 FROM glyph t WHERE t.id = f.row_id)) OR (f.table_name = 'hardware_module' AND NOT EXISTS (SELECT 1 FROM hardware_module t WHERE t.id = f.row_id)) OR (f.table_name = 'internal_token' AND NOT EXISTS (SELECT 1 FROM internal_token t WHERE t.id = f.row_id)) OR (f.table_name = 'key_code' AND NOT EXISTS (SELECT 1 FROM key_code t WHERE t.id = f.row_id)) OR (f.table_name = 'key_read_method' AND NOT EXISTS (SELECT 1 FROM key_read_method t WHERE t.id = f.row_id)) OR (f.table_name = 'keyword' AND NOT EXISTS (SELECT 1 FROM keyword t WHERE t.id = f.row_id)) OR (f.table_name = 'machine' AND NOT EXISTS (SELECT 1 FROM machine t WHERE t.id = f.row_id)) OR (f.table_name = 'machine_market' AND NOT EXISTS (SELECT 1 FROM machine_market t WHERE t.id = f.row_id)) OR (f.table_name = 'machine_peripheral' AND NOT EXISTS (SELECT 1 FROM machine_peripheral t WHERE t.id = f.row_id)) OR (f.table_name = 'memory_area' AND NOT EXISTS (SELECT 1 FROM memory_area t WHERE t.id = f.row_id)) OR (f.table_name = 'memory_pointer' AND NOT EXISTS (SELECT 1 FROM memory_pointer t WHERE t.id = f.row_id)) OR (f.table_name = 'musical_note' AND NOT EXISTS (SELECT 1 FROM musical_note t WHERE t.id = f.row_id)) OR (f.table_name = 'palette' AND NOT EXISTS (SELECT 1 FROM palette t WHERE t.id = f.row_id)) OR (f.table_name = 'parameter' AND NOT EXISTS (SELECT 1 FROM parameter t WHERE t.id = f.row_id)) OR (f.table_name = 'parameter_kind' AND NOT EXISTS (SELECT 1 FROM parameter_kind t WHERE t.id = f.row_id)) OR (f.table_name = 'parameter_limit' AND NOT EXISTS (SELECT 1 FROM parameter_limit t WHERE t.id = f.row_id)) OR (f.table_name = 'procedure' AND NOT EXISTS (SELECT 1 FROM procedure t WHERE t.id = f.row_id)) OR (f.table_name = 'program_layout_field' AND NOT EXISTS (SELECT 1 FROM program_layout_field t WHERE t.id = f.row_id)) OR (f.table_name = 'screen_code' AND NOT EXISTS (SELECT 1 FROM screen_code t WHERE t.id = f.row_id)) OR (f.table_name = 'syntax_form' AND NOT EXISTS (SELECT 1 FROM syntax_form t WHERE t.id = f.row_id)) OR (f.table_name = 'token' AND NOT EXISTS (SELECT 1 FROM token t WHERE t.id = f.row_id)) OR (f.table_name = 'type_declaration' AND NOT EXISTS (SELECT 1 FROM type_declaration t WHERE t.id = f.row_id)) OR (f.table_name = 'variable_kind' AND NOT EXISTS (SELECT 1 FROM variable_kind t WHERE t.id = f.row_id)) OR (f.table_name = 'variable_layout_field' AND NOT EXISTS (SELECT 1 FROM variable_layout_field t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_command_action' AND NOT EXISTS (SELECT 1 FROM firmware_command_action t WHERE t.firmware_command_id || '/' || t.action_id = f.row_key)) OR (f.table_name = 'firmware_command_state' AND NOT EXISTS (SELECT 1 FROM firmware_command_state t WHERE t.firmware_command_id || '/' || t.state_id = f.row_key)) OR (f.table_name = 'firmware_error_command' AND NOT EXISTS (SELECT 1 FROM firmware_error_command t WHERE t.error_id || '/' || t.firmware_command_id = f.row_key)) OR (f.table_name = 'firmware_ignored_code' AND NOT EXISTS (SELECT 1 FROM firmware_ignored_code t WHERE t.firmware_id || '/' || t.first_code = f.row_key)) OR (f.table_name = 'firmware_input_key' AND NOT EXISTS (SELECT 1 FROM firmware_input_key t WHERE t.firmware_id || '/' || t.code = f.row_key)) OR (f.table_name = 'form_action' AND NOT EXISTS (SELECT 1 FROM form_action t WHERE t.form_id || '/' || t.action_id = f.row_key)) OR (f.table_name = 'key_position_evidence' AND NOT EXISTS (SELECT 1 FROM key_position_evidence t WHERE CAST(t.machine_id AS TEXT) = f.row_key)) OR (f.table_name = 'machine_dialect' AND NOT EXISTS (SELECT 1 FROM machine_dialect t WHERE t.machine_id || '/' || t.dialect_id = f.row_key)) OR (f.table_name = 'machine_hardware_module' AND NOT EXISTS (SELECT 1 FROM machine_hardware_module t WHERE t.machine_id || '/' || t.hardware_module_id = f.row_key)) OR (f.table_name = 'palette_entry' AND NOT EXISTS (SELECT 1 FROM palette_entry t WHERE t.palette_id || '/' || t.idx = f.row_key)) OR (f.table_name = 'palette_selector' AND NOT EXISTS (SELECT 1 FROM palette_selector t WHERE t.entry_id || '/' || t.value || '/' || t.palette_id = f.row_key)) OR (f.table_name = 'parameter_kind_base_mark' AND NOT EXISTS (SELECT 1 FROM parameter_kind_base_mark t WHERE t.parameter_kind_id || '/' || t.mark || '/' || t.side = f.row_key)) OR (f.table_name = 'procedure_action' AND NOT EXISTS (SELECT 1 FROM procedure_action t WHERE t.procedure_id || '/' || t.action_id = f.row_key)) OR (f.table_name = 'procedure_step' AND NOT EXISTS (SELECT 1 FROM procedure_step t WHERE t.procedure_id || '/' || t.position = f.row_key));
+WHERE (f.table_name = 'test_limit' AND NOT EXISTS (SELECT 1 FROM test_limit t WHERE t.id = f.row_id)) OR (f.table_name = 'macro_command' AND NOT EXISTS (SELECT 1 FROM macro_command t WHERE t.id = f.row_id)) OR (f.table_name = 'macro_language' AND NOT EXISTS (SELECT 1 FROM macro_language t WHERE t.id = f.row_id)) OR (f.table_name = 'musical_note_divisor' AND NOT EXISTS (SELECT 1 FROM musical_note_divisor t WHERE t.id = f.row_id)) OR (f.table_name = 'layer' AND NOT EXISTS (SELECT 1 FROM layer t WHERE t.id = f.row_id)) OR (f.table_name = 'musical_note_rule' AND NOT EXISTS (SELECT 1 FROM musical_note_rule t WHERE t.id = f.row_id)) OR (f.table_name = 'construct' AND NOT EXISTS (SELECT 1 FROM construct t WHERE t.id = f.row_id)) OR (f.table_name = 'keyboard_no_key' AND NOT EXISTS (SELECT 1 FROM keyboard_no_key t WHERE t.id = f.row_id)) OR (f.table_name = 'syntax_difference' AND NOT EXISTS (SELECT 1 FROM syntax_difference t WHERE t.id = f.row_id)) OR (f.table_name = 'keyboard' AND NOT EXISTS (SELECT 1 FROM keyboard t WHERE t.id = f.row_id)) OR (f.table_name = 'abbreviation' AND NOT EXISTS (SELECT 1 FROM abbreviation t WHERE t.id = f.row_id)) OR (f.table_name = 'allowed_value' AND NOT EXISTS (SELECT 1 FROM allowed_value t WHERE t.id = f.row_id)) OR (f.table_name = 'attribute' AND NOT EXISTS (SELECT 1 FROM attribute t WHERE t.id = f.row_id)) OR (f.table_name = 'block_structure' AND NOT EXISTS (SELECT 1 FROM block_structure t WHERE t.id = f.row_id)) OR (f.table_name = 'block_structure_part' AND NOT EXISTS (SELECT 1 FROM block_structure_part t WHERE t.id = f.row_id)) OR (f.table_name = 'card_code' AND NOT EXISTS (SELECT 1 FROM card_code t WHERE t.id = f.row_id)) OR (f.table_name = 'character_code' AND NOT EXISTS (SELECT 1 FROM character_code t WHERE t.id = f.row_id)) OR (f.table_name = 'character_mode' AND NOT EXISTS (SELECT 1 FROM character_mode t WHERE t.id = f.row_id)) OR (f.table_name = 'charset_display' AND NOT EXISTS (SELECT 1 FROM charset_display t WHERE t.id = f.row_id)) OR (f.table_name = 'code_attribute' AND NOT EXISTS (SELECT 1 FROM code_attribute t WHERE t.id = f.row_id)) OR (f.table_name = 'color' AND NOT EXISTS (SELECT 1 FROM color t WHERE t.id = f.row_id)) OR (f.table_name = 'color_space' AND NOT EXISTS (SELECT 1 FROM color_space t WHERE t.id = f.row_id)) OR (f.table_name = 'control_structure' AND NOT EXISTS (SELECT 1 FROM control_structure t WHERE t.id = f.row_id)) OR (f.table_name = 'control_structure_field' AND NOT EXISTS (SELECT 1 FROM control_structure_field t WHERE t.id = f.row_id)) OR (f.table_name = 'data_type' AND NOT EXISTS (SELECT 1 FROM data_type t WHERE t.id = f.row_id)) OR (f.table_name = 'device_code' AND NOT EXISTS (SELECT 1 FROM device_code t WHERE t.id = f.row_id)) OR (f.table_name = 'editor_config' AND NOT EXISTS (SELECT 1 FROM editor_config t WHERE t.id = f.row_id)) OR (f.table_name = 'editor_config_switch' AND NOT EXISTS (SELECT 1 FROM editor_config_switch t WHERE t.id = f.row_id)) OR (f.table_name = 'editor_row' AND NOT EXISTS (SELECT 1 FROM editor_row t WHERE t.id = f.row_id)) OR (f.table_name = 'entry' AND NOT EXISTS (SELECT 1 FROM entry t WHERE t.id = f.row_id)) OR (f.table_name = 'entry_error' AND NOT EXISTS (SELECT 1 FROM entry_error t WHERE t.id = f.row_id)) OR (f.table_name = 'error' AND NOT EXISTS (SELECT 1 FROM error t WHERE t.id = f.row_id)) OR (f.table_name = 'error_rule' AND NOT EXISTS (SELECT 1 FROM error_rule t WHERE t.id = f.row_id)) OR (f.table_name = 'example' AND NOT EXISTS (SELECT 1 FROM example t WHERE t.id = f.row_id)) OR (f.table_name = 'feature' AND NOT EXISTS (SELECT 1 FROM feature t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware' AND NOT EXISTS (SELECT 1 FROM firmware t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_access' AND NOT EXISTS (SELECT 1 FROM firmware_access t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_command' AND NOT EXISTS (SELECT 1 FROM firmware_command t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_language_command' AND NOT EXISTS (SELECT 1 FROM firmware_language_command t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_rom_area' AND NOT EXISTS (SELECT 1 FROM firmware_rom_area t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_state' AND NOT EXISTS (SELECT 1 FROM firmware_state t WHERE t.id = f.row_id)) OR (f.table_name = 'form_conversion' AND NOT EXISTS (SELECT 1 FROM form_conversion t WHERE t.id = f.row_id)) OR (f.table_name = 'function_call_precedence' AND NOT EXISTS (SELECT 1 FROM function_call_precedence t WHERE t.id = f.row_id)) OR (f.table_name = 'glyph' AND NOT EXISTS (SELECT 1 FROM glyph t WHERE t.id = f.row_id)) OR (f.table_name = 'hardware_module' AND NOT EXISTS (SELECT 1 FROM hardware_module t WHERE t.id = f.row_id)) OR (f.table_name = 'internal_token' AND NOT EXISTS (SELECT 1 FROM internal_token t WHERE t.id = f.row_id)) OR (f.table_name = 'key_code' AND NOT EXISTS (SELECT 1 FROM key_code t WHERE t.id = f.row_id)) OR (f.table_name = 'key_read_method' AND NOT EXISTS (SELECT 1 FROM key_read_method t WHERE t.id = f.row_id)) OR (f.table_name = 'keyword' AND NOT EXISTS (SELECT 1 FROM keyword t WHERE t.id = f.row_id)) OR (f.table_name = 'machine' AND NOT EXISTS (SELECT 1 FROM machine t WHERE t.id = f.row_id)) OR (f.table_name = 'machine_market' AND NOT EXISTS (SELECT 1 FROM machine_market t WHERE t.id = f.row_id)) OR (f.table_name = 'machine_peripheral' AND NOT EXISTS (SELECT 1 FROM machine_peripheral t WHERE t.id = f.row_id)) OR (f.table_name = 'memory_area' AND NOT EXISTS (SELECT 1 FROM memory_area t WHERE t.id = f.row_id)) OR (f.table_name = 'memory_pointer' AND NOT EXISTS (SELECT 1 FROM memory_pointer t WHERE t.id = f.row_id)) OR (f.table_name = 'musical_note' AND NOT EXISTS (SELECT 1 FROM musical_note t WHERE t.id = f.row_id)) OR (f.table_name = 'palette' AND NOT EXISTS (SELECT 1 FROM palette t WHERE t.id = f.row_id)) OR (f.table_name = 'parameter' AND NOT EXISTS (SELECT 1 FROM parameter t WHERE t.id = f.row_id)) OR (f.table_name = 'parameter_kind' AND NOT EXISTS (SELECT 1 FROM parameter_kind t WHERE t.id = f.row_id)) OR (f.table_name = 'parameter_limit' AND NOT EXISTS (SELECT 1 FROM parameter_limit t WHERE t.id = f.row_id)) OR (f.table_name = 'procedure' AND NOT EXISTS (SELECT 1 FROM procedure t WHERE t.id = f.row_id)) OR (f.table_name = 'program_layout_field' AND NOT EXISTS (SELECT 1 FROM program_layout_field t WHERE t.id = f.row_id)) OR (f.table_name = 'screen_code' AND NOT EXISTS (SELECT 1 FROM screen_code t WHERE t.id = f.row_id)) OR (f.table_name = 'syntax_form' AND NOT EXISTS (SELECT 1 FROM syntax_form t WHERE t.id = f.row_id)) OR (f.table_name = 'token' AND NOT EXISTS (SELECT 1 FROM token t WHERE t.id = f.row_id)) OR (f.table_name = 'type_declaration' AND NOT EXISTS (SELECT 1 FROM type_declaration t WHERE t.id = f.row_id)) OR (f.table_name = 'variable_kind' AND NOT EXISTS (SELECT 1 FROM variable_kind t WHERE t.id = f.row_id)) OR (f.table_name = 'variable_layout_field' AND NOT EXISTS (SELECT 1 FROM variable_layout_field t WHERE t.id = f.row_id)) OR (f.table_name = 'firmware_command_action' AND NOT EXISTS (SELECT 1 FROM firmware_command_action t WHERE t.firmware_command_id || '/' || t.action_id = f.row_key)) OR (f.table_name = 'firmware_command_state' AND NOT EXISTS (SELECT 1 FROM firmware_command_state t WHERE t.firmware_command_id || '/' || t.state_id = f.row_key)) OR (f.table_name = 'firmware_error_command' AND NOT EXISTS (SELECT 1 FROM firmware_error_command t WHERE t.error_id || '/' || t.firmware_command_id = f.row_key)) OR (f.table_name = 'firmware_ignored_code' AND NOT EXISTS (SELECT 1 FROM firmware_ignored_code t WHERE t.firmware_id || '/' || t.first_code = f.row_key)) OR (f.table_name = 'firmware_input_key' AND NOT EXISTS (SELECT 1 FROM firmware_input_key t WHERE t.firmware_id || '/' || t.code = f.row_key)) OR (f.table_name = 'form_action' AND NOT EXISTS (SELECT 1 FROM form_action t WHERE t.form_id || '/' || t.action_id = f.row_key)) OR (f.table_name = 'key_position_evidence' AND NOT EXISTS (SELECT 1 FROM key_position_evidence t WHERE CAST(t.machine_id AS TEXT) = f.row_key)) OR (f.table_name = 'machine_dialect' AND NOT EXISTS (SELECT 1 FROM machine_dialect t WHERE t.machine_id || '/' || t.dialect_id = f.row_key)) OR (f.table_name = 'machine_hardware_module' AND NOT EXISTS (SELECT 1 FROM machine_hardware_module t WHERE t.machine_id || '/' || t.hardware_module_id = f.row_key)) OR (f.table_name = 'palette_entry' AND NOT EXISTS (SELECT 1 FROM palette_entry t WHERE t.palette_id || '/' || t.idx = f.row_key)) OR (f.table_name = 'palette_selector' AND NOT EXISTS (SELECT 1 FROM palette_selector t WHERE t.entry_id || '/' || t.value || '/' || t.palette_id = f.row_key)) OR (f.table_name = 'parameter_kind_base_mark' AND NOT EXISTS (SELECT 1 FROM parameter_kind_base_mark t WHERE t.parameter_kind_id || '/' || t.mark || '/' || t.side = f.row_key)) OR (f.table_name = 'procedure_action' AND NOT EXISTS (SELECT 1 FROM procedure_action t WHERE t.procedure_id || '/' || t.action_id = f.row_key)) OR (f.table_name = 'procedure_step' AND NOT EXISTS (SELECT 1 FROM procedure_step t WHERE t.procedure_id || '/' || t.position = f.row_key));
 
 -- Work list: rows with evidence MANUAL ("a source states it") and no fact_source row. A link row with a composite key (form_action,
 -- procedure_step, palette_entry...) is covered by its own row OR by a row of its parent (form -> syntax_form, command -> firmware_command,
 -- procedure, palette, firmware, machine, parameter_kind). Empty = every MANUAL fact says where it comes from.
 CREATE VIEW v_fact_source_gap AS
 SELECT 'procedure' AS table_name, t.id AS row_id, NULL AS row_key FROM procedure t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'procedure' AND f.row_id = t.id)
+UNION ALL
+SELECT 'test_limit' AS table_name, t.id AS row_id, NULL AS row_key FROM test_limit t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'test_limit' AND f.row_id = t.id)
+UNION ALL
+SELECT 'macro_command' AS table_name, t.id AS row_id, NULL AS row_key FROM macro_command t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'macro_command' AND f.row_id = t.id)
+UNION ALL
+SELECT 'macro_language' AS table_name, t.id AS row_id, NULL AS row_key FROM macro_language t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'macro_language' AND f.row_id = t.id)
+UNION ALL
+SELECT 'musical_note_divisor' AS table_name, t.id AS row_id, NULL AS row_key FROM musical_note_divisor t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'musical_note_divisor' AND f.row_id = t.id)
+UNION ALL
+SELECT 'layer' AS table_name, t.id AS row_id, NULL AS row_key FROM layer t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'layer' AND f.row_id = t.id)
+UNION ALL
+SELECT 'musical_note_rule' AS table_name, t.id AS row_id, NULL AS row_key FROM musical_note_rule t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'musical_note_rule' AND f.row_id = t.id)
+UNION ALL
+SELECT 'construct' AS table_name, t.id AS row_id, NULL AS row_key FROM construct t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'construct' AND f.row_id = t.id)
 UNION ALL
 SELECT 'keyboard_no_key' AS table_name, t.id AS row_id, NULL AS row_key FROM keyboard_no_key t WHERE t.evidence = 'MANUAL' AND NOT EXISTS (SELECT 1 FROM fact_source f WHERE f.table_name = 'keyboard_no_key' AND f.row_id = t.id)
 UNION ALL

@@ -18,13 +18,19 @@ SRC_MAX_BLOCKS = 75                                 # source area of the compile
 
 def block(name, text, answers, runs=1, **opts):
     out = ['OLD %s\n' % name]
+    if opts.get('dtss_win') and text.count('\n') > 300:      # TESTED on DTSS-Win: a source of more than 300 lines is not saved (T198: 301 lines; T197: 242 lines is saved)
+        out.append('\nPROGRAM NOT SAVED--%s\n' % name)
     words = len(R.encode(text)) // 3
     if words // 64 > SRC_MAX_BLOCKS and not opts.get('dtss_win'):
         return ('OLD %s\nRUN\n[NOT RUN: source of %d words does not fit the compiler source area (4800 words max, 3 chars per word, lines word-aligned)]\n\n'
                 % (name, words)), None
     for _ in range(runs):
-        b = R.Basic(getline=(lambda it=iter(answers): next(it, None)), **opts)
+        it = iter(answers)
+        b = R.Basic(getline=(lambda: next(it, None)), **opts)
         res = b.run(text)
+        if opts.get('dtss_win'):    # typed answers the program did not read: DTSS-Win echoes them after the run, and answers WHAT? to those that are not a line number (TESTED: T995, T1007, T1010)
+            for a in it:
+                res = res.rstrip('\n') + '\n' + a + '\n' + ('' if a[:1].isdigit() else 'WHAT?\n')
         if opts.get('dtss_win'):     # DTSS-Win wraps a printed line at 80 columns (TESTED: T632..T634)
             res = '\n'.join(l[i:i + 80] for l in res.split('\n') for i in range(0, max(len(l), 1), 80))
         out.append('RUN\n\n\n%s\n\n' % header(name))
@@ -53,13 +59,13 @@ def main(argv):
         else: srcs.append(a)
     os.makedirs(blocks, exist_ok=True)
     if assemble:
-        names = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(blocks, 'T*.blk')))
+        names = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(blocks, '[TB]*.blk')))
         with open(assemble + '.new', 'w', encoding='utf-8', newline='') as fo:
             for n in names:
                 fo.write(open(os.path.join(blocks, n + '.blk'), encoding='utf-8', newline='').read())
         os.replace(assemble + '.new', assemble)
         print('assembled', len(names), 'blocks ->', assemble); return
-    files = sorted((f for d in srcs for f in glob.glob(os.path.join(d, 'T*'))), key=os.path.basename)
+    files = sorted((f for d in srcs for f in glob.glob(os.path.join(d, '[TB]*'))), key=os.path.basename)
     for f in files:
         n = os.path.basename(f)
         if (lo and n < lo) or (hi and n > hi): continue

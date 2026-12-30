@@ -1,0 +1,14 @@
+old t156
+run
+
+
+T156    00:02   DEC 30, 2026
+
+
+ZERO TO A NEGATIVE POWER IN  30     
+ 5.78960 E 76 
+ 2   
+  
+  
+TIME   0 SECS.
+

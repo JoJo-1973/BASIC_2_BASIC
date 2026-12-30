@@ -1,0 +1,4 @@
+1 FOR I = 1 TO 2
+2 PRINT I
+3 NEXT I
+4 END

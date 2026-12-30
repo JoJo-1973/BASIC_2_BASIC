@@ -1,0 +1,13 @@
+old t173
+run
+
+
+T173    00:10   DEC 30, 2026
+
+
+ILLEGAL CONSTANT     IN 30 
+NO DATA             
+  
+  
+TIME   0 SECS.
+

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_evidence.html" import ev_mark %}
-{% block title %}Diagnostics · {{ dialect_name(dia) }}{% endblock %}
+{% block title %}Gaps · {{ dialect_name(dia) }}{% endblock %}
 
 {% macro ev(value) %}<span class="ev ev-{{ (value or 'NULL')|lower }}">{{ value or 'NULL' }}</span>{% endmacro %}
 {% macro nothing(items) %}{% if not items %}<p class="nothing">Nothing left</p>{% endif %}{% endmacro %}
@@ -8,8 +8,8 @@
 
 {% block content %}
 <p class="breadcrumbs"><a href="{{ root }}index.html">Machines</a> › <a href="{{ root }}{{ dialect_url(dia) }}">{{ dialect_name(dia) }}</a> ›</p>
-<h1>Diagnostics <span class="category">{{ dialect_name(dia) }}</span></h1>
-<p class="subtitle">What is still incomplete or not proven in this dialect.</p>
+<h1>Gaps <span class="category">{{ dialect_name(dia) }}</span></h1>
+<p class="subtitle">What is still missing, to verify or inconsistent in this dialect. How reliable the facts are: see <a href="{{ root }}progress.html#D-{{ dia.code }}">Progress</a>.</p>
 
 <table class="diag-summary">
   <thead><tr><th>Section</th><th class="num">To do</th></tr></thead>
@@ -21,6 +21,8 @@
   </tbody>
   <tfoot><tr><th>Total</th><th class="num">{{ total }}</th></tr></tfoot>
 </table>
+<p class="note"><a href="#ready">Ready for your verification</a>: {{ ready_n }} (not counted in the total).</p>
+{% if above_n %}<p class="note pwarn"><a href="#above">Above ceiling</a>: {{ above_n }} (not counted in the total).</p>{% endif %}
 
 {# ------------------------------------------------------------ 1 #}
 <h2 id="open-questions">Open questions <small>{{ open_questions|length }}</small></h2>
@@ -116,34 +118,6 @@
 </table>
 {% endif %}
 
-{# ------------------------------------------------------------ 5 #}
-<h2 id="evidence">Evidence <small>{{ sections[4][2] }}</small></h2>
-<p class="note">{{ ev('INFERRED') }} deduced, neither stated nor tested · {{ ev('MANUAL') }} stated by a source, not tested · {{ ev(none) }} not assessed · {{ ev('TESTED') }} checked on the machine or an emulator.</p>
-{{ nothing(evidence) }}
-{% if evidence %}
-<table class="diag-evidence">
-  <thead><tr><th>Table</th>{% for k in evidence_order %}<th class="num">{{ ev(k if k != 'NULL' else none) }}</th>{% endfor %}<th class="num">Rows</th></tr></thead>
-  <tbody>
-  {% for g in evidence %}
-  <tr><td><a href="#ev-{{ g.name }}">{{ g.label }}</a></td>
-      {% for k in evidence_order %}<td class="num{% if g.counts[k] and k == 'INFERRED' %} hot{% endif %}">{{ g.counts[k] or '' }}</td>{% endfor %}
-      <td class="num">{{ g.total }}</td></tr>
-  {% endfor %}
-  </tbody>
-</table>
-{% for g in evidence %}
-<h3 id="ev-{{ g.name }}">{{ g.label }} <small>{{ g.total - g.counts['TESTED'] }} not tested</small></h3>
-{{ nothing(g.rows) }}
-{% if g.rows %}
-<ul class="diag-ev-list">
-  {% for r in g.rows %}
-  <li class="ev-row-{{ (r.ev or 'NULL')|lower }}">{{ ev(r.ev) }} {% if r.url %}<a href="{{ root }}{{ r.url }}">{{ r.text }}</a>{% else %}{{ r.text }}{% endif %}</li>
-  {% endfor %}
-</ul>
-{% endif %}
-{% endfor %}
-{% endif %}
-
 {# ------------------------------------------------------------ 6 #}
 <h2 id="features">Features <small>{{ features_missing|length + features_todo|length }}</small></h2>
 <h3>Missing answers <small>{{ features_missing|length }}</small></h3>
@@ -165,6 +139,7 @@
 
 {# ------------------------------------------------------------ 7 #}
 <h2 id="tables">Tables <small>{{ tables_todo|length + tables_no_status|length }}</small></h2>
+<p class="note">{{ tables_done }} of {{ tables_pairs }} tables of this dialect are complete. <a href="{{ root }}{{ dialect_url(dia) }}#tables">All tables with their state</a>.</p>
 <h3>To do or partial <small>{{ tables_todo|length }}</small></h3>
 {{ nothing(tables_todo) }}
 {% if tables_todo %}
@@ -179,7 +154,7 @@
 {% if tables_no_status %}<p class="diag-list">{% for k in tables_no_status %}<a href="{{ root }}{{ dialect_url(dia) }}#tables">{{ k.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
 
 {# ------------------------------------------------------------ 8 #}
-<h2 id="gaps">Gaps <small>{{ sections[7][2] }}</small></h2>
+<h2 id="gaps">Missing data <small>{{ sections[6][2] }}</small></h2>
 <h3>Parameters without description <small>{{ params_no_description|length }}</small></h3>
 {{ nothing(params_no_description) }}
 {% if params_no_description %}<p class="diag-list">{% for x in params_no_description %}{{ form_link(x) }} <code class="par">{{ x.p.name }}</code>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
@@ -276,4 +251,25 @@
 </table>
 {% endif %}
 {% endfor %}
+{# ------------------------------------------------------------ ready #}
+<h2 id="ready">Ready for your verification <small>{{ ready_n }}</small></h2>
+<p class="note">Facts that reached their ceiling (tested where a test is possible, read on a source where it is not) and are not verified yet. Nothing is left to do on them except your check; the circle becomes full when <code>verified</code> is 1. A manual fact is listed only if it has a source; an inferred one is never listed by itself.</p>
+{{ nothing(ready) }}
+{% for a in ready %}
+<details class="ready-area"><summary>{{ a.area }} <small>{{ a.n }}</small></summary>
+<ul class="diag-list">{% for it in a['items'] %}<li><a href="{{ root }}{{ it.url }}">{{ it.label }}</a>{% for sr in it.src %} <span class="ref">[{{ sr }}]</span>{% endfor %}</li>
+{% endfor %}</ul>{% if a.more %}<p class="psmall">and {{ a.more }} more</p>{% endif %}
+</details>
+{% endfor %}
+{# ------------------------------------------------------------ above ceiling #}
+{% if above_n %}
+<h2 id="above">Above ceiling <small>{{ above_n }}</small></h2>
+<p class="note">Facts whose evidence is higher than the ceiling of their entry or table (tested where only a manual reading is possible, manual where only an inference is). An anomaly to fix in the data, not progress.</p>
+{% for a in above %}
+<details class="ready-area"><summary>{{ a.area }} <small>{{ a.n }}</small></summary>
+<ul class="diag-list">{% for it in a['items'] %}<li><a href="{{ root }}{{ it.url }}">{{ it.label }}</a> <span class="pwarn">{{ it.state }}</span> above {{ it.ceiling }}</li>
+{% endfor %}</ul>{% if a.more %}<p class="psmall">and {{ a.more }} more</p>{% endif %}
+</details>
+{% endfor %}
+{% endif %}
 {% endblock %}

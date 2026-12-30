@@ -1,0 +1,12 @@
+old t177
+run
+
+
+T177    00:11   DEC 30, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

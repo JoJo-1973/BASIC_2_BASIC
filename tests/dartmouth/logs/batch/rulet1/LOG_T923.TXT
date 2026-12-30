@@ -1,0 +1,12 @@
+OLD T923
+RUN
+
+
+T923    03:17   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,12 @@
+OLD T1080
+RUN
+
+
+T1080   04:01   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 30 
+  
+  
+TIME   0 SECS.
+

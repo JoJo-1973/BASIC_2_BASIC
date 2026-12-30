@@ -1,0 +1,3 @@
+PL80_Rom_Files=C:/Users/stefa/AppData/Local/B2B_comx35_emma/emma/data/Comx/
+PL80_Rom_File=pl80.bin
+PL80_Extension_Rom_File=pl80.it.em.ou.bin

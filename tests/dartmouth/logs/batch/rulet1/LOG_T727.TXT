@@ -1,0 +1,12 @@
+OLD T727
+RUN
+
+
+T727    02:25   DEC 30, 2026
+
+
+INCORRECT  FORMAT    IN 20 
+  
+  
+TIME   0 SECS.
+

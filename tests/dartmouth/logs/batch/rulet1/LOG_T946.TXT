@@ -1,0 +1,12 @@
+OLD T946
+RUN
+
+
+T946    03:23   DEC 30, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

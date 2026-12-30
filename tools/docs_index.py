@@ -42,7 +42,9 @@ for r in rows:
     out.append((p, owner, state, size, title))
 out.sort()
 GROUPS = [('docs/INDEX_sources.md', 'data/sources/', 'source files of the dialects (data/sources/)'),
-          ('docs/INDEX_archive.md', 'docs/archive/', 'archived documents (docs/archive/)')]
+          ('docs/INDEX_archive.md', 'docs/archive/', 'archived documents (docs/archive/)'),
+          ('docs/INDEX_systems.md', 'docs/systems/', 'the dossiers of the systems (docs/systems/)'),
+          ('docs/INDEX_decisions.md', 'docs/decisions/', 'the decision files by topic (docs/decisions/)')]
 def group(p):
     for fn, prefix, _ in GROUPS:
         if p.startswith(prefix): return fn
@@ -69,7 +71,7 @@ links = ''.join(' [%s](%s)' % (fn.split('/')[-1], fn.split('/')[-1]) for fn, _, 
 for fn in ['docs/INDEX.md'] + [g[0] for g in GROUPS]:
     rows_ = [o for o in out if group(o[0]) == fn]
     if fn == 'docs/INDEX.md':
-        h = header('list of the .md files of the project with owner, state, size and one line; the source files and the archive have their own index', '\n\nSeparate lists:' + links)
+        h = header('list of the .md files of the project with owner, state, size and one line; the source files, the archive, the dossiers of the systems and the decision files have their own index', '\n\nSeparate lists:' + links)
     else:
         h = header('list of the .md files of ' + [g[2] for g in GROUPS if g[0] == fn][0] + ' with owner, state, size and one line', '')
     f = os.path.join(ROOT, fn)

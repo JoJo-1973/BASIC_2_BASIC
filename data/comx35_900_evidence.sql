@@ -426,9 +426,9 @@ UPDATE syntax_form SET evidence = 'TESTED' WHERE id = 512002;
 UPDATE syntax_form SET evidence = 'TESTED' WHERE id = 512003;
 UPDATE syntax_form SET evidence = 'TESTED' WHERE id = 512004;
 UPDATE syntax_form SET evidence = 'TESTED' WHERE id = 562075;
-UPDATE error SET evidence = 'TESTED' WHERE number IN (130, 5) AND layer_id IN (SELECT id FROM layer WHERE code IN ('COMX35_DOS_layer', 'COMX35_V100_core')) AND id BETWEEN 500000 AND 599999;
+UPDATE error SET evidence = 'MANUAL' WHERE number IN (130, 5) AND layer_id IN (SELECT id FROM layer WHERE code IN ('COMX35_DOS_layer', 'COMX35_V100_core')) AND id BETWEEN 500000 AND 599999;
 UPDATE entry SET evidence = CASE WHEN NOT EXISTS (SELECT 1 FROM syntax_form f WHERE f.entry_id = entry.id) THEN 'INFERRED' WHEN EXISTS (SELECT 1 FROM syntax_form f WHERE f.entry_id = entry.id AND f.evidence = 'INFERRED') THEN 'INFERRED' WHEN NOT EXISTS (SELECT 1 FROM syntax_form f WHERE f.entry_id = entry.id AND f.evidence <> 'TESTED') THEN 'TESTED' ELSE 'MANUAL' END WHERE evidence IS NULL AND id BETWEEN 500000 AND 599999;
-UPDATE keyword SET evidence = COALESCE((SELECT e.evidence FROM entry e WHERE e.layer_id = keyword.layer_id AND e.name = keyword.text COLLATE NOCASE LIMIT 1), 'INFERRED') WHERE evidence IS NULL AND id BETWEEN 500000 AND 599999;
+UPDATE keyword SET evidence = COALESCE((SELECT CASE e.evidence WHEN 'TESTED' THEN 'MANUAL' ELSE e.evidence END FROM entry e WHERE e.layer_id = keyword.layer_id AND e.name = keyword.text COLLATE NOCASE LIMIT 1), 'INFERRED') WHERE evidence IS NULL AND id BETWEEN 500000 AND 599999;
 UPDATE token SET evidence = 'INFERRED' WHERE evidence IS NULL AND id BETWEEN 500000 AND 599999;
 UPDATE error SET evidence = CASE WHEN layer_id IN (SELECT id FROM layer WHERE code IN ('COMX35_V100_core','COMX35_DOS_layer','COMX35_FM_V200_layer')) THEN 'MANUAL' ELSE 'INFERRED' END WHERE evidence IS NULL AND id BETWEEN 500000 AND 599999;
 UPDATE key_code SET evidence = CASE WHEN notes LIKE '%TESTED%' THEN 'TESTED' WHEN layer_id IN (SELECT id FROM layer WHERE code = 'COMX35_80COL_layer') THEN 'INFERRED' ELSE 'MANUAL' END WHERE evidence IS NULL AND layer_id BETWEEN 500000 AND 599999;
@@ -461,4 +461,5 @@ UPDATE block_structure_part SET evidence = 'MANUAL' WHERE evidence IS NULL AND i
 UPDATE abbreviation SET evidence = 'MANUAL' WHERE evidence IS NULL AND id BETWEEN 500000 AND 599999;
 UPDATE attribute SET evidence = 'MANUAL' WHERE evidence IS NULL AND id BETWEEN 500000 AND 599999;
 UPDATE character_mode SET evidence = 'MANUAL' WHERE evidence IS NULL AND id BETWEEN 500000 AND 599999;
+UPDATE firmware SET evidence = 'MANUAL' WHERE evidence = 'TESTED' AND id BETWEEN 500000 AND 599999;
 COMMIT;
