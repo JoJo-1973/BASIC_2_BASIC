@@ -1,0 +1,12 @@
+OLD T1347
+RUN
+
+
+T1347   01:36   DEC 31, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

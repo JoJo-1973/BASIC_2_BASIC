@@ -79,7 +79,7 @@ add("the limit changed inside the loop", ["FOR_LIMIT_EVALUATED"], ["LET N = 3", 
 add("the step changed inside the loop", ["FOR_LIMIT_EVALUATED"], ["LET S = 1", "FOR I = 1 TO 6 STEP S", "PRINT I", "LET S = 2", "NEXT I"])
 add("the value of the variable after the loop", ["FOR_VALUE_AFTER_LOOP"], ["FOR I = 1 TO 3", "NEXT I", "PRINT I"])
 add("the value after a loop with a step", ["FOR_VALUE_AFTER_LOOP"], ["FOR I = 1 TO 10 STEP 4", "NEXT I", "PRINT I"])
-add("the value after a loop left by a jump", ["FOR_VALUE_AFTER_LOOP"], ["FOR I = 1 TO 10", "IF I = 3 THEN 50", "NEXT I", "PRINT I"])
+add("the value after a loop left by a jump", ["FOR_VALUE_AFTER_LOOP"], ["FOR I = 1 TO 10", "IF I = 3 THEN 50", "NEXT I", "GO TO 60", "PRINT I"])
 add("NEXT of the outer loop with the inner one open", ["FOR_NESTING_CHECK"], ["FOR I = 1 TO 2", "FOR J = 1 TO 2", "PRINT I; J", "NEXT I"])
 add("a second FOR on the variable of an open loop", ["FOR_REENTRY"], ["FOR I = 1 TO 2", "FOR I = 1 TO 2", "PRINT I", "NEXT I", "NEXT I"])
 add("a loop left by a jump and entered again", ["FOR_REENTRY"], ["FOR I = 1 TO 3", "IF I = 2 THEN 50", "NEXT I", "LET K = K + 1", "IF K < 3 THEN 10", "PRINT I; K"])

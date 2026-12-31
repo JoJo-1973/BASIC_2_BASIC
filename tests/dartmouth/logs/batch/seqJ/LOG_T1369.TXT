@@ -1,0 +1,12 @@
+OLD T1369
+RUN
+
+
+T1369   01:51   DEC 31, 2026
+
+ 4     0    
+SUBSCRIPT ERROR IN  30     
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,582 @@
+OLD T1196
+RUN
+
+
+T1196   10:24   DEC 31, 2026
+
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      
+
+OVERFLOW IN  0      

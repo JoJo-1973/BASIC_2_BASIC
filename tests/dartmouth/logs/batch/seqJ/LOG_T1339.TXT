@@ -1,0 +1,12 @@
+OLD T1339
+RUN
+
+
+T1339   01:30   DEC 31, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+

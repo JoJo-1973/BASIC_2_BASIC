@@ -42056,1553 +42056,6 @@
   "block": "Z-seqjerr"
  },
  {
-  "id": "L1 line number 0",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "0 PRINT 7",
-   "99999 END"
-  ],
-  "title": "line number 0",
-  "description": "Feature question: line number 0 (kinds LINE_NUMBERS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_NUMBERS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L2 line number 1",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "1 PRINT 7",
-   "99999 END"
-  ],
-  "title": "line number 1",
-  "description": "Feature question: line number 1 (kinds LINE_NUMBERS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_NUMBERS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L3 line number 99998 and END 99999",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "99998 PRINT 7",
-   "99999 END"
-  ],
-  "title": "line number 99998 and END 99999",
-  "description": "Feature question: line number 99998 and END 99999 (kinds LINE_NUMBERS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_NUMBERS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L4 two statements on a line, colon",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 1 : PRINT 2",
-   "20 END"
-  ],
-  "title": "two statements on a line, colon",
-  "description": "Feature question: two statements on a line, colon (kinds MULTIPLE_STATEMENTS, STATEMENT_SEPARATOR). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "MULTIPLE_STATEMENTS",
-   "STATEMENT_SEPARATOR"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L5 two statements on a line, semicolon",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 1 ; PRINT 2",
-   "20 END"
-  ],
-  "title": "two statements on a line, semicolon",
-  "description": "Feature question: two statements on a line, semicolon (kinds MULTIPLE_STATEMENTS, STATEMENT_SEPARATOR). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "MULTIPLE_STATEMENTS",
-   "STATEMENT_SEPARATOR"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L6 two statements on a line, ampersand",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 1 & PRINT 2",
-   "20 END"
-  ],
-  "title": "two statements on a line, ampersand",
-  "description": "Feature question: two statements on a line, ampersand (kinds MULTIPLE_STATEMENTS, STATEMENT_SEPARATOR). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "MULTIPLE_STATEMENTS",
-   "STATEMENT_SEPARATOR"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L7 two statements on a line, double colon",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 1 :: PRINT 2",
-   "20 END"
-  ],
-  "title": "two statements on a line, double colon",
-  "description": "Feature question: two statements on a line, double colon (kinds MULTIPLE_STATEMENTS, STATEMENT_SEPARATOR). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "MULTIPLE_STATEMENTS",
-   "STATEMENT_SEPARATOR"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L8 assignment without LET",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 A = 5",
-   "20 PRINT A",
-   "30 END"
-  ],
-  "title": "assignment without LET",
-  "description": "Feature question: assignment without LET (kinds LET). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LET"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L9 a relation as a value",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET X = (1 = 1)",
-   "20 LET Y = (1 = 2)",
-   "30 PRINT X; Y",
-   "40 END"
-  ],
-  "title": "a relation as a value",
-  "description": "Feature question: a relation as a value (kinds TRUE_VALUE, FALSE_VALUE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "TRUE_VALUE",
-   "FALSE_VALUE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L10 a relation in PRINT",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 1 = 1",
-   "20 PRINT 1 = 2",
-   "30 END"
-  ],
-  "title": "a relation in PRINT",
-  "description": "Feature question: a relation in PRINT (kinds TRUE_VALUE, FALSE_VALUE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "TRUE_VALUE",
-   "FALSE_VALUE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L11 a number as a condition",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "a number as a condition",
-  "description": "Feature question: a number as a condition (kinds TRUTH_TEST). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "TRUTH_TEST"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L12 a variable as a condition",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET X = 3",
-   "20 IF X THEN 50",
-   "30 PRINT 0",
-   "40 STOP",
-   "50 PRINT 1",
-   "60 END"
-  ],
-  "title": "a variable as a condition",
-  "description": "Feature question: a variable as a condition (kinds TRUTH_TEST). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "TRUTH_TEST"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L13 a subscript that is not an integer",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DIM A(5)",
-   "20 LET A(2.7) = 9",
-   "30 PRINT A(2); A(3)",
-   "40 END"
-  ],
-  "title": "a subscript that is not an integer",
-  "description": "Feature question: a subscript that is not an integer (kinds INTEGER_CONVERSION). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "INTEGER_CONVERSION"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L14 a negative subscript that is not an integer",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DIM A(5)",
-   "20 LET A(1.5) = 4",
-   "30 PRINT A(1); A(2); A(-1.5)",
-   "40 END"
-  ],
-  "title": "a negative subscript that is not an integer",
-  "description": "Feature question: a negative subscript that is not an integer (kinds INTEGER_CONVERSION). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "INTEGER_CONVERSION"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L15 INT of positive and negative numbers",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT INT(2.7); INT(-2.7); INT(-.5); INT(.5)",
-   "20 END"
-  ],
-  "title": "INT of positive and negative numbers",
-  "description": "Feature question: INT of positive and negative numbers (kinds INTEGER_CONVERSION). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "INTEGER_CONVERSION"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L16 array without DIM, subscript 10",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET A(10) = 5",
-   "20 PRINT A(10)",
-   "30 END"
-  ],
-  "title": "array without DIM, subscript 10",
-  "description": "Feature question: array without DIM, subscript 10 (kinds DIM_REQUIREMENT, ARRAY_BASE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "DIM_REQUIREMENT",
-   "ARRAY_BASE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L17 array without DIM, subscript 11",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET A(11) = 5",
-   "20 PRINT A(11)",
-   "30 END"
-  ],
-  "title": "array without DIM, subscript 11",
-  "description": "Feature question: array without DIM, subscript 11 (kinds DIM_REQUIREMENT). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "DIM_REQUIREMENT"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L18 table without DIM, 10 by 10",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET B(10,10) = 5",
-   "20 PRINT B(10,10)",
-   "30 END"
-  ],
-  "title": "table without DIM, 10 by 10",
-  "description": "Feature question: table without DIM, 10 by 10 (kinds DIM_REQUIREMENT). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "DIM_REQUIREMENT"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L19 table without DIM, 11 by 1",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET B(11,1) = 5",
-   "20 PRINT B(11,1)",
-   "30 END"
-  ],
-  "title": "table without DIM, 11 by 1",
-  "description": "Feature question: table without DIM, 11 by 1 (kinds DIM_REQUIREMENT). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "DIM_REQUIREMENT"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L20 array with DIM beyond 10",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DIM A(20)",
-   "20 LET A(20) = 5",
-   "30 PRINT A(20)",
-   "40 END"
-  ],
-  "title": "array with DIM beyond 10",
-  "description": "Feature question: array with DIM beyond 10 (kinds DIM_REQUIREMENT). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "DIM_REQUIREMENT"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L21 array element 0",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DIM A(5)",
-   "20 LET A(0) = 5",
-   "30 PRINT A(0)",
-   "40 END"
-  ],
-  "title": "array element 0",
-  "description": "Feature question: array element 0 (kinds ARRAY_BASE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "ARRAY_BASE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L22 array element 1",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DIM A(5)",
-   "20 LET A(1) = 5",
-   "30 PRINT A(1)",
-   "40 END"
-  ],
-  "title": "array element 1",
-  "description": "Feature question: array element 1 (kinds ARRAY_BASE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "ARRAY_BASE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L23 three subscripts",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DIM A(2,2,2)",
-   "20 LET A(1,1,1) = 5",
-   "30 PRINT A(1,1,1)",
-   "40 END"
-  ],
-  "title": "three subscripts",
-  "description": "Feature question: three subscripts (kinds MAX_ARRAY_DIMENSIONS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "MAX_ARRAY_DIMENSIONS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L24 two subscripts",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DIM A(2,2)",
-   "20 LET A(1,1) = 5",
-   "30 PRINT A(1,1)",
-   "40 END"
-  ],
-  "title": "two subscripts",
-  "description": "Feature question: two subscripts (kinds MAX_ARRAY_DIMENSIONS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "MAX_ARRAY_DIMENSIONS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L25 a string as an array",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET A$ = \"BASIC\"",
-   "20 PRINT A$",
-   "30 END"
-  ],
-  "title": "a string as an array",
-  "description": "Feature question: a string as an array (kinds STRINGS_AS_ARRAYS, STRING_STORAGE, STRING_TERMINATOR). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "STRINGS_AS_ARRAYS",
-   "STRING_STORAGE",
-   "STRING_TERMINATOR"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L26 a type declaration",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DEFINT A",
-   "20 PRINT 1",
-   "30 END"
-  ],
-  "title": "a type declaration",
-  "description": "Feature question: a type declaration (kinds TYPE_DECLARATION). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "TYPE_DECLARATION"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L27 division of integers",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 7/2; 1/3; 2^30; 2^31",
-   "20 END"
-  ],
-  "title": "division of integers",
-  "description": "Feature question: division of integers (kinds DEFAULT_NUMERIC_TYPE, MIXED_NUMERIC_MODES). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "DEFAULT_NUMERIC_TYPE",
-   "MIXED_NUMERIC_MODES"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L28 a loop counter and a subscript with fractions",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 1 TO 2 STEP .5",
-   "20 PRINT I",
-   "30 NEXT I",
-   "40 END"
-  ],
-  "title": "a loop counter and a subscript with fractions",
-  "description": "Feature question: a loop counter and a subscript with fractions (kinds DEFAULT_NUMERIC_TYPE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "DEFAULT_NUMERIC_TYPE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L29 a scalar, a list and a table with the same letter",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DIM A(3), B(3,3)",
-   "20 LET A = 1",
-   "30 LET A(1) = 2",
-   "40 PRINT A; A(1)",
-   "50 END"
-  ],
-  "title": "a scalar, a list and a table with the same letter",
-  "description": "Feature question: a scalar, a list and a table with the same letter (kinds SHARED_NAME_SPACE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "SHARED_NAME_SPACE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L30 a list and a table with the same letter",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DIM A(3)",
-   "20 DIM A(3,3)",
-   "30 PRINT 1",
-   "40 END"
-  ],
-  "title": "a list and a table with the same letter",
-  "description": "Feature question: a list and a table with the same letter (kinds SHARED_NAME_SPACE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "SHARED_NAME_SPACE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L31 a function and a variable with the same letter",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DEF FNA(X) = X + 1",
-   "20 LET A = 5",
-   "30 PRINT FNA(1); A",
-   "40 END"
-  ],
-  "title": "a function and a variable with the same letter",
-  "description": "Feature question: a function and a variable with the same letter (kinds SHARED_NAME_SPACE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "SHARED_NAME_SPACE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L32 the parameter of a function is local",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 DEF FNA(X) = X * 2",
-   "20 LET X = 5",
-   "30 PRINT FNA(3); X",
-   "40 END"
-  ],
-  "title": "the parameter of a function is local",
-  "description": "Feature question: the parameter of a function is local (kinds FORMAL_PARAMETER_SCOPE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FORMAL_PARAMETER_SCOPE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L33 a function uses a variable of the program",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET X = 5",
-   "20 DEF FNB(Y) = Y + X",
-   "30 PRINT FNB(1)",
-   "40 END"
-  ],
-  "title": "a function uses a variable of the program",
-  "description": "Feature question: a function uses a variable of the program (kinds FORMAL_PARAMETER_SCOPE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FORMAL_PARAMETER_SCOPE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L34 FOR with the start beyond the limit",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 5 TO 1",
-   "20 PRINT I",
-   "30 NEXT I",
-   "40 PRINT 99",
-   "50 END"
-  ],
-  "title": "FOR with the start beyond the limit",
-  "description": "Feature question: FOR with the start beyond the limit (kinds FOR_RUNS_ONCE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_RUNS_ONCE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L35 FOR with the start equal to the limit",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 3 TO 3",
-   "20 PRINT I",
-   "30 NEXT I",
-   "40 END"
-  ],
-  "title": "FOR with the start equal to the limit",
-  "description": "Feature question: FOR with the start equal to the limit (kinds FOR_RUNS_ONCE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_RUNS_ONCE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L36 FOR with a negative step and the start below the limit",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 1 TO 5 STEP -1",
-   "20 PRINT I",
-   "30 NEXT I",
-   "40 PRINT 99",
-   "50 END"
-  ],
-  "title": "FOR with a negative step and the start below the limit",
-  "description": "Feature question: FOR with a negative step and the start below the limit (kinds FOR_RUNS_ONCE, FOR_STEP). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_RUNS_ONCE",
-   "FOR_STEP"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L37 FOR with a negative step",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 3 TO 1 STEP -1",
-   "20 PRINT I",
-   "30 NEXT I",
-   "40 END"
-  ],
-  "title": "FOR with a negative step",
-  "description": "Feature question: FOR with a negative step (kinds FOR_STEP). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_STEP"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L38 FOR with a fractional step",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 0 TO 1 STEP .25",
-   "20 PRINT I",
-   "30 NEXT I",
-   "40 END"
-  ],
-  "title": "FOR with a fractional step",
-  "description": "Feature question: FOR with a fractional step (kinds FOR_STEP). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_STEP"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L39 FOR with a zero step and a jump out",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 1 TO 3 STEP 0",
-   "20 PRINT I",
-   "30 IF I = 1 THEN 60",
-   "40 NEXT I",
-   "50 PRINT 99",
-   "60 END"
-  ],
-  "title": "FOR with a zero step and a jump out",
-  "description": "Feature question: FOR with a zero step and a jump out (kinds FOR_STEP). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_STEP"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L40 the loop variable changed inside the loop",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 1 TO 6",
-   "20 PRINT I",
-   "30 LET I = I + 1",
-   "40 NEXT I",
-   "50 END"
-  ],
-  "title": "the loop variable changed inside the loop",
-  "description": "Feature question: the loop variable changed inside the loop (kinds FOR_VARIABLE_CHANGEABLE). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_VARIABLE_CHANGEABLE"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L41 the limit changed inside the loop",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET N = 3",
-   "20 FOR I = 1 TO N",
-   "30 PRINT I",
-   "40 LET N = 5",
-   "50 NEXT I",
-   "60 END"
-  ],
-  "title": "the limit changed inside the loop",
-  "description": "Feature question: the limit changed inside the loop (kinds FOR_LIMIT_EVALUATED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_LIMIT_EVALUATED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L42 the step changed inside the loop",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET S = 1",
-   "20 FOR I = 1 TO 6 STEP S",
-   "30 PRINT I",
-   "40 LET S = 2",
-   "50 NEXT I",
-   "60 END"
-  ],
-  "title": "the step changed inside the loop",
-  "description": "Feature question: the step changed inside the loop (kinds FOR_LIMIT_EVALUATED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_LIMIT_EVALUATED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L43 the value of the variable after the loop",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 1 TO 3",
-   "20 NEXT I",
-   "30 PRINT I",
-   "40 END"
-  ],
-  "title": "the value of the variable after the loop",
-  "description": "Feature question: the value of the variable after the loop (kinds FOR_VALUE_AFTER_LOOP). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_VALUE_AFTER_LOOP"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L44 the value after a loop with a step",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 1 TO 10 STEP 4",
-   "20 NEXT I",
-   "30 PRINT I",
-   "40 END"
-  ],
-  "title": "the value after a loop with a step",
-  "description": "Feature question: the value after a loop with a step (kinds FOR_VALUE_AFTER_LOOP). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_VALUE_AFTER_LOOP"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L45 the value after a loop left by a jump",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 1 TO 10",
-   "20 IF I = 3 THEN 50",
-   "30 NEXT I",
-   "40 PRINT I",
-   "50 END"
-  ],
-  "title": "the value after a loop left by a jump",
-  "description": "Feature question: the value after a loop left by a jump (kinds FOR_VALUE_AFTER_LOOP). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_VALUE_AFTER_LOOP"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L46 NEXT of the outer loop with the inner one open",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 1 TO 2",
-   "20 FOR J = 1 TO 2",
-   "30 PRINT I; J",
-   "40 NEXT I",
-   "50 END"
-  ],
-  "title": "NEXT of the outer loop with the inner one open",
-  "description": "Feature question: NEXT of the outer loop with the inner one open (kinds FOR_NESTING_CHECK). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_NESTING_CHECK"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L47 a second FOR on the variable of an open loop",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 1 TO 2",
-   "20 FOR I = 1 TO 2",
-   "30 PRINT I",
-   "40 NEXT I",
-   "50 NEXT I",
-   "60 END"
-  ],
-  "title": "a second FOR on the variable of an open loop",
-  "description": "Feature question: a second FOR on the variable of an open loop (kinds FOR_REENTRY). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_REENTRY"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L48 a loop left by a jump and entered again",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 FOR I = 1 TO 3",
-   "20 IF I = 2 THEN 50",
-   "30 NEXT I",
-   "40 LET K = K + 1",
-   "50 IF K < 3 THEN 10",
-   "60 PRINT I; K",
-   "70 END"
-  ],
-  "title": "a loop left by a jump and entered again",
-  "description": "Feature question: a loop left by a jump and entered again (kinds FOR_REENTRY). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "FOR_REENTRY"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L49 a subroutine that calls another",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 GOSUB 40",
-   "20 PRINT 3",
-   "30 STOP",
-   "40 GOSUB 70",
-   "50 PRINT 2",
-   "60 RETURN",
-   "70 PRINT 1",
-   "80 RETURN",
-   "90 END"
-  ],
-  "title": "a subroutine that calls another",
-  "description": "Feature question: a subroutine that calls another (kinds GOSUB_NESTING). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "GOSUB_NESTING"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L50 a subroutine that calls itself three times",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 LET N = 3",
-   "20 GOSUB 40",
-   "30 STOP",
-   "40 PRINT N",
-   "50 IF N = 0 THEN 80",
-   "60 LET N = N - 1",
-   "70 GOSUB 40",
-   "80 PRINT N",
-   "90 RETURN",
-   "100 END"
-  ],
-  "title": "a subroutine that calls itself three times",
-  "description": "Feature question: a subroutine that calls itself three times (kinds GOSUB_RECURSION, GOSUB_NESTING). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "GOSUB_RECURSION",
-   "GOSUB_NESTING"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L51 relation <=",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 <= 2 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "relation <=",
-  "description": "Feature question: relation <= (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "RELATIONAL_COMPOUND",
-   "RELATIONAL_REVERSED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L52 relation >=",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 >= 2 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "relation >=",
-  "description": "Feature question: relation >= (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "RELATIONAL_COMPOUND",
-   "RELATIONAL_REVERSED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L53 relation <>",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 <> 2 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "relation <>",
-  "description": "Feature question: relation <> (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "RELATIONAL_COMPOUND",
-   "RELATIONAL_REVERSED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L54 relation =<",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 =< 2 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "relation =<",
-  "description": "Feature question: relation =< (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "RELATIONAL_COMPOUND",
-   "RELATIONAL_REVERSED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L55 relation =>",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 => 2 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "relation =>",
-  "description": "Feature question: relation => (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "RELATIONAL_COMPOUND",
-   "RELATIONAL_REVERSED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L56 relation ><",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 >< 2 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "relation ><",
-  "description": "Feature question: relation >< (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "RELATIONAL_COMPOUND",
-   "RELATIONAL_REVERSED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L57 relation < =",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 < = 2 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "relation < =",
-  "description": "Feature question: relation < = (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "RELATIONAL_COMPOUND",
-   "RELATIONAL_REVERSED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L58 relation > =",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 > = 2 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "relation > =",
-  "description": "Feature question: relation > = (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "RELATIONAL_COMPOUND",
-   "RELATIONAL_REVERSED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L59 relation < >",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 < > 2 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "relation < >",
-  "description": "Feature question: relation < > (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "RELATIONAL_COMPOUND",
-   "RELATIONAL_REVERSED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L60 relation = <",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 IF 1 = < 2 THEN 40",
-   "20 PRINT 0",
-   "30 STOP",
-   "40 PRINT 1",
-   "50 END"
-  ],
-  "title": "relation = <",
-  "description": "Feature question: relation = < (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "RELATIONAL_COMPOUND",
-   "RELATIONAL_REVERSED"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L61 print zones with numbers",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 1, 2, 3, 4, 5, 6",
-   "20 END"
-  ],
-  "title": "print zones with numbers",
-  "description": "Feature question: print zones with numbers (kinds TAB_ZONE_WIDTH). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "TAB_ZONE_WIDTH"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L62 print zones with labels",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT \"A\", \"B\", \"C\", \"D\", \"E\", \"F\"",
-   "20 END"
-  ],
-  "title": "print zones with labels",
-  "description": "Feature question: print zones with labels (kinds TAB_ZONE_WIDTH). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "TAB_ZONE_WIDTH"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L63 print zones with long numbers",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 123456, 123456, 123456, 123456, 123456, 123456",
-   "20 END"
-  ],
-  "title": "print zones with long numbers",
-  "description": "Feature question: print zones with long numbers (kinds TAB_ZONE_WIDTH). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "TAB_ZONE_WIDTH"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L64 TAB in PRINT",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT TAB(10); \"X\"",
-   "20 END"
-  ],
-  "title": "TAB in PRINT",
-  "description": "Feature question: TAB in PRINT (kinds VARIABLE_TAB_STOPS, TAB_ZONE_WIDTH). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "VARIABLE_TAB_STOPS",
-   "TAB_ZONE_WIDTH"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L65 line of 60 characters (PRINT of a label)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
-   "20 END"
-  ],
-  "title": "line of 60 characters (PRINT of a label)",
-  "description": "Feature question: line of 60 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L66 line of 70 characters (PRINT of a label)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
-   "20 END"
-  ],
-  "title": "line of 70 characters (PRINT of a label)",
-  "description": "Feature question: line of 70 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L67 line of 72 characters (PRINT of a label)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
-   "20 END"
-  ],
-  "title": "line of 72 characters (PRINT of a label)",
-  "description": "Feature question: line of 72 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L68 line of 73 characters (PRINT of a label)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
-   "20 END"
-  ],
-  "title": "line of 73 characters (PRINT of a label)",
-  "description": "Feature question: line of 73 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L69 line of 74 characters (PRINT of a label)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
-   "20 END"
-  ],
-  "title": "line of 74 characters (PRINT of a label)",
-  "description": "Feature question: line of 74 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L70 line of 75 characters (PRINT of a label)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
-   "20 END"
-  ],
-  "title": "line of 75 characters (PRINT of a label)",
-  "description": "Feature question: line of 75 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L71 line of 76 characters (PRINT of a label)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
-   "20 END"
-  ],
-  "title": "line of 76 characters (PRINT of a label)",
-  "description": "Feature question: line of 76 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L72 line of 79 characters (PRINT of a label)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
-   "20 END"
-  ],
-  "title": "line of 79 characters (PRINT of a label)",
-  "description": "Feature question: line of 79 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L73 line of 58 characters (sum of 25 ones)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
-   "20 END"
-  ],
-  "title": "line of 58 characters (sum of 25 ones)",
-  "description": "Feature question: line of 58 characters (sum of 25 ones) (kinds LINE_MAX_CHARS, LINE_MAX_TOKENS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS",
-   "LINE_MAX_TOKENS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L74 line of 68 characters (sum of 30 ones)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
-   "20 END"
-  ],
-  "title": "line of 68 characters (sum of 30 ones)",
-  "description": "Feature question: line of 68 characters (sum of 30 ones) (kinds LINE_MAX_CHARS, LINE_MAX_TOKENS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS",
-   "LINE_MAX_TOKENS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L75 line of 78 characters (sum of 35 ones)",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
-   "20 END"
-  ],
-  "title": "line of 78 characters (sum of 35 ones)",
-  "description": "Feature question: line of 78 characters (sum of 35 ones) (kinds LINE_MAX_CHARS, LINE_MAX_TOKENS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_CHARS",
-   "LINE_MAX_TOKENS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L76 line with a sum of 30 variables",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A",
-   "20 END"
-  ],
-  "title": "line with a sum of 30 variables",
-  "description": "Feature question: line with a sum of 30 variables (kinds LINE_MAX_TOKENS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_TOKENS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
-  "id": "L77 line with a sum of 35 variables",
-  "machines": [
-   "3"
-  ],
-  "lines": [
-   "10 PRINT A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A",
-   "20 END"
-  ],
-  "title": "line with a sum of 35 variables",
-  "description": "Feature question: line with a sum of 35 variables (kinds LINE_MAX_TOKENS). [observation: expected = what DTSS-Win prints]",
-  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
-  "covers": [],
-  "features": [
-   "LINE_MAX_TOKENS"
-  ],
-  "block": "Z-seqjfeat"
- },
- {
   "id": "J1 ex523 1st edition, LET: Increase a variable",
   "machines": [
    "3"
@@ -44498,8 +42951,7 @@
   "covers": [],
   "example_id": 599,
   "inputs": [
-   "3",
-   "4"
+   "3,4"
   ],
   "block": "Z-seqj"
  },
@@ -46215,5 +44667,3971 @@
   "covers": [],
   "example_id": 528,
   "block": "Z-seqj"
+ },
+ {
+  "id": "L1 line number 0",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "0 PRINT 7",
+   "99999 END"
+  ],
+  "title": "line number 0",
+  "description": "Feature question: line number 0 (kinds LINE_NUMBERS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_NUMBERS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L2 line number 1",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "1 PRINT 7",
+   "99999 END"
+  ],
+  "title": "line number 1",
+  "description": "Feature question: line number 1 (kinds LINE_NUMBERS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_NUMBERS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L3 line number 99998 and END 99999",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "99998 PRINT 7",
+   "99999 END"
+  ],
+  "title": "line number 99998 and END 99999",
+  "description": "Feature question: line number 99998 and END 99999 (kinds LINE_NUMBERS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_NUMBERS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L4 two statements on a line, colon",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 : PRINT 2",
+   "20 END"
+  ],
+  "title": "two statements on a line, colon",
+  "description": "Feature question: two statements on a line, colon (kinds MULTIPLE_STATEMENTS, STATEMENT_SEPARATOR). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "MULTIPLE_STATEMENTS",
+   "STATEMENT_SEPARATOR"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L5 two statements on a line, semicolon",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 ; PRINT 2",
+   "20 END"
+  ],
+  "title": "two statements on a line, semicolon",
+  "description": "Feature question: two statements on a line, semicolon (kinds MULTIPLE_STATEMENTS, STATEMENT_SEPARATOR). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "MULTIPLE_STATEMENTS",
+   "STATEMENT_SEPARATOR"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L6 two statements on a line, ampersand",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 & PRINT 2",
+   "20 END"
+  ],
+  "title": "two statements on a line, ampersand",
+  "description": "Feature question: two statements on a line, ampersand (kinds MULTIPLE_STATEMENTS, STATEMENT_SEPARATOR). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "MULTIPLE_STATEMENTS",
+   "STATEMENT_SEPARATOR"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L7 two statements on a line, double colon",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 :: PRINT 2",
+   "20 END"
+  ],
+  "title": "two statements on a line, double colon",
+  "description": "Feature question: two statements on a line, double colon (kinds MULTIPLE_STATEMENTS, STATEMENT_SEPARATOR). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "MULTIPLE_STATEMENTS",
+   "STATEMENT_SEPARATOR"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L8 assignment without LET",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 A = 5",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "assignment without LET",
+  "description": "Feature question: assignment without LET (kinds LET). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LET"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L9 a relation as a value",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET X = (1 = 1)",
+   "20 LET Y = (1 = 2)",
+   "30 PRINT X; Y",
+   "40 END"
+  ],
+  "title": "a relation as a value",
+  "description": "Feature question: a relation as a value (kinds TRUE_VALUE, FALSE_VALUE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "TRUE_VALUE",
+   "FALSE_VALUE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L10 a relation in PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 = 1",
+   "20 PRINT 1 = 2",
+   "30 END"
+  ],
+  "title": "a relation in PRINT",
+  "description": "Feature question: a relation in PRINT (kinds TRUE_VALUE, FALSE_VALUE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "TRUE_VALUE",
+   "FALSE_VALUE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L11 a number as a condition",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "a number as a condition",
+  "description": "Feature question: a number as a condition (kinds TRUTH_TEST). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "TRUTH_TEST"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L12 a variable as a condition",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET X = 3",
+   "20 IF X THEN 50",
+   "30 PRINT 0",
+   "40 STOP",
+   "50 PRINT 1",
+   "60 END"
+  ],
+  "title": "a variable as a condition",
+  "description": "Feature question: a variable as a condition (kinds TRUTH_TEST). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "TRUTH_TEST"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L13 a subscript that is not an integer",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(5)",
+   "20 LET A(2.7) = 9",
+   "30 PRINT A(2); A(3)",
+   "40 END"
+  ],
+  "title": "a subscript that is not an integer",
+  "description": "Feature question: a subscript that is not an integer (kinds INTEGER_CONVERSION). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "INTEGER_CONVERSION"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L14 a negative subscript that is not an integer",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(5)",
+   "20 LET A(1.5) = 4",
+   "30 PRINT A(1); A(2); A(-1.5)",
+   "40 END"
+  ],
+  "title": "a negative subscript that is not an integer",
+  "description": "Feature question: a negative subscript that is not an integer (kinds INTEGER_CONVERSION). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "INTEGER_CONVERSION"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L15 INT of positive and negative numbers",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT INT(2.7); INT(-2.7); INT(-.5); INT(.5)",
+   "20 END"
+  ],
+  "title": "INT of positive and negative numbers",
+  "description": "Feature question: INT of positive and negative numbers (kinds INTEGER_CONVERSION). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "INTEGER_CONVERSION"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L16 array without DIM, subscript 10",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A(10) = 5",
+   "20 PRINT A(10)",
+   "30 END"
+  ],
+  "title": "array without DIM, subscript 10",
+  "description": "Feature question: array without DIM, subscript 10 (kinds DIM_REQUIREMENT, ARRAY_BASE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "DIM_REQUIREMENT",
+   "ARRAY_BASE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L17 array without DIM, subscript 11",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A(11) = 5",
+   "20 PRINT A(11)",
+   "30 END"
+  ],
+  "title": "array without DIM, subscript 11",
+  "description": "Feature question: array without DIM, subscript 11 (kinds DIM_REQUIREMENT). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "DIM_REQUIREMENT"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L18 table without DIM, 10 by 10",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET B(10,10) = 5",
+   "20 PRINT B(10,10)",
+   "30 END"
+  ],
+  "title": "table without DIM, 10 by 10",
+  "description": "Feature question: table without DIM, 10 by 10 (kinds DIM_REQUIREMENT). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "DIM_REQUIREMENT"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L19 table without DIM, 11 by 1",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET B(11,1) = 5",
+   "20 PRINT B(11,1)",
+   "30 END"
+  ],
+  "title": "table without DIM, 11 by 1",
+  "description": "Feature question: table without DIM, 11 by 1 (kinds DIM_REQUIREMENT). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "DIM_REQUIREMENT"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L20 array with DIM beyond 10",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(20)",
+   "20 LET A(20) = 5",
+   "30 PRINT A(20)",
+   "40 END"
+  ],
+  "title": "array with DIM beyond 10",
+  "description": "Feature question: array with DIM beyond 10 (kinds DIM_REQUIREMENT). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "DIM_REQUIREMENT"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L21 array element 0",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(5)",
+   "20 LET A(0) = 5",
+   "30 PRINT A(0)",
+   "40 END"
+  ],
+  "title": "array element 0",
+  "description": "Feature question: array element 0 (kinds ARRAY_BASE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "ARRAY_BASE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L22 array element 1",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(5)",
+   "20 LET A(1) = 5",
+   "30 PRINT A(1)",
+   "40 END"
+  ],
+  "title": "array element 1",
+  "description": "Feature question: array element 1 (kinds ARRAY_BASE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "ARRAY_BASE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L23 three subscripts",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2,2,2)",
+   "20 LET A(1,1,1) = 5",
+   "30 PRINT A(1,1,1)",
+   "40 END"
+  ],
+  "title": "three subscripts",
+  "description": "Feature question: three subscripts (kinds MAX_ARRAY_DIMENSIONS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "MAX_ARRAY_DIMENSIONS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L24 two subscripts",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(2,2)",
+   "20 LET A(1,1) = 5",
+   "30 PRINT A(1,1)",
+   "40 END"
+  ],
+  "title": "two subscripts",
+  "description": "Feature question: two subscripts (kinds MAX_ARRAY_DIMENSIONS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "MAX_ARRAY_DIMENSIONS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L25 a string as an array",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A$ = \"BASIC\"",
+   "20 PRINT A$",
+   "30 END"
+  ],
+  "title": "a string as an array",
+  "description": "Feature question: a string as an array (kinds STRINGS_AS_ARRAYS, STRING_STORAGE, STRING_TERMINATOR). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "STRINGS_AS_ARRAYS",
+   "STRING_STORAGE",
+   "STRING_TERMINATOR"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L26 a type declaration",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DEFINT A",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "a type declaration",
+  "description": "Feature question: a type declaration (kinds TYPE_DECLARATION). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "TYPE_DECLARATION"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L27 division of integers",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 7/2; 1/3; 2^30; 2^31",
+   "20 END"
+  ],
+  "title": "division of integers",
+  "description": "Feature question: division of integers (kinds DEFAULT_NUMERIC_TYPE, MIXED_NUMERIC_MODES). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "DEFAULT_NUMERIC_TYPE",
+   "MIXED_NUMERIC_MODES"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L28 a loop counter and a subscript with fractions",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 2 STEP .5",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 END"
+  ],
+  "title": "a loop counter and a subscript with fractions",
+  "description": "Feature question: a loop counter and a subscript with fractions (kinds DEFAULT_NUMERIC_TYPE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "DEFAULT_NUMERIC_TYPE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L29 a scalar, a list and a table with the same letter",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(3), B(3,3)",
+   "20 LET A = 1",
+   "30 LET A(1) = 2",
+   "40 PRINT A; A(1)",
+   "50 END"
+  ],
+  "title": "a scalar, a list and a table with the same letter",
+  "description": "Feature question: a scalar, a list and a table with the same letter (kinds SHARED_NAME_SPACE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "SHARED_NAME_SPACE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L30 a list and a table with the same letter",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DIM A(3)",
+   "20 DIM A(3,3)",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "a list and a table with the same letter",
+  "description": "Feature question: a list and a table with the same letter (kinds SHARED_NAME_SPACE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "SHARED_NAME_SPACE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L31 a function and a variable with the same letter",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DEF FNA(X) = X + 1",
+   "20 LET A = 5",
+   "30 PRINT FNA(1); A",
+   "40 END"
+  ],
+  "title": "a function and a variable with the same letter",
+  "description": "Feature question: a function and a variable with the same letter (kinds SHARED_NAME_SPACE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "SHARED_NAME_SPACE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L32 the parameter of a function is local",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 DEF FNA(X) = X * 2",
+   "20 LET X = 5",
+   "30 PRINT FNA(3); X",
+   "40 END"
+  ],
+  "title": "the parameter of a function is local",
+  "description": "Feature question: the parameter of a function is local (kinds FORMAL_PARAMETER_SCOPE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FORMAL_PARAMETER_SCOPE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L33 a function uses a variable of the program",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET X = 5",
+   "20 DEF FNB(Y) = Y + X",
+   "30 PRINT FNB(1)",
+   "40 END"
+  ],
+  "title": "a function uses a variable of the program",
+  "description": "Feature question: a function uses a variable of the program (kinds FORMAL_PARAMETER_SCOPE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FORMAL_PARAMETER_SCOPE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L34 FOR with the start beyond the limit",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 5 TO 1",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 PRINT 99",
+   "50 END"
+  ],
+  "title": "FOR with the start beyond the limit",
+  "description": "Feature question: FOR with the start beyond the limit (kinds FOR_RUNS_ONCE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_RUNS_ONCE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L35 FOR with the start equal to the limit",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 3 TO 3",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 END"
+  ],
+  "title": "FOR with the start equal to the limit",
+  "description": "Feature question: FOR with the start equal to the limit (kinds FOR_RUNS_ONCE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_RUNS_ONCE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L36 FOR with a negative step and the start below the limit",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 5 STEP -1",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 PRINT 99",
+   "50 END"
+  ],
+  "title": "FOR with a negative step and the start below the limit",
+  "description": "Feature question: FOR with a negative step and the start below the limit (kinds FOR_RUNS_ONCE, FOR_STEP). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_RUNS_ONCE",
+   "FOR_STEP"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L37 FOR with a negative step",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 3 TO 1 STEP -1",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 END"
+  ],
+  "title": "FOR with a negative step",
+  "description": "Feature question: FOR with a negative step (kinds FOR_STEP). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_STEP"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L38 FOR with a fractional step",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 0 TO 1 STEP .25",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 END"
+  ],
+  "title": "FOR with a fractional step",
+  "description": "Feature question: FOR with a fractional step (kinds FOR_STEP). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_STEP"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L39 FOR with a zero step and a jump out",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 3 STEP 0",
+   "20 PRINT I",
+   "30 IF I = 1 THEN 60",
+   "40 NEXT I",
+   "50 PRINT 99",
+   "60 END"
+  ],
+  "title": "FOR with a zero step and a jump out",
+  "description": "Feature question: FOR with a zero step and a jump out (kinds FOR_STEP). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_STEP"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L40 the loop variable changed inside the loop",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 6",
+   "20 PRINT I",
+   "30 LET I = I + 1",
+   "40 NEXT I",
+   "50 END"
+  ],
+  "title": "the loop variable changed inside the loop",
+  "description": "Feature question: the loop variable changed inside the loop (kinds FOR_VARIABLE_CHANGEABLE). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_VARIABLE_CHANGEABLE"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L41 the limit changed inside the loop",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET N = 3",
+   "20 FOR I = 1 TO N",
+   "30 PRINT I",
+   "40 LET N = 5",
+   "50 NEXT I",
+   "60 END"
+  ],
+  "title": "the limit changed inside the loop",
+  "description": "Feature question: the limit changed inside the loop (kinds FOR_LIMIT_EVALUATED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_LIMIT_EVALUATED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L42 the step changed inside the loop",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET S = 1",
+   "20 FOR I = 1 TO 6 STEP S",
+   "30 PRINT I",
+   "40 LET S = 2",
+   "50 NEXT I",
+   "60 END"
+  ],
+  "title": "the step changed inside the loop",
+  "description": "Feature question: the step changed inside the loop (kinds FOR_LIMIT_EVALUATED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_LIMIT_EVALUATED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L43 the value of the variable after the loop",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 3",
+   "20 NEXT I",
+   "30 PRINT I",
+   "40 END"
+  ],
+  "title": "the value of the variable after the loop",
+  "description": "Feature question: the value of the variable after the loop (kinds FOR_VALUE_AFTER_LOOP). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_VALUE_AFTER_LOOP"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L44 the value after a loop with a step",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 10 STEP 4",
+   "20 NEXT I",
+   "30 PRINT I",
+   "40 END"
+  ],
+  "title": "the value after a loop with a step",
+  "description": "Feature question: the value after a loop with a step (kinds FOR_VALUE_AFTER_LOOP). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_VALUE_AFTER_LOOP"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L45 the value after a loop left by a jump",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 10",
+   "20 IF I = 3 THEN 50",
+   "30 NEXT I",
+   "40 GO TO 60",
+   "50 PRINT I",
+   "60 END"
+  ],
+  "title": "the value after a loop left by a jump",
+  "description": "Feature question: the value after a loop left by a jump (kinds FOR_VALUE_AFTER_LOOP). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_VALUE_AFTER_LOOP"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L46 NEXT of the outer loop with the inner one open",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 2",
+   "20 FOR J = 1 TO 2",
+   "30 PRINT I; J",
+   "40 NEXT I",
+   "50 END"
+  ],
+  "title": "NEXT of the outer loop with the inner one open",
+  "description": "Feature question: NEXT of the outer loop with the inner one open (kinds FOR_NESTING_CHECK). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_NESTING_CHECK"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L47 a second FOR on the variable of an open loop",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 2",
+   "20 FOR I = 1 TO 2",
+   "30 PRINT I",
+   "40 NEXT I",
+   "50 NEXT I",
+   "60 END"
+  ],
+  "title": "a second FOR on the variable of an open loop",
+  "description": "Feature question: a second FOR on the variable of an open loop (kinds FOR_REENTRY). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_REENTRY"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L48 a loop left by a jump and entered again",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 3",
+   "20 IF I = 2 THEN 50",
+   "30 NEXT I",
+   "40 LET K = K + 1",
+   "50 IF K < 3 THEN 10",
+   "60 PRINT I; K",
+   "70 END"
+  ],
+  "title": "a loop left by a jump and entered again",
+  "description": "Feature question: a loop left by a jump and entered again (kinds FOR_REENTRY). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "FOR_REENTRY"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L49 a subroutine that calls another",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 GOSUB 40",
+   "20 PRINT 3",
+   "30 STOP",
+   "40 GOSUB 70",
+   "50 PRINT 2",
+   "60 RETURN",
+   "70 PRINT 1",
+   "80 RETURN",
+   "90 END"
+  ],
+  "title": "a subroutine that calls another",
+  "description": "Feature question: a subroutine that calls another (kinds GOSUB_NESTING). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "GOSUB_NESTING"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L50 a subroutine that calls itself three times",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET N = 3",
+   "20 GOSUB 40",
+   "30 STOP",
+   "40 PRINT N",
+   "50 IF N = 0 THEN 80",
+   "60 LET N = N - 1",
+   "70 GOSUB 40",
+   "80 PRINT N",
+   "90 RETURN",
+   "100 END"
+  ],
+  "title": "a subroutine that calls itself three times",
+  "description": "Feature question: a subroutine that calls itself three times (kinds GOSUB_RECURSION, GOSUB_NESTING). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "GOSUB_RECURSION",
+   "GOSUB_NESTING"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L51 relation <=",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 <= 2 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "relation <=",
+  "description": "Feature question: relation <= (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "RELATIONAL_COMPOUND",
+   "RELATIONAL_REVERSED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L52 relation >=",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 >= 2 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "relation >=",
+  "description": "Feature question: relation >= (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "RELATIONAL_COMPOUND",
+   "RELATIONAL_REVERSED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L53 relation <>",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 <> 2 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "relation <>",
+  "description": "Feature question: relation <> (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "RELATIONAL_COMPOUND",
+   "RELATIONAL_REVERSED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L54 relation =<",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 =< 2 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "relation =<",
+  "description": "Feature question: relation =< (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "RELATIONAL_COMPOUND",
+   "RELATIONAL_REVERSED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L55 relation =>",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 => 2 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "relation =>",
+  "description": "Feature question: relation => (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "RELATIONAL_COMPOUND",
+   "RELATIONAL_REVERSED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L56 relation ><",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 >< 2 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "relation ><",
+  "description": "Feature question: relation >< (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "RELATIONAL_COMPOUND",
+   "RELATIONAL_REVERSED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L57 relation < =",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 < = 2 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "relation < =",
+  "description": "Feature question: relation < = (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "RELATIONAL_COMPOUND",
+   "RELATIONAL_REVERSED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L58 relation > =",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 > = 2 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "relation > =",
+  "description": "Feature question: relation > = (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "RELATIONAL_COMPOUND",
+   "RELATIONAL_REVERSED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L59 relation < >",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 < > 2 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "relation < >",
+  "description": "Feature question: relation < > (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "RELATIONAL_COMPOUND",
+   "RELATIONAL_REVERSED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L60 relation = <",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = < 2 THEN 40",
+   "20 PRINT 0",
+   "30 STOP",
+   "40 PRINT 1",
+   "50 END"
+  ],
+  "title": "relation = <",
+  "description": "Feature question: relation = < (kinds RELATIONAL_COMPOUND, RELATIONAL_REVERSED). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "RELATIONAL_COMPOUND",
+   "RELATIONAL_REVERSED"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L61 print zones with numbers",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1, 2, 3, 4, 5, 6",
+   "20 END"
+  ],
+  "title": "print zones with numbers",
+  "description": "Feature question: print zones with numbers (kinds TAB_ZONE_WIDTH). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "TAB_ZONE_WIDTH"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L62 print zones with labels",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A\", \"B\", \"C\", \"D\", \"E\", \"F\"",
+   "20 END"
+  ],
+  "title": "print zones with labels",
+  "description": "Feature question: print zones with labels (kinds TAB_ZONE_WIDTH). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "TAB_ZONE_WIDTH"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L63 print zones with long numbers",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 123456, 123456, 123456, 123456, 123456, 123456",
+   "20 END"
+  ],
+  "title": "print zones with long numbers",
+  "description": "Feature question: print zones with long numbers (kinds TAB_ZONE_WIDTH). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "TAB_ZONE_WIDTH"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L64 TAB in PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT TAB(10); \"X\"",
+   "20 END"
+  ],
+  "title": "TAB in PRINT",
+  "description": "Feature question: TAB in PRINT (kinds VARIABLE_TAB_STOPS, TAB_ZONE_WIDTH). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "VARIABLE_TAB_STOPS",
+   "TAB_ZONE_WIDTH"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L65 line of 60 characters (PRINT of a label)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "20 END"
+  ],
+  "title": "line of 60 characters (PRINT of a label)",
+  "description": "Feature question: line of 60 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L66 line of 70 characters (PRINT of a label)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "20 END"
+  ],
+  "title": "line of 70 characters (PRINT of a label)",
+  "description": "Feature question: line of 70 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L67 line of 72 characters (PRINT of a label)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "20 END"
+  ],
+  "title": "line of 72 characters (PRINT of a label)",
+  "description": "Feature question: line of 72 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L68 line of 73 characters (PRINT of a label)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "20 END"
+  ],
+  "title": "line of 73 characters (PRINT of a label)",
+  "description": "Feature question: line of 73 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L69 line of 74 characters (PRINT of a label)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "20 END"
+  ],
+  "title": "line of 74 characters (PRINT of a label)",
+  "description": "Feature question: line of 74 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L70 line of 75 characters (PRINT of a label)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "20 END"
+  ],
+  "title": "line of 75 characters (PRINT of a label)",
+  "description": "Feature question: line of 75 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L71 line of 76 characters (PRINT of a label)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "20 END"
+  ],
+  "title": "line of 76 characters (PRINT of a label)",
+  "description": "Feature question: line of 76 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L72 line of 79 characters (PRINT of a label)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "20 END"
+  ],
+  "title": "line of 79 characters (PRINT of a label)",
+  "description": "Feature question: line of 79 characters (PRINT of a label) (kinds LINE_MAX_CHARS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L73 line of 58 characters (sum of 25 ones)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 END"
+  ],
+  "title": "line of 58 characters (sum of 25 ones)",
+  "description": "Feature question: line of 58 characters (sum of 25 ones) (kinds LINE_MAX_CHARS, LINE_MAX_TOKENS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS",
+   "LINE_MAX_TOKENS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L74 line of 68 characters (sum of 30 ones)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 END"
+  ],
+  "title": "line of 68 characters (sum of 30 ones)",
+  "description": "Feature question: line of 68 characters (sum of 30 ones) (kinds LINE_MAX_CHARS, LINE_MAX_TOKENS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS",
+   "LINE_MAX_TOKENS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L75 line of 78 characters (sum of 35 ones)",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 END"
+  ],
+  "title": "line of 78 characters (sum of 35 ones)",
+  "description": "Feature question: line of 78 characters (sum of 35 ones) (kinds LINE_MAX_CHARS, LINE_MAX_TOKENS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_CHARS",
+   "LINE_MAX_TOKENS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L76 line with a sum of 30 variables",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A",
+   "20 END"
+  ],
+  "title": "line with a sum of 30 variables",
+  "description": "Feature question: line with a sum of 30 variables (kinds LINE_MAX_TOKENS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_TOKENS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "L77 line with a sum of 35 variables",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A+A",
+   "20 END"
+  ],
+  "title": "line with a sum of 35 variables",
+  "description": "Feature question: line with a sum of 35 variables (kinds LINE_MAX_TOKENS). [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-30-2350 (suite seqJ, area 4: features); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "features": [
+   "LINE_MAX_TOKENS"
+  ],
+  "block": "Z-seqjfeat"
+ },
+ {
+  "id": "M1 line of 78 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"1234567890123456789012345678901234567890123456789012345678901234567\"",
+   "20 END"
+  ],
+  "title": "line of 78 characters: PRINT with a label",
+  "description": "Suite seqM: line of 78 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M2 line of 78 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 78 characters: LET with a formula",
+  "description": "Suite seqM: line of 78 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M3 line of 78 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 12345678901234567890123456789012345678901234567890123456789012345678901",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 78 characters: REM",
+  "description": "Suite seqM: line of 78 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M4 line of 78 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                            THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 78 characters: IF...THEN",
+  "description": "Suite seqM: line of 78 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M5 line of 79 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"12345678901234567890123456789012345678901234567890123456789012345678\"",
+   "20 END"
+  ],
+  "title": "line of 79 characters: PRINT with a label",
+  "description": "Suite seqM: line of 79 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M6 line of 79 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A =  1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 79 characters: LET with a formula",
+  "description": "Suite seqM: line of 79 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M7 line of 79 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 123456789012345678901234567890123456789012345678901234567890123456789012",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 79 characters: REM",
+  "description": "Suite seqM: line of 79 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M8 line of 79 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                             THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 79 characters: IF...THEN",
+  "description": "Suite seqM: line of 79 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M9 line of 80 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"123456789012345678901234567890123456789012345678901234567890123456789\"",
+   "20 END"
+  ],
+  "title": "line of 80 characters: PRINT with a label",
+  "description": "Suite seqM: line of 80 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M10 line of 80 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 80 characters: LET with a formula",
+  "description": "Suite seqM: line of 80 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M11 line of 80 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 1234567890123456789012345678901234567890123456789012345678901234567890123",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 80 characters: REM",
+  "description": "Suite seqM: line of 80 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M12 line of 80 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                              THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 80 characters: IF...THEN",
+  "description": "Suite seqM: line of 80 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M13 line of 81 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"1234567890123456789012345678901234567890123456789012345678901234567890\"",
+   "20 END"
+  ],
+  "title": "line of 81 characters: PRINT with a label",
+  "description": "Suite seqM: line of 81 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M14 line of 81 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A =  1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 81 characters: LET with a formula",
+  "description": "Suite seqM: line of 81 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M15 line of 81 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 12345678901234567890123456789012345678901234567890123456789012345678901234",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 81 characters: REM",
+  "description": "Suite seqM: line of 81 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M16 line of 81 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                               THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 81 characters: IF...THEN",
+  "description": "Suite seqM: line of 81 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M17 line of 82 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"12345678901234567890123456789012345678901234567890123456789012345678901\"",
+   "20 END"
+  ],
+  "title": "line of 82 characters: PRINT with a label",
+  "description": "Suite seqM: line of 82 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M18 line of 82 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 82 characters: LET with a formula",
+  "description": "Suite seqM: line of 82 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M19 line of 82 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 123456789012345678901234567890123456789012345678901234567890123456789012345",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 82 characters: REM",
+  "description": "Suite seqM: line of 82 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M20 line of 82 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                                THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 82 characters: IF...THEN",
+  "description": "Suite seqM: line of 82 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M21 line of 83 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"123456789012345678901234567890123456789012345678901234567890123456789012\"",
+   "20 END"
+  ],
+  "title": "line of 83 characters: PRINT with a label",
+  "description": "Suite seqM: line of 83 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M22 line of 83 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A =  1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 83 characters: LET with a formula",
+  "description": "Suite seqM: line of 83 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M23 line of 83 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 1234567890123456789012345678901234567890123456789012345678901234567890123456",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 83 characters: REM",
+  "description": "Suite seqM: line of 83 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M24 line of 83 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                                 THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 83 characters: IF...THEN",
+  "description": "Suite seqM: line of 83 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M25 line of 84 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"1234567890123456789012345678901234567890123456789012345678901234567890123\"",
+   "20 END"
+  ],
+  "title": "line of 84 characters: PRINT with a label",
+  "description": "Suite seqM: line of 84 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M26 line of 84 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 84 characters: LET with a formula",
+  "description": "Suite seqM: line of 84 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M27 line of 84 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 12345678901234567890123456789012345678901234567890123456789012345678901234567",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 84 characters: REM",
+  "description": "Suite seqM: line of 84 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M28 line of 84 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                                  THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 84 characters: IF...THEN",
+  "description": "Suite seqM: line of 84 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M29 line of 85 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"12345678901234567890123456789012345678901234567890123456789012345678901234\"",
+   "20 END"
+  ],
+  "title": "line of 85 characters: PRINT with a label",
+  "description": "Suite seqM: line of 85 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M30 line of 85 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A =  1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 85 characters: LET with a formula",
+  "description": "Suite seqM: line of 85 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M31 line of 85 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 123456789012345678901234567890123456789012345678901234567890123456789012345678",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 85 characters: REM",
+  "description": "Suite seqM: line of 85 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M32 line of 85 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                                   THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 85 characters: IF...THEN",
+  "description": "Suite seqM: line of 85 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M33 line of 90 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"1234567890123456789012345678901234567890123456789012345678901234567890123456789\"",
+   "20 END"
+  ],
+  "title": "line of 90 characters: PRINT with a label",
+  "description": "Suite seqM: line of 90 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M34 line of 90 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 90 characters: LET with a formula",
+  "description": "Suite seqM: line of 90 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M35 line of 90 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 12345678901234567890123456789012345678901234567890123456789012345678901234567890123",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 90 characters: REM",
+  "description": "Suite seqM: line of 90 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M36 line of 90 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                                        THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 90 characters: IF...THEN",
+  "description": "Suite seqM: line of 90 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M37 line of 100 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\"",
+   "20 END"
+  ],
+  "title": "line of 100 characters: PRINT with a label",
+  "description": "Suite seqM: line of 100 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M38 line of 100 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 100 characters: LET with a formula",
+  "description": "Suite seqM: line of 100 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M39 line of 100 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 100 characters: REM",
+  "description": "Suite seqM: line of 100 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M40 line of 100 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                                                  THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 100 characters: IF...THEN",
+  "description": "Suite seqM: line of 100 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M41 line of 150 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\"",
+   "20 END"
+  ],
+  "title": "line of 150 characters: PRINT with a label",
+  "description": "Suite seqM: line of 150 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M42 line of 150 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 150 characters: LET with a formula",
+  "description": "Suite seqM: line of 150 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M43 line of 150 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 150 characters: REM",
+  "description": "Suite seqM: line of 150 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M44 line of 150 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                                                                                                    THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 150 characters: IF...THEN",
+  "description": "Suite seqM: line of 150 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M45 line of 200 characters: PRINT with a label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\"",
+   "20 END"
+  ],
+  "title": "line of 200 characters: PRINT with a label",
+  "description": "Suite seqM: line of 200 characters: PRINT with a label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M46 line of 200 characters: LET with a formula",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "20 PRINT A",
+   "30 END"
+  ],
+  "title": "line of 200 characters: LET with a formula",
+  "description": "Suite seqM: line of 200 characters: LET with a formula. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M47 line of 200 characters: REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM 1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "line of 200 characters: REM",
+  "description": "Suite seqM: line of 200 characters: REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M48 line of 200 characters: IF...THEN",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 IF 1 = 1                                                                                                                                                                                      THEN 30",
+   "20 PRINT 0",
+   "30 PRINT 1",
+   "40 END"
+  ],
+  "title": "line of 200 characters: IF...THEN",
+  "description": "Suite seqM: line of 200 characters: IF...THEN. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "LINE_MAX_CHARS"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M49 a FOR left by a jump to a line that exists, and entered again",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 3",
+   "20 IF I = 2 THEN 40",
+   "30 NEXT I",
+   "40 LET K = K + 1",
+   "50 IF K < 3 THEN 10",
+   "60 PRINT I; K",
+   "70 END"
+  ],
+  "title": "a FOR left by a jump to a line that exists, and entered again",
+  "description": "Suite seqM: a FOR left by a jump to a line that exists, and entered again. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "T1403"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M50 character @ in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A@B\"",
+   "20 END"
+  ],
+  "title": "character @ in a PRINT label",
+  "description": "Suite seqM: character @ in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M51 character @ outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 @ 2",
+   "20 END"
+  ],
+  "title": "character @ outside quotes in a PRINT",
+  "description": "Suite seqM: character @ outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M52 character @ at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 @ PRINT 1",
+   "20 END"
+  ],
+  "title": "character @ at the start of a line",
+  "description": "Suite seqM: character @ at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M53 character @ in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A@B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character @ in a REM",
+  "description": "Suite seqM: character @ in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M54 character % in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A%B\"",
+   "20 END"
+  ],
+  "title": "character % in a PRINT label",
+  "description": "Suite seqM: character % in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M55 character % outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 % 2",
+   "20 END"
+  ],
+  "title": "character % outside quotes in a PRINT",
+  "description": "Suite seqM: character % outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M56 character % at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 % PRINT 1",
+   "20 END"
+  ],
+  "title": "character % at the start of a line",
+  "description": "Suite seqM: character % at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M57 character % in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A%B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character % in a REM",
+  "description": "Suite seqM: character % in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M58 character # in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A#B\"",
+   "20 END"
+  ],
+  "title": "character # in a PRINT label",
+  "description": "Suite seqM: character # in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M59 character # outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 # 2",
+   "20 END"
+  ],
+  "title": "character # outside quotes in a PRINT",
+  "description": "Suite seqM: character # outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M60 character # at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 # PRINT 1",
+   "20 END"
+  ],
+  "title": "character # at the start of a line",
+  "description": "Suite seqM: character # at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M61 character # in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A#B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character # in a REM",
+  "description": "Suite seqM: character # in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M62 character [ in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A[B\"",
+   "20 END"
+  ],
+  "title": "character [ in a PRINT label",
+  "description": "Suite seqM: character [ in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M63 character [ outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 [ 2",
+   "20 END"
+  ],
+  "title": "character [ outside quotes in a PRINT",
+  "description": "Suite seqM: character [ outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M64 character [ at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 [ PRINT 1",
+   "20 END"
+  ],
+  "title": "character [ at the start of a line",
+  "description": "Suite seqM: character [ at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M65 character [ in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A[B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character [ in a REM",
+  "description": "Suite seqM: character [ in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M66 character ] in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A]B\"",
+   "20 END"
+  ],
+  "title": "character ] in a PRINT label",
+  "description": "Suite seqM: character ] in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M67 character ] outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 ] 2",
+   "20 END"
+  ],
+  "title": "character ] outside quotes in a PRINT",
+  "description": "Suite seqM: character ] outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M68 character ] at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 ] PRINT 1",
+   "20 END"
+  ],
+  "title": "character ] at the start of a line",
+  "description": "Suite seqM: character ] at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M69 character ] in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A]B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character ] in a REM",
+  "description": "Suite seqM: character ] in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M70 character \\ in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A\\B\"",
+   "20 END"
+  ],
+  "title": "character \\ in a PRINT label",
+  "description": "Suite seqM: character \\ in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M71 character \\ outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 \\ 2",
+   "20 END"
+  ],
+  "title": "character \\ outside quotes in a PRINT",
+  "description": "Suite seqM: character \\ outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M72 character \\ at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 \\ PRINT 1",
+   "20 END"
+  ],
+  "title": "character \\ at the start of a line",
+  "description": "Suite seqM: character \\ at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M73 character \\ in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A\\B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character \\ in a REM",
+  "description": "Suite seqM: character \\ in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M74 character { in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A{B\"",
+   "20 END"
+  ],
+  "title": "character { in a PRINT label",
+  "description": "Suite seqM: character { in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M75 character { outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 { 2",
+   "20 END"
+  ],
+  "title": "character { outside quotes in a PRINT",
+  "description": "Suite seqM: character { outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M76 character { at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 { PRINT 1",
+   "20 END"
+  ],
+  "title": "character { at the start of a line",
+  "description": "Suite seqM: character { at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M77 character { in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A{B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character { in a REM",
+  "description": "Suite seqM: character { in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M78 character } in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A}B\"",
+   "20 END"
+  ],
+  "title": "character } in a PRINT label",
+  "description": "Suite seqM: character } in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M79 character } outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 } 2",
+   "20 END"
+  ],
+  "title": "character } outside quotes in a PRINT",
+  "description": "Suite seqM: character } outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M80 character } at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 } PRINT 1",
+   "20 END"
+  ],
+  "title": "character } at the start of a line",
+  "description": "Suite seqM: character } at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M81 character } in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A}B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character } in a REM",
+  "description": "Suite seqM: character } in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M82 character ~ in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A~B\"",
+   "20 END"
+  ],
+  "title": "character ~ in a PRINT label",
+  "description": "Suite seqM: character ~ in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M83 character ~ outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 ~ 2",
+   "20 END"
+  ],
+  "title": "character ~ outside quotes in a PRINT",
+  "description": "Suite seqM: character ~ outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M84 character ~ at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 ~ PRINT 1",
+   "20 END"
+  ],
+  "title": "character ~ at the start of a line",
+  "description": "Suite seqM: character ~ at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M85 character ~ in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A~B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character ~ in a REM",
+  "description": "Suite seqM: character ~ in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M86 character ! in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A!B\"",
+   "20 END"
+  ],
+  "title": "character ! in a PRINT label",
+  "description": "Suite seqM: character ! in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M87 character ! outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 ! 2",
+   "20 END"
+  ],
+  "title": "character ! outside quotes in a PRINT",
+  "description": "Suite seqM: character ! outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M88 character ! at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 ! PRINT 1",
+   "20 END"
+  ],
+  "title": "character ! at the start of a line",
+  "description": "Suite seqM: character ! at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M89 character ! in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A!B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character ! in a REM",
+  "description": "Suite seqM: character ! in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M90 character ? in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A?B\"",
+   "20 END"
+  ],
+  "title": "character ? in a PRINT label",
+  "description": "Suite seqM: character ? in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M91 character ? outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 ? 2",
+   "20 END"
+  ],
+  "title": "character ? outside quotes in a PRINT",
+  "description": "Suite seqM: character ? outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M92 character ? at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 ? PRINT 1",
+   "20 END"
+  ],
+  "title": "character ? at the start of a line",
+  "description": "Suite seqM: character ? at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M93 character ? in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A?B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character ? in a REM",
+  "description": "Suite seqM: character ? in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M94 character _ in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A_B\"",
+   "20 END"
+  ],
+  "title": "character _ in a PRINT label",
+  "description": "Suite seqM: character _ in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M95 character _ outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 _ 2",
+   "20 END"
+  ],
+  "title": "character _ outside quotes in a PRINT",
+  "description": "Suite seqM: character _ outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M96 character _ at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 _ PRINT 1",
+   "20 END"
+  ],
+  "title": "character _ at the start of a line",
+  "description": "Suite seqM: character _ at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M97 character _ in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A_B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character _ in a REM",
+  "description": "Suite seqM: character _ in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M98 character | in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A|B\"",
+   "20 END"
+  ],
+  "title": "character | in a PRINT label",
+  "description": "Suite seqM: character | in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M99 character | outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 | 2",
+   "20 END"
+  ],
+  "title": "character | outside quotes in a PRINT",
+  "description": "Suite seqM: character | outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M100 character | at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 | PRINT 1",
+   "20 END"
+  ],
+  "title": "character | at the start of a line",
+  "description": "Suite seqM: character | at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M101 character | in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A|B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character | in a REM",
+  "description": "Suite seqM: character | in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M102 character ` in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A`B\"",
+   "20 END"
+  ],
+  "title": "character ` in a PRINT label",
+  "description": "Suite seqM: character ` in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M103 character ` outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 ` 2",
+   "20 END"
+  ],
+  "title": "character ` outside quotes in a PRINT",
+  "description": "Suite seqM: character ` outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M104 character ` at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 ` PRINT 1",
+   "20 END"
+  ],
+  "title": "character ` at the start of a line",
+  "description": "Suite seqM: character ` at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M105 character ` in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A`B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character ` in a REM",
+  "description": "Suite seqM: character ` in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M106 character ^ in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A^B\"",
+   "20 END"
+  ],
+  "title": "character ^ in a PRINT label",
+  "description": "Suite seqM: character ^ in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M107 character ^ outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 ^ 2",
+   "20 END"
+  ],
+  "title": "character ^ outside quotes in a PRINT",
+  "description": "Suite seqM: character ^ outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M108 character ^ at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 ^ PRINT 1",
+   "20 END"
+  ],
+  "title": "character ^ at the start of a line",
+  "description": "Suite seqM: character ^ at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M109 character ^ in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A^B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character ^ in a REM",
+  "description": "Suite seqM: character ^ in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M110 character & in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A&B\"",
+   "20 END"
+  ],
+  "title": "character & in a PRINT label",
+  "description": "Suite seqM: character & in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M111 character & outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 & 2",
+   "20 END"
+  ],
+  "title": "character & outside quotes in a PRINT",
+  "description": "Suite seqM: character & outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M112 character & at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 & PRINT 1",
+   "20 END"
+  ],
+  "title": "character & at the start of a line",
+  "description": "Suite seqM: character & at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M113 character & in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A&B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character & in a REM",
+  "description": "Suite seqM: character & in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M114 character ' in a PRINT label",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT \"A'B\"",
+   "20 END"
+  ],
+  "title": "character ' in a PRINT label",
+  "description": "Suite seqM: character ' in a PRINT label. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M115 character ' outside quotes in a PRINT",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 1 ' 2",
+   "20 END"
+  ],
+  "title": "character ' outside quotes in a PRINT",
+  "description": "Suite seqM: character ' outside quotes in a PRINT. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M116 character ' at the start of a line",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 ' PRINT 1",
+   "20 END"
+  ],
+  "title": "character ' at the start of a line",
+  "description": "Suite seqM: character ' at the start of a line. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M117 character ' in a REM",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 REM A'B",
+   "20 PRINT 1",
+   "30 END"
+  ],
+  "title": "character ' in a REM",
+  "description": "Suite seqM: character ' in a REM. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "ILLEGAL_CHARACTER"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M118 EXP(176.74) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 176.74; EXP(176.74)",
+   "20 END"
+  ],
+  "title": "EXP(176.74) alone",
+  "description": "Suite seqM: EXP(176.74) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M119 EXP(176.76) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 176.76; EXP(176.76)",
+   "20 END"
+  ],
+  "title": "EXP(176.76) alone",
+  "description": "Suite seqM: EXP(176.76) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M120 EXP(177.43) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 177.43; EXP(177.43)",
+   "20 END"
+  ],
+  "title": "EXP(177.43) alone",
+  "description": "Suite seqM: EXP(177.43) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M121 EXP(177.45) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT 177.45; EXP(177.45)",
+   "20 END"
+  ],
+  "title": "EXP(177.45) alone",
+  "description": "Suite seqM: EXP(177.45) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M122 EXP(-169.02) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT -169.02; EXP(-169.02)",
+   "20 END"
+  ],
+  "title": "EXP(-169.02) alone",
+  "description": "Suite seqM: EXP(-169.02) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M123 EXP(-169.06) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT -169.06; EXP(-169.06)",
+   "20 END"
+  ],
+  "title": "EXP(-169.06) alone",
+  "description": "Suite seqM: EXP(-169.06) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M124 EXP(-169.10) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT -169.10; EXP(-169.10)",
+   "20 END"
+  ],
+  "title": "EXP(-169.10) alone",
+  "description": "Suite seqM: EXP(-169.10) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M125 EXP(-169.12) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT -169.12; EXP(-169.12)",
+   "20 END"
+  ],
+  "title": "EXP(-169.12) alone",
+  "description": "Suite seqM: EXP(-169.12) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M126 EXP(-169.14) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT -169.14; EXP(-169.14)",
+   "20 END"
+  ],
+  "title": "EXP(-169.14) alone",
+  "description": "Suite seqM: EXP(-169.14) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M127 EXP(-169.18) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT -169.18; EXP(-169.18)",
+   "20 END"
+  ],
+  "title": "EXP(-169.18) alone",
+  "description": "Suite seqM: EXP(-169.18) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M128 EXP(-169.22) alone",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 PRINT -169.22; EXP(-169.22)",
+   "20 END"
+  ],
+  "title": "EXP(-169.22) alone",
+  "description": "Suite seqM: EXP(-169.22) alone. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M129 EXP in a loop: positive values",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 4",
+   "20 READ X",
+   "30 PRINT X; EXP(X)",
+   "40 NEXT I",
+   "50 DATA 176.74, 176.76, 177.43, 177.45",
+   "60 END"
+  ],
+  "title": "EXP in a loop: positive values",
+  "description": "Suite seqM: EXP in a loop: positive values. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
+ },
+ {
+  "id": "M130 EXP in a loop: negative values",
+  "machines": [
+   "3"
+  ],
+  "lines": [
+   "10 FOR I = 1 TO 7",
+   "20 READ X",
+   "30 PRINT X; EXP(X)",
+   "40 NEXT I",
+   "50 DATA -169.02, -169.06, -169.10, -169.12, -169.14, -169.18, -169.22",
+   "60 END"
+  ],
+  "title": "EXP in a loop: negative values",
+  "description": "Suite seqM: EXP in a loop: negative values. [observation: expected = what DTSS-Win prints]",
+  "source": "Request of the chat Dartmouth, message 2026-12-31-1300 (suite seqM); expected = OBSERVED on DTSS-Win (compiler of February 1965)",
+  "covers": [],
+  "tags": [
+   "EXP"
+  ],
+  "block": "Z-seqm"
  }
 ]

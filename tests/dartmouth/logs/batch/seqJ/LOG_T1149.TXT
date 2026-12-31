@@ -1,0 +1,12 @@
+OLD T1149
+RUN
+
+
+T1149   02:35   DEC 31, 2026
+
+SINE OF 30, 60, 90 DEGREES.  
+ .5             .866025        1.     
+  
+  
+TIME   0 SECS.
+

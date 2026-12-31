@@ -1,0 +1,13 @@
+OLD T1186
+RUN
+
+
+T1186   03:18   DEC 31, 2026
+
+ 5   
+
+OUT OF DATA IN  30     
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,12 @@
+OLD T1279
+RUN
+
+
+T1279   00:48   DEC 31, 2026
+
+
+ILLEGAL  VARIABLE    IN 10 
+  
+  
+TIME   0 SECS.
+

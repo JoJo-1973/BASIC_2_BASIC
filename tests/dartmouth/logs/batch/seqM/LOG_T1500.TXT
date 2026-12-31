@@ -1,0 +1,12 @@
+OLD T1500
+RUN
+
+
+T1500   13:17   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,12 @@
+OLD T002
+RUN
+
+
+T002    02:37   DEC 31, 2026
+
+SUM OF 100 FIFTH POWERS.  
+ 1.71708 E 11 
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,142 @@
+HELLO
+
+USER NO.--HELLO
+
+READY
+NEW X
+
+READY
+HELLO
+
+USER NO.--
+
+READY
+10 PRINT 1
+20 END
+RUN
+
+
+X       15:18   DEC 31, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+RUN
+
+
+X       15:18   DEC 31, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+CATALOG
+
+
+SAVED PROGRAMS, USER NUMBER 
+   DEC 31, 2026       TIME: 15:18
+
+ALGAES    ALGARR    ALGENT    ALGEXP    ALGFOR    
+ALGMOR    ALGMUL    ALGNLN    ALGPRT    ALGSCO    
+ALGSQR    ALGSWI    ALGTIM    BASABS    BASATN    
+BASCOS    BASEXP    BASFOR    BASINP    BASINT    
+BASLIS    BASLOG    BASLOP    BASNFO    BASPRT    
+BASRND    BASSEM    BASSIN    BASSQR    BASSUB    
+BASTAN    BASTIM    MYCAT     T1256     T1260     
+T1264     T1266     T1312     T1403     T1434     
+T1435     T1436     T1437     T1438     T1439     
+T1440     T1441     T1442     T1443     T1444     
+T1445     T1446     T1447     T1448     T1449     
+T1450     T1451     T1452     T1453     T1454     
+T1455     T1456     T1457     T1458     T1459     
+T1460     T1461     T1462     T1463     T1464     
+T1465     T1466     T1467     T1468     T1469     
+T1470     T1471     T1472     T1473     T1474     
+T1475     T1476     T1477     T1478     T1479     
+T1480     T1481     T1482     T1483     T1484     
+T1485     T1486     T1487     T1488     T1489     
+T1490     T1491     T1492     T1493     T1494     
+T1495     T1496     T1497     T1498     T1499     
+T1500     T1501     T1502     T1503     T1504     
+T1505     T1506     T1507     T1508     T1509     
+T1510     T1511     T1512     T1513     T1514     
+T1515     T1516     T1517     T1518     T1519     
+T1520     T1521     T1522     T1523     T1524     
+T1525     T1526     T1527     T1528     T1529     
+T1530     T1531     T1532     T1533     T1534     
+T1535     T1536     T1537     T1538     T1539     
+T1540     T1541     T1542     T1543     T1544     
+T1545     T1546     T1547     T1548     T1549     
+T1550     T1551     T1552     T1553     T1554     
+T1555     T1556     T1557     T1558     T1559     
+T1560     T1561     T1562     T1563     U1        
+
+HELLO
+
+
+WHAT?
+HELLO
+
+USER NO.--123456
+
+READY
+RUN
+
+
+X       15:19   DEC 31, 2026
+
+ 1   
+  
+  
+TIME   0 SECS.
+
+HELLO
+
+USER NO.--123456
+
+READY
+CATALOG
+
+
+SAVED PROGRAMS, USER NUMBER 123456
+   DEC 31, 2026       TIME: 15:19
+
+ALGAES    ALGARR    ALGENT    ALGEXP    ALGFOR    
+ALGMOR    ALGMUL    ALGNLN    ALGPRT    ALGSCO    
+ALGSQR    ALGSWI    ALGTIM    BASABS    BASATN    
+BASCOS    BASEXP    BASFOR    BASINP    BASINT    
+BASLIS    BASLOG    BASLOP    BASNFO    BASPRT    
+BASRND    BASSEM    BASSIN    BASSQR    BASSUB    
+BASTAN    BASTIM    MYCAT     T1256     T1260     
+T1264     T1266     T1312     T1403     T1434     
+T1435     T1436     T1437     T1438     T1439     
+T1440     T1441     T1442     T1443     T1444     
+T1445     T1446     T1447     T1448     T1449     
+T1450     T1451     T1452     T1453     T1454     
+T1455     T1456     T1457     T1458     T1459     
+T1460     T1461     T1462     T1463     T1464     
+T1465     T1466     T1467     T1468     T1469     
+T1470     T1471     T1472     T1473     T1474     
+T1475     T1476     T1477     T1478     T1479     
+T1480     T1481     T1482     T1483     T1484     
+T1485     T1486     T1487     T1488     T1489     
+T1490     T1491     T1492     T1493     T1494     
+T1495     T1496     T1497     T1498     T1499     
+T1500     T1501     T1502     T1503     T1504     
+T1505     T1506     T1507     T1508     T1509     
+T1510     T1511     T1512     T1513     T1514     
+T1515     T1516     T1517     T1518     T1519     
+T1520     T1521     T1522     T1523     T1524     
+T1525     T1526     T1527     T1528     T1529     
+T1530     T1531     T1532     T1533     T1534     
+T1535     T1536     T1537     T1538     T1539     
+T1540     T1541     T1542     T1543     T1544     
+T1545     T1546     T1547     T1548     T1549     
+T1550     T1551     T1552     T1553     T1554     
+T1555     T1556     T1557     T1558     T1559     
+T1560     T1561     T1562     T1563     U1        
+
+

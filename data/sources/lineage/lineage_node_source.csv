@@ -564,3 +564,11 @@ ICL_2903_NSP_BASIC;S_ICLCES_2903_REFCARD;AUTHOR;;;Developed by the North Staffor
 ICL_2903_NSP_BASIC;S_ICLCES_NENE;OTHER;;;"Name ""ICL 2903 NSP Basic System""; matrix support missing at first, new versions over following years; 300 baud dial-up"
 ICL_2903_NSP_BASIC;S_ICLCES_NENE;YEAR;;;"Reached by the author's school shortly after the June 1976 O-levels (reference card page); year approximate"
 ICL_2903_NSP_BASIC;S_ICLCES_2903_GUIDE;OTHER;;;First edition of the user guide shows a very early version
+ICL_2903_NSP_BASIC;S_ICL2903_GUIDE_PDF;AUTHOR;;;Developed by the NSP Computer Centre in conjunction with ICL
+ICL_2903_NSP_BASIC;S_ICL2903_GUIDE_PDF;YEAR;;;First edition January 1978
+ICL_2903_NSP_BASIC;S_ICL2903_GUIDE_PDF;OTHER;;"ch. 3; ch. 6; ch. 7";Features: strings up to 511 characters, files, MAT statements, DEF...FNEND, line numbers 1-9999
+ICL_2903_NSP_BASIC;S_ICL2903_BASIC_SUMMARY;OTHER;;;"Compiler for 16 users; based on ANSI minimal BASIC extended by the NCC specification"
+ICL_2903_NSP_BASIC;S_ICL2903_EDU_BROCHURE;OTHER;;;Developed jointly with North Staffordshire Polytechnic
+ICL_1900_BASIC_JBAS;S_ICL1900_PRESERVE_PROGLANG;OTHER;;;ICL-CES implementation of Dartmouth BASIC, interpreter under GEORGE 3 and MAXIMOP, binary available
+ICL_1900_BASIC_JBAS;S_ICL1900_PROGLANG;OTHER;;;"Interpreter; Southampton #SOBN is another BASIC, no known copy"
+ICL_1900_BASIC_JBAS;S_ICL_TP4281_BASIC;OTHER;;;"Technical publication ""BASIC"", first edition 1971 (not read)"

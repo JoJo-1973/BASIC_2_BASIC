@@ -1,0 +1,12 @@
+OLD T1374
+RUN
+
+
+T1374   01:54   DEC 31, 2026
+
+
+SUBSCRIPT ERROR IN  10     
+  
+  
+TIME   0 SECS.
+

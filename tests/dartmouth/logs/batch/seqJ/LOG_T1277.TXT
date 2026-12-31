@@ -1,0 +1,12 @@
+OLD T1277
+RUN
+
+
+T1277   00:47   DEC 31, 2026
+
+
+ILLEGAL  NUMBER      IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -104,8 +104,11 @@ class Backend:
         """(exported, left_out): the cases of the version with a screen expected and no special status are pasted; a case
         that crashes our emulator (status CRASH) or has no expectation is left out, with the reason; "observe": true pastes it anyway (the result is only an observation)."""
         out, skipped = [], []
+        only = os.environ.get("APPLE1_ONLY")       # e.g. "gaps:": export only the cases whose source starts with it
         for c in cases:
             if machine not in (c.get("machines") or [c.get("machine")] or []):
+                continue
+            if only and not str(c.get("source", "")).startswith(only):
                 continue
             if c.get("after"):
                 skipped.append((c["id"], "depends on another case"))

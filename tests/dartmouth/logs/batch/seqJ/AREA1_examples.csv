@@ -1,0 +1,502 @@
+example,layer,entry,title,program,expected,observed,match,note
+523,200001,LET,Increase a variable,T1148,4,4,same,
+524,200001,PRINT,Values and a label,T1149,"SINE OF 30, 60, 90 DEGREES.
+ .5            .866025       1.","SINE OF 30, 60, 90 DEGREES.  
+ .5             .866025        1.",same,
+525,200001,PRINT,Label followed by a value,T1150,ROOTS = 3,ROOTS = 3,same,
+528,200001,END,The shortest program,T1151,5,5,same,
+528,200001,END,The shortest program,T001,5,"ILLEGAL  NUMBER      IN L  
+ILLEGAL  NUMBER      IN P  
+ILLEGAL  NUMBER      IN E  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN 
+  
+ILLEGAL  NUMBER      IN",message,as written
+529,200001,END,The same with line numbers,T1151,5,5,same,
+530,200001,FOR...TO...STEP,Sum of 100 fifth powers,T002,,"SUM OF 100 FIFTH POWERS.  
+ 1.71708 E 11",no expected,
+531,200001,FOR...TO...STEP,Even numbers,T003,,8.84167 E 10,no expected,
+534,200001,NEXT,Table of exponentials,T004,,"X              EXP[X]  
+ 0              1   
+ 1              2.71828
+ 2              7.38906
+ 3              20.0855
+ 4              54.5982
+ 5              148.413
+ 6              403.429
+ 7              1096.63
+ 8              2980.96
+ 9              8103.08
+ 10             22026.5
+ 11             59874.1
+ 12             162755.
+ 13             442413.
+ 14             1.20260 E 6  
+ 15             3.26902 E 6  
+ 16             8.88611 E 6  
+ 17             2.41550 E 7  
+ 18             6.56600 E 7  
+ 19             1.78482 E 8  
+ 20             4.85165 E 8",no expected,
+536,200001,GO TO,Back to an earlier line,T1152,"1             1
+2             4
+3             9
+OUT OF DATA IN 10","1              1   
+ 2              4   
+ 3              9   
+
+OUT OF DATA IN  10",same,
+537,200001,IF...THEN,Largest value of the sine,T005,,1.57           1.,no expected,
+539,200001,DEF,Sine in degrees and common logarithm,T1153,.5            2,.5             2,same,
+540,200001,READ,Data for several runs,T006,,"1.23           2.14377
+-.2345          .276595
+ 12.3           1999.86
+ 1.00000 E-17  -1.00000 E-17 
+ 123456815      1.88168 E 24 
+
+OUT OF DATA IN  10",no expected,
+541,200001,DATA,Order of the data,T1154,1             7,1              7,same,
+543,200001,GOSUB,Call a subroutine,T1155,9,9,same,
+545,200001,RETURN,Two calls,T1156,"HELLO
+HELLO","HELLO  
+HELLO",same,
+547,200001,DIM,A longer list,T1157,400,400,same,
+548,200001,REM,A remark,T1158,9,9,same,
+549,200001,SIN,Sine of 30 degrees,T1159,.5,.5,same,
+551,200001,COS,Cosine of 0,T1160,1,1,same,
+553,200001,TAN,Tangent,T1161,1.,1.,same,
+555,200001,ATN,Arc tangent,T1162,3.14159,3.14159,same,
+557,200001,EXP,The number e,T1163,2.71828,2.71828,same,
+559,200001,LOG,Average of 100 logarithms,T1164,"AVERAGE OF 100 LOGS
+1.5797","AVERAGE OF 100 LOGS  
+ 1.5797",same,
+561,200001,SQR,Root of a negative number,T062,"SQUARE ROOT OF NEGATIVE NUMBER IN 10
+2","SQUARE ROOT OF NEGATIVE NUMBER IN  10     
+ 2",same,
+563,200001,ABS,Absolute value,T1165,3.5,3.5,same,
+565,200001,RND,Three random numbers,T007,,.746478        .196324        4.12519 E-2,no expected,
+567,200001,INT,Truncation,T1166,7            -7,7             -7,same,
+569,200001,FN,Root of a function,T1167,"ROOT OF FUNCTION.
+ROOT = .837585","ROOT OF FUNCTION.  
+ROOT = .837585",same,
+570,200001,↑,Power of a negative number,T008,8,-8,differs,
+571,200001,-,Minus before the power,T017,9,9,same,
+573,200001,*,Product,T1168,42,42,same,
+574,200001,/,Division from the left,T1169,3,3,same,
+575,200001,+,Sum,T1170,1593,1593,same,
+576,200001,( ),Parentheses,T1151,5,5,same,
+577,200001,( ),Square brackets,T1171,10,10,same,
+578,200001,=,Equal,T1172,YES,YES,same,
+579,200001,<>,Not equal,T1173,YES,YES,same,
+580,200001,>,Greater than,T1174,YES,YES,same,
+581,200001,>=,Greater than or equal,T1175,YES,YES,same,
+582,200001,<,Less than,T1176,YES,YES,same,
+583,200001,<=,Less than or equal,T1177,YES,YES,same,
+584,200002,FOR...TO...STEP,A loop run zero times,T1178,1,1,same,
+585,200002,FOR...TO...STEP,Loop variable with a digit,T1179,"1
+2","1   
+ 2",same,
+586,200002,FOR...TO...STEP,Value after the loop,T1180,"1
+ 1.5
+ 2
+AFTER           2
+AFTER           3","1   
+ 1.5    
+ 2   
+AFTER           2   
+AFTER           3",same,
+587,200002,FOR...TO...STEP,Fourteen nested loops,T1181,"TOO  MANY  LOOPS     IN 140
+NOT MATCHED WITH FOR IN 160","TOO  MANY  LOOPS     IN 140
+NOT MATCHED WITH FOR IN 160",same,
+588,200002,NEXT,Table of exponentials,T004,,"X              EXP[X]  
+ 0              1   
+ 1              2.71828
+ 2              7.38906
+ 3              20.0855
+ 4              54.5982
+ 5              148.413
+ 6              403.429
+ 7              1096.63
+ 8              2980.96
+ 9              8103.08
+ 10             22026.5
+ 11             59874.1
+ 12             162755.
+ 13             442413.
+ 14             1.20260 E 6  
+ 15             3.26902 E 6  
+ 16             8.88611 E 6  
+ 17             2.41550 E 7  
+ 18             6.56600 E 7  
+ 19             1.78482 E 8  
+ 20             4.85165 E 8",no expected,
+590,200002,DATA,Order of the data,T1154,1             7,1              7,same,
+592,200002,STOP,Two ends,T1182,4,4,same,
+594,200002,PRINT,Zones and packed output,T1183,"1             2             3
+ 1    2    3","1              2              3   
+ 1     2     3",same,
+595,200002,PRINT,Element 0 of a list,T1184,1,1,same,
+598,200002,PRINT,Label and value,T291,TOTAL = 7,TOTAL = 7,same,
+599,200003,INPUT,Ask for two numbers,T009,?,"? 3,4
+
+ 7",differs,
+602,200003,RESTORE,Read the data twice,T010,1             2             1,ILLEGAL INSTRUCTION  IN 20,message,
+603,200003,SGN,Signs,T011,-1            0             1,"SQUARE ROOT OF NEGATIVE NUMBER IN  10     
+ 2.23607        0              1.73205",differs,
+604,200003,MAT READ,Read and print a matrix,T012,"1             2             3
+
+ 4             5             6","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+605,200003,MAT PRINT,Packed,T013,,"ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",no expected,
+606,200003,MAT,Product,T014,"1             2
+
+ 3             4","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+607,200003,MAT,Inverse,T015,".5            0
+
+ 0             .25","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+608,200003,MAT,Sum,T292,"11             22
+
+ 33             44","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+609,200003,MAT,Difference,T293,"9              18
+
+ 27             36","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+610,200003,MAT,Multiple,T294,"2              4
+
+ 6              8","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+611,200003,MAT,Zero matrix,T295,"0              0              0
+
+ 0              0              0","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+612,200003,MAT,Ones,T296,"1              1
+
+ 1              1","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+613,200003,MAT,Identity,T297,"1              0              0
+
+ 0              1              0
+
+ 0              0              1","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+614,200003,MAT,Transpose,T298,"1              4
+
+ 2              5
+
+ 3              6","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+615,200003,INT,Floor,T016,7            -3,7             -2,differs,
+616,200003,-,Minus after the power,T017,-9,9,differs,
+617,200003,-,Subtraction,T299,-3,-3,same,
+618,200003,↑,"Negative base, integer exponent",T1185,-27,-27,same,
+619,200003,/,Division by zero,T018,DIVISION BY ZERO IN 10,1,differs,
+620,200003,SQR,Root of a negative number,T062,"SQUARE ROOT OF NEGATIVE NUMBER IN 10
+2","SQUARE ROOT OF NEGATIVE NUMBER IN  10     
+ 2",same,
+622,200003,LOG,Average of 100 logarithms,T1164,"AVERAGE OF 100 LOGS
+1.5797","AVERAGE OF 100 LOGS  
+ 1.5797",same,
+623,200003,LOG,Logarithm of a negative number,T063,"LOG OF NEGATIVE NUMBER IN 10
+ 0","LOG OF NEGATIVE NUMBER IN  10     
+ 0",same,
+624,200003,EXP,The number e,T1163,2.71828,2.71828,same,
+626,200003,READ,Out of data,T1186,"5
+
+OUT OF DATA IN 30","5   
+
+OUT OF DATA IN  30",same,
+627,200003,GOSUB,Nested subroutines,T1187,DEEP,DEEP,same,
+628,200003,GOSUB,"Nested subroutines, checked",T1188,"OUTER
+INNER
+BACK IN OUTER
+BACK IN MAIN","OUTER  
+INNER  
+BACK IN OUTER  
+BACK IN MAIN",same,
+629,200003,GOSUB,A recursive subroutine,T1189,3     2     1    DONE,3     2     1    DONE,same,
+630,200003,GOSUB,Depth of GOSUB,T1190,"1     2     3     4     5     6     7     8     9     10    11
+...
+ 155   156   157   158   159   160   161
+GOSUBS NESTED TOO DEEPLY IN  120","1     2     3     4     5     6     7     8     9     10    11  
+ 12    13    14    15    16    17    18    19    20    21    22  
+ 23    24    25    26    27    28    29    30    31    32    33  
+ 34    35    36    37    38    39    40    41    42    43    44  
+ 45    46    47    48    49    50    51    52    53    54    55  
+ 56    57    58    59    60    61    62    63    64    65    66  
+ 67    68    69    70    71    72    73    74    75    76    77  
+ 78    79    80    81    82    83    84    85    86    87    88  
+ 89    90    91    92    93    94    95    96    97    98    99  
+ 100   101   102   103   104   105   106   107   108   109   110 
+ 111   112   113   114   115   116   117   118   119   120   121 
+ 122   123   124   125   126   127   128   129   130   131   132 
+ 133   134   135   136   137   138   139   140   141   142   143 
+ 144   145   146   147   148   149   150   151   152   153   154 
+ 155   156   157   158   159   160   161  
+GOSUBS NESTED TOO DEEPLY IN  120",differs,
+631,200003,RETURN,Two calls,T1156,"HELLO
+HELLO","HELLO  
+HELLO",same,
+633,200003,PRINT,Zones and packed output,T1183,"1             2             3
+ 1    2    3","1              2              3   
+ 1     2     3",same,
+634,200003,PRINT,Element 0 of a list,T1184,1,1,same,
+637,200003,PRINT,Label and value,T291,TOTAL = 7,TOTAL = 7,same,
+638,200003,DATA,Order of the data,T1154,1             7,1              7,same,
+640,200004,LET,Several at once,T1191,1  1 YES,"INCORRECT  FORMAT    IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 30",message,
+641,200004,PRINT,Columns,T1192,A         B,A .648361 B,differs,
+642,200004,PRINT,Label and string,T1193,HELLO ANN,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20",message,
+643,200004,INPUT,A name,T1239,NAME?,"INCORRECT  FORMAT    IN 20 
+ILLEGAL FORMULA      IN 30",message,
+644,200004,READ,Numbers and strings,T1194,TEN 10,"OVERFLOW IN 0 (repeated: the program loops, no TIME line)",message,
+645,200004,DATA,Unquoted string,T1195,HELLO,"OVERFLOW IN 0 (repeated: the program loops, no TIME line)",message,
+646,200004,RESTORE,Only the strings,T1196,X 5,"OVERFLOW IN 0 (repeated: the program loops, no TIME line)",message,
+647,200004,RESTORE,Both lists,T1197,5 Z,"OVERFLOW IN 0 (repeated: the program loops, no TIME line)",message,
+648,200004,RESTORE,Numbers,T1198,1  1 X,"OVERFLOW IN 0 (repeated: the program loops, no TIME line)",message,
+649,200004,IF...THEN,Strings,T1240,,"INCORRECT  FORMAT    IN 10 
+ILLEGAL FORMULA      IN 20",no expected,
+650,200004,ON...GO TO,Three ways,T1241,,ILLEGAL INSTRUCTION  IN 20,no expected,
+651,200004,RANDOMIZE,Dice,T1199,,"ILLEGAL INSTRUCTION  IN 10 
+ILLEGAL FORMULA      IN 30",no expected,
+652,200004,CHANGE...TO,Codes to string,T1200,ABCDE,"ILLEGAL INSTRUCTION  IN 50 
+ILLEGAL FORMULA      IN 60",message,
+653,200004,CHANGE...TO,String to codes,T1201,1  65,"ILLEGAL FORMULA      IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+654,200004,DEF,Several lines,T1202,4,"INCORRECT  FORMAT    IN 10 
+INCORRECT  FORMAT    IN 20 
+INCORRECT  FORMAT    IN 40 
+ILLEGAL INSTRUCTION  IN 50",message,
+655,200004,DEF,No argument,T1203,12.5664,"ILLEGAL  VARIABLE    IN 20 
+ILLEGAL FORMULA      IN 30",message,
+656,200004,FNEND,End of a function,T1204,9,"INCORRECT  FORMAT    IN 10 
+INCORRECT  FORMAT    IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+657,200004,',Remark at the end,T1205,3.14159,ILLEGAL FORMULA      IN 10,message,
+658,200004,RND,Integers 1 to 6,T1206,,ILLEGAL FORMULA      IN 10,no expected,
+659,200004,COT,Cotangent,T1207,1,.707107,differs,
+660,200004,TAB,Column 20,T1208,*,2.23716 *,differs,
+661,200004,NUM,Average of the typed values,T1209,,"ILLEGAL INSTRUCTION  IN 10 
+ILLEGAL FORMULA      IN 20",no expected,
+662,200004,DET,Determinant,T1210,-2,"ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL FORMULA      IN 40",message,
+663,200004,MAT INPUT,A list from the keyboard,T1211,?,"ILLEGAL INSTRUCTION  IN 10 
+ILLEGAL FORMULA      IN 20",message,
+664,200004,MAT,Product,T014,"1             2
+
+ 3             4","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+665,200004,MAT,Inverse,T015,".5            0
+
+ 0             .25","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+666,200004,MAT,Sum,T292,"11             22
+
+ 33             44","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+667,200004,MAT,Difference,T293,"9              18
+
+ 27             36","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+668,200004,MAT,Multiple,T294,"2              4
+
+ 6              8","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+669,200004,MAT,Zero matrix,T295,"0              0              0
+
+ 0              0              0","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+670,200004,MAT,Ones,T296,"1              1
+
+ 1              1","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+671,200004,MAT,Identity,T297,"1              0              0
+
+ 0              1              0
+
+ 0              0              1","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+672,200004,MAT,Transpose,T298,"1              4
+
+ 2              5
+
+ 3              6","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+673,200004,MAT,Copy,T1212,"1              2
+
+ 3              4","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+674,200004,=,Equal,T1213,YES,YES,same,
+675,200004,=,"Equal, strings",T1214,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 30",message,
+676,200004,<>,Not equal,T1173,YES,YES,same,
+677,200004,<>,"Not equal, strings",T1215,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 30",message,
+678,200004,>,Greater than,T1174,YES,YES,same,
+679,200004,>,"Greater than, strings",T1216,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 30",message,
+680,200004,>=,Greater than or equal,T1175,YES,YES,same,
+681,200004,>=,"Greater than or equal, strings",T1217,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 30",message,
+682,200004,<,Less than,T1176,YES,YES,same,
+683,200004,<,"Less than, strings",T1218,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 30",message,
+684,200004,<=,Less than or equal,T1177,YES,YES,same,
+685,200004,<=,"Less than or equal, strings",T1219,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 30",message,
+686,200005,EQU,Equal,T1242,YES,"ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 30 
+ILLEGAL FORMULA      IN 50",message,
+687,200005,NQU,Not equal,T1220,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 40",message,
+688,200005,LSS,Less than,T1221,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 40",message,
+689,200005,LQU,Less than or equal,T1222,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 40",message,
+690,200005,GRT,Greater than,T1223,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 40",message,
+691,200005,GQU,Greater than or equal,T1224,YES,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 40",message,
+692,200005,PRINT,Items on a card,T1225,1             2,1              2,same,
+693,200005,PRINT,Label in single quotes,T1226,SQUARE ROOT OF 2 = 1.41421,ILLEGAL FORMULA      IN 10,message,
+694,200005,READ,Data deck,T1243,7,7,same,
+695,200005,PAGE,Two pages,T1227,,"ILLEGAL FORMULA      IN 10 
+ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL FORMULA      IN 30",no expected,
+696,200005,MAT READ,Square matrix of any size,T1244,,"ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",no expected,
+697,200005,MAT PRINT,Packed,T1228,,"ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",no expected,
+698,200005,MAT,Inverse,T1245,,"ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",no expected,
+699,200005,MAT,Sum,T1246,"11             22
+
+ 33             44","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+700,200005,MAT,Difference,T1247,"9              18
+
+ 27             36","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+701,200005,MAT,Multiple,T1248,"2              4
+
+ 6              8","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+702,200005,MAT,Zero matrix,T295,"0              0              0
+
+ 0              0              0","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+703,200005,MAT,Ones,T296,"1              1
+
+ 1              1","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+704,200005,MAT,Identity,T297,"1              0              0
+
+ 0              1              0
+
+ 0              0              1","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30",message,
+705,200005,MAT,Transpose,T1249,"1              4
+
+ 2              5
+
+ 3              6","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+706,200005,MAT,Product,T1250,"2              1
+
+ 4              3","ILLEGAL INSTRUCTION  IN 20 
+ILLEGAL INSTRUCTION  IN 30 
+ILLEGAL INSTRUCTION  IN 40",message,
+707,200005,GO TO,Back to an earlier line,T1251,,"1              1   
+ 2              4   
+ 3              9   
+
+OUT OF DATA IN  10",no expected,
+708,200005,IF...THEN,Largest value of the sine,T1229,,ILLEGAL FORMULA      IN 50,no expected,
+709,200005,IF...THEN,Jumps in a loop,T1230,"ONE
+TWO","ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 30 
+ILLEGAL FORMULA      IN 50",message,
+710,200005,GOSUB,Call a subroutine,T1155,9,9,same,
+711,200005,GOSUB,Greatest common divisor,T1252,,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 220",no expected,
+712,200005,RETURN,Two calls,T1231,"HELLO
+HELLO",ILLEGAL FORMULA      IN 100,message,
+713,200005,RETURN,GCD of three numbers,T1253,,"ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 220",no expected,
+714,200005,LOG,Average of 100 logarithms,T1232,"AVERAGE OF 100 LOGS
+1.5797",ILLEGAL FORMULA      IN 10,message,
+715,200005,LOG,Natural and common logarithms,T1233,,"1              0              0   
+ 2              .693147        .30103 
+ 3              1.09861        .477121
+ 4              1.38629        .60206 
+ 5              1.60944        .69897 
+ 6              1.79176        .778151
+ 7              1.94591        .845098
+ 8              2.07944        .90309 
+ 9              2.19722        .954243
+ 10             2.30259        1",no expected,
+716,200005,FN,Root of a function,T1234,"ROOT OF FUNCTION.
+ROOT = .837585","ILLEGAL FORMULA      IN 10 
+ILLEGAL FORMULA      IN 70 
+ILLEGAL FORMULA      IN 80 
+ILLEGAL FORMULA      IN 160
+ILLEGAL FORMULA      IN 200",message,
+717,200005,FOR...TO...STEP,A loop run zero times,T1178,1,1,same,
+718,200005,FOR...TO...STEP,Loop variable with a digit,T1179,"1
+2","1   
+ 2",same,
+719,200005,FOR...TO...STEP,Value after the loop,T1235,,"ILLEGAL FORMULA      IN 40 
+ILLEGAL FORMULA      IN 70",no expected,
+720,200005,FOR...TO...STEP,Limit computed once,T1236,,1     2     3,no expected,
+721,200005,NEXT,Table of exponentials,T1237,,ILLEGAL FORMULA      IN 10,no expected,
+722,200005,NEXT,Nested loops,T1238,,"1              1   
+ 4              1   
+ 4              2   
+ 4              3   
+ 4              4",no expected,
+723,200005,STOP,Two ends,T1254,4,"ILLEGAL FORMULA      IN 20 
+ILLEGAL FORMULA      IN 50",message,

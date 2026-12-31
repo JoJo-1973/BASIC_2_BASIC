@@ -1,0 +1,2 @@
+apple1_D_batch16                    226 bytes 
+transcripts in C:\B2B_runs\apple1gaps\D_color_out | next: python tools/testsuite/suite.py apple1 --compare C:\B2B_runs\apple1gaps\D_color_out/*.transcript --machine V

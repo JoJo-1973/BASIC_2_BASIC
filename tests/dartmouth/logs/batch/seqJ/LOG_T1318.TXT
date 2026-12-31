@@ -1,0 +1,12 @@
+OLD T1318
+RUN
+
+
+T1318   01:15   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

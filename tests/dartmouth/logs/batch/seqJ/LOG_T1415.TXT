@@ -1,0 +1,12 @@
+OLD T1415
+RUN
+
+
+T1415   02:22   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

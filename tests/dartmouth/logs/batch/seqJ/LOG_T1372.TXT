@@ -1,0 +1,12 @@
+OLD T1372
+RUN
+
+
+T1372   01:53   DEC 31, 2026
+
+
+SUBSCRIPT ERROR IN  10     
+  
+  
+TIME   0 SECS.
+

@@ -1,85 +1,8538 @@
 [
- {"id": "FOR1", "machines": ["C", "D", "H", "N"], "lines": ["10 FOR I=1 TO 3", "20 PRINT I", "30 NEXT I", "40 PRINT I", "50 END", "RUN"], "screen": ["1", "2", "3", "4"], "source": "FOR_VALUE_AFTER_LOOP: the variable holds limit+1 after the loop"},
- {"id": "FOR2", "machines": ["C", "D", "H", "N"], "lines": ["10 FOR I=1 TO 0", "20 PRINT I", "30 NEXT I", "40 PRINT I", "50 END", "RUN"], "screen": ["1", "2"], "source": "the body runs at least once"},
- {"id": "FOR3", "machines": ["C", "D", "H", "N"], "lines": ["10 FOR I=3 TO 1 STEP -1", "20 PRINT I", "30 NEXT I", "40 PRINT I", "50 END", "RUN"], "screen": ["3", "2", "1", "0"], "source": "FOR_STEP: negative step; value after the loop"},
- {"id": "FOR4", "machines": ["C", "D", "H", "N"], "lines": ["10 FOR I=1 TO 100 STEP 60", "20 PRINT I", "30 NEXT I", "40 PRINT I", "50 END", "RUN"], "screen": ["1", "61", "121"], "source": "FOR_VALUE_AFTER_LOOP: first value past the limit with a larger step"},
- {"id": "FOR5", "machines": ["C", "D", "H", "N"], "lines": ["10 N=3", "20 FOR I=1 TO N", "30 N=1", "40 PRINT I", "50 NEXT I", "60 END", "RUN"], "screen": ["1", "2", "3"], "source": "FOR_LIMIT_EVALUATED: the limit is read once, at FOR"},
- {"id": "FOR6", "machines": ["C", "D", "H", "N"], "lines": ["10 FOR I=1 TO 2", "20 FOR J=1 TO 2", "30 NEXT I", "40 NEXT J", "RUN"], "screen": ["*** BAD NEXT ERR", "STOPPED AT 40"], "source": "FOR_NESTING_CHECK: NEXT of the outer loop closes the inner one"},
- {"id": "FOR7", "machines": ["C", "D", "H", "N"], "lines": ["10 GOTO 50", "20 PRINT 9", "30 END", "50 FOR I=1 TO 2", "60 GOTO 50", "RUN"], "screen": ["*** >8 FORS ERR", "STOPPED AT 50"], "source": "FOR_REENTRY: FOR on an open loop variable opens a nested loop (>8 FORS)"},
- {"id": "FOR8", "machines": ["C", "D", "H", "N"], "lines": ["10 FOR I=1 TO 2", "20 FOR J=1 TO 2", "30 PRINT I;J", "40 NEXT J,I", "50 END", "RUN"], "screen": ["11", "12", "21", "22"], "source": "NEXT I,J closes two loops"},
- {"id": "FOR9", "machines": ["C", "D", "H", "N"], "lines": ["10 FOR I=1 TO 3", "20 PRINT I", "30 NEXT", "40 PRINT 99", "50 END", "RUN"], "screen": ["*** SYNTAX ERR", "1", "99"], "source": "NEXT_VARIABLE: a NEXT with no variable does not repeat the loop"},
- {"id": "FOR10", "machines": ["C", "D", "H", "N"], "lines": ["10 FOR A=1 TO 1", "20 FOR B=1 TO 1", "30 FOR C=1 TO 1", "40 FOR D=1 TO 1", "50 FOR E=1 TO 1", "60 FOR F=1 TO 1", "70 FOR G=1 TO 1", "80 FOR H=1 TO 1", "90 FOR I=1 TO 1", "100 PRINT 1", "RUN"], "screen": ["*** >8 FORS ERR", "STOPPED AT 90"], "source": "the ninth open FOR gives >8 FORS"},
- {"id": "FOR11", "machines": ["C", "D", "H", "N"], "lines": ["10 FOR I=32767 TO 32767", "20 PRINT I", "30 NEXT I", "40 END", "RUN"], "screen": ["32767", "*** >32767 ERR", "STOPPED AT 30"], "source": "the sum goes past 32767 at the last NEXT"},
- {"id": "FOR12", "machines": ["C", "D", "H", "N"], "lines": ["10 NEXT I", "RUN"], "screen": ["*** BAD NEXT ERR", "STOPPED AT 10"], "source": "NEXT with no FOR"},
- {"id": "FOR13", "machines": ["C", "D", "H", "N"], "lines": ["10 FOR I=1 TO 40000", "20 END", "RUN"], "screen": ["*** >32767 ERR"], "source": "a limit above 32767 is refused"},
- {"id": "GOS1", "machines": ["C", "D", "H", "N"], "lines": ["10 GOSUB 100", "20 PRINT 2", "30 END", "100 PRINT 1", "110 RETURN", "RUN"], "screen": ["1", "2"], "source": "a call and its return"},
- {"id": "GOS2", "machines": ["C", "D", "H", "N"], "lines": ["10 K=K+1", "20 IF K<5 THEN GOSUB 10", "30 PRINT K", "40 RETURN", "50 END", "RUN"], "screen": ["5", "5", "5", "5", "5", "*** BAD RETURN ERR", "STOPPED AT 40"], "source": "GOSUB_RECURSION: a subroutine calls itself 4 times"},
- {"id": "GOS3", "machines": ["C", "D", "H", "N"], "lines": ["10 GOSUB 10", "RUN"], "screen": ["*** >8 GOSUBS ERR", "STOPPED AT 10"], "source": "GOSUB_NESTING: the ninth nested GOSUB gives >8 GOSUBS"},
- {"id": "GOS4", "machines": ["C", "D", "H", "N"], "lines": ["10 RETURN", "RUN"], "screen": ["*** BAD RETURN ERR", "STOPPED AT 10"], "source": "RETURN with no GOSUB"},
- {"id": "GOS5", "machines": ["C", "D", "H", "N"], "lines": ["10 GOSUB 99", "RUN"], "screen": ["*** BAD BRANCH ERR", "STOPPED AT 10"], "source": "GOSUB to a missing line"},
- {"id": "ARI1", "machines": ["C", "D", "H", "N"], "lines": ["PRINT 2+3", "PRINT 7-9", "PRINT 6*7"], "screen": ["5", "-2", "42"], "source": "sum, difference, product"},
- {"id": "ARI2", "machines": ["C", "D", "H", "N"], "lines": ["PRINT 7/2", "PRINT 17 MOD 5", "PRINT -(3)", "PRINT +5"], "screen": ["3", "2", "-3", "5"], "source": "division truncates; MOD; unary minus and plus"},
- {"id": "REL1", "machines": ["C", "D", "H", "N"], "lines": ["PRINT 2<3", "PRINT 3<=3", "PRINT 4>5", "PRINT 4>=4", "PRINT 3<>3", "PRINT 3#4", "PRINT 3=3"], "screen": ["1", "1", "0", "1", "0", "1", "1"], "source": "relations give 1 or 0"},
- {"id": "LOG1", "machines": ["C", "D", "H", "N"], "lines": ["PRINT 3 AND 4", "PRINT 0 OR 5", "PRINT 0 OR 0", "PRINT NOT 0", "PRINT NOT 7"], "screen": ["1", "1", "0", "1", "0"], "source": "AND, OR, NOT give 0 or 1"},
- {"id": "PAR1", "machines": ["C", "D", "H", "N"], "lines": ["PRINT (2+3)*4"], "screen": ["20"], "source": "parentheses first"},
- {"id": "FUN1", "machines": ["C", "D", "H", "N"], "lines": ["PRINT ABS(-5)", "DIM A$(10)", "A$=\"ABC\"", "PRINT LEN(A$)"], "screen": ["5", "3"], "source": "ABS and LEN"},
- {"id": "SGN1", "machines": ["D", "H", "N"], "lines": ["PRINT SGN(-9)", "PRINT SGN(0)", "PRINT SGN(4)"], "screen": ["-1", "0", "1"], "source": "SGN"},
- {"id": "SGN2", "machines": ["C"], "lines": ["PRINT SIGN(-9)", "PRINT SIGN(0)", "PRINT SIGN(4)"], "screen": ["-1", "0", "1"], "source": "SIGN (the SGN of D)"},
- {"id": "MEM1", "machines": ["D", "H", "N"], "lines": ["POKE 4,55", "PRINT PEEK(4)"], "screen": ["55"], "source": "POKE and PEEK"},
- {"id": "MEM2", "machines": ["C"], "lines": ["OUT 55 TO 4", "PRINT INP(4)"], "screen": ["55"], "source": "OUT and INP (POKE and PEEK of D)"},
- {"id": "STR1", "machines": ["C", "D", "H", "N"], "lines": ["DIM A$(7)", "A$=\"ABCDEFG\"", "PRINT A$", "PRINT A$(5)", "PRINT A$(2,6)", "PRINT A$(1,1)"], "screen": ["ABCDEFG", "EFG", "BCDEF", "A"], "source": "substrings (manual p. 7)"},
- {"id": "STR2", "machines": ["C", "D", "H", "N"], "lines": ["DIM A$(10),B$(20)", "A$=\"AB\"", "B$=\"CD\"", "B$(LEN(B$)+1)=A$", "PRINT B$"], "screen": ["CDAB"], "source": "joining two strings (manual p. 8)"},
- {"id": "STR3", "machines": ["C", "D", "H", "N"], "lines": ["DIM A$(3),B$(3)", "A$=\"X\"", "B$=\"Y\"", "IF A$#B$ THEN PRINT 9", "IF A$=B$ THEN PRINT 8"], "screen": ["9"], "source": "strings are compared with # and ="},
- {"id": "CLR1", "machines": ["C", "D", "H", "N"], "lines": ["A=5", "CLR", "PRINT A"], "screen": ["0"], "source": "CLR sets the variables to zero"},
- {"id": "SCR1", "machines": ["C", "D", "H", "N"], "lines": ["10 PRINT 1", "SCR", "LIST"], "screen": [], "source": "SCR erases the program"},
- {"id": "END1", "machines": ["C", "D", "H", "N"], "lines": ["10 PRINT 1", "20 END", "30 PRINT 2", "RUN"], "screen": ["1"], "source": "END stops the program"},
- {"id": "END2", "machines": ["C"], "lines": ["10 PRINT 1", "RUN"], "screen": ["1", "*** NO END ERR"], "source": "a program that runs off its last line: NO END ERR in C"},
- {"id": "END3", "machines": ["D", "H", "N"], "lines": ["10 PRINT 1", "RUN"], "screen": ["1", "*** END ERR"], "source": "a program that runs off its last line: END ERR from D"},
- {"id": "IF1", "machines": ["C", "D", "H", "N"], "lines": ["10 A=1:B=1:C=0", "20 IF A=B THEN C=7", "30 IF (A=B AND C=7) THEN 50", "40 PRINT 0", "50 PRINT C", "60 END", "RUN"], "screen": ["7"], "source": "IF with a statement and with a line number"},
- {"id": "IF2", "machines": ["C", "D", "H", "N"], "lines": ["10 A=3", "20 IF NOT (A>4) THEN PRINT 1", "30 END", "RUN"], "screen": ["1"], "source": "IF NOT"},
- {"id": "GOT1", "machines": ["C", "D", "H", "N"], "lines": ["10 A=60:B=80", "20 GOTO (A+B/2)", "30 PRINT 0", "100 PRINT 1", "110 END", "RUN"], "screen": ["1"], "source": "GOTO with a computed line"},
- {"id": "PRI1", "machines": ["C", "D", "H", "N"], "lines": ["10 PRINT 1;", "20 PRINT 2", "30 PRINT \"A=\";5;\"--END\"", "40 TAB 5: PRINT \"X\"", "50 END", "RUN"], "screen": ["12", "A=5--END", "    X"], "source": "PRINT: items, semicolon, TAB"},
- {"id": "REM1", "machines": ["C", "D", "H", "N"], "lines": ["10 REM THIS IS A REMARK", "20 PRINT 1", "30 END", "RUN", "LIST 10"], "screen": ["1", "   10 REM  THIS IS A REMARK"], "source": "REM"},
- {"id": "DIM1", "machines": ["C", "D", "H", "N"], "lines": ["DIM A(3)", "A(1)=7", "PRINT A", "A=5", "PRINT A(1)"], "screen": ["7", "5"], "source": "arrays: A(1) is the variable A"},
- {"id": "INP1", "machines": ["D", "H", "N"], "lines": ["10 INPUT A", "20 PRINT A+1", "30 END", "RUN", "41"], "screen": ["?41", "42"], "source": "INPUT of a number"},
- {"id": "INP2", "machines": ["C", "D", "H", "N"], "lines": ["10 DIM A$(5)", "20 INPUT A$", "30 PRINT A$", "40 END", "RUN", "HELLO"], "screen": ["?HELLO", "HELLO"], "source": "INPUT of a string"},
- {"id": "UND1", "machines": ["C"], "lines": ["PRINT HIMEM", "PRINT LOMEM"], "screen": ["4096", "2048"], "source": "HIMEM and LOMEM functions work in C"},
- {"id": "UND2", "observe": true, "machines": ["D", "H"], "lines": ["PRINT HIMEM"], "source": "HIMEM as a function reads RAM above $0FFF: the result depends on the RAM content (POM1: -1). Observation, no fixed expected result."},
- {"id": "UND3", "observe": true, "machines": ["C", "D", "H", "N"], "lines": ["PLOT 10,20", "OFF"], "source": "PLOT/OFF: the result depends on the RAM content (zero page); POM1 with the Huston copy gives >32767 ERR. Observation, no fixed expected result."},
- {"id": "UND4", "machines": ["C", "D", "N"], "lines": ["COLOR= 5"], "screen": [], "source": "COLOR= is accepted"},
- {"id": "UND5", "machines": ["C"], "lines": ["VTAB 5", "VLIN 1,10 AT 5"], "screen": [], "source": "VTAB and VLIN are accepted in C"},
- {"id": "UND6", "machines": ["D", "H", "N"], "lines": ["VTAB 5", "VLIN 1,10 AT 5"], "screen": ["*** SYNTAX ERR", "*** SYNTAX ERR"], "source": "VTAB and VLIN are rejected from D on"},
- {"id": "UND7", "machines": ["C", "N"], "lines": ["HLIN 1,10 AT 5"], "screen": [], "source": "HLIN with valid arguments does nothing"},
- {"id": "UND8", "machines": ["C", "D", "H", "N"], "lines": ["PRINT INPX", "PRINT RNDX"], "screen": ["*** SYNTAX ERR", "*** SYNTAX ERR"], "source": "RNDX/INPX are rejected"},
- {"id": "UND9", "machines": ["D"], "lines": ["HLIN 1,5 AT 5", "HLIN 1,300 AT 5"], "screen": ["*** RANGE ERR", "*** >255 ERR"], "source": "HLIN is erratic in D (direct mode)"},
- {"id": "UND10", "machines": ["C"], "lines": ["HLIN 1,5 AT 50", "HLIN 1,300 AT 5", "VLIN 1,5 AT 50"], "screen": ["*** RANGE ERR", "*** >256 ERR", "*** RANGE ERR"], "source": "HLIN and VLIN check their arguments in C"},
- {"id": "MEMA", "machines": ["C", "D", "H"], "lines": ["10 PRINT 1", "HIMEM= 3500", "LIST"], "screen": [], "reinit": true, "source": "HIMEM= destroys the program"},
- {"id": "MEMB", "machines": ["N"], "lines": ["10 PRINT 1", "HIMEM= 3500", "LIST"], "screen": ["   10 PRINT 1"], "reinit": true, "source": "Nelson's patch: HIMEM= keeps the program"},
- {"id": "MEMC", "machines": ["C", "D", "H"], "lines": ["10 PRINT 1", "LOMEM= 2100", "LIST"], "screen": [], "reinit": true, "source": "LOMEM= destroys the program"},
- {"id": "MEMD", "machines": ["N"], "lines": ["10 PRINT 1", "A=5", "LOMEM= 2100", "LIST", "PRINT A"], "screen": ["   10 PRINT 1", "0"], "reinit": true, "source": "Nelson's patch: LOMEM= keeps the program and clears the variables"},
- {"id": "MEME", "machines": ["C", "D", "H"], "lines": ["LOMEM= 8000"], "screen": ["*** RANGE ERR"], "source": "LOMEM= not below HIMEM gives RANGE ERR"},
- {"id": "MEMF", "machines": ["C", "D", "H", "N"], "lines": ["HIMEM= 40000"], "screen": ["*** >32767 ERR"], "source": "a value above 32767"},
- {"id": "ERR1", "machines": ["C", "D", "H", "N"], "lines": ["PRINT 32768", "PRINT 5/0", "PRINT 5 MOD 0", "PRINT RND(0)", "PRINT 99999"], "screen": ["*** >32767 ERR", "*** >32767 ERR", "*** >32767 ERR", "*** >32767 ERR", "*** >32767 ERR"], "source": ">32767: out of range, division by zero, MOD by zero, RND(0)"},
- {"id": "ERR2", "machines": ["C", "D", "H", "N"], "lines": ["GOTO 99", "RUN 99", "LIST 40000", "LIST -1"], "screen": ["*** BAD BRANCH ERR", "*** BAD BRANCH ERR", "*** >32767 ERR", "*** SYNTAX ERR"], "source": "BAD BRANCH and the line number errors"},
- {"id": "ERR3", "machines": ["C", "D", "H", "N"], "lines": ["DIM A(0)", "DIM A(3)", "A(4)=1", "A(0)=1", "PRINT A(4)", "PRINT A(-1)"], "screen": ["*** RANGE ERR", "*** RANGE ERR", "*** RANGE ERR", "*** RANGE ERR", "*** RANGE ERR"], "source": "RANGE: DIM sizes and subscripts"},
- {"id": "ERR4", "machines": ["C"], "lines": ["DIM A$(0)", "DIM A$(256)"], "screen": ["*** STRING ERR", "*** >256 ERR"], "source": "DIM of a string: size 0 and above 255 (>256 in C)"},
- {"id": "ERR5", "machines": ["D", "H", "N"], "lines": ["DIM A$(0)", "DIM A$(256)"], "screen": ["*** STRING ERR", "*** >255 ERR"], "source": "DIM of a string: size 0 and above 255"},
- {"id": "ERR6", "machines": ["C", "D", "H", "N"], "lines": ["DIM A$(5)", "DIM A$(5)", "DIM B$(5)", "DIM A$(5)", "DIM C(5)", "DIM D(5)", "DIM C(5)"], "screen": ["*** DIM ERR", "*** DIM ERR"], "source": "DIM ERR only if the variable is not the last created"},
- {"id": "ERR7", "machines": ["C", "D", "H", "N"], "lines": ["DIM A$(5)", "A$=\"HELLOW\"", "A$=\"HELLO\"", "PRINT A$(0)", "PRINT A$(6)", "PRINT A$(2,7)", "A$(7)=\"X\"", "A$(6)=\"X\""], "screen": ["*** STR OVFL ERR", "*** STRING ERR", "*** STRING ERR", "*** STRING ERR", "*** STRING ERR", "*** STR OVFL ERR"], "source": "string errors: STR OVFL and STRING ERR"},
- {"id": "ERR8", "machines": ["C", "D", "H", "N"], "lines": ["DIM D(2000)"], "screen": ["*** MEM FULL ERR"], "source": "MEM FULL"},
- {"id": "ERR9", "machines": ["D", "H", "N"], "lines": ["POKE 0,256", "POKE 0,-1"], "screen": ["*** >255 ERR", "*** >255 ERR"], "source": "POKE and >255"},
- {"id": "ERR10", "machines": ["C"], "lines": ["COLOR=256", "COLOR=-1"], "screen": ["*** >256 ERR", "*** >256 ERR"], "source": "COLOR= above 255: >256 ERR in C"},
- {"id": "ERR10B", "machines": ["D", "N"], "lines": ["COLOR=256", "COLOR=-1"], "screen": ["*** >255 ERR", "*** >255 ERR"], "source": "COLOR= above 255: >255 ERR from D"},
- {"id": "ERR11", "machines": ["C", "D", "N"], "lines": ["PLOT 10,50"], "screen": ["*** RANGE ERR"], "source": "PLOT: y of 48 or more"},
- {"id": "ERR11H", "observe": true, "machines": ["H"], "lines": ["PLOT 10,50"], "source": "PLOT in the Huston copy: the result depends on the RAM content; POM1 gives >32767 ERR. Observation, no fixed expected result."},
- {"id": "ERR12", "machines": ["C"], "lines": ["PLOT 50,10"], "screen": ["*** RANGE ERR"], "source": "PLOT: x of 40 or more (C only)"},
- {"id": "ERR13", "machines": ["C"], "lines": ["PRINT (((((((((((((((((1)))))))))))))))))", "PRINT ((((((((((((((((((1))))))))))))))))))"], "screen": ["1", "*** TOO LONG ERR"], "source": "TOO LONG: 17 nested parentheses are accepted, 18 are not (C)"},
- {"id": "ERR14", "machines": ["D", "H", "N"], "lines": ["PRINT (((((((((((((1)))))))))))))", "PRINT ((((((((((((((1))))))))))))))"], "screen": ["1", "*** TOO LONG ERR"], "source": "TOO LONG: 13 nested parentheses are accepted, 14 are not (D)"},
- {"id": "ERR15", "machines": ["C", "D", "H", "N"], "lines": ["PRINT \"A\"=\"A\"", "RUN -1"], "screen": ["*** SYNTAX ERR", "*** SYNTAX ERR"], "source": "SYNTAX: a string compared with <>, a negative line number"},
- {"id": "CRA1", "machines": ["C", "D", "N"], "lines": ["PRINT 2^3"], "status": "CRASH", "screen": [], "source": "^ crashes the interpreter (handler $0000)"},
- {"id": "CRA2", "machines": ["H"], "lines": ["PRINT 2^3", "PRINT 2*3^2", "PRINT -2^2", "PRINT 2^3^2"], "screen": ["8", "18", "4", "64"], "source": "^ works in the Huston copy"},
- {"id": "CRA3", "machines": ["C", "D", "H", "N"], "lines": ["PRINT USR(0)"], "status": "CRASH", "screen": [], "source": "USR crashes (handler $0000)"},
- {"id": "CRA4", "machines": ["D"], "lines": ["PRINT COLOR"], "status": "CRASH", "screen": [], "source": "COLOR crashes in D"},
- {"id": "CRA5", "machines": ["H"], "lines": ["COLOR= 5"], "status": "CRASH", "screen": [], "source": "COLOR= crashes in Huston"},
- {"id": "CRA6", "machines": ["C"], "lines": ["10 INPUT A", "20 END", "RUN", "5"], "status": "CRASH", "screen": [], "source": "numeric INPUT crashes in C"}
+ {
+  "id": "FOR1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 3",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 PRINT I",
+   "50 END",
+   "RUN"
+  ],
+  "screen": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "FOR_VALUE_AFTER_LOOP: the variable holds limit+1 after the loop"
+ },
+ {
+  "id": "FOR2",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 0",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 PRINT I",
+   "50 END",
+   "RUN"
+  ],
+  "screen": [
+   "1",
+   "2"
+  ],
+  "source": "the body runs at least once"
+ },
+ {
+  "id": "FOR3",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=3 TO 1 STEP -1",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 PRINT I",
+   "50 END",
+   "RUN"
+  ],
+  "screen": [
+   "3",
+   "2",
+   "1",
+   "0"
+  ],
+  "source": "FOR_STEP: negative step; value after the loop"
+ },
+ {
+  "id": "FOR4",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 100 STEP 60",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 PRINT I",
+   "50 END",
+   "RUN"
+  ],
+  "screen": [
+   "1",
+   "61",
+   "121"
+  ],
+  "source": "FOR_VALUE_AFTER_LOOP: first value past the limit with a larger step"
+ },
+ {
+  "id": "FOR5",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 N=3",
+   "20 FOR I=1 TO N",
+   "30 N=1",
+   "40 PRINT I",
+   "50 NEXT I",
+   "60 END",
+   "RUN"
+  ],
+  "screen": [
+   "1",
+   "2",
+   "3"
+  ],
+  "source": "FOR_LIMIT_EVALUATED: the limit is read once, at FOR"
+ },
+ {
+  "id": "FOR6",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 FOR J=1 TO 2",
+   "30 NEXT I",
+   "40 NEXT J",
+   "RUN"
+  ],
+  "screen": [
+   "*** BAD NEXT ERR",
+   "STOPPED AT 40"
+  ],
+  "source": "FOR_NESTING_CHECK: NEXT of the outer loop closes the inner one"
+ },
+ {
+  "id": "FOR7",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 GOTO 50",
+   "20 PRINT 9",
+   "30 END",
+   "50 FOR I=1 TO 2",
+   "60 GOTO 50",
+   "RUN"
+  ],
+  "screen": [
+   "*** >8 FORS ERR",
+   "STOPPED AT 50"
+  ],
+  "source": "FOR_REENTRY: FOR on an open loop variable opens a nested loop (>8 FORS)"
+ },
+ {
+  "id": "FOR8",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 FOR J=1 TO 2",
+   "30 PRINT I;J",
+   "40 NEXT J,I",
+   "50 END",
+   "RUN"
+  ],
+  "screen": [
+   "11",
+   "12",
+   "21",
+   "22"
+  ],
+  "source": "NEXT I,J closes two loops"
+ },
+ {
+  "id": "FOR9",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 3",
+   "20 PRINT I",
+   "30 NEXT",
+   "40 PRINT 99",
+   "50 END",
+   "RUN"
+  ],
+  "screen": [
+   "*** SYNTAX ERR",
+   "1",
+   "99"
+  ],
+  "source": "NEXT_VARIABLE: a NEXT with no variable does not repeat the loop"
+ },
+ {
+  "id": "FOR10",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR A=1 TO 1",
+   "20 FOR B=1 TO 1",
+   "30 FOR C=1 TO 1",
+   "40 FOR D=1 TO 1",
+   "50 FOR E=1 TO 1",
+   "60 FOR F=1 TO 1",
+   "70 FOR G=1 TO 1",
+   "80 FOR H=1 TO 1",
+   "90 FOR I=1 TO 1",
+   "100 PRINT 1",
+   "RUN"
+  ],
+  "screen": [
+   "*** >8 FORS ERR",
+   "STOPPED AT 90"
+  ],
+  "source": "the ninth open FOR gives >8 FORS"
+ },
+ {
+  "id": "FOR11",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=32767 TO 32767",
+   "20 PRINT I",
+   "30 NEXT I",
+   "40 END",
+   "RUN"
+  ],
+  "screen": [
+   "32767",
+   "*** >32767 ERR",
+   "STOPPED AT 30"
+  ],
+  "source": "the sum goes past 32767 at the last NEXT"
+ },
+ {
+  "id": "FOR12",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 NEXT I",
+   "RUN"
+  ],
+  "screen": [
+   "*** BAD NEXT ERR",
+   "STOPPED AT 10"
+  ],
+  "source": "NEXT with no FOR"
+ },
+ {
+  "id": "FOR13",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 40000",
+   "20 END",
+   "RUN"
+  ],
+  "screen": [
+   "*** >32767 ERR"
+  ],
+  "source": "a limit above 32767 is refused"
+ },
+ {
+  "id": "GOS1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 GOSUB 100",
+   "20 PRINT 2",
+   "30 END",
+   "100 PRINT 1",
+   "110 RETURN",
+   "RUN"
+  ],
+  "screen": [
+   "1",
+   "2"
+  ],
+  "source": "a call and its return"
+ },
+ {
+  "id": "GOS2",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 K=K+1",
+   "20 IF K<5 THEN GOSUB 10",
+   "30 PRINT K",
+   "40 RETURN",
+   "50 END",
+   "RUN"
+  ],
+  "screen": [
+   "5",
+   "5",
+   "5",
+   "5",
+   "5",
+   "*** BAD RETURN ERR",
+   "STOPPED AT 40"
+  ],
+  "source": "GOSUB_RECURSION: a subroutine calls itself 4 times"
+ },
+ {
+  "id": "GOS3",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 GOSUB 10",
+   "RUN"
+  ],
+  "screen": [
+   "*** >8 GOSUBS ERR",
+   "STOPPED AT 10"
+  ],
+  "source": "GOSUB_NESTING: the ninth nested GOSUB gives >8 GOSUBS"
+ },
+ {
+  "id": "GOS4",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 RETURN",
+   "RUN"
+  ],
+  "screen": [
+   "*** BAD RETURN ERR",
+   "STOPPED AT 10"
+  ],
+  "source": "RETURN with no GOSUB"
+ },
+ {
+  "id": "GOS5",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 GOSUB 99",
+   "RUN"
+  ],
+  "screen": [
+   "*** BAD BRANCH ERR",
+   "STOPPED AT 10"
+  ],
+  "source": "GOSUB to a missing line"
+ },
+ {
+  "id": "ARI1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 2+3",
+   "PRINT 7-9",
+   "PRINT 6*7"
+  ],
+  "screen": [
+   "5",
+   "-2",
+   "42"
+  ],
+  "source": "sum, difference, product"
+ },
+ {
+  "id": "ARI2",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 7/2",
+   "PRINT 17 MOD 5",
+   "PRINT -(3)",
+   "PRINT +5"
+  ],
+  "screen": [
+   "3",
+   "2",
+   "-3",
+   "5"
+  ],
+  "source": "division truncates; MOD; unary minus and plus"
+ },
+ {
+  "id": "REL1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 2<3",
+   "PRINT 3<=3",
+   "PRINT 4>5",
+   "PRINT 4>=4",
+   "PRINT 3<>3",
+   "PRINT 3#4",
+   "PRINT 3=3"
+  ],
+  "screen": [
+   "1",
+   "1",
+   "0",
+   "1",
+   "0",
+   "1",
+   "1"
+  ],
+  "source": "relations give 1 or 0"
+ },
+ {
+  "id": "LOG1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 3 AND 4",
+   "PRINT 0 OR 5",
+   "PRINT 0 OR 0",
+   "PRINT NOT 0",
+   "PRINT NOT 7"
+  ],
+  "screen": [
+   "1",
+   "1",
+   "0",
+   "1",
+   "0"
+  ],
+  "source": "AND, OR, NOT give 0 or 1"
+ },
+ {
+  "id": "PAR1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT (2+3)*4"
+  ],
+  "screen": [
+   "20"
+  ],
+  "source": "parentheses first"
+ },
+ {
+  "id": "FUN1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT ABS(-5)",
+   "DIM A$(10)",
+   "A$=\"ABC\"",
+   "PRINT LEN(A$)"
+  ],
+  "screen": [
+   "5",
+   "3"
+  ],
+  "source": "ABS and LEN"
+ },
+ {
+  "id": "SGN1",
+  "machines": [
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT SGN(-9)",
+   "PRINT SGN(0)",
+   "PRINT SGN(4)"
+  ],
+  "screen": [
+   "-1",
+   "0",
+   "1"
+  ],
+  "source": "SGN"
+ },
+ {
+  "id": "SGN2",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "PRINT SIGN(-9)",
+   "PRINT SIGN(0)",
+   "PRINT SIGN(4)"
+  ],
+  "screen": [
+   "-1",
+   "0",
+   "1"
+  ],
+  "source": "SIGN (the SGN of D)"
+ },
+ {
+  "id": "MEM1",
+  "machines": [
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "POKE 4,55",
+   "PRINT PEEK(4)"
+  ],
+  "screen": [
+   "55"
+  ],
+  "source": "POKE and PEEK"
+ },
+ {
+  "id": "MEM2",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "OUT 55 TO 4",
+   "PRINT INP(4)"
+  ],
+  "screen": [
+   "55"
+  ],
+  "source": "OUT and INP (POKE and PEEK of D)"
+ },
+ {
+  "id": "STR1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(7)",
+   "A$=\"ABCDEFG\"",
+   "PRINT A$",
+   "PRINT A$(5)",
+   "PRINT A$(2,6)",
+   "PRINT A$(1,1)"
+  ],
+  "screen": [
+   "ABCDEFG",
+   "EFG",
+   "BCDEF",
+   "A"
+  ],
+  "source": "substrings (manual p. 7)"
+ },
+ {
+  "id": "STR2",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(10),B$(20)",
+   "A$=\"AB\"",
+   "B$=\"CD\"",
+   "B$(LEN(B$)+1)=A$",
+   "PRINT B$"
+  ],
+  "screen": [
+   "CDAB"
+  ],
+  "source": "joining two strings (manual p. 8)"
+ },
+ {
+  "id": "STR3",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(3),B$(3)",
+   "A$=\"X\"",
+   "B$=\"Y\"",
+   "IF A$#B$ THEN PRINT 9",
+   "IF A$=B$ THEN PRINT 8"
+  ],
+  "screen": [
+   "9"
+  ],
+  "source": "strings are compared with # and ="
+ },
+ {
+  "id": "CLR1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "A=5",
+   "CLR",
+   "PRINT A"
+  ],
+  "screen": [
+   "0"
+  ],
+  "source": "CLR sets the variables to zero"
+ },
+ {
+  "id": "SCR1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "SCR",
+   "LIST"
+  ],
+  "screen": [],
+  "source": "SCR erases the program"
+ },
+ {
+  "id": "END1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "20 END",
+   "30 PRINT 2",
+   "RUN"
+  ],
+  "screen": [
+   "1"
+  ],
+  "source": "END stops the program"
+ },
+ {
+  "id": "END2",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "RUN"
+  ],
+  "screen": [
+   "1",
+   "*** NO END ERR"
+  ],
+  "source": "a program that runs off its last line: NO END ERR in C"
+ },
+ {
+  "id": "END3",
+  "machines": [
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "RUN"
+  ],
+  "screen": [
+   "1",
+   "*** END ERR"
+  ],
+  "source": "a program that runs off its last line: END ERR from D"
+ },
+ {
+  "id": "IF1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=1:B=1:C=0",
+   "20 IF A=B THEN C=7",
+   "30 IF (A=B AND C=7) THEN 50",
+   "40 PRINT 0",
+   "50 PRINT C",
+   "60 END",
+   "RUN"
+  ],
+  "screen": [
+   "7"
+  ],
+  "source": "IF with a statement and with a line number"
+ },
+ {
+  "id": "IF2",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=3",
+   "20 IF NOT (A>4) THEN PRINT 1",
+   "30 END",
+   "RUN"
+  ],
+  "screen": [
+   "1"
+  ],
+  "source": "IF NOT"
+ },
+ {
+  "id": "GOT1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=60:B=80",
+   "20 GOTO (A+B/2)",
+   "30 PRINT 0",
+   "100 PRINT 1",
+   "110 END",
+   "RUN"
+  ],
+  "screen": [
+   "1"
+  ],
+  "source": "GOTO with a computed line"
+ },
+ {
+  "id": "PRI1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1;",
+   "20 PRINT 2",
+   "30 PRINT \"A=\";5;\"--END\"",
+   "40 TAB 5: PRINT \"X\"",
+   "50 END",
+   "RUN"
+  ],
+  "screen": [
+   "12",
+   "A=5--END",
+   "    X"
+  ],
+  "source": "PRINT: items, semicolon, TAB"
+ },
+ {
+  "id": "REM1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 REM THIS IS A REMARK",
+   "20 PRINT 1",
+   "30 END",
+   "RUN",
+   "LIST 10"
+  ],
+  "screen": [
+   "1",
+   "   10 REM  THIS IS A REMARK"
+  ],
+  "source": "REM"
+ },
+ {
+  "id": "DIM1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(3)",
+   "A(1)=7",
+   "PRINT A",
+   "A=5",
+   "PRINT A(1)"
+  ],
+  "screen": [
+   "7",
+   "5"
+  ],
+  "source": "arrays: A(1) is the variable A"
+ },
+ {
+  "id": "INP1",
+  "machines": [
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 INPUT A",
+   "20 PRINT A+1",
+   "30 END",
+   "RUN",
+   "41"
+  ],
+  "screen": [
+   "?41",
+   "42"
+  ],
+  "source": "INPUT of a number"
+ },
+ {
+  "id": "INP2",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 DIM A$(5)",
+   "20 INPUT A$",
+   "30 PRINT A$",
+   "40 END",
+   "RUN",
+   "HELLO"
+  ],
+  "screen": [
+   "?HELLO",
+   "HELLO"
+  ],
+  "source": "INPUT of a string"
+ },
+ {
+  "id": "UND1",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "PRINT HIMEM",
+   "PRINT LOMEM"
+  ],
+  "screen": [
+   "4096",
+   "2048"
+  ],
+  "source": "HIMEM and LOMEM functions work in C"
+ },
+ {
+  "id": "UND2",
+  "observe": true,
+  "machines": [
+   "D",
+   "H"
+  ],
+  "lines": [
+   "PRINT HIMEM"
+  ],
+  "source": "HIMEM as a function reads RAM above $0FFF: the result depends on the RAM content (POM1: -1). Observation, no fixed expected result."
+ },
+ {
+  "id": "UND3",
+  "observe": true,
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 10,20",
+   "OFF"
+  ],
+  "source": "PLOT/OFF: the result depends on the RAM content (zero page); POM1 with the Huston copy gives >32767 ERR. Observation, no fixed expected result."
+ },
+ {
+  "id": "UND4",
+  "machines": [
+   "C",
+   "D",
+   "N"
+  ],
+  "lines": [
+   "COLOR= 5"
+  ],
+  "screen": [],
+  "source": "COLOR= is accepted"
+ },
+ {
+  "id": "UND5",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "VTAB 5",
+   "VLIN 1,10 AT 5"
+  ],
+  "screen": [],
+  "source": "VTAB and VLIN are accepted in C"
+ },
+ {
+  "id": "UND6",
+  "machines": [
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "VTAB 5",
+   "VLIN 1,10 AT 5"
+  ],
+  "screen": [
+   "*** SYNTAX ERR",
+   "*** SYNTAX ERR"
+  ],
+  "source": "VTAB and VLIN are rejected from D on"
+ },
+ {
+  "id": "UND7",
+  "machines": [
+   "C",
+   "N"
+  ],
+  "lines": [
+   "HLIN 1,10 AT 5"
+  ],
+  "screen": [],
+  "source": "HLIN with valid arguments does nothing"
+ },
+ {
+  "id": "UND8",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT INPX",
+   "PRINT RNDX"
+  ],
+  "screen": [
+   "*** SYNTAX ERR",
+   "*** SYNTAX ERR"
+  ],
+  "source": "RNDX/INPX are rejected"
+ },
+ {
+  "id": "UND9",
+  "machines": [
+   "D"
+  ],
+  "lines": [
+   "HLIN 1,5 AT 5",
+   "HLIN 1,300 AT 5"
+  ],
+  "screen": [
+   "*** RANGE ERR",
+   "*** >255 ERR"
+  ],
+  "source": "HLIN is erratic in D (direct mode)"
+ },
+ {
+  "id": "UND10",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "HLIN 1,5 AT 50",
+   "HLIN 1,300 AT 5",
+   "VLIN 1,5 AT 50"
+  ],
+  "screen": [
+   "*** RANGE ERR",
+   "*** >256 ERR",
+   "*** RANGE ERR"
+  ],
+  "source": "HLIN and VLIN check their arguments in C"
+ },
+ {
+  "id": "MEMA",
+  "machines": [
+   "C",
+   "D",
+   "H"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "HIMEM= 3500",
+   "LIST"
+  ],
+  "screen": [],
+  "reinit": true,
+  "source": "HIMEM= destroys the program"
+ },
+ {
+  "id": "MEMB",
+  "machines": [
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "HIMEM= 3500",
+   "LIST"
+  ],
+  "screen": [
+   "   10 PRINT 1"
+  ],
+  "reinit": true,
+  "source": "Nelson's patch: HIMEM= keeps the program"
+ },
+ {
+  "id": "MEMC",
+  "machines": [
+   "C",
+   "D",
+   "H"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "LOMEM= 2100",
+   "LIST"
+  ],
+  "screen": [],
+  "reinit": true,
+  "source": "LOMEM= destroys the program"
+ },
+ {
+  "id": "MEMD",
+  "machines": [
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "A=5",
+   "LOMEM= 2100",
+   "LIST",
+   "PRINT A"
+  ],
+  "screen": [
+   "   10 PRINT 1",
+   "0"
+  ],
+  "reinit": true,
+  "source": "Nelson's patch: LOMEM= keeps the program and clears the variables"
+ },
+ {
+  "id": "MEME",
+  "machines": [
+   "C",
+   "D",
+   "H"
+  ],
+  "lines": [
+   "LOMEM= 8000"
+  ],
+  "screen": [
+   "*** RANGE ERR"
+  ],
+  "source": "LOMEM= not below HIMEM gives RANGE ERR"
+ },
+ {
+  "id": "MEMF",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HIMEM= 40000"
+  ],
+  "screen": [
+   "*** >32767 ERR"
+  ],
+  "source": "a value above 32767"
+ },
+ {
+  "id": "ERR1",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 32768",
+   "PRINT 5/0",
+   "PRINT 5 MOD 0",
+   "PRINT RND(0)",
+   "PRINT 99999"
+  ],
+  "screen": [
+   "*** >32767 ERR",
+   "*** >32767 ERR",
+   "*** >32767 ERR",
+   "*** >32767 ERR",
+   "*** >32767 ERR"
+  ],
+  "source": ">32767: out of range, division by zero, MOD by zero, RND(0)"
+ },
+ {
+  "id": "ERR2",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "GOTO 99",
+   "RUN 99",
+   "LIST 40000",
+   "LIST -1"
+  ],
+  "screen": [
+   "*** BAD BRANCH ERR",
+   "*** BAD BRANCH ERR",
+   "*** >32767 ERR",
+   "*** SYNTAX ERR"
+  ],
+  "source": "BAD BRANCH and the line number errors"
+ },
+ {
+  "id": "ERR3",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(0)",
+   "DIM A(3)",
+   "A(4)=1",
+   "A(0)=1",
+   "PRINT A(4)",
+   "PRINT A(-1)"
+  ],
+  "screen": [
+   "*** RANGE ERR",
+   "*** RANGE ERR",
+   "*** RANGE ERR",
+   "*** RANGE ERR",
+   "*** RANGE ERR"
+  ],
+  "source": "RANGE: DIM sizes and subscripts"
+ },
+ {
+  "id": "ERR4",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "DIM A$(0)",
+   "DIM A$(256)"
+  ],
+  "screen": [
+   "*** STRING ERR",
+   "*** >256 ERR"
+  ],
+  "source": "DIM of a string: size 0 and above 255 (>256 in C)"
+ },
+ {
+  "id": "ERR5",
+  "machines": [
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(0)",
+   "DIM A$(256)"
+  ],
+  "screen": [
+   "*** STRING ERR",
+   "*** >255 ERR"
+  ],
+  "source": "DIM of a string: size 0 and above 255"
+ },
+ {
+  "id": "ERR6",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(5)",
+   "DIM A$(5)",
+   "DIM B$(5)",
+   "DIM A$(5)",
+   "DIM C(5)",
+   "DIM D(5)",
+   "DIM C(5)"
+  ],
+  "screen": [
+   "*** DIM ERR",
+   "*** DIM ERR"
+  ],
+  "source": "DIM ERR only if the variable is not the last created"
+ },
+ {
+  "id": "ERR7",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(5)",
+   "A$=\"HELLOW\"",
+   "A$=\"HELLO\"",
+   "PRINT A$(0)",
+   "PRINT A$(6)",
+   "PRINT A$(2,7)",
+   "A$(7)=\"X\"",
+   "A$(6)=\"X\""
+  ],
+  "screen": [
+   "*** STR OVFL ERR",
+   "*** STRING ERR",
+   "*** STRING ERR",
+   "*** STRING ERR",
+   "*** STRING ERR",
+   "*** STR OVFL ERR"
+  ],
+  "source": "string errors: STR OVFL and STRING ERR"
+ },
+ {
+  "id": "ERR8",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM D(2000)"
+  ],
+  "screen": [
+   "*** MEM FULL ERR"
+  ],
+  "source": "MEM FULL"
+ },
+ {
+  "id": "ERR9",
+  "machines": [
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "POKE 0,256",
+   "POKE 0,-1"
+  ],
+  "screen": [
+   "*** >255 ERR",
+   "*** >255 ERR"
+  ],
+  "source": "POKE and >255"
+ },
+ {
+  "id": "ERR10",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "COLOR=256",
+   "COLOR=-1"
+  ],
+  "screen": [
+   "*** >256 ERR",
+   "*** >256 ERR"
+  ],
+  "source": "COLOR= above 255: >256 ERR in C"
+ },
+ {
+  "id": "ERR10B",
+  "machines": [
+   "D",
+   "N"
+  ],
+  "lines": [
+   "COLOR=256",
+   "COLOR=-1"
+  ],
+  "screen": [
+   "*** >255 ERR",
+   "*** >255 ERR"
+  ],
+  "source": "COLOR= above 255: >255 ERR from D"
+ },
+ {
+  "id": "ERR11",
+  "machines": [
+   "C",
+   "D",
+   "N"
+  ],
+  "lines": [
+   "PLOT 10,50"
+  ],
+  "screen": [
+   "*** RANGE ERR"
+  ],
+  "source": "PLOT: y of 48 or more"
+ },
+ {
+  "id": "ERR11H",
+  "observe": true,
+  "machines": [
+   "H"
+  ],
+  "lines": [
+   "PLOT 10,50"
+  ],
+  "source": "PLOT in the Huston copy: the result depends on the RAM content; POM1 gives >32767 ERR. Observation, no fixed expected result."
+ },
+ {
+  "id": "ERR12",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "PLOT 50,10"
+  ],
+  "screen": [
+   "*** RANGE ERR"
+  ],
+  "source": "PLOT: x of 40 or more (C only)"
+ },
+ {
+  "id": "ERR13",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "PRINT (((((((((((((((((1)))))))))))))))))",
+   "PRINT ((((((((((((((((((1))))))))))))))))))"
+  ],
+  "screen": [
+   "1",
+   "*** TOO LONG ERR"
+  ],
+  "source": "TOO LONG: 17 nested parentheses are accepted, 18 are not (C)"
+ },
+ {
+  "id": "ERR14",
+  "machines": [
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT (((((((((((((1)))))))))))))",
+   "PRINT ((((((((((((((1))))))))))))))"
+  ],
+  "screen": [
+   "1",
+   "*** TOO LONG ERR"
+  ],
+  "source": "TOO LONG: 13 nested parentheses are accepted, 14 are not (D)"
+ },
+ {
+  "id": "ERR15",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT \"A\"=\"A\"",
+   "RUN -1"
+  ],
+  "screen": [
+   "*** SYNTAX ERR",
+   "*** SYNTAX ERR"
+  ],
+  "source": "SYNTAX: a string compared with <>, a negative line number"
+ },
+ {
+  "id": "CRA1",
+  "machines": [
+   "C",
+   "D",
+   "N"
+  ],
+  "lines": [
+   "PRINT 2^3"
+  ],
+  "status": "CRASH",
+  "screen": [],
+  "source": "^ crashes the interpreter (handler $0000)"
+ },
+ {
+  "id": "CRA2",
+  "machines": [
+   "H"
+  ],
+  "lines": [
+   "PRINT 2^3",
+   "PRINT 2*3^2",
+   "PRINT -2^2",
+   "PRINT 2^3^2"
+  ],
+  "screen": [
+   "8",
+   "18",
+   "4",
+   "64"
+  ],
+  "source": "^ works in the Huston copy"
+ },
+ {
+  "id": "CRA3",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT USR(0)"
+  ],
+  "status": "CRASH",
+  "screen": [],
+  "source": "USR crashes (handler $0000)"
+ },
+ {
+  "id": "CRA4",
+  "machines": [
+   "D"
+  ],
+  "lines": [
+   "PRINT COLOR"
+  ],
+  "status": "CRASH",
+  "screen": [],
+  "source": "COLOR crashes in D"
+ },
+ {
+  "id": "CRA5",
+  "machines": [
+   "H"
+  ],
+  "lines": [
+   "COLOR= 5"
+  ],
+  "status": "CRASH",
+  "screen": [],
+  "source": "COLOR= crashes in Huston"
+ },
+ {
+  "id": "CRA6",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "10 INPUT A",
+   "20 END",
+   "RUN",
+   "5"
+  ],
+  "status": "CRASH",
+  "screen": [],
+  "source": "numeric INPUT crashes in C"
+ },
+ {
+  "id": "GCOL1",
+  "machines": [
+   "D"
+  ],
+  "lines": [
+   "PRINT COLOR"
+  ],
+  "observe": true,
+  "source": "gaps: COLOR in D, PRINT COLOR (apple1 2026-12-30-2335)"
+ },
+ {
+  "id": "GCOL2",
+  "machines": [
+   "D"
+  ],
+  "lines": [
+   "A=COLOR",
+   "PRINT A"
+  ],
+  "observe": true,
+  "source": "gaps: COLOR in D, A=COLOR then PRINT A"
+ },
+ {
+  "id": "GCOL3",
+  "machines": [
+   "D"
+  ],
+  "lines": [
+   "10 PRINT COLOR",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: COLOR in D, in a program"
+ },
+ {
+  "id": "GX001",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "AUTO 100,5"
+  ],
+  "observe": true,
+  "source": "gaps: example AUTO #1",
+  "reinit": true
+ },
+ {
+  "id": "GX002",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "PRINT COLOR"
+  ],
+  "observe": true,
+  "source": "gaps: example COLOR #1"
+ },
+ {
+  "id": "GX003",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "COLOR= 5"
+  ],
+  "observe": true,
+  "source": "gaps: example COLOR= #1"
+ },
+ {
+  "id": "GX004",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DEL 10,20"
+  ],
+  "observe": true,
+  "source": "gaps: example DEL #1"
+ },
+ {
+  "id": "GX005",
+  "machines": [
+   "C",
+   "D",
+   "H"
+  ],
+  "lines": [
+   "HIMEM= 4096"
+  ],
+  "observe": true,
+  "source": "gaps: example HIMEM= #1",
+  "reinit": true
+ },
+ {
+  "id": "GX006",
+  "machines": [
+   "C",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HLIN 1,10 AT 5"
+  ],
+  "observe": true,
+  "source": "gaps: example HLIN...AT #1"
+ },
+ {
+  "id": "GX007",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "LIST 10,50"
+  ],
+  "observe": true,
+  "source": "gaps: example LIST #2"
+ },
+ {
+  "id": "GX008",
+  "machines": [
+   "C",
+   "D",
+   "H"
+  ],
+  "lines": [
+   "LOMEM= 2048"
+  ],
+  "observe": true,
+  "source": "gaps: example LOMEM= #1",
+  "reinit": true
+ },
+ {
+  "id": "GX009",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "OFF"
+  ],
+  "observe": true,
+  "source": "gaps: example OFF #1",
+  "reinit": true
+ },
+ {
+  "id": "GX010",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "OUT 55 TO 4"
+  ],
+  "observe": true,
+  "source": "gaps: example OUT #1"
+ },
+ {
+  "id": "GX011",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 10,20"
+  ],
+  "observe": true,
+  "source": "gaps: example PLOT #1"
+ },
+ {
+  "id": "GX012",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT RND(10)"
+  ],
+  "observe": true,
+  "source": "gaps: example RND #1"
+ },
+ {
+  "id": "GX013",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "RUN 100"
+  ],
+  "observe": true,
+  "source": "gaps: example RUN #2"
+ },
+ {
+  "id": "GX014",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "SCR",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: example SCR #1"
+ },
+ {
+  "id": "GX015",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT USR(0)"
+  ],
+  "observe": true,
+  "source": "gaps: example USR #1",
+  "reinit": true
+ },
+ {
+  "id": "GX016",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "VLIN 1,10 AT 5"
+  ],
+  "observe": true,
+  "source": "gaps: example VLIN...AT #1"
+ },
+ {
+  "id": "GX017",
+  "machines": [
+   "C"
+  ],
+  "lines": [
+   "VTAB 5"
+  ],
+  "observe": true,
+  "source": "gaps: example VTAB #1"
+ },
+ {
+  "id": "GX018",
+  "machines": [
+   "C",
+   "D",
+   "N"
+  ],
+  "lines": [
+   "PRINT 2^3"
+  ],
+  "observe": true,
+  "source": "gaps: example ^ #1"
+ },
+ {
+  "id": "GX019",
+  "machines": [
+   "D",
+   "H"
+  ],
+  "lines": [
+   "PRINT HIMEM"
+  ],
+  "observe": true,
+  "source": "gaps: example HIMEM #1"
+ },
+ {
+  "id": "GX020",
+  "machines": [
+   "D",
+   "H"
+  ],
+  "lines": [
+   "PRINT LOMEM"
+  ],
+  "observe": true,
+  "source": "gaps: example LOMEM #1"
+ },
+ {
+  "id": "GX021",
+  "machines": [
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT PEEK(-2048)"
+  ],
+  "observe": true,
+  "source": "gaps: example PEEK #1"
+ },
+ {
+  "id": "G201",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "10 LIST",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 LIST typed in a program line (entry_error 87)"
+ },
+ {
+  "id": "G202",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "LIST -1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 LIST -1 (88)"
+ },
+ {
+  "id": "G203",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "RUN 99",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 RUN of a line that does not exist (89)"
+ },
+ {
+  "id": "G204",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "RUN -1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 RUN -1 (90)"
+ },
+ {
+  "id": "G205",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "DEL -1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 DEL -1 (91)"
+ },
+ {
+  "id": "G206",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "AUTO -1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 AUTO -1 (92)",
+  "reinit": true
+ },
+ {
+  "id": "G207",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "LOMEM=-1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 LOMEM=-1 (93)",
+  "reinit": true
+ },
+ {
+  "id": "G208",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "LOMEM=32767",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 LOMEM above HIMEM (93)",
+  "reinit": true
+ },
+ {
+  "id": "G209",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "LOMEM=HIMEM",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 LOMEM=HIMEM, equal fails too (93)",
+  "reinit": true
+ },
+ {
+  "id": "G210",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(3)",
+   "A$=\"ABCDEF\"",
+   "PRINT A$",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 string longer than the destination (94)"
+ },
+ {
+  "id": "G211",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(5)",
+   "A$=\"HELLO\"",
+   "A$(7,8)=\"X\"",
+   "PRINT A$",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 substring start beyond length+1 (95)"
+ },
+ {
+  "id": "G212",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(5)",
+   "A$=\"HELLO\"",
+   "A$(0)=\"X\"",
+   "PRINT A$",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 substring start 0 (95)"
+ },
+ {
+  "id": "G213",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(5)",
+   "A$=\"HELLO\"",
+   "A$(6)=\"X\"",
+   "PRINT A$",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 substring at length+1 beyond the maximum (96)"
+ },
+ {
+  "id": "G214",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(5)",
+   "A$=\"HEL\"",
+   "A$(4,9)=\"ABCDEF\"",
+   "PRINT A$",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 substring characters do not fit (96)"
+ },
+ {
+  "id": "G215",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(5)",
+   "A$=\"HELLO\"",
+   "PRINT A$(2,9)",
+   "PRINT A$(0,2)",
+   "PRINT A$(3,2)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 substring read out of range (rule 32)"
+ },
+ {
+  "id": "G216",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF 1=1 THEN 99",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 IF...THEN to a missing line (97)"
+ },
+ {
+  "id": "G217",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 GOTO 99",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 GOTO a missing line (98)"
+ },
+ {
+  "id": "G218",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 GOSUB 99",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 GOSUB a missing line (106)"
+ },
+ {
+  "id": "G219",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "GOTO 99",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 GOTO in direct mode, missing line"
+ },
+ {
+  "id": "G220",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(5)",
+   "DIM A(5)",
+   "PRINT 1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 DIM of a variable that exists (99)"
+ },
+ {
+  "id": "G221",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(5)",
+   "DIM B(5)",
+   "DIM A(5)",
+   "PRINT 1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 DIM of an existing array that is not the last (99)"
+ },
+ {
+  "id": "G222",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM D(2000)",
+   "PRINT 1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 DIM D(2000), MEM FULL (100)"
+ },
+ {
+  "id": "G223",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(0)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 DIM A(0) (101)"
+ },
+ {
+  "id": "G224",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(-1)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 DIM A(-1) (101)"
+ },
+ {
+  "id": "G225",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(32767)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 DIM A(32767) (101)",
+  "reinit": true
+ },
+ {
+  "id": "G226",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(0)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 string of size 0 (102)"
+ },
+ {
+  "id": "G227",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(255)",
+   "PRINT 1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 string of size 255 (103)"
+ },
+ {
+  "id": "G228",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(256)",
+   "PRINT 1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 string of size 256 (103)"
+ },
+ {
+  "id": "G229",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(257)",
+   "PRINT 1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 string of size 257 (103)"
+ },
+ {
+  "id": "G230",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I0=1 TO 1",
+   "20 FOR I1=1 TO 1",
+   "30 FOR I2=1 TO 1",
+   "40 FOR I3=1 TO 1",
+   "50 FOR I4=1 TO 1",
+   "60 FOR I5=1 TO 1",
+   "70 FOR I6=1 TO 1",
+   "80 FOR I7=1 TO 1",
+   "90 PRINT 8",
+   "100 NEXT I7",
+   "110 NEXT I6",
+   "120 NEXT I5",
+   "130 NEXT I4",
+   "140 NEXT I3",
+   "150 NEXT I2",
+   "160 NEXT I1",
+   "170 NEXT I0",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 8 nested FORs (104)"
+ },
+ {
+  "id": "G231",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I0=1 TO 1",
+   "20 FOR I1=1 TO 1",
+   "30 FOR I2=1 TO 1",
+   "40 FOR I3=1 TO 1",
+   "50 FOR I4=1 TO 1",
+   "60 FOR I5=1 TO 1",
+   "70 FOR I6=1 TO 1",
+   "80 FOR I7=1 TO 1",
+   "90 FOR I8=1 TO 1",
+   "100 PRINT 9",
+   "110 NEXT I8",
+   "120 NEXT I7",
+   "130 NEXT I6",
+   "140 NEXT I5",
+   "150 NEXT I4",
+   "160 NEXT I3",
+   "170 NEXT I2",
+   "180 NEXT I1",
+   "190 NEXT I0",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 9 nested FORs (104)"
+ },
+ {
+  "id": "G232",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 FOR I=1 TO 2",
+   "30 PRINT I",
+   "40 NEXT I",
+   "50 NEXT I",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 FOR on a variable whose loop is open (104)"
+ },
+ {
+  "id": "G233",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 NEXT I",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 NEXT without FOR (105)"
+ },
+ {
+  "id": "G234",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 NEXT I",
+   "30 NEXT I",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 NEXT of a finished loop (105)"
+ },
+ {
+  "id": "G235",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 FOR J=1 TO 2",
+   "30 NEXT I",
+   "40 NEXT J",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 NEXT of the outer loop first (105)"
+ },
+ {
+  "id": "G236",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 GOSUB 10",
+   "20 END",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 GOSUB recursion without end (107)",
+  "reinit": true
+ },
+ {
+  "id": "G237",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 9",
+   "20 GOSUB 100",
+   "30 NEXT I",
+   "40 END",
+   "100 PRINT I",
+   "110 IF I<9 THEN GOSUB 100",
+   "120 RETURN",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 ninth GOSUB active (107)",
+  "reinit": true
+ },
+ {
+  "id": "G238",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 RETURN",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 RETURN without GOSUB (108)"
+ },
+ {
+  "id": "G239",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 INPUT A",
+   "20 PRINT A",
+   "30 END",
+   "RUN",
+   "XYZ",
+   "5",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 INPUT, bad data then good (109, 129)"
+ },
+ {
+  "id": "G240",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 INPUT A$",
+   "20 PRINT A$",
+   "30 END",
+   "RUN",
+   "XYZ",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 INPUT of a string without DIM"
+ },
+ {
+  "id": "G241",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 program without END (110)"
+ },
+ {
+  "id": "G242",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT RND(0)",
+   "PRINT RND(-1)",
+   "PRINT RND(1)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 RND(0) (111)"
+ },
+ {
+  "id": "G243",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1/0",
+   "PRINT 5 MOD 0",
+   "PRINT 0/0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 division by zero and MOD 0 (112, 113)"
+ },
+ {
+  "id": "G244",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 32767+1",
+   "PRINT -32767-2",
+   "PRINT 200*200",
+   "PRINT 32767*2",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 overflow of arithmetic (rule 28)"
+ },
+ {
+  "id": "G245",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 32768",
+   "PRINT -32768",
+   "PRINT 99999",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 constants above 32767 (rule 29)"
+ },
+ {
+  "id": "G246",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(5)",
+   "PRINT A(0)",
+   "PRINT A(6)",
+   "PRINT A(-1)",
+   "PRINT A(5)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 array subscripts out of range (rule 31)"
+ },
+ {
+  "id": "G247",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "A(1)=5",
+   "PRINT A(1)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 array used without DIM (rule 31)"
+ },
+ {
+  "id": "G24813",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT (((((((((((((1)))))))))))))",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 13 nested parentheses (114)"
+ },
+ {
+  "id": "G24814",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT ((((((((((((((1))))))))))))))",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 14 nested parentheses (114)"
+ },
+ {
+  "id": "G24817",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT (((((((((((((((((1)))))))))))))))))",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 17 nested parentheses (114)"
+ },
+ {
+  "id": "G24818",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT ((((((((((((((((((1))))))))))))))))))",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 18 nested parentheses (114)"
+ },
+ {
+  "id": "G24819",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT (((((((((((((((((((1)))))))))))))))))))",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 19 nested parentheses (114)"
+ },
+ {
+  "id": "G24820",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT ((((((((((((((((((((1))))))))))))))))))))",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 20 nested parentheses (114)"
+ },
+ {
+  "id": "G2490",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "COLOR=256",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 COLOR=256 (115)"
+ },
+ {
+  "id": "G2491",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "COLOR=-1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 COLOR=-1 (115)"
+ },
+ {
+  "id": "G2492",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "COLOR=255",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 COLOR=255 (115)"
+ },
+ {
+  "id": "G2493",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "COLOR=0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 COLOR=0 (115)"
+ },
+ {
+  "id": "G2500",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 256,0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 PLOT 256,0 (116-119)"
+ },
+ {
+  "id": "G2501",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 0,256",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 PLOT 0,256 (116-119)"
+ },
+ {
+  "id": "G2502",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT -1,0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 PLOT -1,0 (116-119)"
+ },
+ {
+  "id": "G2503",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 0,-1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 PLOT 0,-1 (116-119)"
+ },
+ {
+  "id": "G2504",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 0,47",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 PLOT 0,47 (116-119)"
+ },
+ {
+  "id": "G2505",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 0,48",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 PLOT 0,48 (116-119)"
+ },
+ {
+  "id": "G2506",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 39,0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 PLOT 39,0 (116-119)"
+ },
+ {
+  "id": "G2507",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 40,0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 PLOT 40,0 (116-119)"
+ },
+ {
+  "id": "G2508",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 50,10",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 PLOT 50,10 (116-119)"
+ },
+ {
+  "id": "G2509",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PLOT 255,255",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 PLOT 255,255 (116-119)"
+ },
+ {
+  "id": "G2510",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HLIN 256,1 AT 0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HLIN 256,1 AT 0 (120-123, 130, 131)"
+ },
+ {
+  "id": "G2511",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HLIN 0,256 AT 0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HLIN 0,256 AT 0 (120-123, 130, 131)"
+ },
+ {
+  "id": "G2512",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HLIN 0,1 AT 256",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HLIN 0,1 AT 256 (120-123, 130, 131)"
+ },
+ {
+  "id": "G2513",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HLIN 0,1 AT 47",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HLIN 0,1 AT 47 (120-123, 130, 131)"
+ },
+ {
+  "id": "G2514",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HLIN 0,1 AT 48",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HLIN 0,1 AT 48 (120-123, 130, 131)"
+ },
+ {
+  "id": "G2515",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HLIN 1,5 AT 5",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HLIN 1,5 AT 5 (120-123, 130, 131)"
+ },
+ {
+  "id": "G2516",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HLIN 5,1 AT 5",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HLIN 5,1 AT 5 (120-123, 130, 131)"
+ },
+ {
+  "id": "G2517",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HLIN 0,39 AT 0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HLIN 0,39 AT 0 (120-123, 130, 131)"
+ },
+ {
+  "id": "G2518",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HLIN 0,40 AT 0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HLIN 0,40 AT 0 (120-123, 130, 131)"
+ },
+ {
+  "id": "G2520",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "VLIN 256,1 AT 0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 VLIN 256,1 AT 0 (124-127)"
+ },
+ {
+  "id": "G2521",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "VLIN 0,256 AT 0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 VLIN 0,256 AT 0 (124-127)"
+ },
+ {
+  "id": "G2522",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "VLIN 0,1 AT 256",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 VLIN 0,1 AT 256 (124-127)"
+ },
+ {
+  "id": "G2523",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "VLIN 0,1 AT 47",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 VLIN 0,1 AT 47 (124-127)"
+ },
+ {
+  "id": "G2524",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "VLIN 0,1 AT 48",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 VLIN 0,1 AT 48 (124-127)"
+ },
+ {
+  "id": "G2525",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "VLIN 1,5 AT 5",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 VLIN 1,5 AT 5 (124-127)"
+ },
+ {
+  "id": "G2526",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "VLIN 5,1 AT 5",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 VLIN 5,1 AT 5 (124-127)"
+ },
+ {
+  "id": "G2527",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "VLIN 0,47 AT 0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 VLIN 0,47 AT 0 (124-127)"
+ },
+ {
+  "id": "G2528",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "VLIN 0,48 AT 0",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 VLIN 0,48 AT 0 (124-127)"
+ },
+ {
+  "id": "G2530",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "POKE 4,256",
+   "PRINT PEEK(4)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 POKE 4,256 (128)"
+ },
+ {
+  "id": "G2531",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "POKE 4,-1",
+   "PRINT PEEK(4)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 POKE 4,-1 (128)"
+ },
+ {
+  "id": "G2532",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "POKE 4,255",
+   "PRINT PEEK(4)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 POKE 4,255 (128)"
+ },
+ {
+  "id": "G2533",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "POKE 4,0",
+   "PRINT PEEK(4)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 POKE 4,0 (128)"
+ },
+ {
+  "id": "G254",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 SCR",
+   "SCR 1",
+   "SCR",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 SCR followed by anything, SCR in a program line (133)"
+ },
+ {
+  "id": "G255",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 CLR",
+   "CLR 1",
+   "CLR",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 CLR followed by anything, CLR in a program line (134)"
+ },
+ {
+  "id": "G256",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(5)",
+   "A$=\"ABC\"",
+   "PRINT LEN(A$)",
+   "PRINT LEN(5)",
+   "PRINT LEN A$",
+   "PRINT LEN(A$",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 LEN with a bad argument (135)"
+ },
+ {
+  "id": "G257",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 OFF",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 OFF in a program line (136, 139)",
+  "reinit": true
+ },
+ {
+  "id": "G258",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "INPX",
+   "10 INPX A",
+   "PRINT 1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 INPX (137)"
+ },
+ {
+  "id": "G259",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT RNDX(5)",
+   "10 A=RNDX(5)",
+   "PRINT 1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 RNDX (138)"
+ },
+ {
+  "id": "G260",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 REM XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "20 REM XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "30 REM XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "40 REM XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "50 PRINT 1",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 REM with long texts"
+ },
+ {
+  "id": "G261",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 REM",
+   "20 REM 1/0",
+   "30 REM \"",
+   "40 REM THEN ELSE",
+   "50 PRINT 1",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 REM with odd texts"
+ },
+ {
+  "id": "G2620",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "HIMEM=0",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HIMEM=0",
+  "reinit": true
+ },
+ {
+  "id": "G2621",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "HIMEM=-1",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HIMEM=-1",
+  "reinit": true
+ },
+ {
+  "id": "G2622",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "HIMEM=32767",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HIMEM=32767",
+  "reinit": true
+ },
+ {
+  "id": "G2623",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "HIMEM=32768",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HIMEM=32768",
+  "reinit": true
+ },
+ {
+  "id": "G2624",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "HIMEM=65535",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HIMEM=65535",
+  "reinit": true
+ },
+ {
+  "id": "G2625",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "HIMEM=1",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HIMEM=1",
+  "reinit": true
+ },
+ {
+  "id": "G2626",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "HIMEM=100",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 HIMEM=100",
+  "reinit": true
+ },
+ {
+  "id": "G2630",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "LOMEM=0",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 LOMEM=0",
+  "reinit": true
+ },
+ {
+  "id": "G2631",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "LOMEM=1",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 LOMEM=1",
+  "reinit": true
+ },
+ {
+  "id": "G2632",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "LOMEM=100",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 LOMEM=100",
+  "reinit": true
+ },
+ {
+  "id": "G2633",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1",
+   "LOMEM=4095",
+   "PRINT 2"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 LOMEM=4095",
+  "reinit": true
+ },
+ {
+  "id": "G264",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT COLOR",
+   "PRINT COLOR+1",
+   "COLOR=COLOR",
+   "PRINT COLOR"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 COLOR function"
+ },
+ {
+  "id": "G265",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 10000",
+   "20 PRINT 10001",
+   "30 PRINT 10002",
+   "40 PRINT 10003",
+   "50 PRINT 10004",
+   "60 PRINT 10005",
+   "70 PRINT 10006",
+   "80 PRINT 10007",
+   "90 PRINT 10008",
+   "100 PRINT 10009",
+   "110 PRINT 10010",
+   "120 PRINT 10011",
+   "130 PRINT 10012",
+   "140 PRINT 10013",
+   "150 PRINT 10014",
+   "160 PRINT 10015",
+   "170 PRINT 10016",
+   "180 PRINT 10017",
+   "190 PRINT 10018",
+   "200 PRINT 10019",
+   "210 PRINT 10020",
+   "220 PRINT 10021",
+   "230 PRINT 10022",
+   "240 PRINT 10023",
+   "250 PRINT 10024",
+   "260 PRINT 10025",
+   "270 PRINT 10026",
+   "280 PRINT 10027",
+   "290 PRINT 10028",
+   "300 PRINT 10029",
+   "310 PRINT 10030",
+   "320 PRINT 10031",
+   "330 PRINT 10032",
+   "340 PRINT 10033",
+   "350 PRINT 10034",
+   "360 PRINT 10035",
+   "370 PRINT 10036",
+   "380 PRINT 10037",
+   "390 PRINT 10038",
+   "400 PRINT 10039",
+   "410 PRINT 10040",
+   "420 PRINT 10041",
+   "430 PRINT 10042",
+   "440 PRINT 10043",
+   "450 PRINT 10044",
+   "460 PRINT 10045",
+   "470 PRINT 10046",
+   "480 PRINT 10047",
+   "490 PRINT 10048",
+   "500 PRINT 10049",
+   "510 PRINT 10050",
+   "520 PRINT 10051",
+   "530 PRINT 10052",
+   "540 PRINT 10053",
+   "550 PRINT 10054",
+   "560 PRINT 10055",
+   "570 PRINT 10056",
+   "580 PRINT 10057",
+   "590 PRINT 10058",
+   "600 PRINT 10059",
+   "610 PRINT 10060",
+   "620 PRINT 10061",
+   "630 PRINT 10062",
+   "640 PRINT 10063",
+   "650 PRINT 10064",
+   "660 PRINT 10065",
+   "670 PRINT 10066",
+   "680 PRINT 10067",
+   "690 PRINT 10068",
+   "700 PRINT 10069",
+   "710 PRINT 10070",
+   "720 PRINT 10071",
+   "730 PRINT 10072",
+   "740 PRINT 10073",
+   "750 PRINT 10074",
+   "760 PRINT 10075",
+   "770 PRINT 10076",
+   "780 PRINT 10077",
+   "790 PRINT 10078",
+   "800 PRINT 10079",
+   "810 PRINT 10080",
+   "820 PRINT 10081",
+   "830 PRINT 10082",
+   "840 PRINT 10083",
+   "850 PRINT 10084",
+   "860 PRINT 10085",
+   "870 PRINT 10086",
+   "880 PRINT 10087",
+   "890 PRINT 10088",
+   "900 PRINT 10089",
+   "910 PRINT 10090",
+   "920 PRINT 10091",
+   "930 PRINT 10092",
+   "940 PRINT 10093",
+   "950 PRINT 10094",
+   "960 PRINT 10095",
+   "970 PRINT 10096",
+   "980 PRINT 10097",
+   "990 PRINT 10098",
+   "1000 PRINT 10099",
+   "1010 PRINT 10100",
+   "1020 PRINT 10101",
+   "1030 PRINT 10102",
+   "1040 PRINT 10103",
+   "1050 PRINT 10104",
+   "1060 PRINT 10105",
+   "1070 PRINT 10106",
+   "1080 PRINT 10107",
+   "1090 PRINT 10108",
+   "1100 PRINT 10109",
+   "1110 PRINT 10110",
+   "1120 PRINT 10111",
+   "1130 PRINT 10112",
+   "1140 PRINT 10113",
+   "1150 PRINT 10114",
+   "1160 PRINT 10115",
+   "1170 PRINT 10116",
+   "1180 PRINT 10117",
+   "1190 PRINT 10118",
+   "1200 PRINT 10119",
+   "1210 PRINT 10120",
+   "1220 PRINT 10121",
+   "1230 PRINT 10122",
+   "1240 PRINT 10123",
+   "1250 PRINT 10124",
+   "1260 PRINT 10125",
+   "1270 PRINT 10126",
+   "1280 PRINT 10127",
+   "1290 PRINT 10128",
+   "1300 PRINT 10129",
+   "1310 PRINT 10130",
+   "1320 PRINT 10131",
+   "1330 PRINT 10132",
+   "1340 PRINT 10133",
+   "1350 PRINT 10134",
+   "1360 PRINT 10135",
+   "1370 PRINT 10136",
+   "1380 PRINT 10137",
+   "1390 PRINT 10138",
+   "1400 PRINT 10139",
+   "1410 PRINT 10140",
+   "1420 PRINT 10141",
+   "1430 PRINT 10142",
+   "1440 PRINT 10143",
+   "1450 PRINT 10144",
+   "1460 PRINT 10145",
+   "1470 PRINT 10146",
+   "1480 PRINT 10147",
+   "1490 PRINT 10148",
+   "1500 PRINT 10149",
+   "1510 PRINT 10150",
+   "1520 PRINT 10151",
+   "1530 PRINT 10152",
+   "1540 PRINT 10153",
+   "1550 PRINT 10154",
+   "1560 PRINT 10155",
+   "1570 PRINT 10156",
+   "1580 PRINT 10157",
+   "1590 PRINT 10158",
+   "1600 PRINT 10159",
+   "1610 PRINT 10160",
+   "1620 PRINT 10161",
+   "1630 PRINT 10162",
+   "1640 PRINT 10163",
+   "1650 PRINT 10164",
+   "1660 PRINT 10165",
+   "1670 PRINT 10166",
+   "1680 PRINT 10167",
+   "1690 PRINT 10168",
+   "1700 PRINT 10169",
+   "1710 PRINT 10170",
+   "1720 PRINT 10171",
+   "1730 PRINT 10172",
+   "1740 PRINT 10173",
+   "1750 PRINT 10174",
+   "1760 PRINT 10175",
+   "1770 PRINT 10176",
+   "1780 PRINT 10177",
+   "1790 PRINT 10178",
+   "1800 PRINT 10179",
+   "1810 PRINT 10180",
+   "1820 PRINT 10181",
+   "1830 PRINT 10182",
+   "1840 PRINT 10183",
+   "1850 PRINT 10184",
+   "1860 PRINT 10185",
+   "1870 PRINT 10186",
+   "1880 PRINT 10187",
+   "1890 PRINT 10188",
+   "1900 PRINT 10189",
+   "1910 PRINT 10190",
+   "1920 PRINT 10191",
+   "1930 PRINT 10192",
+   "1940 PRINT 10193",
+   "1950 PRINT 10194",
+   "1960 PRINT 10195",
+   "1970 PRINT 10196",
+   "1980 PRINT 10197",
+   "1990 PRINT 10198",
+   "2000 PRINT 10199",
+   "2010 PRINT 10200",
+   "2020 PRINT 10201",
+   "2030 PRINT 10202",
+   "2040 PRINT 10203",
+   "2050 PRINT 10204",
+   "2060 PRINT 10205",
+   "2070 PRINT 10206",
+   "2080 PRINT 10207",
+   "2090 PRINT 10208",
+   "2100 PRINT 10209",
+   "2110 PRINT 10210",
+   "2120 PRINT 10211",
+   "2130 PRINT 10212",
+   "2140 PRINT 10213",
+   "2150 PRINT 10214",
+   "2160 PRINT 10215",
+   "2170 PRINT 10216",
+   "2180 PRINT 10217",
+   "2190 PRINT 10218",
+   "2200 PRINT 10219",
+   "2210 PRINT 10220",
+   "2220 PRINT 10221",
+   "2230 PRINT 10222",
+   "2240 PRINT 10223",
+   "2250 PRINT 10224",
+   "2260 PRINT 10225",
+   "2270 PRINT 10226",
+   "2280 PRINT 10227",
+   "2290 PRINT 10228",
+   "2300 PRINT 10229",
+   "2310 PRINT 10230",
+   "2320 PRINT 10231",
+   "2330 PRINT 10232",
+   "2340 PRINT 10233",
+   "2350 PRINT 10234",
+   "2360 PRINT 10235",
+   "2370 PRINT 10236",
+   "2380 PRINT 10237",
+   "2390 PRINT 10238",
+   "2400 PRINT 10239",
+   "2410 PRINT 10240",
+   "2420 PRINT 10241",
+   "2430 PRINT 10242",
+   "2440 PRINT 10243",
+   "2450 PRINT 10244",
+   "2460 PRINT 10245",
+   "2470 PRINT 10246",
+   "2480 PRINT 10247",
+   "2490 PRINT 10248",
+   "2500 PRINT 10249",
+   "2510 PRINT 10250",
+   "2520 PRINT 10251",
+   "2530 PRINT 10252",
+   "2540 PRINT 10253",
+   "2550 PRINT 10254",
+   "2560 PRINT 10255",
+   "2570 PRINT 10256",
+   "2580 PRINT 10257",
+   "2590 PRINT 10258",
+   "2600 PRINT 10259",
+   "2610 PRINT 10260",
+   "2620 PRINT 10261",
+   "2630 PRINT 10262",
+   "2640 PRINT 10263",
+   "2650 PRINT 10264",
+   "2660 PRINT 10265",
+   "2670 PRINT 10266",
+   "2680 PRINT 10267",
+   "2690 PRINT 10268",
+   "2700 PRINT 10269",
+   "2710 PRINT 10270",
+   "2720 PRINT 10271",
+   "2730 PRINT 10272",
+   "2740 PRINT 10273",
+   "2750 PRINT 10274",
+   "2760 PRINT 10275",
+   "2770 PRINT 10276",
+   "2780 PRINT 10277",
+   "2790 PRINT 10278",
+   "2800 PRINT 10279",
+   "2810 PRINT 10280",
+   "2820 PRINT 10281",
+   "2830 PRINT 10282",
+   "2840 PRINT 10283",
+   "2850 PRINT 10284",
+   "2860 PRINT 10285",
+   "2870 PRINT 10286",
+   "2880 PRINT 10287",
+   "2890 PRINT 10288",
+   "2900 PRINT 10289",
+   "2910 PRINT 10290",
+   "2920 PRINT 10291",
+   "2930 PRINT 10292",
+   "2940 PRINT 10293",
+   "2950 PRINT 10294",
+   "2960 PRINT 10295",
+   "2970 PRINT 10296",
+   "2980 PRINT 10297",
+   "2990 PRINT 10298",
+   "3000 PRINT 10299",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 300 program lines, MEM FULL",
+  "reinit": true
+ },
+ {
+  "id": "G266",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "20 PRINT \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "30 PRINT 1",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 lines of 127-ish characters (TOO LONG)"
+ },
+ {
+  "id": "G267",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 a long expression, TOO LONG"
+ },
+ {
+  "id": "G268",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT",
+   "PRINT ;",
+   "PRINT ,",
+   "PRINT 1;;2",
+   "PRINT )",
+   "PRINT (",
+   "10",
+   "LIST",
+   "  ",
+   "PRINT \"A",
+   "PRINT \"A\"\"",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 syntax errors of PRINT"
+ },
+ {
+  "id": "G269",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "FOR",
+   "NEXT",
+   "IF",
+   "THEN",
+   "GOTO",
+   "GOSUB",
+   "DIM",
+   "INPUT",
+   "LET",
+   "END",
+   "RETURN",
+   "REM",
+   "STEP",
+   "TO",
+   "AT",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 2 every statement keyword alone"
+ },
+ {
+  "id": "G301",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "0 PRINT 1",
+   "32767 PRINT 2",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_NUMBERS 0 and 32767"
+ },
+ {
+  "id": "G302",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "32768 PRINT 3",
+   "65535 PRINT 4",
+   "-1 PRINT 5",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_NUMBERS above 32767"
+ },
+ {
+  "id": "G303",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "10",
+   "LIST",
+   "20",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 a line number alone deletes the line"
+ },
+ {
+  "id": "G304",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1: PRINT 2",
+   "10 PRINT 1: PRINT 2",
+   "RUN",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 statements separated by a colon"
+ },
+ {
+  "id": "G3050",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "TAB 5: PRINT \"X\"",
+   "PRINT 1"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 VARIABLE_TAB_STOPS TAB 5"
+ },
+ {
+  "id": "G3051",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "TAB 10: PRINT \"X\"",
+   "PRINT 1"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 VARIABLE_TAB_STOPS TAB 10"
+ },
+ {
+  "id": "G3052",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "TAB 20: PRINT \"X\"",
+   "PRINT 1"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 VARIABLE_TAB_STOPS TAB 20"
+ },
+ {
+  "id": "G3053",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "TAB 39: PRINT \"X\"",
+   "PRINT 1"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 VARIABLE_TAB_STOPS TAB 39"
+ },
+ {
+  "id": "G3054",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "TAB 40: PRINT \"X\"",
+   "PRINT 1"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 VARIABLE_TAB_STOPS TAB 40"
+ },
+ {
+  "id": "G3055",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "TAB 41: PRINT \"X\"",
+   "PRINT 1"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 VARIABLE_TAB_STOPS TAB 41"
+ },
+ {
+  "id": "G3056",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "TAB 80: PRINT \"X\"",
+   "PRINT 1"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 VARIABLE_TAB_STOPS TAB 80"
+ },
+ {
+  "id": "G3057",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "TAB 255: PRINT \"X\"",
+   "PRINT 1"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 VARIABLE_TAB_STOPS TAB 255"
+ },
+ {
+  "id": "G3058",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "TAB 256: PRINT \"X\"",
+   "PRINT 1"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 VARIABLE_TAB_STOPS TAB 256"
+ },
+ {
+  "id": "G3059",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "TAB 0: PRINT \"X\"",
+   "PRINT 1"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 VARIABLE_TAB_STOPS TAB 0"
+ },
+ {
+  "id": "G306",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "A=5",
+   "TAB A: PRINT \"X\"",
+   "TAB A*2: PRINT \"Y\"",
+   "TAB 5: PRINT 1; TAB 10: PRINT 2",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 TAB with an expression"
+ },
+ {
+  "id": "G307",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1,2,3",
+   "PRINT 1;2;3",
+   "PRINT \"A\",\"B\"",
+   "PRINT 1,",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 comma and semicolon in PRINT (tab stops)"
+ },
+ {
+  "id": "G3080",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS line of 100 characters"
+ },
+ {
+  "id": "G3081",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS line of 126 characters"
+ },
+ {
+  "id": "G3082",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS line of 127 characters"
+ },
+ {
+  "id": "G3083",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS line of 128 characters"
+ },
+ {
+  "id": "G3084",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS line of 129 characters"
+ },
+ {
+  "id": "G3085",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS line of 150 characters"
+ },
+ {
+  "id": "G3086",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS line of 200 characters"
+ },
+ {
+  "id": "G3087",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\"",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS line of 255 characters"
+ },
+ {
+  "id": "G3090",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 REM YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+   "20 PRINT 1",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS REM of 126 characters"
+ },
+ {
+  "id": "G3091",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 REM YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+   "20 PRINT 1",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS REM of 127 characters"
+ },
+ {
+  "id": "G3092",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 REM YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+   "20 PRINT 1",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS REM of 128 characters"
+ },
+ {
+  "id": "G3093",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 REM YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+   "20 PRINT 1",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 LINE_MAX_CHARS REM of 160 characters"
+ },
+ {
+  "id": "G310",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 5/2",
+   "PRINT 2.5",
+   "A=1.5",
+   "PRINT A",
+   "PRINT 7/2*2",
+   "PRINT 1E3",
+   "PRINT .5",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 MIXED_NUMERIC_MODES, integers only"
+ },
+ {
+  "id": "G311",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT 1<2<3",
+   "PRINT 3>2>1",
+   "IF 1<2<3 THEN PRINT \"Y\"",
+   "IF 1<2 AND 2<3 THEN PRINT \"Z\"",
+   "IF 3>2>1 THEN PRINT \"W\"",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_COMPOUND"
+ },
+ {
+  "id": "G3120",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF 1=<2 THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED 1=<2"
+ },
+ {
+  "id": "G3121",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF 1=>0 THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED 1=>0"
+ },
+ {
+  "id": "G3122",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF 1<>2 THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED 1<>2"
+ },
+ {
+  "id": "G3123",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF 1#2 THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED 1#2"
+ },
+ {
+  "id": "G3124",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF 1><2 THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED 1><2"
+ },
+ {
+  "id": "G3125",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF 2>=1 THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED 2>=1"
+ },
+ {
+  "id": "G3126",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF 2<=3 THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED 2<=3"
+ },
+ {
+  "id": "G3127",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF 2==2 THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED 2==2"
+ },
+ {
+  "id": "G3128",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF 1=2 THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED 1=2"
+ },
+ {
+  "id": "G3129",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF (1<2)+(2<3) THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED (1<2)+(2<3)"
+ },
+ {
+  "id": "G31210",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "IF (1<2)*5 THEN PRINT \"YES\"",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 RELATIONAL_REVERSED (1<2)*5"
+ },
+ {
+  "id": "G313",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "L=3",
+   "10 FOR I=1 TO L",
+   "20 L=1",
+   "30 PRINT I",
+   "40 NEXT I",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 FOR_LIMIT_EVALUATED limit changed in the loop"
+ },
+ {
+  "id": "G314",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 3",
+   "20 I=I+1",
+   "30 PRINT I",
+   "40 NEXT I",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 loop variable changed inside the loop"
+ },
+ {
+  "id": "G315",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 S=2",
+   "20 FOR I=1 TO 7 STEP S",
+   "30 S=1",
+   "40 PRINT I",
+   "50 NEXT I",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 STEP changed inside the loop"
+ },
+ {
+  "id": "G316",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 3",
+   "20 NEXT I",
+   "30 PRINT I",
+   "40 FOR J=5 TO 1",
+   "50 NEXT J",
+   "60 PRINT J",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 FOR_VALUE_AFTER_LOOP, also a loop that does not start"
+ },
+ {
+  "id": "G317",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 10",
+   "20 IF I=3 THEN GOTO 50",
+   "30 NEXT I",
+   "40 GOTO 60",
+   "50 PRINT I",
+   "60 END",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 variable after a jump out of the loop"
+ },
+ {
+  "id": "G318",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 FOR J=1 TO 2",
+   "30 PRINT I;J",
+   "40 NEXT I,J",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 FOR_NESTING_CHECK NEXT I,J"
+ },
+ {
+  "id": "G319",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 FOR J=1 TO 2",
+   "30 PRINT I;J",
+   "40 NEXT J,I",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 FOR_NESTING_CHECK NEXT J,I"
+ },
+ {
+  "id": "G320",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 FOR J=1 TO 2",
+   "30 NEXT I",
+   "40 NEXT J",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 FOR_NESTING_CHECK wrong order"
+ },
+ {
+  "id": "G321",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 3",
+   "20 PRINT I",
+   "30 FOR I=5 TO 6",
+   "40 PRINT I",
+   "50 NEXT I",
+   "60 NEXT I",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 FOR_REENTRY same variable inside its loop"
+ },
+ {
+  "id": "G322",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 N=0",
+   "20 FOR I=1 TO 3",
+   "30 N=N+1",
+   "40 IF N<5 THEN GOTO 20",
+   "50 PRINT I;N",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 FOR_REENTRY jump back to the FOR line"
+ },
+ {
+  "id": "G323",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 3",
+   "20 GOTO 40",
+   "30 NEXT I",
+   "40 PRINT I",
+   "50 GOTO 30",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 FOR_REENTRY jump out and into the NEXT",
+  "reinit": true
+ },
+ {
+  "id": "G3240",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 N=3",
+   "20 GOSUB 100",
+   "30 END",
+   "100 N=N-1",
+   "110 IF N>0 THEN GOSUB 100",
+   "120 PRINT N",
+   "130 RETURN",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 GOSUB_RECURSION depth 3"
+ },
+ {
+  "id": "G3241",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 N=7",
+   "20 GOSUB 100",
+   "30 END",
+   "100 N=N-1",
+   "110 IF N>0 THEN GOSUB 100",
+   "120 PRINT N",
+   "130 RETURN",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 GOSUB_RECURSION depth 7"
+ },
+ {
+  "id": "G3242",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 N=8",
+   "20 GOSUB 100",
+   "30 END",
+   "100 N=N-1",
+   "110 IF N>0 THEN GOSUB 100",
+   "120 PRINT N",
+   "130 RETURN",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 GOSUB_RECURSION depth 8",
+  "reinit": true
+ },
+ {
+  "id": "G3243",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 N=9",
+   "20 GOSUB 100",
+   "30 END",
+   "100 N=N-1",
+   "110 IF N>0 THEN GOSUB 100",
+   "120 PRINT N",
+   "130 RETURN",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 GOSUB_RECURSION depth 9",
+  "reinit": true
+ },
+ {
+  "id": "G325",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT +5",
+   "A=+3",
+   "PRINT A",
+   "PRINT -(-5)",
+   "PRINT - -5",
+   "PRINT 5--5",
+   "PRINT 5+-5",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 unary plus and minus (mandatory check)"
+ },
+ {
+  "id": "G326",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(10)",
+   "A$=\"HELLO\"",
+   "PRINT A$(1,1)",
+   "PRINT A$(2)",
+   "PRINT A$(1)(1)",
+   "PRINT A$(5,5)",
+   "PRINT A$(1,1)+A$(2,2)",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 strings as arrays of characters"
+ },
+ {
+  "id": "G327",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(10),B$(10)",
+   "A$=\"AB\"",
+   "B$=\"CD\"",
+   "PRINT A$+B$",
+   "A$=A$+B$",
+   "IF A$=B$ THEN PRINT \"EQ\"",
+   "IF A$<B$ THEN PRINT \"LT\"",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 string concatenation and comparison"
+ },
+ {
+  "id": "G328",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=1",
+   "20 IF A=1 THEN PRINT \"A\": PRINT \"B\"",
+   "30 IF A=2 THEN PRINT \"C\": PRINT \"D\"",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 IF...THEN with several statements"
+ },
+ {
+  "id": "G329",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF 1 THEN PRINT \"T\"",
+   "20 IF 0 THEN PRINT \"F\"",
+   "30 IF 5 THEN PRINT \"N\"",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 IF with a number as condition"
+ },
+ {
+  "id": "G330",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=3",
+   "20 ON A GOTO 100,200",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 ON...GOTO (not in the dialect?)"
+ },
+ {
+  "id": "G331",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 GOTO 10+20",
+   "20 PRINT 1",
+   "30 PRINT 2",
+   "RUN",
+   "10 A=20",
+   "15 GOTO A",
+   "RUN",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 3 computed GOTO"
+ },
+ {
+  "id": "G4C00",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=0 TO 7",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 0..7 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C01",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=8 TO 15",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 8..15 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C02",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=16 TO 23",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 16..23 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C03",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=24 TO 31",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 24..31 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C04",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=32 TO 39",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 32..39 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C05",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=40 TO 47",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 40..47 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C06",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=48 TO 55",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 48..55 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C07",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=56 TO 63",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 56..63 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C08",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=64 TO 71",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 64..71 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C09",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=72 TO 79",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 72..79 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C10",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=80 TO 87",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 80..87 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C11",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=88 TO 95",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 88..95 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C12",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=96 TO 103",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 96..103 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C13",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=104 TO 111",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 104..111 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C14",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=112 TO 119",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 112..119 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C15",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=120 TO 127",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 120..127 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C16",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=128 TO 135",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 128..135 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C17",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=136 TO 143",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 136..143 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C18",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=144 TO 151",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 144..151 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C19",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=152 TO 159",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 152..159 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C20",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=160 TO 167",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 160..167 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C21",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=168 TO 175",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 168..175 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C22",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=176 TO 183",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 176..183 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C23",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=184 TO 191",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 184..191 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C24",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=192 TO 199",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 192..199 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C25",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=200 TO 207",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 200..207 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C26",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=208 TO 215",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 208..215 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C27",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=216 TO 223",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 216..223 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C28",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=224 TO 231",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 224..231 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C29",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=232 TO 239",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 232..239 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C30",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=240 TO 247",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 240..247 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4C31",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=248 TO 255",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 PRINT C;\"=\";",
+   "40 IF PEEK(-12270)>127 THEN GOTO 40",
+   "50 POKE -12270,C",
+   "60 PRINT",
+   "70 NEXT C",
+   "80 END",
+   "RUN",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 display codes 248..255 written to the port",
+  "reinit": true
+ },
+ {
+  "id": "G4K01",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"A\"",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token \""
+ },
+ {
+  "id": "G4K02",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF A#B THEN 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token #"
+ },
+ {
+  "id": "G4K03",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A$=\"X\"",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token $"
+ },
+ {
+  "id": "G4K04",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=(1)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token ("
+ },
+ {
+  "id": "G4K05",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=(1)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token )"
+ },
+ {
+  "id": "G4K06",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=1*2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token *"
+ },
+ {
+  "id": "G4K07",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=1+2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token +"
+ },
+ {
+  "id": "G4K08",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1,2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token ,"
+ },
+ {
+  "id": "G4K09",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=1-2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token -"
+ },
+ {
+  "id": "G4K10",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=1/2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token /"
+ },
+ {
+  "id": "G4K11",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=1: B=2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token :"
+ },
+ {
+  "id": "G4K12",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1;2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token ;"
+ },
+ {
+  "id": "G4K13",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF A<B THEN 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token <"
+ },
+ {
+  "id": "G4K14",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF A<=B THEN 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token <="
+ },
+ {
+  "id": "G4K15",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF A<>B THEN 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token <>"
+ },
+ {
+  "id": "G4K16",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=1",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token ="
+ },
+ {
+  "id": "G4K17",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF A>B THEN 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token >"
+ },
+ {
+  "id": "G4K18",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF A>=B THEN 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token >="
+ },
+ {
+  "id": "G4K19",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=ABS(5)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token ABS"
+ },
+ {
+  "id": "G4K20",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF A=1 AND B=2 THEN 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token AND"
+ },
+ {
+  "id": "G4K21",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 HLIN 1,2 AT 3",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token AT"
+ },
+ {
+  "id": "G4K22",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 AUTO 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token AUTO",
+  "reinit": true
+ },
+ {
+  "id": "G4K23",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 CALL 64",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token CALL",
+  "reinit": true
+ },
+ {
+  "id": "G4K24",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 CLR",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token CLR"
+ },
+ {
+  "id": "G4K25",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=COLOR",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token COLOR"
+ },
+ {
+  "id": "G4K26",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 COLOR=5",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token COLOR="
+ },
+ {
+  "id": "G4K27",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 DEL 1,2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token DEL"
+ },
+ {
+  "id": "G4K28",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 DIM A(5)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token DIM"
+ },
+ {
+  "id": "G4K29",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 END",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token END"
+ },
+ {
+  "id": "G4K30",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token FOR"
+ },
+ {
+  "id": "G4K31",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 GOSUB 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token GOSUB"
+ },
+ {
+  "id": "G4K32",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 GOTO 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token GOTO"
+ },
+ {
+  "id": "G4K33",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=HIMEM",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token HIMEM"
+ },
+ {
+  "id": "G4K34",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 HIMEM=4000",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token HIMEM=",
+  "reinit": true
+ },
+ {
+  "id": "G4K35",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 HLIN 1,2 AT 3",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token HLIN"
+ },
+ {
+  "id": "G4K36",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF A=1 THEN 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token IF"
+ },
+ {
+  "id": "G4K37",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=INP(5)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token INP"
+ },
+ {
+  "id": "G4K38",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 INPUT A",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token INPUT"
+ },
+ {
+  "id": "G4K39",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 INPX",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token INPX"
+ },
+ {
+  "id": "G4K40",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=LEN(A$)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token LEN("
+ },
+ {
+  "id": "G4K41",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 LET A=1",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token LET"
+ },
+ {
+  "id": "G4K42",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 LIST",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token LIST"
+ },
+ {
+  "id": "G4K43",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=LOMEM",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token LOMEM"
+ },
+ {
+  "id": "G4K44",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 LOMEM=1000",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token LOMEM=",
+  "reinit": true
+ },
+ {
+  "id": "G4K45",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=5 MOD 2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token MOD"
+ },
+ {
+  "id": "G4K46",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 NEXT I",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token NEXT"
+ },
+ {
+  "id": "G4K47",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF NOT A THEN 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token NOT"
+ },
+ {
+  "id": "G4K48",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 OFF",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token OFF",
+  "reinit": true
+ },
+ {
+  "id": "G4K49",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF A=1 OR B=2 THEN 10",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token OR"
+ },
+ {
+  "id": "G4K50",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 OUT 5 TO 4",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token OUT"
+ },
+ {
+  "id": "G4K51",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=PEEK(4)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token PEEK"
+ },
+ {
+  "id": "G4K52",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PLOT 1,2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token PLOT"
+ },
+ {
+  "id": "G4K53",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 POKE 4,1",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token POKE"
+ },
+ {
+  "id": "G4K54",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token PRINT"
+ },
+ {
+  "id": "G4K55",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 REM X",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token REM"
+ },
+ {
+  "id": "G4K56",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 RETURN",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token RETURN"
+ },
+ {
+  "id": "G4K57",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=RND(5)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token RND"
+ },
+ {
+  "id": "G4K58",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=RNDX(5)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token RNDX"
+ },
+ {
+  "id": "G4K59",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 RUN",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token RUN"
+ },
+ {
+  "id": "G4K60",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 SCR",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token SCR"
+ },
+ {
+  "id": "G4K61",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=SGN(5)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token SGN"
+ },
+ {
+  "id": "G4K62",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=SGN(5)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token SIGN"
+ },
+ {
+  "id": "G4K63",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 5 STEP 2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token STEP"
+ },
+ {
+  "id": "G4K64",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 TAB 5",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token TAB"
+ },
+ {
+  "id": "G4K65",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF A=1 THEN A=2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token THEN"
+ },
+ {
+  "id": "G4K66",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token TO"
+ },
+ {
+  "id": "G4K67",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=USR(0)",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token USR",
+  "reinit": true
+ },
+ {
+  "id": "G4K68",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 VLIN 1,2 AT 3",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token VLIN"
+ },
+ {
+  "id": "G4K69",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 VTAB 5",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token VTAB"
+ },
+ {
+  "id": "G4K70",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=2^3",
+   "LIST",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+11",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 keyword/token ^"
+ },
+ {
+  "id": "G4P01",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers baseline"
+ },
+ {
+  "id": "G4P02",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers after a program line"
+ },
+ {
+  "id": "G4P03",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(10)",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers after DIM A(10)"
+ },
+ {
+  "id": "G4P04",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "A=5",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers after A=5"
+ },
+ {
+  "id": "G4P05",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM B$(10)",
+   "B$=\"ABC\"",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers after DIM A$(10) and a value"
+ },
+ {
+  "id": "G4P06",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(10)",
+   "DIM B$(5)",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers after DIM of an array and a string"
+ },
+ {
+  "id": "G4P07",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=1",
+   "20 B=2",
+   "RUN",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers after two programs lines and two variables"
+ },
+ {
+  "id": "G4P08",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "A=5",
+   "CLR",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers after CLR"
+ },
+ {
+  "id": "G4P09",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "SCR",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers after SCR"
+ },
+ {
+  "id": "G4P10",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 2",
+   "20 FOR J=1 TO 2",
+   "30 GOSUB 100",
+   "40 NEXT J",
+   "50 NEXT I",
+   "60 END",
+   "100 GOSUB 200",
+   "110 RETURN",
+   "200 GOSUB 9100",
+   "210 RETURN",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 RETURN",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers inside two FORs and three GOSUBs"
+ },
+ {
+  "id": "G4P11",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "LOMEM=1000",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers after LOMEM=1000",
+  "reinit": true
+ },
+ {
+  "id": "G4P12",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "HIMEM=3000",
+   "9100 PRINT \"LOMEM=\";PEEK(74)+256*PEEK(75);\" HIMEM=\";PEEK(76)+256*PEEK(77)",
+   "9110 PRINT \"PP=\";PEEK(202)+256*PEEK(203);\" PV=\";PEEK(204)+256*PEEK(205)",
+   "9120 PRINT \"FOR=\";PEEK(251);\" GOSUB=\";PEEK(252)",
+   "9130 PRINT \"RND=\";PEEK(78)+256*PEEK(79)",
+   "9140 PRINT \"LINE=\";PEEK(220)+256*PEEK(221);\" VERB=\";PEEK(224)+256*PEEK(225)",
+   "9150 END",
+   "GOTO 9100"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 pointers after HIMEM=3000",
+  "reinit": true
+ },
+ {
+  "id": "G4V01",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "A=5",
+   "9000 Z=PEEK(204)+256*PEEK(205)-1",
+   "9010 FOR Y=PEEK(74)+256*PEEK(75) TO Z",
+   "9020 PRINT PEEK(Y);\" \";",
+   "9030 NEXT Y",
+   "9040 PRINT",
+   "9050 END",
+   "GOTO 9000"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 variable layout numeric variable A=5"
+ },
+ {
+  "id": "G4V02",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "A=5",
+   "AB=-3",
+   "9000 Z=PEEK(204)+256*PEEK(205)-1",
+   "9010 FOR Y=PEEK(74)+256*PEEK(75) TO Z",
+   "9020 PRINT PEEK(Y);\" \";",
+   "9030 NEXT Y",
+   "9040 PRINT",
+   "9050 END",
+   "GOTO 9000"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 variable layout numeric variables A=5, AB=-3"
+ },
+ {
+  "id": "G4V03",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(3)",
+   "A(1)=7",
+   "9000 Z=PEEK(204)+256*PEEK(205)-1",
+   "9010 FOR Y=PEEK(74)+256*PEEK(75) TO Z",
+   "9020 PRINT PEEK(Y);\" \";",
+   "9030 NEXT Y",
+   "9040 PRINT",
+   "9050 END",
+   "GOTO 9000"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 variable layout numeric array DIM A(3)"
+ },
+ {
+  "id": "G4V04",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(5)",
+   "A$=\"ABC\"",
+   "9000 Z=PEEK(204)+256*PEEK(205)-1",
+   "9010 FOR Y=PEEK(74)+256*PEEK(75) TO Z",
+   "9020 PRINT PEEK(Y);\" \";",
+   "9030 NEXT Y",
+   "9040 PRINT",
+   "9050 END",
+   "GOTO 9000"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 variable layout string DIM A$(5) = ABC"
+ },
+ {
+  "id": "G4V05",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A(2)",
+   "DIM B$(4)",
+   "B$=\"XY\"",
+   "A(2)=9",
+   "9000 Z=PEEK(204)+256*PEEK(205)-1",
+   "9010 FOR Y=PEEK(74)+256*PEEK(75) TO Z",
+   "9020 PRINT PEEK(Y);\" \";",
+   "9030 NEXT Y",
+   "9040 PRINT",
+   "9050 END",
+   "GOTO 9000"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 variable layout numeric array and string"
+ },
+ {
+  "id": "G4V06",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR I=1 TO 3",
+   "20 GOSUB 9000",
+   "30 NEXT I",
+   "40 END",
+   "9000 Z=PEEK(204)+256*PEEK(205)-1",
+   "9010 FOR Y=PEEK(74)+256*PEEK(75) TO Z",
+   "9020 PRINT PEEK(Y);\" \";",
+   "9030 NEXT Y",
+   "9040 PRINT",
+   "9050 END",
+   "9050 RETURN",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 variable layout FOR variable inside the loop"
+ },
+ {
+  "id": "G4V07",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "A=32767",
+   "B=-32767",
+   "9000 Z=PEEK(204)+256*PEEK(205)-1",
+   "9010 FOR Y=PEEK(74)+256*PEEK(75) TO Z",
+   "9020 PRINT PEEK(Y);\" \";",
+   "9030 NEXT Y",
+   "9040 PRINT",
+   "9050 END",
+   "GOTO 9000"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 variable layout A=32767 and A=-32767"
+ },
+ {
+  "id": "G4L01",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+23",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 program layout 10 PRINT 1"
+ },
+ {
+  "id": "G4L02",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT \"HI\"",
+   "20 A=5",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+23",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 program layout two lines"
+ },
+ {
+  "id": "G4L03",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "300 PRINT 1",
+   "10 A=5",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+23",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 program layout a line number above 255"
+ },
+ {
+  "id": "G4L04",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 REM ABC",
+   "9200 FOR Y=PEEK(202)+256*PEEK(203) TO PEEK(202)+256*PEEK(203)+23",
+   "9210 PRINT PEEK(Y);\" \";",
+   "9220 NEXT Y",
+   "9230 PRINT",
+   "9240 END",
+   "GOTO 9200"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 program layout REM"
+ },
+ {
+  "id": "G4W01",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "CALL -256",
+   "E000",
+   "FF00",
+   "E2B3R",
+   "LIST",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 WozMon examine a location",
+  "reinit": true
+ },
+ {
+  "id": "G4W02",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "CALL -256",
+   "FF00.FF0F",
+   "E2B3R",
+   "LIST",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 WozMon range from an address",
+  "reinit": true
+ },
+ {
+  "id": "G4W03",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "CALL -256",
+   "E000",
+   ".E00F",
+   "E2B3R",
+   "LIST",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 WozMon show up to an address",
+  "reinit": true
+ },
+ {
+  "id": "G4W04",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "CALL -256",
+   "300: 12 34 56",
+   "300.302",
+   "E2B3R",
+   "LIST",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 WozMon store bytes and examine",
+  "reinit": true
+ },
+ {
+  "id": "G4W05",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "CALL -256",
+   "E2B3R",
+   "E2B3R",
+   "LIST",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 WozMon run a routine",
+  "reinit": true
+ },
+ {
+  "id": "G4W06",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "CALL -256",
+   "XYZ",
+   "G",
+   "E000.F",
+   "E2B3R",
+   "LIST",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 WozMon a line of bad characters",
+  "reinit": true
+ },
+ {
+  "id": "G4W07",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "CALL -256",
+   "12345",
+   "0300",
+   "E2B3R",
+   "LIST",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 WozMon an address with 5 digits",
+  "reinit": true
+ },
+ {
+  "id": "G4W08",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "CALL -256",
+   "10.8",
+   "E2B3R",
+   "LIST",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 WozMon lower address first range",
+  "reinit": true
+ },
+ {
+  "id": "G4W09",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 1",
+   "CALL -256",
+   "C100R",
+   "E2B3R",
+   "LIST",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 WozMon ACI entry without a tape",
+  "reinit": true
+ },
+ {
+  "id": "G4X01",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT PEEK(-12272)",
+   "PRINT PEEK(-12271)",
+   "PRINT PEEK(-12270)",
+   "PRINT PEEK(-12269)"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 the four PIA ports (D010..D013)"
+ },
+ {
+  "id": "G4X02",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF PEEK(-12271)<128 THEN GOTO 10",
+   "20 PRINT PEEK(-12272)",
+   "RUN",
+   "A",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 key code of A (keyboard port)",
+  "reinit": true
+ },
+ {
+  "id": "G4X03",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF PEEK(-12271)<128 THEN GOTO 10",
+   "20 PRINT PEEK(-12272)",
+   "30 GOTO 10",
+   "RUN",
+   "A",
+   "1",
+   "@",
+   " "
+  ],
+  "observe": true,
+  "source": "gaps: area 4 key codes of A, 1, @ and a space",
+  "reinit": true
+ },
+ {
+  "id": "G4X04",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "PRINT \"A!#$%&'()*+,-./\"",
+   "PRINT \"[]\\^_@`{|}~\"",
+   "PRINT 7",
+   "LIST"
+  ],
+  "observe": true,
+  "source": "gaps: area 4 printable characters in a string"
+ },
+ {
+  "id": "G501",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 5",
+   "20 END",
+   "CALL -256",
+   "E2B3R",
+   "LIST",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 REENTER_BASIC after CALL -256",
+  "reinit": true
+ },
+ {
+  "id": "G502",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 PRINT 5",
+   "CALL -256",
+   "E000R",
+   "LIST",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 re-enter at E000R (the program is lost?)",
+  "reinit": true
+ },
+ {
+  "id": "G503",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "CALL -256",
+   "FF00.FF0F",
+   "E2B3R",
+   "PRINT 7"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 CALL_MONITOR",
+  "reinit": true
+ },
+ {
+  "id": "G504",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "DIM A$(10),B$(20)",
+   "A$=\"WORLD\"",
+   "B$=\"HELLO \"",
+   "B$(LEN(B$)+1)=A$",
+   "PRINT B$",
+   "PRINT LEN(B$)"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 CONCAT_STRINGS"
+ },
+ {
+  "id": "G505",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=5",
+   "20 END",
+   "30 PRINT A",
+   "40 END",
+   "RUN",
+   "GOTO 30",
+   "PRINT A"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 CONTINUE after END with GOTO"
+ },
+ {
+  "id": "G506",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 A=5",
+   "20 PRINT A",
+   "30 END",
+   "RUN",
+   "GOTO 20",
+   "PRINT A"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 CONTINUE variables kept after the program ended"
+ },
+ {
+  "id": "G507",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 K=0",
+   "20 IF PEEK(-12271)>127 THEN K=PEEK(-12272)",
+   "30 PRINT K",
+   "40 END",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 READ_KEY, no key waiting"
+ },
+ {
+  "id": "G508",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF PEEK(-12271)<128 THEN GOTO 10",
+   "20 K=PEEK(-12272)",
+   "30 PRINT K",
+   "40 END",
+   "RUN",
+   "A"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 READ_KEY, key A",
+  "reinit": true
+ },
+ {
+  "id": "G509",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 IF PEEK(-12270)>127 THEN GOTO 10",
+   "20 POKE -12270,193",
+   "30 PRINT",
+   "40 END",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 PRINT_CODE 193",
+  "reinit": true
+ },
+ {
+  "id": "G510",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "10 FOR C=193 TO 200",
+   "20 IF PEEK(-12270)>127 THEN GOTO 20",
+   "30 POKE -12270,C",
+   "40 NEXT C",
+   "50 PRINT",
+   "60 END",
+   "RUN"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 PRINT_CODE 193..200",
+  "reinit": true
+ },
+ {
+  "id": "G511",
+  "machines": [
+   "C",
+   "D",
+   "H",
+   "N"
+  ],
+  "lines": [
+   "4A.4B",
+   "800.80F"
+  ],
+  "observe": true,
+  "source": "gaps: area 5 program pointers and area as the SAVE_PROGRAM step reads them (monitor)",
+  "reinit": true
+ }
 ]

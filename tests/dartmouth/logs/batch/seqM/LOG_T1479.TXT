@@ -1,0 +1,12 @@
+OLD T1479
+RUN
+
+
+T1479   13:11   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   2 SECS.
+

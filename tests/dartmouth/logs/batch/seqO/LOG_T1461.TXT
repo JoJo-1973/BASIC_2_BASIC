@@ -1,0 +1,12 @@
+OLD T1461
+LIST
+
+
+T1461   15:11   DEC 31, 2026
+
+10 IF 1 = 1                                                                  THE
+N 30
+20 PRINT 0
+30 PRINT 1
+40 END
+

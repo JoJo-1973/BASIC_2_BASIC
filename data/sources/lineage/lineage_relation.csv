@@ -42,3 +42,5 @@ CARD_BASIC;DARTMOUTH_TELEBASIC_REV_1;SAME_HARDWARE;UNVERIFIED;Same machine (GE-2
 RC_BASIC;RCA_BASIC3;SAME_HARDWARE;VERIFIED;"Both are present on the Elf2K, Pico/Elf, SBC1802 and Membership Card boards (ROM banners read in the Emma 02 folder; a Tiny BASIC is on the same boards, no new node)."
 CASIO_PB_1000_PB_2000C_BASIC;CASIO_FX_850P_FX_880P_VX_4_BASIC;COMPATIBLE;UNVERIFIED;"Same family ""JIS Standard BASIC by Casio"" per casioutil; direction of derivation not known."
 CASIO_FX_700P_PB_100_BASIC;CASIO_FX_730P_BASIC;COMPATIBLE;UNVERIFIED;Programs written for the PB-100 family can basically be used on the FX-730P (FX-730P manual, section 4-8, summary only).
+DARTMOUTH_BASIC_6TH_EDITION;ICL_2903_NSP_BASIC;INFLUENCE;UNVERIFIED;The preface of the user guide names the Dartmouth BASIC specification, 6th edition (1973), among the documents the definition relied on.
+MINIMAL_BASIC_ECMA_55_ANSI_X3_60_ISO_6373;ICL_2903_NSP_BASIC;INFLUENCE;UNVERIFIED;"An ICL summary says the language is based on ANSI minimal BASIC extended by the NCC specification; conformity not stated."

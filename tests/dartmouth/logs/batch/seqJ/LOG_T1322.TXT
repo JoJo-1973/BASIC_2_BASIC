@@ -1,0 +1,12 @@
+OLD T1322
+RUN
+
+
+T1322   01:18   DEC 31, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

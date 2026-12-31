@@ -1,0 +1,12 @@
+OLD T1286
+RUN
+
+
+T1286   00:53   DEC 31, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

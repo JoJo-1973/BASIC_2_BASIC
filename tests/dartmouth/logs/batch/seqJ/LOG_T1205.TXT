@@ -1,0 +1,12 @@
+OLD T1205
+RUN
+
+
+T1205   03:34   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

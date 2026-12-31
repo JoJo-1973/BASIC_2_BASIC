@@ -1,0 +1,12 @@
+OLD T1450
+RUN
+
+
+T1450   13:03   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

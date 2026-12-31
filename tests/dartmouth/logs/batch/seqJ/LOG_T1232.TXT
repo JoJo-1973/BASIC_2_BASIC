@@ -1,0 +1,12 @@
+OLD T1232
+RUN
+
+
+T1232   04:00   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

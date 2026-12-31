@@ -6,8 +6,8 @@
 <title>COLOR · BASIC 2 BASIC</title>
 <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../static/favicon.ico" sizes="any">
-<link rel="stylesheet" href="../static/style.css?v=1798672471">
-<script src="../static/theme.js?v=1798672471"></script>
+<link rel="stylesheet" href="../static/style.css?v=1798733532">
+<script src="../static/theme.js?v=1798733532"></script>
 </head>
 <body data-root="../">
 <header class="topbar">
@@ -41,7 +41,7 @@
 
 <p class="breadcrumbs"><a href="../dialects/APPLE1_BASIC_D.html#entries">Apple I BASIC D</a> ›</p>
 <h1><span class="entry-name">COLOR</span> <span class="category">Function</span> <span class="tag unimpl">not implemented</span></h1>
-<p class="note unimpl-note">The interpreter recognizes this keyword (it has a token) but the command is not implemented: what happens when it is used is described below.</p><div class="subtitle md"><p>COLOR without an argument (token $3C) as a function: the program crashes.</p></div>
+<p class="note unimpl-note">The interpreter recognizes this keyword (it has a token) but the command is not implemented: what happens when it is used is described below.</p><div class="subtitle md"><p>COLOR without an argument (token $3C) as a function: it returns 0 (tested on the emulator); with other contents of memory it can give RANGE ERR.</p></div>
 <dl class="facts">
 <dt>Usage</dt><dd>Direct mode and programs <small>— typed without a line number or in a program line</small></dd>  <dt>Layer</dt><dd>Apple I BASIC D</dd>
   <dt>Dialects</dt><dd><a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a></dd>
@@ -57,7 +57,7 @@
   </tr>
   <tr class="here">
     <td><b>Apple I BASIC D</b><br><small>this page</small></td>
-    <td>The program crashes instead of giving a garbage value.</td>
+    <td>It returns 0 (on POM1 with the default RAM) instead of a garbage value; a RANGE ERR is possible.</td>
     <td><span class="fam"><a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a></span></td>
   </tr>
   <tr>
@@ -86,7 +86,7 @@
 
 <h2>Effect</h2>
   <div class="action">
-    <p><span class="action-code">SYS_NO_EFFECT</span> Token accepted with no effect, or rejected <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><small>— The program crashes</small></p>
+    <p><span class="action-code">SYS_NO_EFFECT</span> Token accepted with no effect, or rejected <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span><small>— It returns 0 (POM1, default RAM); RANGE ERR is possible</small></p>
   </div>
 
 <h2>Keywords</h2>
@@ -101,17 +101,24 @@
 
 
 <h2>Errors</h2>
-<p class="note"><span class="tag warning">errors not recorded</span></p>
+<table class="entry-errors">
+  <thead><tr><th class="c-code">Code</th><th class="c-msg">Error message</th><th>When</th></tr></thead>
+  <tbody>
+  <tr><td>—</td>
+      <td><code>RANGE</code></td>
+      <td>With some contents of memory the function gives RANGE ERR (read from the code, not seen in the POM1 run, which printed 0). <span class="evm" data-ev="I" role="button" tabindex="0" aria-label="Inferred: what this means">I</span> <span class="tag warning">to verify</span></td></tr>
+  </tbody>
+</table>
 
 <h2>Notes</h2>
-<ol class="form-notes"><li>Version D: the program crashes (emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>).</li></ol>
+<ol class="form-notes"><li>Version D: PRINT COLOR prints 0, with no error, with the default RAM of POM1; the result depends on the contents of memory (tested on the emulator).</li></ol>
 <h2>Examples</h2>
 <figure class="example">
-  <h4>A crash <span class="tag warning">to verify</span></h4>
+  <h4>It returns 0 <span class="tag warning">to verify</span></h4>
   <p class="works-in"><small>Works in: <a href="../dialects/APPLE1_BASIC_D.html">Apple I BASIC D</a></small></p>
   <pre class="listing"><b class="kw">PRINT</b> <b class="kw">COLOR</b></pre>
 <pre class="dialogue"><code class="typed">PRINT COLOR</code>
-<samp class="answer">The interpreter crashes</samp></pre><figcaption>Version D crashes (emulator <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>). <small>Source: <a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a>.</small></figcaption>
+<samp class="answer">0</samp></pre><figcaption>Version D prints 0 on POM1 with the default RAM (tested on the emulator).</figcaption>
 </figure>
 
 
@@ -119,9 +126,6 @@
 <table class="eq-table entry-sources">
   <thead><tr><th class="c-ref">Ref.</th><th>Source</th><th class="c-where">Where</th></tr></thead>
   <tbody>
-  <tr><td><a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026</span></a></td>
-      <td>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026), chat &#34;Apple I&#34; (2026)</td>
-      <td></td></tr>
   <tr><td><a class="ref" href="../machines/APPLE1.html#source-8">[8]<span class="ref-tip"><b>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026)</b><br>chat &#34;Apple I&#34; · 2026<br>sec. 9</span></a></td>
       <td>Apple I BASIC: versions, tokens and memory layout (analysis of 27/11/2026), chat &#34;Apple I&#34; (2026)</td>
       <td>sec. 9</td></tr>
@@ -133,10 +137,10 @@
 
 </main>
 <footer>Encyclopedia of the BASIC dialects of 8-bit computers · pages built from the database · <a href="../reliability.html">How to read the reliability of the data</a> · <a href="../progress.html">Progress</a></footer>
-<script src="../static/evidence_defs.js?v=1798672471"></script>
-<script src="../static/evidence.js?v=1798672471"></script>
-<script src="../static/search_index.js?v=1798672471"></script>
-<script src="../static/search.js?v=1798672471"></script>
+<script src="../static/evidence_defs.js?v=1798733532"></script>
+<script src="../static/evidence.js?v=1798733532"></script>
+<script src="../static/search_index.js?v=1798733532"></script>
+<script src="../static/search.js?v=1798733532"></script>
 <script>
 // ← and → move to the previous and next entry (first row), unless typing in a field
 document.addEventListener("keydown", function (e) {

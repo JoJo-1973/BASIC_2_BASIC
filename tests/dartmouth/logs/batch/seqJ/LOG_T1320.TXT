@@ -1,0 +1,12 @@
+OLD T1320
+RUN
+
+
+T1320   01:17   DEC 31, 2026
+
+
+ILLEGAL RELATION     IN 10 
+  
+  
+TIME   0 SECS.
+

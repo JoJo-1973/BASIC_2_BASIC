@@ -1,0 +1,12 @@
+OLD T1323
+RUN
+
+
+T1323   01:19   DEC 31, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   1 SECS.
+

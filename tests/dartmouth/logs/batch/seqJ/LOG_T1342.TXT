@@ -1,0 +1,12 @@
+OLD T1342
+RUN
+
+
+T1342   01:32   DEC 31, 2026
+
+
+PROGRAM TOO LONG    
+  
+  
+TIME   0 SECS.
+

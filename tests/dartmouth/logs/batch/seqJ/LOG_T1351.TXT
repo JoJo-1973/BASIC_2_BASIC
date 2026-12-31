@@ -1,0 +1,12 @@
+OLD T1351
+RUN
+
+
+T1351   01:38   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 20 
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,12 @@
+OLD T1325
+RUN
+
+
+T1325   01:20   DEC 31, 2026
+
+
+SUBSCRIPT ERROR IN  20     
+  
+  
+TIME   0 SECS.
+

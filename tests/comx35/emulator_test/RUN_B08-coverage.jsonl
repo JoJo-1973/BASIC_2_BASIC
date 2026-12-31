@@ -1,0 +1,75 @@
+{"case": "C126", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C127", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C128", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C129", "status": "screenonly", "emu": ["ERR CODE 3"], "emma": []}
+{"case": "C130", "status": "screenonly", "emu": ["ERR CODE 3"], "emma": []}
+{"case": "C131", "status": "screenonly", "emu": ["ERR CODE 6", "3.14159"], "emma": []}
+{"case": "C132", "status": "screenonly", "emu": ["ERR CODE 6", "ERR CODE 6", "12"], "emma": []}
+{"case": "C133", "status": "screenonly", "emu": ["ERR CODE 2", "ERR CODE 2", "ERR CODE 2"], "emma": []}
+{"case": "C134", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C135", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C136", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C137", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C138", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C139", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C140", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C141", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C142", "status": "screenonly", "emu": ["X", "ERR CODE 6", "X", "X"], "emma": []}
+{"case": "C143", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C144", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C145", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C146", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C147", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C148", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C149", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C150", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C151", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C152", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C153", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C154", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C155", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C156", "status": "screenonly", "emu": ["-1", "0", "1"], "emma": []}
+{"case": "C157", "status": "screenonly", "emu": ["0", "255"], "emma": []}
+{"case": "C158", "status": "screenonly", "emu": ["ERR CODE 54", "AT LINE 30"], "emma": []}
+{"case": "C159", "status": "screenonly", "emu": ["ERR CODE 9"], "emma": []}
+{"case": "C160", "status": "screenonly", "emu": ["1", "ERR CODE 30", "1", "ERR CODE 30", "1", "ERR CODE 30", "1", "ERR CODE 30"], "emma": []}
+{"case": "C161", "status": "screenonly", "emu": ["2", "ERR CODE 30", "1", "ERR CODE 30", "1", "ERR CODE 30", "2", "ERR CODE 30", "1", "ERR CODE 30", "1", "ERR CODE 30"], "emma": []}
+{"case": "C162", "status": "screenonly", "emu": ["ERR CODE 28", "ERR CODE 54", "ERR CODE 15", "ERR CODE 9", "ERR CODE 67"], "emma": []}
+{"case": "C163", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C164", "status": "screenonly", "emu": ["ERR CODE 10", "ERR CODE 15", "ERR CODE 11"], "emma": []}
+{"case": "C165", "status": "screenonly", "emu": ["ERR CODE 11", "ERR CODE 6", "ERR CODE 17", "ERR CODE 42", "ERR CODE 46"], "emma": []}
+{"case": "C166", "status": "screenonly", "emu": ["ERR CODE 46", "ERR CODE 16", "ERR CODE 17", "ERR CODE 15"], "emma": []}
+{"case": "C167", "status": "screenonly", "emu": ["ERR CODE 1", "ERR CODE 54", "ERR CODE 2", "ERR CODE 21", "ERR CODE 21"], "emma": []}
+{"case": "C168", "status": "screenonly", "emu": ["ERR CODE 8", "87.4982", "ERR CODE 54", "ERR CODE 49"], "emma": []}
+{"case": "C169", "status": "screenonly", "emu": ["ERR CODE 72", "ERR CODE 71", "ERR CODE 29", "ERR CODE 9", "ERR CODE 46", "AT LINE 0"], "emma": []}
+{"case": "C170", "status": "screenonly", "emu": ["ERR CODE 68", "ERR CODE 72"], "emma": []}
+{"case": "C171", "status": "screenonly", "emu": ["ERR CODE 29", "ERR CODE 28", "ERR CODE 72", "ERR CODE 70", "ERR CODE 6"], "emma": []}
+{"case": "C172", "status": "screenonly", "emu": ["ERR CODE 32", "AT LINE 10", "ERR CODE 32", "AT LINE 10"], "emma": []}
+{"case": "C173", "status": "screenonly", "emu": ["ERR CODE 26", "AT LINE 20", "ERR CODE 46", "AT LINE 100"], "emma": []}
+{"case": "C174", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C175", "status": "screenonly", "emu": ["ERR CODE 15", "ERR CODE 15", "ERR CODE 15", "ERR CODE 8", "ERR CODE 9"], "emma": []}
+{"case": "C176", "status": "screenonly", "emu": ["1", "ERR CODE 30", "A", "ERR CODE 30", "1", "ERR CODE 30", "1", "ERR CODE 30", "1", "ERR CODE 30"], "emma": []}
+{"case": "C177", "status": "screenonly", "emu": ["1", "ERR CODE 30", "A", "ERR CODE 30", "ERR CODE 15", "ERR CODE 15", "ERR CODE 9"], "emma": []}
+{"case": "C178", "status": "screenonly", "emu": ["ERR CODE 9", "ERR CODE 9", ".1E+39", "ERR CODE 15", "196"], "emma": []}
+{"case": "C179", "status": "screenonly", "emu": ["30934", "ERR CODE 30", "3.14159", "ERR CODE 30", "0", "0", "ERR CODE 30"], "emma": []}
+{"case": "C180", "status": "screenonly", "emu": ["ERR CODE 42", "ERR CODE 42", "ERR CODE 42", "ERR CODE 42"], "emma": []}
+{"case": "C181", "status": "screenonly", "emu": ["@441A", "ERR CODE 42", "@4411", "ERR CODE 42", "ERR CODE 42"], "emma": []}
+{"case": "C182", "status": "screenonly", "emu": ["EDIT 9999"], "emma": []}
+{"case": "C183", "status": "screenonly", "emu": ["ERR CODE 2", "2"], "emma": []}
+{"case": "C184", "status": "screenonly", "emu": ["1", "ERR CODE 30", "1", "ERR CODE 30", "7", "ERR CODE 16"], "emma": []}
+{"case": "C185", "status": "screenonly", "emu": ["1       2", "A       B", "1", "2"], "emma": []}
+{"case": "C186", "status": "screenonly", "emu": ["2", "-3", "3", "-3"], "emma": []}
+{"case": "C187", "status": "screenonly", "emu": ["IN"], "emma": []}
+{"case": "C188", "status": "screenonly", "emu": ["4"], "emma": []}
+{"case": "C189", "status": "screenonly", "emu": ["3", "2", "1"], "emma": []}
+{"case": "C190", "status": "screenonly", "emu": ["5", "3.5"], "emma": []}
+{"case": "C191", "status": "screenonly", "emu": ["3", "4"], "emma": []}
+{"case": "C192", "status": "screenonly", "emu": ["A", "ERR CODE 9", "C", "ERR CODE 9"], "emma": []}
+{"case": "C193", "status": "screenonly", "emu": ["tuvw BASIC V1.00", "ERR CODE 21"], "emma": []}
+{"case": "C194", "status": "screenonly", "emu": [".17E+39", "ERR CODE 15", "-.17E+39", "ERR CODE 15"], "emma": []}
+{"case": "C195", "status": "screenonly", "emu": [".333334", ".3", ".123456E+07", ".167772E+08"], "emma": []}
+{"case": "C196", "status": "screenonly", "emu": ["2147483647", "ERR CODE 44", "2147483647"], "emma": []}
+{"case": "C197", "status": "screenonly", "emu": ["ERR CODE 21", "0", "ERR CODE 21", "X"], "emma": []}
+{"case": "C198", "status": "screenonly", "emu": ["5", "ERR CODE 3", "Z"], "emma": []}
+{"case": "C199", "status": "screenonly", "emu": ["-3", "-3", "3", "65", "B"], "emma": []}
+{"case": "C200", "status": "screenonly", "emu": ["ERR CODE 17", "12.5", "ERR CODE 1", "5"], "emma": []}

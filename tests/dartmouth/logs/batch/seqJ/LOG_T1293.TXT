@@ -1,0 +1,12 @@
+OLD T1293
+RUN
+
+
+T1293   00:58   DEC 31, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

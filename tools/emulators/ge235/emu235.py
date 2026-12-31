@@ -514,7 +514,7 @@ class Machine:
                 else:
                     self.AX, self.QX = self.fsave
                 return
-        if E < -256 or (E - 30 < -256 and not self.trap):   # A9: the low word (exponent E-30) must be representable too (T352: 1E-76 -> 0)
+        if E < -256 or (E - 30 < -256 and not self.trap and getattr(self, 'fop', 0o35) == 0o35):   # A9: the low word (exponent E-30) must be representable too (T352: 1E-76 -> 0)
             self.unfa = True; self.unh = True
             self.AX = self.QX = 0
             return

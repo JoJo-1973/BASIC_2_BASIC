@@ -1,0 +1,12 @@
+OLD T1314
+RUN
+
+
+T1314   01:13   DEC 31, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

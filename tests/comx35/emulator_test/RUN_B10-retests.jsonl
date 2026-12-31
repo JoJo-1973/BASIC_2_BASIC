@@ -1,0 +1,27 @@
+{"case": "C212", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C213", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C214", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C215", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C216", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C217", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C218", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C219", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C220", "status": "screenonly", "emu": ["X"], "emma": []}
+{"case": "C221", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C222", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C223", "status": "screenonly", "emu": [".1E+20"], "emma": []}
+{"case": "C224", "status": "screenonly", "emu": ["ERR CODE 9"], "emma": []}
+{"case": "C225", "status": "screenonly", "emu": ["ERR CODE 29"], "emma": []}
+{"case": "C226", "status": "screenonly", "emu": ["ERR CODE 69"], "emma": []}
+{"case": "C227", "status": "screenonly", "emu": ["ERR CODE 4"], "emma": []}
+{"case": "C228", "status": "screenonly", "emu": ["ERR CODE 2"], "emma": []}
+{"case": "C229", "status": "screenonly", "emu": ["EDIT 9999"], "emma": []}
+{"case": "C230", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C231", "status": "screenonly", "emu": ["ERR CODE 42"], "emma": []}
+{"case": "C232", "status": "screenonly", "emu": ["65534 PRINT 1"], "emma": []}
+{"case": "C233", "status": "screenonly", "emu": ["tuvw BASIC V1.00", "ERR CODE 21"], "emma": []}
+{"case": "C234", "status": "screenonly", "emu": ["0 PRINT 3"], "emma": []}
+{"case": "C235", "status": "screenonly", "emu": [], "emma": []}
+{"case": "C236", "status": "screenonly", "emu": ["499"], "emma": []}
+{"case": "C237", "status": "screenonly", "emu": ["ERR CODE 27"], "emma": []}
+{"case": "C238", "status": "screenonly", "emu": ["499"], "emma": []}

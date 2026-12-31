@@ -381,7 +381,7 @@ TOKENS_C = [
     ("(", "38", "in a numeric expression", None),
     ("=", "39", "string comparison", None), ("#", "3A", "string not-equal", "There is no <> for strings."),
     ("LEN(", "3B", None, "The keyword includes the parenthesis."),
-    ("COLOR", "3C", None, "Undocumented function, no argument: garbage or a crash."),
+    ("COLOR", "3C", None, "Undocumented function, no argument: a garbage value, 0 or a crash, depending on the version."),
     ("HIMEM", "3D", None, "Undocumented function: works only in C."),
     ("LOMEM", "3E", None, "Undocumented function: works only in C."),
     ("(", "3F", "after a function name", "After PEEK/INP, RND, SGN/SIGN, ABS and USR."),
@@ -1130,9 +1130,11 @@ ENTRIES_D += [
     redo(find(ENTRIES_C, "HLIN...AT", "STATEMENT"), "Erratic: RANGE ERR or >255 ERR whatever the arguments, or a crash.",
          descr="HLIN x1,x2 AT y (tokens $69, $6A and $6B): parsed, then RANGE ERR, >255 ERR or a crash.",
          notes="Version D: in direct mode HLIN 1,5 AT 5 gives RANGE ERR and a value above 255 gives >255 ERR; some arguments and every program line with HLIN crash (emulator [8])."),
-    redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "The program crashes instead of giving a garbage value.",
-         descr="COLOR without an argument (token $3C) as a function: the program crashes.", no_errors=0,
-         notes="Version D: the program crashes (emulator [8])."),
+    redo(find(ENTRIES_C, "COLOR", "FUNCTION"), "It returns 0 (on POM1 with the default RAM) instead of a garbage value; a RANGE ERR is possible.",
+         descr="COLOR without an argument (token $3C) as a function: it returns 0 (tested on the emulator); with other contents of "
+               "memory it can give RANGE ERR.", no_errors=0,
+         notes="Version D: PRINT COLOR prints 0, with no error, with the default RAM of POM1; the result depends on the contents "
+               "of memory (tested on the emulator)."),
     redo(find(ENTRIES_C, "HIMEM", "FUNCTION"), "No longer works: it returns a value read from RAM that nothing has set.", implemented=0,
          descr="HIMEM without an argument (token $3D) as a function: it no longer returns the limit but a value that "
                        "depends on the contents of RAM above $0FFF: 0 when that RAM is zero (our emulator), -1 on POM1.",
@@ -1224,7 +1226,7 @@ LAYER_ACTIONS = [
     (ENTRIES_C, "COLOR", "FUNCTION", (NE, "FULL", "A garbage value")),
     (ENTRIES_D, "RNDX", "FUNCTION", (NE, "FULL", "Every use is rejected")),
     (ENTRIES_D, "HLIN...AT", "STATEMENT", (NE, "FULL", "Erratic: RANGE ERR or >255 ERR whatever the arguments, or a crash")),
-    (ENTRIES_D, "COLOR", "FUNCTION", (NE, "FULL", "The program crashes")),
+    (ENTRIES_D, "COLOR", "FUNCTION", (NE, "FULL", "It returns 0 (POM1, default RAM); RANGE ERR is possible")),
     (ENTRIES_D, "HIMEM", "FUNCTION", (NE, "FULL", "Not implemented: it returns a value read from RAM above $0FFF (-1 on POM1, 0 with zeroed RAM)")),
     (ENTRIES_D, "LOMEM", "FUNCTION", (NE, "FULL", "Not implemented: a garbage value or a crash")),
     (ENTRIES_H, "PLOT", "STATEMENT", (NE, "FULL", "No effect, no check; the result depends on the contents of zero page: nothing with zeroed memory, *** >32767 ERR on POM1")),
@@ -1308,6 +1310,7 @@ ENTRY_ERRORS_C = {
     "OUT": [],
 }
 ENTRY_ERRORS_D = {
+    "COLOR": [EE("RANGE", "With some contents of memory the function gives RANGE ERR (read from the code, not seen in the POM1 run, which printed 0).")],
     "RNDX": [EE("SYNTAX", "Every use is rejected (emulator [8]).")],
     "INPUT": [EE("RETYPE_LINE", "Illegal data typed for a numeric item.")],
     "HLIN...AT": [EE("RANGE", "Erratic: raised in direct mode even with small values, whatever the arguments; some arguments and "
@@ -1316,10 +1319,12 @@ ENTRY_ERRORS_D = {
     "POKE": [EE("GT_255", "The value is outside 0-255, negative values included (tested on the emulator).", par="value")],
 }
 ENTRY_ERRORS_H = {
+    "COLOR": [],   # not the handler of D: no error of its own (code read)
     "HLIN...AT": [],   # the program crashes: no error is raised (tested on the emulator)
     "PLOT": [],   # no range check in the Huston copy; any error seen comes from stray memory (POM1)
 }
 ENTRY_ERRORS_N = {
+    "COLOR": [],   # the patch replaced the handler: no error reachable (code read)
     "HLIN...AT": [],   # no argument is checked (tested on the emulator)
     "LOMEM=": [],   # no RANGE ERR: the patched routine does not compare with HIMEM (tested on the emulator)
 }
@@ -1449,7 +1454,7 @@ EXAMPLES_C = {
 EXAMPLES_D = {
     "RNDX": [X("Rejected", "PRINT RNDX", "*** SYNTAX ERR", "Undocumented token, the INPX of C; the syntax table rejects it (emulator [8]).")],
     "HLIN...AT": [X("Erratic", "HLIN 1,5 AT 5", "*** RANGE ERR", "RANGE ERR in direct mode; a crash in a program (emulator [8]).")],
-    "COLOR": [X("A crash", "PRINT COLOR", "The interpreter crashes", "Version D crashes (emulator [8]).")],
+    "COLOR": [X("It returns 0", "PRINT COLOR", "0", "Version D prints 0 on POM1 with the default RAM (tested on the emulator).")],
     "HIMEM": [X("A value from the RAM", "PRINT HIMEM", None, "In D it returns a value read from RAM, not the limit: -1 on POM1, 0 with zeroed RAM.")],
     "LOMEM": [X("Garbage or a crash", "PRINT LOMEM", None, "In D it gives a wrong value or crashes (emulator [8]).")],
     "POKE": [X("A byte in memory", "POKE 4,64", None, "Stores 64 in location 4. [1] p. 13.", manual=True, page="13"),
@@ -2616,7 +2621,7 @@ def _fs_tables():
 FS_TABLES = _fs_tables()
 FS_PENDING = []          # (table, row id, source id, page, location)
 DEFER_ERR = []
-DEFER_ERR_NAMES = {"CLR", "SCR", "LEN", "INPX", "RNDX", "OFF"}
+DEFER_ERR_NAMES = {"CLR", "SCR", "LEN", "INPX", "RNDX", "OFF", "COLOR"}
 FS_LATE = []             # statements for rows with no explicit id, written after the sources
 
 

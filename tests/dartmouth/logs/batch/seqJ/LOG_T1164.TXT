@@ -1,0 +1,12 @@
+OLD T1164
+RUN
+
+
+T1164   02:49   DEC 31, 2026
+
+AVERAGE OF 100 LOGS  
+ 1.5797 
+  
+  
+TIME   0 SECS.
+

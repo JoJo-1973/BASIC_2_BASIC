@@ -1,0 +1,12 @@
+OLD T1276
+RUN
+
+
+T1276   00:46   DEC 31, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -1,0 +1,12 @@
+OLD T1226
+RUN
+
+
+T1226   03:49   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

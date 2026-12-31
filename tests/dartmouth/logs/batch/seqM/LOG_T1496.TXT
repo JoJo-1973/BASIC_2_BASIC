@@ -1,0 +1,12 @@
+OLD T1496
+RUN
+
+
+T1496   13:16   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

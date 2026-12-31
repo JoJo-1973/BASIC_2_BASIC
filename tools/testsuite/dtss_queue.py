@@ -2,9 +2,11 @@
 Not part of suite.py; reads tests.json, writes only the work folder, tests/dartmouth/paste/3/ (archive of the programs, as for T001..T667)
 and tests/dartmouth/names.json (new names Tnnn, never reused).
 
-  python tools/testsuite/dtss_queue.py <batch> [--block Z-rulet[,Z-ge235]]
+  python tools/testsuite/dtss_queue.py <batch> [--block Z-rulet[,Z-ge235]] [--names T1256,T1260] [--out <folder of the runs>]
 
-Work folder: tools/emulators/external/DTSS-Win-work/<batch>/ (DTSS.EXE, *.TRU, BAS*, ALG*, LIB, TEACH, MYCAT copied from
+Work folder: <out>/<batch>/ with --out = the folder of the runs outside the project (decision 2026-12-31: C:\\B2B_runs, outside the protected folders of
+Windows; in the VM of the chat it is the sibling folder B2B_runs of the project folder, which is the default when it exists). --names adds, to the
+cases of the blocks, the programs of those names (any block). Work folder content: (DTSS.EXE, *.TRU, BAS*, ALG*, LIB, TEACH, MYCAT copied from
 tools/emulators/external/DTSS-Win/, the pdf files left out; the programs of the batch; QUEUE.csv = name,inputs with the answers
 of an INPUT program separated by |). The programs run in the folder of DTSS.EXE (user rule 2026-12-30). Run it with
 tests/dartmouth/RUN_DTSS.ps1 -Dtss <work folder>. Originals are never deleted.
@@ -23,14 +25,24 @@ from backends.dartmouth import Backend   # noqa: E402
 def main(argv):
     batch = argv[0]
     blocks = (argv[argv.index("--block") + 1] if "--block" in argv else "Z-rulet").split(",")
-    cases = [c for c in json.load(open(os.path.join(ROOT, "tests", "dartmouth", "tests.json"), encoding="utf-8")) if c.get("block") in blocks]
+    allc = json.load(open(os.path.join(ROOT, "tests", "dartmouth", "tests.json"), encoding="utf-8"))
+    names = argv[argv.index("--names") + 1].split(",") if "--names" in argv else []
+    P = json.load(open(os.path.join(ROOT, "tests", "dartmouth", "names.json"), encoding="utf-8"))["programs"]
+    keys = {P[n].replace("\u2191", "^") for n in names if n in P}
+    cases = [c for c in allc if c.get("block") in blocks or "\n".join(x.replace("\u2191", "^") for x in c["lines"]) in keys]
+    if "--blocks-only" in argv:
+        cases = [c for c in allc if c.get("block") in blocks]
     b = Backend(ROOT)
     sel, skipped = b.paste_cases(cases, "3")
     files = b.paste_batches(sel, "3", 1)
     b.paste_names_save()
     by_name = {c["file"]: c for c in sel}
     base = os.path.join(ROOT, "tools", "emulators", "external", "DTSS-Win")
-    work = os.path.join(ROOT, "tools", "emulators", "external", "DTSS-Win-work", batch)
+    out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(os.path.dirname(ROOT), "B2B_runs")
+    if not os.path.isdir(out):
+        print("the folder of the runs does not exist: %s (give --out)" % out)
+        return 1
+    work = os.path.join(out, batch)
     os.makedirs(work, exist_ok=True)
     for f in os.listdir(base):
         s = os.path.join(base, f)

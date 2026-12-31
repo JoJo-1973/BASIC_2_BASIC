@@ -1,0 +1,12 @@
+OLD T1313
+RUN
+
+
+T1313   01:12   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

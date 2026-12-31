@@ -462,7 +462,7 @@ FEATURES_1 = [
     # code, value, verified, notes
     ("LINE_NUMBERS", "1-99999", False,
      "Called instruction numbers; the statements run in the order of their numbers, whatever the order they were "
-     "typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10000 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604, T605-T612; the same for 99999 and 100000), while the targets 100, 999, 1000, 2000, 5000, 9000 and 9999 are accepted: the largest jump target is 9999. Stored lines go higher: a last line numbered 11000, 20000, 32767 and 99999 is accepted and the program runs (T613-T616). A jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391). Lines of a file loaded with OLD (2026-12-30, T1014-T1021): a line numbered 0 or 1 or `00010` is accepted and runs, `10.5` gives ILLEGAL INSTRUCTION, a number of 100000 gives ILLEGAL NUMBER, a repeated number runs both lines, lines out of order run in the order of the file, not sorted. All on DTSS-Win, 2026-12-24; the limit of 9999 for the target is shown for the compiler of February 1965 only and is not entered as a limit of the parameter. Long lines: the source text of a line is stored whole (LIST shows it, the terminal wraps at 80 characters), but when the program is run (compiled) the characters 83 and 84 of the line, line number included, are replaced by `'0`: a PRINT label whose closing quote falls there never closes (72 or 73 letters after `10 PRINT \"`: INCORRECT FORMAT IN 10), a pair after the closing quote gives ILLEGAL FORMULA (71 letters), otherwise the pair is printed in the text (T617-T638, T651-T655, T652 by hand; seen on DTSS-Win, the rule is deduced; whether it belongs to the original compiler of 1965 and to the other editions is not known; a REM line of 200 letters is unaffected)."),
+     "typed in. [1] p. 4 A line with the number of an existing one replaces it; a number alone deletes the line. [1] p. 19 DTSS-Win (compiler of February 1965, 2026-12-18): line numbers 10000, 10001 and 10999 are stored (T135, T136, T604), but a `GO TO`, `GOSUB` or `IF...THEN` whose target is 10000 or more gives ILLEGAL NUMBER IN 10, even when the line exists (T593-T604, T605-T612; the same for 99999 and 100000), while the targets 100, 999, 1000, 2000, 5000, 9000 and 9999 are accepted: the largest jump target is 9999. Stored lines go higher: a last line numbered 11000, 20000, 32767 and 99999 is accepted and the program runs (T613-T616). A jump to line 0 gives UNDEFINED NUMBER (T383, T387, T391). Lines of a file loaded with OLD (2026-12-30, T1014-T1021): a line numbered 0 or 1 or `00010` is accepted and runs, `10.5` gives ILLEGAL INSTRUCTION, a number of 100000 gives ILLEGAL NUMBER, a repeated number runs both lines, lines out of order run in the order of the file, not sorted. All on DTSS-Win, 2026-12-24; the limit of 9999 for the target is shown for the compiler of February 1965 only and is not entered as a limit of the parameter. Long lines: the source text of a line is stored whole (LIST shows it, the terminal wraps at 80 characters), but when the program is run (compiled) the characters 83 and 84 of the line, line number included, are replaced by `'0`: a PRINT label whose closing quote falls there never closes (72 or 73 letters after `10 PRINT \"`: INCORRECT FORMAT IN 10), a pair after the closing quote gives ILLEGAL FORMULA (71 letters), otherwise the pair is printed in the text (T617-T638, T651-T655, T652 by hand; seen on DTSS-Win, the rule is deduced; whether it belongs to the original compiler of 1965 and to the other editions is not known; a REM line of 200 letters is unaffected; seqM 2026-12-31, lines of 78 to 200 characters, number included: LIST shows every line whole; PRINT with a label up to 81 characters prints whole, 82 gives ILLEGAL FORMULA, 83 and 84 INCORRECT FORMAT, from 85 the label prints whole with the two characters 83-84 replaced; LET with a long formula is right up to 83 characters and gives ILLEGAL FORMULA from 84; REM and IF...THEN (blanks inserted) are accepted at every length up to 200)."),
     ("MULTIPLE_STATEMENTS", "No", False, None),
     ("STATEMENT_SEPARATOR", "None", False, None),
     ("LET", "Mandatory", False, '`10 A=5*5` is not a statement. [5]'),
@@ -573,6 +573,181 @@ def print_label_form(item_tree=None, descr=None):
              {"text": dict(descr="Literal string printed before the value."), "item": dict(descr=PRINT_ITEM_DESCR)},
              [("IO_PRINT", "FULL", None)], orig='PRINT "TEXT" X', title="Label and value",
              descr=descr or "The separator is optional between a literal string and an expression only.")
+
+SEQJ_ENTRY_ERRORS_TESTED = [
+    (200001, 'LET', 'ILLEGAL_VARIABLE'),
+    (200001, 'LET', 'INCORRECT_FORMAT'),
+    (200001, 'FOR...TO...STEP', 'INCORRECT_FORMAT'),
+    (200001, 'FOR...TO...STEP', 'TOO_MANY_LOOPS'),
+    (200001, 'FOR...TO...STEP', 'FOR_WITHOUT_NEXT'),
+    (200001, 'GO TO', 'UNDEFINED_NUMBER'),
+    (200001, 'IF...THEN', 'INCORRECT_FORMAT'),
+    (200001, 'IF...THEN', 'UNDEFINED_NUMBER'),
+    (200001, 'DEF', 'ILLEGAL_VARIABLE'),
+    (200001, 'READ', 'NO_DATA'),
+    (200001, 'READ', 'ILLEGAL_VARIABLE'),
+    (200001, 'GOSUB', 'UNDEFINED_NUMBER'),
+    (200001, 'DIM', 'DIMENSION_TOO_LARGE'),
+    (200001, 'DIM', 'CUT_PROGRAM_OR_DIMS'),
+    (200001, 'DIM', 'INCORRECT_FORMAT'),
+    (200003, '↑', 'ZERO_NEGATIVE_POWER'),
+    (200003, '↑', 'ABS_RAISED_TO_POWER'),
+    (200003, 'LOG', 'LOG_NEGATIVE'),
+    (200003, 'LOG', 'LOG_ZERO'),
+    (200003, 'READ', 'OUT_OF_DATA'),
+    (200003, 'RETURN', 'RETURN_BEFORE_GOSUB'),
+]
+SEQJ_FEATURES_1 = [
+    ("MULTIPLE_STATEMENTS", None, "`:`, `;`, `&` and `::` between two statements give ILLEGAL FORMULA."),
+    ("STATEMENT_SEPARATOR", None, "No separator is accepted (`:`, `;`, `&`, `::` give ILLEGAL FORMULA)."),
+    ("LET", None, "A line without LET (`10 A = 5`) gives ILLEGAL INSTRUCTION."),
+    ("TRUE_VALUE", None, "A relation used as a value gives ILLEGAL FORMULA."),
+    ("FALSE_VALUE", None, "A relation used as a value gives ILLEGAL FORMULA."),
+    ("TRUTH_TEST", None, "A number or a variable as a condition gives ILLEGAL RELATION."),
+    ("RELATIONAL_COMPOUND", None, "`<=`, `>=` and `<>` are also accepted with a blank between the two characters."),
+    ("RELATIONAL_REVERSED", None, "`=<`, `=>`, `><` and `= <` give ILLEGAL FORMULA."),
+    ("DEFAULT_NUMERIC_TYPE", None, "7/2 is 3.5 and 2^30 prints 1.07374 E 9."),
+    ("TYPE_DECLARATION", None, "DEFINT gives INCORRECT FORMAT."),
+    ("INTEGER_CONVERSION", "TRUNCATE", "A non-integer subscript is cut off: A(2.7) is A(2)."),
+    ("FOR_RUNS_ONCE", None, "A start beyond the limit skips the body."),
+    ("FOR_VARIABLE_CHANGEABLE", "YES", "A loop whose variable is changed inside runs with the new value (1, 3, 5)."),
+    ("VARIABLE_TAB_STOPS", None, "TAB(10) is not a function: it is read as TAN and prints .648361."),
+    ("STRING_STORAGE", None, "Strings are not accepted (ILLEGAL FORMULA)."),
+    ("STRINGS_AS_ARRAYS", None, "Strings are not accepted (ILLEGAL FORMULA)."),
+    ("FOR_STEP", None, "Negative and fractional steps run."),
+    ("NEXT_VARIABLE", None, "A NEXT with another variable gives NOT MATCHED WITH FOR."),
+    ("FOR_LIMIT_EVALUATED", "ONCE_AT_FOR", "Changing the limit or the step inside the loop does not change the passages."),
+    ("FOR_VALUE_AFTER_LOOP", "LAST_PASSAGE", "3 after 1 TO 3, 9 after 1 TO 10 STEP 4 (not limit + 1); 3 after a jump out of the loop (T1433)."),
+    ("FOR_NESTING_CHECK", None, "A NEXT that does not match gives NOT MATCHED WITH FOR."),
+    ("FOR_REENTRY", "NESTED", "A second FOR on the same variable opens a nested loop (printed 1 2)."),
+    ("DIM_REQUIREMENT", None, "Without DIM 10 per dimension: A(11) and B(11,1) give SUBSCRIPT ERROR."),
+    ("MAX_ARRAY_DIMENSIONS", None, "Three subscripts give INCORRECT FORMAT."),
+    ("FORMAL_PARAMETER_SCOPE", None, "FNA(3) with X = 5 prints 6 and X stays 5."),
+]
+SEQJ_GAP = [   # (layer, entry, titles of the examples run, error codes seen as in the database, other messages seen)
+    (200001, 'LET', ['Increase a variable'], ['ILLEGAL_VARIABLE', 'INCORRECT_FORMAT'], []),
+    (200001, 'PRINT', ['Values and a label', 'Label followed by a value', 'Print an integer', 'Quadratic equation'], [], [('TOO_MANY_LABELS', 'LABEL; XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX; XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'), ('INCORRECT_FORMAT', 'ILLEGAL FORMULA')]),
+    (200001, 'END', ['The shortest program', 'The same with line numbers'], [], [('NO_END', 'ILLEGAL NUMBER')]),
+    (200001, 'FOR...TO...STEP', ['Sum of 100 fifth powers', 'Even numbers', 'Simple loop', 'Approximate pi'], ['INCORRECT_FORMAT', 'TOO_MANY_LOOPS', 'FOR_WITHOUT_NEXT'], []),
+    (200001, 'NEXT', ['Table of exponentials', 'Nested loops'], [], [('NOT_MATCH_WITH_FOR', 'NOT MATCHED WITH FOR IN; FOR WITHOUT NEXT'), ('INCORRECT_FORMAT', 'ILLEGAL VARIABLE; FOR WITHOUT NEXT')]),
+    (200001, 'GO TO', ['Back to an earlier line'], ['UNDEFINED_NUMBER'], [('INCORRECT_FORMAT', 'GO TO; END; DEC; ILLEGAL NUMBER'), ('ILLEGAL_LINE_NUMBER', 'ILLEGAL NUMBER; INCORRECT FORMAT')]),
+    (200001, 'IF...THEN', ['Largest value of the sine', 'Jumps in a loop'], ['INCORRECT_FORMAT', 'UNDEFINED_NUMBER'], [('ILLEGAL_LINE_NUMBER', 'ILLEGAL NUMBER')]),
+    (200001, 'DEF', ['Sine in degrees and common logarithm'], ['ILLEGAL_VARIABLE'], [('INCORRECT_FORMAT', 'ILLEGAL VARIABLE')]),
+    (200001, 'DATA', ['Order of the data', 'Life of a mortgage'], [], [('TOO_MUCH_DATA', 'NO END INSTRUCTION')]),
+    (200001, 'GOSUB', ['Call a subroutine', 'Greatest common divisor'], ['UNDEFINED_NUMBER'], [('INCORRECT_FORMAT', 'ILLEGAL NUMBER'), ('ILLEGAL_LINE_NUMBER', 'ILLEGAL NUMBER')]),
+    (200001, 'RETURN', ['Two calls', 'GCD of three numbers'], [], [('ILLEGAL_RETURN', 'RETURN BEFORE GOSUB IN')]),
+    (200001, 'DIM', ['A longer list'], ['DIMENSION_TOO_LARGE', 'CUT_PROGRAM_OR_DIMS', 'INCORRECT_FORMAT'], [('ILLEGAL_VARIABLE', 'INCORRECT FORMAT'), ('ILLEGAL_LINE_NUMBER', 'INCORRECT FORMAT; DIMENSION TOO LARGE IN; CUT PROGRAM OR DIMS')]),
+    (200001, 'REM', ['A remark'], [], []),
+    (200001, 'SIN', ['Sine of 30 degrees', 'Table of sines'], [], []),
+    (200001, 'COS', ['Cosine of 0', 'Table of cosines'], [], []),
+    (200001, 'TAN', ['Tangent', 'Table of tangents'], [], []),
+    (200001, 'ATN', ['Arc tangent', 'Arc tangent in degrees'], [], []),
+    (200001, 'EXP', ['The number e', 'Table of exponentials'], [], []),
+    (200001, 'LOG', ['Average of 100 logarithms', 'Natural and common logarithms'], [], []),
+    (200001, 'SQR', ['Root of a negative number', 'Table of square roots'], [], []),
+    (200001, 'ABS', ['Absolute value', 'Absolute values'], [], []),
+    (200001, 'RND', ['Three random numbers'], [], []),
+    (200001, 'INT', ['Truncation', 'Integer part of thirds'], [], []),
+    (200001, 'FN', ['Root of a function'], [], []),
+    (200001, '-', ['Minus before the power', 'Subtraction'], [], []),
+    (200001, '*', ['Product'], [], []),
+    (200001, '/', ['Division from the left'], [], []),
+    (200001, '+', ['Sum'], [], []),
+    (200001, '( )', ['Parentheses', 'Square brackets'], [], []),
+    (200001, '=', ['Equal'], [], []),
+    (200001, '<>', ['Not equal'], [], []),
+    (200001, '>', ['Greater than'], [], []),
+    (200001, '>=', ['Greater than or equal'], [], []),
+    (200001, '<', ['Less than'], [], []),
+    (200001, '<=', ['Less than or equal'], [], []),
+    (200002, 'FOR...TO...STEP', ['A loop run zero times', 'Loop variable with a digit', 'Value after the loop', 'Fourteen nested loops'], [], [('INCORRECT_FORMAT', 'INCORRECT FORMAT; NOT MATCHED WITH FOR IN; ILLEGAL VARIABLE'), ('TOO_MANY_LOOPS', 'TOO MANY LOOPS; NOT MATCHED WITH FOR IN'), ('FOR_WITHOUT_NEXT', 'FOR WITHOUT NEXT')]),
+    (200003, '-', ['Subtraction'], [], []),
+    (200003, '↑', ['Negative base, integer exponent'], ['ZERO_NEGATIVE_POWER', 'ABS_RAISED_TO_POWER'], []),
+    (200003, 'LOG', ['Average of 100 logarithms', 'Logarithm of a negative number'], ['LOG_NEGATIVE', 'LOG_ZERO'], []),
+    (200003, 'READ', ['Out of data'], ['OUT_OF_DATA'], [('NO_DATA', 'NO DATA')]),
+    (200003, 'GOSUB', ['Nested subroutines', 'Nested subroutines, checked', 'A recursive subroutine', 'Depth of GOSUB'], [], [('GOSUB_TOO_DEEP', 'GOSUBS NESTED TOO DEEPLY IN')]),
+    (200005, 'PRINT', ['Items on a card'], [], [('TOO_MANY_LABELS', 'LABEL; XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX; XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'), ('INCORRECT_FORMAT', 'ILLEGAL FORMULA')]),
+    (200005, 'READ', ['Data deck'], [], [('NO_DATA', 'NO DATA'), ('ILLEGAL_VARIABLE', 'ILLEGAL VARIABLE')]),
+    (200005, 'GOSUB', ['Call a subroutine'], [], [('INCORRECT_FORMAT', 'ILLEGAL NUMBER'), ('ILLEGAL_LINE_NUMBER', 'ILLEGAL NUMBER'), ('UNDEFINED_NUMBER', 'UNDEFINED NUMBER')]),
+    (200005, 'LOG', ['Natural and common logarithms'], [], []),
+    (200005, 'FOR...TO...STEP', ['A loop run zero times', 'Loop variable with a digit', 'Limit computed once'], [], [('INCORRECT_FORMAT', 'INCORRECT FORMAT; NOT MATCHED WITH FOR IN; ILLEGAL VARIABLE'), ('TOO_MANY_LOOPS', 'TOO MANY LOOPS; NOT MATCHED WITH FOR IN'), ('FOR_WITHOUT_NEXT', 'FOR WITHOUT NEXT')]),
+    (200005, 'NEXT', ['Nested loops'], [], [('NOT_MATCH_WITH_FOR', 'NOT MATCHED WITH FOR IN; FOR WITHOUT NEXT'), ('INCORRECT_FORMAT', 'ILLEGAL VARIABLE; FOR WITHOUT NEXT')]),
+]
+SEQJ_EXAMPLES_TESTED = [
+    (200001, 'LET', 'Increase a variable'),
+    (200001, 'PRINT', 'Values and a label'),
+    (200001, 'PRINT', 'Label followed by a value'),
+    (200001, 'END', 'The shortest program'),
+    (200001, 'END', 'The same with line numbers'),
+    (200001, 'FOR...TO...STEP', 'Sum of 100 fifth powers'),
+    (200001, 'FOR...TO...STEP', 'Even numbers'),
+    (200001, 'NEXT', 'Table of exponentials'),
+    (200001, 'GO TO', 'Back to an earlier line'),
+    (200001, 'IF...THEN', 'Largest value of the sine'),
+    (200001, 'DEF', 'Sine in degrees and common logarithm'),
+    (200001, 'DATA', 'Order of the data'),
+    (200001, 'GOSUB', 'Call a subroutine'),
+    (200001, 'RETURN', 'Two calls'),
+    (200001, 'DIM', 'A longer list'),
+    (200001, 'REM', 'A remark'),
+    (200001, 'SIN', 'Sine of 30 degrees'),
+    (200001, 'COS', 'Cosine of 0'),
+    (200001, 'TAN', 'Tangent'),
+    (200001, 'ATN', 'Arc tangent'),
+    (200001, 'EXP', 'The number e'),
+    (200001, 'LOG', 'Average of 100 logarithms'),
+    (200001, 'SQR', 'Root of a negative number'),
+    (200001, 'ABS', 'Absolute value'),
+    (200001, 'INT', 'Truncation'),
+    (200001, 'FN', 'Root of a function'),
+    (200001, '-', 'Minus before the power'),
+    (200001, '*', 'Product'),
+    (200001, '/', 'Division from the left'),
+    (200001, '+', 'Sum'),
+    (200001, '( )', 'Parentheses'),
+    (200001, '( )', 'Square brackets'),
+    (200001, '=', 'Equal'),
+    (200001, '<>', 'Not equal'),
+    (200001, '>', 'Greater than'),
+    (200001, '>=', 'Greater than or equal'),
+    (200001, '<', 'Less than'),
+    (200001, '<=', 'Less than or equal'),
+    (200002, 'FOR...TO...STEP', 'A loop run zero times'),
+    (200002, 'FOR...TO...STEP', 'Loop variable with a digit'),
+    (200002, 'FOR...TO...STEP', 'Value after the loop'),
+    (200002, 'FOR...TO...STEP', 'Fourteen nested loops'),
+    (200002, 'NEXT', 'Table of exponentials'),
+    (200002, 'DATA', 'Order of the data'),
+    (200002, 'STOP', 'Two ends'),
+    (200002, 'PRINT', 'Zones and packed output'),
+    (200002, 'PRINT', 'Element 0 of a list'),
+    (200002, 'PRINT', 'Label and value'),
+    (200003, 'INPUT', 'Ask for two numbers'),
+    (200003, '-', 'Subtraction'),
+    (200003, '↑', 'Negative base, integer exponent'),
+    (200003, 'SQR', 'Root of a negative number'),
+    (200003, 'LOG', 'Average of 100 logarithms'),
+    (200003, 'LOG', 'Logarithm of a negative number'),
+    (200003, 'EXP', 'The number e'),
+    (200003, 'READ', 'Out of data'),
+    (200003, 'GOSUB', 'Nested subroutines'),
+    (200003, 'GOSUB', 'Nested subroutines, checked'),
+    (200003, 'GOSUB', 'A recursive subroutine'),
+    (200003, 'GOSUB', 'Depth of GOSUB'),
+    (200003, 'RETURN', 'Two calls'),
+    (200003, 'PRINT', 'Zones and packed output'),
+    (200003, 'PRINT', 'Element 0 of a list'),
+    (200003, 'PRINT', 'Label and value'),
+    (200003, 'DATA', 'Order of the data'),
+    (200005, 'PRINT', 'Items on a card'),
+    (200005, 'READ', 'Data deck'),
+    (200005, 'GOSUB', 'Call a subroutine'),
+    (200005, 'LOG', 'Natural and common logarithms'),
+    (200005, 'FOR...TO...STEP', 'A loop run zero times'),
+    (200005, 'FOR...TO...STEP', 'Loop variable with a digit'),
+    (200005, 'FOR...TO...STEP', 'Limit computed once'),
+    (200005, 'NEXT', 'Nested loops'),
+]
 
 ENTRIES_1 = [
     # ---------------------------------------------------------- statements
@@ -1095,10 +1270,10 @@ FIRMWARE_DTSS = [
                "NAME--}} or {{OLD PROGRAM NAME--}} (the listing has PROBLEM), and an empty answer repeats the prompt; "
                "`OLD` of a name that is not saved gives {{PROGRAM NOT SAVED--name}}; SAVE refuses a name already saved "
                "({{PROGRAM ALREADY SAVED, USE REPLACE}}) and REPLACE overwrites it without a message; UNSAVE name "
-               "deletes a saved program; LIST of an empty program prints {{NO PROGRAM.}} (as in the listing). [12] Ln. "
+               "deletes the saved program only when it is the program in memory (for another saved name it answers {{READY.}} and does nothing: tests of 2026-12-31); LIST of an empty program prints {{NO PROGRAM.}} (as in the listing). [12] Ln. "
                "2358 CAT (CATALOG, which ignores arguments) prints {{SAVED PROGRAMS, USER NUMBER 999999}}, the date "
                "and the time, then the names in five columns, in alphabetical order; SYSTEM BASIC or SYSTEM ALGOL "
-               "changes the language and keeps the program in memory; `HELLO` is ignored; BYE and GOODBYE print {{OFF AT}} "
+               "changes the language and keeps the program in memory; `HELLO` is not ignored: it asks {{USER NO.--}} (the manual of 1964 has {{USER NUMBER--}}) and takes any answer, also an empty one, as the user number that CATALOG then prints (999999 until one is typed) while the heading of RUN shows no user number (tests of 2026-12-31); BYE and GOODBYE print {{OFF AT}} "
                "and the date (the listing [12] prints the time) for a fraction of a second and close the "
                "simulator, so the text does not stay in the log; a line with nothing but [[RETURN]] prints a blank line and {{WHAT?}}. "
                "LENGTH and SCRATCH are not recognized ({{WHAT?}}), and LISTNH is the same as LIST, with its arguments "
@@ -1321,8 +1496,6 @@ FEATURES_2 = [
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", True,
      "[2] does not say. Checked on DTSS-Win (compiler of February 1965): changing N inside `FOR I = 1 TO N` does not "
      "change the number of passages (TESTF2)."),
-    ("LINE_MAX_TOKENS", "Not applicable", False,
-     'The compiler of February 1965 reads the line one character per word into a line buffer (blanks outside quotes are deleted, the characters go through a translation table) and decodes the statement from its first letters with a jump table: no token is made, so no limit in tokens applies ([7] Ln. 195-215, 335-470 of BA-1). The source text of the line is kept whole: LIST shows it as typed. Checked on DTSS-Win (compiler of February 1965): T617-T638.'),
     ("FOR_REENTRY", "Opens a nested loop", True,
      "Checked on DTSS-Win (compiler of February 1965): `FOR I = 1 TO 2` with `FOR I = 1 TO 3` inside it is accepted, "
      "with no error; the inner loop shares the variable, so the outer one ends after one passage (TESTF3). The "
@@ -1524,8 +1697,6 @@ FEATURES_3 = [
     ("FOR_LIMIT_EVALUATED", "Once, at FOR", True, 'The formulas are "evaluated once and for all upon entering the FOR statement". [3] p. 21 [4] p. 37 Also checked on DTSS-Win (TESTF2).'),
     ("GOSUB_NESTING", "Yes", True, 'A subroutine may call another. [3] p. 28 [4] p. 49 Checked on DTSS-Win (compiler of February 1965).'),
     ("GOSUB_RECURSION", "No", False, 'A GOSUB inside a subroutine must not call a subroutine already entered: "Recursion is not allowed!" [3] p. 28 (read by the editor on the scan). [4] does not address it. The compiler of February 1965 (DTSS-Win) runs a recursive subroutine all the same (TESTF4: 3 2 1 DONE).'),
-    ("LINE_MAX_TOKENS", "Not applicable", False,
-     'The compiler of February 1965 reads the line one character per word into a line buffer (blanks outside quotes are deleted, the characters go through a translation table) and decodes the statement from its first letters with a jump table: no token is made, so no limit in tokens applies ([7] Ln. 195-215, 335-470 of BA-1). The source text of the line is kept whole: LIST shows it as typed. Checked on DTSS-Win (compiler of February 1965): T617-T638.'),
 ]
 ERRORS_3 = [
     ("OUT_OF_DATA", "OUT OF DATA", "READ finds no data left: the program stops [3] p. 36.", None),
@@ -1682,10 +1853,10 @@ ENTRY_ERRORS_3 = {
               EE("INCORRECT_FORMAT", "The statement is not written in its form (compiler listing [7]).")],
 }
 EXAMPLES_3 = {
-    "INPUT": [X("Ask for two numbers", "10 INPUT A, B\n20 PRINT A+B\n30 END", "?", "Type 2, 3 and RETURN: 5 is printed.")],
+    "INPUT": [X("Ask for two numbers", "10 INPUT A, B\n20 PRINT A+B\n30 END", "? 3,4\n\n 7", "Type 3,4 and RETURN: 7 is printed, after a blank line. Checked on DTSS-Win (compiler of February 1965).")],
     "RESTORE": [X("Read the data twice", "10 READ A, B\n20 RESTORE\n30 READ C\n40 PRINT A, B, C\n50 DATA 1, 2\n60 END",
                   "1             2             1")],
-    "SGN": [X("Signs", "10 PRINT SGN(-5), SGN(0), SGN(3)\n20 END", "-1            0             1")],
+    "SGN": [X("Signs", "10 PRINT SGN(-5), SGN(0), SGN(3)\n20 END", "-1            0             1", "SGN gives -1, 0 or 1 for a negative number, zero or a positive number (DTSS-Win has no SGN: see the notes).")],
     "MAT READ": [X("Read and print a matrix", "10 DIM A(2,3)\n20 MAT READ A\n30 MAT PRINT A\n40 DATA 1,2,3,4,5,6\n50 END",
                    " 1             2             3\n\n 4             5             6")],
     "MAT PRINT": [X("Packed", "10 DIM A(2,2)\n20 MAT A = IDN\n30 MAT PRINT A;\n40 END", None)],
@@ -1694,9 +1865,9 @@ EXAMPLES_3 = {
             X("Inverse", "10 DIM A(2,2), B(2,2)\n20 MAT READ A\n30 MAT B = INV(A)\n40 MAT PRINT B\n50 DATA 2,0,0,4\n60 END",
               " .5            0\n\n 0             .25", form=9)],
     "INT": [X("Floor", "10 PRINT INT(7.8), INT(-2.35)\n20 END", "7            -3", manual=True, page="25")],
-    "-": [X("Minus after the power", "10 LET X = 3\n20 PRINT -X↑2\n30 END", "-9", form=1)],
+    "-": [X("Minus after the power", "10 LET X = 3\n20 PRINT -X↑2\n30 END", "-9", "In the 3rd edition the power comes first: -X↑2 with X = 3 is -9. DTSS-Win (compiler of February 1965) prints 9, as in the 1st edition.", form=1)],
     "↑": [X("Negative base, integer exponent", "10 PRINT (-3)↑3\n20 END", "-27", manual=True, page="37")],
-    "/": [X("Division by zero", "10 PRINT 1/0\n20 END", "DIVISION BY ZERO IN 10", "Then the largest number is printed.")],
+    "/": [X("Division by zero", "10 PRINT 1/0\n20 END", "DIVISION BY ZERO IN 10", "Then the largest number is printed. DTSS-Win (compiler of February 1965) prints no message and 1.")],
     "GOSUB": [X("Nested subroutines", "10 GOSUB 100\n20 STOP\n100 GOSUB 200\n110 RETURN\n200 PRINT \"DEEP\"\n210 RETURN\n"
                                       "999 END", "DEEP")],
 }
@@ -2714,7 +2885,7 @@ _REJ = ("DTSS-Win (compiler of February 1965) rejects %s with ILLEGAL INSTRUCTIO
 ENTRY_TEST_LIMIT_L3 = {
     "RESTORE": _REJ % "RESTORE", "MAT READ": _REJ % "MAT READ", "MAT PRINT": _REJ % "MAT PRINT", "MAT": _REJ % "the MAT statements",
     "SGN": "DTSS-Win (compiler of February 1965) has no SGN: it reads SGN as SQR (SGN(3) prints 1.73205, test T162): the entry "
-           "cannot be tested on it.",
+           "cannot be tested on it. The example \"Signs\" prints SQUARE ROOT OF NEGATIVE NUMBER IN 10, then 2.23607, 0 and 1.73205.",
     "INT": "DTSS-Win (compiler of February 1965) truncates toward zero (INT(-2.5) = -2, tests T154, B09), the 2nd-edition "
            "behaviour: the floor of the 3rd edition cannot be tested on it.",
 }
@@ -3489,6 +3660,48 @@ def generate():
     w(f"INSERT INTO fact_source (id, table_name, row_id, source_id, page) SELECT {ID + 78000} + ROW_NUMBER() OVER (ORDER BY id), 'character_code', id, "
       f"CASE WHEN id < 292000 THEN {SRC_ASCII63} ELSE {SRC_ASCII68} END, CASE WHEN id < 292000 THEN '5-6' ELSE '7' END "
       f"FROM character_code WHERE id BETWEEN 291000 AND 292999 AND evidence = 'MANUAL' AND name IS NOT NULL;")
+    # LINE_MAX_TOKENS: written with explicit ids so that the ids of the feature rows verified by the user do not move
+    _lmt = 'The compiler of February 1965 reads the line one character per word into a line buffer (blanks outside quotes are deleted, the characters go through a translation table) and decodes the statement from its first letters with a jump table: no token is made, so no limit in tokens applies ([7] Ln. 195-215, 335-470 of BA-1). The source text of the line is kept whole: LIST shows it as typed. Checked on DTSS-Win (compiler of February 1965): T617-T638.'
+    for _k, (_lay, _old) in enumerate(((ID + 2, None), (ID + 3, ID + 88001)), start=1):
+        w(f"INSERT INTO feature (id, layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) "
+          f"SELECT {ID + 88000 + _k}, {_lay}, id, {q(feature_code('LINE_MAX_TOKENS', 'Not applicable'))}, 0, {q(_lmt)}, "
+          f"{q('REPLACE' if _old else 'ADD')}, {_old or 'NULL'}, 'TESTED' FROM feature_kind WHERE code = 'LINE_MAX_TOKENS';")
+    # seqJ area 4: answers of the 1st edition features seen on DTSS-Win (compiler of February 1965), AREA4_features.csv.
+    # A value that a manual states and DTSS-Win contradicts is not touched (LINE_NUMBERS, ARRAY_BASE, GOSUB_NESTING, GOSUB_RECURSION).
+    for _kd, _val, _tx in SEQJ_FEATURES_1:
+        # TESTED only where the 1964 manual ([1] or [2]) states the fact and DTSS-Win agrees (user rule 2026-12-31);
+        # otherwise the row keeps its evidence and its value, and the note records what DTSS-Win shows
+        _nt = "DTSS-Win (compiler of February 1965, seqJ 2026-12-31) shows: " + _tx
+        w(f"UPDATE feature SET evidence = CASE WHEN evidence = 'MANUAL' AND (notes LIKE '%[1]%' OR notes LIKE '%[2]%') THEN 'TESTED' ELSE evidence END, "
+          f"notes = CASE WHEN notes IS NULL OR notes = '' THEN {q(_nt)} ELSE notes || ' ' || {q(_nt)} END"
+          f" WHERE layer_id = {ID + 1} AND feature_kind_id = (SELECT id FROM feature_kind WHERE code = {q(_kd)});")
+    # seqJ area 5: the correction rules typed by the user on DTSS-Win (session A, 2026-12-31, tests/dartmouth/logs/procedures/LOG_PROC_A.TXT):
+    # a new number goes in its place, an old number replaces, a number alone deletes. The sessions B and C differ in details
+    # from the manual of 1964 (USER NO.-- instead of USER NUMBER--, no user number in the heading of RUN) and stay MANUAL.
+    for _pid in (ID + 1, ID + 3):
+        w(f"UPDATE procedure SET evidence = 'TESTED' WHERE id = {_pid};")
+        w(f"UPDATE procedure_step SET evidence = 'TESTED' WHERE procedure_id = {_pid};")
+    # LINE_MAX_CHARS (seqM 2026-12-31): explicit ids, as for LINE_MAX_TOKENS
+    _lmc = ("Lines of 78 to 200 characters, line number included, were stored whole and listed whole by LIST (seqM, seqO). "
+            "No limit was seen up to 200 characters; the characters 82 to 84 of a line are special at RUN: when they belong to a "
+            "PRINT label or to a formula the compiler gives an error (PRINT at 82, 83, 84; LET from 84) or replaces the two "
+            "characters 83-84 (PRINT from 85); a REM or an IF...THEN line is not affected. Checked on DTSS-Win (compiler of February 1965).")
+    for _k, (_lay, _old) in enumerate(((ID + 2, None), (ID + 3, ID + 88003)), start=3):
+        w(f"INSERT INTO feature (id, layer_id, feature_kind_id, value, verified, notes, operation, redefines_id, evidence) "
+          f"SELECT {ID + 88000 + _k}, {_lay}, id, 'No limit seen up to 200 characters', 0, {q(_lmc)}, "
+          f"{q('REPLACE' if _old else 'ADD')}, {_old or 'NULL'}, 'TESTED' FROM feature_kind WHERE code = 'LINE_MAX_CHARS';")
+    # seqJ (2026-12-31): examples run on DTSS-Win (compiler of February 1965) whose output agrees with the row, or that ran
+    # without a message when the row has no expected text (tests/dartmouth/logs/batch/seqJ/AREA1_examples.csv).
+    for _l, _nm, _tt in SEQJ_EXAMPLES_TESTED:
+        # user rule 2026-12-31 (all the Dartmouth layers, 3rd edition included): a row is TESTED from DTSS-Win (compiler of February 1965) only when
+        # the manual states it (evidence MANUAL) and DTSS-Win agrees; a row nobody states stays INFERRED
+        _cond = "AND evidence = 'MANUAL'"
+        w(f"UPDATE example SET evidence = 'TESTED' WHERE title = {q(_tt)} {_cond} AND entry_id IN "
+          f"(SELECT id FROM entry WHERE layer_id = {_l} AND name = {q(_nm)});")
+    # seqJ: the message of the row was seen on DTSS-Win (compiler of February 1965), AREA2_3_rows.csv, verdict "message as in the database".
+    for _l, _nm, _ec in SEQJ_ENTRY_ERRORS_TESTED:
+        w(f"UPDATE entry_error SET evidence = 'TESTED' WHERE error_code = {q(_ec)} AND operation = 'ADD' AND evidence = 'MANUAL' AND entry_id IN "
+          f"(SELECT id FROM entry WHERE layer_id = {_l} AND name = {q(_nm)});")
     # Rule T review of the entries of the 2nd and 3rd edition run on DTSS-Win (battery Z-rulet, 2026-12-30, tests/dartmouth/logs/LOG_T668_T1094.TXT)
     _RV = "2026-12-30"
     _NC = "No case of the battery covers it."
@@ -3506,7 +3719,7 @@ def generate():
             ERRORS=("CONFIRMED", "INPUT alone gives ILLEGAL VARIABLE; INPUT DATA NOT IN CORRECT FORMAT. RETYPE IT. for an empty answer or the wrong number of values (T998-T1002)."), EFFECT=("CONFIRMED", "The prompt is `? ` (T995-T997)."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
         (ID + 3, "SQR"): dict(SYNTAX=("CONFIRMED", "SQR (1) with a space is accepted."), LIMITS=("CONFIRMED", "SQR(1E-39) prints 3.16228 E-20."), PARAMETER_TYPES=("CONFIRMED", "Every malformed call gives ILLEGAL FORMULA IN n."), VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC),
             ERRORS=("CONFIRMED", "SQR(-1) prints SQUARE ROOT OF NEGATIVE NUMBER IN n (the manual [3] words it with A) and goes on with the root of the absolute value."), EFFECT=("CONFIRMED", "Root of the absolute value."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
-        (ID + 3, "EXP"): dict(SYNTAX=("CONFIRMED", "EXP (1) with a space is accepted."), LIMITS=("CONFIRMED", "EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38; EXP(176.7) is 5.49332 E 76 and EXP(176.8) to EXP(177.4) print small wrong numbers (.524306 to .955348; T1123, T1130), EXP(177.5) to EXP(178) print 0; EXP(-169) = 4.02006 E-74, EXP(-170) prints 0.00000 E-74, below -169.5 a bare 0. (T1131): observations, no EXP TOO LARGE message was seen."), PARAMETER_TYPES=("CONFIRMED", "Malformed calls give ILLEGAL FORMULA."),
+        (ID + 3, "EXP"): dict(SYNTAX=("CONFIRMED", "EXP (1) with a space is accepted."), LIMITS=("CONFIRMED", "EXP(88) = 1.65164 E 38, EXP(89) = 4.48961 E 38; seqM 2026-12-31 confirms the reading of the listing: EXP(176.74) = 5.71751 E 76 right, EXP(176.76) = .503748 and EXP(177.43) = .984444 wrapped (2^(y-256)), EXP(177.45) = 0; on the negative side EXP(-169.12) = 3.56547 E-74 right and EXP(-169.14) to EXP(-169.22) = 0.00000 E-74 (threshold y = 244). Earlier: EXP(176.7) is 5.49332 E 76 and EXP(176.8) to EXP(177.4) print small wrong numbers (.524306 to .955348; T1123, T1130), EXP(177.5) to EXP(178) print 0; EXP(-169) = 4.02006 E-74, EXP(-170) prints 0.00000 E-74, below -169.5 a bare 0. (T1131): observations, no EXP TOO LARGE message was seen."), PARAMETER_TYPES=("CONFIRMED", "Malformed calls give ILLEGAL FORMULA."),
             VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC), ERRORS=("NOT_COVERED", "EXP TOO LARGE (from [3]) was not seen on DTSS-Win."), EFFECT=("CONFIRMED", "Values of the battery agree."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
         (ID + 3, "RETURN"): dict(SYNTAX=("CONFIRMED", "RETURN 20 and RETURN, are accepted silently (T810, T811)."), LIMITS=("CONFIRMED", "A GOSUB to its own line gives GOSUBS NESTED TOO DEEPLY IN 10 (T807)."), PARAMETER_TYPES=("NOT_COVERED", _NC), VARIABLE_TYPES=("NOT_COVERED", _NC), RETURN_TYPE=("NOT_COVERED", _NC),
             ERRORS=("CONFIRMED", "RETURN first gives RETURN BEFORE GOSUB IN 10 (T809, T814)."), EFFECT=("CONFIRMED", "Cases T793-T814."), VERSION_DIFFERENCES=("NOT_COVERED", "Only the compiler of February 1965 was run.")),
@@ -3522,6 +3735,37 @@ def generate():
             _rid += 1
             w(f"INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) "
               f"SELECT {_rid}, id, {q(_pr)}, {q(_oc)}, {q(_RV)}, NULL, {q(_tx)} FROM entry WHERE layer_id = {_lay} AND name = {q(_nm)} AND operation != 'REMOVE';")
+    # Rule T reviews of the other entries that got a TESTED fact from seqJ (examples, errors): built from the cases run.
+    _by_name = {}
+    for (_ly, _nm), _pp in _R.items():
+        _by_name[_nm] = _pp
+    for _ly, _nm, _exs, _ets, _eos in SEQJ_GAP:
+        _props = {}
+        _ex_txt = "Examples run on DTSS-Win (compiler of February 1965; seqJ and earlier batteries): " + "; ".join(_exs) + "."
+        _props["SYNTAX"] = ("CONFIRMED", _ex_txt) if _exs else ("NOT_COVERED", _NC)
+        _props["EFFECT"] = ("CONFIRMED", _ex_txt) if _exs else ("NOT_COVERED", _NC)
+        if _ets:
+            _t = "Messages seen as in the database (seqJ): " + ", ".join(_ets) + "."
+            if _eos:
+                _t += " Other message seen, the row keeps the text of the manual: " + "; ".join("%s -> %s" % (a, b[:60]) for a, b in _eos) + "."
+            _props["ERRORS"] = ("CONFIRMED", _t)
+        elif _eos:
+            _props["ERRORS"] = ("NOT_COVERED", "DTSS-Win (compiler of 1965) gives another message than the manual: " + "; ".join("%s -> %s" % (a, b[:60]) for a, b in _eos) + ". The rows keep the text of the manual.")
+        else:
+            _props["ERRORS"] = ("NOT_COVERED", "No case of seqJ provokes an error of this entry.")
+        for _pr in ("LIMITS", "PARAMETER_TYPES", "VARIABLE_TYPES", "RETURN_TYPE"):
+            _sp = _by_name.get(_nm)
+            if _sp and _sp[_pr][0] != "NOT_COVERED":
+                _props[_pr] = (_sp[_pr][0], "Same compiler, same cases as the entry of the 2nd and 3rd edition: " + _sp[_pr][1])
+            else:
+                _props[_pr] = ("NOT_COVERED", _NC)
+        _props["VERSION_DIFFERENCES"] = ("NOT_COVERED", "Only the compiler of February 1965 was run.")
+        for _pr in ("SYNTAX", "LIMITS", "PARAMETER_TYPES", "VARIABLE_TYPES", "RETURN_TYPE", "ERRORS", "EFFECT", "VERSION_DIFFERENCES"):
+            _oc, _tx = _props[_pr]
+            _rid += 1
+            w(f"INSERT INTO entry_review (id, entry_id, property, outcome, reviewed_on, source_id, notes) "
+              f"SELECT {_rid}, id, {q(_pr)}, {q(_oc)}, {q('2026-12-31')}, NULL, {q(_tx)} FROM entry WHERE layer_id = {_ly} AND name = {q(_nm)} AND operation != 'REMOVE' "
+              f"AND NOT EXISTS (SELECT 1 FROM entry_review r WHERE r.entry_id = entry.id AND r.property = {q(_pr)});")
     out.append("-- AFTER_LINEAGE")
     out.extend(late)
     return "\n".join(out) + "\n"
@@ -3616,13 +3860,13 @@ _CAPTIONS_20261213 = {
     "3|INPUT|2": "A prompt ending in a semicolon is followed by the question mark; the typed 42 is then printed.",
     "3|INPUT|3": "A guessing game: the computer picks a number and answers TOO SMALL or TOO LARGE; the run shown stops at the last INPUT.",
     "3|RESTORE|1": "RESTORE makes READ start again from the first number: C is 1.",
-    "3|SGN|1": "SGN gives -1, 0 or 1 for a negative number, zero or a positive number.",
+    "3|SGN|1": "SGN gives -1, 0 or 1 for a negative number, zero or a positive number (DTSS-Win has no SGN: see the notes).",
     "3|MAT READ|1": "Reads six numbers into a matrix of 2 rows and 3 columns and prints it.",
     "3|MAT PRINT|1": "A semicolon after the matrix name prints the elements close together.",
     "3|MAT|1": "Multiplies two 2 by 2 matrices read from DATA and prints the product.",
     "3|MAT|2": "The inverse of a diagonal matrix has the inverse of each element on the diagonal.",
     "3|INT|1": "From the 3rd edition INT gives the largest integer not above the number: -2.35 gives -3.",
-    "3|-|1": "In the 3rd edition the power comes first: -X↑2 with X = 3 is -9.",
+    "3|-|1": "In the 3rd edition the power comes first: -X↑2 with X = 3 is -9. DTSS-Win (compiler of February 1965) prints 9, as in the 1st edition.",
     "3|↑|1": "A negative base with an integer exponent keeps the sign: (-3)↑3 is -27.",
     "3|GOSUB|1": "One subroutine calls another; the program prints DEEP.",
     "3|GOSUB|4": "A subroutine that calls itself without end stops with an error after 161 levels; only the start of the output is shown.",

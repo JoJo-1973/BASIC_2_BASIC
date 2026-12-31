@@ -10,6 +10,10 @@ cap: 15 KB
 
 The tasks and rules of the suite are in `docs/rules/test-suites.md`; the run queue and the procedure are in `tests/PROCEDURE.md`. This file records what the COMX-35 closing sessions taught.
 
+## Where the suites run (D-0543)
+
+Test and Emulatori run the suites in `C:\B2B_runs`, outside the project folder and outside the protected folders of Windows: Controlled folder access blocks every new copy of `DTSS.EXE` inside Documents. The folder is volatile and organized freely by the two chats; results are archived in the project folder by the usual procedures; each chat asks the user for access to it. It is outside the repository, so there is no `.gitignore` change.
+
 ## Order and exclusion
 
 - Every COMX-35 test point is closed before Apple I and ZX80 start; Dartmouth may run in parallel, one emulator run at a time (D-0520).
@@ -43,8 +47,11 @@ Case fields: `base`, `slot1_rom`, `raw_keys` (upper case; an entry ending with `
 - USB RLOAD (7) and (15), TV (0) and (2), OLD and OLD,@0401, MEMDUMP (65535,65535), PPOKE (1024,65): odd results to understand.
 - USB MON and DMON automatic key feeding (debugger sessions D07-D09).
 - Plotter graphics commands (M, D, L after CHR$(18)) draw nothing in the plotter window.
+- COMX tests on Emma are in STAND-BY (user 2026-12-31): nothing is prepared (no key files, XML or queue entries) until the user says to restart. Activities noted, all in the serial queue with COMX first, syntax to be checked on the sources before each case:
+  1. Plotter text blank: select `pl80.bin` with the ROM button of the plotter window and print one line (cause open). 2. `BAUD` probe: one XW case, read `$BFF9/$BFFA` before and after. 3. `DOS CAT` pause (above). 4. `CPOS(-1,1)` then `PRINT "X"` (B08 C149): where the X lands (the model puts it one row lower than Emma). 5. Open items: `PSAVE` to `tape.wav`, serial `PLOAD`, first serial byte, `RUN` after a failed `PLOAD`, second disk, the USB card ROM configuration (USB functions, error texts, `DOS NEW` first, `DOS LABEL`/`DATE` ERR 126 on the box), `trace3.log` captured twice (user action).
+- The tests that need the plotter (Emma plotter window: text, `pl80.bin` ROM, plotter print mode, graphics above) go in a queue of their own, apart from the other COMX tests and the other emulator runs (user 2026-12-31).
 - Rule T review of the COMX entries is comx35's.
-- DTSS-Win probe F of the chat GE-235 (message 2026-12-30-0140): prepared as sessions F1 (small program, 301-line program) and F2 (small, 301 lines, small again) in `tools/emulators/external/DTSS-Win-work/seqF/` (column `seq` of `QUEUE.csv`, handled by `RUN_DTSS.ps1`); not run yet.
+- DTSS-Win probe F of the chat GE-235 (message 2026-12-30-0140): prepared as sessions F1 (small program, 301-line program) and F2 (small, 301 lines, small again) in the batch folder seqF (closed, see below) (column `seq` of `QUEUE.csv`, handled by `RUN_DTSS.ps1`); not run yet.
 
 ## Dartmouth batch script
 
@@ -57,3 +64,7 @@ A session is a row of `QUEUE.csv` whose column `seq` lists the programs (separat
 ## Programs of the chat GE-235 (D-0536)
 
 Test archives them in `tests/dartmouth/ge235/` (`Gnn-slug.bas`; index `INDEX.csv`: file, purpose, expected from the emulator, status, T-number). Probes meant for DTSS-Win are cases of `tests/dartmouth/tests.json` (block `Z-ge235`, generator `tools/testsuite/gen_dartmouth_ge235_cases.py`) with Tnnn names. Emulator results are INFERRED; DTSS-Win logs are reported with the outcome OBSERVED.
+
+## Work folders of DTSS-Win
+
+The working folders of the Dartmouth batches (one per batch; the old location `DTSS-Win-work` inside the project was moved to `_to_delete/` by the user, D-0543; since then they live in `C:\B2B_runs`, made by `tools/testsuite/dtss_queue.py`) are working copies: when a batch is finished its logs are in `tests/dartmouth/logs/batch/<batch>/`, its programs in `tests/dartmouth/paste/3/` and its cases in `tests/dartmouth/tests.json`, so the folder is moved to `_to_delete/test/` and can be rebuilt with `dtss_queue.py`. The batches rulet1, seqF to seqL were closed on 2026-12-31 (the sessions of the procedures are in `tests/dartmouth/logs/procedures/`).

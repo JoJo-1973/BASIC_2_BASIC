@@ -1,0 +1,12 @@
+OLD T1284
+RUN
+
+
+T1284   00:51   DEC 31, 2026
+
+
+OUT OF DATA IN  10     
+  
+  
+TIME   0 SECS.
+

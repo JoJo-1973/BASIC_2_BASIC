@@ -16,10 +16,28 @@ def header(name):
 SRC_MAX_BLOCKS = 75                                 # source area of the compiler: 0o6000 .. 0o17331 = 4825 words (75 blocks of 64)
 
 
+DROPPED = set('@%#{}~!_|`&')               # TESTED on DTSS-Win (T1483..T1543, seqM): these characters are dropped everywhere, also in REM and in a label
+
+
+def drop_chars(text):
+    """DTSS-Win drops the characters of DROPPED everywhere and the question mark outside quotes; [ ] \\ ' ^ ? stay inside a label"""
+    out = []
+    for line in text.split('\n'):
+        q = False; r = []
+        for c in line:
+            if c == '"': q = not q
+            if c in DROPPED or (c == '?' and not q): continue
+            r.append(c)
+        out.append(''.join(r))
+    return '\n'.join(out)
+
+
 def block(name, text, answers, runs=1, **opts):
     out = ['OLD %s\n' % name]
     if opts.get('dtss_win') and text.count('\n') > 300:      # TESTED on DTSS-Win: a source of more than 300 lines is not saved (T198: 301 lines; T197: 242 lines is saved)
         out.append('\nPROGRAM NOT SAVED--%s\n' % name)
+    if opts.get('dtss_win'):
+        text = drop_chars(text)
     words = len(R.encode(text)) // 3
     if words // 64 > SRC_MAX_BLOCKS and not opts.get('dtss_win'):
         return ('OLD %s\nRUN\n[NOT RUN: source of %d words does not fit the compiler source area (4800 words max, 3 chars per word, lines word-aligned)]\n\n'

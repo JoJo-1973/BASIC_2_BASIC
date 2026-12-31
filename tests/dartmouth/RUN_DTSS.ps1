@@ -10,6 +10,7 @@
 #   An INPUT program: the answers of QUEUE.csv (separated by |, <ENTER> = empty line) are typed after the run, -InputWait seconds apart.
 #   .\RUN_DTSS.ps1 -Only T131,T140,B01    only these programs
 #   .\RUN_DTSS.ps1 -RunWait 8             seconds given to the program to run (default 5)
+#   .\RUN_DTSS.ps1 -Action LIST          send LIST instead of RUN to the last program of each entry (default RUN); the log shows the listing
 #   .\RUN_DTSS.ps1 -Redo                  run again the programs that already have a log in logs\batch
 # A program that does not reach the print box within 10 s after its run time is recorded as TIMEOUT (loop or INPUT): the window is closed
 # and the program is left for the hand run. Report: logs\batch\REPORT.csv (name, status, seconds); logs: logs\batch\LOG_<name>.TXT.
@@ -20,6 +21,7 @@ param(
   [int]$RunWait = 5,
   [int]$InputWait = 4,
   [int]$DialogWait = 10,
+  [string]$Action = "RUN",
   [switch]$Probe,
   [switch]$Redo
 )
@@ -156,9 +158,9 @@ foreach ($n in $names) {
     $w = Main-Window $p
     if ($w -eq [IntPtr]::Zero) { $st = "CRASH_AT_START"; throw "no window" }
     [DtssWin3]::Front($w); Start-Sleep -Seconds 1
-    for ($k = 0; $k -lt $parts.Count - 1; $k++) { [DtssWin3]::Type("OLD " + $parts[$k]); [DtssWin3]::Enter(); Start-Sleep -Seconds 2; [DtssWin3]::Type("RUN"); [DtssWin3]::Enter(); Start-Sleep -Seconds $RunWait }
+    for ($k = 0; $k -lt $parts.Count - 1; $k++) { [DtssWin3]::Type("OLD " + $parts[$k]); [DtssWin3]::Enter(); Start-Sleep -Seconds 2; [DtssWin3]::Type($Action); [DtssWin3]::Enter(); Start-Sleep -Seconds $RunWait }
     [DtssWin3]::Type("OLD " + $parts[$parts.Count - 1]); [DtssWin3]::Enter(); Start-Sleep -Seconds 2
-    [DtssWin3]::Type("RUN"); [DtssWin3]::Enter()
+    [DtssWin3]::Type($Action); [DtssWin3]::Enter()
     if ($inputs.ContainsKey($n) -and $inputs[$n] -ne "") {
       Start-Sleep -Seconds $InputWait
       foreach ($ans in ($inputs[$n] -split "\|")) { if ($ans -ne "<ENTER>") { [DtssWin3]::Type($ans) }; [DtssWin3]::Enter(); Start-Sleep -Milliseconds 1500 }

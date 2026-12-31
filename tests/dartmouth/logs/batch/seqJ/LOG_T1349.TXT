@@ -1,0 +1,12 @@
+OLD T1349
+RUN
+
+
+T1349   01:37   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

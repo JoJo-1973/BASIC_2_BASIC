@@ -38,6 +38,10 @@ A static fact of a dump (token value, keyword string, error text, table, address
 - For the tables that have `evidence` but no entry review (errors, limits, data and variable kinds, procedure steps, firmware, musical notes, palettes, machine and modules...), a row is TESTED only when the test covered that very row.
 - `glyph.evidence` says where the bitmap comes from: MANUAL only for a ROM dump with its md5 in the source of the charset; a bitmap read from an image (datasheet, web page) or RECONSTRUCTED is INFERRED (D-0447); TESTED only for a whole charset, after a pixel-by-pixel comparison of the screenshot cells (a BASIC program prints every code on the emulator or the machine) with the stored bitmaps. User exceptions of 2026-12-28 (D-0472, D-0473): the Apple-1 bitmaps are MANUAL on the MAME checksums of s2513.d2 (CRC32 a7e567fc, SHA1 b18aae0a2d4f92f5a7e22640719bbc4652f3f4ee, read from mame.exe, not from a dump file) and the re-runnable script `tools/6502/glyph_mame_check.py`; the Replica 1 bitmaps are MANUAL from the listing of its video firmware (a listing of data equals a dump). The check proves code-to-glyph mapping, dot order and inversion, not the ROM dump; a glyph that differs is a correction, not TESTED.
 
+## DTSS-Win and the Dartmouth layers (D-0550, replaces D-0544)
+
+For ALL the Dartmouth layers (1st to 5th edition), a row raised from DTSS-Win (compiler of February 1965, matching no documented edition) is TESTED only when the manual of that edition states the fact and DTSS-Win agrees; otherwise it is MANUAL or INFERRED with the difference in the notes. The review of Rule T follows this.
+
 ## First finds (COMX-35, 2026-12-26)
 
 FORMAT needs its argument (error 9); CALL requires the parentheses; the comparison of strings needs a string variable on the left (error 9) and has no ordering operators (error 47); COLOR accepts values outside 1-12 and maps them; CARD V2.00 had been tested with the wrong form.

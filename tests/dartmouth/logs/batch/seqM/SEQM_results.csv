@@ -1,0 +1,131 @@
+case,group,program,observed,program text
+line of 78 characters: PRINT with a label,1 line length,T1434,1234567890123456789012345678901234567890123456789012345678901234567,"10 PRINT ""1234567890123456789012345678901234567890123456789012345678901234567"" / 20 END"
+line of 78 characters: LET with a formula,1 line length,T1435,34,10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 78 characters: REM,1 line length,T1436,1,10 REM 12345678901234567890123456789012345678901234567890123456789012345678901 / 20 PRINT 1 / 30 END
+line of 78 characters: IF...THEN,1 line length,T1437,1,10 IF 1 = 1                                                            THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 79 characters: PRINT with a label,1 line length,T1438,12345678901234567890123456789012345678901234567890123456789012345678,"10 PRINT ""12345678901234567890123456789012345678901234567890123456789012345678"" / 20 END"
+line of 79 characters: LET with a formula,1 line length,T1439,34,10 LET A =  1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 79 characters: REM,1 line length,T1440,1,10 REM 123456789012345678901234567890123456789012345678901234567890123456789012 / 20 PRINT 1 / 30 END
+line of 79 characters: IF...THEN,1 line length,T1441,1,10 IF 1 = 1                                                             THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 80 characters: PRINT with a label,1 line length,T1442,123456789012345678901234567890123456789012345678901234567890123456789,"10 PRINT ""123456789012345678901234567890123456789012345678901234567890123456789"" / 20 END"
+line of 80 characters: LET with a formula,1 line length,T1443,35,10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 80 characters: REM,1 line length,T1444,1,10 REM 1234567890123456789012345678901234567890123456789012345678901234567890123 / 20 PRINT 1 / 30 END
+line of 80 characters: IF...THEN,1 line length,T1445,1,10 IF 1 = 1                                                              THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 81 characters: PRINT with a label,1 line length,T1446,1234567890123456789012345678901234567890123456789012345678901234567890,"10 PRINT ""1234567890123456789012345678901234567890123456789012345678901234567890"" / 20 END"
+line of 81 characters: LET with a formula,1 line length,T1447,35,10 LET A =  1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 81 characters: REM,1 line length,T1448,1,10 REM 12345678901234567890123456789012345678901234567890123456789012345678901234 / 20 PRINT 1 / 30 END
+line of 81 characters: IF...THEN,1 line length,T1449,1,10 IF 1 = 1                                                               THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 82 characters: PRINT with a label,1 line length,T1450,ILLEGAL FORMULA IN 10,"10 PRINT ""12345678901234567890123456789012345678901234567890123456789012345678901"" / 20 END"
+line of 82 characters: LET with a formula,1 line length,T1451,36,10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 82 characters: REM,1 line length,T1452,1,10 REM 123456789012345678901234567890123456789012345678901234567890123456789012345 / 20 PRINT 1 / 30 END
+line of 82 characters: IF...THEN,1 line length,T1453,1,10 IF 1 = 1                                                                THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 83 characters: PRINT with a label,1 line length,T1454,INCORRECT FORMAT IN 10,"10 PRINT ""123456789012345678901234567890123456789012345678901234567890123456789012"" / 20 END"
+line of 83 characters: LET with a formula,1 line length,T1455,36,10 LET A =  1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 83 characters: REM,1 line length,T1456,1,10 REM 1234567890123456789012345678901234567890123456789012345678901234567890123456 / 20 PRINT 1 / 30 END
+line of 83 characters: IF...THEN,1 line length,T1457,1,10 IF 1 = 1                                                                 THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 84 characters: PRINT with a label,1 line length,T1458,INCORRECT FORMAT IN 10,"10 PRINT ""1234567890123456789012345678901234567890123456789012345678901234567890123"" / 20 END"
+line of 84 characters: LET with a formula,1 line length,T1459,ILLEGAL FORMULA IN 10,10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 84 characters: REM,1 line length,T1460,1,10 REM 12345678901234567890123456789012345678901234567890123456789012345678901234567 / 20 PRINT 1 / 30 END
+line of 84 characters: IF...THEN,1 line length,T1461,1,10 IF 1 = 1                                                                  THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 85 characters: PRINT with a label,1 line length,T1462,123456789012345678901234567890123456789012345678901234567890123456789012'0,"10 PRINT ""12345678901234567890123456789012345678901234567890123456789012345678901234"" / 20 END"
+line of 85 characters: LET with a formula,1 line length,T1463,ILLEGAL FORMULA IN 10,10 LET A =  1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 85 characters: REM,1 line length,T1464,1,10 REM 123456789012345678901234567890123456789012345678901234567890123456789012345678 / 20 PRINT 1 / 30 END
+line of 85 characters: IF...THEN,1 line length,T1465,1,10 IF 1 = 1                                                                   THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 90 characters: PRINT with a label,1 line length,T1466,123456789012345678901234567890123456789012345678901234567890123456789012'056789,"10 PRINT ""1234567890123456789012345678901234567890123456789012345678901234567890123456789"" / 20 END"
+line of 90 characters: LET with a formula,1 line length,T1467,ILLEGAL FORMULA IN 10,10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 90 characters: REM,1 line length,T1468,1,10 REM 12345678901234567890123456789012345678901234567890123456789012345678901234567890123 / 20 PRINT 1 / 30 END
+line of 90 characters: IF...THEN,1 line length,T1469,1,10 IF 1 = 1                                                                        THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 100 characters: PRINT with a label,1 line length,T1470,123456789012345678901234567890123456789012345678901234567890123456789012'0567890 | 123456789,"10 PRINT ""12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"" / 20 END"
+line of 100 characters: LET with a formula,1 line length,T1471,ILLEGAL FORMULA IN 10,10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 100 characters: REM,1 line length,T1472,1,10 REM 123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123 / 20 PRINT 1 / 30 END
+line of 100 characters: IF...THEN,1 line length,T1473,1,10 IF 1 = 1                                                                                  THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 150 characters: PRINT with a label,1 line length,T1474,123456789012345678901234567890123456789012345678901234567890123456789012'0567890 | 12345678901234567890123456789012345678901234567890123456789,"10 PRINT ""1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"" / 20 END"
+line of 150 characters: LET with a formula,1 line length,T1475,ILLEGAL FORMULA IN 10,10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 / 20 PRINT A / 30 END
+line of 150 characters: REM,1 line length,T1476,1,10 REM 12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123 / 20 PRINT 1 / 30 END
+line of 150 characters: IF...THEN,1 line length,T1477,1,10 IF 1 = 1                                                                                                                                    THEN 30 / 20 PRINT 0 / 30 PRINT 1 / 40 END
+line of 200 characters: PRINT with a label,1 line length,T1478,123456789012345678901234567890123456789012345678901234567890123456789012'0567890 | 12345678901234567890123456789012345678901234567890123456789012345678901234567890 | 12345678901234567890123456789,"10 PRINT ""123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"""
+line of 200 characters: LET with a formula,1 line length,T1479,ILLEGAL FORMULA IN 10,10 LET A = 1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1
+line of 200 characters: REM,1 line length,T1480,1,10 REM 1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123
+line of 200 characters: IF...THEN,1 line length,T1481,1,10 IF 1 = 1                                                                                                                                                                                      THEN 30
+"a FOR left by a jump to a line that exists, and entered again",2 T1403,T1482,2 3,10 FOR I = 1 TO 3 / 20 IF I = 2 THEN 40 / 30 NEXT I / 40 LET K = K + 1 / 50 IF K < 3 THEN 10 / 60 PRINT I; K / 70 END
+character @ in a PRINT label,3 characters,T1483,AB,"10 PRINT ""A@B"" / 20 END"
+character @ outside quotes in a PRINT,3 characters,T1484,12,10 PRINT 1 @ 2 / 20 END
+character @ at the start of a line,3 characters,T1485,1,10 @ PRINT 1 / 20 END
+character @ in a REM,3 characters,T1486,1,10 REM A@B / 20 PRINT 1 / 30 END
+character % in a PRINT label,3 characters,T1487,AB,"10 PRINT ""A%B"" / 20 END"
+character % outside quotes in a PRINT,3 characters,T1488,12,10 PRINT 1 % 2 / 20 END
+character % at the start of a line,3 characters,T1489,1,10 % PRINT 1 / 20 END
+character % in a REM,3 characters,T1490,1,10 REM A%B / 20 PRINT 1 / 30 END
+character # in a PRINT label,3 characters,T1491,AB,"10 PRINT ""A#B"" / 20 END"
+character # outside quotes in a PRINT,3 characters,T1492,12,10 PRINT 1 # 2 / 20 END
+character # at the start of a line,3 characters,T1493,1,10 # PRINT 1 / 20 END
+character # in a REM,3 characters,T1494,1,10 REM A#B / 20 PRINT 1 / 30 END
+character [ in a PRINT label,3 characters,T1495,A[B,"10 PRINT ""A[B"" / 20 END"
+character [ outside quotes in a PRINT,3 characters,T1496,ILLEGAL FORMULA IN 10,10 PRINT 1 [ 2 / 20 END
+character [ at the start of a line,3 characters,T1497,ILLEGAL INSTRUCTION IN 10,10 [ PRINT 1 / 20 END
+character [ in a REM,3 characters,T1498,1,10 REM A[B / 20 PRINT 1 / 30 END
+character ] in a PRINT label,3 characters,T1499,A]B,"10 PRINT ""A]B"" / 20 END"
+character ] outside quotes in a PRINT,3 characters,T1500,ILLEGAL FORMULA IN 10,10 PRINT 1 ] 2 / 20 END
+character ] at the start of a line,3 characters,T1501,ILLEGAL INSTRUCTION IN 10,10 ] PRINT 1 / 20 END
+character ] in a REM,3 characters,T1502,1,10 REM A]B / 20 PRINT 1 / 30 END
+character \ in a PRINT label,3 characters,T1503,A\B,"10 PRINT ""A\B"" / 20 END"
+character \ outside quotes in a PRINT,3 characters,T1504,ILLEGAL FORMULA IN 10,10 PRINT 1 \ 2 / 20 END
+character \ at the start of a line,3 characters,T1505,ILLEGAL INSTRUCTION IN 10,10 \ PRINT 1 / 20 END
+character \ in a REM,3 characters,T1506,1,10 REM A\B / 20 PRINT 1 / 30 END
+character { in a PRINT label,3 characters,T1507,AB,"10 PRINT ""A{B"" / 20 END"
+character { outside quotes in a PRINT,3 characters,T1508,12,10 PRINT 1 { 2 / 20 END
+character { at the start of a line,3 characters,T1509,1,10 { PRINT 1 / 20 END
+character { in a REM,3 characters,T1510,1,10 REM A{B / 20 PRINT 1 / 30 END
+character } in a PRINT label,3 characters,T1511,AB,"10 PRINT ""A}B"" / 20 END"
+character } outside quotes in a PRINT,3 characters,T1512,12,10 PRINT 1 } 2 / 20 END
+character } at the start of a line,3 characters,T1513,1,10 } PRINT 1 / 20 END
+character } in a REM,3 characters,T1514,1,10 REM A}B / 20 PRINT 1 / 30 END
+character ~ in a PRINT label,3 characters,T1515,AB,"10 PRINT ""A~B"" / 20 END"
+character ~ outside quotes in a PRINT,3 characters,T1516,12,10 PRINT 1 ~ 2 / 20 END
+character ~ at the start of a line,3 characters,T1517,1,10 ~ PRINT 1 / 20 END
+character ~ in a REM,3 characters,T1518,1,10 REM A~B / 20 PRINT 1 / 30 END
+character ! in a PRINT label,3 characters,T1519,AB,"10 PRINT ""A!B"" / 20 END"
+character ! outside quotes in a PRINT,3 characters,T1520,12,10 PRINT 1 ! 2 / 20 END
+character ! at the start of a line,3 characters,T1521,1,10 ! PRINT 1 / 20 END
+character ! in a REM,3 characters,T1522,1,10 REM A!B / 20 PRINT 1 / 30 END
+character ? in a PRINT label,3 characters,T1523,A?B,"10 PRINT ""A?B"" / 20 END"
+character ? outside quotes in a PRINT,3 characters,T1524,12,10 PRINT 1 ? 2 / 20 END
+character ? at the start of a line,3 characters,T1525,1,10 ? PRINT 1 / 20 END
+character ? in a REM,3 characters,T1526,1,10 REM A?B / 20 PRINT 1 / 30 END
+character _ in a PRINT label,3 characters,T1527,AB,"10 PRINT ""A_B"" / 20 END"
+character _ outside quotes in a PRINT,3 characters,T1528,12,10 PRINT 1 _ 2 / 20 END
+character _ at the start of a line,3 characters,T1529,1,10 _ PRINT 1 / 20 END
+character _ in a REM,3 characters,T1530,1,10 REM A_B / 20 PRINT 1 / 30 END
+character | in a PRINT label,3 characters,T1531,AB,"10 PRINT ""A|B"" / 20 END"
+character | outside quotes in a PRINT,3 characters,T1532,12,10 PRINT 1 | 2 / 20 END
+character | at the start of a line,3 characters,T1533,1,10 | PRINT 1 / 20 END
+character | in a REM,3 characters,T1534,1,10 REM A|B / 20 PRINT 1 / 30 END
+character ` in a PRINT label,3 characters,T1535,AB,"10 PRINT ""A`B"" / 20 END"
+character ` outside quotes in a PRINT,3 characters,T1536,12,10 PRINT 1 ` 2 / 20 END
+character ` at the start of a line,3 characters,T1537,1,10 ` PRINT 1 / 20 END
+character ` in a REM,3 characters,T1538,1,10 REM A`B / 20 PRINT 1 / 30 END
+character ^ in a PRINT label,3 characters,T1539,A^B,"10 PRINT ""A^B"" / 20 END"
+character ^ outside quotes in a PRINT,3 characters,T1540,1,10 PRINT 1 ^ 2 / 20 END
+character ^ at the start of a line,3 characters,T1541,ILLEGAL INSTRUCTION IN 10,10 ^ PRINT 1 / 20 END
+character ^ in a REM,3 characters,T1542,1,10 REM A^B / 20 PRINT 1 / 30 END
+character & in a PRINT label,3 characters,T1543,AB,"10 PRINT ""A&B"" / 20 END"
+character & outside quotes in a PRINT,3 characters,T1544,12,10 PRINT 1 & 2 / 20 END
+character & at the start of a line,3 characters,T1545,1,10 & PRINT 1 / 20 END
+character & in a REM,3 characters,T1546,1,10 REM A&B / 20 PRINT 1 / 30 END
+character ' in a PRINT label,3 characters,T1547,A'B,"10 PRINT ""A'B"" / 20 END"
+character ' outside quotes in a PRINT,3 characters,T1548,ILLEGAL FORMULA IN 10,10 PRINT 1 ' 2 / 20 END
+character ' at the start of a line,3 characters,T1549,ILLEGAL INSTRUCTION IN 10,10 ' PRINT 1 / 20 END
+character ' in a REM,3 characters,T1550,1,10 REM A'B / 20 PRINT 1 / 30 END
+EXP(176.74) alone,5 EXP,T1551,176.74 5.71751 E 76,10 PRINT 176.74; EXP(176.74) / 20 END
+EXP(176.76) alone,5 EXP,T1552,176.76 .503748,10 PRINT 176.76; EXP(176.76) / 20 END
+EXP(177.43) alone,5 EXP,T1553,177.43 .984444,10 PRINT 177.43; EXP(177.43) / 20 END
+EXP(177.45) alone,5 EXP,T1554,177.45 0,10 PRINT 177.45; EXP(177.45) / 20 END
+EXP(-169.02) alone,5 EXP,T1555,-169.02 3.94046 E-74,10 PRINT -169.02; EXP(-169.02) / 20 END
+EXP(-169.06) alone,5 EXP,T1556,-169.06 3.78595 E-74,10 PRINT -169.06; EXP(-169.06) / 20 END
+EXP(-169.10) alone,5 EXP,T1557,-169.1 3.63750 E-74,10 PRINT -169.10; EXP(-169.10) / 20 END
+EXP(-169.12) alone,5 EXP,T1558,-169.12 3.56547 E-74,10 PRINT -169.12; EXP(-169.12) / 20 END
+EXP(-169.14) alone,5 EXP,T1559,-169.14 0.00000 E-74,10 PRINT -169.14; EXP(-169.14) / 20 END
+EXP(-169.18) alone,5 EXP,T1560,-169.18 0.00000 E-74,10 PRINT -169.18; EXP(-169.18) / 20 END
+EXP(-169.22) alone,5 EXP,T1561,-169.22 0.00000 E-74,10 PRINT -169.22; EXP(-169.22) / 20 END
+EXP in a loop: positive values,5 EXP,T1562,176.74 5.71751 E 76  |  176.76 .503748 |  177.43 .984444 |  177.45 0,"10 FOR I = 1 TO 4 / 20 READ X / 30 PRINT X; EXP(X) / 40 NEXT I / 50 DATA 176.74, 176.76, 177.43, 177.45 / 60 END"
+EXP in a loop: negative values,5 EXP,T1563,-169.02 3.94046 E-74  | -169.06 3.78595 E-74  | -169.1 3.63750 E-74  | -169.12 3.56547 E-74  | -169.14 0.00000 E-74  | -169.18 0.  | -169.22 0.,"10 FOR I = 1 TO 7 / 20 READ X / 30 PRINT X; EXP(X) / 40 NEXT I / 50 DATA -169.02, -169.06, -169.10, -169.12, -169.14, -169.18, -169.22 / 60 END"

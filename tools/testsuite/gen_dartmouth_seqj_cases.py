@@ -30,7 +30,7 @@ def examples():
                      "where n.layer_id between 200001 and 200005 and e.evidence!='TESTED' order by e.id").fetchall()
 
 
-INPUTS = {599: ["3", "4"], 643: ["ANNA"], 649: ["YES"], 650: ["2"]}   # answers typed for the examples with INPUT (the example gives none)
+INPUTS = {599: ["3,4"], 643: ["ANNA"], 649: ["YES"], 650: ["2"]}   # answers typed for the examples with INPUT (the example gives none)
 
 
 def convert(code):

@@ -1,0 +1,12 @@
+OLD T1255
+RUN
+
+
+T1255   00:31   DEC 31, 2026
+
+
+INCORRECT  FORMAT    IN 10 
+  
+  
+TIME   0 SECS.
+

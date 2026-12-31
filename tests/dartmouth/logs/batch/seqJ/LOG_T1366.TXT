@@ -1,0 +1,12 @@
+OLD T1366
+RUN
+
+
+T1366   01:49   DEC 31, 2026
+
+
+ILLEGAL RELATION     IN 10 
+  
+  
+TIME   0 SECS.
+

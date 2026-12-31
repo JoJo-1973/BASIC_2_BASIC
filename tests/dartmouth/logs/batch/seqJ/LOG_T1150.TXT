@@ -1,0 +1,11 @@
+OLD T1150
+RUN
+
+
+T1150   02:36   DEC 31, 2026
+
+ROOTS = 3   
+  
+  
+TIME   0 SECS.
+

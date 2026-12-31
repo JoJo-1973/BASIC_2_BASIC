@@ -1,0 +1,12 @@
+OLD T1328
+RUN
+
+
+T1328   01:22   DEC 31, 2026
+
+
+SUBSCRIPT ERROR IN  20     
+  
+  
+TIME   0 SECS.
+

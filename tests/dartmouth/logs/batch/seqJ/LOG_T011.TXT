@@ -1,0 +1,13 @@
+OLD T011
+RUN
+
+
+T011    03:07   DEC 31, 2026
+
+
+SQUARE ROOT OF NEGATIVE NUMBER IN  10     
+ 2.23607        0              1.73205
+  
+  
+TIME   0 SECS.
+

@@ -633,7 +633,7 @@ INSERT INTO token (id, keyword_id, machine_id, hex_value, context, notes, eviden
 INSERT INTO keyword (id, layer_id, text, operation, redefines_id, notes, evidence) VALUES (300037, 300001, 'LEN(', 'ADD', NULL, NULL, 'INFERRED');
 INSERT INTO token (id, keyword_id, machine_id, hex_value, context, notes, evidence) VALUES (300067, 300037, NULL, '3B', NULL, 'The keyword includes the parenthesis.', 'INFERRED');
 INSERT INTO keyword (id, layer_id, text, operation, redefines_id, notes, evidence) VALUES (300038, 300001, 'COLOR', 'ADD', NULL, NULL, 'INFERRED');
-INSERT INTO token (id, keyword_id, machine_id, hex_value, context, notes, evidence) VALUES (300068, 300038, NULL, '3C', NULL, 'Undocumented function, no argument: garbage or a crash.', 'INFERRED');
+INSERT INTO token (id, keyword_id, machine_id, hex_value, context, notes, evidence) VALUES (300068, 300038, NULL, '3C', NULL, 'Undocumented function, no argument: a garbage value, 0 or a crash, depending on the version.', 'INFERRED');
 INSERT INTO keyword (id, layer_id, text, operation, redefines_id, notes, evidence) VALUES (300039, 300001, 'HIMEM', 'ADD', NULL, NULL, 'INFERRED');
 INSERT INTO token (id, keyword_id, machine_id, hex_value, context, notes, evidence) VALUES (300069, 300039, NULL, '3D', NULL, 'Undocumented function: works only in C.', 'INFERRED');
 INSERT INTO keyword (id, layer_id, text, operation, redefines_id, notes, evidence) VALUES (300040, 300001, 'LOMEM', 'ADD', NULL, NULL, 'INFERRED');
@@ -2586,13 +2586,13 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (300069, 300073, 1, 'Erratic', 'RANGE ERR in direct mode; a crash in a program (emulator [8]).', 'HLIN 1,5 AT 5', '*** RANGE ERR', 0, 'INFERRED');
 
 -- COLOR (FUNCTION)
-INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors, evidence) VALUES (300070, 300002, 'COLOR', 3, 'REPLACE', 300055, 'COLOR without an argument (token $3C) as a function: the program crashes.', 'The program crashes instead of giving a garbage value.', 'Version D: the program crashes (emulator [8]).', 'BOTH', 0, 0, 'INFERRED');
+INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors, evidence) VALUES (300070, 300002, 'COLOR', 3, 'REPLACE', 300055, 'COLOR without an argument (token $3C) as a function: it returns 0 (tested on the emulator); with other contents of memory it can give RANGE ERR.', 'It returns 0 (on POM1 with the default RAM) instead of a garbage value; a RANGE ERR is possible.', 'Version D: PRINT COLOR prints 0, with no error, with the default RAM of POM1; the result depends on the contents of memory (tested on the emulator).', 'BOTH', 0, 0, 'INFERRED');
 
 INSERT INTO syntax_form (id, entry_id, position, title, description, original_syntax, return_type_id, return_min, return_max, precedence, associativity, operator_class_id, evidence) VALUES (300074, 300070, 1, NULL, NULL, NULL, 300001, NULL, NULL, NULL, NULL, NULL, 'INFERRED');
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning) VALUES (3000351, 300074, NULL, 1, 'SEQUENCE', 0, NULL);
 INSERT INTO syntax_node (id, form_id, parent_id, position, kind, attached, meaning, keyword_id, token_id) VALUES (3000352, 300074, 3000351, 1, 'KEYWORD', 0, NULL, 300038, 300068);
-INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 300074, id, 'FULL', 'The program crashes', 'INFERRED' FROM action WHERE code = 'SYS_NO_EFFECT';
-INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (300070, 300074, 1, 'A crash', 'Version D crashes (emulator [8]).', 'PRINT COLOR', 'The interpreter crashes', 0, 'INFERRED');
+INSERT INTO form_action (form_id, action_id, coverage, notes, evidence) SELECT 300074, id, 'FULL', 'It returns 0 (POM1, default RAM); RANGE ERR is possible', 'INFERRED' FROM action WHERE code = 'SYS_NO_EFFECT';
+INSERT INTO example (entry_id, form_id, position, title, description, code, expected_result, verified, evidence) VALUES (300070, 300074, 1, 'It returns 0', 'Version D prints 0 on POM1 with the default RAM (tested on the emulator).', 'PRINT COLOR', '0', 0, 'INFERRED');
 
 -- HIMEM (FUNCTION)
 INSERT INTO entry (id, layer_id, name, category_id, operation, redefines_id, description, difference_notes, notes, usage_mode, implemented, no_errors, evidence) VALUES (300071, 300002, 'HIMEM', 3, 'REPLACE', 300056, 'HIMEM without an argument (token $3D) as a function: it no longer returns the limit but a value that depends on the contents of RAM above $0FFF: 0 when that RAM is zero (our emulator), -1 on POM1.', 'No longer works: it returns a value read from RAM that nothing has set.', 'Version D: seen on POM1 (-1); on our emulator with RAM filled with $FF the result is -1 too, with zeroed RAM it is 0 (emulator [8]). It depends on RAM that a 4 KB Apple I does not have.', 'BOTH', 0, 1, 'INFERRED');
@@ -3967,7 +3967,6 @@ INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) VALUES ('entry', 300068, 300008, NULL, 'sec. 9');
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) VALUES ('entry', 300069, 300008, NULL, NULL);
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) VALUES ('entry', 300069, 300008, NULL, 'sec. 9');
-INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) VALUES ('entry', 300070, 300008, NULL, NULL);
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) VALUES ('entry', 300070, 300008, NULL, 'sec. 9');
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) VALUES ('entry', 300071, 300008, NULL, NULL);
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) VALUES ('entry', 300071, 300008, NULL, 'sec. 9');
@@ -4746,6 +4745,7 @@ INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation,
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (300047, NULL, NULL, 'SYNTAX', 'ADD', 'Typed in a program line (emulator [8]).', 0, 1, 'INFERRED');
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (300054, NULL, NULL, 'SYNTAX', 'ADD', 'Every use is rejected (emulator [8]).', 0, 1, 'INFERRED');
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (300066, NULL, NULL, 'SYNTAX', 'ADD', 'Every use is rejected (emulator [8]).', 0, 1, 'INFERRED');
+INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (300070, NULL, NULL, 'RANGE', 'ADD', 'With some contents of memory the function gives RANGE ERR (read from the code, not seen in the POM1 run, which printed 0).', 0, 1, 'INFERRED');
 INSERT INTO entry_error (entry_id, form_id, parameter_id, error_code, operation, cause, verified, position, evidence) VALUES (300081, NULL, NULL, 'SYNTAX', 'ADD', 'Typed in a program line (emulator [8]).', 0, 1, 'INFERRED');
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) SELECT 'machine_peripheral', id, 300001, NULL, NULL FROM machine_peripheral WHERE machine_id = 300001 AND kind = 'CASSETTE';
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id) VALUES ('test_limit', 300001, 300032);
@@ -4873,7 +4873,6 @@ INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) SELECT 'example', id, 300001, '11', NULL FROM example WHERE entry_id = 300064 AND position = 2;
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) SELECT 'example', id, 300008, NULL, NULL FROM example WHERE entry_id = 300066 AND position = 1;
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) SELECT 'example', id, 300008, NULL, NULL FROM example WHERE entry_id = 300069 AND position = 1;
-INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) SELECT 'example', id, 300008, NULL, NULL FROM example WHERE entry_id = 300070 AND position = 1;
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) SELECT 'example', id, 300008, NULL, NULL FROM example WHERE entry_id = 300072 AND position = 1;
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) SELECT 'example', id, 300008, NULL, NULL FROM example WHERE entry_id = 300073 AND position = 2;
 INSERT OR IGNORE INTO fact_source (table_name, row_id, source_id, page, location) SELECT 'example', id, 300008, NULL, NULL FROM example WHERE entry_id = 300075 AND position = 1;

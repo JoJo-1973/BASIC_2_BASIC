@@ -1,0 +1,13 @@
+OLD T1481
+LIST
+
+
+T1481   15:13   DEC 31, 2026
+
+10 IF 1 = 1                                                                     
+                                                                                
+                                 THEN 30
+20 PRINT 0
+30 PRINT 1
+40 END
+

@@ -1,0 +1,12 @@
+OLD T1361
+RUN
+
+
+T1361   01:45   DEC 31, 2026
+
+
+ILLEGAL FORMULA      IN 10 
+  
+  
+TIME   0 SECS.
+

@@ -346,8 +346,8 @@ def main(argv):
     cases = json.load(open(PATH, encoding="utf-8"))
     old = len(cases)
     cases = [c for c in cases if c["id"][:1] not in ("B", "S", "U", "V", "W", "X")]       # groups S1..S9 and U1..U3 V1..V4, W1..W11 and X1..X6 are rebuilt (they are all at the end)
-    z_cases = [c for c in cases if c.get("block") in ("Z-rulet", "Z-ge235", "Z-obs2", "Z-obs3", "Z-seqj", "Z-seqjerr", "Z-seqjfeat")]                             # the Rule T battery has its own generator (gen_dartmouth_rulet_cases.py): kept as it is, at the end
-    cases = [c for c in cases if c.get("block") not in ("Z-rulet", "Z-ge235", "Z-obs2", "Z-obs3", "Z-seqj", "Z-seqjerr", "Z-seqjfeat")]
+    z_cases = [c for c in cases if c.get("block") in ("Z-rulet", "Z-ge235", "Z-obs2", "Z-obs3", "Z-seqj", "Z-seqjerr", "Z-seqjfeat", "Z-seqm")]                             # the Rule T battery has its own generator (gen_dartmouth_rulet_cases.py): kept as it is, at the end
+    cases = [c for c in cases if c.get("block") not in ("Z-rulet", "Z-ge235", "Z-obs2", "Z-obs3", "Z-seqj", "Z-seqjerr", "Z-seqjfeat", "Z-seqm")]
     assert len(cases) == 277, len(cases)
     have = {c["id"] for c in cases}
     new = [c for c in build() if c["id"] not in have]

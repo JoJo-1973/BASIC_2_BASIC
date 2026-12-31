@@ -1,0 +1,34 @@
+SCR
+
+>CLR
+
+>PRINT "== GCOL1"
+== GCOL1
+
+>PRINT COLOR
+0
+
+>SCR
+
+>CLR
+
+>PRINT "== GCOL2"
+== GCOL2
+
+>A=COLOR
+
+>PRINT A
+0
+
+>SCR
+
+>CLR
+
+>PRINT "== GCOL3"
+== GCOL3
+
+>10 PRINT COLOR
+>RUN
+0
+*** END ERR
+>
